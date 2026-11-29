@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)
+
+Grouped release for `js`.
+
+### Fixes
+
+- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `"public"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`. _Packages:_ 🟢 _@skribble.dev/rough_, 🟢 _@skribble.dev/react_, 🟢 _@skribble.dev/react-native_, 🟢 _@skribble.dev/vue_, 🟢 _@skribble.dev/svelte_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)
+
 ## js [0.1.0](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.0) (2026-11-07)
 
 Grouped release for `js`.
