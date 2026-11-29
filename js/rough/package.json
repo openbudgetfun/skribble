@@ -44,6 +44,9 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node ../../scripts/build-dual.mjs rough",
     "prepack": "pnpm --filter \"$npm_package_name...\" run build",

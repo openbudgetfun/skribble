@@ -210,7 +210,7 @@ That attaches `SkribbleNoto-Kit-<tag>.zip`, `SkribbleNotoSketch-Kit-<tag>.zip`, 
 
 ### npm packages
 
-`@skribble.dev/rough`, `@skribble.dev/react`, `@skribble.dev/react-native`, `@skribble.dev/vue`, and `@skribble.dev/svelte` share one version as the `js` group and release under `js/v<version>`. A JavaScript release never forces a Dart release, and the reverse. They follow the same baseline as the Dart packages: manifests sit at the unpublished `0.0.1` development version after the `0.0.0` registry placeholders, and the first release is pinned to `0.1.0`.
+`@skribble.dev/rough`, `@skribble.dev/react`, `@skribble.dev/react-native`, `@skribble.dev/vue`, and `@skribble.dev/svelte` share one version as the `js` group and release under `js/v<version>`. A JavaScript release never forces a Dart release, and the reverse. They follow the same baseline as the Dart packages: manifests sit at the unpublished `0.0.1` development version after the `0.0.0` registry placeholders, and the first release is pinned to `0.1.0`. Each manifest also declares `"publishConfig": { "access": "public" }`, so scoped publishing is explicitly public in the manifest itself rather than depending on a command-line flag.
 
 Internal dependencies are plain ranges such as `"@skribble.dev/rough": "^0.1.0"`. Monochange rewrites them with each release and refreshes `pnpm-lock.yaml` with `pnpm install --lockfile-only`. They are never `workspace:` ranges, because trusted publishing runs plain `npm publish`, which would upload a `workspace:` range unchanged. `pnpm-workspace.yaml` keeps pnpm linking the local packages.
 

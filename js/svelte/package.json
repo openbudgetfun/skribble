@@ -37,6 +37,9 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "svelte-package --input src/lib --output dist",
     "prepack": "pnpm --filter \"$npm_package_name...\" run build",
