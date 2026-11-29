@@ -1,0 +1,418 @@
+{
+  "schema_version": "0.10",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-11-29T14:30:08Z",
+  "command": "release",
+  "version": "0.1.1",
+  "versions": {
+    "js": "0.1.1"
+  },
+  "release_targets": [
+    {
+      "id": "js",
+      "kind": "group",
+      "version": "0.1.1",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "js/v0.1.1",
+      "rendered_title": "npm packages v0.1.1 (2026-11-29)",
+      "rendered_changelog_title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+      "members": [
+        "@skribble.dev/rough",
+        "@skribble.dev/react",
+        "@skribble.dev/react-native",
+        "@skribble.dev/vue",
+        "@skribble.dev/svelte"
+      ]
+    }
+  ],
+  "released_packages": [
+    "@skribble.dev/react",
+    "@skribble.dev/react-native",
+    "@skribble.dev/rough",
+    "@skribble.dev/svelte",
+    "@skribble.dev/vue"
+  ],
+  "changed_files": [
+    "apps/skribble_site/pubspec.yaml",
+    "js/CHANGELOG.md",
+    "js/react/CHANGELOG.md",
+    "js/react/package.json",
+    "js/react-native/CHANGELOG.md",
+    "js/react-native/package.json",
+    "js/rough/CHANGELOG.md",
+    "js/rough/package.json",
+    "js/svelte/CHANGELOG.md",
+    "js/svelte/package.json",
+    "js/vue/CHANGELOG.md",
+    "js/vue/package.json",
+    "packages/skribble/pubspec.yaml",
+    "packages/skribble_maps/pubspec.yaml",
+    "pnpm-lock.yaml"
+  ],
+  "package_publications": [
+    {
+      "package": "@skribble.dev/react",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.1.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "@skribble.dev/react-native",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.1.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "@skribble.dev/rough",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.1.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "@skribble.dev/svelte",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.1.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "@skribble.dev/vue",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.1.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "js/CHANGELOG.md",
+    "js/react/CHANGELOG.md",
+    "js/react-native/CHANGELOG.md",
+    "js/rough/CHANGELOG.md",
+    "js/svelte/CHANGELOG.md",
+    "js/vue/CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/js-public-publish-config.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/js-public-publish-config.md",
+      "summary": "Declare public npm access in the package manifests",
+      "details": "The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.",
+      "targets": [
+        {
+          "id": "@skribble.dev/rough",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "@skribble.dev/react",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "@skribble.dev/react-native",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "@skribble.dev/vue",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "@skribble.dev/svelte",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "cfa77c95ce238c7c73be123a429355db68736666",
+            "short_sha": "cfa77c9",
+            "url": "https://github.com/openbudgetfun/skribble/commit/cfa77c95ce238c7c73be123a429355db68736666",
+            "authored_at": "2026-11-29T14:26:55Z",
+            "committed_at": "2026-11-29T14:26:55Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#293",
+            "title": "fix(js): declare public publishConfig on npm packages",
+            "url": "https://github.com/openbudgetfun/skribble/pull/293",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "cfa77c95ce238c7c73be123a429355db68736666",
+            "short_sha": "cfa77c9",
+            "url": "https://github.com/openbudgetfun/skribble/commit/cfa77c95ce238c7c73be123a429355db68736666",
+            "authored_at": "2026-11-29T14:26:55Z",
+            "committed_at": "2026-11-29T14:26:55Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#293",
+            "title": "fix(js): declare public publishConfig on npm packages",
+            "url": "https://github.com/openbudgetfun/skribble/pull/293",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "js",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "js/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+        "summary": [
+          "Grouped release for `js`."
+        ],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Packages:_ 🟢 _@skribble.dev/rough_, 🟢 _@skribble.dev/react_, 🟢 _@skribble.dev/react-native_, 🟢 _@skribble.dev/vue_, 🟢 _@skribble.dev/svelte_\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)\n\nGrouped release for `js`.\n\n### Fixes\n\n- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Packages:_ 🟢 _@skribble.dev/rough_, 🟢 _@skribble.dev/react_, 🟢 _@skribble.dev/react-native_, 🟢 _@skribble.dev/vue_, 🟢 _@skribble.dev/svelte_\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+    },
+    {
+      "owner_id": "@skribble.dev/react",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "js/react/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)\n\n### Fixes\n\n- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+    },
+    {
+      "owner_id": "@skribble.dev/react-native",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "js/react-native/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)\n\n### Fixes\n\n- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+    },
+    {
+      "owner_id": "@skribble.dev/rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "js/rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)\n\n### Fixes\n\n- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+    },
+    {
+      "owner_id": "@skribble.dev/svelte",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "js/svelte/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)\n\n### Fixes\n\n- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+    },
+    {
+      "owner_id": "@skribble.dev/vue",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "js/vue/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)\n\n### Fixes\n\n- **Declare public npm access in the package manifests.** The five `@skribble.dev/*` package manifests now set `publishConfig.access` to `\"public\"`, so scoped publishing defaults to public access explicitly instead of depending on a publish flag. With the access recorded in each manifest, the automated trusted-publishing workflow ships the `js` group cleanly as `0.1.1`.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #293](https://github.com/openbudgetfun/skribble/pull/293)"
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "openbudgetfun",
+    "repo": "skribble",
+    "host": null
+  }
+}
