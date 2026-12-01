@@ -14,3 +14,9 @@ saveWorkspaceProtocol: false
 # read it for Dependabot alerts. CI still installs the exact version from
 # packageManager via pnpm/action-setup.
 pmOnFail: ignore
+
+# Vite is only a transitive dev dependency (vitest and
+# @sveltejs/vite-plugin-svelte). 8.3.4 is affected by CVE-2026-140097
+# (GHSA-p4f5-76q4-ffq7); force the patched release.
+overrides:
+  vite: "8.3.7"
