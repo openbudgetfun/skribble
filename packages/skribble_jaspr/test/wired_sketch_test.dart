@@ -163,4 +163,168 @@ void main() {
       );
     });
   });
+
+  group('WiredSketch.layers', () {
+    List<SketchLayer> scene() => [
+      SketchLayer.rectangle(
+        origin: (4, 4),
+        width: 112,
+        height: 52,
+        classes: 'skribble-wash-2',
+      ),
+      SketchLayer.ellipse(
+        center: (30, 30),
+        width: 30,
+        height: 30,
+        fill: 'gold',
+        fillStyle: RoughFillStyle.solid,
+      ),
+      SketchLayer.line(from: (50, 30), to: (110, 30), arrowhead: true),
+      SketchLayer.polygon(points: const [(70, 50), (90, 10), (110, 50)]),
+      SketchLayer.curve(
+        points: const [(10, 56), (60, 40), (110, 56)],
+        color: 'navy',
+      ),
+    ];
+
+    testServer('draws one group per layer, bottom first', (tester) async {
+      final body = await renderBody(
+        tester,
+        WiredSketch.layers(width: 120, height: 60, layers: scene()),
+      );
+      final svg = single(body, 'svg.skribble-sketch');
+      final groups = svg.querySelectorAll('g.skribble-sketch-layer');
+
+      expect(svg.attributes['viewBox'], '0 0 120 60');
+      expect(svg.attributes['width'], '120');
+      expect(svg.attributes['height'], '60');
+      expect(svg.attributes['aria-hidden'], 'true');
+      expect(groups, hasLength(5));
+      expect(groups.first.classes, contains('skribble-wash-2'));
+      for (final group in groups) {
+        expect(
+          group.querySelector('.skribble-ink-outline')?.attributes['d'],
+          startsWith('M'),
+        );
+      }
+    });
+
+    testServer('gives each layer its own ink and fill', (tester) async {
+      final body = await renderBody(
+        tester,
+        WiredSketch.layers(width: 120, height: 60, layers: scene()),
+      );
+      final groups = body.querySelectorAll('g.skribble-sketch-layer');
+
+      expect(groups[0].attributes.containsKey('style'), isFalse);
+      expect(groups[1].attributes['style'], '--skribble-fill: gold');
+      expect(groups[1].querySelectorAll('.skribble-ink-solid'), hasLength(1));
+      expect(groups[4].attributes['style'], '--skribble-ink: navy');
+    });
+
+    testServer('a label makes the scene an image', (tester) async {
+      final body = await renderBody(
+        tester,
+        WiredSketch.layers(
+          width: 120,
+          height: 60,
+          label: 'A sun over a hill',
+          classes: 'hero',
+          layers: scene(),
+        ),
+      );
+      final svg = single(body, 'svg');
+
+      expect(svg.classes, containsAll(['skribble-sketch', 'hero']));
+      expect(svg.attributes['role'], 'img');
+      expect(svg.attributes['aria-label'], 'A sun over a hill');
+      expect(svg.attributes.containsKey('aria-hidden'), isFalse);
+    });
+
+    testServer('offsets each layer seed so repeated shapes differ', (
+      tester,
+    ) async {
+      final twins = await renderBody(
+        tester,
+        WiredSketch.layers(
+          width: 60,
+          height: 60,
+          layers: [
+            SketchLayer.ellipse(center: (30, 30), width: 40, height: 40),
+            SketchLayer.ellipse(center: (30, 30), width: 40, height: 40),
+          ],
+        ),
+      );
+      final pinned = await renderBody(
+        tester,
+        WiredSketch.layers(
+          width: 60,
+          height: 60,
+          layers: [
+            SketchLayer.ellipse(
+              center: (30, 30),
+              width: 40,
+              height: 40,
+              seed: 3,
+            ),
+            SketchLayer.ellipse(
+              center: (30, 30),
+              width: 40,
+              height: 40,
+              seed: 3,
+            ),
+          ],
+        ),
+      );
+
+      List<String> outlines(html.Element body) => [
+        for (final path in body.querySelectorAll('.skribble-ink-outline'))
+          path.attributes['d']!,
+      ];
+
+      expect(outlines(twins)[0], isNot(outlines(twins)[1]));
+      expect(outlines(pinned)[0], outlines(pinned)[1]);
+    });
+
+    testServer('renders identical markup for the same seed', (tester) async {
+      Component sketch() =>
+          WiredSketch.layers(width: 120, height: 60, seed: 4, layers: scene());
+
+      expect(
+        await renderMarkup(tester, sketch()),
+        await renderMarkup(tester, sketch()),
+      );
+    });
+
+    testServer('rejects layer colours that would inject declarations', (
+      tester,
+    ) async {
+      await expectBuildError(
+        tester,
+        WiredSketch.layers(
+          width: 10,
+          height: 10,
+          layers: [
+            SketchLayer.ellipse(
+              center: (5, 5),
+              width: 8,
+              height: 8,
+              color: 'red; opacity: 0',
+            ),
+          ],
+        ),
+      );
+    });
+
+    test('needs at least one layer and enough points', () {
+      expect(
+        () => WiredSketch.layers(width: 10, height: 10, layers: const []),
+        throwsArgumentError,
+      );
+      expect(
+        () => SketchLayer.curve(points: const [(1, 1)]),
+        throwsArgumentError,
+      );
+    });
+  });
 }

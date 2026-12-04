@@ -82,15 +82,15 @@ Component.fragment([
 ])
 ```
 
-| Component        | Renders                                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| `WiredBox`       | Any element (`tag`, `classes`, `attributes`) with a rough rectangle behind its child                         |
-| `WiredCard`      | A padded `WiredBox` for grouped content                                                                      |
-| `WiredCircle`    | A rough ellipse around its child, for badges and step numbers                                                |
-| `WiredButton`    | `<a>` when `href` is set, otherwise `<button type="button">`; `primary` (accent fill) or `secondary`         |
-| `WiredHighlight` | An inline `underline`, `circle`, `marker`, `strikethrough`, or `box` around text, coloured by `color`        |
-| `WiredDivider`   | A rough horizontal rule with `role="separator"`                                                              |
-| `WiredSketch`    | A doodle at an explicit size: `.rectangle`, `.ellipse`, `.polygon`, and `.line` or `.curve` with `arrowhead` |
+| Component        | Renders                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `WiredBox`       | Any element (`tag`, `classes`, `attributes`) with a rough rectangle behind its child                                                             |
+| `WiredCard`      | A padded `WiredBox` for grouped content                                                                                                          |
+| `WiredCircle`    | A rough ellipse around its child, for badges and step numbers                                                                                    |
+| `WiredButton`    | `<a>` when `href` is set, otherwise `<button type="button">`; `primary` (accent fill) or `secondary`                                             |
+| `WiredHighlight` | An inline `underline`, `circle`, `marker`, `strikethrough`, or `box` around text, coloured by `color`                                            |
+| `WiredDivider`   | A rough horizontal rule with `role="separator"`                                                                                                  |
+| `WiredSketch`    | A doodle at an explicit size: `.rectangle`, `.ellipse`, `.polygon`, and `.line` or `.curve` with `arrowhead`; `.layers` for a multi-colour scene |
 
 Closed shapes accept a `RoughFillStyle`: `none`, `hachure`, `crossHatch`, `zigzag`, `dashed`, `dots`, or `solid`. Give neighbouring components different seeds so their wobbles differ.
 
@@ -116,6 +116,35 @@ WiredSketch.curve(
 ```
 
 A sketch without a `label` is decorative and hidden from assistive technology; with one it becomes `role="img"`.
+
+`WiredSketch.layers` draws a small scene in one `<svg>`: each `SketchLayer` is a shape with its own ink, fill, and wobble, drawn bottom first. Use it for a multi-colour illustration instead of stacking positioned sketches or hand-writing SVG paths:
+
+```dart
+// Static example: api
+WiredSketch.layers(
+  width: 160,
+  height: 100,
+  label: 'A sun over a hill',
+  layers: [
+    SketchLayer.curve(points: [(4, 90), (80, 50), (156, 90)]),
+    SketchLayer.ellipse(
+      center: (120, 30),
+      width: 36,
+      height: 36,
+      fillStyle: RoughFillStyle.solid,
+      classes: 'skribble-wash-1',
+    ),
+    SketchLayer.line(
+      from: (20, 20),
+      to: (90, 40),
+      arrowhead: true,
+      color: 'var(--skribble-accent)',
+    ),
+  ],
+)
+```
+
+Each layer is a `<g class="skribble-sketch-layer">`. Its `color` and `fill` set `--skribble-ink` and `--skribble-fill` on that group only, and `classes` such as `skribble-wash-2` colour-code it from the stylesheet. Layers wobble with the sketch's seed plus their index, so two identical shapes still differ; give a layer its own `seed` or `roughness` to pin it.
 
 ## 4. Theme with CSS
 
