@@ -237,8 +237,16 @@ IconArt _lucideIcon(String source, String name) {
       .firstMatch(source)?[1];
   if (codepoint == null) throw StateError('No Lucide icon named $name.');
 
-  final start = source.indexOf('  $codepoint: WiredSvgIconData(');
-  final end = source.indexOf('\n  ),', start);
+  final member = RegExp(
+    '  ${RegExp.escape(codepoint)}: LucideIcons\\.([A-Za-z0-9_\$]+),',
+  ).firstMatch(source)?[1];
+  if (member == null) throw StateError('No Lucide constant for $name.');
+
+  final start = source.indexOf(
+    '  static const WiredSvgIconData $member = WiredSvgIconData(',
+  );
+  if (start < 0) throw StateError('No Lucide geometry for $name.');
+  final end = source.indexOf('\n  );', start);
   final entry = source.substring(start, end);
   final paths = [
     for (final match in RegExp("'(M[^']+)'").allMatches(entry)) match[1]!,
