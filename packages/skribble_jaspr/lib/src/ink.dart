@@ -117,21 +117,27 @@ Component inkSvg(
     'focusable': 'false',
     ...attributes,
   };
-  final ink = rough.compact();
-
   return Component.element(
     tag: 'svg',
     classes: classes,
     attributes: svgAttributes,
-    children: [
-      if (ink.solid.isNotEmpty)
-        _path('skribble-ink-solid', ink.solid, fill: 'currentColor'),
-      if (ink.sketch.isNotEmpty)
-        _path('skribble-ink-hatch', ink.sketch, stroke: 'currentColor'),
-      if (ink.outline.isNotEmpty)
-        _path('skribble-ink-outline', ink.outline, stroke: 'currentColor'),
-    ],
+    children: inkPaths(rough),
   );
+}
+
+/// The `<path>` elements that draw [rough]: its solid fill, then its
+/// sketched fill, then its outline, each classed for `skribbleCss`.
+List<Component> inkPaths(RoughSvg rough) {
+  final ink = rough.compact();
+
+  return [
+    if (ink.solid.isNotEmpty)
+      _path('skribble-ink-solid', ink.solid, fill: 'currentColor'),
+    if (ink.sketch.isNotEmpty)
+      _path('skribble-ink-hatch', ink.sketch, stroke: 'currentColor'),
+    if (ink.outline.isNotEmpty)
+      _path('skribble-ink-outline', ink.outline, stroke: 'currentColor'),
+  ];
 }
 
 /// Joins [classes] into one attribute value, skipping null and empty entries.

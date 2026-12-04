@@ -73,15 +73,15 @@ WiredCard(
 )
 ```
 
-| Component        | Renders                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| `WiredBox`       | Any element (`tag`) with a rough rectangle behind it, optionally filled with a `RoughFillStyle`           |
-| `WiredCard`      | A padded `WiredBox` for grouped content                                                                   |
-| `WiredCircle`    | A rough ellipse around content, for badges and step numbers                                               |
-| `WiredButton`    | `<a>` with `href`, otherwise `<button type="button">`; `primary` (accent fill) or `secondary` (outline)   |
-| `WiredHighlight` | An inline `underline`, `circle`, `marker`, `strikethrough`, or `box` around text                          |
-| `WiredDivider`   | A rough horizontal rule (`role="separator"`)                                                              |
-| `WiredSketch`    | A standalone doodle: `.rectangle`, `.ellipse`, `.line`, `.polygon`, or `.curve`, with optional arrowheads |
+| Component        | Renders                                                                                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WiredBox`       | Any element (`tag`) with a rough rectangle behind it, optionally filled with a `RoughFillStyle`                                                                   |
+| `WiredCard`      | A padded `WiredBox` for grouped content                                                                                                                           |
+| `WiredCircle`    | A rough ellipse around content, for badges and step numbers                                                                                                       |
+| `WiredButton`    | `<a>` with `href`, otherwise `<button type="button">`; `primary` (accent fill) or `secondary` (outline)                                                           |
+| `WiredHighlight` | An inline `underline`, `circle`, `marker`, `strikethrough`, or `box` around text                                                                                  |
+| `WiredDivider`   | A rough horizontal rule (`role="separator"`)                                                                                                                      |
+| `WiredSketch`    | A standalone doodle: `.rectangle`, `.ellipse`, `.line`, `.polygon`, or `.curve`, with optional arrowheads; `.layers` with `SketchLayer`s for a multi-colour scene |
 
 Give neighbouring components different seeds so their wobbles differ.
 

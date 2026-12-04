@@ -420,15 +420,16 @@ See [Rough engine](/core/rough-engine#scalable-svg-centrelines).
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 ```
 
-| Export                                 | Purpose                                                             |
-| -------------------------------------- | ------------------------------------------------------------------- |
-| `WiredBox`, `WiredCard`, `WiredCircle` | Content wrapped in a rough rectangle or ellipse, optionally filled  |
-| `WiredButton`, `WiredButtonVariant`    | A rough `<a>` or `<button>`; `primary` or `secondary`               |
-| `WiredHighlight`, `WiredHighlightKind` | Inline underline, circle, marker, strikethrough, or box around text |
-| `WiredDivider`                         | A rough horizontal rule                                             |
-| `WiredSketch`, `SketchPoint`           | Standalone doodles at an explicit size, with optional arrowheads    |
-| `skribbleCss`                          | The base stylesheet: positioning, custom properties, motion, focus  |
-| `RoughFillStyle`                       | Re-exported from `skribble_rough`                                   |
+| Export                                 | Purpose                                                                       |
+| -------------------------------------- | ----------------------------------------------------------------------------- |
+| `WiredBox`, `WiredCard`, `WiredCircle` | Content wrapped in a rough rectangle or ellipse, optionally filled            |
+| `WiredButton`, `WiredButtonVariant`    | A rough `<a>` or `<button>`; `primary` or `secondary`                         |
+| `WiredHighlight`, `WiredHighlightKind` | Inline underline, circle, marker, strikethrough, or box around text           |
+| `WiredDivider`                         | A rough horizontal rule                                                       |
+| `WiredSketch`, `SketchPoint`           | Standalone doodles at an explicit size, with optional arrowheads              |
+| `SketchLayer`                          | One shape in a `WiredSketch.layers` scene, with its own ink, fill, and wobble |
+| `skribbleCss`                          | The base stylesheet: positioning, custom properties, motion, focus            |
+| `RoughFillStyle`                       | Re-exported from `skribble_rough`                                             |
 
 Components render on the server with zero client JavaScript. See [Using skribble on Jaspr](/guides/jaspr).
 
