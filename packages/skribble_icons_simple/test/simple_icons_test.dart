@@ -85,4 +85,23 @@ void main() {
       expect(simpleIconCodePoints, hasLength(simpleIconCount));
     });
   });
+
+  group('SimpleIcons', () {
+    test('names the same geometry the lookup returns', () {
+      expect(
+        identical(SimpleIcons.github, lookupSimpleIconByIdentifier('github')),
+        isTrue,
+      );
+    });
+
+    test('prefixes a name that starts with a digit', () {
+      expect(
+        identical(
+          SimpleIcons.$1password,
+          lookupSimpleIconByIdentifier('1password'),
+        ),
+        isTrue,
+      );
+    });
+  });
 }

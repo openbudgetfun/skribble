@@ -1,5 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND.
-// ignore_for_file: lines_longer_than_80_chars
+// ignore_for_file: lines_longer_than_80_chars, non_constant_identifier_names
 //
 // Source: lucide (1909 icons, 219 aliases) from Lucide
 // https://lucide.dev
@@ -8,8 +8,15 @@
 
 import '../wired_svg_icon_data.dart';
 
-const Map<int, WiredSvgIconData> kLucideIcons = {
-  0xe000: WiredSvgIconData(
+/// Every Lucide icon, by name, as hand-drawn geometry.
+///
+/// Each member is an icon's name in lowerCamelCase:
+/// `LucideIcons.aArrowDown` is `'a-arrow-down'`.
+/// Naming icons here, rather than looking them up by string,
+/// keeps unused icons out of a build.
+abstract final class LucideIcons {
+  /// The `a-arrow-down` icon.
+  static const WiredSvgIconData aArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20,9 +27,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe001: WiredSvgIconData(
+  /// The `a-arrow-up` icon.
+  static const WiredSvgIconData aArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33,9 +41,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe002: WiredSvgIconData(
+  /// The `a-large-small` icon.
+  static const WiredSvgIconData aLargeSmall = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -46,9 +55,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe003: WiredSvgIconData(
+  /// The `accessibility` icon.
+  static const WiredSvgIconData accessibility = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -71,9 +81,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe004: WiredSvgIconData(
+  /// The `activity` icon.
+  static const WiredSvgIconData activity = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -84,9 +95,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe005: WiredSvgIconData(
+  /// The `activity-square` icon.
+  static const WiredSvgIconData activitySquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -103,9 +115,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe006: WiredSvgIconData(
+  /// The `ad` icon.
+  static const WiredSvgIconData ad = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -122,9 +135,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe007: WiredSvgIconData(
+  /// The `air-vent` icon.
+  static const WiredSvgIconData airVent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -135,9 +149,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe008: WiredSvgIconData(
+  /// The `airplay` icon.
+  static const WiredSvgIconData airplay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -154,9 +169,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe009: WiredSvgIconData(
+  /// The `alarm-check` icon.
+  static const WiredSvgIconData alarmCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -173,9 +189,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe00a: WiredSvgIconData(
+  /// The `alarm-clock` icon.
+  static const WiredSvgIconData alarmClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -192,9 +209,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe00b: WiredSvgIconData(
+  /// The `alarm-clock-check` icon.
+  static const WiredSvgIconData alarmClockCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -211,9 +229,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe00c: WiredSvgIconData(
+  /// The `alarm-clock-minus` icon.
+  static const WiredSvgIconData alarmClockMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -230,9 +249,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe00d: WiredSvgIconData(
+  /// The `alarm-clock-off` icon.
+  static const WiredSvgIconData alarmClockOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -243,9 +263,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe00e: WiredSvgIconData(
+  /// The `alarm-clock-plus` icon.
+  static const WiredSvgIconData alarmClockPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -262,9 +283,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe00f: WiredSvgIconData(
+  /// The `alarm-minus` icon.
+  static const WiredSvgIconData alarmMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -281,9 +303,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe010: WiredSvgIconData(
+  /// The `alarm-plus` icon.
+  static const WiredSvgIconData alarmPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -300,9 +323,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe011: WiredSvgIconData(
+  /// The `alarm-smoke` icon.
+  static const WiredSvgIconData alarmSmoke = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -313,9 +337,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe012: WiredSvgIconData(
+  /// The `alert-circle` icon.
+  static const WiredSvgIconData alertCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -332,9 +357,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe013: WiredSvgIconData(
+  /// The `alert-octagon` icon.
+  static const WiredSvgIconData alertOctagon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -345,9 +371,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe014: WiredSvgIconData(
+  /// The `alert-triangle` icon.
+  static const WiredSvgIconData alertTriangle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -358,9 +385,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe015: WiredSvgIconData(
+  /// The `align-center-horizontal` icon.
+  static const WiredSvgIconData alignCenterHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -371,9 +399,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe016: WiredSvgIconData(
+  /// The `align-center-vertical` icon.
+  static const WiredSvgIconData alignCenterVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -384,9 +413,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe017: WiredSvgIconData(
+  /// The `align-end-horizontal` icon.
+  static const WiredSvgIconData alignEndHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -409,9 +439,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe018: WiredSvgIconData(
+  /// The `align-end-vertical` icon.
+  static const WiredSvgIconData alignEndVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -434,109 +465,37 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe019: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M17.000 22.000C17.625 20.333 16.375 18.667 17.000 17.000M17.000 7.000C17.625 5.333 16.375 3.667 17.000 2.000M7.000 22.000C7.375 21.000 6.625 20.000 7.000 19.000M7.000 5.000C7.375 4.000 6.625 3.000 7.000 2.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
+  /// The `align-horizonal-distribute-center` icon.
+  static const WiredSvgIconData alignHorizonalDistributeCenter =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M17.000 22.000C17.625 20.333 16.375 18.667 17.000 17.000M17.000 7.000C17.625 5.333 16.375 3.667 17.000 2.000M7.000 22.000C7.375 21.000 6.625 20.000 7.000 19.000M7.000 5.000C7.375 4.000 6.625 3.000 7.000 2.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
 
-  0xe01a: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M10.000 2.000C9.300 8.667 10.700 15.333 10.000 22.000M20.000 2.000C19.300 8.667 20.700 15.333 20.000 22.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
-
-  0xe01b: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M4.000 2.000C3.300 8.667 4.700 15.333 4.000 22.000M14.000 2.000C13.300 8.667 14.700 15.333 14.000 22.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
-
-  0xe01c: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M17.000 22.000C17.625 20.333 16.375 18.667 17.000 17.000M17.000 7.000C17.625 5.333 16.375 3.667 17.000 2.000M7.000 22.000C7.375 21.000 6.625 20.000 7.000 19.000M7.000 5.000C7.375 4.000 6.625 3.000 7.000 2.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
-
-  0xe01d: WiredSvgIconData(
+  /// The `align-horizonal-distribute-end` icon.
+  static const WiredSvgIconData alignHorizonalDistributeEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -559,9 +518,64 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe01e: WiredSvgIconData(
+  /// The `align-horizonal-distribute-start` icon.
+  static const WiredSvgIconData alignHorizonalDistributeStart =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M4.000 2.000C3.300 8.667 4.700 15.333 4.000 22.000M14.000 2.000C13.300 8.667 14.700 15.333 14.000 22.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
+
+  /// The `align-horizontal-distribute-center` icon.
+  static const WiredSvgIconData alignHorizontalDistributeCenter =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M17.000 22.000C17.625 20.333 16.375 18.667 17.000 17.000M17.000 7.000C17.625 5.333 16.375 3.667 17.000 2.000M7.000 22.000C7.375 21.000 6.625 20.000 7.000 19.000M7.000 5.000C7.375 4.000 6.625 3.000 7.000 2.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
+
+  /// The `align-horizontal-distribute-end` icon.
+  static const WiredSvgIconData alignHorizontalDistributeEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -578,15 +592,43 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
       WiredSvgPrimitive.path(
-        'M4.000 2.000C3.300 8.667 4.700 15.333 4.000 22.000M14.000 2.000C13.300 8.667 14.700 15.333 14.000 22.000',
+        'M10.000 2.000C9.300 8.667 10.700 15.333 10.000 22.000M20.000 2.000C19.300 8.667 20.700 15.333 20.000 22.000',
         fillRule: WiredSvgFillRule.nonZero,
         strokeColor: 'currentColor',
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe01f: WiredSvgIconData(
+  /// The `align-horizontal-distribute-start` icon.
+  static const WiredSvgIconData alignHorizontalDistributeStart =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M6.000 5.000C6.667 5.250 7.333 4.750 8.000 5.000C8.938 5.167 10.167 5.729 10.000 7.000C9.300 10.333 10.700 13.667 10.000 17.000C9.833 17.938 9.271 19.167 8.000 19.000C7.333 18.750 6.667 19.250 6.000 19.000C5.062 18.833 3.833 18.271 4.000 17.000C4.700 13.667 3.300 10.333 4.000 7.000C4.167 6.062 4.729 4.833 6.000 5.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M16.000 7.000C16.667 7.250 17.333 6.750 18.000 7.000C18.938 7.167 20.167 7.729 20.000 9.000C19.300 11.000 20.700 13.000 20.000 15.000C19.833 15.938 19.271 17.167 18.000 17.000C17.333 16.750 16.667 17.250 16.000 17.000C15.062 16.833 13.833 16.271 14.000 15.000C14.700 13.000 13.300 11.000 14.000 9.000C14.167 8.062 14.729 6.833 16.000 7.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M4.000 2.000C3.300 8.667 4.700 15.333 4.000 22.000M14.000 2.000C13.300 8.667 14.700 15.333 14.000 22.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
+
+  /// The `align-horizontal-justify-center` icon.
+  static const WiredSvgIconData alignHorizontalJustifyCenter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -609,9 +651,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe020: WiredSvgIconData(
+  /// The `align-horizontal-justify-end` icon.
+  static const WiredSvgIconData alignHorizontalJustifyEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -634,9 +677,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe021: WiredSvgIconData(
+  /// The `align-horizontal-justify-start` icon.
+  static const WiredSvgIconData alignHorizontalJustifyStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -659,9 +703,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe022: WiredSvgIconData(
+  /// The `align-horizontal-space-around` icon.
+  static const WiredSvgIconData alignHorizontalSpaceAround = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -678,9 +723,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe023: WiredSvgIconData(
+  /// The `align-horizontal-space-between` icon.
+  static const WiredSvgIconData alignHorizontalSpaceBetween = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -703,9 +749,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe024: WiredSvgIconData(
+  /// The `align-start-horizontal` icon.
+  static const WiredSvgIconData alignStartHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -728,9 +775,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe025: WiredSvgIconData(
+  /// The `align-start-vertical` icon.
+  static const WiredSvgIconData alignStartVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -753,34 +801,37 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe026: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M22.000 17.000C21.000 16.625 20.000 17.375 19.000 17.000M22.000 7.000C20.333 6.375 18.667 7.625 17.000 7.000M5.000 17.000C4.000 16.625 3.000 17.375 2.000 17.000M7.000 7.000C5.333 6.375 3.667 7.625 2.000 7.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M7.000 14.000C10.333 14.700 13.667 13.300 17.000 14.000C17.938 14.167 19.167 14.729 19.000 16.000C18.750 16.667 19.250 17.333 19.000 18.000C18.833 18.938 18.271 20.167 17.000 20.000C13.667 19.300 10.333 20.700 7.000 20.000C6.062 19.833 4.833 19.271 5.000 18.000C5.250 17.333 4.750 16.667 5.000 16.000C5.167 15.062 5.729 13.833 7.000 14.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-      WiredSvgPrimitive.path(
-        'M9.000 4.000C11.000 4.700 13.000 3.300 15.000 4.000C15.938 4.167 17.167 4.729 17.000 6.000C16.750 6.667 17.250 7.333 17.000 8.000C16.833 8.938 16.271 10.167 15.000 10.000C13.000 9.300 11.000 10.700 9.000 10.000C8.062 9.833 6.833 9.271 7.000 8.000C7.250 7.333 6.750 6.667 7.000 6.000C7.167 5.062 7.729 3.833 9.000 4.000Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
+  /// The `align-vertical-distribute-center` icon.
+  static const WiredSvgIconData alignVerticalDistributeCenter =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M22.000 17.000C21.000 16.625 20.000 17.375 19.000 17.000M22.000 7.000C20.333 6.375 18.667 7.625 17.000 7.000M5.000 17.000C4.000 16.625 3.000 17.375 2.000 17.000M7.000 7.000C5.333 6.375 3.667 7.625 2.000 7.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M7.000 14.000C10.333 14.700 13.667 13.300 17.000 14.000C17.938 14.167 19.167 14.729 19.000 16.000C18.750 16.667 19.250 17.333 19.000 18.000C18.833 18.938 18.271 20.167 17.000 20.000C13.667 19.300 10.333 20.700 7.000 20.000C6.062 19.833 4.833 19.271 5.000 18.000C5.250 17.333 4.750 16.667 5.000 16.000C5.167 15.062 5.729 13.833 7.000 14.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+          WiredSvgPrimitive.path(
+            'M9.000 4.000C11.000 4.700 13.000 3.300 15.000 4.000C15.938 4.167 17.167 4.729 17.000 6.000C16.750 6.667 17.250 7.333 17.000 8.000C16.833 8.938 16.271 10.167 15.000 10.000C13.000 9.300 11.000 10.700 9.000 10.000C8.062 9.833 6.833 9.271 7.000 8.000C7.250 7.333 6.750 6.667 7.000 6.000C7.167 5.062 7.729 3.833 9.000 4.000Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
 
-  0xe027: WiredSvgIconData(
+  /// The `align-vertical-distribute-end` icon.
+  static const WiredSvgIconData alignVerticalDistributeEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -803,9 +854,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe028: WiredSvgIconData(
+  /// The `align-vertical-distribute-start` icon.
+  static const WiredSvgIconData alignVerticalDistributeStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -828,9 +880,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe029: WiredSvgIconData(
+  /// The `align-vertical-justify-center` icon.
+  static const WiredSvgIconData alignVerticalJustifyCenter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -853,9 +906,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe02a: WiredSvgIconData(
+  /// The `align-vertical-justify-end` icon.
+  static const WiredSvgIconData alignVerticalJustifyEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -878,9 +932,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe02b: WiredSvgIconData(
+  /// The `align-vertical-justify-start` icon.
+  static const WiredSvgIconData alignVerticalJustifyStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -903,9 +958,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe02c: WiredSvgIconData(
+  /// The `align-vertical-space-around` icon.
+  static const WiredSvgIconData alignVerticalSpaceAround = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -922,9 +978,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe02d: WiredSvgIconData(
+  /// The `align-vertical-space-between` icon.
+  static const WiredSvgIconData alignVerticalSpaceBetween = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -947,9 +1004,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe02e: WiredSvgIconData(
+  /// The `ambulance` icon.
+  static const WiredSvgIconData ambulance = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -972,9 +1030,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe02f: WiredSvgIconData(
+  /// The `ampersand` icon.
+  static const WiredSvgIconData ampersand = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -985,9 +1044,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe030: WiredSvgIconData(
+  /// The `ampersands` icon.
+  static const WiredSvgIconData ampersands = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -998,9 +1058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe031: WiredSvgIconData(
+  /// The `amphora` icon.
+  static const WiredSvgIconData amphora = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1023,9 +1084,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe032: WiredSvgIconData(
+  /// The `anchor` icon.
+  static const WiredSvgIconData anchor = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1042,9 +1104,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe033: WiredSvgIconData(
+  /// The `angle` icon.
+  static const WiredSvgIconData angle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1061,9 +1124,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe034: WiredSvgIconData(
+  /// The `antenna` icon.
+  static const WiredSvgIconData antenna = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1074,9 +1138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe035: WiredSvgIconData(
+  /// The `anvil` icon.
+  static const WiredSvgIconData anvil = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1087,9 +1152,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe036: WiredSvgIconData(
+  /// The `aperture` icon.
+  static const WiredSvgIconData aperture = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1106,9 +1172,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe037: WiredSvgIconData(
+  /// The `app-window` icon.
+  static const WiredSvgIconData appWindow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1125,9 +1192,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe038: WiredSvgIconData(
+  /// The `app-window-mac` icon.
+  static const WiredSvgIconData appWindowMac = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1144,9 +1212,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe039: WiredSvgIconData(
+  /// The `apple` icon.
+  static const WiredSvgIconData apple = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1163,9 +1232,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe03a: WiredSvgIconData(
+  /// The `archive` icon.
+  static const WiredSvgIconData archive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1182,9 +1252,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe03b: WiredSvgIconData(
+  /// The `archive-restore` icon.
+  static const WiredSvgIconData archiveRestore = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1201,9 +1272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe03c: WiredSvgIconData(
+  /// The `archive-x` icon.
+  static const WiredSvgIconData archiveX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1220,9 +1292,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe03d: WiredSvgIconData(
+  /// The `armchair` icon.
+  static const WiredSvgIconData armchair = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1239,9 +1312,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe03e: WiredSvgIconData(
+  /// The `arrow-big-down` icon.
+  static const WiredSvgIconData arrowBigDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1252,9 +1326,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe03f: WiredSvgIconData(
+  /// The `arrow-big-down-dash` icon.
+  static const WiredSvgIconData arrowBigDownDash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1265,9 +1340,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe040: WiredSvgIconData(
+  /// The `arrow-big-left` icon.
+  static const WiredSvgIconData arrowBigLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1278,9 +1354,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe041: WiredSvgIconData(
+  /// The `arrow-big-left-dash` icon.
+  static const WiredSvgIconData arrowBigLeftDash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1291,9 +1368,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe042: WiredSvgIconData(
+  /// The `arrow-big-right` icon.
+  static const WiredSvgIconData arrowBigRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1304,9 +1382,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe043: WiredSvgIconData(
+  /// The `arrow-big-right-dash` icon.
+  static const WiredSvgIconData arrowBigRightDash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1317,9 +1396,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe044: WiredSvgIconData(
+  /// The `arrow-big-up` icon.
+  static const WiredSvgIconData arrowBigUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1330,9 +1410,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe045: WiredSvgIconData(
+  /// The `arrow-big-up-dash` icon.
+  static const WiredSvgIconData arrowBigUpDash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1343,9 +1424,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe046: WiredSvgIconData(
+  /// The `arrow-down` icon.
+  static const WiredSvgIconData arrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1356,9 +1438,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe047: WiredSvgIconData(
+  /// The `arrow-down-0-1` icon.
+  static const WiredSvgIconData arrowDown0_1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1381,9 +1464,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe048: WiredSvgIconData(
+  /// The `arrow-down-01` icon.
+  static const WiredSvgIconData arrowDown01 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1406,9 +1490,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe049: WiredSvgIconData(
+  /// The `arrow-down-1-0` icon.
+  static const WiredSvgIconData arrowDown1_0 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1425,9 +1510,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe04a: WiredSvgIconData(
+  /// The `arrow-down-10` icon.
+  static const WiredSvgIconData arrowDown10 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1444,9 +1530,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe04b: WiredSvgIconData(
+  /// The `arrow-down-a-z` icon.
+  static const WiredSvgIconData arrowDownAZ = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1457,9 +1544,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe04c: WiredSvgIconData(
+  /// The `arrow-down-az` icon.
+  static const WiredSvgIconData arrowDownAz = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1470,9 +1558,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe04d: WiredSvgIconData(
+  /// The `arrow-down-circle` icon.
+  static const WiredSvgIconData arrowDownCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1489,9 +1578,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe04e: WiredSvgIconData(
+  /// The `arrow-down-from-line` icon.
+  static const WiredSvgIconData arrowDownFromLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1502,9 +1592,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe04f: WiredSvgIconData(
+  /// The `arrow-down-left` icon.
+  static const WiredSvgIconData arrowDownLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1515,9 +1606,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe050: WiredSvgIconData(
+  /// The `arrow-down-left-from-circle` icon.
+  static const WiredSvgIconData arrowDownLeftFromCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1528,9 +1620,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe051: WiredSvgIconData(
+  /// The `arrow-down-left-from-square` icon.
+  static const WiredSvgIconData arrowDownLeftFromSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1541,9 +1634,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe052: WiredSvgIconData(
+  /// The `arrow-down-left-square` icon.
+  static const WiredSvgIconData arrowDownLeftSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1560,9 +1654,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe053: WiredSvgIconData(
+  /// The `arrow-down-narrow-wide` icon.
+  static const WiredSvgIconData arrowDownNarrowWide = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1573,9 +1668,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe054: WiredSvgIconData(
+  /// The `arrow-down-right` icon.
+  static const WiredSvgIconData arrowDownRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1586,9 +1682,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe055: WiredSvgIconData(
+  /// The `arrow-down-right-from-circle` icon.
+  static const WiredSvgIconData arrowDownRightFromCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1599,9 +1696,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe056: WiredSvgIconData(
+  /// The `arrow-down-right-from-square` icon.
+  static const WiredSvgIconData arrowDownRightFromSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1612,9 +1710,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe057: WiredSvgIconData(
+  /// The `arrow-down-right-square` icon.
+  static const WiredSvgIconData arrowDownRightSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1631,9 +1730,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe058: WiredSvgIconData(
+  /// The `arrow-down-square` icon.
+  static const WiredSvgIconData arrowDownSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1650,9 +1750,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe059: WiredSvgIconData(
+  /// The `arrow-down-to-dot` icon.
+  static const WiredSvgIconData arrowDownToDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1669,9 +1770,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe05a: WiredSvgIconData(
+  /// The `arrow-down-to-line` icon.
+  static const WiredSvgIconData arrowDownToLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1682,9 +1784,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe05b: WiredSvgIconData(
+  /// The `arrow-down-up` icon.
+  static const WiredSvgIconData arrowDownUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1695,9 +1798,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe05c: WiredSvgIconData(
+  /// The `arrow-down-wide-narrow` icon.
+  static const WiredSvgIconData arrowDownWideNarrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1708,9 +1812,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe05d: WiredSvgIconData(
+  /// The `arrow-down-z-a` icon.
+  static const WiredSvgIconData arrowDownZA = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1721,9 +1826,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe05e: WiredSvgIconData(
+  /// The `arrow-down-za` icon.
+  static const WiredSvgIconData arrowDownZa = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1734,9 +1840,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe05f: WiredSvgIconData(
+  /// The `arrow-left` icon.
+  static const WiredSvgIconData arrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1747,9 +1854,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe060: WiredSvgIconData(
+  /// The `arrow-left-circle` icon.
+  static const WiredSvgIconData arrowLeftCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1766,9 +1874,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe061: WiredSvgIconData(
+  /// The `arrow-left-from-line` icon.
+  static const WiredSvgIconData arrowLeftFromLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1779,9 +1888,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe062: WiredSvgIconData(
+  /// The `arrow-left-right` icon.
+  static const WiredSvgIconData arrowLeftRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1792,9 +1902,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe063: WiredSvgIconData(
+  /// The `arrow-left-square` icon.
+  static const WiredSvgIconData arrowLeftSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1811,9 +1922,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe064: WiredSvgIconData(
+  /// The `arrow-left-to-line` icon.
+  static const WiredSvgIconData arrowLeftToLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1824,9 +1936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe065: WiredSvgIconData(
+  /// The `arrow-right` icon.
+  static const WiredSvgIconData arrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1837,9 +1950,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe066: WiredSvgIconData(
+  /// The `arrow-right-circle` icon.
+  static const WiredSvgIconData arrowRightCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1856,9 +1970,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe067: WiredSvgIconData(
+  /// The `arrow-right-from-line` icon.
+  static const WiredSvgIconData arrowRightFromLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1869,9 +1984,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe068: WiredSvgIconData(
+  /// The `arrow-right-left` icon.
+  static const WiredSvgIconData arrowRightLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1882,9 +1998,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe069: WiredSvgIconData(
+  /// The `arrow-right-square` icon.
+  static const WiredSvgIconData arrowRightSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1901,9 +2018,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe06a: WiredSvgIconData(
+  /// The `arrow-right-to-line` icon.
+  static const WiredSvgIconData arrowRightToLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1914,9 +2032,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe06b: WiredSvgIconData(
+  /// The `arrow-up` icon.
+  static const WiredSvgIconData arrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1927,9 +2046,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe06c: WiredSvgIconData(
+  /// The `arrow-up-0-1` icon.
+  static const WiredSvgIconData arrowUp0_1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1952,9 +2072,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe06d: WiredSvgIconData(
+  /// The `arrow-up-01` icon.
+  static const WiredSvgIconData arrowUp01 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1977,9 +2098,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe06e: WiredSvgIconData(
+  /// The `arrow-up-1-0` icon.
+  static const WiredSvgIconData arrowUp1_0 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -1996,9 +2118,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe06f: WiredSvgIconData(
+  /// The `arrow-up-10` icon.
+  static const WiredSvgIconData arrowUp10 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2015,9 +2138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe070: WiredSvgIconData(
+  /// The `arrow-up-a-z` icon.
+  static const WiredSvgIconData arrowUpAZ = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2028,9 +2152,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe071: WiredSvgIconData(
+  /// The `arrow-up-az` icon.
+  static const WiredSvgIconData arrowUpAz = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2041,9 +2166,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe072: WiredSvgIconData(
+  /// The `arrow-up-circle` icon.
+  static const WiredSvgIconData arrowUpCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2060,9 +2186,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe073: WiredSvgIconData(
+  /// The `arrow-up-down` icon.
+  static const WiredSvgIconData arrowUpDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2073,9 +2200,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe074: WiredSvgIconData(
+  /// The `arrow-up-from-dot` icon.
+  static const WiredSvgIconData arrowUpFromDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2092,9 +2220,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe075: WiredSvgIconData(
+  /// The `arrow-up-from-line` icon.
+  static const WiredSvgIconData arrowUpFromLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2105,9 +2234,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe076: WiredSvgIconData(
+  /// The `arrow-up-left` icon.
+  static const WiredSvgIconData arrowUpLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2118,9 +2248,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe077: WiredSvgIconData(
+  /// The `arrow-up-left-from-circle` icon.
+  static const WiredSvgIconData arrowUpLeftFromCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2131,9 +2262,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe078: WiredSvgIconData(
+  /// The `arrow-up-left-from-square` icon.
+  static const WiredSvgIconData arrowUpLeftFromSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2144,9 +2276,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe079: WiredSvgIconData(
+  /// The `arrow-up-left-square` icon.
+  static const WiredSvgIconData arrowUpLeftSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2163,9 +2296,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe07a: WiredSvgIconData(
+  /// The `arrow-up-narrow-wide` icon.
+  static const WiredSvgIconData arrowUpNarrowWide = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2176,9 +2310,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe07b: WiredSvgIconData(
+  /// The `arrow-up-right` icon.
+  static const WiredSvgIconData arrowUpRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2189,9 +2324,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe07c: WiredSvgIconData(
+  /// The `arrow-up-right-from-circle` icon.
+  static const WiredSvgIconData arrowUpRightFromCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2202,9 +2338,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe07d: WiredSvgIconData(
+  /// The `arrow-up-right-from-square` icon.
+  static const WiredSvgIconData arrowUpRightFromSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2215,9 +2352,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe07e: WiredSvgIconData(
+  /// The `arrow-up-right-square` icon.
+  static const WiredSvgIconData arrowUpRightSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2234,9 +2372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe07f: WiredSvgIconData(
+  /// The `arrow-up-square` icon.
+  static const WiredSvgIconData arrowUpSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2253,9 +2392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe080: WiredSvgIconData(
+  /// The `arrow-up-to-line` icon.
+  static const WiredSvgIconData arrowUpToLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2266,9 +2406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe081: WiredSvgIconData(
+  /// The `arrow-up-wide-narrow` icon.
+  static const WiredSvgIconData arrowUpWideNarrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2279,9 +2420,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe082: WiredSvgIconData(
+  /// The `arrow-up-z-a` icon.
+  static const WiredSvgIconData arrowUpZA = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2292,9 +2434,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe083: WiredSvgIconData(
+  /// The `arrow-up-za` icon.
+  static const WiredSvgIconData arrowUpZa = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2305,9 +2448,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe084: WiredSvgIconData(
+  /// The `arrows-up-from-line` icon.
+  static const WiredSvgIconData arrowsUpFromLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2318,9 +2462,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe085: WiredSvgIconData(
+  /// The `asterisk` icon.
+  static const WiredSvgIconData asterisk = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2331,9 +2476,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe086: WiredSvgIconData(
+  /// The `asterisk-square` icon.
+  static const WiredSvgIconData asteriskSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2350,9 +2496,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe087: WiredSvgIconData(
+  /// The `astroid` icon.
+  static const WiredSvgIconData astroid = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2363,9 +2510,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe088: WiredSvgIconData(
+  /// The `at-sign` icon.
+  static const WiredSvgIconData atSign = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2382,9 +2530,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe089: WiredSvgIconData(
+  /// The `atom` icon.
+  static const WiredSvgIconData atom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2407,9 +2556,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe08a: WiredSvgIconData(
+  /// The `audio-lines` icon.
+  static const WiredSvgIconData audioLines = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2420,9 +2570,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe08b: WiredSvgIconData(
+  /// The `audio-lines-off` icon.
+  static const WiredSvgIconData audioLinesOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2433,9 +2584,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe08c: WiredSvgIconData(
+  /// The `audio-lines-x` icon.
+  static const WiredSvgIconData audioLinesX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2446,9 +2598,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe08d: WiredSvgIconData(
+  /// The `audio-waveform` icon.
+  static const WiredSvgIconData audioWaveform = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2459,9 +2612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe08e: WiredSvgIconData(
+  /// The `award` icon.
+  static const WiredSvgIconData award = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2478,9 +2632,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe08f: WiredSvgIconData(
+  /// The `axe` icon.
+  static const WiredSvgIconData axe = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2497,9 +2652,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe090: WiredSvgIconData(
+  /// The `axis-3-d` icon.
+  static const WiredSvgIconData axis3D = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2510,9 +2666,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe091: WiredSvgIconData(
+  /// The `axis-3d` icon.
+  static const WiredSvgIconData axis3d = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2523,9 +2680,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe092: WiredSvgIconData(
+  /// The `baby` icon.
+  static const WiredSvgIconData baby = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2542,9 +2700,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe093: WiredSvgIconData(
+  /// The `backpack` icon.
+  static const WiredSvgIconData backpack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2561,9 +2720,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe094: WiredSvgIconData(
+  /// The `badge` icon.
+  static const WiredSvgIconData badge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2574,9 +2734,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe095: WiredSvgIconData(
+  /// The `badge-alert` icon.
+  static const WiredSvgIconData badgeAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2587,9 +2748,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe096: WiredSvgIconData(
+  /// The `badge-cent` icon.
+  static const WiredSvgIconData badgeCent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2606,9 +2768,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe097: WiredSvgIconData(
+  /// The `badge-check` icon.
+  static const WiredSvgIconData badgeCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2625,9 +2788,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe098: WiredSvgIconData(
+  /// The `badge-dollar-sign` icon.
+  static const WiredSvgIconData badgeDollarSign = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2644,9 +2808,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe099: WiredSvgIconData(
+  /// The `badge-euro` icon.
+  static const WiredSvgIconData badgeEuro = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2663,9 +2828,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe09a: WiredSvgIconData(
+  /// The `badge-help` icon.
+  static const WiredSvgIconData badgeHelp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2682,9 +2848,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe09b: WiredSvgIconData(
+  /// The `badge-indian-rupee` icon.
+  static const WiredSvgIconData badgeIndianRupee = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2701,9 +2868,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe09c: WiredSvgIconData(
+  /// The `badge-info` icon.
+  static const WiredSvgIconData badgeInfo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2714,9 +2882,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe09d: WiredSvgIconData(
+  /// The `badge-japanese-yen` icon.
+  static const WiredSvgIconData badgeJapaneseYen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2733,9 +2902,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe09e: WiredSvgIconData(
+  /// The `badge-minus` icon.
+  static const WiredSvgIconData badgeMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2746,9 +2916,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe09f: WiredSvgIconData(
+  /// The `badge-percent` icon.
+  static const WiredSvgIconData badgePercent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2759,9 +2930,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a0: WiredSvgIconData(
+  /// The `badge-plus` icon.
+  static const WiredSvgIconData badgePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2772,9 +2944,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a1: WiredSvgIconData(
+  /// The `badge-pound-sterling` icon.
+  static const WiredSvgIconData badgePoundSterling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2791,9 +2964,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a2: WiredSvgIconData(
+  /// The `badge-question-mark` icon.
+  static const WiredSvgIconData badgeQuestionMark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2810,9 +2984,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a3: WiredSvgIconData(
+  /// The `badge-russian-ruble` icon.
+  static const WiredSvgIconData badgeRussianRuble = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2829,9 +3004,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a4: WiredSvgIconData(
+  /// The `badge-swiss-franc` icon.
+  static const WiredSvgIconData badgeSwissFranc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2848,9 +3024,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a5: WiredSvgIconData(
+  /// The `badge-turkish-lira` icon.
+  static const WiredSvgIconData badgeTurkishLira = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2867,9 +3044,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a6: WiredSvgIconData(
+  /// The `badge-x` icon.
+  static const WiredSvgIconData badgeX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2880,9 +3058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a7: WiredSvgIconData(
+  /// The `baggage-claim` icon.
+  static const WiredSvgIconData baggageClaim = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2917,9 +3096,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a8: WiredSvgIconData(
+  /// The `balloon` icon.
+  static const WiredSvgIconData balloon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2936,9 +3116,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0a9: WiredSvgIconData(
+  /// The `ban` icon.
+  static const WiredSvgIconData ban = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2955,9 +3136,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0aa: WiredSvgIconData(
+  /// The `banana` icon.
+  static const WiredSvgIconData banana = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2974,9 +3156,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ab: WiredSvgIconData(
+  /// The `bandage` icon.
+  static const WiredSvgIconData bandage = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -2993,9 +3176,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ac: WiredSvgIconData(
+  /// The `banknote` icon.
+  static const WiredSvgIconData banknote = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3018,9 +3202,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ad: WiredSvgIconData(
+  /// The `banknote-arrow-down` icon.
+  static const WiredSvgIconData banknoteArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3037,9 +3222,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ae: WiredSvgIconData(
+  /// The `banknote-arrow-up` icon.
+  static const WiredSvgIconData banknoteArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3056,9 +3242,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0af: WiredSvgIconData(
+  /// The `banknote-check` icon.
+  static const WiredSvgIconData banknoteCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3075,9 +3262,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b0: WiredSvgIconData(
+  /// The `banknote-x` icon.
+  static const WiredSvgIconData banknoteX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3094,9 +3282,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b1: WiredSvgIconData(
+  /// The `bar-chart` icon.
+  static const WiredSvgIconData barChart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3107,9 +3296,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b2: WiredSvgIconData(
+  /// The `bar-chart-2` icon.
+  static const WiredSvgIconData barChart2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3120,9 +3310,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b3: WiredSvgIconData(
+  /// The `barcode` icon.
+  static const WiredSvgIconData barcode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3133,9 +3324,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b4: WiredSvgIconData(
+  /// The `barrel` icon.
+  static const WiredSvgIconData barrel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3152,9 +3344,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b5: WiredSvgIconData(
+  /// The `baseline` icon.
+  static const WiredSvgIconData baseline = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3165,9 +3358,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b6: WiredSvgIconData(
+  /// The `bath` icon.
+  static const WiredSvgIconData bath = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3178,9 +3372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b7: WiredSvgIconData(
+  /// The `battery` icon.
+  static const WiredSvgIconData battery = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3197,9 +3392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b8: WiredSvgIconData(
+  /// The `battery-charging` icon.
+  static const WiredSvgIconData batteryCharging = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3210,9 +3406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0b9: WiredSvgIconData(
+  /// The `battery-full` icon.
+  static const WiredSvgIconData batteryFull = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3229,9 +3426,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ba: WiredSvgIconData(
+  /// The `battery-low` icon.
+  static const WiredSvgIconData batteryLow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3248,9 +3446,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0bb: WiredSvgIconData(
+  /// The `battery-medium` icon.
+  static const WiredSvgIconData batteryMedium = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3267,9 +3466,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0bc: WiredSvgIconData(
+  /// The `battery-plus` icon.
+  static const WiredSvgIconData batteryPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3280,9 +3480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0bd: WiredSvgIconData(
+  /// The `battery-warning` icon.
+  static const WiredSvgIconData batteryWarning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3293,9 +3494,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0be: WiredSvgIconData(
+  /// The `beaker` icon.
+  static const WiredSvgIconData beaker = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3306,9 +3508,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0bf: WiredSvgIconData(
+  /// The `bean` icon.
+  static const WiredSvgIconData bean = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3325,9 +3528,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c0: WiredSvgIconData(
+  /// The `bean-off` icon.
+  static const WiredSvgIconData beanOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3344,9 +3548,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c1: WiredSvgIconData(
+  /// The `bed` icon.
+  static const WiredSvgIconData bed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3357,9 +3562,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c2: WiredSvgIconData(
+  /// The `bed-double` icon.
+  static const WiredSvgIconData bedDouble = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3370,9 +3576,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c3: WiredSvgIconData(
+  /// The `bed-single` icon.
+  static const WiredSvgIconData bedSingle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3383,9 +3590,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c4: WiredSvgIconData(
+  /// The `beef` icon.
+  static const WiredSvgIconData beef = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3408,9 +3616,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c5: WiredSvgIconData(
+  /// The `beef-off` icon.
+  static const WiredSvgIconData beefOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3433,9 +3642,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c6: WiredSvgIconData(
+  /// The `beer` icon.
+  static const WiredSvgIconData beer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3452,9 +3662,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c7: WiredSvgIconData(
+  /// The `beer-off` icon.
+  static const WiredSvgIconData beerOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3471,9 +3682,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c8: WiredSvgIconData(
+  /// The `bell` icon.
+  static const WiredSvgIconData bell = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3484,9 +3696,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0c9: WiredSvgIconData(
+  /// The `bell-check` icon.
+  static const WiredSvgIconData bellCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3497,9 +3710,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ca: WiredSvgIconData(
+  /// The `bell-dot` icon.
+  static const WiredSvgIconData bellDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3516,9 +3730,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0cb: WiredSvgIconData(
+  /// The `bell-electric` icon.
+  static const WiredSvgIconData bellElectric = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3547,9 +3762,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0cc: WiredSvgIconData(
+  /// The `bell-minus` icon.
+  static const WiredSvgIconData bellMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3560,9 +3776,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0cd: WiredSvgIconData(
+  /// The `bell-off` icon.
+  static const WiredSvgIconData bellOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3573,9 +3790,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ce: WiredSvgIconData(
+  /// The `bell-plus` icon.
+  static const WiredSvgIconData bellPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3586,9 +3804,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0cf: WiredSvgIconData(
+  /// The `bell-ring` icon.
+  static const WiredSvgIconData bellRing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3599,9 +3818,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d0: WiredSvgIconData(
+  /// The `between-horizonal-end` icon.
+  static const WiredSvgIconData betweenHorizonalEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3624,9 +3844,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d1: WiredSvgIconData(
+  /// The `between-horizonal-start` icon.
+  static const WiredSvgIconData betweenHorizonalStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3649,9 +3870,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d2: WiredSvgIconData(
+  /// The `between-horizontal-end` icon.
+  static const WiredSvgIconData betweenHorizontalEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3674,9 +3896,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d3: WiredSvgIconData(
+  /// The `between-horizontal-start` icon.
+  static const WiredSvgIconData betweenHorizontalStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3699,9 +3922,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d4: WiredSvgIconData(
+  /// The `between-vertical-end` icon.
+  static const WiredSvgIconData betweenVerticalEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3724,9 +3948,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d5: WiredSvgIconData(
+  /// The `between-vertical-start` icon.
+  static const WiredSvgIconData betweenVerticalStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3749,9 +3974,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d6: WiredSvgIconData(
+  /// The `biceps-flexed` icon.
+  static const WiredSvgIconData bicepsFlexed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3774,9 +4000,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d7: WiredSvgIconData(
+  /// The `bike` icon.
+  static const WiredSvgIconData bike = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3805,9 +4032,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d8: WiredSvgIconData(
+  /// The `binary` icon.
+  static const WiredSvgIconData binary = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3830,9 +4058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0d9: WiredSvgIconData(
+  /// The `binoculars` icon.
+  static const WiredSvgIconData binoculars = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3843,9 +4072,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0da: WiredSvgIconData(
+  /// The `biohazard` icon.
+  static const WiredSvgIconData biohazard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3862,9 +4092,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0db: WiredSvgIconData(
+  /// The `bird` icon.
+  static const WiredSvgIconData bird = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3881,9 +4112,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0dc: WiredSvgIconData(
+  /// The `birdhouse` icon.
+  static const WiredSvgIconData birdhouse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3900,9 +4132,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0dd: WiredSvgIconData(
+  /// The `bitcoin` icon.
+  static const WiredSvgIconData bitcoin = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3913,9 +4146,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0de: WiredSvgIconData(
+  /// The `blend` icon.
+  static const WiredSvgIconData blend = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3932,9 +4166,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0df: WiredSvgIconData(
+  /// The `blender` icon.
+  static const WiredSvgIconData blender = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3945,9 +4180,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e0: WiredSvgIconData(
+  /// The `blinds` icon.
+  static const WiredSvgIconData blinds = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3964,9 +4200,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e1: WiredSvgIconData(
+  /// The `blocks` icon.
+  static const WiredSvgIconData blocks = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3983,9 +4220,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e2: WiredSvgIconData(
+  /// The `bluetooth` icon.
+  static const WiredSvgIconData bluetooth = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -3996,9 +4234,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e3: WiredSvgIconData(
+  /// The `bluetooth-connected` icon.
+  static const WiredSvgIconData bluetoothConnected = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4009,9 +4248,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e4: WiredSvgIconData(
+  /// The `bluetooth-off` icon.
+  static const WiredSvgIconData bluetoothOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4022,9 +4262,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e5: WiredSvgIconData(
+  /// The `bluetooth-searching` icon.
+  static const WiredSvgIconData bluetoothSearching = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4035,9 +4276,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e6: WiredSvgIconData(
+  /// The `bold` icon.
+  static const WiredSvgIconData bold = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4048,9 +4290,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e7: WiredSvgIconData(
+  /// The `bolt` icon.
+  static const WiredSvgIconData bolt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4067,9 +4310,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e8: WiredSvgIconData(
+  /// The `bomb` icon.
+  static const WiredSvgIconData bomb = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4086,9 +4330,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0e9: WiredSvgIconData(
+  /// The `bone` icon.
+  static const WiredSvgIconData bone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4099,9 +4344,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ea: WiredSvgIconData(
+  /// The `bone-fracture` icon.
+  static const WiredSvgIconData boneFracture = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4112,9 +4358,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0eb: WiredSvgIconData(
+  /// The `book` icon.
+  static const WiredSvgIconData book = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4125,9 +4372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ec: WiredSvgIconData(
+  /// The `book-a` icon.
+  static const WiredSvgIconData bookA = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4144,9 +4392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ed: WiredSvgIconData(
+  /// The `book-alert` icon.
+  static const WiredSvgIconData bookAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4157,9 +4406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ee: WiredSvgIconData(
+  /// The `book-audio` icon.
+  static const WiredSvgIconData bookAudio = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4170,9 +4420,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ef: WiredSvgIconData(
+  /// The `book-bookmark` icon.
+  static const WiredSvgIconData bookBookmark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4189,9 +4440,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f0: WiredSvgIconData(
+  /// The `book-check` icon.
+  static const WiredSvgIconData bookCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4208,9 +4460,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f1: WiredSvgIconData(
+  /// The `book-copy` icon.
+  static const WiredSvgIconData bookCopy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4227,9 +4480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f2: WiredSvgIconData(
+  /// The `book-dashed` icon.
+  static const WiredSvgIconData bookDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4240,9 +4494,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f3: WiredSvgIconData(
+  /// The `book-down` icon.
+  static const WiredSvgIconData bookDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4259,9 +4514,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f4: WiredSvgIconData(
+  /// The `book-headphones` icon.
+  static const WiredSvgIconData bookHeadphones = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4290,9 +4546,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f5: WiredSvgIconData(
+  /// The `book-heart` icon.
+  static const WiredSvgIconData bookHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4309,9 +4566,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f6: WiredSvgIconData(
+  /// The `book-image` icon.
+  static const WiredSvgIconData bookImage = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4334,9 +4592,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f7: WiredSvgIconData(
+  /// The `book-key` icon.
+  static const WiredSvgIconData bookKey = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4359,9 +4618,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f8: WiredSvgIconData(
+  /// The `book-lock` icon.
+  static const WiredSvgIconData bookLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4384,9 +4644,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0f9: WiredSvgIconData(
+  /// The `book-minus` icon.
+  static const WiredSvgIconData bookMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4397,9 +4658,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0fa: WiredSvgIconData(
+  /// The `book-open` icon.
+  static const WiredSvgIconData bookOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4410,9 +4672,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0fb: WiredSvgIconData(
+  /// The `book-open-check` icon.
+  static const WiredSvgIconData bookOpenCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4429,9 +4692,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0fc: WiredSvgIconData(
+  /// The `book-open-text` icon.
+  static const WiredSvgIconData bookOpenText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4442,9 +4706,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0fd: WiredSvgIconData(
+  /// The `book-plus` icon.
+  static const WiredSvgIconData bookPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4455,9 +4720,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0fe: WiredSvgIconData(
+  /// The `book-search` icon.
+  static const WiredSvgIconData bookSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4480,9 +4746,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe0ff: WiredSvgIconData(
+  /// The `book-template` icon.
+  static const WiredSvgIconData bookTemplate = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4493,9 +4760,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe100: WiredSvgIconData(
+  /// The `book-text` icon.
+  static const WiredSvgIconData bookText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4506,9 +4774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe101: WiredSvgIconData(
+  /// The `book-type` icon.
+  static const WiredSvgIconData bookType = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4525,9 +4794,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe102: WiredSvgIconData(
+  /// The `book-up` icon.
+  static const WiredSvgIconData bookUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4544,9 +4814,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe103: WiredSvgIconData(
+  /// The `book-up-2` icon.
+  static const WiredSvgIconData bookUp2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4563,9 +4834,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe104: WiredSvgIconData(
+  /// The `book-user` icon.
+  static const WiredSvgIconData bookUser = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4588,9 +4860,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe105: WiredSvgIconData(
+  /// The `book-x` icon.
+  static const WiredSvgIconData bookX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4601,9 +4874,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe106: WiredSvgIconData(
+  /// The `bookmark` icon.
+  static const WiredSvgIconData bookmark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4614,9 +4888,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe107: WiredSvgIconData(
+  /// The `bookmark-check` icon.
+  static const WiredSvgIconData bookmarkCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4633,9 +4908,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe108: WiredSvgIconData(
+  /// The `bookmark-minus` icon.
+  static const WiredSvgIconData bookmarkMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4646,9 +4922,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe109: WiredSvgIconData(
+  /// The `bookmark-off` icon.
+  static const WiredSvgIconData bookmarkOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4659,9 +4936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe10a: WiredSvgIconData(
+  /// The `bookmark-plus` icon.
+  static const WiredSvgIconData bookmarkPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4672,9 +4950,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe10b: WiredSvgIconData(
+  /// The `bookmark-x` icon.
+  static const WiredSvgIconData bookmarkX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4685,9 +4964,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe10c: WiredSvgIconData(
+  /// The `boom-box` icon.
+  static const WiredSvgIconData boomBox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4716,9 +4996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe10d: WiredSvgIconData(
+  /// The `bot` icon.
+  static const WiredSvgIconData bot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4741,9 +5022,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe10e: WiredSvgIconData(
+  /// The `bot-message-square` icon.
+  static const WiredSvgIconData botMessageSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4754,9 +5036,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe10f: WiredSvgIconData(
+  /// The `bot-off` icon.
+  static const WiredSvgIconData botOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4767,9 +5050,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe110: WiredSvgIconData(
+  /// The `bottle-wine` icon.
+  static const WiredSvgIconData bottleWine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4786,9 +5070,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe111: WiredSvgIconData(
+  /// The `bow-arrow` icon.
+  static const WiredSvgIconData bowArrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4799,9 +5084,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe112: WiredSvgIconData(
+  /// The `box` icon.
+  static const WiredSvgIconData box = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4818,9 +5104,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe113: WiredSvgIconData(
+  /// The `box-select` icon.
+  static const WiredSvgIconData boxSelect = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4831,9 +5118,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe114: WiredSvgIconData(
+  /// The `boxes` icon.
+  static const WiredSvgIconData boxes = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4850,9 +5138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe115: WiredSvgIconData(
+  /// The `braces` icon.
+  static const WiredSvgIconData braces = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4863,9 +5152,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe116: WiredSvgIconData(
+  /// The `brackets` icon.
+  static const WiredSvgIconData brackets = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4876,9 +5166,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe117: WiredSvgIconData(
+  /// The `brain` icon.
+  static const WiredSvgIconData brain = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4919,9 +5210,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe118: WiredSvgIconData(
+  /// The `brain-circuit` icon.
+  static const WiredSvgIconData brainCircuit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -4962,9 +5254,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe119: WiredSvgIconData(
+  /// The `brain-cog` icon.
+  static const WiredSvgIconData brainCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5005,9 +5298,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe11a: WiredSvgIconData(
+  /// The `brick-wall` icon.
+  static const WiredSvgIconData brickWall = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5024,9 +5318,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe11b: WiredSvgIconData(
+  /// The `brick-wall-fire` icon.
+  static const WiredSvgIconData brickWallFire = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5043,9 +5338,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe11c: WiredSvgIconData(
+  /// The `brick-wall-shield` icon.
+  static const WiredSvgIconData brickWallShield = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5062,9 +5358,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe11d: WiredSvgIconData(
+  /// The `bridge` icon.
+  static const WiredSvgIconData bridge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5075,9 +5372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe11e: WiredSvgIconData(
+  /// The `briefcase` icon.
+  static const WiredSvgIconData briefcase = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5094,9 +5392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe11f: WiredSvgIconData(
+  /// The `briefcase-business` icon.
+  static const WiredSvgIconData briefcaseBusiness = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5113,9 +5412,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe120: WiredSvgIconData(
+  /// The `briefcase-conveyor-belt` icon.
+  static const WiredSvgIconData briefcaseConveyorBelt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5132,9 +5432,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe121: WiredSvgIconData(
+  /// The `briefcase-medical` icon.
+  static const WiredSvgIconData briefcaseMedical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5151,9 +5452,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe122: WiredSvgIconData(
+  /// The `bring-to-front` icon.
+  static const WiredSvgIconData bringToFront = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5170,9 +5472,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe123: WiredSvgIconData(
+  /// The `broccoli` icon.
+  static const WiredSvgIconData broccoli = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5201,9 +5504,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe124: WiredSvgIconData(
+  /// The `broom` icon.
+  static const WiredSvgIconData broom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5214,9 +5518,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe125: WiredSvgIconData(
+  /// The `broom-sparkles` icon.
+  static const WiredSvgIconData broomSparkles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5227,9 +5532,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe126: WiredSvgIconData(
+  /// The `brush` icon.
+  static const WiredSvgIconData brush = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5246,9 +5552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe127: WiredSvgIconData(
+  /// The `brush-cleaning` icon.
+  static const WiredSvgIconData brushCleaning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5265,9 +5572,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe128: WiredSvgIconData(
+  /// The `bubbles` icon.
+  static const WiredSvgIconData bubbles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5296,9 +5604,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe129: WiredSvgIconData(
+  /// The `bug` icon.
+  static const WiredSvgIconData bug = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5315,9 +5624,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe12a: WiredSvgIconData(
+  /// The `bug-off` icon.
+  static const WiredSvgIconData bugOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5334,9 +5644,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe12b: WiredSvgIconData(
+  /// The `bug-play` icon.
+  static const WiredSvgIconData bugPlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5353,9 +5664,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe12c: WiredSvgIconData(
+  /// The `building` icon.
+  static const WiredSvgIconData building = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5372,9 +5684,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe12d: WiredSvgIconData(
+  /// The `building-2` icon.
+  static const WiredSvgIconData building2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5397,9 +5710,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe12e: WiredSvgIconData(
+  /// The `building-complex` icon.
+  static const WiredSvgIconData buildingComplex = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5422,9 +5736,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe12f: WiredSvgIconData(
+  /// The `building-complex-plus` icon.
+  static const WiredSvgIconData buildingComplexPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5447,9 +5762,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe130: WiredSvgIconData(
+  /// The `bus` icon.
+  static const WiredSvgIconData bus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5478,9 +5794,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe131: WiredSvgIconData(
+  /// The `bus-front` icon.
+  static const WiredSvgIconData busFront = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5503,9 +5820,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe132: WiredSvgIconData(
+  /// The `cable` icon.
+  static const WiredSvgIconData cable = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5528,9 +5846,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe133: WiredSvgIconData(
+  /// The `cable-car` icon.
+  static const WiredSvgIconData cableCar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5553,9 +5872,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe134: WiredSvgIconData(
+  /// The `cake` icon.
+  static const WiredSvgIconData cake = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5572,9 +5892,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe135: WiredSvgIconData(
+  /// The `cake-slice` icon.
+  static const WiredSvgIconData cakeSlice = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5591,9 +5912,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe136: WiredSvgIconData(
+  /// The `calculator` icon.
+  static const WiredSvgIconData calculator = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5610,9 +5932,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe137: WiredSvgIconData(
+  /// The `calendar` icon.
+  static const WiredSvgIconData calendar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5635,9 +5958,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe138: WiredSvgIconData(
+  /// The `calendar-1` icon.
+  static const WiredSvgIconData calendar1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5654,9 +5978,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe139: WiredSvgIconData(
+  /// The `calendar-arrow-down` icon.
+  static const WiredSvgIconData calendarArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5673,9 +5998,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe13a: WiredSvgIconData(
+  /// The `calendar-arrow-up` icon.
+  static const WiredSvgIconData calendarArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5692,9 +6018,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe13b: WiredSvgIconData(
+  /// The `calendar-check` icon.
+  static const WiredSvgIconData calendarCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5717,9 +6044,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe13c: WiredSvgIconData(
+  /// The `calendar-check-2` icon.
+  static const WiredSvgIconData calendarCheck2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5730,9 +6058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe13d: WiredSvgIconData(
+  /// The `calendar-chevrons-right` icon.
+  static const WiredSvgIconData calendarChevronsRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5749,9 +6078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe13e: WiredSvgIconData(
+  /// The `calendar-clock` icon.
+  static const WiredSvgIconData calendarClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5768,9 +6098,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe13f: WiredSvgIconData(
+  /// The `calendar-cog` icon.
+  static const WiredSvgIconData calendarCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5787,9 +6118,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe140: WiredSvgIconData(
+  /// The `calendar-days` icon.
+  static const WiredSvgIconData calendarDays = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5812,9 +6144,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe141: WiredSvgIconData(
+  /// The `calendar-fold` icon.
+  static const WiredSvgIconData calendarFold = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5825,9 +6158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe142: WiredSvgIconData(
+  /// The `calendar-heart` icon.
+  static const WiredSvgIconData calendarHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5844,9 +6178,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe143: WiredSvgIconData(
+  /// The `calendar-minus` icon.
+  static const WiredSvgIconData calendarMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5857,9 +6192,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe144: WiredSvgIconData(
+  /// The `calendar-minus-2` icon.
+  static const WiredSvgIconData calendarMinus2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5882,9 +6218,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe145: WiredSvgIconData(
+  /// The `calendar-off` icon.
+  static const WiredSvgIconData calendarOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5895,9 +6232,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe146: WiredSvgIconData(
+  /// The `calendar-plus` icon.
+  static const WiredSvgIconData calendarPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5908,9 +6246,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe147: WiredSvgIconData(
+  /// The `calendar-plus-2` icon.
+  static const WiredSvgIconData calendarPlus2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5933,9 +6272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe148: WiredSvgIconData(
+  /// The `calendar-range` icon.
+  static const WiredSvgIconData calendarRange = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5952,9 +6292,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe149: WiredSvgIconData(
+  /// The `calendar-search` icon.
+  static const WiredSvgIconData calendarSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5971,9 +6312,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe14a: WiredSvgIconData(
+  /// The `calendar-sync` icon.
+  static const WiredSvgIconData calendarSync = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -5996,9 +6338,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe14b: WiredSvgIconData(
+  /// The `calendar-x` icon.
+  static const WiredSvgIconData calendarX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6021,9 +6364,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe14c: WiredSvgIconData(
+  /// The `calendar-x-2` icon.
+  static const WiredSvgIconData calendarX2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6034,9 +6378,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe14d: WiredSvgIconData(
+  /// The `calendars` icon.
+  static const WiredSvgIconData calendars = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6053,9 +6398,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe14e: WiredSvgIconData(
+  /// The `camera` icon.
+  static const WiredSvgIconData camera = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6072,9 +6418,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe14f: WiredSvgIconData(
+  /// The `camera-off` icon.
+  static const WiredSvgIconData cameraOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6091,9 +6438,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe150: WiredSvgIconData(
+  /// The `can` icon.
+  static const WiredSvgIconData can = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6116,9 +6464,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe151: WiredSvgIconData(
+  /// The `can-soda` icon.
+  static const WiredSvgIconData canSoda = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6129,9 +6478,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe152: WiredSvgIconData(
+  /// The `candy` icon.
+  static const WiredSvgIconData candy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6154,9 +6504,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe153: WiredSvgIconData(
+  /// The `candy-cane` icon.
+  static const WiredSvgIconData candyCane = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6167,9 +6518,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe154: WiredSvgIconData(
+  /// The `candy-off` icon.
+  static const WiredSvgIconData candyOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6186,9 +6538,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe155: WiredSvgIconData(
+  /// The `cannabis` icon.
+  static const WiredSvgIconData cannabis = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6199,9 +6552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe156: WiredSvgIconData(
+  /// The `cannabis-off` icon.
+  static const WiredSvgIconData cannabisOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6212,9 +6566,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe157: WiredSvgIconData(
+  /// The `captions` icon.
+  static const WiredSvgIconData captions = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6231,9 +6586,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe158: WiredSvgIconData(
+  /// The `captions-off` icon.
+  static const WiredSvgIconData captionsOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6244,9 +6600,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe159: WiredSvgIconData(
+  /// The `car` icon.
+  static const WiredSvgIconData car = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6275,9 +6632,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe15a: WiredSvgIconData(
+  /// The `car-battery` icon.
+  static const WiredSvgIconData carBattery = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6294,9 +6652,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe15b: WiredSvgIconData(
+  /// The `car-front` icon.
+  static const WiredSvgIconData carFront = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6319,9 +6678,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe15c: WiredSvgIconData(
+  /// The `car-taxi-front` icon.
+  static const WiredSvgIconData carTaxiFront = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6344,9 +6704,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe15d: WiredSvgIconData(
+  /// The `caravan` icon.
+  static const WiredSvgIconData caravan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6369,9 +6730,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe15e: WiredSvgIconData(
+  /// The `card-sim` icon.
+  static const WiredSvgIconData cardSim = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6388,9 +6750,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe15f: WiredSvgIconData(
+  /// The `carrot` icon.
+  static const WiredSvgIconData carrot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6407,9 +6770,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe160: WiredSvgIconData(
+  /// The `carton` icon.
+  static const WiredSvgIconData carton = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6420,9 +6784,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe161: WiredSvgIconData(
+  /// The `carton-off` icon.
+  static const WiredSvgIconData cartonOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6439,9 +6804,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe162: WiredSvgIconData(
+  /// The `case-lower` icon.
+  static const WiredSvgIconData caseLower = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6464,9 +6830,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe163: WiredSvgIconData(
+  /// The `case-sensitive` icon.
+  static const WiredSvgIconData caseSensitive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6483,9 +6850,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe164: WiredSvgIconData(
+  /// The `case-upper` icon.
+  static const WiredSvgIconData caseUpper = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6496,9 +6864,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe165: WiredSvgIconData(
+  /// The `cassette-tape` icon.
+  static const WiredSvgIconData cassetteTape = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6533,9 +6902,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe166: WiredSvgIconData(
+  /// The `cast` icon.
+  static const WiredSvgIconData cast = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6546,9 +6916,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe167: WiredSvgIconData(
+  /// The `castle` icon.
+  static const WiredSvgIconData castle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6565,9 +6936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe168: WiredSvgIconData(
+  /// The `cat` icon.
+  static const WiredSvgIconData cat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6584,9 +6956,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe169: WiredSvgIconData(
+  /// The `cctv` icon.
+  static const WiredSvgIconData cctv = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6597,9 +6970,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe16a: WiredSvgIconData(
+  /// The `cctv-off` icon.
+  static const WiredSvgIconData cctvOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6616,9 +6990,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe16b: WiredSvgIconData(
+  /// The `chart-area` icon.
+  static const WiredSvgIconData chartArea = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6635,9 +7010,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe16c: WiredSvgIconData(
+  /// The `chart-bar` icon.
+  static const WiredSvgIconData chartBar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6648,9 +7024,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe16d: WiredSvgIconData(
+  /// The `chart-bar-big` icon.
+  static const WiredSvgIconData chartBarBig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6673,9 +7050,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe16e: WiredSvgIconData(
+  /// The `chart-bar-decreasing` icon.
+  static const WiredSvgIconData chartBarDecreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6686,9 +7064,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe16f: WiredSvgIconData(
+  /// The `chart-bar-increasing` icon.
+  static const WiredSvgIconData chartBarIncreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6699,9 +7078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe170: WiredSvgIconData(
+  /// The `chart-bar-stacked` icon.
+  static const WiredSvgIconData chartBarStacked = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6724,9 +7104,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe171: WiredSvgIconData(
+  /// The `chart-candlestick` icon.
+  static const WiredSvgIconData chartCandlestick = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6761,9 +7142,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe172: WiredSvgIconData(
+  /// The `chart-column` icon.
+  static const WiredSvgIconData chartColumn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6774,9 +7156,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe173: WiredSvgIconData(
+  /// The `chart-column-big` icon.
+  static const WiredSvgIconData chartColumnBig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6799,9 +7182,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe174: WiredSvgIconData(
+  /// The `chart-column-decreasing` icon.
+  static const WiredSvgIconData chartColumnDecreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6812,9 +7196,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe175: WiredSvgIconData(
+  /// The `chart-column-increasing` icon.
+  static const WiredSvgIconData chartColumnIncreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6825,9 +7210,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe176: WiredSvgIconData(
+  /// The `chart-column-stacked` icon.
+  static const WiredSvgIconData chartColumnStacked = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6850,9 +7236,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe177: WiredSvgIconData(
+  /// The `chart-gantt` icon.
+  static const WiredSvgIconData chartGantt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6863,9 +7250,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe178: WiredSvgIconData(
+  /// The `chart-line` icon.
+  static const WiredSvgIconData chartLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6882,9 +7270,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe179: WiredSvgIconData(
+  /// The `chart-network` icon.
+  static const WiredSvgIconData chartNetwork = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6913,9 +7302,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe17a: WiredSvgIconData(
+  /// The `chart-no-axes-column` icon.
+  static const WiredSvgIconData chartNoAxesColumn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6926,9 +7316,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe17b: WiredSvgIconData(
+  /// The `chart-no-axes-column-decreasing` icon.
+  static const WiredSvgIconData chartNoAxesColumnDecreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6939,9 +7330,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe17c: WiredSvgIconData(
+  /// The `chart-no-axes-column-increasing` icon.
+  static const WiredSvgIconData chartNoAxesColumnIncreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6952,9 +7344,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe17d: WiredSvgIconData(
+  /// The `chart-no-axes-combined` icon.
+  static const WiredSvgIconData chartNoAxesCombined = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6965,9 +7358,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe17e: WiredSvgIconData(
+  /// The `chart-no-axes-gantt` icon.
+  static const WiredSvgIconData chartNoAxesGantt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6978,9 +7372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe17f: WiredSvgIconData(
+  /// The `chart-pie` icon.
+  static const WiredSvgIconData chartPie = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -6997,9 +7392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe180: WiredSvgIconData(
+  /// The `chart-scatter` icon.
+  static const WiredSvgIconData chartScatter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7045,9 +7441,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe181: WiredSvgIconData(
+  /// The `chart-spline` icon.
+  static const WiredSvgIconData chartSpline = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7064,9 +7461,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe182: WiredSvgIconData(
+  /// The `check` icon.
+  static const WiredSvgIconData check = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7077,9 +7475,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe183: WiredSvgIconData(
+  /// The `check-check` icon.
+  static const WiredSvgIconData checkCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7090,9 +7489,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe184: WiredSvgIconData(
+  /// The `check-circle` icon.
+  static const WiredSvgIconData checkCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7109,9 +7509,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe185: WiredSvgIconData(
+  /// The `check-circle-2` icon.
+  static const WiredSvgIconData checkCircle2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7128,9 +7529,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe186: WiredSvgIconData(
+  /// The `check-line` icon.
+  static const WiredSvgIconData checkLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7141,9 +7543,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe187: WiredSvgIconData(
+  /// The `check-square` icon.
+  static const WiredSvgIconData checkSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7160,9 +7563,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe188: WiredSvgIconData(
+  /// The `check-square-2` icon.
+  static const WiredSvgIconData checkSquare2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7179,9 +7583,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe189: WiredSvgIconData(
+  /// The `chef-hat` icon.
+  static const WiredSvgIconData chefHat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7192,9 +7597,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe18a: WiredSvgIconData(
+  /// The `cherry` icon.
+  static const WiredSvgIconData cherry = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7217,9 +7623,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe18b: WiredSvgIconData(
+  /// The `chess-bishop` icon.
+  static const WiredSvgIconData chessBishop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7230,9 +7637,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe18c: WiredSvgIconData(
+  /// The `chess-king` icon.
+  static const WiredSvgIconData chessKing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7243,9 +7651,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe18d: WiredSvgIconData(
+  /// The `chess-knight` icon.
+  static const WiredSvgIconData chessKnight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7256,9 +7665,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe18e: WiredSvgIconData(
+  /// The `chess-pawn` icon.
+  static const WiredSvgIconData chessPawn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7275,9 +7685,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe18f: WiredSvgIconData(
+  /// The `chess-queen` icon.
+  static const WiredSvgIconData chessQueen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7306,9 +7717,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe190: WiredSvgIconData(
+  /// The `chess-rook` icon.
+  static const WiredSvgIconData chessRook = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7319,9 +7731,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe191: WiredSvgIconData(
+  /// The `chevron-down` icon.
+  static const WiredSvgIconData chevronDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7332,9 +7745,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe192: WiredSvgIconData(
+  /// The `chevron-down-circle` icon.
+  static const WiredSvgIconData chevronDownCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7351,9 +7765,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe193: WiredSvgIconData(
+  /// The `chevron-down-square` icon.
+  static const WiredSvgIconData chevronDownSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7370,9 +7785,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe194: WiredSvgIconData(
+  /// The `chevron-first` icon.
+  static const WiredSvgIconData chevronFirst = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7383,9 +7799,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe195: WiredSvgIconData(
+  /// The `chevron-last` icon.
+  static const WiredSvgIconData chevronLast = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7396,9 +7813,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe196: WiredSvgIconData(
+  /// The `chevron-left` icon.
+  static const WiredSvgIconData chevronLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7409,9 +7827,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe197: WiredSvgIconData(
+  /// The `chevron-left-circle` icon.
+  static const WiredSvgIconData chevronLeftCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7428,9 +7847,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe198: WiredSvgIconData(
+  /// The `chevron-left-square` icon.
+  static const WiredSvgIconData chevronLeftSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7447,9 +7867,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe199: WiredSvgIconData(
+  /// The `chevron-right` icon.
+  static const WiredSvgIconData chevronRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7460,9 +7881,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe19a: WiredSvgIconData(
+  /// The `chevron-right-circle` icon.
+  static const WiredSvgIconData chevronRightCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7479,9 +7901,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe19b: WiredSvgIconData(
+  /// The `chevron-right-square` icon.
+  static const WiredSvgIconData chevronRightSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7498,9 +7921,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe19c: WiredSvgIconData(
+  /// The `chevron-up` icon.
+  static const WiredSvgIconData chevronUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7511,9 +7935,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe19d: WiredSvgIconData(
+  /// The `chevron-up-circle` icon.
+  static const WiredSvgIconData chevronUpCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7530,9 +7955,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe19e: WiredSvgIconData(
+  /// The `chevron-up-square` icon.
+  static const WiredSvgIconData chevronUpSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7549,9 +7975,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe19f: WiredSvgIconData(
+  /// The `chevrons-down` icon.
+  static const WiredSvgIconData chevronsDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7562,9 +7989,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a0: WiredSvgIconData(
+  /// The `chevrons-down-up` icon.
+  static const WiredSvgIconData chevronsDownUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7575,9 +8003,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a1: WiredSvgIconData(
+  /// The `chevrons-left` icon.
+  static const WiredSvgIconData chevronsLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7588,9 +8017,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a2: WiredSvgIconData(
+  /// The `chevrons-left-right` icon.
+  static const WiredSvgIconData chevronsLeftRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7601,9 +8031,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a3: WiredSvgIconData(
+  /// The `chevrons-left-right-ellipsis` icon.
+  static const WiredSvgIconData chevronsLeftRightEllipsis = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7614,9 +8045,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a4: WiredSvgIconData(
+  /// The `chevrons-right` icon.
+  static const WiredSvgIconData chevronsRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7627,9 +8059,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a5: WiredSvgIconData(
+  /// The `chevrons-right-left` icon.
+  static const WiredSvgIconData chevronsRightLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7640,9 +8073,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a6: WiredSvgIconData(
+  /// The `chevrons-up` icon.
+  static const WiredSvgIconData chevronsUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7653,9 +8087,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a7: WiredSvgIconData(
+  /// The `chevrons-up-down` icon.
+  static const WiredSvgIconData chevronsUpDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7666,9 +8101,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a8: WiredSvgIconData(
+  /// The `church` icon.
+  static const WiredSvgIconData church = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7691,9 +8127,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1a9: WiredSvgIconData(
+  /// The `cigarette` icon.
+  static const WiredSvgIconData cigarette = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7704,9 +8141,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1aa: WiredSvgIconData(
+  /// The `cigarette-off` icon.
+  static const WiredSvgIconData cigaretteOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7717,9 +8155,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ab: WiredSvgIconData(
+  /// The `circle` icon.
+  static const WiredSvgIconData circle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7730,9 +8169,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ac: WiredSvgIconData(
+  /// The `circle-alert` icon.
+  static const WiredSvgIconData circleAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7749,9 +8189,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ad: WiredSvgIconData(
+  /// The `circle-arrow-down` icon.
+  static const WiredSvgIconData circleArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7768,9 +8209,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ae: WiredSvgIconData(
+  /// The `circle-arrow-left` icon.
+  static const WiredSvgIconData circleArrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7787,9 +8229,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1af: WiredSvgIconData(
+  /// The `circle-arrow-out-down-left` icon.
+  static const WiredSvgIconData circleArrowOutDownLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7800,9 +8243,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b0: WiredSvgIconData(
+  /// The `circle-arrow-out-down-right` icon.
+  static const WiredSvgIconData circleArrowOutDownRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7813,9 +8257,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b1: WiredSvgIconData(
+  /// The `circle-arrow-out-up-left` icon.
+  static const WiredSvgIconData circleArrowOutUpLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7826,9 +8271,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b2: WiredSvgIconData(
+  /// The `circle-arrow-out-up-right` icon.
+  static const WiredSvgIconData circleArrowOutUpRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7839,9 +8285,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b3: WiredSvgIconData(
+  /// The `circle-arrow-right` icon.
+  static const WiredSvgIconData circleArrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7858,9 +8305,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b4: WiredSvgIconData(
+  /// The `circle-arrow-up` icon.
+  static const WiredSvgIconData circleArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7877,9 +8325,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b5: WiredSvgIconData(
+  /// The `circle-check` icon.
+  static const WiredSvgIconData circleCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7896,9 +8345,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b6: WiredSvgIconData(
+  /// The `circle-check-big` icon.
+  static const WiredSvgIconData circleCheckBig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7915,9 +8365,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b7: WiredSvgIconData(
+  /// The `circle-chevron-down` icon.
+  static const WiredSvgIconData circleChevronDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7934,9 +8385,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b8: WiredSvgIconData(
+  /// The `circle-chevron-left` icon.
+  static const WiredSvgIconData circleChevronLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7953,9 +8405,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1b9: WiredSvgIconData(
+  /// The `circle-chevron-right` icon.
+  static const WiredSvgIconData circleChevronRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7972,9 +8425,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ba: WiredSvgIconData(
+  /// The `circle-chevron-up` icon.
+  static const WiredSvgIconData circleChevronUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -7991,9 +8445,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1bb: WiredSvgIconData(
+  /// The `circle-dashed` icon.
+  static const WiredSvgIconData circleDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8004,9 +8459,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1bc: WiredSvgIconData(
+  /// The `circle-dashed-check` icon.
+  static const WiredSvgIconData circleDashedCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8017,9 +8473,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1bd: WiredSvgIconData(
+  /// The `circle-divide` icon.
+  static const WiredSvgIconData circleDivide = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8036,9 +8493,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1be: WiredSvgIconData(
+  /// The `circle-dollar-sign` icon.
+  static const WiredSvgIconData circleDollarSign = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8055,9 +8513,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1bf: WiredSvgIconData(
+  /// The `circle-dot` icon.
+  static const WiredSvgIconData circleDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8074,9 +8533,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c0: WiredSvgIconData(
+  /// The `circle-dot-dashed` icon.
+  static const WiredSvgIconData circleDotDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8093,9 +8553,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c1: WiredSvgIconData(
+  /// The `circle-ellipsis` icon.
+  static const WiredSvgIconData circleEllipsis = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8112,9 +8573,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c2: WiredSvgIconData(
+  /// The `circle-equal` icon.
+  static const WiredSvgIconData circleEqual = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8131,9 +8593,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c3: WiredSvgIconData(
+  /// The `circle-euro` icon.
+  static const WiredSvgIconData circleEuro = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8150,9 +8613,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c4: WiredSvgIconData(
+  /// The `circle-fading-arrow-up` icon.
+  static const WiredSvgIconData circleFadingArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8163,9 +8627,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c5: WiredSvgIconData(
+  /// The `circle-fading-plus` icon.
+  static const WiredSvgIconData circleFadingPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8176,9 +8641,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c6: WiredSvgIconData(
+  /// The `circle-gauge` icon.
+  static const WiredSvgIconData circleGauge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8201,9 +8667,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c7: WiredSvgIconData(
+  /// The `circle-help` icon.
+  static const WiredSvgIconData circleHelp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8220,9 +8687,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c8: WiredSvgIconData(
+  /// The `circle-minus` icon.
+  static const WiredSvgIconData circleMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8239,9 +8707,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1c9: WiredSvgIconData(
+  /// The `circle-off` icon.
+  static const WiredSvgIconData circleOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8252,9 +8721,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ca: WiredSvgIconData(
+  /// The `circle-parking` icon.
+  static const WiredSvgIconData circleParking = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8271,9 +8741,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1cb: WiredSvgIconData(
+  /// The `circle-parking-off` icon.
+  static const WiredSvgIconData circleParkingOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8290,9 +8761,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1cc: WiredSvgIconData(
+  /// The `circle-pause` icon.
+  static const WiredSvgIconData circlePause = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8309,9 +8781,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1cd: WiredSvgIconData(
+  /// The `circle-percent` icon.
+  static const WiredSvgIconData circlePercent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8328,9 +8801,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ce: WiredSvgIconData(
+  /// The `circle-pile` icon.
+  static const WiredSvgIconData circlePile = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8371,9 +8845,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1cf: WiredSvgIconData(
+  /// The `circle-play` icon.
+  static const WiredSvgIconData circlePlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8390,9 +8865,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d0: WiredSvgIconData(
+  /// The `circle-plus` icon.
+  static const WiredSvgIconData circlePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8409,9 +8885,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d1: WiredSvgIconData(
+  /// The `circle-pound-sterling` icon.
+  static const WiredSvgIconData circlePoundSterling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8428,9 +8905,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d2: WiredSvgIconData(
+  /// The `circle-power` icon.
+  static const WiredSvgIconData circlePower = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8447,9 +8925,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d3: WiredSvgIconData(
+  /// The `circle-question-mark` icon.
+  static const WiredSvgIconData circleQuestionMark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8466,9 +8945,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d4: WiredSvgIconData(
+  /// The `circle-slash` icon.
+  static const WiredSvgIconData circleSlash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8485,9 +8965,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d5: WiredSvgIconData(
+  /// The `circle-slash-2` icon.
+  static const WiredSvgIconData circleSlash2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8504,9 +8985,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d6: WiredSvgIconData(
+  /// The `circle-slashed` icon.
+  static const WiredSvgIconData circleSlashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8523,9 +9005,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d7: WiredSvgIconData(
+  /// The `circle-small` icon.
+  static const WiredSvgIconData circleSmall = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8536,9 +9019,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d8: WiredSvgIconData(
+  /// The `circle-star` icon.
+  static const WiredSvgIconData circleStar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8555,9 +9039,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1d9: WiredSvgIconData(
+  /// The `circle-stop` icon.
+  static const WiredSvgIconData circleStop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8574,9 +9059,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1da: WiredSvgIconData(
+  /// The `circle-user` icon.
+  static const WiredSvgIconData circleUser = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8599,9 +9085,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1db: WiredSvgIconData(
+  /// The `circle-user-round` icon.
+  static const WiredSvgIconData circleUserRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8624,9 +9111,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1dc: WiredSvgIconData(
+  /// The `circle-x` icon.
+  static const WiredSvgIconData circleX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8643,9 +9131,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1dd: WiredSvgIconData(
+  /// The `circuit-board` icon.
+  static const WiredSvgIconData circuitBoard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8680,9 +9169,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1de: WiredSvgIconData(
+  /// The `citrus` icon.
+  static const WiredSvgIconData citrus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8705,9 +9195,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1df: WiredSvgIconData(
+  /// The `clapperboard` icon.
+  static const WiredSvgIconData clapperboard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8718,9 +9209,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e0: WiredSvgIconData(
+  /// The `clef-alto` icon.
+  static const WiredSvgIconData clefAlto = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8731,9 +9223,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e1: WiredSvgIconData(
+  /// The `clef-bass` icon.
+  static const WiredSvgIconData clefBass = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8750,9 +9243,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e2: WiredSvgIconData(
+  /// The `clef-treble` icon.
+  static const WiredSvgIconData clefTreble = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8763,9 +9257,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e3: WiredSvgIconData(
+  /// The `clipboard` icon.
+  static const WiredSvgIconData clipboard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8782,9 +9277,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e4: WiredSvgIconData(
+  /// The `clipboard-check` icon.
+  static const WiredSvgIconData clipboardCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8807,9 +9303,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e5: WiredSvgIconData(
+  /// The `clipboard-clock` icon.
+  static const WiredSvgIconData clipboardClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8832,9 +9329,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e6: WiredSvgIconData(
+  /// The `clipboard-copy` icon.
+  static const WiredSvgIconData clipboardCopy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8857,9 +9355,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e7: WiredSvgIconData(
+  /// The `clipboard-edit` icon.
+  static const WiredSvgIconData clipboardEdit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8876,9 +9375,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e8: WiredSvgIconData(
+  /// The `clipboard-list` icon.
+  static const WiredSvgIconData clipboardList = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8895,9 +9395,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1e9: WiredSvgIconData(
+  /// The `clipboard-minus` icon.
+  static const WiredSvgIconData clipboardMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8914,9 +9415,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ea: WiredSvgIconData(
+  /// The `clipboard-paste` icon.
+  static const WiredSvgIconData clipboardPaste = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8939,9 +9441,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1eb: WiredSvgIconData(
+  /// The `clipboard-pen` icon.
+  static const WiredSvgIconData clipboardPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8958,9 +9461,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ec: WiredSvgIconData(
+  /// The `clipboard-pen-line` icon.
+  static const WiredSvgIconData clipboardPenLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -8983,9 +9487,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ed: WiredSvgIconData(
+  /// The `clipboard-plus` icon.
+  static const WiredSvgIconData clipboardPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9002,9 +9507,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ee: WiredSvgIconData(
+  /// The `clipboard-signature` icon.
+  static const WiredSvgIconData clipboardSignature = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9027,9 +9533,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ef: WiredSvgIconData(
+  /// The `clipboard-type` icon.
+  static const WiredSvgIconData clipboardType = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9052,9 +9559,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f0: WiredSvgIconData(
+  /// The `clipboard-x` icon.
+  static const WiredSvgIconData clipboardX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9071,9 +9579,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f1: WiredSvgIconData(
+  /// The `clock` icon.
+  static const WiredSvgIconData clock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9090,9 +9599,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f2: WiredSvgIconData(
+  /// The `clock-1` icon.
+  static const WiredSvgIconData clock1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9109,9 +9619,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f3: WiredSvgIconData(
+  /// The `clock-10` icon.
+  static const WiredSvgIconData clock10 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9128,9 +9639,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f4: WiredSvgIconData(
+  /// The `clock-11` icon.
+  static const WiredSvgIconData clock11 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9147,9 +9659,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f5: WiredSvgIconData(
+  /// The `clock-12` icon.
+  static const WiredSvgIconData clock12 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9166,9 +9679,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f6: WiredSvgIconData(
+  /// The `clock-2` icon.
+  static const WiredSvgIconData clock2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9185,9 +9699,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f7: WiredSvgIconData(
+  /// The `clock-3` icon.
+  static const WiredSvgIconData clock3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9204,9 +9719,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f8: WiredSvgIconData(
+  /// The `clock-4` icon.
+  static const WiredSvgIconData clock4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9223,9 +9739,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1f9: WiredSvgIconData(
+  /// The `clock-5` icon.
+  static const WiredSvgIconData clock5 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9242,9 +9759,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1fa: WiredSvgIconData(
+  /// The `clock-6` icon.
+  static const WiredSvgIconData clock6 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9261,9 +9779,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1fb: WiredSvgIconData(
+  /// The `clock-7` icon.
+  static const WiredSvgIconData clock7 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9280,9 +9799,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1fc: WiredSvgIconData(
+  /// The `clock-8` icon.
+  static const WiredSvgIconData clock8 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9299,9 +9819,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1fd: WiredSvgIconData(
+  /// The `clock-9` icon.
+  static const WiredSvgIconData clock9 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9318,9 +9839,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1fe: WiredSvgIconData(
+  /// The `clock-alert` icon.
+  static const WiredSvgIconData clockAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9337,9 +9859,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe1ff: WiredSvgIconData(
+  /// The `clock-arrow-down` icon.
+  static const WiredSvgIconData clockArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9362,9 +9885,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe200: WiredSvgIconData(
+  /// The `clock-arrow-left` icon.
+  static const WiredSvgIconData clockArrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9387,9 +9911,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe201: WiredSvgIconData(
+  /// The `clock-arrow-right` icon.
+  static const WiredSvgIconData clockArrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9412,9 +9937,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe202: WiredSvgIconData(
+  /// The `clock-arrow-up` icon.
+  static const WiredSvgIconData clockArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9437,9 +9963,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe203: WiredSvgIconData(
+  /// The `clock-check` icon.
+  static const WiredSvgIconData clockCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9456,9 +9983,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe204: WiredSvgIconData(
+  /// The `clock-fading` icon.
+  static const WiredSvgIconData clockFading = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9469,9 +9997,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe205: WiredSvgIconData(
+  /// The `clock-plus` icon.
+  static const WiredSvgIconData clockPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9488,9 +10017,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe206: WiredSvgIconData(
+  /// The `closed-caption` icon.
+  static const WiredSvgIconData closedCaption = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9507,9 +10037,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe207: WiredSvgIconData(
+  /// The `cloud` icon.
+  static const WiredSvgIconData cloud = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9520,9 +10051,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe208: WiredSvgIconData(
+  /// The `cloud-alert` icon.
+  static const WiredSvgIconData cloudAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9533,9 +10065,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe209: WiredSvgIconData(
+  /// The `cloud-backup` icon.
+  static const WiredSvgIconData cloudBackup = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9558,9 +10091,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe20a: WiredSvgIconData(
+  /// The `cloud-check` icon.
+  static const WiredSvgIconData cloudCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9577,9 +10111,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe20b: WiredSvgIconData(
+  /// The `cloud-cog` icon.
+  static const WiredSvgIconData cloudCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9602,9 +10137,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe20c: WiredSvgIconData(
+  /// The `cloud-download` icon.
+  static const WiredSvgIconData cloudDownload = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9621,9 +10157,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe20d: WiredSvgIconData(
+  /// The `cloud-drizzle` icon.
+  static const WiredSvgIconData cloudDrizzle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9634,9 +10171,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe20e: WiredSvgIconData(
+  /// The `cloud-fog` icon.
+  static const WiredSvgIconData cloudFog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9647,9 +10185,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe20f: WiredSvgIconData(
+  /// The `cloud-hail` icon.
+  static const WiredSvgIconData cloudHail = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9660,9 +10199,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe210: WiredSvgIconData(
+  /// The `cloud-lightning` icon.
+  static const WiredSvgIconData cloudLightning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9679,9 +10219,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe211: WiredSvgIconData(
+  /// The `cloud-moon` icon.
+  static const WiredSvgIconData cloudMoon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9692,9 +10233,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe212: WiredSvgIconData(
+  /// The `cloud-moon-rain` icon.
+  static const WiredSvgIconData cloudMoonRain = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9705,9 +10247,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe213: WiredSvgIconData(
+  /// The `cloud-off` icon.
+  static const WiredSvgIconData cloudOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9718,9 +10261,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe214: WiredSvgIconData(
+  /// The `cloud-rain` icon.
+  static const WiredSvgIconData cloudRain = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9731,9 +10275,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe215: WiredSvgIconData(
+  /// The `cloud-rain-wind` icon.
+  static const WiredSvgIconData cloudRainWind = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9744,9 +10289,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe216: WiredSvgIconData(
+  /// The `cloud-snow` icon.
+  static const WiredSvgIconData cloudSnow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9757,9 +10303,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe217: WiredSvgIconData(
+  /// The `cloud-sun` icon.
+  static const WiredSvgIconData cloudSun = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9770,9 +10317,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe218: WiredSvgIconData(
+  /// The `cloud-sun-rain` icon.
+  static const WiredSvgIconData cloudSunRain = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9783,9 +10331,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe219: WiredSvgIconData(
+  /// The `cloud-sync` icon.
+  static const WiredSvgIconData cloudSync = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9814,9 +10363,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe21a: WiredSvgIconData(
+  /// The `cloud-upload` icon.
+  static const WiredSvgIconData cloudUpload = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9833,9 +10383,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe21b: WiredSvgIconData(
+  /// The `cloudy` icon.
+  static const WiredSvgIconData cloudy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9852,9 +10403,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe21c: WiredSvgIconData(
+  /// The `clover` icon.
+  static const WiredSvgIconData clover = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9865,9 +10417,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe21d: WiredSvgIconData(
+  /// The `club` icon.
+  static const WiredSvgIconData club = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9878,9 +10431,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe21e: WiredSvgIconData(
+  /// The `code` icon.
+  static const WiredSvgIconData code = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9891,9 +10445,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe21f: WiredSvgIconData(
+  /// The `code-2` icon.
+  static const WiredSvgIconData code2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9904,9 +10459,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe220: WiredSvgIconData(
+  /// The `code-square` icon.
+  static const WiredSvgIconData codeSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9923,9 +10479,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe221: WiredSvgIconData(
+  /// The `code-xml` icon.
+  static const WiredSvgIconData codeXml = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9936,9 +10493,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe222: WiredSvgIconData(
+  /// The `coffee` icon.
+  static const WiredSvgIconData coffee = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9949,9 +10507,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe223: WiredSvgIconData(
+  /// The `cog` icon.
+  static const WiredSvgIconData cog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9974,9 +10533,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe224: WiredSvgIconData(
+  /// The `coins` icon.
+  static const WiredSvgIconData coins = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -9999,9 +10559,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe225: WiredSvgIconData(
+  /// The `columns` icon.
+  static const WiredSvgIconData columns = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10018,9 +10579,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe226: WiredSvgIconData(
+  /// The `columns-2` icon.
+  static const WiredSvgIconData columns2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10037,9 +10599,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe227: WiredSvgIconData(
+  /// The `columns-3` icon.
+  static const WiredSvgIconData columns3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10056,9 +10619,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe228: WiredSvgIconData(
+  /// The `columns-3-cog` icon.
+  static const WiredSvgIconData columns3Cog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10075,9 +10639,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe229: WiredSvgIconData(
+  /// The `columns-4` icon.
+  static const WiredSvgIconData columns4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10094,9 +10659,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe22a: WiredSvgIconData(
+  /// The `columns-settings` icon.
+  static const WiredSvgIconData columnsSettings = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10113,9 +10679,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe22b: WiredSvgIconData(
+  /// The `combine` icon.
+  static const WiredSvgIconData combine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10138,9 +10705,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe22c: WiredSvgIconData(
+  /// The `command` icon.
+  static const WiredSvgIconData command = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10151,9 +10719,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe22d: WiredSvgIconData(
+  /// The `compass` icon.
+  static const WiredSvgIconData compass = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10170,9 +10739,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe22e: WiredSvgIconData(
+  /// The `component` icon.
+  static const WiredSvgIconData component = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10183,9 +10753,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe22f: WiredSvgIconData(
+  /// The `computer` icon.
+  static const WiredSvgIconData computer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10208,9 +10779,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe230: WiredSvgIconData(
+  /// The `concierge-bell` icon.
+  static const WiredSvgIconData conciergeBell = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10221,9 +10793,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe231: WiredSvgIconData(
+  /// The `cone` icon.
+  static const WiredSvgIconData cone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10240,9 +10813,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe232: WiredSvgIconData(
+  /// The `construction` icon.
+  static const WiredSvgIconData construction = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10259,9 +10833,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe233: WiredSvgIconData(
+  /// The `contact` icon.
+  static const WiredSvgIconData contact = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10284,9 +10859,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe234: WiredSvgIconData(
+  /// The `contact-2` icon.
+  static const WiredSvgIconData contact2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10309,9 +10885,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe235: WiredSvgIconData(
+  /// The `contact-round` icon.
+  static const WiredSvgIconData contactRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10334,9 +10911,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe236: WiredSvgIconData(
+  /// The `container` icon.
+  static const WiredSvgIconData container = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10353,9 +10931,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe237: WiredSvgIconData(
+  /// The `contrast` icon.
+  static const WiredSvgIconData contrast = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10372,9 +10951,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe238: WiredSvgIconData(
+  /// The `cookie` icon.
+  static const WiredSvgIconData cookie = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10385,9 +10965,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe239: WiredSvgIconData(
+  /// The `cooking-pot` icon.
+  static const WiredSvgIconData cookingPot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10398,9 +10979,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe23a: WiredSvgIconData(
+  /// The `copy` icon.
+  static const WiredSvgIconData copy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10417,9 +10999,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe23b: WiredSvgIconData(
+  /// The `copy-check` icon.
+  static const WiredSvgIconData copyCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10442,9 +11025,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe23c: WiredSvgIconData(
+  /// The `copy-minus` icon.
+  static const WiredSvgIconData copyMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10467,9 +11051,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe23d: WiredSvgIconData(
+  /// The `copy-plus` icon.
+  static const WiredSvgIconData copyPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10492,9 +11077,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe23e: WiredSvgIconData(
+  /// The `copy-slash` icon.
+  static const WiredSvgIconData copySlash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10517,9 +11103,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe23f: WiredSvgIconData(
+  /// The `copy-x` icon.
+  static const WiredSvgIconData copyX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10542,9 +11129,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe240: WiredSvgIconData(
+  /// The `copyleft` icon.
+  static const WiredSvgIconData copyleft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10561,9 +11149,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe241: WiredSvgIconData(
+  /// The `copyright` icon.
+  static const WiredSvgIconData copyright = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10580,9 +11169,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe242: WiredSvgIconData(
+  /// The `corner-down-left` icon.
+  static const WiredSvgIconData cornerDownLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10599,9 +11189,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe243: WiredSvgIconData(
+  /// The `corner-down-right` icon.
+  static const WiredSvgIconData cornerDownRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10618,9 +11209,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe244: WiredSvgIconData(
+  /// The `corner-left-down` icon.
+  static const WiredSvgIconData cornerLeftDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10637,9 +11229,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe245: WiredSvgIconData(
+  /// The `corner-left-up` icon.
+  static const WiredSvgIconData cornerLeftUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10656,9 +11249,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe246: WiredSvgIconData(
+  /// The `corner-right-down` icon.
+  static const WiredSvgIconData cornerRightDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10675,9 +11269,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe247: WiredSvgIconData(
+  /// The `corner-right-up` icon.
+  static const WiredSvgIconData cornerRightUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10694,9 +11289,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe248: WiredSvgIconData(
+  /// The `corner-up-left` icon.
+  static const WiredSvgIconData cornerUpLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10713,9 +11309,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe249: WiredSvgIconData(
+  /// The `corner-up-right` icon.
+  static const WiredSvgIconData cornerUpRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10732,9 +11329,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe24a: WiredSvgIconData(
+  /// The `cpu` icon.
+  static const WiredSvgIconData cpu = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10757,9 +11355,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe24b: WiredSvgIconData(
+  /// The `creative-commons` icon.
+  static const WiredSvgIconData creativeCommons = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10776,9 +11375,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe24c: WiredSvgIconData(
+  /// The `credit-card` icon.
+  static const WiredSvgIconData creditCard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10795,9 +11395,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe24d: WiredSvgIconData(
+  /// The `credit-card-check` icon.
+  static const WiredSvgIconData creditCardCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10808,9 +11409,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe24e: WiredSvgIconData(
+  /// The `credit-card-minus` icon.
+  static const WiredSvgIconData creditCardMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10821,9 +11423,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe24f: WiredSvgIconData(
+  /// The `credit-card-plus` icon.
+  static const WiredSvgIconData creditCardPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10834,9 +11437,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe250: WiredSvgIconData(
+  /// The `credit-card-reader` icon.
+  static const WiredSvgIconData creditCardReader = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10853,9 +11457,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe251: WiredSvgIconData(
+  /// The `credit-card-x` icon.
+  static const WiredSvgIconData creditCardX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10866,9 +11471,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe252: WiredSvgIconData(
+  /// The `croissant` icon.
+  static const WiredSvgIconData croissant = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10891,9 +11497,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe253: WiredSvgIconData(
+  /// The `crop` icon.
+  static const WiredSvgIconData crop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10910,9 +11517,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe254: WiredSvgIconData(
+  /// The `cross` icon.
+  static const WiredSvgIconData cross = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10923,9 +11531,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe255: WiredSvgIconData(
+  /// The `crosshair` icon.
+  static const WiredSvgIconData crosshair = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10942,9 +11551,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe256: WiredSvgIconData(
+  /// The `crown` icon.
+  static const WiredSvgIconData crown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10955,9 +11565,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe257: WiredSvgIconData(
+  /// The `cuboid` icon.
+  static const WiredSvgIconData cuboid = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10974,9 +11585,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe258: WiredSvgIconData(
+  /// The `cup-soda` icon.
+  static const WiredSvgIconData cupSoda = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -10993,9 +11605,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe259: WiredSvgIconData(
+  /// The `curly-braces` icon.
+  static const WiredSvgIconData curlyBraces = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11006,9 +11619,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe25a: WiredSvgIconData(
+  /// The `currency` icon.
+  static const WiredSvgIconData currency = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11025,9 +11639,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe25b: WiredSvgIconData(
+  /// The `cylinder` icon.
+  static const WiredSvgIconData cylinder = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11044,9 +11659,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe25c: WiredSvgIconData(
+  /// The `dam` icon.
+  static const WiredSvgIconData dam = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11063,9 +11679,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe25d: WiredSvgIconData(
+  /// The `database` icon.
+  static const WiredSvgIconData database = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11088,9 +11705,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe25e: WiredSvgIconData(
+  /// The `database-arrow-down` icon.
+  static const WiredSvgIconData databaseArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11113,9 +11731,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe25f: WiredSvgIconData(
+  /// The `database-arrow-up` icon.
+  static const WiredSvgIconData databaseArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11138,9 +11757,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe260: WiredSvgIconData(
+  /// The `database-backup` icon.
+  static const WiredSvgIconData databaseBackup = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11169,9 +11789,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe261: WiredSvgIconData(
+  /// The `database-check` icon.
+  static const WiredSvgIconData databaseCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11194,9 +11815,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe262: WiredSvgIconData(
+  /// The `database-minus` icon.
+  static const WiredSvgIconData databaseMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11219,9 +11841,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe263: WiredSvgIconData(
+  /// The `database-plus` icon.
+  static const WiredSvgIconData databasePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11244,9 +11867,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe264: WiredSvgIconData(
+  /// The `database-search` icon.
+  static const WiredSvgIconData databaseSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11275,9 +11899,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe265: WiredSvgIconData(
+  /// The `database-x` icon.
+  static const WiredSvgIconData databaseX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11300,9 +11925,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe266: WiredSvgIconData(
+  /// The `database-zap` icon.
+  static const WiredSvgIconData databaseZap = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11325,9 +11951,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe267: WiredSvgIconData(
+  /// The `decimals-arrow-left` icon.
+  static const WiredSvgIconData decimalsArrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11344,9 +11971,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe268: WiredSvgIconData(
+  /// The `decimals-arrow-right` icon.
+  static const WiredSvgIconData decimalsArrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11369,9 +11997,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe269: WiredSvgIconData(
+  /// The `delete` icon.
+  static const WiredSvgIconData delete = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11382,9 +12011,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe26a: WiredSvgIconData(
+  /// The `dessert` icon.
+  static const WiredSvgIconData dessert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11407,9 +12037,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe26b: WiredSvgIconData(
+  /// The `diameter` icon.
+  static const WiredSvgIconData diameter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11432,9 +12063,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe26c: WiredSvgIconData(
+  /// The `diamond` icon.
+  static const WiredSvgIconData diamond = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11445,9 +12077,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe26d: WiredSvgIconData(
+  /// The `diamond-minus` icon.
+  static const WiredSvgIconData diamondMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11458,9 +12091,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe26e: WiredSvgIconData(
+  /// The `diamond-percent` icon.
+  static const WiredSvgIconData diamondPercent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11471,9 +12105,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe26f: WiredSvgIconData(
+  /// The `diamond-plus` icon.
+  static const WiredSvgIconData diamondPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11484,9 +12119,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe270: WiredSvgIconData(
+  /// The `dice-1` icon.
+  static const WiredSvgIconData dice1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11503,9 +12139,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe271: WiredSvgIconData(
+  /// The `dice-2` icon.
+  static const WiredSvgIconData dice2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11522,9 +12159,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe272: WiredSvgIconData(
+  /// The `dice-3` icon.
+  static const WiredSvgIconData dice3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11541,9 +12179,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe273: WiredSvgIconData(
+  /// The `dice-4` icon.
+  static const WiredSvgIconData dice4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11560,9 +12199,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe274: WiredSvgIconData(
+  /// The `dice-5` icon.
+  static const WiredSvgIconData dice5 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11579,9 +12219,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe275: WiredSvgIconData(
+  /// The `dice-6` icon.
+  static const WiredSvgIconData dice6 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11598,9 +12239,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe276: WiredSvgIconData(
+  /// The `dices` icon.
+  static const WiredSvgIconData dices = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11617,9 +12259,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe277: WiredSvgIconData(
+  /// The `diff` icon.
+  static const WiredSvgIconData diff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11630,9 +12273,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe278: WiredSvgIconData(
+  /// The `disc` icon.
+  static const WiredSvgIconData disc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11649,9 +12293,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe279: WiredSvgIconData(
+  /// The `disc-2` icon.
+  static const WiredSvgIconData disc2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11674,9 +12319,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe27a: WiredSvgIconData(
+  /// The `disc-3` icon.
+  static const WiredSvgIconData disc3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11705,9 +12351,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe27b: WiredSvgIconData(
+  /// The `disc-album` icon.
+  static const WiredSvgIconData discAlbum = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11730,9 +12377,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe27c: WiredSvgIconData(
+  /// The `divide` icon.
+  static const WiredSvgIconData divide = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11755,9 +12403,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe27d: WiredSvgIconData(
+  /// The `divide-circle` icon.
+  static const WiredSvgIconData divideCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11774,9 +12423,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe27e: WiredSvgIconData(
+  /// The `divide-square` icon.
+  static const WiredSvgIconData divideSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11793,9 +12443,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe27f: WiredSvgIconData(
+  /// The `dna` icon.
+  static const WiredSvgIconData dna = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11806,9 +12457,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe280: WiredSvgIconData(
+  /// The `dna-off` icon.
+  static const WiredSvgIconData dnaOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11819,9 +12471,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe281: WiredSvgIconData(
+  /// The `dock` icon.
+  static const WiredSvgIconData dock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11844,9 +12497,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe282: WiredSvgIconData(
+  /// The `dog` icon.
+  static const WiredSvgIconData dog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11869,9 +12523,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe283: WiredSvgIconData(
+  /// The `dollar-sign` icon.
+  static const WiredSvgIconData dollarSign = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11882,9 +12537,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe284: WiredSvgIconData(
+  /// The `dome` icon.
+  static const WiredSvgIconData dome = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11901,9 +12557,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe285: WiredSvgIconData(
+  /// The `donut` icon.
+  static const WiredSvgIconData donut = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11920,9 +12577,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe286: WiredSvgIconData(
+  /// The `door-closed` icon.
+  static const WiredSvgIconData doorClosed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11933,9 +12591,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe287: WiredSvgIconData(
+  /// The `door-closed-locked` icon.
+  static const WiredSvgIconData doorClosedLocked = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11952,9 +12611,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe288: WiredSvgIconData(
+  /// The `door-open` icon.
+  static const WiredSvgIconData doorOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11971,9 +12631,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe289: WiredSvgIconData(
+  /// The `door-stairwell` icon.
+  static const WiredSvgIconData doorStairwell = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -11996,9 +12657,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe28a: WiredSvgIconData(
+  /// The `dot` icon.
+  static const WiredSvgIconData dot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12009,9 +12671,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe28b: WiredSvgIconData(
+  /// The `dot-square` icon.
+  static const WiredSvgIconData dotSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12028,9 +12691,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe28c: WiredSvgIconData(
+  /// The `download` icon.
+  static const WiredSvgIconData download = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12047,9 +12711,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe28d: WiredSvgIconData(
+  /// The `download-cloud` icon.
+  static const WiredSvgIconData downloadCloud = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12066,9 +12731,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe28e: WiredSvgIconData(
+  /// The `drafting-compass` icon.
+  static const WiredSvgIconData draftingCompass = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12085,9 +12751,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe28f: WiredSvgIconData(
+  /// The `drama` icon.
+  static const WiredSvgIconData drama = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12110,9 +12777,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe290: WiredSvgIconData(
+  /// The `drill` icon.
+  static const WiredSvgIconData drill = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12123,9 +12791,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe291: WiredSvgIconData(
+  /// The `drone` icon.
+  static const WiredSvgIconData drone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12142,9 +12811,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe292: WiredSvgIconData(
+  /// The `droplet` icon.
+  static const WiredSvgIconData droplet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12155,9 +12825,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe293: WiredSvgIconData(
+  /// The `droplet-off` icon.
+  static const WiredSvgIconData dropletOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12168,9 +12839,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe294: WiredSvgIconData(
+  /// The `droplets` icon.
+  static const WiredSvgIconData droplets = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12187,9 +12859,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe295: WiredSvgIconData(
+  /// The `drum` icon.
+  static const WiredSvgIconData drum = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12212,9 +12885,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe296: WiredSvgIconData(
+  /// The `drumstick` icon.
+  static const WiredSvgIconData drumstick = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12231,9 +12905,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe297: WiredSvgIconData(
+  /// The `dumbbell` icon.
+  static const WiredSvgIconData dumbbell = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12244,9 +12919,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe298: WiredSvgIconData(
+  /// The `ear` icon.
+  static const WiredSvgIconData ear = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12263,9 +12939,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe299: WiredSvgIconData(
+  /// The `ear-off` icon.
+  static const WiredSvgIconData earOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12282,9 +12959,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe29a: WiredSvgIconData(
+  /// The `earth` icon.
+  static const WiredSvgIconData earth = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12301,9 +12979,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe29b: WiredSvgIconData(
+  /// The `earth-lock` icon.
+  static const WiredSvgIconData earthLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12326,9 +13005,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe29c: WiredSvgIconData(
+  /// The `eclipse` icon.
+  static const WiredSvgIconData eclipse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12345,9 +13025,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe29d: WiredSvgIconData(
+  /// The `edit` icon.
+  static const WiredSvgIconData edit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12364,9 +13045,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe29e: WiredSvgIconData(
+  /// The `edit-2` icon.
+  static const WiredSvgIconData edit2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12377,9 +13059,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe29f: WiredSvgIconData(
+  /// The `edit-3` icon.
+  static const WiredSvgIconData edit3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12390,9 +13073,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a0: WiredSvgIconData(
+  /// The `egg` icon.
+  static const WiredSvgIconData egg = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12403,9 +13087,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a1: WiredSvgIconData(
+  /// The `egg-fried` icon.
+  static const WiredSvgIconData eggFried = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12422,9 +13107,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a2: WiredSvgIconData(
+  /// The `egg-off` icon.
+  static const WiredSvgIconData eggOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12435,9 +13121,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a3: WiredSvgIconData(
+  /// The `eject` icon.
+  static const WiredSvgIconData eject = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12454,9 +13141,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a4: WiredSvgIconData(
+  /// The `ellipse` icon.
+  static const WiredSvgIconData ellipse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12467,9 +13155,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a5: WiredSvgIconData(
+  /// The `ellipsis` icon.
+  static const WiredSvgIconData ellipsis = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12492,9 +13181,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a6: WiredSvgIconData(
+  /// The `ellipsis-vertical` icon.
+  static const WiredSvgIconData ellipsisVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12517,9 +13207,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a7: WiredSvgIconData(
+  /// The `engine` icon.
+  static const WiredSvgIconData engine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12530,9 +13221,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a8: WiredSvgIconData(
+  /// The `equal` icon.
+  static const WiredSvgIconData equal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12543,9 +13235,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2a9: WiredSvgIconData(
+  /// The `equal-approximately` icon.
+  static const WiredSvgIconData equalApproximately = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12556,9 +13249,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2aa: WiredSvgIconData(
+  /// The `equal-approximately-not` icon.
+  static const WiredSvgIconData equalApproximatelyNot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12569,9 +13263,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ab: WiredSvgIconData(
+  /// The `equal-not` icon.
+  static const WiredSvgIconData equalNot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12582,9 +13277,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ac: WiredSvgIconData(
+  /// The `equal-square` icon.
+  static const WiredSvgIconData equalSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12601,9 +13297,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ad: WiredSvgIconData(
+  /// The `eraser` icon.
+  static const WiredSvgIconData eraser = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12614,9 +13311,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ae: WiredSvgIconData(
+  /// The `ethernet-port` icon.
+  static const WiredSvgIconData ethernetPort = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12627,9 +13325,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2af: WiredSvgIconData(
+  /// The `euro` icon.
+  static const WiredSvgIconData euro = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12640,9 +13339,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b0: WiredSvgIconData(
+  /// The `ev-charger` icon.
+  static const WiredSvgIconData evCharger = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12659,9 +13359,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b1: WiredSvgIconData(
+  /// The `expand` icon.
+  static const WiredSvgIconData expand = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12672,9 +13373,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b2: WiredSvgIconData(
+  /// The `external-link` icon.
+  static const WiredSvgIconData externalLink = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12685,9 +13387,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b3: WiredSvgIconData(
+  /// The `eye` icon.
+  static const WiredSvgIconData eye = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12704,9 +13407,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b4: WiredSvgIconData(
+  /// The `eye-closed` icon.
+  static const WiredSvgIconData eyeClosed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12717,9 +13421,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b5: WiredSvgIconData(
+  /// The `eye-dashed` icon.
+  static const WiredSvgIconData eyeDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12736,9 +13441,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b6: WiredSvgIconData(
+  /// The `eye-off` icon.
+  static const WiredSvgIconData eyeOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12755,9 +13461,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b7: WiredSvgIconData(
+  /// The `face-angry` icon.
+  static const WiredSvgIconData faceAngry = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12774,9 +13481,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b8: WiredSvgIconData(
+  /// The `face-expressionless` icon.
+  static const WiredSvgIconData faceExpressionless = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12793,9 +13501,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2b9: WiredSvgIconData(
+  /// The `face-grinning` icon.
+  static const WiredSvgIconData faceGrinning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12812,9 +13521,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ba: WiredSvgIconData(
+  /// The `face-neutral` icon.
+  static const WiredSvgIconData faceNeutral = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12831,9 +13541,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2bb: WiredSvgIconData(
+  /// The `face-slightly-frowning` icon.
+  static const WiredSvgIconData faceSlightlyFrowning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12850,9 +13561,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2bc: WiredSvgIconData(
+  /// The `face-slightly-smiling` icon.
+  static const WiredSvgIconData faceSlightlySmiling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12869,9 +13581,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2bd: WiredSvgIconData(
+  /// The `face-slightly-smiling-plus` icon.
+  static const WiredSvgIconData faceSlightlySmilingPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12888,9 +13601,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2be: WiredSvgIconData(
+  /// The `factory` icon.
+  static const WiredSvgIconData factory = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12901,9 +13615,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2bf: WiredSvgIconData(
+  /// The `fan` icon.
+  static const WiredSvgIconData fan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12914,9 +13629,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c0: WiredSvgIconData(
+  /// The `fast-forward` icon.
+  static const WiredSvgIconData fastForward = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12933,9 +13649,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c1: WiredSvgIconData(
+  /// The `feather` icon.
+  static const WiredSvgIconData feather = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12946,9 +13663,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c2: WiredSvgIconData(
+  /// The `fence` icon.
+  static const WiredSvgIconData fence = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12959,9 +13677,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c3: WiredSvgIconData(
+  /// The `ferris-wheel` icon.
+  static const WiredSvgIconData ferrisWheel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -12984,9 +13703,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c4: WiredSvgIconData(
+  /// The `file` icon.
+  static const WiredSvgIconData file = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13003,9 +13723,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c5: WiredSvgIconData(
+  /// The `file-archive` icon.
+  static const WiredSvgIconData fileArchive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13028,9 +13749,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c6: WiredSvgIconData(
+  /// The `file-axis-3-d` icon.
+  static const WiredSvgIconData fileAxis3D = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13047,9 +13769,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c7: WiredSvgIconData(
+  /// The `file-axis-3d` icon.
+  static const WiredSvgIconData fileAxis3d = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13066,9 +13789,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c8: WiredSvgIconData(
+  /// The `file-badge` icon.
+  static const WiredSvgIconData fileBadge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13091,9 +13815,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2c9: WiredSvgIconData(
+  /// The `file-bar-chart` icon.
+  static const WiredSvgIconData fileBarChart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13110,9 +13835,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ca: WiredSvgIconData(
+  /// The `file-bar-chart-2` icon.
+  static const WiredSvgIconData fileBarChart2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13129,9 +13855,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2cb: WiredSvgIconData(
+  /// The `file-box` icon.
+  static const WiredSvgIconData fileBox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13160,9 +13887,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2cc: WiredSvgIconData(
+  /// The `file-braces` icon.
+  static const WiredSvgIconData fileBraces = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13179,9 +13907,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2cd: WiredSvgIconData(
+  /// The `file-braces-corner` icon.
+  static const WiredSvgIconData fileBracesCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13198,9 +13927,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ce: WiredSvgIconData(
+  /// The `file-chart-column` icon.
+  static const WiredSvgIconData fileChartColumn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13217,9 +13947,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2cf: WiredSvgIconData(
+  /// The `file-chart-column-increasing` icon.
+  static const WiredSvgIconData fileChartColumnIncreasing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13236,9 +13967,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d0: WiredSvgIconData(
+  /// The `file-chart-line` icon.
+  static const WiredSvgIconData fileChartLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13255,9 +13987,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d1: WiredSvgIconData(
+  /// The `file-chart-pie` icon.
+  static const WiredSvgIconData fileChartPie = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13280,9 +14013,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d2: WiredSvgIconData(
+  /// The `file-check` icon.
+  static const WiredSvgIconData fileCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13299,9 +14033,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d3: WiredSvgIconData(
+  /// The `file-check-corner` icon.
+  static const WiredSvgIconData fileCheckCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13318,9 +14053,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d4: WiredSvgIconData(
+  /// The `file-clock` icon.
+  static const WiredSvgIconData fileClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13343,9 +14079,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d5: WiredSvgIconData(
+  /// The `file-code` icon.
+  static const WiredSvgIconData fileCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13362,9 +14099,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d6: WiredSvgIconData(
+  /// The `file-code-corner` icon.
+  static const WiredSvgIconData fileCodeCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13381,9 +14119,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d7: WiredSvgIconData(
+  /// The `file-cog` icon.
+  static const WiredSvgIconData fileCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13400,9 +14139,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d8: WiredSvgIconData(
+  /// The `file-cog-2` icon.
+  static const WiredSvgIconData fileCog2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13419,9 +14159,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2d9: WiredSvgIconData(
+  /// The `file-diff` icon.
+  static const WiredSvgIconData fileDiff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13432,9 +14173,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2da: WiredSvgIconData(
+  /// The `file-digit` icon.
+  static const WiredSvgIconData fileDigit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13457,9 +14199,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2db: WiredSvgIconData(
+  /// The `file-down` icon.
+  static const WiredSvgIconData fileDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13476,9 +14219,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2dc: WiredSvgIconData(
+  /// The `file-edit` icon.
+  static const WiredSvgIconData fileEdit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13495,9 +14239,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2dd: WiredSvgIconData(
+  /// The `file-exclamation-point` icon.
+  static const WiredSvgIconData fileExclamationPoint = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13508,9 +14253,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2de: WiredSvgIconData(
+  /// The `file-headphone` icon.
+  static const WiredSvgIconData fileHeadphone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13527,9 +14273,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2df: WiredSvgIconData(
+  /// The `file-heart` icon.
+  static const WiredSvgIconData fileHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13546,9 +14293,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e0: WiredSvgIconData(
+  /// The `file-image` icon.
+  static const WiredSvgIconData fileImage = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13577,9 +14325,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e1: WiredSvgIconData(
+  /// The `file-input` icon.
+  static const WiredSvgIconData fileInput = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13596,9 +14345,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e2: WiredSvgIconData(
+  /// The `file-key` icon.
+  static const WiredSvgIconData fileKey = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13621,9 +14371,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e3: WiredSvgIconData(
+  /// The `file-line-chart` icon.
+  static const WiredSvgIconData fileLineChart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13640,9 +14391,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e4: WiredSvgIconData(
+  /// The `file-lock` icon.
+  static const WiredSvgIconData fileLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13665,9 +14417,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e5: WiredSvgIconData(
+  /// The `file-minus` icon.
+  static const WiredSvgIconData fileMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13684,9 +14437,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e6: WiredSvgIconData(
+  /// The `file-minus-corner` icon.
+  static const WiredSvgIconData fileMinusCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13703,9 +14457,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e7: WiredSvgIconData(
+  /// The `file-music` icon.
+  static const WiredSvgIconData fileMusic = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13728,9 +14483,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e8: WiredSvgIconData(
+  /// The `file-output` icon.
+  static const WiredSvgIconData fileOutput = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13747,9 +14503,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2e9: WiredSvgIconData(
+  /// The `file-pen` icon.
+  static const WiredSvgIconData filePen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13766,9 +14523,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ea: WiredSvgIconData(
+  /// The `file-pen-line` icon.
+  static const WiredSvgIconData filePenLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13785,9 +14543,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2eb: WiredSvgIconData(
+  /// The `file-play` icon.
+  static const WiredSvgIconData filePlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13804,9 +14563,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ec: WiredSvgIconData(
+  /// The `file-plus` icon.
+  static const WiredSvgIconData filePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13823,9 +14583,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ed: WiredSvgIconData(
+  /// The `file-plus-corner` icon.
+  static const WiredSvgIconData filePlusCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13842,9 +14603,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ee: WiredSvgIconData(
+  /// The `file-question` icon.
+  static const WiredSvgIconData fileQuestion = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13861,9 +14623,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ef: WiredSvgIconData(
+  /// The `file-question-mark` icon.
+  static const WiredSvgIconData fileQuestionMark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13880,9 +14643,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f0: WiredSvgIconData(
+  /// The `file-scan` icon.
+  static const WiredSvgIconData fileScan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13899,9 +14663,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f1: WiredSvgIconData(
+  /// The `file-search` icon.
+  static const WiredSvgIconData fileSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13930,9 +14695,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f2: WiredSvgIconData(
+  /// The `file-search-corner` icon.
+  static const WiredSvgIconData fileSearchCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13955,9 +14721,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f3: WiredSvgIconData(
+  /// The `file-signal` icon.
+  static const WiredSvgIconData fileSignal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13974,9 +14741,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f4: WiredSvgIconData(
+  /// The `file-signature` icon.
+  static const WiredSvgIconData fileSignature = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -13993,9 +14761,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f5: WiredSvgIconData(
+  /// The `file-sliders` icon.
+  static const WiredSvgIconData fileSliders = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14012,9 +14781,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f6: WiredSvgIconData(
+  /// The `file-spreadsheet` icon.
+  static const WiredSvgIconData fileSpreadsheet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14031,9 +14801,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f7: WiredSvgIconData(
+  /// The `file-stack` icon.
+  static const WiredSvgIconData fileStack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14044,9 +14815,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f8: WiredSvgIconData(
+  /// The `file-symlink` icon.
+  static const WiredSvgIconData fileSymlink = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14063,9 +14835,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2f9: WiredSvgIconData(
+  /// The `file-terminal` icon.
+  static const WiredSvgIconData fileTerminal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14082,9 +14855,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2fa: WiredSvgIconData(
+  /// The `file-text` icon.
+  static const WiredSvgIconData fileText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14101,9 +14875,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2fb: WiredSvgIconData(
+  /// The `file-type` icon.
+  static const WiredSvgIconData fileType = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14120,9 +14895,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2fc: WiredSvgIconData(
+  /// The `file-type-corner` icon.
+  static const WiredSvgIconData fileTypeCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14139,9 +14915,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2fd: WiredSvgIconData(
+  /// The `file-up` icon.
+  static const WiredSvgIconData fileUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14158,9 +14935,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2fe: WiredSvgIconData(
+  /// The `file-user` icon.
+  static const WiredSvgIconData fileUser = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14183,9 +14961,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe2ff: WiredSvgIconData(
+  /// The `file-video` icon.
+  static const WiredSvgIconData fileVideo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14202,9 +14981,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe300: WiredSvgIconData(
+  /// The `file-video-2` icon.
+  static const WiredSvgIconData fileVideo2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14227,9 +15007,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe301: WiredSvgIconData(
+  /// The `file-video-camera` icon.
+  static const WiredSvgIconData fileVideoCamera = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14252,9 +15033,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe302: WiredSvgIconData(
+  /// The `file-volume` icon.
+  static const WiredSvgIconData fileVolume = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14271,9 +15053,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe303: WiredSvgIconData(
+  /// The `file-x` icon.
+  static const WiredSvgIconData fileX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14290,9 +15073,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe304: WiredSvgIconData(
+  /// The `file-x-corner` icon.
+  static const WiredSvgIconData fileXCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14309,9 +15093,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe305: WiredSvgIconData(
+  /// The `files` icon.
+  static const WiredSvgIconData files = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14328,9 +15113,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe306: WiredSvgIconData(
+  /// The `film` icon.
+  static const WiredSvgIconData film = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14347,9 +15133,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe307: WiredSvgIconData(
+  /// The `fingerprint` icon.
+  static const WiredSvgIconData fingerprint = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14366,9 +15153,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe308: WiredSvgIconData(
+  /// The `fingerprint-pattern` icon.
+  static const WiredSvgIconData fingerprintPattern = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14385,9 +15173,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe309: WiredSvgIconData(
+  /// The `fire-extinguisher` icon.
+  static const WiredSvgIconData fireExtinguisher = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14404,9 +15193,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe30a: WiredSvgIconData(
+  /// The `fish` icon.
+  static const WiredSvgIconData fish = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14429,9 +15219,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe30b: WiredSvgIconData(
+  /// The `fish-off` icon.
+  static const WiredSvgIconData fishOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14454,9 +15245,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe30c: WiredSvgIconData(
+  /// The `fish-symbol` icon.
+  static const WiredSvgIconData fishSymbol = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14467,9 +15259,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe30d: WiredSvgIconData(
+  /// The `fishing-hook` icon.
+  static const WiredSvgIconData fishingHook = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14486,9 +15279,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe30e: WiredSvgIconData(
+  /// The `fishing-rod` icon.
+  static const WiredSvgIconData fishingRod = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14505,9 +15299,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe30f: WiredSvgIconData(
+  /// The `flag` icon.
+  static const WiredSvgIconData flag = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14518,9 +15313,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe310: WiredSvgIconData(
+  /// The `flag-off` icon.
+  static const WiredSvgIconData flagOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14531,9 +15327,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe311: WiredSvgIconData(
+  /// The `flag-triangle-left` icon.
+  static const WiredSvgIconData flagTriangleLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14544,9 +15341,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe312: WiredSvgIconData(
+  /// The `flag-triangle-right` icon.
+  static const WiredSvgIconData flagTriangleRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14557,9 +15355,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe313: WiredSvgIconData(
+  /// The `flame` icon.
+  static const WiredSvgIconData flame = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14570,9 +15369,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe314: WiredSvgIconData(
+  /// The `flame-kindling` icon.
+  static const WiredSvgIconData flameKindling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14583,9 +15383,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe315: WiredSvgIconData(
+  /// The `flashlight` icon.
+  static const WiredSvgIconData flashlight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14596,9 +15397,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe316: WiredSvgIconData(
+  /// The `flashlight-off` icon.
+  static const WiredSvgIconData flashlightOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14609,9 +15411,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe317: WiredSvgIconData(
+  /// The `flask-conical` icon.
+  static const WiredSvgIconData flaskConical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14622,9 +15425,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe318: WiredSvgIconData(
+  /// The `flask-conical-off` icon.
+  static const WiredSvgIconData flaskConicalOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14635,9 +15439,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe319: WiredSvgIconData(
+  /// The `flask-round` icon.
+  static const WiredSvgIconData flaskRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14648,9 +15453,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe31a: WiredSvgIconData(
+  /// The `flip-horizontal` icon.
+  static const WiredSvgIconData flipHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14661,9 +15467,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe31b: WiredSvgIconData(
+  /// The `flip-vertical` icon.
+  static const WiredSvgIconData flipVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14674,9 +15481,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe31c: WiredSvgIconData(
+  /// The `flower` icon.
+  static const WiredSvgIconData flower = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14693,9 +15501,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe31d: WiredSvgIconData(
+  /// The `flower-2` icon.
+  static const WiredSvgIconData flower2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14718,9 +15527,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe31e: WiredSvgIconData(
+  /// The `focus` icon.
+  static const WiredSvgIconData focus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14737,9 +15547,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe31f: WiredSvgIconData(
+  /// The `fold-horizontal` icon.
+  static const WiredSvgIconData foldHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14750,9 +15561,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe320: WiredSvgIconData(
+  /// The `fold-vertical` icon.
+  static const WiredSvgIconData foldVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14763,9 +15575,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe321: WiredSvgIconData(
+  /// The `folder` icon.
+  static const WiredSvgIconData folder = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14776,9 +15589,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe322: WiredSvgIconData(
+  /// The `folder-archive` icon.
+  static const WiredSvgIconData folderArchive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14795,9 +15609,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe323: WiredSvgIconData(
+  /// The `folder-bookmark` icon.
+  static const WiredSvgIconData folderBookmark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14814,9 +15629,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe324: WiredSvgIconData(
+  /// The `folder-check` icon.
+  static const WiredSvgIconData folderCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14833,9 +15649,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe325: WiredSvgIconData(
+  /// The `folder-clock` icon.
+  static const WiredSvgIconData folderClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14852,9 +15669,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe326: WiredSvgIconData(
+  /// The `folder-closed` icon.
+  static const WiredSvgIconData folderClosed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14865,9 +15683,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe327: WiredSvgIconData(
+  /// The `folder-code` icon.
+  static const WiredSvgIconData folderCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14884,9 +15703,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe328: WiredSvgIconData(
+  /// The `folder-cog` icon.
+  static const WiredSvgIconData folderCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14903,9 +15723,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe329: WiredSvgIconData(
+  /// The `folder-cog-2` icon.
+  static const WiredSvgIconData folderCog2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14922,9 +15743,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe32a: WiredSvgIconData(
+  /// The `folder-dot` icon.
+  static const WiredSvgIconData folderDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14941,9 +15763,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe32b: WiredSvgIconData(
+  /// The `folder-down` icon.
+  static const WiredSvgIconData folderDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14960,9 +15783,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe32c: WiredSvgIconData(
+  /// The `folder-edit` icon.
+  static const WiredSvgIconData folderEdit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14979,9 +15803,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe32d: WiredSvgIconData(
+  /// The `folder-git` icon.
+  static const WiredSvgIconData folderGit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -14998,9 +15823,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe32e: WiredSvgIconData(
+  /// The `folder-git-2` icon.
+  static const WiredSvgIconData folderGit2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15029,9 +15855,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe32f: WiredSvgIconData(
+  /// The `folder-heart` icon.
+  static const WiredSvgIconData folderHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15048,9 +15875,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe330: WiredSvgIconData(
+  /// The `folder-input` icon.
+  static const WiredSvgIconData folderInput = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15067,9 +15895,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe331: WiredSvgIconData(
+  /// The `folder-kanban` icon.
+  static const WiredSvgIconData folderKanban = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15080,9 +15909,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe332: WiredSvgIconData(
+  /// The `folder-key` icon.
+  static const WiredSvgIconData folderKey = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15099,9 +15929,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe333: WiredSvgIconData(
+  /// The `folder-lock` icon.
+  static const WiredSvgIconData folderLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15124,9 +15955,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe334: WiredSvgIconData(
+  /// The `folder-minus` icon.
+  static const WiredSvgIconData folderMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15137,9 +15969,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe335: WiredSvgIconData(
+  /// The `folder-open` icon.
+  static const WiredSvgIconData folderOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15150,9 +15983,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe336: WiredSvgIconData(
+  /// The `folder-open-dot` icon.
+  static const WiredSvgIconData folderOpenDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15169,9 +16003,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe337: WiredSvgIconData(
+  /// The `folder-output` icon.
+  static const WiredSvgIconData folderOutput = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15188,9 +16023,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe338: WiredSvgIconData(
+  /// The `folder-pen` icon.
+  static const WiredSvgIconData folderPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15207,9 +16043,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe339: WiredSvgIconData(
+  /// The `folder-plus` icon.
+  static const WiredSvgIconData folderPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15220,9 +16057,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe33a: WiredSvgIconData(
+  /// The `folder-root` icon.
+  static const WiredSvgIconData folderRoot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15245,9 +16083,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe33b: WiredSvgIconData(
+  /// The `folder-search` icon.
+  static const WiredSvgIconData folderSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15264,9 +16103,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe33c: WiredSvgIconData(
+  /// The `folder-search-2` icon.
+  static const WiredSvgIconData folderSearch2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15283,9 +16123,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe33d: WiredSvgIconData(
+  /// The `folder-symlink` icon.
+  static const WiredSvgIconData folderSymlink = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15302,9 +16143,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe33e: WiredSvgIconData(
+  /// The `folder-sync` icon.
+  static const WiredSvgIconData folderSync = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15333,9 +16175,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe33f: WiredSvgIconData(
+  /// The `folder-tree` icon.
+  static const WiredSvgIconData folderTree = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15352,9 +16195,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe340: WiredSvgIconData(
+  /// The `folder-up` icon.
+  static const WiredSvgIconData folderUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15371,9 +16215,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe341: WiredSvgIconData(
+  /// The `folder-x` icon.
+  static const WiredSvgIconData folderX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15384,9 +16229,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe342: WiredSvgIconData(
+  /// The `folders` icon.
+  static const WiredSvgIconData folders = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15403,9 +16249,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe343: WiredSvgIconData(
+  /// The `footprints` icon.
+  static const WiredSvgIconData footprints = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15416,9 +16263,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe344: WiredSvgIconData(
+  /// The `fork-knife` icon.
+  static const WiredSvgIconData forkKnife = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15429,9 +16277,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe345: WiredSvgIconData(
+  /// The `fork-knife-crossed` icon.
+  static const WiredSvgIconData forkKnifeCrossed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15442,9 +16291,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe346: WiredSvgIconData(
+  /// The `forklift` icon.
+  static const WiredSvgIconData forklift = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15467,9 +16317,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe347: WiredSvgIconData(
+  /// The `form` icon.
+  static const WiredSvgIconData form = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15492,9 +16343,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe348: WiredSvgIconData(
+  /// The `form-input` icon.
+  static const WiredSvgIconData formInput = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15511,9 +16363,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe349: WiredSvgIconData(
+  /// The `forward` icon.
+  static const WiredSvgIconData forward = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15530,9 +16383,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe34a: WiredSvgIconData(
+  /// The `frame` icon.
+  static const WiredSvgIconData frame = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15543,9 +16397,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe34b: WiredSvgIconData(
+  /// The `fuel` icon.
+  static const WiredSvgIconData fuel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15556,9 +16411,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe34c: WiredSvgIconData(
+  /// The `fullscreen` icon.
+  static const WiredSvgIconData fullscreen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15575,9 +16431,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe34d: WiredSvgIconData(
+  /// The `function-square` icon.
+  static const WiredSvgIconData functionSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15594,9 +16451,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe34e: WiredSvgIconData(
+  /// The `funnel` icon.
+  static const WiredSvgIconData funnel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15607,9 +16465,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe34f: WiredSvgIconData(
+  /// The `funnel-plus` icon.
+  static const WiredSvgIconData funnelPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15620,9 +16479,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe350: WiredSvgIconData(
+  /// The `funnel-x` icon.
+  static const WiredSvgIconData funnelX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15633,9 +16493,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe351: WiredSvgIconData(
+  /// The `galaxy` icon.
+  static const WiredSvgIconData galaxy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15659,9 +16520,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe352: WiredSvgIconData(
+  /// The `gallery-horizontal` icon.
+  static const WiredSvgIconData galleryHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15684,9 +16546,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe353: WiredSvgIconData(
+  /// The `gallery-horizontal-end` icon.
+  static const WiredSvgIconData galleryHorizontalEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15703,9 +16566,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe354: WiredSvgIconData(
+  /// The `gallery-thumbnails` icon.
+  static const WiredSvgIconData galleryThumbnails = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15722,9 +16586,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe355: WiredSvgIconData(
+  /// The `gallery-vertical` icon.
+  static const WiredSvgIconData galleryVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15747,9 +16612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe356: WiredSvgIconData(
+  /// The `gallery-vertical-end` icon.
+  static const WiredSvgIconData galleryVerticalEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15766,9 +16632,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe357: WiredSvgIconData(
+  /// The `gamepad` icon.
+  static const WiredSvgIconData gamepad = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15785,9 +16652,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe358: WiredSvgIconData(
+  /// The `gamepad-2` icon.
+  static const WiredSvgIconData gamepad2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15798,9 +16666,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe359: WiredSvgIconData(
+  /// The `gamepad-directional` icon.
+  static const WiredSvgIconData gamepadDirectional = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15811,9 +16680,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe35a: WiredSvgIconData(
+  /// The `gantt-chart` icon.
+  static const WiredSvgIconData ganttChart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15824,9 +16694,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe35b: WiredSvgIconData(
+  /// The `gantt-chart-square` icon.
+  static const WiredSvgIconData ganttChartSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15843,9 +16714,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe35c: WiredSvgIconData(
+  /// The `gap-horizontal` icon.
+  static const WiredSvgIconData gapHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15856,9 +16728,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe35d: WiredSvgIconData(
+  /// The `gap-vertical` icon.
+  static const WiredSvgIconData gapVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15869,9 +16742,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe35e: WiredSvgIconData(
+  /// The `gauge` icon.
+  static const WiredSvgIconData gauge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15882,9 +16756,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe35f: WiredSvgIconData(
+  /// The `gauge-circle` icon.
+  static const WiredSvgIconData gaugeCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15907,9 +16782,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe360: WiredSvgIconData(
+  /// The `gavel` icon.
+  static const WiredSvgIconData gavel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15920,9 +16796,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe361: WiredSvgIconData(
+  /// The `gem` icon.
+  static const WiredSvgIconData gem = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15939,9 +16816,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe362: WiredSvgIconData(
+  /// The `georgian-lari` icon.
+  static const WiredSvgIconData georgianLari = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15952,9 +16830,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe363: WiredSvgIconData(
+  /// The `germ` icon.
+  static const WiredSvgIconData germ = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15971,9 +16850,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe364: WiredSvgIconData(
+  /// The `germ-off` icon.
+  static const WiredSvgIconData germOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -15990,9 +16870,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe365: WiredSvgIconData(
+  /// The `ghost` icon.
+  static const WiredSvgIconData ghost = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16003,9 +16884,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe366: WiredSvgIconData(
+  /// The `gift` icon.
+  static const WiredSvgIconData gift = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16022,9 +16904,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe367: WiredSvgIconData(
+  /// The `git-branch` icon.
+  static const WiredSvgIconData gitBranch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16047,9 +16930,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe368: WiredSvgIconData(
+  /// The `git-branch-minus` icon.
+  static const WiredSvgIconData gitBranchMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16072,9 +16956,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe369: WiredSvgIconData(
+  /// The `git-branch-plus` icon.
+  static const WiredSvgIconData gitBranchPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16091,9 +16976,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe36a: WiredSvgIconData(
+  /// The `git-commit` icon.
+  static const WiredSvgIconData gitCommit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16110,9 +16996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe36b: WiredSvgIconData(
+  /// The `git-commit-horizontal` icon.
+  static const WiredSvgIconData gitCommitHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16129,9 +17016,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe36c: WiredSvgIconData(
+  /// The `git-commit-vertical` icon.
+  static const WiredSvgIconData gitCommitVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16154,9 +17042,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe36d: WiredSvgIconData(
+  /// The `git-compare` icon.
+  static const WiredSvgIconData gitCompare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16179,9 +17068,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe36e: WiredSvgIconData(
+  /// The `git-compare-arrows` icon.
+  static const WiredSvgIconData gitCompareArrows = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16222,9 +17112,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe36f: WiredSvgIconData(
+  /// The `git-fork` icon.
+  static const WiredSvgIconData gitFork = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16253,9 +17144,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe370: WiredSvgIconData(
+  /// The `git-graph` icon.
+  static const WiredSvgIconData gitGraph = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16296,9 +17188,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe371: WiredSvgIconData(
+  /// The `git-merge` icon.
+  static const WiredSvgIconData gitMerge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16321,9 +17214,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe372: WiredSvgIconData(
+  /// The `git-merge-conflict` icon.
+  static const WiredSvgIconData gitMergeConflict = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16340,9 +17234,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe373: WiredSvgIconData(
+  /// The `git-pull-request` icon.
+  static const WiredSvgIconData gitPullRequest = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16365,9 +17260,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe374: WiredSvgIconData(
+  /// The `git-pull-request-arrow` icon.
+  static const WiredSvgIconData gitPullRequestArrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16402,9 +17298,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe375: WiredSvgIconData(
+  /// The `git-pull-request-closed` icon.
+  static const WiredSvgIconData gitPullRequestClosed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16427,9 +17324,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe376: WiredSvgIconData(
+  /// The `git-pull-request-create` icon.
+  static const WiredSvgIconData gitPullRequestCreate = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16446,9 +17344,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe377: WiredSvgIconData(
+  /// The `git-pull-request-create-arrow` icon.
+  static const WiredSvgIconData gitPullRequestCreateArrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16471,9 +17370,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe378: WiredSvgIconData(
+  /// The `git-pull-request-draft` icon.
+  static const WiredSvgIconData gitPullRequestDraft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16496,9 +17396,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe379: WiredSvgIconData(
+  /// The `glass-water` icon.
+  static const WiredSvgIconData glassWater = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16515,9 +17416,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe37a: WiredSvgIconData(
+  /// The `glasses` icon.
+  static const WiredSvgIconData glasses = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16540,9 +17442,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe37b: WiredSvgIconData(
+  /// The `globe` icon.
+  static const WiredSvgIconData globe = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16559,9 +17462,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe37c: WiredSvgIconData(
+  /// The `globe-2` icon.
+  static const WiredSvgIconData globe2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16578,9 +17482,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe37d: WiredSvgIconData(
+  /// The `globe-check` icon.
+  static const WiredSvgIconData globeCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16597,9 +17502,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe37e: WiredSvgIconData(
+  /// The `globe-code` icon.
+  static const WiredSvgIconData globeCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16616,9 +17522,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe37f: WiredSvgIconData(
+  /// The `globe-lock` icon.
+  static const WiredSvgIconData globeLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16635,9 +17542,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe380: WiredSvgIconData(
+  /// The `globe-off` icon.
+  static const WiredSvgIconData globeOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16654,9 +17562,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe381: WiredSvgIconData(
+  /// The `globe-x` icon.
+  static const WiredSvgIconData globeX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16667,9 +17576,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe382: WiredSvgIconData(
+  /// The `goal` icon.
+  static const WiredSvgIconData goal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16692,9 +17602,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe383: WiredSvgIconData(
+  /// The `gpu` icon.
+  static const WiredSvgIconData gpu = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16717,9 +17628,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe384: WiredSvgIconData(
+  /// The `grab` icon.
+  static const WiredSvgIconData grab = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16736,9 +17648,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe385: WiredSvgIconData(
+  /// The `graduation-cap` icon.
+  static const WiredSvgIconData graduationCap = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16755,9 +17668,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe386: WiredSvgIconData(
+  /// The `grape` icon.
+  static const WiredSvgIconData grape = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16816,9 +17730,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe387: WiredSvgIconData(
+  /// The `grid` icon.
+  static const WiredSvgIconData grid = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16835,9 +17750,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe388: WiredSvgIconData(
+  /// The `grid-2-x-2` icon.
+  static const WiredSvgIconData grid2X2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16854,9 +17770,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe389: WiredSvgIconData(
+  /// The `grid-2-x-2-check` icon.
+  static const WiredSvgIconData grid2X2Check = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16867,9 +17784,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe38a: WiredSvgIconData(
+  /// The `grid-2-x-2-plus` icon.
+  static const WiredSvgIconData grid2X2Plus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16880,9 +17798,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe38b: WiredSvgIconData(
+  /// The `grid-2-x-2-x` icon.
+  static const WiredSvgIconData grid2X2X = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16893,9 +17812,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe38c: WiredSvgIconData(
+  /// The `grid-2x2` icon.
+  static const WiredSvgIconData grid2x2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16912,9 +17832,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe38d: WiredSvgIconData(
+  /// The `grid-2x2-check` icon.
+  static const WiredSvgIconData grid2x2Check = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16925,9 +17846,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe38e: WiredSvgIconData(
+  /// The `grid-2x2-plus` icon.
+  static const WiredSvgIconData grid2x2Plus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16938,9 +17860,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe38f: WiredSvgIconData(
+  /// The `grid-2x2-x` icon.
+  static const WiredSvgIconData grid2x2X = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16951,9 +17874,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe390: WiredSvgIconData(
+  /// The `grid-3-x-3` icon.
+  static const WiredSvgIconData grid3X3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16970,9 +17894,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe391: WiredSvgIconData(
+  /// The `grid-3x2` icon.
+  static const WiredSvgIconData grid3x2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -16989,9 +17914,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe392: WiredSvgIconData(
+  /// The `grid-3x3` icon.
+  static const WiredSvgIconData grid3x3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17008,9 +17934,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe393: WiredSvgIconData(
+  /// The `grip` icon.
+  static const WiredSvgIconData grip = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17069,9 +17996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe394: WiredSvgIconData(
+  /// The `grip-horizontal` icon.
+  static const WiredSvgIconData gripHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17112,9 +18040,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe395: WiredSvgIconData(
+  /// The `grip-vertical` icon.
+  static const WiredSvgIconData gripVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17155,9 +18084,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe396: WiredSvgIconData(
+  /// The `group` icon.
+  static const WiredSvgIconData group = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17180,9 +18110,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe397: WiredSvgIconData(
+  /// The `guitar` icon.
+  static const WiredSvgIconData guitar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17193,9 +18124,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe398: WiredSvgIconData(
+  /// The `ham` icon.
+  static const WiredSvgIconData ham = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17212,9 +18144,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe399: WiredSvgIconData(
+  /// The `hamburger` icon.
+  static const WiredSvgIconData hamburger = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17231,9 +18164,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe39a: WiredSvgIconData(
+  /// The `hammer` icon.
+  static const WiredSvgIconData hammer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17250,9 +18184,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe39b: WiredSvgIconData(
+  /// The `hand` icon.
+  static const WiredSvgIconData hand = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17269,9 +18204,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe39c: WiredSvgIconData(
+  /// The `hand-coins` icon.
+  static const WiredSvgIconData handCoins = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17300,9 +18236,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe39d: WiredSvgIconData(
+  /// The `hand-fist` icon.
+  static const WiredSvgIconData handFist = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17319,9 +18256,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe39e: WiredSvgIconData(
+  /// The `hand-grab` icon.
+  static const WiredSvgIconData handGrab = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17338,9 +18276,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe39f: WiredSvgIconData(
+  /// The `hand-heart` icon.
+  static const WiredSvgIconData handHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17363,9 +18302,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a0: WiredSvgIconData(
+  /// The `hand-helping` icon.
+  static const WiredSvgIconData handHelping = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17382,9 +18322,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a1: WiredSvgIconData(
+  /// The `hand-metal` icon.
+  static const WiredSvgIconData handMetal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17401,9 +18342,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a2: WiredSvgIconData(
+  /// The `hand-platter` icon.
+  static const WiredSvgIconData handPlatter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17426,9 +18368,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a3: WiredSvgIconData(
+  /// The `handbag` icon.
+  static const WiredSvgIconData handbag = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17445,9 +18388,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a4: WiredSvgIconData(
+  /// The `handshake` icon.
+  static const WiredSvgIconData handshake = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17470,9 +18414,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a5: WiredSvgIconData(
+  /// The `hard-drive` icon.
+  static const WiredSvgIconData hardDrive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17483,9 +18428,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a6: WiredSvgIconData(
+  /// The `hard-drive-download` icon.
+  static const WiredSvgIconData hardDriveDownload = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17508,9 +18454,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a7: WiredSvgIconData(
+  /// The `hard-drive-upload` icon.
+  static const WiredSvgIconData hardDriveUpload = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17533,9 +18480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a8: WiredSvgIconData(
+  /// The `hard-hat` icon.
+  static const WiredSvgIconData hardHat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17552,9 +18500,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3a9: WiredSvgIconData(
+  /// The `hash` icon.
+  static const WiredSvgIconData hash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17565,9 +18514,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3aa: WiredSvgIconData(
+  /// The `hat-glasses` icon.
+  static const WiredSvgIconData hatGlasses = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17590,9 +18540,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ab: WiredSvgIconData(
+  /// The `haze` icon.
+  static const WiredSvgIconData haze = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17603,9 +18554,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ac: WiredSvgIconData(
+  /// The `hd` icon.
+  static const WiredSvgIconData hd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17622,9 +18574,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ad: WiredSvgIconData(
+  /// The `hdmi-port` icon.
+  static const WiredSvgIconData hdmiPort = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17635,9 +18588,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ae: WiredSvgIconData(
+  /// The `heading` icon.
+  static const WiredSvgIconData heading = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17648,9 +18602,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3af: WiredSvgIconData(
+  /// The `heading-1` icon.
+  static const WiredSvgIconData heading1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17661,9 +18616,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b0: WiredSvgIconData(
+  /// The `heading-2` icon.
+  static const WiredSvgIconData heading2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17674,9 +18630,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b1: WiredSvgIconData(
+  /// The `heading-3` icon.
+  static const WiredSvgIconData heading3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17687,9 +18644,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b2: WiredSvgIconData(
+  /// The `heading-4` icon.
+  static const WiredSvgIconData heading4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17700,9 +18658,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b3: WiredSvgIconData(
+  /// The `heading-5` icon.
+  static const WiredSvgIconData heading5 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17713,9 +18672,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b4: WiredSvgIconData(
+  /// The `heading-6` icon.
+  static const WiredSvgIconData heading6 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17738,9 +18698,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b5: WiredSvgIconData(
+  /// The `headphone-off` icon.
+  static const WiredSvgIconData headphoneOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17751,9 +18712,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b6: WiredSvgIconData(
+  /// The `headphones` icon.
+  static const WiredSvgIconData headphones = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17764,9 +18726,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b7: WiredSvgIconData(
+  /// The `headset` icon.
+  static const WiredSvgIconData headset = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17783,9 +18746,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b8: WiredSvgIconData(
+  /// The `heart` icon.
+  static const WiredSvgIconData heart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17796,9 +18760,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3b9: WiredSvgIconData(
+  /// The `heart-crack` icon.
+  static const WiredSvgIconData heartCrack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17815,9 +18780,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ba: WiredSvgIconData(
+  /// The `heart-handshake` icon.
+  static const WiredSvgIconData heartHandshake = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17828,9 +18794,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3bb: WiredSvgIconData(
+  /// The `heart-minus` icon.
+  static const WiredSvgIconData heartMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17841,9 +18808,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3bc: WiredSvgIconData(
+  /// The `heart-off` icon.
+  static const WiredSvgIconData heartOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17854,9 +18822,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3bd: WiredSvgIconData(
+  /// The `heart-plus` icon.
+  static const WiredSvgIconData heartPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17867,9 +18836,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3be: WiredSvgIconData(
+  /// The `heart-pulse` icon.
+  static const WiredSvgIconData heartPulse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17886,9 +18856,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3bf: WiredSvgIconData(
+  /// The `heart-x` icon.
+  static const WiredSvgIconData heartX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17899,9 +18870,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c0: WiredSvgIconData(
+  /// The `heater` icon.
+  static const WiredSvgIconData heater = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17918,9 +18890,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c1: WiredSvgIconData(
+  /// The `helicopter` icon.
+  static const WiredSvgIconData helicopter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17937,9 +18910,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c2: WiredSvgIconData(
+  /// The `help-circle` icon.
+  static const WiredSvgIconData helpCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17956,9 +18930,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c3: WiredSvgIconData(
+  /// The `helping-hand` icon.
+  static const WiredSvgIconData helpingHand = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17975,9 +18950,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c4: WiredSvgIconData(
+  /// The `hexagon` icon.
+  static const WiredSvgIconData hexagon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -17988,9 +18964,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c5: WiredSvgIconData(
+  /// The `highlighter` icon.
+  static const WiredSvgIconData highlighter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18007,9 +18984,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c6: WiredSvgIconData(
+  /// The `history` icon.
+  static const WiredSvgIconData history = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18026,9 +19004,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c7: WiredSvgIconData(
+  /// The `home` icon.
+  static const WiredSvgIconData home = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18045,9 +19024,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c8: WiredSvgIconData(
+  /// The `hop` icon.
+  static const WiredSvgIconData hop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18082,9 +19062,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3c9: WiredSvgIconData(
+  /// The `hop-off` icon.
+  static const WiredSvgIconData hopOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18119,9 +19100,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ca: WiredSvgIconData(
+  /// The `hospital` icon.
+  static const WiredSvgIconData hospital = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18144,9 +19126,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3cb: WiredSvgIconData(
+  /// The `hotel` icon.
+  static const WiredSvgIconData hotel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18163,9 +19146,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3cc: WiredSvgIconData(
+  /// The `hourglass` icon.
+  static const WiredSvgIconData hourglass = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18176,9 +19160,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3cd: WiredSvgIconData(
+  /// The `hourglass-cog` icon.
+  static const WiredSvgIconData hourglassCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18201,9 +19186,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ce: WiredSvgIconData(
+  /// The `house` icon.
+  static const WiredSvgIconData house = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18220,9 +19206,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3cf: WiredSvgIconData(
+  /// The `house-heart` icon.
+  static const WiredSvgIconData houseHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18239,9 +19226,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d0: WiredSvgIconData(
+  /// The `house-plug` icon.
+  static const WiredSvgIconData housePlug = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18258,9 +19246,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d1: WiredSvgIconData(
+  /// The `house-plus` icon.
+  static const WiredSvgIconData housePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18277,9 +19266,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d2: WiredSvgIconData(
+  /// The `house-wifi` icon.
+  static const WiredSvgIconData houseWifi = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18302,9 +19292,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d3: WiredSvgIconData(
+  /// The `houses` icon.
+  static const WiredSvgIconData houses = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18321,9 +19312,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d4: WiredSvgIconData(
+  /// The `ice-cream` icon.
+  static const WiredSvgIconData iceCream = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18334,9 +19326,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d5: WiredSvgIconData(
+  /// The `ice-cream-2` icon.
+  static const WiredSvgIconData iceCream2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18359,9 +19352,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d6: WiredSvgIconData(
+  /// The `ice-cream-bowl` icon.
+  static const WiredSvgIconData iceCreamBowl = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18384,9 +19378,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d7: WiredSvgIconData(
+  /// The `ice-cream-cone` icon.
+  static const WiredSvgIconData iceCreamCone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18397,9 +19392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d8: WiredSvgIconData(
+  /// The `id-card` icon.
+  static const WiredSvgIconData idCard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18422,9 +19418,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3d9: WiredSvgIconData(
+  /// The `id-card-lanyard` icon.
+  static const WiredSvgIconData idCardLanyard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18447,9 +19444,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3da: WiredSvgIconData(
+  /// The `image` icon.
+  static const WiredSvgIconData image = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18472,9 +19470,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3db: WiredSvgIconData(
+  /// The `image-down` icon.
+  static const WiredSvgIconData imageDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18497,9 +19496,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3dc: WiredSvgIconData(
+  /// The `image-minus` icon.
+  static const WiredSvgIconData imageMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18522,9 +19522,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3dd: WiredSvgIconData(
+  /// The `image-off` icon.
+  static const WiredSvgIconData imageOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18541,9 +19542,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3de: WiredSvgIconData(
+  /// The `image-play` icon.
+  static const WiredSvgIconData imagePlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18566,9 +19568,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3df: WiredSvgIconData(
+  /// The `image-plus` icon.
+  static const WiredSvgIconData imagePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18591,9 +19594,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e0: WiredSvgIconData(
+  /// The `image-up` icon.
+  static const WiredSvgIconData imageUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18616,9 +19620,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e1: WiredSvgIconData(
+  /// The `image-upscale` icon.
+  static const WiredSvgIconData imageUpscale = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18635,9 +19640,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e2: WiredSvgIconData(
+  /// The `images` icon.
+  static const WiredSvgIconData images = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18667,9 +19673,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e3: WiredSvgIconData(
+  /// The `import` icon.
+  static const WiredSvgIconData import = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18686,9 +19693,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e4: WiredSvgIconData(
+  /// The `inbox` icon.
+  static const WiredSvgIconData inbox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18705,9 +19713,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e5: WiredSvgIconData(
+  /// The `indent` icon.
+  static const WiredSvgIconData indent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18718,9 +19727,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e6: WiredSvgIconData(
+  /// The `indian-rupee` icon.
+  static const WiredSvgIconData indianRupee = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18731,9 +19741,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e7: WiredSvgIconData(
+  /// The `infinity` icon.
+  static const WiredSvgIconData infinity = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18744,9 +19755,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e8: WiredSvgIconData(
+  /// The `info` icon.
+  static const WiredSvgIconData info = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18763,9 +19775,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3e9: WiredSvgIconData(
+  /// The `inspect` icon.
+  static const WiredSvgIconData inspect = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18782,9 +19795,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ea: WiredSvgIconData(
+  /// The `inspection-panel` icon.
+  static const WiredSvgIconData inspectionPanel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18801,9 +19815,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3eb: WiredSvgIconData(
+  /// The `italic` icon.
+  static const WiredSvgIconData italic = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18814,9 +19829,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ec: WiredSvgIconData(
+  /// The `iteration-ccw` icon.
+  static const WiredSvgIconData iterationCcw = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18833,9 +19849,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ed: WiredSvgIconData(
+  /// The `iteration-cw` icon.
+  static const WiredSvgIconData iterationCw = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18852,9 +19869,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ee: WiredSvgIconData(
+  /// The `iv-bag` icon.
+  static const WiredSvgIconData ivBag = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18871,9 +19889,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ef: WiredSvgIconData(
+  /// The `japanese-yen` icon.
+  static const WiredSvgIconData japaneseYen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18884,9 +19903,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f0: WiredSvgIconData(
+  /// The `jersey-pound` icon.
+  static const WiredSvgIconData jerseyPound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18897,9 +19917,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f1: WiredSvgIconData(
+  /// The `joystick` icon.
+  static const WiredSvgIconData joystick = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18916,9 +19937,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f2: WiredSvgIconData(
+  /// The `kanban` icon.
+  static const WiredSvgIconData kanban = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18929,9 +19951,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f3: WiredSvgIconData(
+  /// The `kanban-square` icon.
+  static const WiredSvgIconData kanbanSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18948,9 +19971,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f4: WiredSvgIconData(
+  /// The `kanban-square-dashed` icon.
+  static const WiredSvgIconData kanbanSquareDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18961,9 +19985,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f5: WiredSvgIconData(
+  /// The `kayak` icon.
+  static const WiredSvgIconData kayak = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18974,9 +19999,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f6: WiredSvgIconData(
+  /// The `key` icon.
+  static const WiredSvgIconData key = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -18993,9 +20019,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f7: WiredSvgIconData(
+  /// The `key-round` icon.
+  static const WiredSvgIconData keyRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19013,9 +20040,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f8: WiredSvgIconData(
+  /// The `key-square` icon.
+  static const WiredSvgIconData keySquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19026,9 +20054,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3f9: WiredSvgIconData(
+  /// The `keyboard` icon.
+  static const WiredSvgIconData keyboard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19045,9 +20074,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3fa: WiredSvgIconData(
+  /// The `keyboard-music` icon.
+  static const WiredSvgIconData keyboardMusic = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19064,9 +20094,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3fb: WiredSvgIconData(
+  /// The `keyboard-off` icon.
+  static const WiredSvgIconData keyboardOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19077,9 +20108,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3fc: WiredSvgIconData(
+  /// The `lamp` icon.
+  static const WiredSvgIconData lamp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19090,9 +20122,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3fd: WiredSvgIconData(
+  /// The `lamp-ceiling` icon.
+  static const WiredSvgIconData lampCeiling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19109,9 +20142,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3fe: WiredSvgIconData(
+  /// The `lamp-desk` icon.
+  static const WiredSvgIconData lampDesk = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19128,9 +20162,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe3ff: WiredSvgIconData(
+  /// The `lamp-floor` icon.
+  static const WiredSvgIconData lampFloor = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19141,9 +20176,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe400: WiredSvgIconData(
+  /// The `lamp-wall-down` icon.
+  static const WiredSvgIconData lampWallDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19154,9 +20190,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe401: WiredSvgIconData(
+  /// The `lamp-wall-up` icon.
+  static const WiredSvgIconData lampWallUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19173,9 +20210,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe402: WiredSvgIconData(
+  /// The `land-plot` icon.
+  static const WiredSvgIconData landPlot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19192,9 +20230,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe403: WiredSvgIconData(
+  /// The `landmark` icon.
+  static const WiredSvgIconData landmark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19205,9 +20244,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe404: WiredSvgIconData(
+  /// The `languages` icon.
+  static const WiredSvgIconData languages = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19218,9 +20258,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe405: WiredSvgIconData(
+  /// The `laptop` icon.
+  static const WiredSvgIconData laptop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19231,9 +20272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe406: WiredSvgIconData(
+  /// The `laptop-2` icon.
+  static const WiredSvgIconData laptop2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19250,9 +20292,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe407: WiredSvgIconData(
+  /// The `laptop-minimal` icon.
+  static const WiredSvgIconData laptopMinimal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19269,9 +20312,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe408: WiredSvgIconData(
+  /// The `laptop-minimal-check` icon.
+  static const WiredSvgIconData laptopMinimalCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19288,9 +20332,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe409: WiredSvgIconData(
+  /// The `lasso` icon.
+  static const WiredSvgIconData lasso = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19307,9 +20352,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe40a: WiredSvgIconData(
+  /// The `lasso-select` icon.
+  static const WiredSvgIconData lassoSelect = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19326,9 +20372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe40b: WiredSvgIconData(
+  /// The `layer-arrow-down` icon.
+  static const WiredSvgIconData layerArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19345,9 +20392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe40c: WiredSvgIconData(
+  /// The `layer-arrow-up` icon.
+  static const WiredSvgIconData layerArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19358,9 +20406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe40d: WiredSvgIconData(
+  /// The `layers` icon.
+  static const WiredSvgIconData layers = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19383,9 +20432,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe40e: WiredSvgIconData(
+  /// The `layers-2` icon.
+  static const WiredSvgIconData layers2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19396,9 +20446,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe40f: WiredSvgIconData(
+  /// The `layers-arrow-down` icon.
+  static const WiredSvgIconData layersArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19409,9 +20460,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe410: WiredSvgIconData(
+  /// The `layers-arrow-up` icon.
+  static const WiredSvgIconData layersArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19428,9 +20480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe411: WiredSvgIconData(
+  /// The `layers-minus` icon.
+  static const WiredSvgIconData layersMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19441,9 +20494,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe412: WiredSvgIconData(
+  /// The `layers-plus` icon.
+  static const WiredSvgIconData layersPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19454,9 +20508,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe413: WiredSvgIconData(
+  /// The `layout` icon.
+  static const WiredSvgIconData layout = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19473,9 +20528,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe414: WiredSvgIconData(
+  /// The `layout-arrow-down` icon.
+  static const WiredSvgIconData layoutArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19498,9 +20554,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe415: WiredSvgIconData(
+  /// The `layout-arrow-right` icon.
+  static const WiredSvgIconData layoutArrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19523,9 +20580,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe416: WiredSvgIconData(
+  /// The `layout-dashboard` icon.
+  static const WiredSvgIconData layoutDashboard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19554,9 +20612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe417: WiredSvgIconData(
+  /// The `layout-freeform` icon.
+  static const WiredSvgIconData layoutFreeform = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19579,9 +20638,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe418: WiredSvgIconData(
+  /// The `layout-grid` icon.
+  static const WiredSvgIconData layoutGrid = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19610,9 +20670,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe419: WiredSvgIconData(
+  /// The `layout-list` icon.
+  static const WiredSvgIconData layoutList = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19635,9 +20696,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe41a: WiredSvgIconData(
+  /// The `layout-panel-left` icon.
+  static const WiredSvgIconData layoutPanelLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19660,9 +20722,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe41b: WiredSvgIconData(
+  /// The `layout-panel-top` icon.
+  static const WiredSvgIconData layoutPanelTop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19685,9 +20748,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe41c: WiredSvgIconData(
+  /// The `layout-template` icon.
+  static const WiredSvgIconData layoutTemplate = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19710,9 +20774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe41d: WiredSvgIconData(
+  /// The `leaf` icon.
+  static const WiredSvgIconData leaf = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19729,9 +20794,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe41e: WiredSvgIconData(
+  /// The `leafy-green` icon.
+  static const WiredSvgIconData leafyGreen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19742,9 +20808,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe41f: WiredSvgIconData(
+  /// The `lectern` icon.
+  static const WiredSvgIconData lectern = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19761,9 +20828,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe420: WiredSvgIconData(
+  /// The `lens-concave` icon.
+  static const WiredSvgIconData lensConcave = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19774,9 +20842,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe421: WiredSvgIconData(
+  /// The `lens-convex` icon.
+  static const WiredSvgIconData lensConvex = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19787,9 +20856,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe422: WiredSvgIconData(
+  /// The `library` icon.
+  static const WiredSvgIconData library = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19800,9 +20870,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe423: WiredSvgIconData(
+  /// The `library-big` icon.
+  static const WiredSvgIconData libraryBig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19819,9 +20890,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe424: WiredSvgIconData(
+  /// The `library-square` icon.
+  static const WiredSvgIconData librarySquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19838,9 +20910,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe425: WiredSvgIconData(
+  /// The `life-buoy` icon.
+  static const WiredSvgIconData lifeBuoy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19863,9 +20936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe426: WiredSvgIconData(
+  /// The `ligature` icon.
+  static const WiredSvgIconData ligature = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19876,9 +20950,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe427: WiredSvgIconData(
+  /// The `lightbulb` icon.
+  static const WiredSvgIconData lightbulb = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19889,9 +20964,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe428: WiredSvgIconData(
+  /// The `lightbulb-off` icon.
+  static const WiredSvgIconData lightbulbOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19902,9 +20978,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe429: WiredSvgIconData(
+  /// The `lighthouse` icon.
+  static const WiredSvgIconData lighthouse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19915,9 +20992,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe42a: WiredSvgIconData(
+  /// The `line-dot-right-horizontal` icon.
+  static const WiredSvgIconData lineDotRightHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19934,9 +21012,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe42b: WiredSvgIconData(
+  /// The `line-squiggle` icon.
+  static const WiredSvgIconData lineSquiggle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19947,9 +21026,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe42c: WiredSvgIconData(
+  /// The `line-style` icon.
+  static const WiredSvgIconData lineStyle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19960,9 +21040,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe42d: WiredSvgIconData(
+  /// The `link` icon.
+  static const WiredSvgIconData link = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19979,9 +21060,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe42e: WiredSvgIconData(
+  /// The `link-2` icon.
+  static const WiredSvgIconData link2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -19992,9 +21074,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe42f: WiredSvgIconData(
+  /// The `link-2-off` icon.
+  static const WiredSvgIconData link2Off = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20005,9 +21088,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe430: WiredSvgIconData(
+  /// The `list` icon.
+  static const WiredSvgIconData list = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20018,9 +21102,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe431: WiredSvgIconData(
+  /// The `list-check` icon.
+  static const WiredSvgIconData listCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20031,9 +21116,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe432: WiredSvgIconData(
+  /// The `list-checks` icon.
+  static const WiredSvgIconData listChecks = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20044,9 +21130,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe433: WiredSvgIconData(
+  /// The `list-chevrons-down-up` icon.
+  static const WiredSvgIconData listChevronsDownUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20057,9 +21144,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe434: WiredSvgIconData(
+  /// The `list-chevrons-up-down` icon.
+  static const WiredSvgIconData listChevronsUpDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20070,9 +21158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe435: WiredSvgIconData(
+  /// The `list-clock` icon.
+  static const WiredSvgIconData listClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20089,9 +21178,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe436: WiredSvgIconData(
+  /// The `list-collapse` icon.
+  static const WiredSvgIconData listCollapse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20102,9 +21192,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe437: WiredSvgIconData(
+  /// The `list-end` icon.
+  static const WiredSvgIconData listEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20121,9 +21212,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe438: WiredSvgIconData(
+  /// The `list-filter` icon.
+  static const WiredSvgIconData listFilter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20134,9 +21226,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe439: WiredSvgIconData(
+  /// The `list-filter-plus` icon.
+  static const WiredSvgIconData listFilterPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20147,9 +21240,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe43a: WiredSvgIconData(
+  /// The `list-indent-decrease` icon.
+  static const WiredSvgIconData listIndentDecrease = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20160,9 +21254,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe43b: WiredSvgIconData(
+  /// The `list-indent-increase` icon.
+  static const WiredSvgIconData listIndentIncrease = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20173,9 +21268,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe43c: WiredSvgIconData(
+  /// The `list-minus` icon.
+  static const WiredSvgIconData listMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20186,9 +21282,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe43d: WiredSvgIconData(
+  /// The `list-music` icon.
+  static const WiredSvgIconData listMusic = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20205,9 +21302,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe43e: WiredSvgIconData(
+  /// The `list-ordered` icon.
+  static const WiredSvgIconData listOrdered = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20218,9 +21316,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe43f: WiredSvgIconData(
+  /// The `list-plus` icon.
+  static const WiredSvgIconData listPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20231,9 +21330,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe440: WiredSvgIconData(
+  /// The `list-restart` icon.
+  static const WiredSvgIconData listRestart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20250,9 +21350,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe441: WiredSvgIconData(
+  /// The `list-sort-ascending` icon.
+  static const WiredSvgIconData listSortAscending = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20263,9 +21364,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe442: WiredSvgIconData(
+  /// The `list-sort-descending` icon.
+  static const WiredSvgIconData listSortDescending = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20276,9 +21378,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe443: WiredSvgIconData(
+  /// The `list-start` icon.
+  static const WiredSvgIconData listStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20295,9 +21398,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe444: WiredSvgIconData(
+  /// The `list-todo` icon.
+  static const WiredSvgIconData listTodo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20314,9 +21418,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe445: WiredSvgIconData(
+  /// The `list-tree` icon.
+  static const WiredSvgIconData listTree = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20333,9 +21438,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe446: WiredSvgIconData(
+  /// The `list-video` icon.
+  static const WiredSvgIconData listVideo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20346,9 +21452,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe447: WiredSvgIconData(
+  /// The `list-x` icon.
+  static const WiredSvgIconData listX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20359,9 +21466,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe448: WiredSvgIconData(
+  /// The `loader` icon.
+  static const WiredSvgIconData loader = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20372,9 +21480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe449: WiredSvgIconData(
+  /// The `loader-2` icon.
+  static const WiredSvgIconData loader2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20385,9 +21494,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe44a: WiredSvgIconData(
+  /// The `loader-circle` icon.
+  static const WiredSvgIconData loaderCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20398,9 +21508,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe44b: WiredSvgIconData(
+  /// The `loader-pinwheel` icon.
+  static const WiredSvgIconData loaderPinwheel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20429,9 +21540,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe44c: WiredSvgIconData(
+  /// The `locate` icon.
+  static const WiredSvgIconData locate = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20448,9 +21560,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe44d: WiredSvgIconData(
+  /// The `locate-fixed` icon.
+  static const WiredSvgIconData locateFixed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20473,9 +21586,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe44e: WiredSvgIconData(
+  /// The `locate-off` icon.
+  static const WiredSvgIconData locateOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20486,9 +21600,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe44f: WiredSvgIconData(
+  /// The `location-edit` icon.
+  static const WiredSvgIconData locationEdit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20505,9 +21620,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe450: WiredSvgIconData(
+  /// The `lock` icon.
+  static const WiredSvgIconData lock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20524,9 +21640,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe451: WiredSvgIconData(
+  /// The `lock-keyhole` icon.
+  static const WiredSvgIconData lockKeyhole = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20549,9 +21666,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe452: WiredSvgIconData(
+  /// The `lock-keyhole-open` icon.
+  static const WiredSvgIconData lockKeyholeOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20574,9 +21692,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe453: WiredSvgIconData(
+  /// The `lock-open` icon.
+  static const WiredSvgIconData lockOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20593,9 +21712,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe454: WiredSvgIconData(
+  /// The `log-in` icon.
+  static const WiredSvgIconData logIn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20606,9 +21726,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe455: WiredSvgIconData(
+  /// The `log-out` icon.
+  static const WiredSvgIconData logOut = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20619,9 +21740,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe456: WiredSvgIconData(
+  /// The `logs` icon.
+  static const WiredSvgIconData logs = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20632,9 +21754,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe457: WiredSvgIconData(
+  /// The `lollipop` icon.
+  static const WiredSvgIconData lollipop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20651,9 +21774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe458: WiredSvgIconData(
+  /// The `luggage` icon.
+  static const WiredSvgIconData luggage = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20682,9 +21806,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe459: WiredSvgIconData(
+  /// The `m-square` icon.
+  static const WiredSvgIconData mSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20701,9 +21826,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe45a: WiredSvgIconData(
+  /// The `magnet` icon.
+  static const WiredSvgIconData magnet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20714,9 +21840,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe45b: WiredSvgIconData(
+  /// The `mail` icon.
+  static const WiredSvgIconData mail = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20733,9 +21860,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe45c: WiredSvgIconData(
+  /// The `mail-badge` icon.
+  static const WiredSvgIconData mailBadge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20758,9 +21886,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe45d: WiredSvgIconData(
+  /// The `mail-check` icon.
+  static const WiredSvgIconData mailCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20777,9 +21906,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe45e: WiredSvgIconData(
+  /// The `mail-clock` icon.
+  static const WiredSvgIconData mailClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20796,9 +21926,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe45f: WiredSvgIconData(
+  /// The `mail-minus` icon.
+  static const WiredSvgIconData mailMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20815,9 +21946,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe460: WiredSvgIconData(
+  /// The `mail-open` icon.
+  static const WiredSvgIconData mailOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20834,9 +21966,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe461: WiredSvgIconData(
+  /// The `mail-pen` icon.
+  static const WiredSvgIconData mailPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20853,9 +21986,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe462: WiredSvgIconData(
+  /// The `mail-plus` icon.
+  static const WiredSvgIconData mailPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20872,9 +22006,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe463: WiredSvgIconData(
+  /// The `mail-question` icon.
+  static const WiredSvgIconData mailQuestion = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20891,9 +22026,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe464: WiredSvgIconData(
+  /// The `mail-question-mark` icon.
+  static const WiredSvgIconData mailQuestionMark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20910,9 +22046,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe465: WiredSvgIconData(
+  /// The `mail-search` icon.
+  static const WiredSvgIconData mailSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20941,9 +22078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe466: WiredSvgIconData(
+  /// The `mail-warning` icon.
+  static const WiredSvgIconData mailWarning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20960,9 +22098,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe467: WiredSvgIconData(
+  /// The `mail-x` icon.
+  static const WiredSvgIconData mailX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20979,9 +22118,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe468: WiredSvgIconData(
+  /// The `mailbox` icon.
+  static const WiredSvgIconData mailbox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -20998,9 +22138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe469: WiredSvgIconData(
+  /// The `mails` icon.
+  static const WiredSvgIconData mails = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21017,9 +22158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe46a: WiredSvgIconData(
+  /// The `map` icon.
+  static const WiredSvgIconData map = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21030,9 +22172,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe46b: WiredSvgIconData(
+  /// The `map-minus` icon.
+  static const WiredSvgIconData mapMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21043,9 +22186,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe46c: WiredSvgIconData(
+  /// The `map-pin` icon.
+  static const WiredSvgIconData mapPin = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21062,9 +22206,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe46d: WiredSvgIconData(
+  /// The `map-pin-check` icon.
+  static const WiredSvgIconData mapPinCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21087,9 +22232,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe46e: WiredSvgIconData(
+  /// The `map-pin-check-inside` icon.
+  static const WiredSvgIconData mapPinCheckInside = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21106,9 +22252,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe46f: WiredSvgIconData(
+  /// The `map-pin-house` icon.
+  static const WiredSvgIconData mapPinHouse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21125,9 +22272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe470: WiredSvgIconData(
+  /// The `map-pin-minus` icon.
+  static const WiredSvgIconData mapPinMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21150,9 +22298,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe471: WiredSvgIconData(
+  /// The `map-pin-minus-inside` icon.
+  static const WiredSvgIconData mapPinMinusInside = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21163,9 +22312,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe472: WiredSvgIconData(
+  /// The `map-pin-off` icon.
+  static const WiredSvgIconData mapPinOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21182,9 +22332,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe473: WiredSvgIconData(
+  /// The `map-pin-pen` icon.
+  static const WiredSvgIconData mapPinPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21201,9 +22352,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe474: WiredSvgIconData(
+  /// The `map-pin-plus` icon.
+  static const WiredSvgIconData mapPinPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21226,9 +22378,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe475: WiredSvgIconData(
+  /// The `map-pin-plus-inside` icon.
+  static const WiredSvgIconData mapPinPlusInside = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21239,9 +22392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe476: WiredSvgIconData(
+  /// The `map-pin-search` icon.
+  static const WiredSvgIconData mapPinSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21264,9 +22418,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe477: WiredSvgIconData(
+  /// The `map-pin-x` icon.
+  static const WiredSvgIconData mapPinX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21289,9 +22444,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe478: WiredSvgIconData(
+  /// The `map-pin-x-inside` icon.
+  static const WiredSvgIconData mapPinXInside = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21302,9 +22458,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe479: WiredSvgIconData(
+  /// The `map-pinned` icon.
+  static const WiredSvgIconData mapPinned = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21327,9 +22484,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe47a: WiredSvgIconData(
+  /// The `map-plus` icon.
+  static const WiredSvgIconData mapPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21340,9 +22498,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe47b: WiredSvgIconData(
+  /// The `mars` icon.
+  static const WiredSvgIconData mars = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21359,9 +22518,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe47c: WiredSvgIconData(
+  /// The `mars-stroke` icon.
+  static const WiredSvgIconData marsStroke = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21378,9 +22538,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe47d: WiredSvgIconData(
+  /// The `martini` icon.
+  static const WiredSvgIconData martini = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21391,9 +22552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe47e: WiredSvgIconData(
+  /// The `maximize` icon.
+  static const WiredSvgIconData maximize = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21404,9 +22566,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe47f: WiredSvgIconData(
+  /// The `maximize-2` icon.
+  static const WiredSvgIconData maximize2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21417,9 +22580,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe480: WiredSvgIconData(
+  /// The `medal` icon.
+  static const WiredSvgIconData medal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21442,9 +22606,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe481: WiredSvgIconData(
+  /// The `megaphone` icon.
+  static const WiredSvgIconData megaphone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21461,9 +22626,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe482: WiredSvgIconData(
+  /// The `megaphone-off` icon.
+  static const WiredSvgIconData megaphoneOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21480,9 +22646,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe483: WiredSvgIconData(
+  /// The `memory-stick` icon.
+  static const WiredSvgIconData memoryStick = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21499,9 +22666,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe484: WiredSvgIconData(
+  /// The `menu` icon.
+  static const WiredSvgIconData menu = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21512,9 +22680,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe485: WiredSvgIconData(
+  /// The `menu-square` icon.
+  static const WiredSvgIconData menuSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21531,9 +22700,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe486: WiredSvgIconData(
+  /// The `merge` icon.
+  static const WiredSvgIconData merge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21550,9 +22720,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe487: WiredSvgIconData(
+  /// The `message-circle` icon.
+  static const WiredSvgIconData messageCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21563,9 +22734,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe488: WiredSvgIconData(
+  /// The `message-circle-check` icon.
+  static const WiredSvgIconData messageCircleCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21582,9 +22754,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe489: WiredSvgIconData(
+  /// The `message-circle-code` icon.
+  static const WiredSvgIconData messageCircleCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21601,9 +22774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe48a: WiredSvgIconData(
+  /// The `message-circle-dashed` icon.
+  static const WiredSvgIconData messageCircleDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21614,9 +22788,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe48b: WiredSvgIconData(
+  /// The `message-circle-dashed-check` icon.
+  static const WiredSvgIconData messageCircleDashedCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21627,9 +22802,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe48c: WiredSvgIconData(
+  /// The `message-circle-heart` icon.
+  static const WiredSvgIconData messageCircleHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21646,9 +22822,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe48d: WiredSvgIconData(
+  /// The `message-circle-more` icon.
+  static const WiredSvgIconData messageCircleMore = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21659,9 +22836,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe48e: WiredSvgIconData(
+  /// The `message-circle-off` icon.
+  static const WiredSvgIconData messageCircleOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21672,9 +22850,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe48f: WiredSvgIconData(
+  /// The `message-circle-plus` icon.
+  static const WiredSvgIconData messageCirclePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21685,9 +22864,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe490: WiredSvgIconData(
+  /// The `message-circle-question` icon.
+  static const WiredSvgIconData messageCircleQuestion = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21704,9 +22884,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe491: WiredSvgIconData(
+  /// The `message-circle-question-mark` icon.
+  static const WiredSvgIconData messageCircleQuestionMark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21723,9 +22904,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe492: WiredSvgIconData(
+  /// The `message-circle-reply` icon.
+  static const WiredSvgIconData messageCircleReply = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21748,9 +22930,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe493: WiredSvgIconData(
+  /// The `message-circle-warning` icon.
+  static const WiredSvgIconData messageCircleWarning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21761,9 +22944,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe494: WiredSvgIconData(
+  /// The `message-circle-x` icon.
+  static const WiredSvgIconData messageCircleX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21774,9 +22958,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe495: WiredSvgIconData(
+  /// The `message-square` icon.
+  static const WiredSvgIconData messageSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21787,9 +22972,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe496: WiredSvgIconData(
+  /// The `message-square-check` icon.
+  static const WiredSvgIconData messageSquareCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21806,9 +22992,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe497: WiredSvgIconData(
+  /// The `message-square-code` icon.
+  static const WiredSvgIconData messageSquareCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21825,9 +23012,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe498: WiredSvgIconData(
+  /// The `message-square-dashed` icon.
+  static const WiredSvgIconData messageSquareDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21838,9 +23026,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe499: WiredSvgIconData(
+  /// The `message-square-diff` icon.
+  static const WiredSvgIconData messageSquareDiff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21851,9 +23040,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe49a: WiredSvgIconData(
+  /// The `message-square-dot` icon.
+  static const WiredSvgIconData messageSquareDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21870,9 +23060,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe49b: WiredSvgIconData(
+  /// The `message-square-heart` icon.
+  static const WiredSvgIconData messageSquareHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21889,9 +23080,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe49c: WiredSvgIconData(
+  /// The `message-square-lock` icon.
+  static const WiredSvgIconData messageSquareLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21914,9 +23106,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe49d: WiredSvgIconData(
+  /// The `message-square-more` icon.
+  static const WiredSvgIconData messageSquareMore = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21927,9 +23120,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe49e: WiredSvgIconData(
+  /// The `message-square-off` icon.
+  static const WiredSvgIconData messageSquareOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21940,9 +23134,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe49f: WiredSvgIconData(
+  /// The `message-square-plus` icon.
+  static const WiredSvgIconData messageSquarePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21953,9 +23148,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a0: WiredSvgIconData(
+  /// The `message-square-quote` icon.
+  static const WiredSvgIconData messageSquareQuote = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -21978,9 +23174,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a1: WiredSvgIconData(
+  /// The `message-square-reply` icon.
+  static const WiredSvgIconData messageSquareReply = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22003,9 +23200,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a2: WiredSvgIconData(
+  /// The `message-square-share` icon.
+  static const WiredSvgIconData messageSquareShare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22016,9 +23214,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a3: WiredSvgIconData(
+  /// The `message-square-text` icon.
+  static const WiredSvgIconData messageSquareText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22029,9 +23228,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a4: WiredSvgIconData(
+  /// The `message-square-warning` icon.
+  static const WiredSvgIconData messageSquareWarning = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22042,9 +23242,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a5: WiredSvgIconData(
+  /// The `message-square-x` icon.
+  static const WiredSvgIconData messageSquareX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22055,9 +23256,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a6: WiredSvgIconData(
+  /// The `messages-circle` icon.
+  static const WiredSvgIconData messagesCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22068,9 +23270,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a7: WiredSvgIconData(
+  /// The `messages-square` icon.
+  static const WiredSvgIconData messagesSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22081,9 +23284,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a8: WiredSvgIconData(
+  /// The `metronome` icon.
+  static const WiredSvgIconData metronome = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22100,9 +23304,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4a9: WiredSvgIconData(
+  /// The `mic` icon.
+  static const WiredSvgIconData mic = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22119,9 +23324,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4aa: WiredSvgIconData(
+  /// The `mic-2` icon.
+  static const WiredSvgIconData mic2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22144,9 +23350,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ab: WiredSvgIconData(
+  /// The `mic-audio-lines` icon.
+  static const WiredSvgIconData micAudioLines = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22163,9 +23370,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ac: WiredSvgIconData(
+  /// The `mic-off` icon.
+  static const WiredSvgIconData micOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22182,9 +23390,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ad: WiredSvgIconData(
+  /// The `mic-signal` icon.
+  static const WiredSvgIconData micSignal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22201,9 +23410,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ae: WiredSvgIconData(
+  /// The `mic-vocal` icon.
+  static const WiredSvgIconData micVocal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22226,9 +23436,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4af: WiredSvgIconData(
+  /// The `microchip` icon.
+  static const WiredSvgIconData microchip = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22245,9 +23456,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b0: WiredSvgIconData(
+  /// The `microscope` icon.
+  static const WiredSvgIconData microscope = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22258,9 +23470,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b1: WiredSvgIconData(
+  /// The `microwave` icon.
+  static const WiredSvgIconData microwave = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22283,9 +23496,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b2: WiredSvgIconData(
+  /// The `midi-port` icon.
+  static const WiredSvgIconData midiPort = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22302,9 +23516,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b3: WiredSvgIconData(
+  /// The `milestone` icon.
+  static const WiredSvgIconData milestone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22315,9 +23530,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b4: WiredSvgIconData(
+  /// The `milk` icon.
+  static const WiredSvgIconData milk = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22334,9 +23550,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b5: WiredSvgIconData(
+  /// The `milk-off` icon.
+  static const WiredSvgIconData milkOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22353,9 +23570,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b6: WiredSvgIconData(
+  /// The `minimize` icon.
+  static const WiredSvgIconData minimize = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22366,9 +23584,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b7: WiredSvgIconData(
+  /// The `minimize-2` icon.
+  static const WiredSvgIconData minimize2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22379,9 +23598,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b8: WiredSvgIconData(
+  /// The `minus` icon.
+  static const WiredSvgIconData minus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22392,9 +23612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4b9: WiredSvgIconData(
+  /// The `minus-circle` icon.
+  static const WiredSvgIconData minusCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22411,9 +23632,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ba: WiredSvgIconData(
+  /// The `minus-square` icon.
+  static const WiredSvgIconData minusSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22430,9 +23652,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4bb: WiredSvgIconData(
+  /// The `mirror-rectangular` icon.
+  static const WiredSvgIconData mirrorRectangular = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22449,9 +23672,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4bc: WiredSvgIconData(
+  /// The `mirror-round` icon.
+  static const WiredSvgIconData mirrorRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22468,9 +23692,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4bd: WiredSvgIconData(
+  /// The `monitor` icon.
+  static const WiredSvgIconData monitor = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22487,9 +23712,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4be: WiredSvgIconData(
+  /// The `monitor-check` icon.
+  static const WiredSvgIconData monitorCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22512,9 +23738,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4bf: WiredSvgIconData(
+  /// The `monitor-cloud` icon.
+  static const WiredSvgIconData monitorCloud = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22531,9 +23758,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c0: WiredSvgIconData(
+  /// The `monitor-cog` icon.
+  static const WiredSvgIconData monitorCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22550,9 +23778,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c1: WiredSvgIconData(
+  /// The `monitor-dot` icon.
+  static const WiredSvgIconData monitorDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22569,9 +23798,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c2: WiredSvgIconData(
+  /// The `monitor-down` icon.
+  static const WiredSvgIconData monitorDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22594,9 +23824,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c3: WiredSvgIconData(
+  /// The `monitor-off` icon.
+  static const WiredSvgIconData monitorOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22607,9 +23838,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c4: WiredSvgIconData(
+  /// The `monitor-pause` icon.
+  static const WiredSvgIconData monitorPause = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22632,9 +23864,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c5: WiredSvgIconData(
+  /// The `monitor-play` icon.
+  static const WiredSvgIconData monitorPlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22651,9 +23884,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c6: WiredSvgIconData(
+  /// The `monitor-smartphone` icon.
+  static const WiredSvgIconData monitorSmartphone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22670,9 +23904,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c7: WiredSvgIconData(
+  /// The `monitor-speaker` icon.
+  static const WiredSvgIconData monitorSpeaker = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22701,9 +23936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c8: WiredSvgIconData(
+  /// The `monitor-stop` icon.
+  static const WiredSvgIconData monitorStop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22726,9 +23962,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4c9: WiredSvgIconData(
+  /// The `monitor-up` icon.
+  static const WiredSvgIconData monitorUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22751,9 +23988,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ca: WiredSvgIconData(
+  /// The `monitor-x` icon.
+  static const WiredSvgIconData monitorX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22776,9 +24014,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4cb: WiredSvgIconData(
+  /// The `moon` icon.
+  static const WiredSvgIconData moon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22789,9 +24028,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4cc: WiredSvgIconData(
+  /// The `moon-star` icon.
+  static const WiredSvgIconData moonStar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22802,9 +24042,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4cd: WiredSvgIconData(
+  /// The `mop` icon.
+  static const WiredSvgIconData mop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22821,9 +24062,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ce: WiredSvgIconData(
+  /// The `mop-sparkles` icon.
+  static const WiredSvgIconData mopSparkles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22846,9 +24088,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4cf: WiredSvgIconData(
+  /// The `more-horizontal` icon.
+  static const WiredSvgIconData moreHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22871,9 +24114,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d0: WiredSvgIconData(
+  /// The `more-vertical` icon.
+  static const WiredSvgIconData moreVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22896,9 +24140,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d1: WiredSvgIconData(
+  /// The `mosque` icon.
+  static const WiredSvgIconData mosque = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22915,9 +24160,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d2: WiredSvgIconData(
+  /// The `motorbike` icon.
+  static const WiredSvgIconData motorbike = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22946,9 +24192,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d3: WiredSvgIconData(
+  /// The `mountain` icon.
+  static const WiredSvgIconData mountain = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22959,9 +24206,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d4: WiredSvgIconData(
+  /// The `mountain-snow` icon.
+  static const WiredSvgIconData mountainSnow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22978,9 +24226,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d5: WiredSvgIconData(
+  /// The `mouse` icon.
+  static const WiredSvgIconData mouse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -22997,9 +24246,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d6: WiredSvgIconData(
+  /// The `mouse-left` icon.
+  static const WiredSvgIconData mouseLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23016,9 +24266,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d7: WiredSvgIconData(
+  /// The `mouse-off` icon.
+  static const WiredSvgIconData mouseOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23029,9 +24280,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d8: WiredSvgIconData(
+  /// The `mouse-pointer` icon.
+  static const WiredSvgIconData mousePointer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23042,9 +24294,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4d9: WiredSvgIconData(
+  /// The `mouse-pointer-2` icon.
+  static const WiredSvgIconData mousePointer2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23055,9 +24308,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4da: WiredSvgIconData(
+  /// The `mouse-pointer-2-off` icon.
+  static const WiredSvgIconData mousePointer2Off = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23068,9 +24322,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4db: WiredSvgIconData(
+  /// The `mouse-pointer-ban` icon.
+  static const WiredSvgIconData mousePointerBan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23093,9 +24348,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4dc: WiredSvgIconData(
+  /// The `mouse-pointer-click` icon.
+  static const WiredSvgIconData mousePointerClick = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23106,9 +24362,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4dd: WiredSvgIconData(
+  /// The `mouse-pointer-square` icon.
+  static const WiredSvgIconData mousePointerSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23125,9 +24382,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4de: WiredSvgIconData(
+  /// The `mouse-pointer-square-dashed` icon.
+  static const WiredSvgIconData mousePointerSquareDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23138,9 +24396,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4df: WiredSvgIconData(
+  /// The `mouse-right` icon.
+  static const WiredSvgIconData mouseRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23157,9 +24416,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e0: WiredSvgIconData(
+  /// The `mouth` icon.
+  static const WiredSvgIconData mouth = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23176,9 +24436,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e1: WiredSvgIconData(
+  /// The `mouth-off` icon.
+  static const WiredSvgIconData mouthOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23195,9 +24456,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e2: WiredSvgIconData(
+  /// The `move` icon.
+  static const WiredSvgIconData move = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23208,9 +24470,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e3: WiredSvgIconData(
+  /// The `move-3-d` icon.
+  static const WiredSvgIconData move3D = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23227,9 +24490,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e4: WiredSvgIconData(
+  /// The `move-3d` icon.
+  static const WiredSvgIconData move3d = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23246,9 +24510,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e5: WiredSvgIconData(
+  /// The `move-diagonal` icon.
+  static const WiredSvgIconData moveDiagonal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23259,9 +24524,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e6: WiredSvgIconData(
+  /// The `move-diagonal-2` icon.
+  static const WiredSvgIconData moveDiagonal2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23272,9 +24538,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e7: WiredSvgIconData(
+  /// The `move-down` icon.
+  static const WiredSvgIconData moveDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23285,9 +24552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e8: WiredSvgIconData(
+  /// The `move-down-left` icon.
+  static const WiredSvgIconData moveDownLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23298,9 +24566,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4e9: WiredSvgIconData(
+  /// The `move-down-right` icon.
+  static const WiredSvgIconData moveDownRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23311,9 +24580,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ea: WiredSvgIconData(
+  /// The `move-horizontal` icon.
+  static const WiredSvgIconData moveHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23324,9 +24594,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4eb: WiredSvgIconData(
+  /// The `move-left` icon.
+  static const WiredSvgIconData moveLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23337,9 +24608,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ec: WiredSvgIconData(
+  /// The `move-right` icon.
+  static const WiredSvgIconData moveRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23350,9 +24622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ed: WiredSvgIconData(
+  /// The `move-up` icon.
+  static const WiredSvgIconData moveUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23363,9 +24636,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ee: WiredSvgIconData(
+  /// The `move-up-left` icon.
+  static const WiredSvgIconData moveUpLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23376,9 +24650,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ef: WiredSvgIconData(
+  /// The `move-up-right` icon.
+  static const WiredSvgIconData moveUpRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23389,9 +24664,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f0: WiredSvgIconData(
+  /// The `move-vertical` icon.
+  static const WiredSvgIconData moveVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23402,9 +24678,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f1: WiredSvgIconData(
+  /// The `music` icon.
+  static const WiredSvgIconData music = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23427,9 +24704,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f2: WiredSvgIconData(
+  /// The `music-2` icon.
+  static const WiredSvgIconData music2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23446,9 +24724,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f3: WiredSvgIconData(
+  /// The `music-3` icon.
+  static const WiredSvgIconData music3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23465,9 +24744,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f4: WiredSvgIconData(
+  /// The `music-4` icon.
+  static const WiredSvgIconData music4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23490,9 +24770,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f5: WiredSvgIconData(
+  /// The `navigation` icon.
+  static const WiredSvgIconData navigation = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23503,9 +24784,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f6: WiredSvgIconData(
+  /// The `navigation-2` icon.
+  static const WiredSvgIconData navigation2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23516,9 +24798,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f7: WiredSvgIconData(
+  /// The `navigation-2-off` icon.
+  static const WiredSvgIconData navigation2Off = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23529,9 +24812,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f8: WiredSvgIconData(
+  /// The `navigation-off` icon.
+  static const WiredSvgIconData navigationOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23542,9 +24826,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4f9: WiredSvgIconData(
+  /// The `network` icon.
+  static const WiredSvgIconData network = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23573,9 +24858,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4fa: WiredSvgIconData(
+  /// The `newspaper` icon.
+  static const WiredSvgIconData newspaper = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23592,9 +24878,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4fb: WiredSvgIconData(
+  /// The `nfc` icon.
+  static const WiredSvgIconData nfc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23605,9 +24892,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4fc: WiredSvgIconData(
+  /// The `non-binary` icon.
+  static const WiredSvgIconData nonBinary = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23624,9 +24912,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4fd: WiredSvgIconData(
+  /// The `notebook` icon.
+  static const WiredSvgIconData notebook = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23649,9 +24938,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4fe: WiredSvgIconData(
+  /// The `notebook-dot` icon.
+  static const WiredSvgIconData notebookDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23668,9 +24958,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe4ff: WiredSvgIconData(
+  /// The `notebook-pen` icon.
+  static const WiredSvgIconData notebookPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23687,9 +24978,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe500: WiredSvgIconData(
+  /// The `notebook-tabs` icon.
+  static const WiredSvgIconData notebookTabs = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23712,9 +25004,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe501: WiredSvgIconData(
+  /// The `notebook-text` icon.
+  static const WiredSvgIconData notebookText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23737,9 +25030,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe502: WiredSvgIconData(
+  /// The `notepad-text` icon.
+  static const WiredSvgIconData notepadText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23762,9 +25056,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe503: WiredSvgIconData(
+  /// The `notepad-text-dashed` icon.
+  static const WiredSvgIconData notepadTextDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23775,9 +25070,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe504: WiredSvgIconData(
+  /// The `nut` icon.
+  static const WiredSvgIconData nut = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23794,9 +25090,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe505: WiredSvgIconData(
+  /// The `nut-off` icon.
+  static const WiredSvgIconData nutOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23813,9 +25110,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe506: WiredSvgIconData(
+  /// The `octagon` icon.
+  static const WiredSvgIconData octagon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23826,9 +25124,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe507: WiredSvgIconData(
+  /// The `octagon-alert` icon.
+  static const WiredSvgIconData octagonAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23839,9 +25138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe508: WiredSvgIconData(
+  /// The `octagon-minus` icon.
+  static const WiredSvgIconData octagonMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23852,9 +25152,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe509: WiredSvgIconData(
+  /// The `octagon-pause` icon.
+  static const WiredSvgIconData octagonPause = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23865,9 +25166,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe50a: WiredSvgIconData(
+  /// The `octagon-x` icon.
+  static const WiredSvgIconData octagonX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23878,9 +25180,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe50b: WiredSvgIconData(
+  /// The `omega` icon.
+  static const WiredSvgIconData omega = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23891,9 +25194,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe50c: WiredSvgIconData(
+  /// The `option` icon.
+  static const WiredSvgIconData option = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23904,9 +25208,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe50d: WiredSvgIconData(
+  /// The `orbit` icon.
+  static const WiredSvgIconData orbit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23935,9 +25240,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe50e: WiredSvgIconData(
+  /// The `origami` icon.
+  static const WiredSvgIconData origami = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23954,9 +25260,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe50f: WiredSvgIconData(
+  /// The `outdent` icon.
+  static const WiredSvgIconData outdent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23967,9 +25274,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe510: WiredSvgIconData(
+  /// The `package` icon.
+  static const WiredSvgIconData package = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23986,9 +25294,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe511: WiredSvgIconData(
+  /// The `package-2` icon.
+  static const WiredSvgIconData package2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -23999,9 +25308,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe512: WiredSvgIconData(
+  /// The `package-check` icon.
+  static const WiredSvgIconData packageCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24024,9 +25334,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe513: WiredSvgIconData(
+  /// The `package-minus` icon.
+  static const WiredSvgIconData packageMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24043,9 +25354,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe514: WiredSvgIconData(
+  /// The `package-open` icon.
+  static const WiredSvgIconData packageOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24068,9 +25380,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe515: WiredSvgIconData(
+  /// The `package-plus` icon.
+  static const WiredSvgIconData packagePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24087,9 +25400,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe516: WiredSvgIconData(
+  /// The `package-search` icon.
+  static const WiredSvgIconData packageSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24112,9 +25426,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe517: WiredSvgIconData(
+  /// The `package-x` icon.
+  static const WiredSvgIconData packageX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24131,9 +25446,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe518: WiredSvgIconData(
+  /// The `paint-bucket` icon.
+  static const WiredSvgIconData paintBucket = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24144,9 +25460,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe519: WiredSvgIconData(
+  /// The `paint-roller` icon.
+  static const WiredSvgIconData paintRoller = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24169,9 +25486,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe51a: WiredSvgIconData(
+  /// The `paintbrush` icon.
+  static const WiredSvgIconData paintbrush = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24182,9 +25500,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe51b: WiredSvgIconData(
+  /// The `paintbrush-2` icon.
+  static const WiredSvgIconData paintbrush2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24195,9 +25514,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe51c: WiredSvgIconData(
+  /// The `paintbrush-vertical` icon.
+  static const WiredSvgIconData paintbrushVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24208,9 +25528,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe51d: WiredSvgIconData(
+  /// The `palette` icon.
+  static const WiredSvgIconData palette = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24249,9 +25570,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe51e: WiredSvgIconData(
+  /// The `palmtree` icon.
+  static const WiredSvgIconData palmtree = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24274,9 +25596,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe51f: WiredSvgIconData(
+  /// The `panda` icon.
+  static const WiredSvgIconData panda = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24299,9 +25622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe520: WiredSvgIconData(
+  /// The `panel-bottom` icon.
+  static const WiredSvgIconData panelBottom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24318,9 +25642,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe521: WiredSvgIconData(
+  /// The `panel-bottom-close` icon.
+  static const WiredSvgIconData panelBottomClose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24337,9 +25662,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe522: WiredSvgIconData(
+  /// The `panel-bottom-dashed` icon.
+  static const WiredSvgIconData panelBottomDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24356,9 +25682,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe523: WiredSvgIconData(
+  /// The `panel-bottom-inactive` icon.
+  static const WiredSvgIconData panelBottomInactive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24375,9 +25702,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe524: WiredSvgIconData(
+  /// The `panel-bottom-open` icon.
+  static const WiredSvgIconData panelBottomOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24394,9 +25722,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe525: WiredSvgIconData(
+  /// The `panel-left` icon.
+  static const WiredSvgIconData panelLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24413,9 +25742,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe526: WiredSvgIconData(
+  /// The `panel-left-close` icon.
+  static const WiredSvgIconData panelLeftClose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24432,9 +25762,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe527: WiredSvgIconData(
+  /// The `panel-left-dashed` icon.
+  static const WiredSvgIconData panelLeftDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24451,9 +25782,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe528: WiredSvgIconData(
+  /// The `panel-left-inactive` icon.
+  static const WiredSvgIconData panelLeftInactive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24470,9 +25802,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe529: WiredSvgIconData(
+  /// The `panel-left-open` icon.
+  static const WiredSvgIconData panelLeftOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24489,9 +25822,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe52a: WiredSvgIconData(
+  /// The `panel-left-right-dashed` icon.
+  static const WiredSvgIconData panelLeftRightDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24508,9 +25842,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe52b: WiredSvgIconData(
+  /// The `panel-right` icon.
+  static const WiredSvgIconData panelRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24527,9 +25862,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe52c: WiredSvgIconData(
+  /// The `panel-right-close` icon.
+  static const WiredSvgIconData panelRightClose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24546,9 +25882,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe52d: WiredSvgIconData(
+  /// The `panel-right-dashed` icon.
+  static const WiredSvgIconData panelRightDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24565,9 +25902,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe52e: WiredSvgIconData(
+  /// The `panel-right-inactive` icon.
+  static const WiredSvgIconData panelRightInactive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24584,9 +25922,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe52f: WiredSvgIconData(
+  /// The `panel-right-open` icon.
+  static const WiredSvgIconData panelRightOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24603,9 +25942,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe530: WiredSvgIconData(
+  /// The `panel-top` icon.
+  static const WiredSvgIconData panelTop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24622,9 +25962,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe531: WiredSvgIconData(
+  /// The `panel-top-bottom-dashed` icon.
+  static const WiredSvgIconData panelTopBottomDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24641,9 +25982,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe532: WiredSvgIconData(
+  /// The `panel-top-close` icon.
+  static const WiredSvgIconData panelTopClose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24660,9 +26002,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe533: WiredSvgIconData(
+  /// The `panel-top-dashed` icon.
+  static const WiredSvgIconData panelTopDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24679,9 +26022,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe534: WiredSvgIconData(
+  /// The `panel-top-inactive` icon.
+  static const WiredSvgIconData panelTopInactive = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24698,9 +26042,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe535: WiredSvgIconData(
+  /// The `panel-top-open` icon.
+  static const WiredSvgIconData panelTopOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24717,9 +26062,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe536: WiredSvgIconData(
+  /// The `panels-left-bottom` icon.
+  static const WiredSvgIconData panelsLeftBottom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24736,9 +26082,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe537: WiredSvgIconData(
+  /// The `panels-left-right` icon.
+  static const WiredSvgIconData panelsLeftRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24755,9 +26102,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe538: WiredSvgIconData(
+  /// The `panels-right-bottom` icon.
+  static const WiredSvgIconData panelsRightBottom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24774,9 +26122,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe539: WiredSvgIconData(
+  /// The `panels-top-bottom` icon.
+  static const WiredSvgIconData panelsTopBottom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24793,9 +26142,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe53a: WiredSvgIconData(
+  /// The `panels-top-left` icon.
+  static const WiredSvgIconData panelsTopLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24812,9 +26162,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe53b: WiredSvgIconData(
+  /// The `paper-bag` icon.
+  static const WiredSvgIconData paperBag = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24831,9 +26182,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe53c: WiredSvgIconData(
+  /// The `paperclip` icon.
+  static const WiredSvgIconData paperclip = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24844,9 +26196,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe53d: WiredSvgIconData(
+  /// The `parasol` icon.
+  static const WiredSvgIconData parasol = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24857,9 +26210,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe53e: WiredSvgIconData(
+  /// The `parentheses` icon.
+  static const WiredSvgIconData parentheses = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24870,9 +26224,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe53f: WiredSvgIconData(
+  /// The `park` icon.
+  static const WiredSvgIconData park = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24895,9 +26250,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe540: WiredSvgIconData(
+  /// The `parking-circle` icon.
+  static const WiredSvgIconData parkingCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24914,9 +26270,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe541: WiredSvgIconData(
+  /// The `parking-circle-off` icon.
+  static const WiredSvgIconData parkingCircleOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24933,9 +26290,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe542: WiredSvgIconData(
+  /// The `parking-meter` icon.
+  static const WiredSvgIconData parkingMeter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24952,9 +26310,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe543: WiredSvgIconData(
+  /// The `parking-square` icon.
+  static const WiredSvgIconData parkingSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24971,9 +26330,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe544: WiredSvgIconData(
+  /// The `parking-square-off` icon.
+  static const WiredSvgIconData parkingSquareOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -24990,9 +26350,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe545: WiredSvgIconData(
+  /// The `party-popper` icon.
+  static const WiredSvgIconData partyPopper = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25009,9 +26370,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe546: WiredSvgIconData(
+  /// The `pause` icon.
+  static const WiredSvgIconData pause = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25028,9 +26390,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe547: WiredSvgIconData(
+  /// The `pause-circle` icon.
+  static const WiredSvgIconData pauseCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25047,9 +26410,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe548: WiredSvgIconData(
+  /// The `pause-octagon` icon.
+  static const WiredSvgIconData pauseOctagon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25060,9 +26424,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe549: WiredSvgIconData(
+  /// The `paw-print` icon.
+  static const WiredSvgIconData pawPrint = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25091,9 +26456,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe54a: WiredSvgIconData(
+  /// The `pc-case` icon.
+  static const WiredSvgIconData pcCase = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25110,9 +26476,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe54b: WiredSvgIconData(
+  /// The `pen` icon.
+  static const WiredSvgIconData pen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25123,9 +26490,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe54c: WiredSvgIconData(
+  /// The `pen-box` icon.
+  static const WiredSvgIconData penBox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25142,9 +26510,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe54d: WiredSvgIconData(
+  /// The `pen-line` icon.
+  static const WiredSvgIconData penLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25155,9 +26524,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe54e: WiredSvgIconData(
+  /// The `pen-off` icon.
+  static const WiredSvgIconData penOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25168,9 +26538,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe54f: WiredSvgIconData(
+  /// The `pen-square` icon.
+  static const WiredSvgIconData penSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25187,9 +26558,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe550: WiredSvgIconData(
+  /// The `pen-tool` icon.
+  static const WiredSvgIconData penTool = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25212,9 +26584,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe551: WiredSvgIconData(
+  /// The `pencil` icon.
+  static const WiredSvgIconData pencil = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25225,9 +26598,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe552: WiredSvgIconData(
+  /// The `pencil-line` icon.
+  static const WiredSvgIconData pencilLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25238,9 +26612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe553: WiredSvgIconData(
+  /// The `pencil-off` icon.
+  static const WiredSvgIconData pencilOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25251,9 +26626,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe554: WiredSvgIconData(
+  /// The `pencil-ruler` icon.
+  static const WiredSvgIconData pencilRuler = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25264,9 +26640,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe555: WiredSvgIconData(
+  /// The `pencil-sparkles` icon.
+  static const WiredSvgIconData pencilSparkles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25277,9 +26654,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe556: WiredSvgIconData(
+  /// The `pentagon` icon.
+  static const WiredSvgIconData pentagon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25290,9 +26668,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe557: WiredSvgIconData(
+  /// The `percent` icon.
+  static const WiredSvgIconData percent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25315,9 +26694,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe558: WiredSvgIconData(
+  /// The `percent-circle` icon.
+  static const WiredSvgIconData percentCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25334,9 +26714,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe559: WiredSvgIconData(
+  /// The `percent-diamond` icon.
+  static const WiredSvgIconData percentDiamond = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25347,9 +26728,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe55a: WiredSvgIconData(
+  /// The `percent-square` icon.
+  static const WiredSvgIconData percentSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25366,9 +26748,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe55b: WiredSvgIconData(
+  /// The `person-standing` icon.
+  static const WiredSvgIconData personStanding = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25385,9 +26768,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe55c: WiredSvgIconData(
+  /// The `phi` icon.
+  static const WiredSvgIconData phi = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25404,9 +26788,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe55d: WiredSvgIconData(
+  /// The `philippine-peso` icon.
+  static const WiredSvgIconData philippinePeso = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25417,9 +26802,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe55e: WiredSvgIconData(
+  /// The `phone` icon.
+  static const WiredSvgIconData phone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25430,9 +26816,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe55f: WiredSvgIconData(
+  /// The `phone-call` icon.
+  static const WiredSvgIconData phoneCall = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25443,9 +26830,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe560: WiredSvgIconData(
+  /// The `phone-forwarded` icon.
+  static const WiredSvgIconData phoneForwarded = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25456,9 +26844,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe561: WiredSvgIconData(
+  /// The `phone-incoming` icon.
+  static const WiredSvgIconData phoneIncoming = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25469,9 +26858,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe562: WiredSvgIconData(
+  /// The `phone-missed` icon.
+  static const WiredSvgIconData phoneMissed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25482,9 +26872,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe563: WiredSvgIconData(
+  /// The `phone-off` icon.
+  static const WiredSvgIconData phoneOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25495,9 +26886,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe564: WiredSvgIconData(
+  /// The `phone-outgoing` icon.
+  static const WiredSvgIconData phoneOutgoing = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25508,9 +26900,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe565: WiredSvgIconData(
+  /// The `pi` icon.
+  static const WiredSvgIconData pi = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25527,9 +26920,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe566: WiredSvgIconData(
+  /// The `pi-square` icon.
+  static const WiredSvgIconData piSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25546,9 +26940,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe567: WiredSvgIconData(
+  /// The `piano` icon.
+  static const WiredSvgIconData piano = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25559,9 +26954,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe568: WiredSvgIconData(
+  /// The `pickaxe` icon.
+  static const WiredSvgIconData pickaxe = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25578,9 +26974,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe569: WiredSvgIconData(
+  /// The `picture-in-picture` icon.
+  static const WiredSvgIconData pictureInPicture = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25597,9 +26994,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe56a: WiredSvgIconData(
+  /// The `picture-in-picture-2` icon.
+  static const WiredSvgIconData pictureInPicture2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25616,9 +27014,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe56b: WiredSvgIconData(
+  /// The `piggy-bank` icon.
+  static const WiredSvgIconData piggyBank = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25629,9 +27028,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe56c: WiredSvgIconData(
+  /// The `pilcrow` icon.
+  static const WiredSvgIconData pilcrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25642,9 +27042,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe56d: WiredSvgIconData(
+  /// The `pilcrow-left` icon.
+  static const WiredSvgIconData pilcrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25655,9 +27056,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe56e: WiredSvgIconData(
+  /// The `pilcrow-right` icon.
+  static const WiredSvgIconData pilcrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25668,9 +27070,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe56f: WiredSvgIconData(
+  /// The `pilcrow-square` icon.
+  static const WiredSvgIconData pilcrowSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25687,9 +27090,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe570: WiredSvgIconData(
+  /// The `pill` icon.
+  static const WiredSvgIconData pill = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25700,9 +27104,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe571: WiredSvgIconData(
+  /// The `pill-bottle` icon.
+  static const WiredSvgIconData pillBottle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25725,9 +27130,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe572: WiredSvgIconData(
+  /// The `pin` icon.
+  static const WiredSvgIconData pin = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25738,9 +27144,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe573: WiredSvgIconData(
+  /// The `pin-off` icon.
+  static const WiredSvgIconData pinOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25751,9 +27158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe574: WiredSvgIconData(
+  /// The `pipette` icon.
+  static const WiredSvgIconData pipette = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25770,9 +27178,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe575: WiredSvgIconData(
+  /// The `pizza` icon.
+  static const WiredSvgIconData pizza = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25789,9 +27198,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe576: WiredSvgIconData(
+  /// The `plane` icon.
+  static const WiredSvgIconData plane = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25802,9 +27212,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe577: WiredSvgIconData(
+  /// The `plane-landing` icon.
+  static const WiredSvgIconData planeLanding = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25815,9 +27226,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe578: WiredSvgIconData(
+  /// The `plane-takeoff` icon.
+  static const WiredSvgIconData planeTakeoff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25828,9 +27240,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe579: WiredSvgIconData(
+  /// The `plant-pot` icon.
+  static const WiredSvgIconData plantPot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25841,9 +27254,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe57a: WiredSvgIconData(
+  /// The `play` icon.
+  static const WiredSvgIconData play = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25854,9 +27268,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe57b: WiredSvgIconData(
+  /// The `play-circle` icon.
+  static const WiredSvgIconData playCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25873,9 +27288,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe57c: WiredSvgIconData(
+  /// The `play-off` icon.
+  static const WiredSvgIconData playOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25886,9 +27302,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe57d: WiredSvgIconData(
+  /// The `play-square` icon.
+  static const WiredSvgIconData playSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25905,9 +27322,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe57e: WiredSvgIconData(
+  /// The `playing-card` icon.
+  static const WiredSvgIconData playingCard = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25924,9 +27342,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe57f: WiredSvgIconData(
+  /// The `playing-cards` icon.
+  static const WiredSvgIconData playingCards = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25943,9 +27362,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe580: WiredSvgIconData(
+  /// The `playing-cards-fan` icon.
+  static const WiredSvgIconData playingCardsFan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25968,9 +27388,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe581: WiredSvgIconData(
+  /// The `plug` icon.
+  static const WiredSvgIconData plug = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25981,9 +27402,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe582: WiredSvgIconData(
+  /// The `plug-2` icon.
+  static const WiredSvgIconData plug2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -25994,9 +27416,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe583: WiredSvgIconData(
+  /// The `plug-zap` icon.
+  static const WiredSvgIconData plugZap = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26007,9 +27430,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe584: WiredSvgIconData(
+  /// The `plug-zap-2` icon.
+  static const WiredSvgIconData plugZap2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26020,9 +27444,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe585: WiredSvgIconData(
+  /// The `plus` icon.
+  static const WiredSvgIconData plus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26033,9 +27458,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe586: WiredSvgIconData(
+  /// The `plus-circle` icon.
+  static const WiredSvgIconData plusCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26052,9 +27478,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe587: WiredSvgIconData(
+  /// The `plus-square` icon.
+  static const WiredSvgIconData plusSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26071,9 +27498,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe588: WiredSvgIconData(
+  /// The `pocket-knife` icon.
+  static const WiredSvgIconData pocketKnife = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26090,9 +27518,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe589: WiredSvgIconData(
+  /// The `podium` icon.
+  static const WiredSvgIconData podium = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26109,9 +27538,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe58a: WiredSvgIconData(
+  /// The `pointer` icon.
+  static const WiredSvgIconData pointer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26128,9 +27558,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe58b: WiredSvgIconData(
+  /// The `pointer-off` icon.
+  static const WiredSvgIconData pointerOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26141,9 +27572,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe58c: WiredSvgIconData(
+  /// The `popcorn` icon.
+  static const WiredSvgIconData popcorn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26160,9 +27592,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe58d: WiredSvgIconData(
+  /// The `popsicle` icon.
+  static const WiredSvgIconData popsicle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26173,9 +27606,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe58e: WiredSvgIconData(
+  /// The `pound-sterling` icon.
+  static const WiredSvgIconData poundSterling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26186,9 +27620,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe58f: WiredSvgIconData(
+  /// The `power` icon.
+  static const WiredSvgIconData power = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26199,9 +27634,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe590: WiredSvgIconData(
+  /// The `power-circle` icon.
+  static const WiredSvgIconData powerCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26218,9 +27654,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe591: WiredSvgIconData(
+  /// The `power-off` icon.
+  static const WiredSvgIconData powerOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26231,9 +27668,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe592: WiredSvgIconData(
+  /// The `power-square` icon.
+  static const WiredSvgIconData powerSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26250,9 +27688,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe593: WiredSvgIconData(
+  /// The `presentation` icon.
+  static const WiredSvgIconData presentation = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26263,9 +27702,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe594: WiredSvgIconData(
+  /// The `printer` icon.
+  static const WiredSvgIconData printer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26282,9 +27722,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe595: WiredSvgIconData(
+  /// The `printer-check` icon.
+  static const WiredSvgIconData printerCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26301,9 +27742,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe596: WiredSvgIconData(
+  /// The `printer-x` icon.
+  static const WiredSvgIconData printerX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26320,9 +27762,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe597: WiredSvgIconData(
+  /// The `projector` icon.
+  static const WiredSvgIconData projector = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26345,9 +27788,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe598: WiredSvgIconData(
+  /// The `proportions` icon.
+  static const WiredSvgIconData proportions = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26364,9 +27808,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe599: WiredSvgIconData(
+  /// The `puzzle` icon.
+  static const WiredSvgIconData puzzle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26377,9 +27822,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe59a: WiredSvgIconData(
+  /// The `pyramid` icon.
+  static const WiredSvgIconData pyramid = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26390,9 +27836,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe59b: WiredSvgIconData(
+  /// The `qr-code` icon.
+  static const WiredSvgIconData qrCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26421,9 +27868,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe59c: WiredSvgIconData(
+  /// The `quote` icon.
+  static const WiredSvgIconData quote = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26434,9 +27882,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe59d: WiredSvgIconData(
+  /// The `rabbit` icon.
+  static const WiredSvgIconData rabbit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26459,9 +27908,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe59e: WiredSvgIconData(
+  /// The `radar` icon.
+  static const WiredSvgIconData radar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26490,9 +27940,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe59f: WiredSvgIconData(
+  /// The `radiation` icon.
+  static const WiredSvgIconData radiation = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26503,9 +27954,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a0: WiredSvgIconData(
+  /// The `radical` icon.
+  static const WiredSvgIconData radical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26516,9 +27968,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a1: WiredSvgIconData(
+  /// The `radio` icon.
+  static const WiredSvgIconData radio = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26535,9 +27988,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a2: WiredSvgIconData(
+  /// The `radio-off` icon.
+  static const WiredSvgIconData radioOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26548,9 +28002,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a3: WiredSvgIconData(
+  /// The `radio-receiver` icon.
+  static const WiredSvgIconData radioReceiver = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26573,9 +28028,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a4: WiredSvgIconData(
+  /// The `radio-tower` icon.
+  static const WiredSvgIconData radioTower = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26598,9 +28054,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a5: WiredSvgIconData(
+  /// The `radius` icon.
+  static const WiredSvgIconData radius = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26629,9 +28086,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a6: WiredSvgIconData(
+  /// The `rainbow` icon.
+  static const WiredSvgIconData rainbow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26654,9 +28112,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a7: WiredSvgIconData(
+  /// The `rat` icon.
+  static const WiredSvgIconData rat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26679,9 +28138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a8: WiredSvgIconData(
+  /// The `ratio` icon.
+  static const WiredSvgIconData ratio = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26698,9 +28158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5a9: WiredSvgIconData(
+  /// The `receipt` icon.
+  static const WiredSvgIconData receipt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26717,9 +28178,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5aa: WiredSvgIconData(
+  /// The `receipt-cent` icon.
+  static const WiredSvgIconData receiptCent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26736,9 +28198,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ab: WiredSvgIconData(
+  /// The `receipt-euro` icon.
+  static const WiredSvgIconData receiptEuro = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26755,9 +28218,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ac: WiredSvgIconData(
+  /// The `receipt-indian-rupee` icon.
+  static const WiredSvgIconData receiptIndianRupee = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26774,9 +28238,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ad: WiredSvgIconData(
+  /// The `receipt-japanese-yen` icon.
+  static const WiredSvgIconData receiptJapaneseYen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26793,9 +28258,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ae: WiredSvgIconData(
+  /// The `receipt-pound-sterling` icon.
+  static const WiredSvgIconData receiptPoundSterling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26812,9 +28278,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5af: WiredSvgIconData(
+  /// The `receipt-russian-ruble` icon.
+  static const WiredSvgIconData receiptRussianRuble = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26831,9 +28298,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b0: WiredSvgIconData(
+  /// The `receipt-swiss-franc` icon.
+  static const WiredSvgIconData receiptSwissFranc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26850,9 +28318,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b1: WiredSvgIconData(
+  /// The `receipt-text` icon.
+  static const WiredSvgIconData receiptText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26863,9 +28332,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b2: WiredSvgIconData(
+  /// The `receipt-turkish-lira` icon.
+  static const WiredSvgIconData receiptTurkishLira = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26882,9 +28352,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b3: WiredSvgIconData(
+  /// The `rectangle-circle` icon.
+  static const WiredSvgIconData rectangleCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26901,9 +28372,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b4: WiredSvgIconData(
+  /// The `rectangle-ellipsis` icon.
+  static const WiredSvgIconData rectangleEllipsis = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26920,9 +28392,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b5: WiredSvgIconData(
+  /// The `rectangle-goggles` icon.
+  static const WiredSvgIconData rectangleGoggles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26933,9 +28406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b6: WiredSvgIconData(
+  /// The `rectangle-horizontal` icon.
+  static const WiredSvgIconData rectangleHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26946,9 +28420,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b7: WiredSvgIconData(
+  /// The `rectangle-vertical` icon.
+  static const WiredSvgIconData rectangleVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26959,9 +28434,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b8: WiredSvgIconData(
+  /// The `recycle` icon.
+  static const WiredSvgIconData recycle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -26984,9 +28460,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5b9: WiredSvgIconData(
+  /// The `redo` icon.
+  static const WiredSvgIconData redo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27003,9 +28480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ba: WiredSvgIconData(
+  /// The `redo-2` icon.
+  static const WiredSvgIconData redo2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27022,9 +28500,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5bb: WiredSvgIconData(
+  /// The `redo-dot` icon.
+  static const WiredSvgIconData redoDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27047,9 +28526,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5bc: WiredSvgIconData(
+  /// The `refresh-ccw` icon.
+  static const WiredSvgIconData refreshCcw = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27072,9 +28552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5bd: WiredSvgIconData(
+  /// The `refresh-ccw-dot` icon.
+  static const WiredSvgIconData refreshCcwDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27103,9 +28584,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5be: WiredSvgIconData(
+  /// The `refresh-cw` icon.
+  static const WiredSvgIconData refreshCw = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27128,9 +28610,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5bf: WiredSvgIconData(
+  /// The `refresh-cw-off` icon.
+  static const WiredSvgIconData refreshCwOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27147,9 +28630,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c0: WiredSvgIconData(
+  /// The `refrigerator` icon.
+  static const WiredSvgIconData refrigerator = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27160,9 +28644,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c1: WiredSvgIconData(
+  /// The `regex` icon.
+  static const WiredSvgIconData regex = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27173,9 +28658,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c2: WiredSvgIconData(
+  /// The `remove-formatting` icon.
+  static const WiredSvgIconData removeFormatting = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27186,9 +28672,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c3: WiredSvgIconData(
+  /// The `repeat` icon.
+  static const WiredSvgIconData repeat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27211,9 +28698,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c4: WiredSvgIconData(
+  /// The `repeat-1` icon.
+  static const WiredSvgIconData repeat1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27236,9 +28724,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c5: WiredSvgIconData(
+  /// The `repeat-2` icon.
+  static const WiredSvgIconData repeat2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27261,9 +28750,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c6: WiredSvgIconData(
+  /// The `repeat-off` icon.
+  static const WiredSvgIconData repeatOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27274,9 +28764,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c7: WiredSvgIconData(
+  /// The `replace` icon.
+  static const WiredSvgIconData replace = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27299,9 +28790,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c8: WiredSvgIconData(
+  /// The `replace-all` icon.
+  static const WiredSvgIconData replaceAll = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27324,9 +28816,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5c9: WiredSvgIconData(
+  /// The `reply` icon.
+  static const WiredSvgIconData reply = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27343,9 +28836,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ca: WiredSvgIconData(
+  /// The `reply-all` icon.
+  static const WiredSvgIconData replyAll = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27362,9 +28856,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5cb: WiredSvgIconData(
+  /// The `rewind` icon.
+  static const WiredSvgIconData rewind = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27381,9 +28876,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5cc: WiredSvgIconData(
+  /// The `ribbon` icon.
+  static const WiredSvgIconData ribbon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27406,9 +28902,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5cd: WiredSvgIconData(
+  /// The `road` icon.
+  static const WiredSvgIconData road = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27419,9 +28916,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ce: WiredSvgIconData(
+  /// The `robot-arm` icon.
+  static const WiredSvgIconData robotArm = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27438,9 +28936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5cf: WiredSvgIconData(
+  /// The `robot-vacuum` icon.
+  static const WiredSvgIconData robotVacuum = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27457,9 +28956,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d0: WiredSvgIconData(
+  /// The `rocket` icon.
+  static const WiredSvgIconData rocket = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27482,9 +28982,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d1: WiredSvgIconData(
+  /// The `rocking-chair` icon.
+  static const WiredSvgIconData rockingChair = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27495,9 +28996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d2: WiredSvgIconData(
+  /// The `roller-coaster` icon.
+  static const WiredSvgIconData rollerCoaster = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27508,9 +29010,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d3: WiredSvgIconData(
+  /// The `rose` icon.
+  static const WiredSvgIconData rose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27539,9 +29042,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d4: WiredSvgIconData(
+  /// The `rotate-3-d` icon.
+  static const WiredSvgIconData rotate3D = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27558,9 +29062,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d5: WiredSvgIconData(
+  /// The `rotate-3d` icon.
+  static const WiredSvgIconData rotate3d = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27577,9 +29082,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d6: WiredSvgIconData(
+  /// The `rotate-ccw` icon.
+  static const WiredSvgIconData rotateCcw = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27596,9 +29102,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d7: WiredSvgIconData(
+  /// The `rotate-ccw-clock` icon.
+  static const WiredSvgIconData rotateCcwClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27615,9 +29122,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d8: WiredSvgIconData(
+  /// The `rotate-ccw-key` icon.
+  static const WiredSvgIconData rotateCcwKey = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27640,9 +29148,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5d9: WiredSvgIconData(
+  /// The `rotate-ccw-square` icon.
+  static const WiredSvgIconData rotateCcwSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27659,9 +29168,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5da: WiredSvgIconData(
+  /// The `rotate-cw` icon.
+  static const WiredSvgIconData rotateCw = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27678,9 +29188,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5db: WiredSvgIconData(
+  /// The `rotate-cw-fading-clock` icon.
+  static const WiredSvgIconData rotateCwFadingClock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27691,9 +29202,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5dc: WiredSvgIconData(
+  /// The `rotate-cw-square` icon.
+  static const WiredSvgIconData rotateCwSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27710,9 +29222,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5dd: WiredSvgIconData(
+  /// The `route` icon.
+  static const WiredSvgIconData route = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27735,9 +29248,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5de: WiredSvgIconData(
+  /// The `route-off` icon.
+  static const WiredSvgIconData routeOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27760,9 +29274,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5df: WiredSvgIconData(
+  /// The `router` icon.
+  static const WiredSvgIconData router = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27779,9 +29294,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e0: WiredSvgIconData(
+  /// The `rows` icon.
+  static const WiredSvgIconData rows = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27798,9 +29314,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e1: WiredSvgIconData(
+  /// The `rows-2` icon.
+  static const WiredSvgIconData rows2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27817,9 +29334,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e2: WiredSvgIconData(
+  /// The `rows-3` icon.
+  static const WiredSvgIconData rows3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27836,9 +29354,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e3: WiredSvgIconData(
+  /// The `rows-4` icon.
+  static const WiredSvgIconData rows4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27855,9 +29374,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e4: WiredSvgIconData(
+  /// The `rss` icon.
+  static const WiredSvgIconData rss = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27874,9 +29394,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e5: WiredSvgIconData(
+  /// The `ruler` icon.
+  static const WiredSvgIconData ruler = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27887,9 +29408,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e6: WiredSvgIconData(
+  /// The `ruler-dimension-line` icon.
+  static const WiredSvgIconData rulerDimensionLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27906,9 +29428,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e7: WiredSvgIconData(
+  /// The `russian-ruble` icon.
+  static const WiredSvgIconData russianRuble = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27919,9 +29442,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e8: WiredSvgIconData(
+  /// The `sailboat` icon.
+  static const WiredSvgIconData sailboat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27932,9 +29456,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5e9: WiredSvgIconData(
+  /// The `salad` icon.
+  static const WiredSvgIconData salad = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27957,9 +29482,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ea: WiredSvgIconData(
+  /// The `sandwich` icon.
+  static const WiredSvgIconData sandwich = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -27982,9 +29508,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5eb: WiredSvgIconData(
+  /// The `satellite` icon.
+  static const WiredSvgIconData satellite = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28001,9 +29528,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ec: WiredSvgIconData(
+  /// The `satellite-dish` icon.
+  static const WiredSvgIconData satelliteDish = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28014,9 +29542,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ed: WiredSvgIconData(
+  /// The `saudi-riyal` icon.
+  static const WiredSvgIconData saudiRiyal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28027,9 +29556,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ee: WiredSvgIconData(
+  /// The `save` icon.
+  static const WiredSvgIconData save = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28046,9 +29576,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ef: WiredSvgIconData(
+  /// The `save-all` icon.
+  static const WiredSvgIconData saveAll = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28071,9 +29602,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f0: WiredSvgIconData(
+  /// The `save-check` icon.
+  static const WiredSvgIconData saveCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28090,9 +29622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f1: WiredSvgIconData(
+  /// The `save-off` icon.
+  static const WiredSvgIconData saveOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28109,9 +29642,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f2: WiredSvgIconData(
+  /// The `save-pen` icon.
+  static const WiredSvgIconData savePen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28128,9 +29662,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f3: WiredSvgIconData(
+  /// The `save-plus` icon.
+  static const WiredSvgIconData savePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28147,9 +29682,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f4: WiredSvgIconData(
+  /// The `scale` icon.
+  static const WiredSvgIconData scale = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28166,9 +29702,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f5: WiredSvgIconData(
+  /// The `scale-3-d` icon.
+  static const WiredSvgIconData scale3D = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28191,9 +29728,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f6: WiredSvgIconData(
+  /// The `scale-3d` icon.
+  static const WiredSvgIconData scale3d = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28216,9 +29754,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f7: WiredSvgIconData(
+  /// The `scaling` icon.
+  static const WiredSvgIconData scaling = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28235,9 +29774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f8: WiredSvgIconData(
+  /// The `scan` icon.
+  static const WiredSvgIconData scan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28248,9 +29788,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5f9: WiredSvgIconData(
+  /// The `scan-barcode` icon.
+  static const WiredSvgIconData scanBarcode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28261,9 +29802,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5fa: WiredSvgIconData(
+  /// The `scan-box` icon.
+  static const WiredSvgIconData scanBox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28280,9 +29822,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5fb: WiredSvgIconData(
+  /// The `scan-eye` icon.
+  static const WiredSvgIconData scanEye = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28305,9 +29848,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5fc: WiredSvgIconData(
+  /// The `scan-face` icon.
+  static const WiredSvgIconData scanFace = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28318,9 +29862,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5fd: WiredSvgIconData(
+  /// The `scan-heart` icon.
+  static const WiredSvgIconData scanHeart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28331,9 +29876,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5fe: WiredSvgIconData(
+  /// The `scan-line` icon.
+  static const WiredSvgIconData scanLine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28344,9 +29890,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe5ff: WiredSvgIconData(
+  /// The `scan-qr-code` icon.
+  static const WiredSvgIconData scanQrCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28363,9 +29910,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe600: WiredSvgIconData(
+  /// The `scan-search` icon.
+  static const WiredSvgIconData scanSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28388,9 +29936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe601: WiredSvgIconData(
+  /// The `scan-square` icon.
+  static const WiredSvgIconData scanSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28407,9 +29956,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe602: WiredSvgIconData(
+  /// The `scan-text` icon.
+  static const WiredSvgIconData scanText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28420,9 +29970,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe603: WiredSvgIconData(
+  /// The `school` icon.
+  static const WiredSvgIconData school = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28445,9 +29996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe604: WiredSvgIconData(
+  /// The `school-2` icon.
+  static const WiredSvgIconData school2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28470,9 +30022,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe605: WiredSvgIconData(
+  /// The `scissors` icon.
+  static const WiredSvgIconData scissors = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28501,9 +30054,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe606: WiredSvgIconData(
+  /// The `scissors-line-dashed` icon.
+  static const WiredSvgIconData scissorsLineDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28538,9 +30092,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe607: WiredSvgIconData(
+  /// The `scissors-square` icon.
+  static const WiredSvgIconData scissorsSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28569,9 +30124,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe608: WiredSvgIconData(
+  /// The `scissors-square-dashed-bottom` icon.
+  static const WiredSvgIconData scissorsSquareDashedBottom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28594,9 +30150,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe609: WiredSvgIconData(
+  /// The `scooter` icon.
+  static const WiredSvgIconData scooter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28619,9 +30176,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe60a: WiredSvgIconData(
+  /// The `screen-share` icon.
+  static const WiredSvgIconData screenShare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28632,9 +30190,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe60b: WiredSvgIconData(
+  /// The `screen-share-off` icon.
+  static const WiredSvgIconData screenShareOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28645,9 +30204,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe60c: WiredSvgIconData(
+  /// The `scroll` icon.
+  static const WiredSvgIconData scroll = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28664,9 +30224,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe60d: WiredSvgIconData(
+  /// The `scroll-text` icon.
+  static const WiredSvgIconData scrollText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28683,9 +30244,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe60e: WiredSvgIconData(
+  /// The `search` icon.
+  static const WiredSvgIconData search = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28702,9 +30264,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe60f: WiredSvgIconData(
+  /// The `search-alert` icon.
+  static const WiredSvgIconData searchAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28721,9 +30284,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe610: WiredSvgIconData(
+  /// The `search-check` icon.
+  static const WiredSvgIconData searchCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28746,9 +30310,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe611: WiredSvgIconData(
+  /// The `search-code` icon.
+  static const WiredSvgIconData searchCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28765,9 +30330,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe612: WiredSvgIconData(
+  /// The `search-slash` icon.
+  static const WiredSvgIconData searchSlash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28790,9 +30356,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe613: WiredSvgIconData(
+  /// The `search-x` icon.
+  static const WiredSvgIconData searchX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28815,9 +30382,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe614: WiredSvgIconData(
+  /// The `section` icon.
+  static const WiredSvgIconData section = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28834,9 +30402,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe615: WiredSvgIconData(
+  /// The `send` icon.
+  static const WiredSvgIconData send = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28847,9 +30416,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe616: WiredSvgIconData(
+  /// The `send-horizonal` icon.
+  static const WiredSvgIconData sendHorizonal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28860,9 +30430,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe617: WiredSvgIconData(
+  /// The `send-horizontal` icon.
+  static const WiredSvgIconData sendHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28873,9 +30444,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe618: WiredSvgIconData(
+  /// The `send-to-back` icon.
+  static const WiredSvgIconData sendToBack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28898,9 +30470,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe619: WiredSvgIconData(
+  /// The `separator-horizontal` icon.
+  static const WiredSvgIconData separatorHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28911,9 +30484,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe61a: WiredSvgIconData(
+  /// The `separator-vertical` icon.
+  static const WiredSvgIconData separatorVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28924,9 +30498,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe61b: WiredSvgIconData(
+  /// The `server` icon.
+  static const WiredSvgIconData server = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28949,9 +30524,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe61c: WiredSvgIconData(
+  /// The `server-cog` icon.
+  static const WiredSvgIconData serverCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28974,9 +30550,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe61d: WiredSvgIconData(
+  /// The `server-crash` icon.
+  static const WiredSvgIconData serverCrash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -28993,9 +30570,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe61e: WiredSvgIconData(
+  /// The `server-off` icon.
+  static const WiredSvgIconData serverOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29006,9 +30584,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe61f: WiredSvgIconData(
+  /// The `server-plus` icon.
+  static const WiredSvgIconData serverPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29019,9 +30598,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe620: WiredSvgIconData(
+  /// The `settings` icon.
+  static const WiredSvgIconData settings = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29038,9 +30618,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe621: WiredSvgIconData(
+  /// The `settings-2` icon.
+  static const WiredSvgIconData settings2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29063,9 +30644,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe622: WiredSvgIconData(
+  /// The `shapes` icon.
+  static const WiredSvgIconData shapes = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29088,9 +30670,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe623: WiredSvgIconData(
+  /// The `share` icon.
+  static const WiredSvgIconData share = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29101,9 +30684,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe624: WiredSvgIconData(
+  /// The `share-2` icon.
+  static const WiredSvgIconData share2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29132,9 +30716,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe625: WiredSvgIconData(
+  /// The `sheet` icon.
+  static const WiredSvgIconData sheet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29151,9 +30736,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe626: WiredSvgIconData(
+  /// The `shell` icon.
+  static const WiredSvgIconData shell = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29164,9 +30750,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe627: WiredSvgIconData(
+  /// The `shelving-unit` icon.
+  static const WiredSvgIconData shelvingUnit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29177,9 +30764,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe628: WiredSvgIconData(
+  /// The `shield` icon.
+  static const WiredSvgIconData shield = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29190,9 +30778,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe629: WiredSvgIconData(
+  /// The `shield-alert` icon.
+  static const WiredSvgIconData shieldAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29203,9 +30792,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe62a: WiredSvgIconData(
+  /// The `shield-ban` icon.
+  static const WiredSvgIconData shieldBan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29216,9 +30806,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe62b: WiredSvgIconData(
+  /// The `shield-check` icon.
+  static const WiredSvgIconData shieldCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29235,9 +30826,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe62c: WiredSvgIconData(
+  /// The `shield-close` icon.
+  static const WiredSvgIconData shieldClose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29248,9 +30840,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe62d: WiredSvgIconData(
+  /// The `shield-cog` icon.
+  static const WiredSvgIconData shieldCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29267,9 +30860,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe62e: WiredSvgIconData(
+  /// The `shield-cog-corner` icon.
+  static const WiredSvgIconData shieldCogCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29286,9 +30880,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe62f: WiredSvgIconData(
+  /// The `shield-ellipsis` icon.
+  static const WiredSvgIconData shieldEllipsis = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29299,9 +30894,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe630: WiredSvgIconData(
+  /// The `shield-half` icon.
+  static const WiredSvgIconData shieldHalf = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29312,9 +30908,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe631: WiredSvgIconData(
+  /// The `shield-keyhole` icon.
+  static const WiredSvgIconData shieldKeyhole = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29331,9 +30928,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe632: WiredSvgIconData(
+  /// The `shield-lock` icon.
+  static const WiredSvgIconData shieldLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29356,9 +30954,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe633: WiredSvgIconData(
+  /// The `shield-minus` icon.
+  static const WiredSvgIconData shieldMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29369,9 +30968,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe634: WiredSvgIconData(
+  /// The `shield-off` icon.
+  static const WiredSvgIconData shieldOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29382,9 +30982,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe635: WiredSvgIconData(
+  /// The `shield-plus` icon.
+  static const WiredSvgIconData shieldPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29395,9 +30996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe636: WiredSvgIconData(
+  /// The `shield-question` icon.
+  static const WiredSvgIconData shieldQuestion = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29414,9 +31016,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe637: WiredSvgIconData(
+  /// The `shield-question-mark` icon.
+  static const WiredSvgIconData shieldQuestionMark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29433,9 +31036,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe638: WiredSvgIconData(
+  /// The `shield-user` icon.
+  static const WiredSvgIconData shieldUser = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29458,9 +31062,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe639: WiredSvgIconData(
+  /// The `shield-x` icon.
+  static const WiredSvgIconData shieldX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29471,9 +31076,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe63a: WiredSvgIconData(
+  /// The `ship` icon.
+  static const WiredSvgIconData ship = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29496,9 +31102,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe63b: WiredSvgIconData(
+  /// The `ship-cargo` icon.
+  static const WiredSvgIconData shipCargo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29521,9 +31128,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe63c: WiredSvgIconData(
+  /// The `ship-wheel` icon.
+  static const WiredSvgIconData shipWheel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29546,9 +31154,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe63d: WiredSvgIconData(
+  /// The `shirt` icon.
+  static const WiredSvgIconData shirt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29559,9 +31168,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe63e: WiredSvgIconData(
+  /// The `shopping-bag` icon.
+  static const WiredSvgIconData shoppingBag = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29578,9 +31188,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe63f: WiredSvgIconData(
+  /// The `shopping-basket` icon.
+  static const WiredSvgIconData shoppingBasket = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29591,9 +31202,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe640: WiredSvgIconData(
+  /// The `shopping-cart` icon.
+  static const WiredSvgIconData shoppingCart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29622,9 +31234,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe641: WiredSvgIconData(
+  /// The `shopping-cart-minus` icon.
+  static const WiredSvgIconData shoppingCartMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29653,9 +31266,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe642: WiredSvgIconData(
+  /// The `shopping-cart-plus` icon.
+  static const WiredSvgIconData shoppingCartPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29684,9 +31298,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe643: WiredSvgIconData(
+  /// The `shovel` icon.
+  static const WiredSvgIconData shovel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29697,9 +31312,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe644: WiredSvgIconData(
+  /// The `shower-head` icon.
+  static const WiredSvgIconData showerHead = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29710,9 +31326,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe645: WiredSvgIconData(
+  /// The `shredder` icon.
+  static const WiredSvgIconData shredder = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29729,9 +31346,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe646: WiredSvgIconData(
+  /// The `shrimp` icon.
+  static const WiredSvgIconData shrimp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29760,9 +31378,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe647: WiredSvgIconData(
+  /// The `shrimp-off` icon.
+  static const WiredSvgIconData shrimpOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29785,9 +31404,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe648: WiredSvgIconData(
+  /// The `shrink` icon.
+  static const WiredSvgIconData shrink = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29798,9 +31418,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe649: WiredSvgIconData(
+  /// The `shrub` icon.
+  static const WiredSvgIconData shrub = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29817,9 +31438,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe64a: WiredSvgIconData(
+  /// The `shuffle` icon.
+  static const WiredSvgIconData shuffle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29836,9 +31458,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe64b: WiredSvgIconData(
+  /// The `sidebar` icon.
+  static const WiredSvgIconData sidebar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29855,9 +31478,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe64c: WiredSvgIconData(
+  /// The `sidebar-close` icon.
+  static const WiredSvgIconData sidebarClose = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29874,9 +31498,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe64d: WiredSvgIconData(
+  /// The `sidebar-open` icon.
+  static const WiredSvgIconData sidebarOpen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29893,9 +31518,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe64e: WiredSvgIconData(
+  /// The `sigma` icon.
+  static const WiredSvgIconData sigma = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29906,9 +31532,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe64f: WiredSvgIconData(
+  /// The `sigma-square` icon.
+  static const WiredSvgIconData sigmaSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29925,9 +31552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe650: WiredSvgIconData(
+  /// The `signal` icon.
+  static const WiredSvgIconData signal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29938,9 +31566,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe651: WiredSvgIconData(
+  /// The `signal-high` icon.
+  static const WiredSvgIconData signalHigh = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29951,9 +31580,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe652: WiredSvgIconData(
+  /// The `signal-low` icon.
+  static const WiredSvgIconData signalLow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29964,9 +31594,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe653: WiredSvgIconData(
+  /// The `signal-medium` icon.
+  static const WiredSvgIconData signalMedium = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29977,9 +31608,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe654: WiredSvgIconData(
+  /// The `signal-zero` icon.
+  static const WiredSvgIconData signalZero = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -29990,9 +31622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe655: WiredSvgIconData(
+  /// The `signature` icon.
+  static const WiredSvgIconData signature = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30003,9 +31636,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe656: WiredSvgIconData(
+  /// The `signpost` icon.
+  static const WiredSvgIconData signpost = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30016,9 +31650,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe657: WiredSvgIconData(
+  /// The `signpost-big` icon.
+  static const WiredSvgIconData signpostBig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30029,9 +31664,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe658: WiredSvgIconData(
+  /// The `siren` icon.
+  static const WiredSvgIconData siren = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30042,9 +31678,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe659: WiredSvgIconData(
+  /// The `skip-back` icon.
+  static const WiredSvgIconData skipBack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30055,9 +31692,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe65a: WiredSvgIconData(
+  /// The `skip-forward` icon.
+  static const WiredSvgIconData skipForward = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30068,9 +31706,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe65b: WiredSvgIconData(
+  /// The `skull` icon.
+  static const WiredSvgIconData skull = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30099,9 +31738,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe65c: WiredSvgIconData(
+  /// The `slash` icon.
+  static const WiredSvgIconData slash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30112,9 +31752,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe65d: WiredSvgIconData(
+  /// The `slash-square` icon.
+  static const WiredSvgIconData slashSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30131,9 +31772,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe65e: WiredSvgIconData(
+  /// The `slice` icon.
+  static const WiredSvgIconData slice = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30144,9 +31786,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe65f: WiredSvgIconData(
+  /// The `sliders` icon.
+  static const WiredSvgIconData sliders = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30157,9 +31800,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe660: WiredSvgIconData(
+  /// The `sliders-horizontal` icon.
+  static const WiredSvgIconData slidersHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30170,9 +31814,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe661: WiredSvgIconData(
+  /// The `sliders-vertical` icon.
+  static const WiredSvgIconData slidersVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30183,9 +31828,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe662: WiredSvgIconData(
+  /// The `smartphone` icon.
+  static const WiredSvgIconData smartphone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30202,9 +31848,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe663: WiredSvgIconData(
+  /// The `smartphone-charging` icon.
+  static const WiredSvgIconData smartphoneCharging = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30221,9 +31868,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe664: WiredSvgIconData(
+  /// The `smartphone-nfc` icon.
+  static const WiredSvgIconData smartphoneNfc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30240,9 +31888,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe665: WiredSvgIconData(
+  /// The `snail` icon.
+  static const WiredSvgIconData snail = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30265,9 +31914,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe666: WiredSvgIconData(
+  /// The `snowflake` icon.
+  static const WiredSvgIconData snowflake = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30290,9 +31940,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe667: WiredSvgIconData(
+  /// The `soap-dispenser-droplet` icon.
+  static const WiredSvgIconData soapDispenserDroplet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30303,9 +31954,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe668: WiredSvgIconData(
+  /// The `sofa` icon.
+  static const WiredSvgIconData sofa = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30322,9 +31974,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe669: WiredSvgIconData(
+  /// The `solar-panel` icon.
+  static const WiredSvgIconData solarPanel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30341,9 +31994,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe66a: WiredSvgIconData(
+  /// The `sort-asc` icon.
+  static const WiredSvgIconData sortAsc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30354,9 +32008,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe66b: WiredSvgIconData(
+  /// The `sort-desc` icon.
+  static const WiredSvgIconData sortDesc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30367,9 +32022,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe66c: WiredSvgIconData(
+  /// The `soup` icon.
+  static const WiredSvgIconData soup = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30380,9 +32036,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe66d: WiredSvgIconData(
+  /// The `space` icon.
+  static const WiredSvgIconData space = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30393,9 +32050,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe66e: WiredSvgIconData(
+  /// The `spade` icon.
+  static const WiredSvgIconData spade = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30406,9 +32064,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe66f: WiredSvgIconData(
+  /// The `sparkle` icon.
+  static const WiredSvgIconData sparkle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30419,9 +32078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe670: WiredSvgIconData(
+  /// The `sparkles` icon.
+  static const WiredSvgIconData sparkles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30438,9 +32098,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe671: WiredSvgIconData(
+  /// The `speaker` icon.
+  static const WiredSvgIconData speaker = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30469,9 +32130,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe672: WiredSvgIconData(
+  /// The `speech` icon.
+  static const WiredSvgIconData speech = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30482,9 +32144,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe673: WiredSvgIconData(
+  /// The `spell-check` icon.
+  static const WiredSvgIconData spellCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30495,9 +32158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe674: WiredSvgIconData(
+  /// The `spell-check-2` icon.
+  static const WiredSvgIconData spellCheck2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30508,9 +32172,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe675: WiredSvgIconData(
+  /// The `spline` icon.
+  static const WiredSvgIconData spline = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30533,9 +32198,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe676: WiredSvgIconData(
+  /// The `spline-pointer` icon.
+  static const WiredSvgIconData splinePointer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30558,9 +32224,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe677: WiredSvgIconData(
+  /// The `split` icon.
+  static const WiredSvgIconData split = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30577,9 +32244,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe678: WiredSvgIconData(
+  /// The `split-square-horizontal` icon.
+  static const WiredSvgIconData splitSquareHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30590,9 +32258,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe679: WiredSvgIconData(
+  /// The `split-square-vertical` icon.
+  static const WiredSvgIconData splitSquareVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30603,9 +32272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe67a: WiredSvgIconData(
+  /// The `spool` icon.
+  static const WiredSvgIconData spool = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30622,9 +32292,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe67b: WiredSvgIconData(
+  /// The `sport-shoe` icon.
+  static const WiredSvgIconData sportShoe = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30635,9 +32306,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe67c: WiredSvgIconData(
+  /// The `spotlight` icon.
+  static const WiredSvgIconData spotlight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30648,9 +32320,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe67d: WiredSvgIconData(
+  /// The `spray-can` icon.
+  static const WiredSvgIconData sprayCan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30661,9 +32334,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe67e: WiredSvgIconData(
+  /// The `sprout` icon.
+  static const WiredSvgIconData sprout = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30674,9 +32348,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe67f: WiredSvgIconData(
+  /// The `square` icon.
+  static const WiredSvgIconData square = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30687,9 +32362,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe680: WiredSvgIconData(
+  /// The `square-activity` icon.
+  static const WiredSvgIconData squareActivity = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30706,9 +32382,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe681: WiredSvgIconData(
+  /// The `square-arrow-down` icon.
+  static const WiredSvgIconData squareArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30725,9 +32402,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe682: WiredSvgIconData(
+  /// The `square-arrow-down-left` icon.
+  static const WiredSvgIconData squareArrowDownLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30744,9 +32422,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe683: WiredSvgIconData(
+  /// The `square-arrow-down-right` icon.
+  static const WiredSvgIconData squareArrowDownRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30763,9 +32442,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe684: WiredSvgIconData(
+  /// The `square-arrow-left` icon.
+  static const WiredSvgIconData squareArrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30782,9 +32462,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe685: WiredSvgIconData(
+  /// The `square-arrow-out-down-left` icon.
+  static const WiredSvgIconData squareArrowOutDownLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30795,9 +32476,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe686: WiredSvgIconData(
+  /// The `square-arrow-out-down-right` icon.
+  static const WiredSvgIconData squareArrowOutDownRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30808,9 +32490,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe687: WiredSvgIconData(
+  /// The `square-arrow-out-up-left` icon.
+  static const WiredSvgIconData squareArrowOutUpLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30821,9 +32504,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe688: WiredSvgIconData(
+  /// The `square-arrow-out-up-right` icon.
+  static const WiredSvgIconData squareArrowOutUpRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30834,9 +32518,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe689: WiredSvgIconData(
+  /// The `square-arrow-right` icon.
+  static const WiredSvgIconData squareArrowRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30853,9 +32538,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe68a: WiredSvgIconData(
+  /// The `square-arrow-right-enter` icon.
+  static const WiredSvgIconData squareArrowRightEnter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30872,9 +32558,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe68b: WiredSvgIconData(
+  /// The `square-arrow-right-exit` icon.
+  static const WiredSvgIconData squareArrowRightExit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30891,9 +32578,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe68c: WiredSvgIconData(
+  /// The `square-arrow-up` icon.
+  static const WiredSvgIconData squareArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30910,9 +32598,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe68d: WiredSvgIconData(
+  /// The `square-arrow-up-left` icon.
+  static const WiredSvgIconData squareArrowUpLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30929,9 +32618,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe68e: WiredSvgIconData(
+  /// The `square-arrow-up-right` icon.
+  static const WiredSvgIconData squareArrowUpRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30948,9 +32638,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe68f: WiredSvgIconData(
+  /// The `square-asterisk` icon.
+  static const WiredSvgIconData squareAsterisk = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30967,9 +32658,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe690: WiredSvgIconData(
+  /// The `square-bookmark` icon.
+  static const WiredSvgIconData squareBookmark = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -30986,9 +32678,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe691: WiredSvgIconData(
+  /// The `square-bottom-dashed-scissors` icon.
+  static const WiredSvgIconData squareBottomDashedScissors = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31011,35 +32704,40 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe692: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M8.000 3.000C7.000 2.625 6.000 3.375 5.000 3.000C3.729 2.833 3.167 4.062 3.000 5.000C2.300 9.667 3.700 14.333 3.000 19.000C2.833 20.267 4.067 20.833 5.000 21.000C6.000 21.375 7.000 20.625 8.000 21.000M16.000 3.000C17.000 3.375 18.000 2.625 19.000 3.000C19.938 3.167 21.167 3.729 21.000 5.000C20.300 9.667 21.700 14.333 21.000 19.000C20.833 19.938 20.271 21.167 19.000 21.000C18.000 20.625 17.000 21.375 16.000 21.000M12.000 20.000C11.750 20.667 12.250 21.333 12.000 22.000M12.000 14.000C11.750 14.667 12.250 15.333 12.000 16.000M12.000 8.000C11.750 8.667 12.250 9.333 12.000 10.000M12.000 2.000C11.750 2.667 12.250 3.333 12.000 4.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
+  /// The `square-centerline-dashed-horizontal` icon.
+  static const WiredSvgIconData squareCenterlineDashedHorizontal =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M8.000 3.000C7.000 2.625 6.000 3.375 5.000 3.000C3.729 2.833 3.167 4.062 3.000 5.000C2.300 9.667 3.700 14.333 3.000 19.000C2.833 20.267 4.067 20.833 5.000 21.000C6.000 21.375 7.000 20.625 8.000 21.000M16.000 3.000C17.000 3.375 18.000 2.625 19.000 3.000C19.938 3.167 21.167 3.729 21.000 5.000C20.300 9.667 21.700 14.333 21.000 19.000C20.833 19.938 20.271 21.167 19.000 21.000C18.000 20.625 17.000 21.375 16.000 21.000M12.000 20.000C11.750 20.667 12.250 21.333 12.000 22.000M12.000 14.000C11.750 14.667 12.250 15.333 12.000 16.000M12.000 8.000C11.750 8.667 12.250 9.333 12.000 10.000M12.000 2.000C11.750 2.667 12.250 3.333 12.000 4.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
 
-  0xe693: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M21.000 8.000C21.375 7.000 20.625 6.000 21.000 5.000C21.167 3.729 19.938 3.167 19.000 3.000C14.333 2.300 9.667 3.700 5.000 3.000C3.729 2.833 3.167 4.062 3.000 5.000C2.625 6.000 3.375 7.000 3.000 8.000M21.000 16.000C20.625 17.000 21.375 18.000 21.000 19.000C20.833 19.938 20.271 21.167 19.000 21.000C14.333 20.300 9.667 21.700 5.000 21.000C4.062 20.833 2.833 20.271 3.000 19.000C3.375 18.000 2.625 17.000 3.000 16.000M4.000 12.000C3.333 11.750 2.667 12.250 2.000 12.000M10.000 12.000C9.333 11.750 8.667 12.250 8.000 12.000M16.000 12.000C15.333 11.750 14.667 12.250 14.000 12.000M22.000 12.000C21.333 11.750 20.667 12.250 20.000 12.000',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
+  /// The `square-centerline-dashed-vertical` icon.
+  static const WiredSvgIconData squareCenterlineDashedVertical =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M21.000 8.000C21.375 7.000 20.625 6.000 21.000 5.000C21.167 3.729 19.938 3.167 19.000 3.000C14.333 2.300 9.667 3.700 5.000 3.000C3.729 2.833 3.167 4.062 3.000 5.000C2.625 6.000 3.375 7.000 3.000 8.000M21.000 16.000C20.625 17.000 21.375 18.000 21.000 19.000C20.833 19.938 20.271 21.167 19.000 21.000C14.333 20.300 9.667 21.700 5.000 21.000C4.062 20.833 2.833 20.271 3.000 19.000C3.375 18.000 2.625 17.000 3.000 16.000M4.000 12.000C3.333 11.750 2.667 12.250 2.000 12.000M10.000 12.000C9.333 11.750 8.667 12.250 8.000 12.000M16.000 12.000C15.333 11.750 14.667 12.250 14.000 12.000M22.000 12.000C21.333 11.750 20.667 12.250 20.000 12.000',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
 
-  0xe694: WiredSvgIconData(
+  /// The `square-chart-gantt` icon.
+  static const WiredSvgIconData squareChartGantt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31056,9 +32754,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe695: WiredSvgIconData(
+  /// The `square-check` icon.
+  static const WiredSvgIconData squareCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31075,9 +32774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe696: WiredSvgIconData(
+  /// The `square-check-big` icon.
+  static const WiredSvgIconData squareCheckBig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31094,9 +32794,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe697: WiredSvgIconData(
+  /// The `square-chevron-down` icon.
+  static const WiredSvgIconData squareChevronDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31113,9 +32814,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe698: WiredSvgIconData(
+  /// The `square-chevron-left` icon.
+  static const WiredSvgIconData squareChevronLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31132,9 +32834,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe699: WiredSvgIconData(
+  /// The `square-chevron-right` icon.
+  static const WiredSvgIconData squareChevronRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31151,9 +32854,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe69a: WiredSvgIconData(
+  /// The `square-chevron-up` icon.
+  static const WiredSvgIconData squareChevronUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31170,9 +32874,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe69b: WiredSvgIconData(
+  /// The `square-code` icon.
+  static const WiredSvgIconData squareCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31189,9 +32894,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe69c: WiredSvgIconData(
+  /// The `square-dashed` icon.
+  static const WiredSvgIconData squareDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31202,9 +32908,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe69d: WiredSvgIconData(
+  /// The `square-dashed-bottom` icon.
+  static const WiredSvgIconData squareDashedBottom = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31215,9 +32922,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe69e: WiredSvgIconData(
+  /// The `square-dashed-bottom-code` icon.
+  static const WiredSvgIconData squareDashedBottomCode = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31234,9 +32942,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe69f: WiredSvgIconData(
+  /// The `square-dashed-kanban` icon.
+  static const WiredSvgIconData squareDashedKanban = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31247,9 +32956,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a0: WiredSvgIconData(
+  /// The `square-dashed-mouse-pointer` icon.
+  static const WiredSvgIconData squareDashedMousePointer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31260,9 +32970,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a1: WiredSvgIconData(
+  /// The `square-dashed-text` icon.
+  static const WiredSvgIconData squareDashedText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31273,9 +32984,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a2: WiredSvgIconData(
+  /// The `square-dashed-top-solid` icon.
+  static const WiredSvgIconData squareDashedTopSolid = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31286,9 +32998,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a3: WiredSvgIconData(
+  /// The `square-dimensions` icon.
+  static const WiredSvgIconData squareDimensions = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31305,9 +33018,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a4: WiredSvgIconData(
+  /// The `square-divide` icon.
+  static const WiredSvgIconData squareDivide = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31324,9 +33038,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a5: WiredSvgIconData(
+  /// The `square-dot` icon.
+  static const WiredSvgIconData squareDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31343,9 +33058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a6: WiredSvgIconData(
+  /// The `square-equal` icon.
+  static const WiredSvgIconData squareEqual = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31362,9 +33078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a7: WiredSvgIconData(
+  /// The `square-exclamation-point` icon.
+  static const WiredSvgIconData squareExclamationPoint = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31381,9 +33098,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a8: WiredSvgIconData(
+  /// The `square-function` icon.
+  static const WiredSvgIconData squareFunction = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31400,9 +33118,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6a9: WiredSvgIconData(
+  /// The `square-gantt` icon.
+  static const WiredSvgIconData squareGantt = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31419,9 +33138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6aa: WiredSvgIconData(
+  /// The `square-gantt-chart` icon.
+  static const WiredSvgIconData squareGanttChart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31438,9 +33158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ab: WiredSvgIconData(
+  /// The `square-kanban` icon.
+  static const WiredSvgIconData squareKanban = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31457,9 +33178,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ac: WiredSvgIconData(
+  /// The `square-kanban-dashed` icon.
+  static const WiredSvgIconData squareKanbanDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31470,9 +33192,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ad: WiredSvgIconData(
+  /// The `square-library` icon.
+  static const WiredSvgIconData squareLibrary = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31489,9 +33212,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ae: WiredSvgIconData(
+  /// The `square-m` icon.
+  static const WiredSvgIconData squareM = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31508,9 +33232,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6af: WiredSvgIconData(
+  /// The `square-menu` icon.
+  static const WiredSvgIconData squareMenu = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31527,9 +33252,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b0: WiredSvgIconData(
+  /// The `square-minus` icon.
+  static const WiredSvgIconData squareMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31546,9 +33272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b1: WiredSvgIconData(
+  /// The `square-mouse-pointer` icon.
+  static const WiredSvgIconData squareMousePointer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31565,9 +33292,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b2: WiredSvgIconData(
+  /// The `square-off` icon.
+  static const WiredSvgIconData squareOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31578,9 +33306,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b3: WiredSvgIconData(
+  /// The `square-parking` icon.
+  static const WiredSvgIconData squareParking = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31597,9 +33326,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b4: WiredSvgIconData(
+  /// The `square-parking-off` icon.
+  static const WiredSvgIconData squareParkingOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31616,9 +33346,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b5: WiredSvgIconData(
+  /// The `square-pause` icon.
+  static const WiredSvgIconData squarePause = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31635,9 +33366,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b6: WiredSvgIconData(
+  /// The `square-pen` icon.
+  static const WiredSvgIconData squarePen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31654,9 +33386,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b7: WiredSvgIconData(
+  /// The `square-percent` icon.
+  static const WiredSvgIconData squarePercent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31673,9 +33406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b8: WiredSvgIconData(
+  /// The `square-pi` icon.
+  static const WiredSvgIconData squarePi = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31692,9 +33426,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6b9: WiredSvgIconData(
+  /// The `square-pilcrow` icon.
+  static const WiredSvgIconData squarePilcrow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31711,9 +33446,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ba: WiredSvgIconData(
+  /// The `square-play` icon.
+  static const WiredSvgIconData squarePlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31730,9 +33466,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6bb: WiredSvgIconData(
+  /// The `square-plus` icon.
+  static const WiredSvgIconData squarePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31749,9 +33486,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6bc: WiredSvgIconData(
+  /// The `square-power` icon.
+  static const WiredSvgIconData squarePower = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31768,9 +33506,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6bd: WiredSvgIconData(
+  /// The `square-radical` icon.
+  static const WiredSvgIconData squareRadical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31787,9 +33526,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6be: WiredSvgIconData(
+  /// The `square-round-corner` icon.
+  static const WiredSvgIconData squareRoundCorner = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31800,9 +33540,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6bf: WiredSvgIconData(
+  /// The `square-scissors` icon.
+  static const WiredSvgIconData squareScissors = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31831,9 +33572,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c0: WiredSvgIconData(
+  /// The `square-sigma` icon.
+  static const WiredSvgIconData squareSigma = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31850,9 +33592,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c1: WiredSvgIconData(
+  /// The `square-slash` icon.
+  static const WiredSvgIconData squareSlash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31869,9 +33612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c2: WiredSvgIconData(
+  /// The `square-split-horizontal` icon.
+  static const WiredSvgIconData squareSplitHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31882,9 +33626,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c3: WiredSvgIconData(
+  /// The `square-split-vertical` icon.
+  static const WiredSvgIconData squareSplitVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31895,9 +33640,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c4: WiredSvgIconData(
+  /// The `square-square` icon.
+  static const WiredSvgIconData squareSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31914,9 +33660,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c5: WiredSvgIconData(
+  /// The `square-stack` icon.
+  static const WiredSvgIconData squareStack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31933,9 +33680,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c6: WiredSvgIconData(
+  /// The `square-star` icon.
+  static const WiredSvgIconData squareStar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31952,9 +33700,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c7: WiredSvgIconData(
+  /// The `square-stop` icon.
+  static const WiredSvgIconData squareStop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31971,9 +33720,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c8: WiredSvgIconData(
+  /// The `square-terminal` icon.
+  static const WiredSvgIconData squareTerminal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -31990,9 +33740,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6c9: WiredSvgIconData(
+  /// The `square-text` icon.
+  static const WiredSvgIconData squareText = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32009,9 +33760,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ca: WiredSvgIconData(
+  /// The `square-user` icon.
+  static const WiredSvgIconData squareUser = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32034,9 +33786,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6cb: WiredSvgIconData(
+  /// The `square-user-round` icon.
+  static const WiredSvgIconData squareUserRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32059,9 +33812,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6cc: WiredSvgIconData(
+  /// The `square-x` icon.
+  static const WiredSvgIconData squareX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32078,9 +33832,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6cd: WiredSvgIconData(
+  /// The `squares-exclude` icon.
+  static const WiredSvgIconData squaresExclude = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32091,9 +33846,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ce: WiredSvgIconData(
+  /// The `squares-intersect` icon.
+  static const WiredSvgIconData squaresIntersect = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32104,9 +33860,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6cf: WiredSvgIconData(
+  /// The `squares-subtract` icon.
+  static const WiredSvgIconData squaresSubtract = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32117,9 +33874,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d0: WiredSvgIconData(
+  /// The `squares-unite` icon.
+  static const WiredSvgIconData squaresUnite = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32130,9 +33888,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d1: WiredSvgIconData(
+  /// The `squircle` icon.
+  static const WiredSvgIconData squircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32143,9 +33902,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d2: WiredSvgIconData(
+  /// The `squircle-dashed` icon.
+  static const WiredSvgIconData squircleDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32156,9 +33916,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d3: WiredSvgIconData(
+  /// The `squirrel` icon.
+  static const WiredSvgIconData squirrel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32181,9 +33942,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d4: WiredSvgIconData(
+  /// The `stamp` icon.
+  static const WiredSvgIconData stamp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32194,9 +33956,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d5: WiredSvgIconData(
+  /// The `star` icon.
+  static const WiredSvgIconData star = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32207,9 +33970,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d6: WiredSvgIconData(
+  /// The `star-check` icon.
+  static const WiredSvgIconData starCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32220,9 +33984,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d7: WiredSvgIconData(
+  /// The `star-half` icon.
+  static const WiredSvgIconData starHalf = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32233,9 +33998,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d8: WiredSvgIconData(
+  /// The `star-minus` icon.
+  static const WiredSvgIconData starMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32246,9 +34012,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6d9: WiredSvgIconData(
+  /// The `star-off` icon.
+  static const WiredSvgIconData starOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32259,9 +34026,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6da: WiredSvgIconData(
+  /// The `star-plus` icon.
+  static const WiredSvgIconData starPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32272,9 +34040,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6db: WiredSvgIconData(
+  /// The `star-x` icon.
+  static const WiredSvgIconData starX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32285,9 +34054,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6dc: WiredSvgIconData(
+  /// The `stars` icon.
+  static const WiredSvgIconData stars = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32304,9 +34074,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6dd: WiredSvgIconData(
+  /// The `step-back` icon.
+  static const WiredSvgIconData stepBack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32317,9 +34088,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6de: WiredSvgIconData(
+  /// The `step-forward` icon.
+  static const WiredSvgIconData stepForward = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32330,9 +34102,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6df: WiredSvgIconData(
+  /// The `stethoscope` icon.
+  static const WiredSvgIconData stethoscope = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32355,9 +34128,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e0: WiredSvgIconData(
+  /// The `sticker` icon.
+  static const WiredSvgIconData sticker = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32374,9 +34148,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e1: WiredSvgIconData(
+  /// The `sticky-note` icon.
+  static const WiredSvgIconData stickyNote = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32393,9 +34168,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e2: WiredSvgIconData(
+  /// The `sticky-note-check` icon.
+  static const WiredSvgIconData stickyNoteCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32412,9 +34188,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e3: WiredSvgIconData(
+  /// The `sticky-note-minus` icon.
+  static const WiredSvgIconData stickyNoteMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32431,9 +34208,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e4: WiredSvgIconData(
+  /// The `sticky-note-off` icon.
+  static const WiredSvgIconData stickyNoteOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32450,9 +34228,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e5: WiredSvgIconData(
+  /// The `sticky-note-plus` icon.
+  static const WiredSvgIconData stickyNotePlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32469,9 +34248,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e6: WiredSvgIconData(
+  /// The `sticky-note-x` icon.
+  static const WiredSvgIconData stickyNoteX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32488,9 +34268,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e7: WiredSvgIconData(
+  /// The `sticky-notes` icon.
+  static const WiredSvgIconData stickyNotes = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32513,9 +34294,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e8: WiredSvgIconData(
+  /// The `stone` icon.
+  static const WiredSvgIconData stone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32532,9 +34314,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6e9: WiredSvgIconData(
+  /// The `stop-circle` icon.
+  static const WiredSvgIconData stopCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32551,9 +34334,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ea: WiredSvgIconData(
+  /// The `store` icon.
+  static const WiredSvgIconData store = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32570,9 +34354,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6eb: WiredSvgIconData(
+  /// The `stretch-horizontal` icon.
+  static const WiredSvgIconData stretchHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32589,9 +34374,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ec: WiredSvgIconData(
+  /// The `stretch-vertical` icon.
+  static const WiredSvgIconData stretchVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32608,9 +34394,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ed: WiredSvgIconData(
+  /// The `strikethrough` icon.
+  static const WiredSvgIconData strikethrough = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32621,9 +34408,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ee: WiredSvgIconData(
+  /// The `subscript` icon.
+  static const WiredSvgIconData subscript = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32634,9 +34422,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ef: WiredSvgIconData(
+  /// The `subtitles` icon.
+  static const WiredSvgIconData subtitles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32653,9 +34442,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f0: WiredSvgIconData(
+  /// The `summary` icon.
+  static const WiredSvgIconData summary = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32672,9 +34462,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f1: WiredSvgIconData(
+  /// The `sun` icon.
+  static const WiredSvgIconData sun = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32691,9 +34482,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f2: WiredSvgIconData(
+  /// The `sun-dim` icon.
+  static const WiredSvgIconData sunDim = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32710,9 +34502,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f3: WiredSvgIconData(
+  /// The `sun-medium` icon.
+  static const WiredSvgIconData sunMedium = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32729,9 +34522,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f4: WiredSvgIconData(
+  /// The `sun-moon` icon.
+  static const WiredSvgIconData sunMoon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32742,9 +34536,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f5: WiredSvgIconData(
+  /// The `sun-snow` icon.
+  static const WiredSvgIconData sunSnow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32767,9 +34562,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f6: WiredSvgIconData(
+  /// The `sunrise` icon.
+  static const WiredSvgIconData sunrise = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32780,9 +34576,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f7: WiredSvgIconData(
+  /// The `sunset` icon.
+  static const WiredSvgIconData sunset = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32793,9 +34590,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f8: WiredSvgIconData(
+  /// The `superscript` icon.
+  static const WiredSvgIconData superscript = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32806,9 +34604,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6f9: WiredSvgIconData(
+  /// The `swatch-book` icon.
+  static const WiredSvgIconData swatchBook = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32831,9 +34630,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6fa: WiredSvgIconData(
+  /// The `swiss-franc` icon.
+  static const WiredSvgIconData swissFranc = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32844,9 +34644,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6fb: WiredSvgIconData(
+  /// The `switch-camera` icon.
+  static const WiredSvgIconData switchCamera = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32869,9 +34670,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6fc: WiredSvgIconData(
+  /// The `sword` icon.
+  static const WiredSvgIconData sword = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32882,9 +34684,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6fd: WiredSvgIconData(
+  /// The `swords` icon.
+  static const WiredSvgIconData swords = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32895,9 +34698,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6fe: WiredSvgIconData(
+  /// The `syringe` icon.
+  static const WiredSvgIconData syringe = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32908,9 +34712,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe6ff: WiredSvgIconData(
+  /// The `table` icon.
+  static const WiredSvgIconData table = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32933,9 +34738,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe700: WiredSvgIconData(
+  /// The `table-2` icon.
+  static const WiredSvgIconData table2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32952,9 +34758,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe701: WiredSvgIconData(
+  /// The `table-cells-merge` icon.
+  static const WiredSvgIconData tableCellsMerge = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32971,9 +34778,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe702: WiredSvgIconData(
+  /// The `table-cells-split` icon.
+  static const WiredSvgIconData tableCellsSplit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -32990,9 +34798,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe703: WiredSvgIconData(
+  /// The `table-columns-split` icon.
+  static const WiredSvgIconData tableColumnsSplit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33003,9 +34812,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe704: WiredSvgIconData(
+  /// The `table-config` icon.
+  static const WiredSvgIconData tableConfig = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33022,9 +34832,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe705: WiredSvgIconData(
+  /// The `table-of-contents` icon.
+  static const WiredSvgIconData tableOfContents = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33035,9 +34846,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe706: WiredSvgIconData(
+  /// The `table-properties` icon.
+  static const WiredSvgIconData tableProperties = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33060,9 +34872,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe707: WiredSvgIconData(
+  /// The `table-rows-split` icon.
+  static const WiredSvgIconData tableRowsSplit = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33073,9 +34886,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe708: WiredSvgIconData(
+  /// The `tablet` icon.
+  static const WiredSvgIconData tablet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33092,9 +34906,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe709: WiredSvgIconData(
+  /// The `tablet-smartphone` icon.
+  static const WiredSvgIconData tabletSmartphone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33111,9 +34926,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe70a: WiredSvgIconData(
+  /// The `tablets` icon.
+  static const WiredSvgIconData tablets = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33136,9 +34952,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe70b: WiredSvgIconData(
+  /// The `tag` icon.
+  static const WiredSvgIconData tag = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33156,9 +34973,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe70c: WiredSvgIconData(
+  /// The `tag-plus` icon.
+  static const WiredSvgIconData tagPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33176,9 +34994,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe70d: WiredSvgIconData(
+  /// The `tag-x` icon.
+  static const WiredSvgIconData tagX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33196,9 +35015,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe70e: WiredSvgIconData(
+  /// The `tags` icon.
+  static const WiredSvgIconData tags = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33216,9 +35036,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe70f: WiredSvgIconData(
+  /// The `tally-1` icon.
+  static const WiredSvgIconData tally1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33229,9 +35050,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe710: WiredSvgIconData(
+  /// The `tally-2` icon.
+  static const WiredSvgIconData tally2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33242,9 +35064,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe711: WiredSvgIconData(
+  /// The `tally-3` icon.
+  static const WiredSvgIconData tally3 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33255,9 +35078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe712: WiredSvgIconData(
+  /// The `tally-4` icon.
+  static const WiredSvgIconData tally4 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33268,9 +35092,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe713: WiredSvgIconData(
+  /// The `tally-5` icon.
+  static const WiredSvgIconData tally5 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33281,9 +35106,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe714: WiredSvgIconData(
+  /// The `tangent` icon.
+  static const WiredSvgIconData tangent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33312,9 +35138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe715: WiredSvgIconData(
+  /// The `target` icon.
+  static const WiredSvgIconData target = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33337,9 +35164,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe716: WiredSvgIconData(
+  /// The `telescope` icon.
+  static const WiredSvgIconData telescope = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33362,9 +35190,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe717: WiredSvgIconData(
+  /// The `tent` icon.
+  static const WiredSvgIconData tent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33375,9 +35204,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe718: WiredSvgIconData(
+  /// The `tent-tree` icon.
+  static const WiredSvgIconData tentTree = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33394,9 +35224,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe719: WiredSvgIconData(
+  /// The `terminal` icon.
+  static const WiredSvgIconData terminal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33407,9 +35238,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe71a: WiredSvgIconData(
+  /// The `terminal-square` icon.
+  static const WiredSvgIconData terminalSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33426,9 +35258,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe71b: WiredSvgIconData(
+  /// The `test-tube` icon.
+  static const WiredSvgIconData testTube = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33439,9 +35272,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe71c: WiredSvgIconData(
+  /// The `test-tube-2` icon.
+  static const WiredSvgIconData testTube2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33452,9 +35286,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe71d: WiredSvgIconData(
+  /// The `test-tube-diagonal` icon.
+  static const WiredSvgIconData testTubeDiagonal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33465,9 +35300,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe71e: WiredSvgIconData(
+  /// The `test-tubes` icon.
+  static const WiredSvgIconData testTubes = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33478,9 +35314,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe71f: WiredSvgIconData(
+  /// The `text-align-center` icon.
+  static const WiredSvgIconData textAlignCenter = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33491,9 +35328,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe720: WiredSvgIconData(
+  /// The `text-align-end` icon.
+  static const WiredSvgIconData textAlignEnd = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33504,9 +35342,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe721: WiredSvgIconData(
+  /// The `text-align-justify` icon.
+  static const WiredSvgIconData textAlignJustify = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33517,9 +35356,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe722: WiredSvgIconData(
+  /// The `text-align-start` icon.
+  static const WiredSvgIconData textAlignStart = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33530,9 +35370,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe723: WiredSvgIconData(
+  /// The `text-cursor` icon.
+  static const WiredSvgIconData textCursor = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33543,9 +35384,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe724: WiredSvgIconData(
+  /// The `text-cursor-input` icon.
+  static const WiredSvgIconData textCursorInput = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33556,9 +35398,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe725: WiredSvgIconData(
+  /// The `text-initial` icon.
+  static const WiredSvgIconData textInitial = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33569,9 +35412,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe726: WiredSvgIconData(
+  /// The `text-quote` icon.
+  static const WiredSvgIconData textQuote = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33582,9 +35426,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe727: WiredSvgIconData(
+  /// The `text-search` icon.
+  static const WiredSvgIconData textSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33607,9 +35452,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe728: WiredSvgIconData(
+  /// The `text-select` icon.
+  static const WiredSvgIconData textSelect = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33620,9 +35466,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe729: WiredSvgIconData(
+  /// The `text-selection` icon.
+  static const WiredSvgIconData textSelection = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33633,9 +35480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe72a: WiredSvgIconData(
+  /// The `text-wrap` icon.
+  static const WiredSvgIconData textWrap = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33652,9 +35500,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe72b: WiredSvgIconData(
+  /// The `theater` icon.
+  static const WiredSvgIconData theater = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33671,9 +35520,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe72c: WiredSvgIconData(
+  /// The `thermometer` icon.
+  static const WiredSvgIconData thermometer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33684,9 +35534,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe72d: WiredSvgIconData(
+  /// The `thermometer-snowflake` icon.
+  static const WiredSvgIconData thermometerSnowflake = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33703,9 +35554,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe72e: WiredSvgIconData(
+  /// The `thermometer-sun` icon.
+  static const WiredSvgIconData thermometerSun = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33716,9 +35568,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe72f: WiredSvgIconData(
+  /// The `thumbs-down` icon.
+  static const WiredSvgIconData thumbsDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33729,9 +35582,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe730: WiredSvgIconData(
+  /// The `thumbs-up` icon.
+  static const WiredSvgIconData thumbsUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33742,9 +35596,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe731: WiredSvgIconData(
+  /// The `tic-tac-toe` icon.
+  static const WiredSvgIconData ticTacToe = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33767,9 +35622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe732: WiredSvgIconData(
+  /// The `ticket` icon.
+  static const WiredSvgIconData ticket = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33780,9 +35636,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe733: WiredSvgIconData(
+  /// The `ticket-check` icon.
+  static const WiredSvgIconData ticketCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33799,9 +35656,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe734: WiredSvgIconData(
+  /// The `ticket-minus` icon.
+  static const WiredSvgIconData ticketMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33812,9 +35670,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe735: WiredSvgIconData(
+  /// The `ticket-percent` icon.
+  static const WiredSvgIconData ticketPercent = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33825,9 +35684,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe736: WiredSvgIconData(
+  /// The `ticket-plus` icon.
+  static const WiredSvgIconData ticketPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33838,9 +35698,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe737: WiredSvgIconData(
+  /// The `ticket-slash` icon.
+  static const WiredSvgIconData ticketSlash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33851,9 +35712,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe738: WiredSvgIconData(
+  /// The `ticket-x` icon.
+  static const WiredSvgIconData ticketX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33864,9 +35726,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe739: WiredSvgIconData(
+  /// The `tickets` icon.
+  static const WiredSvgIconData tickets = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33883,9 +35746,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe73a: WiredSvgIconData(
+  /// The `tickets-plane` icon.
+  static const WiredSvgIconData ticketsPlane = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33902,9 +35766,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe73b: WiredSvgIconData(
+  /// The `timeline` icon.
+  static const WiredSvgIconData timeline = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33915,9 +35780,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe73c: WiredSvgIconData(
+  /// The `timer` icon.
+  static const WiredSvgIconData timer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33934,9 +35800,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe73d: WiredSvgIconData(
+  /// The `timer-off` icon.
+  static const WiredSvgIconData timerOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33947,9 +35814,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe73e: WiredSvgIconData(
+  /// The `timer-reset` icon.
+  static const WiredSvgIconData timerReset = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33966,9 +35834,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe73f: WiredSvgIconData(
+  /// The `toggle-left` icon.
+  static const WiredSvgIconData toggleLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -33985,9 +35854,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe740: WiredSvgIconData(
+  /// The `toggle-right` icon.
+  static const WiredSvgIconData toggleRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34004,9 +35874,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe741: WiredSvgIconData(
+  /// The `toilet` icon.
+  static const WiredSvgIconData toilet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34023,9 +35894,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe742: WiredSvgIconData(
+  /// The `tool-case` icon.
+  static const WiredSvgIconData toolCase = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34042,9 +35914,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe743: WiredSvgIconData(
+  /// The `toolbox` icon.
+  static const WiredSvgIconData toolbox = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34055,9 +35928,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe744: WiredSvgIconData(
+  /// The `toothbrush` icon.
+  static const WiredSvgIconData toothbrush = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34074,9 +35948,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe745: WiredSvgIconData(
+  /// The `toothbrush-sparkles` icon.
+  static const WiredSvgIconData toothbrushSparkles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34087,9 +35962,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe746: WiredSvgIconData(
+  /// The `tornado` icon.
+  static const WiredSvgIconData tornado = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34100,9 +35976,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe747: WiredSvgIconData(
+  /// The `torus` icon.
+  static const WiredSvgIconData torus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34119,9 +35996,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe748: WiredSvgIconData(
+  /// The `touchpad` icon.
+  static const WiredSvgIconData touchpad = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34138,9 +36016,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe749: WiredSvgIconData(
+  /// The `touchpad-off` icon.
+  static const WiredSvgIconData touchpadOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34151,9 +36030,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe74a: WiredSvgIconData(
+  /// The `towel-rack` icon.
+  static const WiredSvgIconData towelRack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34164,9 +36044,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe74b: WiredSvgIconData(
+  /// The `tower-control` icon.
+  static const WiredSvgIconData towerControl = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34177,9 +36058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe74c: WiredSvgIconData(
+  /// The `toy-brick` icon.
+  static const WiredSvgIconData toyBrick = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34196,9 +36078,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe74d: WiredSvgIconData(
+  /// The `tractor` icon.
+  static const WiredSvgIconData tractor = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34227,9 +36110,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe74e: WiredSvgIconData(
+  /// The `traffic-cone` icon.
+  static const WiredSvgIconData trafficCone = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34252,9 +36136,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe74f: WiredSvgIconData(
+  /// The `trailer` icon.
+  static const WiredSvgIconData trailer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34277,9 +36162,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe750: WiredSvgIconData(
+  /// The `train` icon.
+  static const WiredSvgIconData train = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34296,9 +36182,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe751: WiredSvgIconData(
+  /// The `train-front` icon.
+  static const WiredSvgIconData trainFront = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34315,9 +36202,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe752: WiredSvgIconData(
+  /// The `train-front-tunnel` icon.
+  static const WiredSvgIconData trainFrontTunnel = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34340,9 +36228,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe753: WiredSvgIconData(
+  /// The `train-track` icon.
+  static const WiredSvgIconData trainTrack = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34353,9 +36242,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe754: WiredSvgIconData(
+  /// The `tram-front` icon.
+  static const WiredSvgIconData tramFront = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34372,9 +36262,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe755: WiredSvgIconData(
+  /// The `transgender` icon.
+  static const WiredSvgIconData transgender = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34391,9 +36282,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe756: WiredSvgIconData(
+  /// The `trash` icon.
+  static const WiredSvgIconData trash = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34404,9 +36296,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe757: WiredSvgIconData(
+  /// The `trash-2` icon.
+  static const WiredSvgIconData trash2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34417,9 +36310,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe758: WiredSvgIconData(
+  /// The `trash-off` icon.
+  static const WiredSvgIconData trashOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34430,9 +36324,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe759: WiredSvgIconData(
+  /// The `tree-deciduous` icon.
+  static const WiredSvgIconData treeDeciduous = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34443,9 +36338,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe75a: WiredSvgIconData(
+  /// The `tree-palm` icon.
+  static const WiredSvgIconData treePalm = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34468,9 +36364,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe75b: WiredSvgIconData(
+  /// The `tree-pine` icon.
+  static const WiredSvgIconData treePine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34481,9 +36378,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe75c: WiredSvgIconData(
+  /// The `trees` icon.
+  static const WiredSvgIconData trees = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34500,9 +36398,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe75d: WiredSvgIconData(
+  /// The `trending-down` icon.
+  static const WiredSvgIconData trendingDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34519,9 +36418,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe75e: WiredSvgIconData(
+  /// The `trending-up` icon.
+  static const WiredSvgIconData trendingUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34538,9 +36438,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe75f: WiredSvgIconData(
+  /// The `trending-up-down` icon.
+  static const WiredSvgIconData trendingUpDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34557,9 +36458,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe760: WiredSvgIconData(
+  /// The `triangle` icon.
+  static const WiredSvgIconData triangle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34570,9 +36472,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe761: WiredSvgIconData(
+  /// The `triangle-alert` icon.
+  static const WiredSvgIconData triangleAlert = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34583,9 +36486,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe762: WiredSvgIconData(
+  /// The `triangle-dashed` icon.
+  static const WiredSvgIconData triangleDashed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34596,9 +36500,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe763: WiredSvgIconData(
+  /// The `triangle-right` icon.
+  static const WiredSvgIconData triangleRight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34609,35 +36514,40 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe764: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M10.000 12.000C9.333 11.750 8.667 12.250 8.000 12.000M16.000 12.000C15.333 11.750 14.667 12.250 14.000 12.000M22.000 12.000C21.333 11.750 20.667 12.250 20.000 12.000M4.000 12.000C3.333 11.750 2.667 12.250 2.000 12.000M7.298 20.288C6.918 20.554 7.012 21.023 7.075 21.379C7.177 21.832 7.646 21.923 8.000 22.000C10.667 22.700 13.333 21.300 16.000 22.000C16.458 22.077 16.720 21.678 16.926 21.380C17.171 20.986 16.901 20.592 16.703 20.288C15.868 18.463 13.547 18.123 12.712 16.298C12.549 16.048 12.243 16.059 12.000 16.000C11.708 15.940 11.501 16.166 11.288 16.297C9.463 17.132 9.123 19.453 7.298 20.288ZM7.298 3.712C7.100 3.409 6.830 3.015 7.075 2.621C7.281 2.322 7.543 1.923 8.000 2.000C10.667 2.700 13.333 1.300 16.000 2.000C16.354 2.077 16.823 2.168 16.926 2.620C16.989 2.977 17.083 3.446 16.703 3.712C14.878 4.547 14.537 6.867 12.712 7.702C12.499 7.833 12.293 8.059 12.000 8.000C11.757 7.941 11.451 7.953 11.288 7.703C10.453 5.878 8.133 5.537 7.298 3.712Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
+  /// The `triangles-centerline-dashed-horizontal` icon.
+  static const WiredSvgIconData trianglesCenterlineDashedHorizontal =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M10.000 12.000C9.333 11.750 8.667 12.250 8.000 12.000M16.000 12.000C15.333 11.750 14.667 12.250 14.000 12.000M22.000 12.000C21.333 11.750 20.667 12.250 20.000 12.000M4.000 12.000C3.333 11.750 2.667 12.250 2.000 12.000M7.298 20.288C6.918 20.554 7.012 21.023 7.075 21.379C7.177 21.832 7.646 21.923 8.000 22.000C10.667 22.700 13.333 21.300 16.000 22.000C16.458 22.077 16.720 21.678 16.926 21.380C17.171 20.986 16.901 20.592 16.703 20.288C15.868 18.463 13.547 18.123 12.712 16.298C12.549 16.048 12.243 16.059 12.000 16.000C11.708 15.940 11.501 16.166 11.288 16.297C9.463 17.132 9.123 19.453 7.298 20.288ZM7.298 3.712C7.100 3.409 6.830 3.015 7.075 2.621C7.281 2.322 7.543 1.923 8.000 2.000C10.667 2.700 13.333 1.300 16.000 2.000C16.354 2.077 16.823 2.168 16.926 2.620C16.989 2.977 17.083 3.446 16.703 3.712C14.878 4.547 14.537 6.867 12.712 7.702C12.499 7.833 12.293 8.059 12.000 8.000C11.757 7.941 11.451 7.953 11.288 7.703C10.453 5.878 8.133 5.537 7.298 3.712Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
 
-  0xe765: WiredSvgIconData(
-    width: 24,
-    height: 24,
-    primitives: <WiredSvgPrimitive>[
-      WiredSvgPrimitive.path(
-        'M12.000 14.000C11.750 14.667 12.250 15.333 12.000 16.000M12.000 20.000C11.750 20.667 12.250 21.333 12.000 22.000M12.000 2.000C11.750 2.667 12.250 3.333 12.000 4.000M12.000 8.000C11.750 8.667 12.250 9.333 12.000 10.000M20.288 16.703C20.554 17.083 21.023 16.989 21.380 16.926C21.832 16.823 21.923 16.354 22.000 16.000C22.700 13.333 21.300 10.667 22.000 8.000C22.077 7.542 21.678 7.280 21.380 7.074C20.986 6.829 20.592 7.099 20.288 7.297C18.463 8.132 18.123 10.453 16.298 11.288C16.048 11.451 16.059 11.757 16.000 12.000C15.940 12.292 16.166 12.499 16.297 12.712C17.132 14.537 19.453 14.878 20.288 16.703ZM3.712 16.703C3.408 16.901 3.014 17.171 2.620 16.926C2.322 16.720 1.923 16.458 2.000 16.000C2.700 13.333 1.300 10.667 2.000 8.000C2.077 7.646 2.168 7.177 2.620 7.074C2.977 7.011 3.446 6.917 3.712 7.297C4.547 9.122 6.867 9.463 7.702 11.288C7.833 11.501 8.059 11.707 8.000 12.000C7.941 12.243 7.953 12.549 7.703 12.712C5.878 13.547 5.537 15.868 3.712 16.703Z',
-        fillRule: WiredSvgFillRule.nonZero,
-        strokeColor: 'currentColor',
-        strokeWidth: 2,
-      ),
-    ],
-  ),
+  /// The `triangles-centerline-dashed-vertical` icon.
+  static const WiredSvgIconData trianglesCenterlineDashedVertical =
+      WiredSvgIconData(
+        width: 24,
+        height: 24,
+        primitives: <WiredSvgPrimitive>[
+          WiredSvgPrimitive.path(
+            'M12.000 14.000C11.750 14.667 12.250 15.333 12.000 16.000M12.000 20.000C11.750 20.667 12.250 21.333 12.000 22.000M12.000 2.000C11.750 2.667 12.250 3.333 12.000 4.000M12.000 8.000C11.750 8.667 12.250 9.333 12.000 10.000M20.288 16.703C20.554 17.083 21.023 16.989 21.380 16.926C21.832 16.823 21.923 16.354 22.000 16.000C22.700 13.333 21.300 10.667 22.000 8.000C22.077 7.542 21.678 7.280 21.380 7.074C20.986 6.829 20.592 7.099 20.288 7.297C18.463 8.132 18.123 10.453 16.298 11.288C16.048 11.451 16.059 11.757 16.000 12.000C15.940 12.292 16.166 12.499 16.297 12.712C17.132 14.537 19.453 14.878 20.288 16.703ZM3.712 16.703C3.408 16.901 3.014 17.171 2.620 16.926C2.322 16.720 1.923 16.458 2.000 16.000C2.700 13.333 1.300 10.667 2.000 8.000C2.077 7.646 2.168 7.177 2.620 7.074C2.977 7.011 3.446 6.917 3.712 7.297C4.547 9.122 6.867 9.463 7.702 11.288C7.833 11.501 8.059 11.707 8.000 12.000C7.941 12.243 7.953 12.549 7.703 12.712C5.878 13.547 5.537 15.868 3.712 16.703Z',
+            fillRule: WiredSvgFillRule.nonZero,
+            strokeColor: 'currentColor',
+            strokeWidth: 2,
+          ),
+        ],
+      );
 
-  0xe766: WiredSvgIconData(
+  /// The `trophy` icon.
+  static const WiredSvgIconData trophy = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34660,9 +36570,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe767: WiredSvgIconData(
+  /// The `truck` icon.
+  static const WiredSvgIconData truck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34685,9 +36596,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe768: WiredSvgIconData(
+  /// The `truck-electric` icon.
+  static const WiredSvgIconData truckElectric = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34710,9 +36622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe769: WiredSvgIconData(
+  /// The `turkish-lira` icon.
+  static const WiredSvgIconData turkishLira = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34723,9 +36636,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe76a: WiredSvgIconData(
+  /// The `turntable` icon.
+  static const WiredSvgIconData turntable = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34748,9 +36662,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe76b: WiredSvgIconData(
+  /// The `turtle` icon.
+  static const WiredSvgIconData turtle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34767,9 +36682,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe76c: WiredSvgIconData(
+  /// The `tv` icon.
+  static const WiredSvgIconData tv = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34786,9 +36702,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe76d: WiredSvgIconData(
+  /// The `tv-2` icon.
+  static const WiredSvgIconData tv2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34805,9 +36722,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe76e: WiredSvgIconData(
+  /// The `tv-minimal` icon.
+  static const WiredSvgIconData tvMinimal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34824,9 +36742,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe76f: WiredSvgIconData(
+  /// The `tv-minimal-play` icon.
+  static const WiredSvgIconData tvMinimalPlay = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34843,9 +36762,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe770: WiredSvgIconData(
+  /// The `type` icon.
+  static const WiredSvgIconData type = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34856,9 +36776,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe771: WiredSvgIconData(
+  /// The `type-outline` icon.
+  static const WiredSvgIconData typeOutline = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34869,9 +36790,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe772: WiredSvgIconData(
+  /// The `umbrella` icon.
+  static const WiredSvgIconData umbrella = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34888,9 +36810,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe773: WiredSvgIconData(
+  /// The `umbrella-off` icon.
+  static const WiredSvgIconData umbrellaOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34907,9 +36830,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe774: WiredSvgIconData(
+  /// The `underline` icon.
+  static const WiredSvgIconData underline = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34920,9 +36844,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe775: WiredSvgIconData(
+  /// The `undo` icon.
+  static const WiredSvgIconData undo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34939,9 +36864,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe776: WiredSvgIconData(
+  /// The `undo-2` icon.
+  static const WiredSvgIconData undo2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34958,9 +36884,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe777: WiredSvgIconData(
+  /// The `undo-dot` icon.
+  static const WiredSvgIconData undoDot = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34983,9 +36910,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe778: WiredSvgIconData(
+  /// The `unfold-horizontal` icon.
+  static const WiredSvgIconData unfoldHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -34996,9 +36924,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe779: WiredSvgIconData(
+  /// The `unfold-vertical` icon.
+  static const WiredSvgIconData unfoldVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35009,9 +36938,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe77a: WiredSvgIconData(
+  /// The `ungroup` icon.
+  static const WiredSvgIconData ungroup = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35028,9 +36958,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe77b: WiredSvgIconData(
+  /// The `university` icon.
+  static const WiredSvgIconData university = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35053,9 +36984,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe77c: WiredSvgIconData(
+  /// The `unlink` icon.
+  static const WiredSvgIconData unlink = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35066,9 +36998,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe77d: WiredSvgIconData(
+  /// The `unlink-2` icon.
+  static const WiredSvgIconData unlink2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35079,9 +37012,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe77e: WiredSvgIconData(
+  /// The `unlock` icon.
+  static const WiredSvgIconData unlock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35098,9 +37032,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe77f: WiredSvgIconData(
+  /// The `unlock-keyhole` icon.
+  static const WiredSvgIconData unlockKeyhole = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35123,9 +37058,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe780: WiredSvgIconData(
+  /// The `unplug` icon.
+  static const WiredSvgIconData unplug = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35136,9 +37072,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe781: WiredSvgIconData(
+  /// The `upload` icon.
+  static const WiredSvgIconData upload = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35149,9 +37086,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe782: WiredSvgIconData(
+  /// The `upload-cloud` icon.
+  static const WiredSvgIconData uploadCloud = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35168,9 +37106,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe783: WiredSvgIconData(
+  /// The `usb` icon.
+  static const WiredSvgIconData usb = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35199,9 +37138,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe784: WiredSvgIconData(
+  /// The `usb-c-port` icon.
+  static const WiredSvgIconData usbCPort = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35218,9 +37158,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe785: WiredSvgIconData(
+  /// The `user` icon.
+  static const WiredSvgIconData user = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35237,9 +37178,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe786: WiredSvgIconData(
+  /// The `user-2` icon.
+  static const WiredSvgIconData user2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35256,9 +37198,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe787: WiredSvgIconData(
+  /// The `user-check` icon.
+  static const WiredSvgIconData userCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35275,9 +37218,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe788: WiredSvgIconData(
+  /// The `user-check-2` icon.
+  static const WiredSvgIconData userCheck2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35300,9 +37244,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe789: WiredSvgIconData(
+  /// The `user-circle` icon.
+  static const WiredSvgIconData userCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35325,9 +37270,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe78a: WiredSvgIconData(
+  /// The `user-circle-2` icon.
+  static const WiredSvgIconData userCircle2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35350,9 +37296,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe78b: WiredSvgIconData(
+  /// The `user-cog` icon.
+  static const WiredSvgIconData userCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35375,9 +37322,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe78c: WiredSvgIconData(
+  /// The `user-cog-2` icon.
+  static const WiredSvgIconData userCog2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35400,9 +37348,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe78d: WiredSvgIconData(
+  /// The `user-group` icon.
+  static const WiredSvgIconData userGroup = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35431,9 +37380,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe78e: WiredSvgIconData(
+  /// The `user-key` icon.
+  static const WiredSvgIconData userKey = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35456,9 +37406,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe78f: WiredSvgIconData(
+  /// The `user-lock` icon.
+  static const WiredSvgIconData userLock = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35481,9 +37432,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe790: WiredSvgIconData(
+  /// The `user-minus` icon.
+  static const WiredSvgIconData userMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35506,9 +37458,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe791: WiredSvgIconData(
+  /// The `user-minus-2` icon.
+  static const WiredSvgIconData userMinus2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35531,9 +37484,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe792: WiredSvgIconData(
+  /// The `user-pen` icon.
+  static const WiredSvgIconData userPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35550,9 +37504,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe793: WiredSvgIconData(
+  /// The `user-plus` icon.
+  static const WiredSvgIconData userPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35575,9 +37530,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe794: WiredSvgIconData(
+  /// The `user-plus-2` icon.
+  static const WiredSvgIconData userPlus2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35600,9 +37556,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe795: WiredSvgIconData(
+  /// The `user-round` icon.
+  static const WiredSvgIconData userRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35619,9 +37576,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe796: WiredSvgIconData(
+  /// The `user-round-arrow-left` icon.
+  static const WiredSvgIconData userRoundArrowLeft = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35638,9 +37596,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe797: WiredSvgIconData(
+  /// The `user-round-check` icon.
+  static const WiredSvgIconData userRoundCheck = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35663,9 +37622,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe798: WiredSvgIconData(
+  /// The `user-round-cog` icon.
+  static const WiredSvgIconData userRoundCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35688,9 +37648,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe799: WiredSvgIconData(
+  /// The `user-round-group` icon.
+  static const WiredSvgIconData userRoundGroup = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35719,9 +37680,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe79a: WiredSvgIconData(
+  /// The `user-round-key` icon.
+  static const WiredSvgIconData userRoundKey = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35744,9 +37706,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe79b: WiredSvgIconData(
+  /// The `user-round-minus` icon.
+  static const WiredSvgIconData userRoundMinus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35769,9 +37732,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe79c: WiredSvgIconData(
+  /// The `user-round-pen` icon.
+  static const WiredSvgIconData userRoundPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35788,9 +37752,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe79d: WiredSvgIconData(
+  /// The `user-round-plus` icon.
+  static const WiredSvgIconData userRoundPlus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35813,9 +37778,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe79e: WiredSvgIconData(
+  /// The `user-round-search` icon.
+  static const WiredSvgIconData userRoundSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35844,9 +37810,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe79f: WiredSvgIconData(
+  /// The `user-round-x` icon.
+  static const WiredSvgIconData userRoundX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35863,9 +37830,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a0: WiredSvgIconData(
+  /// The `user-search` icon.
+  static const WiredSvgIconData userSearch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35894,9 +37862,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a1: WiredSvgIconData(
+  /// The `user-shield` icon.
+  static const WiredSvgIconData userShield = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35913,9 +37882,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a2: WiredSvgIconData(
+  /// The `user-square` icon.
+  static const WiredSvgIconData userSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35938,9 +37908,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a3: WiredSvgIconData(
+  /// The `user-square-2` icon.
+  static const WiredSvgIconData userSquare2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35963,9 +37934,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a4: WiredSvgIconData(
+  /// The `user-star` icon.
+  static const WiredSvgIconData userStar = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -35982,9 +37954,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a5: WiredSvgIconData(
+  /// The `user-x` icon.
+  static const WiredSvgIconData userX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36007,9 +37980,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a6: WiredSvgIconData(
+  /// The `user-x-2` icon.
+  static const WiredSvgIconData userX2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36026,9 +38000,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a7: WiredSvgIconData(
+  /// The `users` icon.
+  static const WiredSvgIconData users = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36045,9 +38020,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a8: WiredSvgIconData(
+  /// The `users-2` icon.
+  static const WiredSvgIconData users2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36070,9 +38046,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7a9: WiredSvgIconData(
+  /// The `users-round` icon.
+  static const WiredSvgIconData usersRound = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36095,9 +38072,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7aa: WiredSvgIconData(
+  /// The `utensils` icon.
+  static const WiredSvgIconData utensils = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36108,9 +38086,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ab: WiredSvgIconData(
+  /// The `utensils-crossed` icon.
+  static const WiredSvgIconData utensilsCrossed = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36121,9 +38100,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ac: WiredSvgIconData(
+  /// The `utility-pole` icon.
+  static const WiredSvgIconData utilityPole = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36134,9 +38114,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ad: WiredSvgIconData(
+  /// The `van` icon.
+  static const WiredSvgIconData van = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36165,9 +38146,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ae: WiredSvgIconData(
+  /// The `variable` icon.
+  static const WiredSvgIconData variable = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36178,9 +38160,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7af: WiredSvgIconData(
+  /// The `vault` icon.
+  static const WiredSvgIconData vault = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36249,9 +38232,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b0: WiredSvgIconData(
+  /// The `vector-polygon` icon.
+  static const WiredSvgIconData vectorPolygon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36286,9 +38270,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b1: WiredSvgIconData(
+  /// The `vector-square` icon.
+  static const WiredSvgIconData vectorSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36323,9 +38308,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b2: WiredSvgIconData(
+  /// The `vegan` icon.
+  static const WiredSvgIconData vegan = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36348,9 +38334,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b3: WiredSvgIconData(
+  /// The `venetian-mask` icon.
+  static const WiredSvgIconData venetianMask = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36373,9 +38360,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b4: WiredSvgIconData(
+  /// The `venus` icon.
+  static const WiredSvgIconData venus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36392,9 +38380,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b5: WiredSvgIconData(
+  /// The `venus-and-mars` icon.
+  static const WiredSvgIconData venusAndMars = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36411,9 +38400,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b6: WiredSvgIconData(
+  /// The `verified` icon.
+  static const WiredSvgIconData verified = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36430,9 +38420,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b7: WiredSvgIconData(
+  /// The `vibrate` icon.
+  static const WiredSvgIconData vibrate = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36449,9 +38440,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b8: WiredSvgIconData(
+  /// The `vibrate-off` icon.
+  static const WiredSvgIconData vibrateOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36462,9 +38454,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7b9: WiredSvgIconData(
+  /// The `video` icon.
+  static const WiredSvgIconData video = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36481,9 +38474,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ba: WiredSvgIconData(
+  /// The `video-off` icon.
+  static const WiredSvgIconData videoOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36494,9 +38488,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7bb: WiredSvgIconData(
+  /// The `videotape` icon.
+  static const WiredSvgIconData videotape = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36531,9 +38526,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7bc: WiredSvgIconData(
+  /// The `view` icon.
+  static const WiredSvgIconData view = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36556,9 +38552,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7bd: WiredSvgIconData(
+  /// The `virus` icon.
+  static const WiredSvgIconData virus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36575,9 +38572,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7be: WiredSvgIconData(
+  /// The `virus-off` icon.
+  static const WiredSvgIconData virusOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36588,9 +38586,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7bf: WiredSvgIconData(
+  /// The `voicemail` icon.
+  static const WiredSvgIconData voicemail = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36613,9 +38612,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c0: WiredSvgIconData(
+  /// The `volleyball` icon.
+  static const WiredSvgIconData volleyball = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36638,9 +38638,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c1: WiredSvgIconData(
+  /// The `volume` icon.
+  static const WiredSvgIconData volume = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36651,9 +38652,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c2: WiredSvgIconData(
+  /// The `volume-1` icon.
+  static const WiredSvgIconData volume1 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36664,9 +38666,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c3: WiredSvgIconData(
+  /// The `volume-2` icon.
+  static const WiredSvgIconData volume2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36677,9 +38680,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c4: WiredSvgIconData(
+  /// The `volume-off` icon.
+  static const WiredSvgIconData volumeOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36690,9 +38694,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c5: WiredSvgIconData(
+  /// The `volume-x` icon.
+  static const WiredSvgIconData volumeX = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36703,9 +38708,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c6: WiredSvgIconData(
+  /// The `vote` icon.
+  static const WiredSvgIconData vote = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36722,9 +38728,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c7: WiredSvgIconData(
+  /// The `wallet` icon.
+  static const WiredSvgIconData wallet = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36741,9 +38748,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c8: WiredSvgIconData(
+  /// The `wallet-2` icon.
+  static const WiredSvgIconData wallet2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36754,9 +38762,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7c9: WiredSvgIconData(
+  /// The `wallet-cards` icon.
+  static const WiredSvgIconData walletCards = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36773,9 +38782,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ca: WiredSvgIconData(
+  /// The `wallet-minimal` icon.
+  static const WiredSvgIconData walletMinimal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36786,9 +38796,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7cb: WiredSvgIconData(
+  /// The `wallpaper` icon.
+  static const WiredSvgIconData wallpaper = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36811,9 +38822,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7cc: WiredSvgIconData(
+  /// The `wand` icon.
+  static const WiredSvgIconData wand = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36824,9 +38836,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7cd: WiredSvgIconData(
+  /// The `wand-2` icon.
+  static const WiredSvgIconData wand2 = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36837,9 +38850,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ce: WiredSvgIconData(
+  /// The `wand-sparkles` icon.
+  static const WiredSvgIconData wandSparkles = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36850,9 +38864,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7cf: WiredSvgIconData(
+  /// The `warehouse` icon.
+  static const WiredSvgIconData warehouse = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36869,9 +38884,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d0: WiredSvgIconData(
+  /// The `washing-machine` icon.
+  static const WiredSvgIconData washingMachine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36900,9 +38916,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d1: WiredSvgIconData(
+  /// The `watch` icon.
+  static const WiredSvgIconData watch = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36919,9 +38936,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d2: WiredSvgIconData(
+  /// The `waves-arrow-down` icon.
+  static const WiredSvgIconData wavesArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36932,9 +38950,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d3: WiredSvgIconData(
+  /// The `waves-arrow-up` icon.
+  static const WiredSvgIconData wavesArrowUp = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36945,9 +38964,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d4: WiredSvgIconData(
+  /// The `waves-horizontal` icon.
+  static const WiredSvgIconData wavesHorizontal = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36958,9 +38978,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d5: WiredSvgIconData(
+  /// The `waves-ladder` icon.
+  static const WiredSvgIconData wavesLadder = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36983,9 +39004,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d6: WiredSvgIconData(
+  /// The `waves-vertical` icon.
+  static const WiredSvgIconData wavesVertical = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -36996,9 +39018,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d7: WiredSvgIconData(
+  /// The `waypoints` icon.
+  static const WiredSvgIconData waypoints = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37033,9 +39056,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d8: WiredSvgIconData(
+  /// The `webcam` icon.
+  static const WiredSvgIconData webcam = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37058,9 +39082,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7d9: WiredSvgIconData(
+  /// The `webcam-off` icon.
+  static const WiredSvgIconData webcamOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37077,9 +39102,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7da: WiredSvgIconData(
+  /// The `webhook` icon.
+  static const WiredSvgIconData webhook = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37102,9 +39128,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7db: WiredSvgIconData(
+  /// The `webhook-off` icon.
+  static const WiredSvgIconData webhookOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37121,9 +39148,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7dc: WiredSvgIconData(
+  /// The `weight` icon.
+  static const WiredSvgIconData weight = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37140,9 +39168,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7dd: WiredSvgIconData(
+  /// The `weight-tilde` icon.
+  static const WiredSvgIconData weightTilde = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37165,9 +39194,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7de: WiredSvgIconData(
+  /// The `wheat` icon.
+  static const WiredSvgIconData wheat = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37184,9 +39214,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7df: WiredSvgIconData(
+  /// The `wheat-off` icon.
+  static const WiredSvgIconData wheatOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37203,9 +39234,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e0: WiredSvgIconData(
+  /// The `whistle` icon.
+  static const WiredSvgIconData whistle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37216,9 +39248,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e1: WiredSvgIconData(
+  /// The `whole-word` icon.
+  static const WiredSvgIconData wholeWord = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37247,9 +39280,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e2: WiredSvgIconData(
+  /// The `wifi` icon.
+  static const WiredSvgIconData wifi = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37260,9 +39294,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e3: WiredSvgIconData(
+  /// The `wifi-cog` icon.
+  static const WiredSvgIconData wifiCog = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37279,9 +39314,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e4: WiredSvgIconData(
+  /// The `wifi-high` icon.
+  static const WiredSvgIconData wifiHigh = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37292,9 +39328,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e5: WiredSvgIconData(
+  /// The `wifi-low` icon.
+  static const WiredSvgIconData wifiLow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37305,9 +39342,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e6: WiredSvgIconData(
+  /// The `wifi-off` icon.
+  static const WiredSvgIconData wifiOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37318,9 +39356,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e7: WiredSvgIconData(
+  /// The `wifi-pen` icon.
+  static const WiredSvgIconData wifiPen = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37331,9 +39370,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e8: WiredSvgIconData(
+  /// The `wifi-sync` icon.
+  static const WiredSvgIconData wifiSync = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37344,9 +39384,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7e9: WiredSvgIconData(
+  /// The `wifi-zero` icon.
+  static const WiredSvgIconData wifiZero = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37357,9 +39398,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ea: WiredSvgIconData(
+  /// The `wind` icon.
+  static const WiredSvgIconData wind = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37370,9 +39412,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7eb: WiredSvgIconData(
+  /// The `wind-arrow-down` icon.
+  static const WiredSvgIconData windArrowDown = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37383,9 +39426,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ec: WiredSvgIconData(
+  /// The `wine` icon.
+  static const WiredSvgIconData wine = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37396,9 +39440,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ed: WiredSvgIconData(
+  /// The `wine-off` icon.
+  static const WiredSvgIconData wineOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37409,9 +39454,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ee: WiredSvgIconData(
+  /// The `workflow` icon.
+  static const WiredSvgIconData workflow = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37434,9 +39480,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ef: WiredSvgIconData(
+  /// The `worm` icon.
+  static const WiredSvgIconData worm = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37447,9 +39494,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f0: WiredSvgIconData(
+  /// The `wrench` icon.
+  static const WiredSvgIconData wrench = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37460,9 +39508,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f1: WiredSvgIconData(
+  /// The `wrench-off` icon.
+  static const WiredSvgIconData wrenchOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37473,9 +39522,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f2: WiredSvgIconData(
+  /// The `x` icon.
+  static const WiredSvgIconData x = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37486,9 +39536,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f3: WiredSvgIconData(
+  /// The `x-circle` icon.
+  static const WiredSvgIconData xCircle = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37505,9 +39556,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f4: WiredSvgIconData(
+  /// The `x-line-top` icon.
+  static const WiredSvgIconData xLineTop = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37518,9 +39570,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f5: WiredSvgIconData(
+  /// The `x-octagon` icon.
+  static const WiredSvgIconData xOctagon = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37531,9 +39584,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f6: WiredSvgIconData(
+  /// The `x-square` icon.
+  static const WiredSvgIconData xSquare = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37550,9 +39604,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f7: WiredSvgIconData(
+  /// The `zap` icon.
+  static const WiredSvgIconData zap = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37563,9 +39618,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f8: WiredSvgIconData(
+  /// The `zap-off` icon.
+  static const WiredSvgIconData zapOff = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37576,9 +39632,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7f9: WiredSvgIconData(
+  /// The `zodiac-aquarius` icon.
+  static const WiredSvgIconData zodiacAquarius = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37589,9 +39646,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7fa: WiredSvgIconData(
+  /// The `zodiac-aries` icon.
+  static const WiredSvgIconData zodiacAries = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37602,9 +39660,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7fb: WiredSvgIconData(
+  /// The `zodiac-cancer` icon.
+  static const WiredSvgIconData zodiacCancer = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37627,9 +39686,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7fc: WiredSvgIconData(
+  /// The `zodiac-capricorn` icon.
+  static const WiredSvgIconData zodiacCapricorn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37646,9 +39706,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7fd: WiredSvgIconData(
+  /// The `zodiac-gemini` icon.
+  static const WiredSvgIconData zodiacGemini = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37659,9 +39720,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7fe: WiredSvgIconData(
+  /// The `zodiac-leo` icon.
+  static const WiredSvgIconData zodiacLeo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37678,9 +39740,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe7ff: WiredSvgIconData(
+  /// The `zodiac-libra` icon.
+  static const WiredSvgIconData zodiacLibra = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37691,9 +39754,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe800: WiredSvgIconData(
+  /// The `zodiac-ophiuchus` icon.
+  static const WiredSvgIconData zodiacOphiuchus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37710,9 +39774,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe801: WiredSvgIconData(
+  /// The `zodiac-pisces` icon.
+  static const WiredSvgIconData zodiacPisces = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37723,9 +39788,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe802: WiredSvgIconData(
+  /// The `zodiac-sagittarius` icon.
+  static const WiredSvgIconData zodiacSagittarius = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37736,9 +39802,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe803: WiredSvgIconData(
+  /// The `zodiac-scorpio` icon.
+  static const WiredSvgIconData zodiacScorpio = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37749,9 +39816,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe804: WiredSvgIconData(
+  /// The `zodiac-taurus` icon.
+  static const WiredSvgIconData zodiacTaurus = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37768,9 +39836,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe805: WiredSvgIconData(
+  /// The `zodiac-virgo` icon.
+  static const WiredSvgIconData zodiacVirgo = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37787,9 +39856,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe806: WiredSvgIconData(
+  /// The `zoom-in` icon.
+  static const WiredSvgIconData zoomIn = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37806,9 +39876,10 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
 
-  0xe807: WiredSvgIconData(
+  /// The `zoom-out` icon.
+  static const WiredSvgIconData zoomOut = WiredSvgIconData(
     width: 24,
     height: 24,
     primitives: <WiredSvgPrimitive>[
@@ -37825,7 +39896,2066 @@ const Map<int, WiredSvgIconData> kLucideIcons = {
         strokeWidth: 2,
       ),
     ],
-  ),
+  );
+}
+
+const Map<int, WiredSvgIconData> kLucideIcons = {
+  0xe000: LucideIcons.aArrowDown,
+  0xe001: LucideIcons.aArrowUp,
+  0xe002: LucideIcons.aLargeSmall,
+  0xe003: LucideIcons.accessibility,
+  0xe004: LucideIcons.activity,
+  0xe005: LucideIcons.activitySquare,
+  0xe006: LucideIcons.ad,
+  0xe007: LucideIcons.airVent,
+  0xe008: LucideIcons.airplay,
+  0xe009: LucideIcons.alarmCheck,
+  0xe00a: LucideIcons.alarmClock,
+  0xe00b: LucideIcons.alarmClockCheck,
+  0xe00c: LucideIcons.alarmClockMinus,
+  0xe00d: LucideIcons.alarmClockOff,
+  0xe00e: LucideIcons.alarmClockPlus,
+  0xe00f: LucideIcons.alarmMinus,
+  0xe010: LucideIcons.alarmPlus,
+  0xe011: LucideIcons.alarmSmoke,
+  0xe012: LucideIcons.alertCircle,
+  0xe013: LucideIcons.alertOctagon,
+  0xe014: LucideIcons.alertTriangle,
+  0xe015: LucideIcons.alignCenterHorizontal,
+  0xe016: LucideIcons.alignCenterVertical,
+  0xe017: LucideIcons.alignEndHorizontal,
+  0xe018: LucideIcons.alignEndVertical,
+  0xe019: LucideIcons.alignHorizonalDistributeCenter,
+  0xe01a: LucideIcons.alignHorizonalDistributeEnd,
+  0xe01b: LucideIcons.alignHorizonalDistributeStart,
+  0xe01c: LucideIcons.alignHorizontalDistributeCenter,
+  0xe01d: LucideIcons.alignHorizontalDistributeEnd,
+  0xe01e: LucideIcons.alignHorizontalDistributeStart,
+  0xe01f: LucideIcons.alignHorizontalJustifyCenter,
+  0xe020: LucideIcons.alignHorizontalJustifyEnd,
+  0xe021: LucideIcons.alignHorizontalJustifyStart,
+  0xe022: LucideIcons.alignHorizontalSpaceAround,
+  0xe023: LucideIcons.alignHorizontalSpaceBetween,
+  0xe024: LucideIcons.alignStartHorizontal,
+  0xe025: LucideIcons.alignStartVertical,
+  0xe026: LucideIcons.alignVerticalDistributeCenter,
+  0xe027: LucideIcons.alignVerticalDistributeEnd,
+  0xe028: LucideIcons.alignVerticalDistributeStart,
+  0xe029: LucideIcons.alignVerticalJustifyCenter,
+  0xe02a: LucideIcons.alignVerticalJustifyEnd,
+  0xe02b: LucideIcons.alignVerticalJustifyStart,
+  0xe02c: LucideIcons.alignVerticalSpaceAround,
+  0xe02d: LucideIcons.alignVerticalSpaceBetween,
+  0xe02e: LucideIcons.ambulance,
+  0xe02f: LucideIcons.ampersand,
+  0xe030: LucideIcons.ampersands,
+  0xe031: LucideIcons.amphora,
+  0xe032: LucideIcons.anchor,
+  0xe033: LucideIcons.angle,
+  0xe034: LucideIcons.antenna,
+  0xe035: LucideIcons.anvil,
+  0xe036: LucideIcons.aperture,
+  0xe037: LucideIcons.appWindow,
+  0xe038: LucideIcons.appWindowMac,
+  0xe039: LucideIcons.apple,
+  0xe03a: LucideIcons.archive,
+  0xe03b: LucideIcons.archiveRestore,
+  0xe03c: LucideIcons.archiveX,
+  0xe03d: LucideIcons.armchair,
+  0xe03e: LucideIcons.arrowBigDown,
+  0xe03f: LucideIcons.arrowBigDownDash,
+  0xe040: LucideIcons.arrowBigLeft,
+  0xe041: LucideIcons.arrowBigLeftDash,
+  0xe042: LucideIcons.arrowBigRight,
+  0xe043: LucideIcons.arrowBigRightDash,
+  0xe044: LucideIcons.arrowBigUp,
+  0xe045: LucideIcons.arrowBigUpDash,
+  0xe046: LucideIcons.arrowDown,
+  0xe047: LucideIcons.arrowDown0_1,
+  0xe048: LucideIcons.arrowDown01,
+  0xe049: LucideIcons.arrowDown1_0,
+  0xe04a: LucideIcons.arrowDown10,
+  0xe04b: LucideIcons.arrowDownAZ,
+  0xe04c: LucideIcons.arrowDownAz,
+  0xe04d: LucideIcons.arrowDownCircle,
+  0xe04e: LucideIcons.arrowDownFromLine,
+  0xe04f: LucideIcons.arrowDownLeft,
+  0xe050: LucideIcons.arrowDownLeftFromCircle,
+  0xe051: LucideIcons.arrowDownLeftFromSquare,
+  0xe052: LucideIcons.arrowDownLeftSquare,
+  0xe053: LucideIcons.arrowDownNarrowWide,
+  0xe054: LucideIcons.arrowDownRight,
+  0xe055: LucideIcons.arrowDownRightFromCircle,
+  0xe056: LucideIcons.arrowDownRightFromSquare,
+  0xe057: LucideIcons.arrowDownRightSquare,
+  0xe058: LucideIcons.arrowDownSquare,
+  0xe059: LucideIcons.arrowDownToDot,
+  0xe05a: LucideIcons.arrowDownToLine,
+  0xe05b: LucideIcons.arrowDownUp,
+  0xe05c: LucideIcons.arrowDownWideNarrow,
+  0xe05d: LucideIcons.arrowDownZA,
+  0xe05e: LucideIcons.arrowDownZa,
+  0xe05f: LucideIcons.arrowLeft,
+  0xe060: LucideIcons.arrowLeftCircle,
+  0xe061: LucideIcons.arrowLeftFromLine,
+  0xe062: LucideIcons.arrowLeftRight,
+  0xe063: LucideIcons.arrowLeftSquare,
+  0xe064: LucideIcons.arrowLeftToLine,
+  0xe065: LucideIcons.arrowRight,
+  0xe066: LucideIcons.arrowRightCircle,
+  0xe067: LucideIcons.arrowRightFromLine,
+  0xe068: LucideIcons.arrowRightLeft,
+  0xe069: LucideIcons.arrowRightSquare,
+  0xe06a: LucideIcons.arrowRightToLine,
+  0xe06b: LucideIcons.arrowUp,
+  0xe06c: LucideIcons.arrowUp0_1,
+  0xe06d: LucideIcons.arrowUp01,
+  0xe06e: LucideIcons.arrowUp1_0,
+  0xe06f: LucideIcons.arrowUp10,
+  0xe070: LucideIcons.arrowUpAZ,
+  0xe071: LucideIcons.arrowUpAz,
+  0xe072: LucideIcons.arrowUpCircle,
+  0xe073: LucideIcons.arrowUpDown,
+  0xe074: LucideIcons.arrowUpFromDot,
+  0xe075: LucideIcons.arrowUpFromLine,
+  0xe076: LucideIcons.arrowUpLeft,
+  0xe077: LucideIcons.arrowUpLeftFromCircle,
+  0xe078: LucideIcons.arrowUpLeftFromSquare,
+  0xe079: LucideIcons.arrowUpLeftSquare,
+  0xe07a: LucideIcons.arrowUpNarrowWide,
+  0xe07b: LucideIcons.arrowUpRight,
+  0xe07c: LucideIcons.arrowUpRightFromCircle,
+  0xe07d: LucideIcons.arrowUpRightFromSquare,
+  0xe07e: LucideIcons.arrowUpRightSquare,
+  0xe07f: LucideIcons.arrowUpSquare,
+  0xe080: LucideIcons.arrowUpToLine,
+  0xe081: LucideIcons.arrowUpWideNarrow,
+  0xe082: LucideIcons.arrowUpZA,
+  0xe083: LucideIcons.arrowUpZa,
+  0xe084: LucideIcons.arrowsUpFromLine,
+  0xe085: LucideIcons.asterisk,
+  0xe086: LucideIcons.asteriskSquare,
+  0xe087: LucideIcons.astroid,
+  0xe088: LucideIcons.atSign,
+  0xe089: LucideIcons.atom,
+  0xe08a: LucideIcons.audioLines,
+  0xe08b: LucideIcons.audioLinesOff,
+  0xe08c: LucideIcons.audioLinesX,
+  0xe08d: LucideIcons.audioWaveform,
+  0xe08e: LucideIcons.award,
+  0xe08f: LucideIcons.axe,
+  0xe090: LucideIcons.axis3D,
+  0xe091: LucideIcons.axis3d,
+  0xe092: LucideIcons.baby,
+  0xe093: LucideIcons.backpack,
+  0xe094: LucideIcons.badge,
+  0xe095: LucideIcons.badgeAlert,
+  0xe096: LucideIcons.badgeCent,
+  0xe097: LucideIcons.badgeCheck,
+  0xe098: LucideIcons.badgeDollarSign,
+  0xe099: LucideIcons.badgeEuro,
+  0xe09a: LucideIcons.badgeHelp,
+  0xe09b: LucideIcons.badgeIndianRupee,
+  0xe09c: LucideIcons.badgeInfo,
+  0xe09d: LucideIcons.badgeJapaneseYen,
+  0xe09e: LucideIcons.badgeMinus,
+  0xe09f: LucideIcons.badgePercent,
+  0xe0a0: LucideIcons.badgePlus,
+  0xe0a1: LucideIcons.badgePoundSterling,
+  0xe0a2: LucideIcons.badgeQuestionMark,
+  0xe0a3: LucideIcons.badgeRussianRuble,
+  0xe0a4: LucideIcons.badgeSwissFranc,
+  0xe0a5: LucideIcons.badgeTurkishLira,
+  0xe0a6: LucideIcons.badgeX,
+  0xe0a7: LucideIcons.baggageClaim,
+  0xe0a8: LucideIcons.balloon,
+  0xe0a9: LucideIcons.ban,
+  0xe0aa: LucideIcons.banana,
+  0xe0ab: LucideIcons.bandage,
+  0xe0ac: LucideIcons.banknote,
+  0xe0ad: LucideIcons.banknoteArrowDown,
+  0xe0ae: LucideIcons.banknoteArrowUp,
+  0xe0af: LucideIcons.banknoteCheck,
+  0xe0b0: LucideIcons.banknoteX,
+  0xe0b1: LucideIcons.barChart,
+  0xe0b2: LucideIcons.barChart2,
+  0xe0b3: LucideIcons.barcode,
+  0xe0b4: LucideIcons.barrel,
+  0xe0b5: LucideIcons.baseline,
+  0xe0b6: LucideIcons.bath,
+  0xe0b7: LucideIcons.battery,
+  0xe0b8: LucideIcons.batteryCharging,
+  0xe0b9: LucideIcons.batteryFull,
+  0xe0ba: LucideIcons.batteryLow,
+  0xe0bb: LucideIcons.batteryMedium,
+  0xe0bc: LucideIcons.batteryPlus,
+  0xe0bd: LucideIcons.batteryWarning,
+  0xe0be: LucideIcons.beaker,
+  0xe0bf: LucideIcons.bean,
+  0xe0c0: LucideIcons.beanOff,
+  0xe0c1: LucideIcons.bed,
+  0xe0c2: LucideIcons.bedDouble,
+  0xe0c3: LucideIcons.bedSingle,
+  0xe0c4: LucideIcons.beef,
+  0xe0c5: LucideIcons.beefOff,
+  0xe0c6: LucideIcons.beer,
+  0xe0c7: LucideIcons.beerOff,
+  0xe0c8: LucideIcons.bell,
+  0xe0c9: LucideIcons.bellCheck,
+  0xe0ca: LucideIcons.bellDot,
+  0xe0cb: LucideIcons.bellElectric,
+  0xe0cc: LucideIcons.bellMinus,
+  0xe0cd: LucideIcons.bellOff,
+  0xe0ce: LucideIcons.bellPlus,
+  0xe0cf: LucideIcons.bellRing,
+  0xe0d0: LucideIcons.betweenHorizonalEnd,
+  0xe0d1: LucideIcons.betweenHorizonalStart,
+  0xe0d2: LucideIcons.betweenHorizontalEnd,
+  0xe0d3: LucideIcons.betweenHorizontalStart,
+  0xe0d4: LucideIcons.betweenVerticalEnd,
+  0xe0d5: LucideIcons.betweenVerticalStart,
+  0xe0d6: LucideIcons.bicepsFlexed,
+  0xe0d7: LucideIcons.bike,
+  0xe0d8: LucideIcons.binary,
+  0xe0d9: LucideIcons.binoculars,
+  0xe0da: LucideIcons.biohazard,
+  0xe0db: LucideIcons.bird,
+  0xe0dc: LucideIcons.birdhouse,
+  0xe0dd: LucideIcons.bitcoin,
+  0xe0de: LucideIcons.blend,
+  0xe0df: LucideIcons.blender,
+  0xe0e0: LucideIcons.blinds,
+  0xe0e1: LucideIcons.blocks,
+  0xe0e2: LucideIcons.bluetooth,
+  0xe0e3: LucideIcons.bluetoothConnected,
+  0xe0e4: LucideIcons.bluetoothOff,
+  0xe0e5: LucideIcons.bluetoothSearching,
+  0xe0e6: LucideIcons.bold,
+  0xe0e7: LucideIcons.bolt,
+  0xe0e8: LucideIcons.bomb,
+  0xe0e9: LucideIcons.bone,
+  0xe0ea: LucideIcons.boneFracture,
+  0xe0eb: LucideIcons.book,
+  0xe0ec: LucideIcons.bookA,
+  0xe0ed: LucideIcons.bookAlert,
+  0xe0ee: LucideIcons.bookAudio,
+  0xe0ef: LucideIcons.bookBookmark,
+  0xe0f0: LucideIcons.bookCheck,
+  0xe0f1: LucideIcons.bookCopy,
+  0xe0f2: LucideIcons.bookDashed,
+  0xe0f3: LucideIcons.bookDown,
+  0xe0f4: LucideIcons.bookHeadphones,
+  0xe0f5: LucideIcons.bookHeart,
+  0xe0f6: LucideIcons.bookImage,
+  0xe0f7: LucideIcons.bookKey,
+  0xe0f8: LucideIcons.bookLock,
+  0xe0f9: LucideIcons.bookMinus,
+  0xe0fa: LucideIcons.bookOpen,
+  0xe0fb: LucideIcons.bookOpenCheck,
+  0xe0fc: LucideIcons.bookOpenText,
+  0xe0fd: LucideIcons.bookPlus,
+  0xe0fe: LucideIcons.bookSearch,
+  0xe0ff: LucideIcons.bookTemplate,
+  0xe100: LucideIcons.bookText,
+  0xe101: LucideIcons.bookType,
+  0xe102: LucideIcons.bookUp,
+  0xe103: LucideIcons.bookUp2,
+  0xe104: LucideIcons.bookUser,
+  0xe105: LucideIcons.bookX,
+  0xe106: LucideIcons.bookmark,
+  0xe107: LucideIcons.bookmarkCheck,
+  0xe108: LucideIcons.bookmarkMinus,
+  0xe109: LucideIcons.bookmarkOff,
+  0xe10a: LucideIcons.bookmarkPlus,
+  0xe10b: LucideIcons.bookmarkX,
+  0xe10c: LucideIcons.boomBox,
+  0xe10d: LucideIcons.bot,
+  0xe10e: LucideIcons.botMessageSquare,
+  0xe10f: LucideIcons.botOff,
+  0xe110: LucideIcons.bottleWine,
+  0xe111: LucideIcons.bowArrow,
+  0xe112: LucideIcons.box,
+  0xe113: LucideIcons.boxSelect,
+  0xe114: LucideIcons.boxes,
+  0xe115: LucideIcons.braces,
+  0xe116: LucideIcons.brackets,
+  0xe117: LucideIcons.brain,
+  0xe118: LucideIcons.brainCircuit,
+  0xe119: LucideIcons.brainCog,
+  0xe11a: LucideIcons.brickWall,
+  0xe11b: LucideIcons.brickWallFire,
+  0xe11c: LucideIcons.brickWallShield,
+  0xe11d: LucideIcons.bridge,
+  0xe11e: LucideIcons.briefcase,
+  0xe11f: LucideIcons.briefcaseBusiness,
+  0xe120: LucideIcons.briefcaseConveyorBelt,
+  0xe121: LucideIcons.briefcaseMedical,
+  0xe122: LucideIcons.bringToFront,
+  0xe123: LucideIcons.broccoli,
+  0xe124: LucideIcons.broom,
+  0xe125: LucideIcons.broomSparkles,
+  0xe126: LucideIcons.brush,
+  0xe127: LucideIcons.brushCleaning,
+  0xe128: LucideIcons.bubbles,
+  0xe129: LucideIcons.bug,
+  0xe12a: LucideIcons.bugOff,
+  0xe12b: LucideIcons.bugPlay,
+  0xe12c: LucideIcons.building,
+  0xe12d: LucideIcons.building2,
+  0xe12e: LucideIcons.buildingComplex,
+  0xe12f: LucideIcons.buildingComplexPlus,
+  0xe130: LucideIcons.bus,
+  0xe131: LucideIcons.busFront,
+  0xe132: LucideIcons.cable,
+  0xe133: LucideIcons.cableCar,
+  0xe134: LucideIcons.cake,
+  0xe135: LucideIcons.cakeSlice,
+  0xe136: LucideIcons.calculator,
+  0xe137: LucideIcons.calendar,
+  0xe138: LucideIcons.calendar1,
+  0xe139: LucideIcons.calendarArrowDown,
+  0xe13a: LucideIcons.calendarArrowUp,
+  0xe13b: LucideIcons.calendarCheck,
+  0xe13c: LucideIcons.calendarCheck2,
+  0xe13d: LucideIcons.calendarChevronsRight,
+  0xe13e: LucideIcons.calendarClock,
+  0xe13f: LucideIcons.calendarCog,
+  0xe140: LucideIcons.calendarDays,
+  0xe141: LucideIcons.calendarFold,
+  0xe142: LucideIcons.calendarHeart,
+  0xe143: LucideIcons.calendarMinus,
+  0xe144: LucideIcons.calendarMinus2,
+  0xe145: LucideIcons.calendarOff,
+  0xe146: LucideIcons.calendarPlus,
+  0xe147: LucideIcons.calendarPlus2,
+  0xe148: LucideIcons.calendarRange,
+  0xe149: LucideIcons.calendarSearch,
+  0xe14a: LucideIcons.calendarSync,
+  0xe14b: LucideIcons.calendarX,
+  0xe14c: LucideIcons.calendarX2,
+  0xe14d: LucideIcons.calendars,
+  0xe14e: LucideIcons.camera,
+  0xe14f: LucideIcons.cameraOff,
+  0xe150: LucideIcons.can,
+  0xe151: LucideIcons.canSoda,
+  0xe152: LucideIcons.candy,
+  0xe153: LucideIcons.candyCane,
+  0xe154: LucideIcons.candyOff,
+  0xe155: LucideIcons.cannabis,
+  0xe156: LucideIcons.cannabisOff,
+  0xe157: LucideIcons.captions,
+  0xe158: LucideIcons.captionsOff,
+  0xe159: LucideIcons.car,
+  0xe15a: LucideIcons.carBattery,
+  0xe15b: LucideIcons.carFront,
+  0xe15c: LucideIcons.carTaxiFront,
+  0xe15d: LucideIcons.caravan,
+  0xe15e: LucideIcons.cardSim,
+  0xe15f: LucideIcons.carrot,
+  0xe160: LucideIcons.carton,
+  0xe161: LucideIcons.cartonOff,
+  0xe162: LucideIcons.caseLower,
+  0xe163: LucideIcons.caseSensitive,
+  0xe164: LucideIcons.caseUpper,
+  0xe165: LucideIcons.cassetteTape,
+  0xe166: LucideIcons.cast,
+  0xe167: LucideIcons.castle,
+  0xe168: LucideIcons.cat,
+  0xe169: LucideIcons.cctv,
+  0xe16a: LucideIcons.cctvOff,
+  0xe16b: LucideIcons.chartArea,
+  0xe16c: LucideIcons.chartBar,
+  0xe16d: LucideIcons.chartBarBig,
+  0xe16e: LucideIcons.chartBarDecreasing,
+  0xe16f: LucideIcons.chartBarIncreasing,
+  0xe170: LucideIcons.chartBarStacked,
+  0xe171: LucideIcons.chartCandlestick,
+  0xe172: LucideIcons.chartColumn,
+  0xe173: LucideIcons.chartColumnBig,
+  0xe174: LucideIcons.chartColumnDecreasing,
+  0xe175: LucideIcons.chartColumnIncreasing,
+  0xe176: LucideIcons.chartColumnStacked,
+  0xe177: LucideIcons.chartGantt,
+  0xe178: LucideIcons.chartLine,
+  0xe179: LucideIcons.chartNetwork,
+  0xe17a: LucideIcons.chartNoAxesColumn,
+  0xe17b: LucideIcons.chartNoAxesColumnDecreasing,
+  0xe17c: LucideIcons.chartNoAxesColumnIncreasing,
+  0xe17d: LucideIcons.chartNoAxesCombined,
+  0xe17e: LucideIcons.chartNoAxesGantt,
+  0xe17f: LucideIcons.chartPie,
+  0xe180: LucideIcons.chartScatter,
+  0xe181: LucideIcons.chartSpline,
+  0xe182: LucideIcons.check,
+  0xe183: LucideIcons.checkCheck,
+  0xe184: LucideIcons.checkCircle,
+  0xe185: LucideIcons.checkCircle2,
+  0xe186: LucideIcons.checkLine,
+  0xe187: LucideIcons.checkSquare,
+  0xe188: LucideIcons.checkSquare2,
+  0xe189: LucideIcons.chefHat,
+  0xe18a: LucideIcons.cherry,
+  0xe18b: LucideIcons.chessBishop,
+  0xe18c: LucideIcons.chessKing,
+  0xe18d: LucideIcons.chessKnight,
+  0xe18e: LucideIcons.chessPawn,
+  0xe18f: LucideIcons.chessQueen,
+  0xe190: LucideIcons.chessRook,
+  0xe191: LucideIcons.chevronDown,
+  0xe192: LucideIcons.chevronDownCircle,
+  0xe193: LucideIcons.chevronDownSquare,
+  0xe194: LucideIcons.chevronFirst,
+  0xe195: LucideIcons.chevronLast,
+  0xe196: LucideIcons.chevronLeft,
+  0xe197: LucideIcons.chevronLeftCircle,
+  0xe198: LucideIcons.chevronLeftSquare,
+  0xe199: LucideIcons.chevronRight,
+  0xe19a: LucideIcons.chevronRightCircle,
+  0xe19b: LucideIcons.chevronRightSquare,
+  0xe19c: LucideIcons.chevronUp,
+  0xe19d: LucideIcons.chevronUpCircle,
+  0xe19e: LucideIcons.chevronUpSquare,
+  0xe19f: LucideIcons.chevronsDown,
+  0xe1a0: LucideIcons.chevronsDownUp,
+  0xe1a1: LucideIcons.chevronsLeft,
+  0xe1a2: LucideIcons.chevronsLeftRight,
+  0xe1a3: LucideIcons.chevronsLeftRightEllipsis,
+  0xe1a4: LucideIcons.chevronsRight,
+  0xe1a5: LucideIcons.chevronsRightLeft,
+  0xe1a6: LucideIcons.chevronsUp,
+  0xe1a7: LucideIcons.chevronsUpDown,
+  0xe1a8: LucideIcons.church,
+  0xe1a9: LucideIcons.cigarette,
+  0xe1aa: LucideIcons.cigaretteOff,
+  0xe1ab: LucideIcons.circle,
+  0xe1ac: LucideIcons.circleAlert,
+  0xe1ad: LucideIcons.circleArrowDown,
+  0xe1ae: LucideIcons.circleArrowLeft,
+  0xe1af: LucideIcons.circleArrowOutDownLeft,
+  0xe1b0: LucideIcons.circleArrowOutDownRight,
+  0xe1b1: LucideIcons.circleArrowOutUpLeft,
+  0xe1b2: LucideIcons.circleArrowOutUpRight,
+  0xe1b3: LucideIcons.circleArrowRight,
+  0xe1b4: LucideIcons.circleArrowUp,
+  0xe1b5: LucideIcons.circleCheck,
+  0xe1b6: LucideIcons.circleCheckBig,
+  0xe1b7: LucideIcons.circleChevronDown,
+  0xe1b8: LucideIcons.circleChevronLeft,
+  0xe1b9: LucideIcons.circleChevronRight,
+  0xe1ba: LucideIcons.circleChevronUp,
+  0xe1bb: LucideIcons.circleDashed,
+  0xe1bc: LucideIcons.circleDashedCheck,
+  0xe1bd: LucideIcons.circleDivide,
+  0xe1be: LucideIcons.circleDollarSign,
+  0xe1bf: LucideIcons.circleDot,
+  0xe1c0: LucideIcons.circleDotDashed,
+  0xe1c1: LucideIcons.circleEllipsis,
+  0xe1c2: LucideIcons.circleEqual,
+  0xe1c3: LucideIcons.circleEuro,
+  0xe1c4: LucideIcons.circleFadingArrowUp,
+  0xe1c5: LucideIcons.circleFadingPlus,
+  0xe1c6: LucideIcons.circleGauge,
+  0xe1c7: LucideIcons.circleHelp,
+  0xe1c8: LucideIcons.circleMinus,
+  0xe1c9: LucideIcons.circleOff,
+  0xe1ca: LucideIcons.circleParking,
+  0xe1cb: LucideIcons.circleParkingOff,
+  0xe1cc: LucideIcons.circlePause,
+  0xe1cd: LucideIcons.circlePercent,
+  0xe1ce: LucideIcons.circlePile,
+  0xe1cf: LucideIcons.circlePlay,
+  0xe1d0: LucideIcons.circlePlus,
+  0xe1d1: LucideIcons.circlePoundSterling,
+  0xe1d2: LucideIcons.circlePower,
+  0xe1d3: LucideIcons.circleQuestionMark,
+  0xe1d4: LucideIcons.circleSlash,
+  0xe1d5: LucideIcons.circleSlash2,
+  0xe1d6: LucideIcons.circleSlashed,
+  0xe1d7: LucideIcons.circleSmall,
+  0xe1d8: LucideIcons.circleStar,
+  0xe1d9: LucideIcons.circleStop,
+  0xe1da: LucideIcons.circleUser,
+  0xe1db: LucideIcons.circleUserRound,
+  0xe1dc: LucideIcons.circleX,
+  0xe1dd: LucideIcons.circuitBoard,
+  0xe1de: LucideIcons.citrus,
+  0xe1df: LucideIcons.clapperboard,
+  0xe1e0: LucideIcons.clefAlto,
+  0xe1e1: LucideIcons.clefBass,
+  0xe1e2: LucideIcons.clefTreble,
+  0xe1e3: LucideIcons.clipboard,
+  0xe1e4: LucideIcons.clipboardCheck,
+  0xe1e5: LucideIcons.clipboardClock,
+  0xe1e6: LucideIcons.clipboardCopy,
+  0xe1e7: LucideIcons.clipboardEdit,
+  0xe1e8: LucideIcons.clipboardList,
+  0xe1e9: LucideIcons.clipboardMinus,
+  0xe1ea: LucideIcons.clipboardPaste,
+  0xe1eb: LucideIcons.clipboardPen,
+  0xe1ec: LucideIcons.clipboardPenLine,
+  0xe1ed: LucideIcons.clipboardPlus,
+  0xe1ee: LucideIcons.clipboardSignature,
+  0xe1ef: LucideIcons.clipboardType,
+  0xe1f0: LucideIcons.clipboardX,
+  0xe1f1: LucideIcons.clock,
+  0xe1f2: LucideIcons.clock1,
+  0xe1f3: LucideIcons.clock10,
+  0xe1f4: LucideIcons.clock11,
+  0xe1f5: LucideIcons.clock12,
+  0xe1f6: LucideIcons.clock2,
+  0xe1f7: LucideIcons.clock3,
+  0xe1f8: LucideIcons.clock4,
+  0xe1f9: LucideIcons.clock5,
+  0xe1fa: LucideIcons.clock6,
+  0xe1fb: LucideIcons.clock7,
+  0xe1fc: LucideIcons.clock8,
+  0xe1fd: LucideIcons.clock9,
+  0xe1fe: LucideIcons.clockAlert,
+  0xe1ff: LucideIcons.clockArrowDown,
+  0xe200: LucideIcons.clockArrowLeft,
+  0xe201: LucideIcons.clockArrowRight,
+  0xe202: LucideIcons.clockArrowUp,
+  0xe203: LucideIcons.clockCheck,
+  0xe204: LucideIcons.clockFading,
+  0xe205: LucideIcons.clockPlus,
+  0xe206: LucideIcons.closedCaption,
+  0xe207: LucideIcons.cloud,
+  0xe208: LucideIcons.cloudAlert,
+  0xe209: LucideIcons.cloudBackup,
+  0xe20a: LucideIcons.cloudCheck,
+  0xe20b: LucideIcons.cloudCog,
+  0xe20c: LucideIcons.cloudDownload,
+  0xe20d: LucideIcons.cloudDrizzle,
+  0xe20e: LucideIcons.cloudFog,
+  0xe20f: LucideIcons.cloudHail,
+  0xe210: LucideIcons.cloudLightning,
+  0xe211: LucideIcons.cloudMoon,
+  0xe212: LucideIcons.cloudMoonRain,
+  0xe213: LucideIcons.cloudOff,
+  0xe214: LucideIcons.cloudRain,
+  0xe215: LucideIcons.cloudRainWind,
+  0xe216: LucideIcons.cloudSnow,
+  0xe217: LucideIcons.cloudSun,
+  0xe218: LucideIcons.cloudSunRain,
+  0xe219: LucideIcons.cloudSync,
+  0xe21a: LucideIcons.cloudUpload,
+  0xe21b: LucideIcons.cloudy,
+  0xe21c: LucideIcons.clover,
+  0xe21d: LucideIcons.club,
+  0xe21e: LucideIcons.code,
+  0xe21f: LucideIcons.code2,
+  0xe220: LucideIcons.codeSquare,
+  0xe221: LucideIcons.codeXml,
+  0xe222: LucideIcons.coffee,
+  0xe223: LucideIcons.cog,
+  0xe224: LucideIcons.coins,
+  0xe225: LucideIcons.columns,
+  0xe226: LucideIcons.columns2,
+  0xe227: LucideIcons.columns3,
+  0xe228: LucideIcons.columns3Cog,
+  0xe229: LucideIcons.columns4,
+  0xe22a: LucideIcons.columnsSettings,
+  0xe22b: LucideIcons.combine,
+  0xe22c: LucideIcons.command,
+  0xe22d: LucideIcons.compass,
+  0xe22e: LucideIcons.component,
+  0xe22f: LucideIcons.computer,
+  0xe230: LucideIcons.conciergeBell,
+  0xe231: LucideIcons.cone,
+  0xe232: LucideIcons.construction,
+  0xe233: LucideIcons.contact,
+  0xe234: LucideIcons.contact2,
+  0xe235: LucideIcons.contactRound,
+  0xe236: LucideIcons.container,
+  0xe237: LucideIcons.contrast,
+  0xe238: LucideIcons.cookie,
+  0xe239: LucideIcons.cookingPot,
+  0xe23a: LucideIcons.copy,
+  0xe23b: LucideIcons.copyCheck,
+  0xe23c: LucideIcons.copyMinus,
+  0xe23d: LucideIcons.copyPlus,
+  0xe23e: LucideIcons.copySlash,
+  0xe23f: LucideIcons.copyX,
+  0xe240: LucideIcons.copyleft,
+  0xe241: LucideIcons.copyright,
+  0xe242: LucideIcons.cornerDownLeft,
+  0xe243: LucideIcons.cornerDownRight,
+  0xe244: LucideIcons.cornerLeftDown,
+  0xe245: LucideIcons.cornerLeftUp,
+  0xe246: LucideIcons.cornerRightDown,
+  0xe247: LucideIcons.cornerRightUp,
+  0xe248: LucideIcons.cornerUpLeft,
+  0xe249: LucideIcons.cornerUpRight,
+  0xe24a: LucideIcons.cpu,
+  0xe24b: LucideIcons.creativeCommons,
+  0xe24c: LucideIcons.creditCard,
+  0xe24d: LucideIcons.creditCardCheck,
+  0xe24e: LucideIcons.creditCardMinus,
+  0xe24f: LucideIcons.creditCardPlus,
+  0xe250: LucideIcons.creditCardReader,
+  0xe251: LucideIcons.creditCardX,
+  0xe252: LucideIcons.croissant,
+  0xe253: LucideIcons.crop,
+  0xe254: LucideIcons.cross,
+  0xe255: LucideIcons.crosshair,
+  0xe256: LucideIcons.crown,
+  0xe257: LucideIcons.cuboid,
+  0xe258: LucideIcons.cupSoda,
+  0xe259: LucideIcons.curlyBraces,
+  0xe25a: LucideIcons.currency,
+  0xe25b: LucideIcons.cylinder,
+  0xe25c: LucideIcons.dam,
+  0xe25d: LucideIcons.database,
+  0xe25e: LucideIcons.databaseArrowDown,
+  0xe25f: LucideIcons.databaseArrowUp,
+  0xe260: LucideIcons.databaseBackup,
+  0xe261: LucideIcons.databaseCheck,
+  0xe262: LucideIcons.databaseMinus,
+  0xe263: LucideIcons.databasePlus,
+  0xe264: LucideIcons.databaseSearch,
+  0xe265: LucideIcons.databaseX,
+  0xe266: LucideIcons.databaseZap,
+  0xe267: LucideIcons.decimalsArrowLeft,
+  0xe268: LucideIcons.decimalsArrowRight,
+  0xe269: LucideIcons.delete,
+  0xe26a: LucideIcons.dessert,
+  0xe26b: LucideIcons.diameter,
+  0xe26c: LucideIcons.diamond,
+  0xe26d: LucideIcons.diamondMinus,
+  0xe26e: LucideIcons.diamondPercent,
+  0xe26f: LucideIcons.diamondPlus,
+  0xe270: LucideIcons.dice1,
+  0xe271: LucideIcons.dice2,
+  0xe272: LucideIcons.dice3,
+  0xe273: LucideIcons.dice4,
+  0xe274: LucideIcons.dice5,
+  0xe275: LucideIcons.dice6,
+  0xe276: LucideIcons.dices,
+  0xe277: LucideIcons.diff,
+  0xe278: LucideIcons.disc,
+  0xe279: LucideIcons.disc2,
+  0xe27a: LucideIcons.disc3,
+  0xe27b: LucideIcons.discAlbum,
+  0xe27c: LucideIcons.divide,
+  0xe27d: LucideIcons.divideCircle,
+  0xe27e: LucideIcons.divideSquare,
+  0xe27f: LucideIcons.dna,
+  0xe280: LucideIcons.dnaOff,
+  0xe281: LucideIcons.dock,
+  0xe282: LucideIcons.dog,
+  0xe283: LucideIcons.dollarSign,
+  0xe284: LucideIcons.dome,
+  0xe285: LucideIcons.donut,
+  0xe286: LucideIcons.doorClosed,
+  0xe287: LucideIcons.doorClosedLocked,
+  0xe288: LucideIcons.doorOpen,
+  0xe289: LucideIcons.doorStairwell,
+  0xe28a: LucideIcons.dot,
+  0xe28b: LucideIcons.dotSquare,
+  0xe28c: LucideIcons.download,
+  0xe28d: LucideIcons.downloadCloud,
+  0xe28e: LucideIcons.draftingCompass,
+  0xe28f: LucideIcons.drama,
+  0xe290: LucideIcons.drill,
+  0xe291: LucideIcons.drone,
+  0xe292: LucideIcons.droplet,
+  0xe293: LucideIcons.dropletOff,
+  0xe294: LucideIcons.droplets,
+  0xe295: LucideIcons.drum,
+  0xe296: LucideIcons.drumstick,
+  0xe297: LucideIcons.dumbbell,
+  0xe298: LucideIcons.ear,
+  0xe299: LucideIcons.earOff,
+  0xe29a: LucideIcons.earth,
+  0xe29b: LucideIcons.earthLock,
+  0xe29c: LucideIcons.eclipse,
+  0xe29d: LucideIcons.edit,
+  0xe29e: LucideIcons.edit2,
+  0xe29f: LucideIcons.edit3,
+  0xe2a0: LucideIcons.egg,
+  0xe2a1: LucideIcons.eggFried,
+  0xe2a2: LucideIcons.eggOff,
+  0xe2a3: LucideIcons.eject,
+  0xe2a4: LucideIcons.ellipse,
+  0xe2a5: LucideIcons.ellipsis,
+  0xe2a6: LucideIcons.ellipsisVertical,
+  0xe2a7: LucideIcons.engine,
+  0xe2a8: LucideIcons.equal,
+  0xe2a9: LucideIcons.equalApproximately,
+  0xe2aa: LucideIcons.equalApproximatelyNot,
+  0xe2ab: LucideIcons.equalNot,
+  0xe2ac: LucideIcons.equalSquare,
+  0xe2ad: LucideIcons.eraser,
+  0xe2ae: LucideIcons.ethernetPort,
+  0xe2af: LucideIcons.euro,
+  0xe2b0: LucideIcons.evCharger,
+  0xe2b1: LucideIcons.expand,
+  0xe2b2: LucideIcons.externalLink,
+  0xe2b3: LucideIcons.eye,
+  0xe2b4: LucideIcons.eyeClosed,
+  0xe2b5: LucideIcons.eyeDashed,
+  0xe2b6: LucideIcons.eyeOff,
+  0xe2b7: LucideIcons.faceAngry,
+  0xe2b8: LucideIcons.faceExpressionless,
+  0xe2b9: LucideIcons.faceGrinning,
+  0xe2ba: LucideIcons.faceNeutral,
+  0xe2bb: LucideIcons.faceSlightlyFrowning,
+  0xe2bc: LucideIcons.faceSlightlySmiling,
+  0xe2bd: LucideIcons.faceSlightlySmilingPlus,
+  0xe2be: LucideIcons.factory,
+  0xe2bf: LucideIcons.fan,
+  0xe2c0: LucideIcons.fastForward,
+  0xe2c1: LucideIcons.feather,
+  0xe2c2: LucideIcons.fence,
+  0xe2c3: LucideIcons.ferrisWheel,
+  0xe2c4: LucideIcons.file,
+  0xe2c5: LucideIcons.fileArchive,
+  0xe2c6: LucideIcons.fileAxis3D,
+  0xe2c7: LucideIcons.fileAxis3d,
+  0xe2c8: LucideIcons.fileBadge,
+  0xe2c9: LucideIcons.fileBarChart,
+  0xe2ca: LucideIcons.fileBarChart2,
+  0xe2cb: LucideIcons.fileBox,
+  0xe2cc: LucideIcons.fileBraces,
+  0xe2cd: LucideIcons.fileBracesCorner,
+  0xe2ce: LucideIcons.fileChartColumn,
+  0xe2cf: LucideIcons.fileChartColumnIncreasing,
+  0xe2d0: LucideIcons.fileChartLine,
+  0xe2d1: LucideIcons.fileChartPie,
+  0xe2d2: LucideIcons.fileCheck,
+  0xe2d3: LucideIcons.fileCheckCorner,
+  0xe2d4: LucideIcons.fileClock,
+  0xe2d5: LucideIcons.fileCode,
+  0xe2d6: LucideIcons.fileCodeCorner,
+  0xe2d7: LucideIcons.fileCog,
+  0xe2d8: LucideIcons.fileCog2,
+  0xe2d9: LucideIcons.fileDiff,
+  0xe2da: LucideIcons.fileDigit,
+  0xe2db: LucideIcons.fileDown,
+  0xe2dc: LucideIcons.fileEdit,
+  0xe2dd: LucideIcons.fileExclamationPoint,
+  0xe2de: LucideIcons.fileHeadphone,
+  0xe2df: LucideIcons.fileHeart,
+  0xe2e0: LucideIcons.fileImage,
+  0xe2e1: LucideIcons.fileInput,
+  0xe2e2: LucideIcons.fileKey,
+  0xe2e3: LucideIcons.fileLineChart,
+  0xe2e4: LucideIcons.fileLock,
+  0xe2e5: LucideIcons.fileMinus,
+  0xe2e6: LucideIcons.fileMinusCorner,
+  0xe2e7: LucideIcons.fileMusic,
+  0xe2e8: LucideIcons.fileOutput,
+  0xe2e9: LucideIcons.filePen,
+  0xe2ea: LucideIcons.filePenLine,
+  0xe2eb: LucideIcons.filePlay,
+  0xe2ec: LucideIcons.filePlus,
+  0xe2ed: LucideIcons.filePlusCorner,
+  0xe2ee: LucideIcons.fileQuestion,
+  0xe2ef: LucideIcons.fileQuestionMark,
+  0xe2f0: LucideIcons.fileScan,
+  0xe2f1: LucideIcons.fileSearch,
+  0xe2f2: LucideIcons.fileSearchCorner,
+  0xe2f3: LucideIcons.fileSignal,
+  0xe2f4: LucideIcons.fileSignature,
+  0xe2f5: LucideIcons.fileSliders,
+  0xe2f6: LucideIcons.fileSpreadsheet,
+  0xe2f7: LucideIcons.fileStack,
+  0xe2f8: LucideIcons.fileSymlink,
+  0xe2f9: LucideIcons.fileTerminal,
+  0xe2fa: LucideIcons.fileText,
+  0xe2fb: LucideIcons.fileType,
+  0xe2fc: LucideIcons.fileTypeCorner,
+  0xe2fd: LucideIcons.fileUp,
+  0xe2fe: LucideIcons.fileUser,
+  0xe2ff: LucideIcons.fileVideo,
+  0xe300: LucideIcons.fileVideo2,
+  0xe301: LucideIcons.fileVideoCamera,
+  0xe302: LucideIcons.fileVolume,
+  0xe303: LucideIcons.fileX,
+  0xe304: LucideIcons.fileXCorner,
+  0xe305: LucideIcons.files,
+  0xe306: LucideIcons.film,
+  0xe307: LucideIcons.fingerprint,
+  0xe308: LucideIcons.fingerprintPattern,
+  0xe309: LucideIcons.fireExtinguisher,
+  0xe30a: LucideIcons.fish,
+  0xe30b: LucideIcons.fishOff,
+  0xe30c: LucideIcons.fishSymbol,
+  0xe30d: LucideIcons.fishingHook,
+  0xe30e: LucideIcons.fishingRod,
+  0xe30f: LucideIcons.flag,
+  0xe310: LucideIcons.flagOff,
+  0xe311: LucideIcons.flagTriangleLeft,
+  0xe312: LucideIcons.flagTriangleRight,
+  0xe313: LucideIcons.flame,
+  0xe314: LucideIcons.flameKindling,
+  0xe315: LucideIcons.flashlight,
+  0xe316: LucideIcons.flashlightOff,
+  0xe317: LucideIcons.flaskConical,
+  0xe318: LucideIcons.flaskConicalOff,
+  0xe319: LucideIcons.flaskRound,
+  0xe31a: LucideIcons.flipHorizontal,
+  0xe31b: LucideIcons.flipVertical,
+  0xe31c: LucideIcons.flower,
+  0xe31d: LucideIcons.flower2,
+  0xe31e: LucideIcons.focus,
+  0xe31f: LucideIcons.foldHorizontal,
+  0xe320: LucideIcons.foldVertical,
+  0xe321: LucideIcons.folder,
+  0xe322: LucideIcons.folderArchive,
+  0xe323: LucideIcons.folderBookmark,
+  0xe324: LucideIcons.folderCheck,
+  0xe325: LucideIcons.folderClock,
+  0xe326: LucideIcons.folderClosed,
+  0xe327: LucideIcons.folderCode,
+  0xe328: LucideIcons.folderCog,
+  0xe329: LucideIcons.folderCog2,
+  0xe32a: LucideIcons.folderDot,
+  0xe32b: LucideIcons.folderDown,
+  0xe32c: LucideIcons.folderEdit,
+  0xe32d: LucideIcons.folderGit,
+  0xe32e: LucideIcons.folderGit2,
+  0xe32f: LucideIcons.folderHeart,
+  0xe330: LucideIcons.folderInput,
+  0xe331: LucideIcons.folderKanban,
+  0xe332: LucideIcons.folderKey,
+  0xe333: LucideIcons.folderLock,
+  0xe334: LucideIcons.folderMinus,
+  0xe335: LucideIcons.folderOpen,
+  0xe336: LucideIcons.folderOpenDot,
+  0xe337: LucideIcons.folderOutput,
+  0xe338: LucideIcons.folderPen,
+  0xe339: LucideIcons.folderPlus,
+  0xe33a: LucideIcons.folderRoot,
+  0xe33b: LucideIcons.folderSearch,
+  0xe33c: LucideIcons.folderSearch2,
+  0xe33d: LucideIcons.folderSymlink,
+  0xe33e: LucideIcons.folderSync,
+  0xe33f: LucideIcons.folderTree,
+  0xe340: LucideIcons.folderUp,
+  0xe341: LucideIcons.folderX,
+  0xe342: LucideIcons.folders,
+  0xe343: LucideIcons.footprints,
+  0xe344: LucideIcons.forkKnife,
+  0xe345: LucideIcons.forkKnifeCrossed,
+  0xe346: LucideIcons.forklift,
+  0xe347: LucideIcons.form,
+  0xe348: LucideIcons.formInput,
+  0xe349: LucideIcons.forward,
+  0xe34a: LucideIcons.frame,
+  0xe34b: LucideIcons.fuel,
+  0xe34c: LucideIcons.fullscreen,
+  0xe34d: LucideIcons.functionSquare,
+  0xe34e: LucideIcons.funnel,
+  0xe34f: LucideIcons.funnelPlus,
+  0xe350: LucideIcons.funnelX,
+  0xe351: LucideIcons.galaxy,
+  0xe352: LucideIcons.galleryHorizontal,
+  0xe353: LucideIcons.galleryHorizontalEnd,
+  0xe354: LucideIcons.galleryThumbnails,
+  0xe355: LucideIcons.galleryVertical,
+  0xe356: LucideIcons.galleryVerticalEnd,
+  0xe357: LucideIcons.gamepad,
+  0xe358: LucideIcons.gamepad2,
+  0xe359: LucideIcons.gamepadDirectional,
+  0xe35a: LucideIcons.ganttChart,
+  0xe35b: LucideIcons.ganttChartSquare,
+  0xe35c: LucideIcons.gapHorizontal,
+  0xe35d: LucideIcons.gapVertical,
+  0xe35e: LucideIcons.gauge,
+  0xe35f: LucideIcons.gaugeCircle,
+  0xe360: LucideIcons.gavel,
+  0xe361: LucideIcons.gem,
+  0xe362: LucideIcons.georgianLari,
+  0xe363: LucideIcons.germ,
+  0xe364: LucideIcons.germOff,
+  0xe365: LucideIcons.ghost,
+  0xe366: LucideIcons.gift,
+  0xe367: LucideIcons.gitBranch,
+  0xe368: LucideIcons.gitBranchMinus,
+  0xe369: LucideIcons.gitBranchPlus,
+  0xe36a: LucideIcons.gitCommit,
+  0xe36b: LucideIcons.gitCommitHorizontal,
+  0xe36c: LucideIcons.gitCommitVertical,
+  0xe36d: LucideIcons.gitCompare,
+  0xe36e: LucideIcons.gitCompareArrows,
+  0xe36f: LucideIcons.gitFork,
+  0xe370: LucideIcons.gitGraph,
+  0xe371: LucideIcons.gitMerge,
+  0xe372: LucideIcons.gitMergeConflict,
+  0xe373: LucideIcons.gitPullRequest,
+  0xe374: LucideIcons.gitPullRequestArrow,
+  0xe375: LucideIcons.gitPullRequestClosed,
+  0xe376: LucideIcons.gitPullRequestCreate,
+  0xe377: LucideIcons.gitPullRequestCreateArrow,
+  0xe378: LucideIcons.gitPullRequestDraft,
+  0xe379: LucideIcons.glassWater,
+  0xe37a: LucideIcons.glasses,
+  0xe37b: LucideIcons.globe,
+  0xe37c: LucideIcons.globe2,
+  0xe37d: LucideIcons.globeCheck,
+  0xe37e: LucideIcons.globeCode,
+  0xe37f: LucideIcons.globeLock,
+  0xe380: LucideIcons.globeOff,
+  0xe381: LucideIcons.globeX,
+  0xe382: LucideIcons.goal,
+  0xe383: LucideIcons.gpu,
+  0xe384: LucideIcons.grab,
+  0xe385: LucideIcons.graduationCap,
+  0xe386: LucideIcons.grape,
+  0xe387: LucideIcons.grid,
+  0xe388: LucideIcons.grid2X2,
+  0xe389: LucideIcons.grid2X2Check,
+  0xe38a: LucideIcons.grid2X2Plus,
+  0xe38b: LucideIcons.grid2X2X,
+  0xe38c: LucideIcons.grid2x2,
+  0xe38d: LucideIcons.grid2x2Check,
+  0xe38e: LucideIcons.grid2x2Plus,
+  0xe38f: LucideIcons.grid2x2X,
+  0xe390: LucideIcons.grid3X3,
+  0xe391: LucideIcons.grid3x2,
+  0xe392: LucideIcons.grid3x3,
+  0xe393: LucideIcons.grip,
+  0xe394: LucideIcons.gripHorizontal,
+  0xe395: LucideIcons.gripVertical,
+  0xe396: LucideIcons.group,
+  0xe397: LucideIcons.guitar,
+  0xe398: LucideIcons.ham,
+  0xe399: LucideIcons.hamburger,
+  0xe39a: LucideIcons.hammer,
+  0xe39b: LucideIcons.hand,
+  0xe39c: LucideIcons.handCoins,
+  0xe39d: LucideIcons.handFist,
+  0xe39e: LucideIcons.handGrab,
+  0xe39f: LucideIcons.handHeart,
+  0xe3a0: LucideIcons.handHelping,
+  0xe3a1: LucideIcons.handMetal,
+  0xe3a2: LucideIcons.handPlatter,
+  0xe3a3: LucideIcons.handbag,
+  0xe3a4: LucideIcons.handshake,
+  0xe3a5: LucideIcons.hardDrive,
+  0xe3a6: LucideIcons.hardDriveDownload,
+  0xe3a7: LucideIcons.hardDriveUpload,
+  0xe3a8: LucideIcons.hardHat,
+  0xe3a9: LucideIcons.hash,
+  0xe3aa: LucideIcons.hatGlasses,
+  0xe3ab: LucideIcons.haze,
+  0xe3ac: LucideIcons.hd,
+  0xe3ad: LucideIcons.hdmiPort,
+  0xe3ae: LucideIcons.heading,
+  0xe3af: LucideIcons.heading1,
+  0xe3b0: LucideIcons.heading2,
+  0xe3b1: LucideIcons.heading3,
+  0xe3b2: LucideIcons.heading4,
+  0xe3b3: LucideIcons.heading5,
+  0xe3b4: LucideIcons.heading6,
+  0xe3b5: LucideIcons.headphoneOff,
+  0xe3b6: LucideIcons.headphones,
+  0xe3b7: LucideIcons.headset,
+  0xe3b8: LucideIcons.heart,
+  0xe3b9: LucideIcons.heartCrack,
+  0xe3ba: LucideIcons.heartHandshake,
+  0xe3bb: LucideIcons.heartMinus,
+  0xe3bc: LucideIcons.heartOff,
+  0xe3bd: LucideIcons.heartPlus,
+  0xe3be: LucideIcons.heartPulse,
+  0xe3bf: LucideIcons.heartX,
+  0xe3c0: LucideIcons.heater,
+  0xe3c1: LucideIcons.helicopter,
+  0xe3c2: LucideIcons.helpCircle,
+  0xe3c3: LucideIcons.helpingHand,
+  0xe3c4: LucideIcons.hexagon,
+  0xe3c5: LucideIcons.highlighter,
+  0xe3c6: LucideIcons.history,
+  0xe3c7: LucideIcons.home,
+  0xe3c8: LucideIcons.hop,
+  0xe3c9: LucideIcons.hopOff,
+  0xe3ca: LucideIcons.hospital,
+  0xe3cb: LucideIcons.hotel,
+  0xe3cc: LucideIcons.hourglass,
+  0xe3cd: LucideIcons.hourglassCog,
+  0xe3ce: LucideIcons.house,
+  0xe3cf: LucideIcons.houseHeart,
+  0xe3d0: LucideIcons.housePlug,
+  0xe3d1: LucideIcons.housePlus,
+  0xe3d2: LucideIcons.houseWifi,
+  0xe3d3: LucideIcons.houses,
+  0xe3d4: LucideIcons.iceCream,
+  0xe3d5: LucideIcons.iceCream2,
+  0xe3d6: LucideIcons.iceCreamBowl,
+  0xe3d7: LucideIcons.iceCreamCone,
+  0xe3d8: LucideIcons.idCard,
+  0xe3d9: LucideIcons.idCardLanyard,
+  0xe3da: LucideIcons.image,
+  0xe3db: LucideIcons.imageDown,
+  0xe3dc: LucideIcons.imageMinus,
+  0xe3dd: LucideIcons.imageOff,
+  0xe3de: LucideIcons.imagePlay,
+  0xe3df: LucideIcons.imagePlus,
+  0xe3e0: LucideIcons.imageUp,
+  0xe3e1: LucideIcons.imageUpscale,
+  0xe3e2: LucideIcons.images,
+  0xe3e3: LucideIcons.import,
+  0xe3e4: LucideIcons.inbox,
+  0xe3e5: LucideIcons.indent,
+  0xe3e6: LucideIcons.indianRupee,
+  0xe3e7: LucideIcons.infinity,
+  0xe3e8: LucideIcons.info,
+  0xe3e9: LucideIcons.inspect,
+  0xe3ea: LucideIcons.inspectionPanel,
+  0xe3eb: LucideIcons.italic,
+  0xe3ec: LucideIcons.iterationCcw,
+  0xe3ed: LucideIcons.iterationCw,
+  0xe3ee: LucideIcons.ivBag,
+  0xe3ef: LucideIcons.japaneseYen,
+  0xe3f0: LucideIcons.jerseyPound,
+  0xe3f1: LucideIcons.joystick,
+  0xe3f2: LucideIcons.kanban,
+  0xe3f3: LucideIcons.kanbanSquare,
+  0xe3f4: LucideIcons.kanbanSquareDashed,
+  0xe3f5: LucideIcons.kayak,
+  0xe3f6: LucideIcons.key,
+  0xe3f7: LucideIcons.keyRound,
+  0xe3f8: LucideIcons.keySquare,
+  0xe3f9: LucideIcons.keyboard,
+  0xe3fa: LucideIcons.keyboardMusic,
+  0xe3fb: LucideIcons.keyboardOff,
+  0xe3fc: LucideIcons.lamp,
+  0xe3fd: LucideIcons.lampCeiling,
+  0xe3fe: LucideIcons.lampDesk,
+  0xe3ff: LucideIcons.lampFloor,
+  0xe400: LucideIcons.lampWallDown,
+  0xe401: LucideIcons.lampWallUp,
+  0xe402: LucideIcons.landPlot,
+  0xe403: LucideIcons.landmark,
+  0xe404: LucideIcons.languages,
+  0xe405: LucideIcons.laptop,
+  0xe406: LucideIcons.laptop2,
+  0xe407: LucideIcons.laptopMinimal,
+  0xe408: LucideIcons.laptopMinimalCheck,
+  0xe409: LucideIcons.lasso,
+  0xe40a: LucideIcons.lassoSelect,
+  0xe40b: LucideIcons.layerArrowDown,
+  0xe40c: LucideIcons.layerArrowUp,
+  0xe40d: LucideIcons.layers,
+  0xe40e: LucideIcons.layers2,
+  0xe40f: LucideIcons.layersArrowDown,
+  0xe410: LucideIcons.layersArrowUp,
+  0xe411: LucideIcons.layersMinus,
+  0xe412: LucideIcons.layersPlus,
+  0xe413: LucideIcons.layout,
+  0xe414: LucideIcons.layoutArrowDown,
+  0xe415: LucideIcons.layoutArrowRight,
+  0xe416: LucideIcons.layoutDashboard,
+  0xe417: LucideIcons.layoutFreeform,
+  0xe418: LucideIcons.layoutGrid,
+  0xe419: LucideIcons.layoutList,
+  0xe41a: LucideIcons.layoutPanelLeft,
+  0xe41b: LucideIcons.layoutPanelTop,
+  0xe41c: LucideIcons.layoutTemplate,
+  0xe41d: LucideIcons.leaf,
+  0xe41e: LucideIcons.leafyGreen,
+  0xe41f: LucideIcons.lectern,
+  0xe420: LucideIcons.lensConcave,
+  0xe421: LucideIcons.lensConvex,
+  0xe422: LucideIcons.library,
+  0xe423: LucideIcons.libraryBig,
+  0xe424: LucideIcons.librarySquare,
+  0xe425: LucideIcons.lifeBuoy,
+  0xe426: LucideIcons.ligature,
+  0xe427: LucideIcons.lightbulb,
+  0xe428: LucideIcons.lightbulbOff,
+  0xe429: LucideIcons.lighthouse,
+  0xe42a: LucideIcons.lineDotRightHorizontal,
+  0xe42b: LucideIcons.lineSquiggle,
+  0xe42c: LucideIcons.lineStyle,
+  0xe42d: LucideIcons.link,
+  0xe42e: LucideIcons.link2,
+  0xe42f: LucideIcons.link2Off,
+  0xe430: LucideIcons.list,
+  0xe431: LucideIcons.listCheck,
+  0xe432: LucideIcons.listChecks,
+  0xe433: LucideIcons.listChevronsDownUp,
+  0xe434: LucideIcons.listChevronsUpDown,
+  0xe435: LucideIcons.listClock,
+  0xe436: LucideIcons.listCollapse,
+  0xe437: LucideIcons.listEnd,
+  0xe438: LucideIcons.listFilter,
+  0xe439: LucideIcons.listFilterPlus,
+  0xe43a: LucideIcons.listIndentDecrease,
+  0xe43b: LucideIcons.listIndentIncrease,
+  0xe43c: LucideIcons.listMinus,
+  0xe43d: LucideIcons.listMusic,
+  0xe43e: LucideIcons.listOrdered,
+  0xe43f: LucideIcons.listPlus,
+  0xe440: LucideIcons.listRestart,
+  0xe441: LucideIcons.listSortAscending,
+  0xe442: LucideIcons.listSortDescending,
+  0xe443: LucideIcons.listStart,
+  0xe444: LucideIcons.listTodo,
+  0xe445: LucideIcons.listTree,
+  0xe446: LucideIcons.listVideo,
+  0xe447: LucideIcons.listX,
+  0xe448: LucideIcons.loader,
+  0xe449: LucideIcons.loader2,
+  0xe44a: LucideIcons.loaderCircle,
+  0xe44b: LucideIcons.loaderPinwheel,
+  0xe44c: LucideIcons.locate,
+  0xe44d: LucideIcons.locateFixed,
+  0xe44e: LucideIcons.locateOff,
+  0xe44f: LucideIcons.locationEdit,
+  0xe450: LucideIcons.lock,
+  0xe451: LucideIcons.lockKeyhole,
+  0xe452: LucideIcons.lockKeyholeOpen,
+  0xe453: LucideIcons.lockOpen,
+  0xe454: LucideIcons.logIn,
+  0xe455: LucideIcons.logOut,
+  0xe456: LucideIcons.logs,
+  0xe457: LucideIcons.lollipop,
+  0xe458: LucideIcons.luggage,
+  0xe459: LucideIcons.mSquare,
+  0xe45a: LucideIcons.magnet,
+  0xe45b: LucideIcons.mail,
+  0xe45c: LucideIcons.mailBadge,
+  0xe45d: LucideIcons.mailCheck,
+  0xe45e: LucideIcons.mailClock,
+  0xe45f: LucideIcons.mailMinus,
+  0xe460: LucideIcons.mailOpen,
+  0xe461: LucideIcons.mailPen,
+  0xe462: LucideIcons.mailPlus,
+  0xe463: LucideIcons.mailQuestion,
+  0xe464: LucideIcons.mailQuestionMark,
+  0xe465: LucideIcons.mailSearch,
+  0xe466: LucideIcons.mailWarning,
+  0xe467: LucideIcons.mailX,
+  0xe468: LucideIcons.mailbox,
+  0xe469: LucideIcons.mails,
+  0xe46a: LucideIcons.map,
+  0xe46b: LucideIcons.mapMinus,
+  0xe46c: LucideIcons.mapPin,
+  0xe46d: LucideIcons.mapPinCheck,
+  0xe46e: LucideIcons.mapPinCheckInside,
+  0xe46f: LucideIcons.mapPinHouse,
+  0xe470: LucideIcons.mapPinMinus,
+  0xe471: LucideIcons.mapPinMinusInside,
+  0xe472: LucideIcons.mapPinOff,
+  0xe473: LucideIcons.mapPinPen,
+  0xe474: LucideIcons.mapPinPlus,
+  0xe475: LucideIcons.mapPinPlusInside,
+  0xe476: LucideIcons.mapPinSearch,
+  0xe477: LucideIcons.mapPinX,
+  0xe478: LucideIcons.mapPinXInside,
+  0xe479: LucideIcons.mapPinned,
+  0xe47a: LucideIcons.mapPlus,
+  0xe47b: LucideIcons.mars,
+  0xe47c: LucideIcons.marsStroke,
+  0xe47d: LucideIcons.martini,
+  0xe47e: LucideIcons.maximize,
+  0xe47f: LucideIcons.maximize2,
+  0xe480: LucideIcons.medal,
+  0xe481: LucideIcons.megaphone,
+  0xe482: LucideIcons.megaphoneOff,
+  0xe483: LucideIcons.memoryStick,
+  0xe484: LucideIcons.menu,
+  0xe485: LucideIcons.menuSquare,
+  0xe486: LucideIcons.merge,
+  0xe487: LucideIcons.messageCircle,
+  0xe488: LucideIcons.messageCircleCheck,
+  0xe489: LucideIcons.messageCircleCode,
+  0xe48a: LucideIcons.messageCircleDashed,
+  0xe48b: LucideIcons.messageCircleDashedCheck,
+  0xe48c: LucideIcons.messageCircleHeart,
+  0xe48d: LucideIcons.messageCircleMore,
+  0xe48e: LucideIcons.messageCircleOff,
+  0xe48f: LucideIcons.messageCirclePlus,
+  0xe490: LucideIcons.messageCircleQuestion,
+  0xe491: LucideIcons.messageCircleQuestionMark,
+  0xe492: LucideIcons.messageCircleReply,
+  0xe493: LucideIcons.messageCircleWarning,
+  0xe494: LucideIcons.messageCircleX,
+  0xe495: LucideIcons.messageSquare,
+  0xe496: LucideIcons.messageSquareCheck,
+  0xe497: LucideIcons.messageSquareCode,
+  0xe498: LucideIcons.messageSquareDashed,
+  0xe499: LucideIcons.messageSquareDiff,
+  0xe49a: LucideIcons.messageSquareDot,
+  0xe49b: LucideIcons.messageSquareHeart,
+  0xe49c: LucideIcons.messageSquareLock,
+  0xe49d: LucideIcons.messageSquareMore,
+  0xe49e: LucideIcons.messageSquareOff,
+  0xe49f: LucideIcons.messageSquarePlus,
+  0xe4a0: LucideIcons.messageSquareQuote,
+  0xe4a1: LucideIcons.messageSquareReply,
+  0xe4a2: LucideIcons.messageSquareShare,
+  0xe4a3: LucideIcons.messageSquareText,
+  0xe4a4: LucideIcons.messageSquareWarning,
+  0xe4a5: LucideIcons.messageSquareX,
+  0xe4a6: LucideIcons.messagesCircle,
+  0xe4a7: LucideIcons.messagesSquare,
+  0xe4a8: LucideIcons.metronome,
+  0xe4a9: LucideIcons.mic,
+  0xe4aa: LucideIcons.mic2,
+  0xe4ab: LucideIcons.micAudioLines,
+  0xe4ac: LucideIcons.micOff,
+  0xe4ad: LucideIcons.micSignal,
+  0xe4ae: LucideIcons.micVocal,
+  0xe4af: LucideIcons.microchip,
+  0xe4b0: LucideIcons.microscope,
+  0xe4b1: LucideIcons.microwave,
+  0xe4b2: LucideIcons.midiPort,
+  0xe4b3: LucideIcons.milestone,
+  0xe4b4: LucideIcons.milk,
+  0xe4b5: LucideIcons.milkOff,
+  0xe4b6: LucideIcons.minimize,
+  0xe4b7: LucideIcons.minimize2,
+  0xe4b8: LucideIcons.minus,
+  0xe4b9: LucideIcons.minusCircle,
+  0xe4ba: LucideIcons.minusSquare,
+  0xe4bb: LucideIcons.mirrorRectangular,
+  0xe4bc: LucideIcons.mirrorRound,
+  0xe4bd: LucideIcons.monitor,
+  0xe4be: LucideIcons.monitorCheck,
+  0xe4bf: LucideIcons.monitorCloud,
+  0xe4c0: LucideIcons.monitorCog,
+  0xe4c1: LucideIcons.monitorDot,
+  0xe4c2: LucideIcons.monitorDown,
+  0xe4c3: LucideIcons.monitorOff,
+  0xe4c4: LucideIcons.monitorPause,
+  0xe4c5: LucideIcons.monitorPlay,
+  0xe4c6: LucideIcons.monitorSmartphone,
+  0xe4c7: LucideIcons.monitorSpeaker,
+  0xe4c8: LucideIcons.monitorStop,
+  0xe4c9: LucideIcons.monitorUp,
+  0xe4ca: LucideIcons.monitorX,
+  0xe4cb: LucideIcons.moon,
+  0xe4cc: LucideIcons.moonStar,
+  0xe4cd: LucideIcons.mop,
+  0xe4ce: LucideIcons.mopSparkles,
+  0xe4cf: LucideIcons.moreHorizontal,
+  0xe4d0: LucideIcons.moreVertical,
+  0xe4d1: LucideIcons.mosque,
+  0xe4d2: LucideIcons.motorbike,
+  0xe4d3: LucideIcons.mountain,
+  0xe4d4: LucideIcons.mountainSnow,
+  0xe4d5: LucideIcons.mouse,
+  0xe4d6: LucideIcons.mouseLeft,
+  0xe4d7: LucideIcons.mouseOff,
+  0xe4d8: LucideIcons.mousePointer,
+  0xe4d9: LucideIcons.mousePointer2,
+  0xe4da: LucideIcons.mousePointer2Off,
+  0xe4db: LucideIcons.mousePointerBan,
+  0xe4dc: LucideIcons.mousePointerClick,
+  0xe4dd: LucideIcons.mousePointerSquare,
+  0xe4de: LucideIcons.mousePointerSquareDashed,
+  0xe4df: LucideIcons.mouseRight,
+  0xe4e0: LucideIcons.mouth,
+  0xe4e1: LucideIcons.mouthOff,
+  0xe4e2: LucideIcons.move,
+  0xe4e3: LucideIcons.move3D,
+  0xe4e4: LucideIcons.move3d,
+  0xe4e5: LucideIcons.moveDiagonal,
+  0xe4e6: LucideIcons.moveDiagonal2,
+  0xe4e7: LucideIcons.moveDown,
+  0xe4e8: LucideIcons.moveDownLeft,
+  0xe4e9: LucideIcons.moveDownRight,
+  0xe4ea: LucideIcons.moveHorizontal,
+  0xe4eb: LucideIcons.moveLeft,
+  0xe4ec: LucideIcons.moveRight,
+  0xe4ed: LucideIcons.moveUp,
+  0xe4ee: LucideIcons.moveUpLeft,
+  0xe4ef: LucideIcons.moveUpRight,
+  0xe4f0: LucideIcons.moveVertical,
+  0xe4f1: LucideIcons.music,
+  0xe4f2: LucideIcons.music2,
+  0xe4f3: LucideIcons.music3,
+  0xe4f4: LucideIcons.music4,
+  0xe4f5: LucideIcons.navigation,
+  0xe4f6: LucideIcons.navigation2,
+  0xe4f7: LucideIcons.navigation2Off,
+  0xe4f8: LucideIcons.navigationOff,
+  0xe4f9: LucideIcons.network,
+  0xe4fa: LucideIcons.newspaper,
+  0xe4fb: LucideIcons.nfc,
+  0xe4fc: LucideIcons.nonBinary,
+  0xe4fd: LucideIcons.notebook,
+  0xe4fe: LucideIcons.notebookDot,
+  0xe4ff: LucideIcons.notebookPen,
+  0xe500: LucideIcons.notebookTabs,
+  0xe501: LucideIcons.notebookText,
+  0xe502: LucideIcons.notepadText,
+  0xe503: LucideIcons.notepadTextDashed,
+  0xe504: LucideIcons.nut,
+  0xe505: LucideIcons.nutOff,
+  0xe506: LucideIcons.octagon,
+  0xe507: LucideIcons.octagonAlert,
+  0xe508: LucideIcons.octagonMinus,
+  0xe509: LucideIcons.octagonPause,
+  0xe50a: LucideIcons.octagonX,
+  0xe50b: LucideIcons.omega,
+  0xe50c: LucideIcons.option,
+  0xe50d: LucideIcons.orbit,
+  0xe50e: LucideIcons.origami,
+  0xe50f: LucideIcons.outdent,
+  0xe510: LucideIcons.package,
+  0xe511: LucideIcons.package2,
+  0xe512: LucideIcons.packageCheck,
+  0xe513: LucideIcons.packageMinus,
+  0xe514: LucideIcons.packageOpen,
+  0xe515: LucideIcons.packagePlus,
+  0xe516: LucideIcons.packageSearch,
+  0xe517: LucideIcons.packageX,
+  0xe518: LucideIcons.paintBucket,
+  0xe519: LucideIcons.paintRoller,
+  0xe51a: LucideIcons.paintbrush,
+  0xe51b: LucideIcons.paintbrush2,
+  0xe51c: LucideIcons.paintbrushVertical,
+  0xe51d: LucideIcons.palette,
+  0xe51e: LucideIcons.palmtree,
+  0xe51f: LucideIcons.panda,
+  0xe520: LucideIcons.panelBottom,
+  0xe521: LucideIcons.panelBottomClose,
+  0xe522: LucideIcons.panelBottomDashed,
+  0xe523: LucideIcons.panelBottomInactive,
+  0xe524: LucideIcons.panelBottomOpen,
+  0xe525: LucideIcons.panelLeft,
+  0xe526: LucideIcons.panelLeftClose,
+  0xe527: LucideIcons.panelLeftDashed,
+  0xe528: LucideIcons.panelLeftInactive,
+  0xe529: LucideIcons.panelLeftOpen,
+  0xe52a: LucideIcons.panelLeftRightDashed,
+  0xe52b: LucideIcons.panelRight,
+  0xe52c: LucideIcons.panelRightClose,
+  0xe52d: LucideIcons.panelRightDashed,
+  0xe52e: LucideIcons.panelRightInactive,
+  0xe52f: LucideIcons.panelRightOpen,
+  0xe530: LucideIcons.panelTop,
+  0xe531: LucideIcons.panelTopBottomDashed,
+  0xe532: LucideIcons.panelTopClose,
+  0xe533: LucideIcons.panelTopDashed,
+  0xe534: LucideIcons.panelTopInactive,
+  0xe535: LucideIcons.panelTopOpen,
+  0xe536: LucideIcons.panelsLeftBottom,
+  0xe537: LucideIcons.panelsLeftRight,
+  0xe538: LucideIcons.panelsRightBottom,
+  0xe539: LucideIcons.panelsTopBottom,
+  0xe53a: LucideIcons.panelsTopLeft,
+  0xe53b: LucideIcons.paperBag,
+  0xe53c: LucideIcons.paperclip,
+  0xe53d: LucideIcons.parasol,
+  0xe53e: LucideIcons.parentheses,
+  0xe53f: LucideIcons.park,
+  0xe540: LucideIcons.parkingCircle,
+  0xe541: LucideIcons.parkingCircleOff,
+  0xe542: LucideIcons.parkingMeter,
+  0xe543: LucideIcons.parkingSquare,
+  0xe544: LucideIcons.parkingSquareOff,
+  0xe545: LucideIcons.partyPopper,
+  0xe546: LucideIcons.pause,
+  0xe547: LucideIcons.pauseCircle,
+  0xe548: LucideIcons.pauseOctagon,
+  0xe549: LucideIcons.pawPrint,
+  0xe54a: LucideIcons.pcCase,
+  0xe54b: LucideIcons.pen,
+  0xe54c: LucideIcons.penBox,
+  0xe54d: LucideIcons.penLine,
+  0xe54e: LucideIcons.penOff,
+  0xe54f: LucideIcons.penSquare,
+  0xe550: LucideIcons.penTool,
+  0xe551: LucideIcons.pencil,
+  0xe552: LucideIcons.pencilLine,
+  0xe553: LucideIcons.pencilOff,
+  0xe554: LucideIcons.pencilRuler,
+  0xe555: LucideIcons.pencilSparkles,
+  0xe556: LucideIcons.pentagon,
+  0xe557: LucideIcons.percent,
+  0xe558: LucideIcons.percentCircle,
+  0xe559: LucideIcons.percentDiamond,
+  0xe55a: LucideIcons.percentSquare,
+  0xe55b: LucideIcons.personStanding,
+  0xe55c: LucideIcons.phi,
+  0xe55d: LucideIcons.philippinePeso,
+  0xe55e: LucideIcons.phone,
+  0xe55f: LucideIcons.phoneCall,
+  0xe560: LucideIcons.phoneForwarded,
+  0xe561: LucideIcons.phoneIncoming,
+  0xe562: LucideIcons.phoneMissed,
+  0xe563: LucideIcons.phoneOff,
+  0xe564: LucideIcons.phoneOutgoing,
+  0xe565: LucideIcons.pi,
+  0xe566: LucideIcons.piSquare,
+  0xe567: LucideIcons.piano,
+  0xe568: LucideIcons.pickaxe,
+  0xe569: LucideIcons.pictureInPicture,
+  0xe56a: LucideIcons.pictureInPicture2,
+  0xe56b: LucideIcons.piggyBank,
+  0xe56c: LucideIcons.pilcrow,
+  0xe56d: LucideIcons.pilcrowLeft,
+  0xe56e: LucideIcons.pilcrowRight,
+  0xe56f: LucideIcons.pilcrowSquare,
+  0xe570: LucideIcons.pill,
+  0xe571: LucideIcons.pillBottle,
+  0xe572: LucideIcons.pin,
+  0xe573: LucideIcons.pinOff,
+  0xe574: LucideIcons.pipette,
+  0xe575: LucideIcons.pizza,
+  0xe576: LucideIcons.plane,
+  0xe577: LucideIcons.planeLanding,
+  0xe578: LucideIcons.planeTakeoff,
+  0xe579: LucideIcons.plantPot,
+  0xe57a: LucideIcons.play,
+  0xe57b: LucideIcons.playCircle,
+  0xe57c: LucideIcons.playOff,
+  0xe57d: LucideIcons.playSquare,
+  0xe57e: LucideIcons.playingCard,
+  0xe57f: LucideIcons.playingCards,
+  0xe580: LucideIcons.playingCardsFan,
+  0xe581: LucideIcons.plug,
+  0xe582: LucideIcons.plug2,
+  0xe583: LucideIcons.plugZap,
+  0xe584: LucideIcons.plugZap2,
+  0xe585: LucideIcons.plus,
+  0xe586: LucideIcons.plusCircle,
+  0xe587: LucideIcons.plusSquare,
+  0xe588: LucideIcons.pocketKnife,
+  0xe589: LucideIcons.podium,
+  0xe58a: LucideIcons.pointer,
+  0xe58b: LucideIcons.pointerOff,
+  0xe58c: LucideIcons.popcorn,
+  0xe58d: LucideIcons.popsicle,
+  0xe58e: LucideIcons.poundSterling,
+  0xe58f: LucideIcons.power,
+  0xe590: LucideIcons.powerCircle,
+  0xe591: LucideIcons.powerOff,
+  0xe592: LucideIcons.powerSquare,
+  0xe593: LucideIcons.presentation,
+  0xe594: LucideIcons.printer,
+  0xe595: LucideIcons.printerCheck,
+  0xe596: LucideIcons.printerX,
+  0xe597: LucideIcons.projector,
+  0xe598: LucideIcons.proportions,
+  0xe599: LucideIcons.puzzle,
+  0xe59a: LucideIcons.pyramid,
+  0xe59b: LucideIcons.qrCode,
+  0xe59c: LucideIcons.quote,
+  0xe59d: LucideIcons.rabbit,
+  0xe59e: LucideIcons.radar,
+  0xe59f: LucideIcons.radiation,
+  0xe5a0: LucideIcons.radical,
+  0xe5a1: LucideIcons.radio,
+  0xe5a2: LucideIcons.radioOff,
+  0xe5a3: LucideIcons.radioReceiver,
+  0xe5a4: LucideIcons.radioTower,
+  0xe5a5: LucideIcons.radius,
+  0xe5a6: LucideIcons.rainbow,
+  0xe5a7: LucideIcons.rat,
+  0xe5a8: LucideIcons.ratio,
+  0xe5a9: LucideIcons.receipt,
+  0xe5aa: LucideIcons.receiptCent,
+  0xe5ab: LucideIcons.receiptEuro,
+  0xe5ac: LucideIcons.receiptIndianRupee,
+  0xe5ad: LucideIcons.receiptJapaneseYen,
+  0xe5ae: LucideIcons.receiptPoundSterling,
+  0xe5af: LucideIcons.receiptRussianRuble,
+  0xe5b0: LucideIcons.receiptSwissFranc,
+  0xe5b1: LucideIcons.receiptText,
+  0xe5b2: LucideIcons.receiptTurkishLira,
+  0xe5b3: LucideIcons.rectangleCircle,
+  0xe5b4: LucideIcons.rectangleEllipsis,
+  0xe5b5: LucideIcons.rectangleGoggles,
+  0xe5b6: LucideIcons.rectangleHorizontal,
+  0xe5b7: LucideIcons.rectangleVertical,
+  0xe5b8: LucideIcons.recycle,
+  0xe5b9: LucideIcons.redo,
+  0xe5ba: LucideIcons.redo2,
+  0xe5bb: LucideIcons.redoDot,
+  0xe5bc: LucideIcons.refreshCcw,
+  0xe5bd: LucideIcons.refreshCcwDot,
+  0xe5be: LucideIcons.refreshCw,
+  0xe5bf: LucideIcons.refreshCwOff,
+  0xe5c0: LucideIcons.refrigerator,
+  0xe5c1: LucideIcons.regex,
+  0xe5c2: LucideIcons.removeFormatting,
+  0xe5c3: LucideIcons.repeat,
+  0xe5c4: LucideIcons.repeat1,
+  0xe5c5: LucideIcons.repeat2,
+  0xe5c6: LucideIcons.repeatOff,
+  0xe5c7: LucideIcons.replace,
+  0xe5c8: LucideIcons.replaceAll,
+  0xe5c9: LucideIcons.reply,
+  0xe5ca: LucideIcons.replyAll,
+  0xe5cb: LucideIcons.rewind,
+  0xe5cc: LucideIcons.ribbon,
+  0xe5cd: LucideIcons.road,
+  0xe5ce: LucideIcons.robotArm,
+  0xe5cf: LucideIcons.robotVacuum,
+  0xe5d0: LucideIcons.rocket,
+  0xe5d1: LucideIcons.rockingChair,
+  0xe5d2: LucideIcons.rollerCoaster,
+  0xe5d3: LucideIcons.rose,
+  0xe5d4: LucideIcons.rotate3D,
+  0xe5d5: LucideIcons.rotate3d,
+  0xe5d6: LucideIcons.rotateCcw,
+  0xe5d7: LucideIcons.rotateCcwClock,
+  0xe5d8: LucideIcons.rotateCcwKey,
+  0xe5d9: LucideIcons.rotateCcwSquare,
+  0xe5da: LucideIcons.rotateCw,
+  0xe5db: LucideIcons.rotateCwFadingClock,
+  0xe5dc: LucideIcons.rotateCwSquare,
+  0xe5dd: LucideIcons.route,
+  0xe5de: LucideIcons.routeOff,
+  0xe5df: LucideIcons.router,
+  0xe5e0: LucideIcons.rows,
+  0xe5e1: LucideIcons.rows2,
+  0xe5e2: LucideIcons.rows3,
+  0xe5e3: LucideIcons.rows4,
+  0xe5e4: LucideIcons.rss,
+  0xe5e5: LucideIcons.ruler,
+  0xe5e6: LucideIcons.rulerDimensionLine,
+  0xe5e7: LucideIcons.russianRuble,
+  0xe5e8: LucideIcons.sailboat,
+  0xe5e9: LucideIcons.salad,
+  0xe5ea: LucideIcons.sandwich,
+  0xe5eb: LucideIcons.satellite,
+  0xe5ec: LucideIcons.satelliteDish,
+  0xe5ed: LucideIcons.saudiRiyal,
+  0xe5ee: LucideIcons.save,
+  0xe5ef: LucideIcons.saveAll,
+  0xe5f0: LucideIcons.saveCheck,
+  0xe5f1: LucideIcons.saveOff,
+  0xe5f2: LucideIcons.savePen,
+  0xe5f3: LucideIcons.savePlus,
+  0xe5f4: LucideIcons.scale,
+  0xe5f5: LucideIcons.scale3D,
+  0xe5f6: LucideIcons.scale3d,
+  0xe5f7: LucideIcons.scaling,
+  0xe5f8: LucideIcons.scan,
+  0xe5f9: LucideIcons.scanBarcode,
+  0xe5fa: LucideIcons.scanBox,
+  0xe5fb: LucideIcons.scanEye,
+  0xe5fc: LucideIcons.scanFace,
+  0xe5fd: LucideIcons.scanHeart,
+  0xe5fe: LucideIcons.scanLine,
+  0xe5ff: LucideIcons.scanQrCode,
+  0xe600: LucideIcons.scanSearch,
+  0xe601: LucideIcons.scanSquare,
+  0xe602: LucideIcons.scanText,
+  0xe603: LucideIcons.school,
+  0xe604: LucideIcons.school2,
+  0xe605: LucideIcons.scissors,
+  0xe606: LucideIcons.scissorsLineDashed,
+  0xe607: LucideIcons.scissorsSquare,
+  0xe608: LucideIcons.scissorsSquareDashedBottom,
+  0xe609: LucideIcons.scooter,
+  0xe60a: LucideIcons.screenShare,
+  0xe60b: LucideIcons.screenShareOff,
+  0xe60c: LucideIcons.scroll,
+  0xe60d: LucideIcons.scrollText,
+  0xe60e: LucideIcons.search,
+  0xe60f: LucideIcons.searchAlert,
+  0xe610: LucideIcons.searchCheck,
+  0xe611: LucideIcons.searchCode,
+  0xe612: LucideIcons.searchSlash,
+  0xe613: LucideIcons.searchX,
+  0xe614: LucideIcons.section,
+  0xe615: LucideIcons.send,
+  0xe616: LucideIcons.sendHorizonal,
+  0xe617: LucideIcons.sendHorizontal,
+  0xe618: LucideIcons.sendToBack,
+  0xe619: LucideIcons.separatorHorizontal,
+  0xe61a: LucideIcons.separatorVertical,
+  0xe61b: LucideIcons.server,
+  0xe61c: LucideIcons.serverCog,
+  0xe61d: LucideIcons.serverCrash,
+  0xe61e: LucideIcons.serverOff,
+  0xe61f: LucideIcons.serverPlus,
+  0xe620: LucideIcons.settings,
+  0xe621: LucideIcons.settings2,
+  0xe622: LucideIcons.shapes,
+  0xe623: LucideIcons.share,
+  0xe624: LucideIcons.share2,
+  0xe625: LucideIcons.sheet,
+  0xe626: LucideIcons.shell,
+  0xe627: LucideIcons.shelvingUnit,
+  0xe628: LucideIcons.shield,
+  0xe629: LucideIcons.shieldAlert,
+  0xe62a: LucideIcons.shieldBan,
+  0xe62b: LucideIcons.shieldCheck,
+  0xe62c: LucideIcons.shieldClose,
+  0xe62d: LucideIcons.shieldCog,
+  0xe62e: LucideIcons.shieldCogCorner,
+  0xe62f: LucideIcons.shieldEllipsis,
+  0xe630: LucideIcons.shieldHalf,
+  0xe631: LucideIcons.shieldKeyhole,
+  0xe632: LucideIcons.shieldLock,
+  0xe633: LucideIcons.shieldMinus,
+  0xe634: LucideIcons.shieldOff,
+  0xe635: LucideIcons.shieldPlus,
+  0xe636: LucideIcons.shieldQuestion,
+  0xe637: LucideIcons.shieldQuestionMark,
+  0xe638: LucideIcons.shieldUser,
+  0xe639: LucideIcons.shieldX,
+  0xe63a: LucideIcons.ship,
+  0xe63b: LucideIcons.shipCargo,
+  0xe63c: LucideIcons.shipWheel,
+  0xe63d: LucideIcons.shirt,
+  0xe63e: LucideIcons.shoppingBag,
+  0xe63f: LucideIcons.shoppingBasket,
+  0xe640: LucideIcons.shoppingCart,
+  0xe641: LucideIcons.shoppingCartMinus,
+  0xe642: LucideIcons.shoppingCartPlus,
+  0xe643: LucideIcons.shovel,
+  0xe644: LucideIcons.showerHead,
+  0xe645: LucideIcons.shredder,
+  0xe646: LucideIcons.shrimp,
+  0xe647: LucideIcons.shrimpOff,
+  0xe648: LucideIcons.shrink,
+  0xe649: LucideIcons.shrub,
+  0xe64a: LucideIcons.shuffle,
+  0xe64b: LucideIcons.sidebar,
+  0xe64c: LucideIcons.sidebarClose,
+  0xe64d: LucideIcons.sidebarOpen,
+  0xe64e: LucideIcons.sigma,
+  0xe64f: LucideIcons.sigmaSquare,
+  0xe650: LucideIcons.signal,
+  0xe651: LucideIcons.signalHigh,
+  0xe652: LucideIcons.signalLow,
+  0xe653: LucideIcons.signalMedium,
+  0xe654: LucideIcons.signalZero,
+  0xe655: LucideIcons.signature,
+  0xe656: LucideIcons.signpost,
+  0xe657: LucideIcons.signpostBig,
+  0xe658: LucideIcons.siren,
+  0xe659: LucideIcons.skipBack,
+  0xe65a: LucideIcons.skipForward,
+  0xe65b: LucideIcons.skull,
+  0xe65c: LucideIcons.slash,
+  0xe65d: LucideIcons.slashSquare,
+  0xe65e: LucideIcons.slice,
+  0xe65f: LucideIcons.sliders,
+  0xe660: LucideIcons.slidersHorizontal,
+  0xe661: LucideIcons.slidersVertical,
+  0xe662: LucideIcons.smartphone,
+  0xe663: LucideIcons.smartphoneCharging,
+  0xe664: LucideIcons.smartphoneNfc,
+  0xe665: LucideIcons.snail,
+  0xe666: LucideIcons.snowflake,
+  0xe667: LucideIcons.soapDispenserDroplet,
+  0xe668: LucideIcons.sofa,
+  0xe669: LucideIcons.solarPanel,
+  0xe66a: LucideIcons.sortAsc,
+  0xe66b: LucideIcons.sortDesc,
+  0xe66c: LucideIcons.soup,
+  0xe66d: LucideIcons.space,
+  0xe66e: LucideIcons.spade,
+  0xe66f: LucideIcons.sparkle,
+  0xe670: LucideIcons.sparkles,
+  0xe671: LucideIcons.speaker,
+  0xe672: LucideIcons.speech,
+  0xe673: LucideIcons.spellCheck,
+  0xe674: LucideIcons.spellCheck2,
+  0xe675: LucideIcons.spline,
+  0xe676: LucideIcons.splinePointer,
+  0xe677: LucideIcons.split,
+  0xe678: LucideIcons.splitSquareHorizontal,
+  0xe679: LucideIcons.splitSquareVertical,
+  0xe67a: LucideIcons.spool,
+  0xe67b: LucideIcons.sportShoe,
+  0xe67c: LucideIcons.spotlight,
+  0xe67d: LucideIcons.sprayCan,
+  0xe67e: LucideIcons.sprout,
+  0xe67f: LucideIcons.square,
+  0xe680: LucideIcons.squareActivity,
+  0xe681: LucideIcons.squareArrowDown,
+  0xe682: LucideIcons.squareArrowDownLeft,
+  0xe683: LucideIcons.squareArrowDownRight,
+  0xe684: LucideIcons.squareArrowLeft,
+  0xe685: LucideIcons.squareArrowOutDownLeft,
+  0xe686: LucideIcons.squareArrowOutDownRight,
+  0xe687: LucideIcons.squareArrowOutUpLeft,
+  0xe688: LucideIcons.squareArrowOutUpRight,
+  0xe689: LucideIcons.squareArrowRight,
+  0xe68a: LucideIcons.squareArrowRightEnter,
+  0xe68b: LucideIcons.squareArrowRightExit,
+  0xe68c: LucideIcons.squareArrowUp,
+  0xe68d: LucideIcons.squareArrowUpLeft,
+  0xe68e: LucideIcons.squareArrowUpRight,
+  0xe68f: LucideIcons.squareAsterisk,
+  0xe690: LucideIcons.squareBookmark,
+  0xe691: LucideIcons.squareBottomDashedScissors,
+  0xe692: LucideIcons.squareCenterlineDashedHorizontal,
+  0xe693: LucideIcons.squareCenterlineDashedVertical,
+  0xe694: LucideIcons.squareChartGantt,
+  0xe695: LucideIcons.squareCheck,
+  0xe696: LucideIcons.squareCheckBig,
+  0xe697: LucideIcons.squareChevronDown,
+  0xe698: LucideIcons.squareChevronLeft,
+  0xe699: LucideIcons.squareChevronRight,
+  0xe69a: LucideIcons.squareChevronUp,
+  0xe69b: LucideIcons.squareCode,
+  0xe69c: LucideIcons.squareDashed,
+  0xe69d: LucideIcons.squareDashedBottom,
+  0xe69e: LucideIcons.squareDashedBottomCode,
+  0xe69f: LucideIcons.squareDashedKanban,
+  0xe6a0: LucideIcons.squareDashedMousePointer,
+  0xe6a1: LucideIcons.squareDashedText,
+  0xe6a2: LucideIcons.squareDashedTopSolid,
+  0xe6a3: LucideIcons.squareDimensions,
+  0xe6a4: LucideIcons.squareDivide,
+  0xe6a5: LucideIcons.squareDot,
+  0xe6a6: LucideIcons.squareEqual,
+  0xe6a7: LucideIcons.squareExclamationPoint,
+  0xe6a8: LucideIcons.squareFunction,
+  0xe6a9: LucideIcons.squareGantt,
+  0xe6aa: LucideIcons.squareGanttChart,
+  0xe6ab: LucideIcons.squareKanban,
+  0xe6ac: LucideIcons.squareKanbanDashed,
+  0xe6ad: LucideIcons.squareLibrary,
+  0xe6ae: LucideIcons.squareM,
+  0xe6af: LucideIcons.squareMenu,
+  0xe6b0: LucideIcons.squareMinus,
+  0xe6b1: LucideIcons.squareMousePointer,
+  0xe6b2: LucideIcons.squareOff,
+  0xe6b3: LucideIcons.squareParking,
+  0xe6b4: LucideIcons.squareParkingOff,
+  0xe6b5: LucideIcons.squarePause,
+  0xe6b6: LucideIcons.squarePen,
+  0xe6b7: LucideIcons.squarePercent,
+  0xe6b8: LucideIcons.squarePi,
+  0xe6b9: LucideIcons.squarePilcrow,
+  0xe6ba: LucideIcons.squarePlay,
+  0xe6bb: LucideIcons.squarePlus,
+  0xe6bc: LucideIcons.squarePower,
+  0xe6bd: LucideIcons.squareRadical,
+  0xe6be: LucideIcons.squareRoundCorner,
+  0xe6bf: LucideIcons.squareScissors,
+  0xe6c0: LucideIcons.squareSigma,
+  0xe6c1: LucideIcons.squareSlash,
+  0xe6c2: LucideIcons.squareSplitHorizontal,
+  0xe6c3: LucideIcons.squareSplitVertical,
+  0xe6c4: LucideIcons.squareSquare,
+  0xe6c5: LucideIcons.squareStack,
+  0xe6c6: LucideIcons.squareStar,
+  0xe6c7: LucideIcons.squareStop,
+  0xe6c8: LucideIcons.squareTerminal,
+  0xe6c9: LucideIcons.squareText,
+  0xe6ca: LucideIcons.squareUser,
+  0xe6cb: LucideIcons.squareUserRound,
+  0xe6cc: LucideIcons.squareX,
+  0xe6cd: LucideIcons.squaresExclude,
+  0xe6ce: LucideIcons.squaresIntersect,
+  0xe6cf: LucideIcons.squaresSubtract,
+  0xe6d0: LucideIcons.squaresUnite,
+  0xe6d1: LucideIcons.squircle,
+  0xe6d2: LucideIcons.squircleDashed,
+  0xe6d3: LucideIcons.squirrel,
+  0xe6d4: LucideIcons.stamp,
+  0xe6d5: LucideIcons.star,
+  0xe6d6: LucideIcons.starCheck,
+  0xe6d7: LucideIcons.starHalf,
+  0xe6d8: LucideIcons.starMinus,
+  0xe6d9: LucideIcons.starOff,
+  0xe6da: LucideIcons.starPlus,
+  0xe6db: LucideIcons.starX,
+  0xe6dc: LucideIcons.stars,
+  0xe6dd: LucideIcons.stepBack,
+  0xe6de: LucideIcons.stepForward,
+  0xe6df: LucideIcons.stethoscope,
+  0xe6e0: LucideIcons.sticker,
+  0xe6e1: LucideIcons.stickyNote,
+  0xe6e2: LucideIcons.stickyNoteCheck,
+  0xe6e3: LucideIcons.stickyNoteMinus,
+  0xe6e4: LucideIcons.stickyNoteOff,
+  0xe6e5: LucideIcons.stickyNotePlus,
+  0xe6e6: LucideIcons.stickyNoteX,
+  0xe6e7: LucideIcons.stickyNotes,
+  0xe6e8: LucideIcons.stone,
+  0xe6e9: LucideIcons.stopCircle,
+  0xe6ea: LucideIcons.store,
+  0xe6eb: LucideIcons.stretchHorizontal,
+  0xe6ec: LucideIcons.stretchVertical,
+  0xe6ed: LucideIcons.strikethrough,
+  0xe6ee: LucideIcons.subscript,
+  0xe6ef: LucideIcons.subtitles,
+  0xe6f0: LucideIcons.summary,
+  0xe6f1: LucideIcons.sun,
+  0xe6f2: LucideIcons.sunDim,
+  0xe6f3: LucideIcons.sunMedium,
+  0xe6f4: LucideIcons.sunMoon,
+  0xe6f5: LucideIcons.sunSnow,
+  0xe6f6: LucideIcons.sunrise,
+  0xe6f7: LucideIcons.sunset,
+  0xe6f8: LucideIcons.superscript,
+  0xe6f9: LucideIcons.swatchBook,
+  0xe6fa: LucideIcons.swissFranc,
+  0xe6fb: LucideIcons.switchCamera,
+  0xe6fc: LucideIcons.sword,
+  0xe6fd: LucideIcons.swords,
+  0xe6fe: LucideIcons.syringe,
+  0xe6ff: LucideIcons.table,
+  0xe700: LucideIcons.table2,
+  0xe701: LucideIcons.tableCellsMerge,
+  0xe702: LucideIcons.tableCellsSplit,
+  0xe703: LucideIcons.tableColumnsSplit,
+  0xe704: LucideIcons.tableConfig,
+  0xe705: LucideIcons.tableOfContents,
+  0xe706: LucideIcons.tableProperties,
+  0xe707: LucideIcons.tableRowsSplit,
+  0xe708: LucideIcons.tablet,
+  0xe709: LucideIcons.tabletSmartphone,
+  0xe70a: LucideIcons.tablets,
+  0xe70b: LucideIcons.tag,
+  0xe70c: LucideIcons.tagPlus,
+  0xe70d: LucideIcons.tagX,
+  0xe70e: LucideIcons.tags,
+  0xe70f: LucideIcons.tally1,
+  0xe710: LucideIcons.tally2,
+  0xe711: LucideIcons.tally3,
+  0xe712: LucideIcons.tally4,
+  0xe713: LucideIcons.tally5,
+  0xe714: LucideIcons.tangent,
+  0xe715: LucideIcons.target,
+  0xe716: LucideIcons.telescope,
+  0xe717: LucideIcons.tent,
+  0xe718: LucideIcons.tentTree,
+  0xe719: LucideIcons.terminal,
+  0xe71a: LucideIcons.terminalSquare,
+  0xe71b: LucideIcons.testTube,
+  0xe71c: LucideIcons.testTube2,
+  0xe71d: LucideIcons.testTubeDiagonal,
+  0xe71e: LucideIcons.testTubes,
+  0xe71f: LucideIcons.textAlignCenter,
+  0xe720: LucideIcons.textAlignEnd,
+  0xe721: LucideIcons.textAlignJustify,
+  0xe722: LucideIcons.textAlignStart,
+  0xe723: LucideIcons.textCursor,
+  0xe724: LucideIcons.textCursorInput,
+  0xe725: LucideIcons.textInitial,
+  0xe726: LucideIcons.textQuote,
+  0xe727: LucideIcons.textSearch,
+  0xe728: LucideIcons.textSelect,
+  0xe729: LucideIcons.textSelection,
+  0xe72a: LucideIcons.textWrap,
+  0xe72b: LucideIcons.theater,
+  0xe72c: LucideIcons.thermometer,
+  0xe72d: LucideIcons.thermometerSnowflake,
+  0xe72e: LucideIcons.thermometerSun,
+  0xe72f: LucideIcons.thumbsDown,
+  0xe730: LucideIcons.thumbsUp,
+  0xe731: LucideIcons.ticTacToe,
+  0xe732: LucideIcons.ticket,
+  0xe733: LucideIcons.ticketCheck,
+  0xe734: LucideIcons.ticketMinus,
+  0xe735: LucideIcons.ticketPercent,
+  0xe736: LucideIcons.ticketPlus,
+  0xe737: LucideIcons.ticketSlash,
+  0xe738: LucideIcons.ticketX,
+  0xe739: LucideIcons.tickets,
+  0xe73a: LucideIcons.ticketsPlane,
+  0xe73b: LucideIcons.timeline,
+  0xe73c: LucideIcons.timer,
+  0xe73d: LucideIcons.timerOff,
+  0xe73e: LucideIcons.timerReset,
+  0xe73f: LucideIcons.toggleLeft,
+  0xe740: LucideIcons.toggleRight,
+  0xe741: LucideIcons.toilet,
+  0xe742: LucideIcons.toolCase,
+  0xe743: LucideIcons.toolbox,
+  0xe744: LucideIcons.toothbrush,
+  0xe745: LucideIcons.toothbrushSparkles,
+  0xe746: LucideIcons.tornado,
+  0xe747: LucideIcons.torus,
+  0xe748: LucideIcons.touchpad,
+  0xe749: LucideIcons.touchpadOff,
+  0xe74a: LucideIcons.towelRack,
+  0xe74b: LucideIcons.towerControl,
+  0xe74c: LucideIcons.toyBrick,
+  0xe74d: LucideIcons.tractor,
+  0xe74e: LucideIcons.trafficCone,
+  0xe74f: LucideIcons.trailer,
+  0xe750: LucideIcons.train,
+  0xe751: LucideIcons.trainFront,
+  0xe752: LucideIcons.trainFrontTunnel,
+  0xe753: LucideIcons.trainTrack,
+  0xe754: LucideIcons.tramFront,
+  0xe755: LucideIcons.transgender,
+  0xe756: LucideIcons.trash,
+  0xe757: LucideIcons.trash2,
+  0xe758: LucideIcons.trashOff,
+  0xe759: LucideIcons.treeDeciduous,
+  0xe75a: LucideIcons.treePalm,
+  0xe75b: LucideIcons.treePine,
+  0xe75c: LucideIcons.trees,
+  0xe75d: LucideIcons.trendingDown,
+  0xe75e: LucideIcons.trendingUp,
+  0xe75f: LucideIcons.trendingUpDown,
+  0xe760: LucideIcons.triangle,
+  0xe761: LucideIcons.triangleAlert,
+  0xe762: LucideIcons.triangleDashed,
+  0xe763: LucideIcons.triangleRight,
+  0xe764: LucideIcons.trianglesCenterlineDashedHorizontal,
+  0xe765: LucideIcons.trianglesCenterlineDashedVertical,
+  0xe766: LucideIcons.trophy,
+  0xe767: LucideIcons.truck,
+  0xe768: LucideIcons.truckElectric,
+  0xe769: LucideIcons.turkishLira,
+  0xe76a: LucideIcons.turntable,
+  0xe76b: LucideIcons.turtle,
+  0xe76c: LucideIcons.tv,
+  0xe76d: LucideIcons.tv2,
+  0xe76e: LucideIcons.tvMinimal,
+  0xe76f: LucideIcons.tvMinimalPlay,
+  0xe770: LucideIcons.type,
+  0xe771: LucideIcons.typeOutline,
+  0xe772: LucideIcons.umbrella,
+  0xe773: LucideIcons.umbrellaOff,
+  0xe774: LucideIcons.underline,
+  0xe775: LucideIcons.undo,
+  0xe776: LucideIcons.undo2,
+  0xe777: LucideIcons.undoDot,
+  0xe778: LucideIcons.unfoldHorizontal,
+  0xe779: LucideIcons.unfoldVertical,
+  0xe77a: LucideIcons.ungroup,
+  0xe77b: LucideIcons.university,
+  0xe77c: LucideIcons.unlink,
+  0xe77d: LucideIcons.unlink2,
+  0xe77e: LucideIcons.unlock,
+  0xe77f: LucideIcons.unlockKeyhole,
+  0xe780: LucideIcons.unplug,
+  0xe781: LucideIcons.upload,
+  0xe782: LucideIcons.uploadCloud,
+  0xe783: LucideIcons.usb,
+  0xe784: LucideIcons.usbCPort,
+  0xe785: LucideIcons.user,
+  0xe786: LucideIcons.user2,
+  0xe787: LucideIcons.userCheck,
+  0xe788: LucideIcons.userCheck2,
+  0xe789: LucideIcons.userCircle,
+  0xe78a: LucideIcons.userCircle2,
+  0xe78b: LucideIcons.userCog,
+  0xe78c: LucideIcons.userCog2,
+  0xe78d: LucideIcons.userGroup,
+  0xe78e: LucideIcons.userKey,
+  0xe78f: LucideIcons.userLock,
+  0xe790: LucideIcons.userMinus,
+  0xe791: LucideIcons.userMinus2,
+  0xe792: LucideIcons.userPen,
+  0xe793: LucideIcons.userPlus,
+  0xe794: LucideIcons.userPlus2,
+  0xe795: LucideIcons.userRound,
+  0xe796: LucideIcons.userRoundArrowLeft,
+  0xe797: LucideIcons.userRoundCheck,
+  0xe798: LucideIcons.userRoundCog,
+  0xe799: LucideIcons.userRoundGroup,
+  0xe79a: LucideIcons.userRoundKey,
+  0xe79b: LucideIcons.userRoundMinus,
+  0xe79c: LucideIcons.userRoundPen,
+  0xe79d: LucideIcons.userRoundPlus,
+  0xe79e: LucideIcons.userRoundSearch,
+  0xe79f: LucideIcons.userRoundX,
+  0xe7a0: LucideIcons.userSearch,
+  0xe7a1: LucideIcons.userShield,
+  0xe7a2: LucideIcons.userSquare,
+  0xe7a3: LucideIcons.userSquare2,
+  0xe7a4: LucideIcons.userStar,
+  0xe7a5: LucideIcons.userX,
+  0xe7a6: LucideIcons.userX2,
+  0xe7a7: LucideIcons.users,
+  0xe7a8: LucideIcons.users2,
+  0xe7a9: LucideIcons.usersRound,
+  0xe7aa: LucideIcons.utensils,
+  0xe7ab: LucideIcons.utensilsCrossed,
+  0xe7ac: LucideIcons.utilityPole,
+  0xe7ad: LucideIcons.van,
+  0xe7ae: LucideIcons.variable,
+  0xe7af: LucideIcons.vault,
+  0xe7b0: LucideIcons.vectorPolygon,
+  0xe7b1: LucideIcons.vectorSquare,
+  0xe7b2: LucideIcons.vegan,
+  0xe7b3: LucideIcons.venetianMask,
+  0xe7b4: LucideIcons.venus,
+  0xe7b5: LucideIcons.venusAndMars,
+  0xe7b6: LucideIcons.verified,
+  0xe7b7: LucideIcons.vibrate,
+  0xe7b8: LucideIcons.vibrateOff,
+  0xe7b9: LucideIcons.video,
+  0xe7ba: LucideIcons.videoOff,
+  0xe7bb: LucideIcons.videotape,
+  0xe7bc: LucideIcons.view,
+  0xe7bd: LucideIcons.virus,
+  0xe7be: LucideIcons.virusOff,
+  0xe7bf: LucideIcons.voicemail,
+  0xe7c0: LucideIcons.volleyball,
+  0xe7c1: LucideIcons.volume,
+  0xe7c2: LucideIcons.volume1,
+  0xe7c3: LucideIcons.volume2,
+  0xe7c4: LucideIcons.volumeOff,
+  0xe7c5: LucideIcons.volumeX,
+  0xe7c6: LucideIcons.vote,
+  0xe7c7: LucideIcons.wallet,
+  0xe7c8: LucideIcons.wallet2,
+  0xe7c9: LucideIcons.walletCards,
+  0xe7ca: LucideIcons.walletMinimal,
+  0xe7cb: LucideIcons.wallpaper,
+  0xe7cc: LucideIcons.wand,
+  0xe7cd: LucideIcons.wand2,
+  0xe7ce: LucideIcons.wandSparkles,
+  0xe7cf: LucideIcons.warehouse,
+  0xe7d0: LucideIcons.washingMachine,
+  0xe7d1: LucideIcons.watch,
+  0xe7d2: LucideIcons.wavesArrowDown,
+  0xe7d3: LucideIcons.wavesArrowUp,
+  0xe7d4: LucideIcons.wavesHorizontal,
+  0xe7d5: LucideIcons.wavesLadder,
+  0xe7d6: LucideIcons.wavesVertical,
+  0xe7d7: LucideIcons.waypoints,
+  0xe7d8: LucideIcons.webcam,
+  0xe7d9: LucideIcons.webcamOff,
+  0xe7da: LucideIcons.webhook,
+  0xe7db: LucideIcons.webhookOff,
+  0xe7dc: LucideIcons.weight,
+  0xe7dd: LucideIcons.weightTilde,
+  0xe7de: LucideIcons.wheat,
+  0xe7df: LucideIcons.wheatOff,
+  0xe7e0: LucideIcons.whistle,
+  0xe7e1: LucideIcons.wholeWord,
+  0xe7e2: LucideIcons.wifi,
+  0xe7e3: LucideIcons.wifiCog,
+  0xe7e4: LucideIcons.wifiHigh,
+  0xe7e5: LucideIcons.wifiLow,
+  0xe7e6: LucideIcons.wifiOff,
+  0xe7e7: LucideIcons.wifiPen,
+  0xe7e8: LucideIcons.wifiSync,
+  0xe7e9: LucideIcons.wifiZero,
+  0xe7ea: LucideIcons.wind,
+  0xe7eb: LucideIcons.windArrowDown,
+  0xe7ec: LucideIcons.wine,
+  0xe7ed: LucideIcons.wineOff,
+  0xe7ee: LucideIcons.workflow,
+  0xe7ef: LucideIcons.worm,
+  0xe7f0: LucideIcons.wrench,
+  0xe7f1: LucideIcons.wrenchOff,
+  0xe7f2: LucideIcons.x,
+  0xe7f3: LucideIcons.xCircle,
+  0xe7f4: LucideIcons.xLineTop,
+  0xe7f5: LucideIcons.xOctagon,
+  0xe7f6: LucideIcons.xSquare,
+  0xe7f7: LucideIcons.zap,
+  0xe7f8: LucideIcons.zapOff,
+  0xe7f9: LucideIcons.zodiacAquarius,
+  0xe7fa: LucideIcons.zodiacAries,
+  0xe7fb: LucideIcons.zodiacCancer,
+  0xe7fc: LucideIcons.zodiacCapricorn,
+  0xe7fd: LucideIcons.zodiacGemini,
+  0xe7fe: LucideIcons.zodiacLeo,
+  0xe7ff: LucideIcons.zodiacLibra,
+  0xe800: LucideIcons.zodiacOphiuchus,
+  0xe801: LucideIcons.zodiacPisces,
+  0xe802: LucideIcons.zodiacSagittarius,
+  0xe803: LucideIcons.zodiacScorpio,
+  0xe804: LucideIcons.zodiacTaurus,
+  0xe805: LucideIcons.zodiacVirgo,
+  0xe806: LucideIcons.zoomIn,
+  0xe807: LucideIcons.zoomOut,
 };
 
 const Map<String, int> kLucideIconCodePoints = {

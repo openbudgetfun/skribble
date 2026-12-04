@@ -73,4 +73,23 @@ void main() {
       expect(lucideIconCount, kLucideIconCodePoints.length);
     });
   });
+
+  group('LucideIcons', () {
+    test('names the same geometry the lookup returns', () {
+      expect(
+        identical(LucideIcons.house, lookupLucideIconByIdentifier('house')),
+        isTrue,
+      );
+    });
+
+    test('turns kebab-case names into lowerCamelCase members', () {
+      expect(
+        identical(
+          LucideIcons.aArrowDown,
+          lookupLucideIconByIdentifier('a-arrow-down'),
+        ),
+        isTrue,
+      );
+    });
+  });
 }

@@ -14,6 +14,19 @@ To pull in every skribble icon set at once, use [`skribble_icons`](https://pub.d
 
 ## Usage
 
+Name the icons you draw through `BxsIcons`. A release build keeps only the icons an app names and drops the rest of the set:
+
+```dart
+import 'package:skribble/skribble.dart';
+import 'package:skribble_icons_bxs/skribble_icons_bxs.dart';
+
+const icon = WiredSvgIcon(data: BxsIcons.analyse, size: 32);
+```
+
+Members are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$`, and a Dart reserved word a trailing `_`.
+
+To look an icon up by a name chosen at runtime, use `lookupBxsIconByIdentifier`. A lookup keeps every icon in the set in the build, since any name could arrive:
+
 ```dart
 import 'package:skribble/skribble.dart';
 import 'package:skribble_icons_bxs/skribble_icons_bxs.dart';
@@ -35,7 +48,7 @@ Every identifier is also available through the umbrella package's `lookupSkribbl
 | Codepoint band | `0xF100–0xF3FF` |
 | License        | MIT             |
 
-`kBxsIcons` maps codepoints to `WiredSvgIconData`. `kBxsIconCodePoints` maps identifiers to codepoints. Names include upstream aliases, so several identifiers can resolve to the same artwork.
+`BxsIcons` names every icon as a constant. `kBxsIcons` maps codepoints to those constants. `kBxsIconCodePoints` maps identifiers to codepoints. Names include upstream aliases, so several identifiers can resolve to the same artwork.
 
 ## Regenerating
 

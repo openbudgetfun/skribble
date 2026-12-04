@@ -1,5 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND.
-// ignore_for_file: lines_longer_than_80_chars
+// ignore_for_file: lines_longer_than_80_chars, non_constant_identifier_names
 //
 // Source: cib (830 icons, 1 aliases) from CoreUI-Brands
 // https://github.com/coreui/coreui-icons
@@ -8,8 +8,15 @@
 
 import '../wired_svg_icon_data.dart';
 
-const Map<int, WiredSvgIconData> kCibIcons = {
-  0xf400: WiredSvgIconData(
+/// Every CoreUI-Brands icon, by name, as hand-drawn geometry.
+///
+/// Each member is an icon's name in lowerCamelCase:
+/// `CibIcons.$500px` is `'500px'`.
+/// Naming icons here, rather than looking them up by string,
+/// keeps unused icons out of a build.
+abstract final class CibIcons {
+  /// The `500px` icon.
+  static const WiredSvgIconData $500px = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -19,9 +26,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf401: WiredSvgIconData(
+  /// The `500px-5` icon.
+  static const WiredSvgIconData $500px5 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -31,9 +39,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf402: WiredSvgIconData(
+  /// The `about-me` icon.
+  static const WiredSvgIconData aboutMe = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -43,9 +52,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf403: WiredSvgIconData(
+  /// The `abstract` icon.
+  static const WiredSvgIconData abstract = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -55,9 +65,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf404: WiredSvgIconData(
+  /// The `acm` icon.
+  static const WiredSvgIconData acm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -67,9 +78,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf405: WiredSvgIconData(
+  /// The `addthis` icon.
+  static const WiredSvgIconData addthis = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -79,9 +91,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf406: WiredSvgIconData(
+  /// The `adguard` icon.
+  static const WiredSvgIconData adguard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -91,9 +104,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf407: WiredSvgIconData(
+  /// The `adobe` icon.
+  static const WiredSvgIconData adobe = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -103,9 +117,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf408: WiredSvgIconData(
+  /// The `adobe-acrobat-reader` icon.
+  static const WiredSvgIconData adobeAcrobatReader = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -115,9 +130,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf409: WiredSvgIconData(
+  /// The `adobe-after-effects` icon.
+  static const WiredSvgIconData adobeAfterEffects = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -127,9 +143,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf40a: WiredSvgIconData(
+  /// The `adobe-audition` icon.
+  static const WiredSvgIconData adobeAudition = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -139,9 +156,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf40b: WiredSvgIconData(
+  /// The `adobe-creative-cloud` icon.
+  static const WiredSvgIconData adobeCreativeCloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -151,9 +169,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf40c: WiredSvgIconData(
+  /// The `adobe-dreamweaver` icon.
+  static const WiredSvgIconData adobeDreamweaver = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -163,9 +182,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf40d: WiredSvgIconData(
+  /// The `adobe-illustrator` icon.
+  static const WiredSvgIconData adobeIllustrator = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -175,9 +195,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf40e: WiredSvgIconData(
+  /// The `adobe-indesign` icon.
+  static const WiredSvgIconData adobeIndesign = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -187,9 +208,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf40f: WiredSvgIconData(
+  /// The `adobe-lightroom` icon.
+  static const WiredSvgIconData adobeLightroom = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -199,9 +221,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf410: WiredSvgIconData(
+  /// The `adobe-lightroom-classic` icon.
+  static const WiredSvgIconData adobeLightroomClassic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -211,9 +234,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf411: WiredSvgIconData(
+  /// The `adobe-photoshop` icon.
+  static const WiredSvgIconData adobePhotoshop = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -223,9 +247,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf412: WiredSvgIconData(
+  /// The `adobe-premiere` icon.
+  static const WiredSvgIconData adobePremiere = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -235,9 +260,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf413: WiredSvgIconData(
+  /// The `adobe-typekit` icon.
+  static const WiredSvgIconData adobeTypekit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -247,9 +273,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf414: WiredSvgIconData(
+  /// The `adobe-xd` icon.
+  static const WiredSvgIconData adobeXd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -259,9 +286,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf415: WiredSvgIconData(
+  /// The `airbnb` icon.
+  static const WiredSvgIconData airbnb = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -271,9 +299,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf416: WiredSvgIconData(
+  /// The `algolia` icon.
+  static const WiredSvgIconData algolia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -283,9 +312,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf417: WiredSvgIconData(
+  /// The `alipay` icon.
+  static const WiredSvgIconData alipay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -295,9 +325,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf418: WiredSvgIconData(
+  /// The `allocine` icon.
+  static const WiredSvgIconData allocine = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -307,9 +338,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf419: WiredSvgIconData(
+  /// The `amazon` icon.
+  static const WiredSvgIconData amazon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -319,9 +351,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf41a: WiredSvgIconData(
+  /// The `amazon-aws` icon.
+  static const WiredSvgIconData amazonAws = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -331,9 +364,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf41b: WiredSvgIconData(
+  /// The `amazon-pay` icon.
+  static const WiredSvgIconData amazonPay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -343,9 +377,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf41c: WiredSvgIconData(
+  /// The `amd` icon.
+  static const WiredSvgIconData amd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -355,9 +390,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf41d: WiredSvgIconData(
+  /// The `american-express` icon.
+  static const WiredSvgIconData americanExpress = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -367,9 +403,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf41e: WiredSvgIconData(
+  /// The `anaconda` icon.
+  static const WiredSvgIconData anaconda = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -379,9 +416,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf41f: WiredSvgIconData(
+  /// The `analogue` icon.
+  static const WiredSvgIconData analogue = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -391,9 +429,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf420: WiredSvgIconData(
+  /// The `android` icon.
+  static const WiredSvgIconData android = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -403,9 +442,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf421: WiredSvgIconData(
+  /// The `android-alt` icon.
+  static const WiredSvgIconData androidAlt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -415,9 +455,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf422: WiredSvgIconData(
+  /// The `angellist` icon.
+  static const WiredSvgIconData angellist = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -427,9 +468,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf423: WiredSvgIconData(
+  /// The `angular` icon.
+  static const WiredSvgIconData angular = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -439,9 +481,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf424: WiredSvgIconData(
+  /// The `angular-universal` icon.
+  static const WiredSvgIconData angularUniversal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -451,9 +494,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf425: WiredSvgIconData(
+  /// The `ansible` icon.
+  static const WiredSvgIconData ansible = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -463,9 +507,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf426: WiredSvgIconData(
+  /// The `apache` icon.
+  static const WiredSvgIconData apache = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -475,9 +520,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf427: WiredSvgIconData(
+  /// The `apache-airflow` icon.
+  static const WiredSvgIconData apacheAirflow = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -487,9 +533,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf428: WiredSvgIconData(
+  /// The `apache-flink` icon.
+  static const WiredSvgIconData apacheFlink = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -499,9 +546,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf429: WiredSvgIconData(
+  /// The `apache-spark` icon.
+  static const WiredSvgIconData apacheSpark = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -511,9 +559,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf42a: WiredSvgIconData(
+  /// The `app-store` icon.
+  static const WiredSvgIconData appStore = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -523,9 +572,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf42b: WiredSvgIconData(
+  /// The `app-store-ios` icon.
+  static const WiredSvgIconData appStoreIos = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -535,9 +585,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf42c: WiredSvgIconData(
+  /// The `apple` icon.
+  static const WiredSvgIconData apple = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -547,9 +598,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf42d: WiredSvgIconData(
+  /// The `apple-music` icon.
+  static const WiredSvgIconData appleMusic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -559,9 +611,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf42e: WiredSvgIconData(
+  /// The `apple-pay` icon.
+  static const WiredSvgIconData applePay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -571,9 +624,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf42f: WiredSvgIconData(
+  /// The `apple-podcasts` icon.
+  static const WiredSvgIconData applePodcasts = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -583,9 +637,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf430: WiredSvgIconData(
+  /// The `appveyor` icon.
+  static const WiredSvgIconData appveyor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -595,9 +650,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf431: WiredSvgIconData(
+  /// The `aral` icon.
+  static const WiredSvgIconData aral = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -607,9 +663,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf432: WiredSvgIconData(
+  /// The `arch-linux` icon.
+  static const WiredSvgIconData archLinux = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -619,9 +676,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf433: WiredSvgIconData(
+  /// The `archive-of-our-own` icon.
+  static const WiredSvgIconData archiveOfOurOwn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -631,9 +689,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf434: WiredSvgIconData(
+  /// The `arduino` icon.
+  static const WiredSvgIconData arduino = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -643,9 +702,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf435: WiredSvgIconData(
+  /// The `artstation` icon.
+  static const WiredSvgIconData artstation = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -655,9 +715,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf436: WiredSvgIconData(
+  /// The `arxiv` icon.
+  static const WiredSvgIconData arxiv = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -667,9 +728,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf437: WiredSvgIconData(
+  /// The `asana` icon.
+  static const WiredSvgIconData asana = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -679,9 +741,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf438: WiredSvgIconData(
+  /// The `at-and-t` icon.
+  static const WiredSvgIconData atAndT = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -691,9 +754,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf439: WiredSvgIconData(
+  /// The `atlassian` icon.
+  static const WiredSvgIconData atlassian = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -703,9 +767,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf43a: WiredSvgIconData(
+  /// The `atom` icon.
+  static const WiredSvgIconData atom = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -715,9 +780,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf43b: WiredSvgIconData(
+  /// The `audible` icon.
+  static const WiredSvgIconData audible = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -727,9 +793,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf43c: WiredSvgIconData(
+  /// The `aurelia` icon.
+  static const WiredSvgIconData aurelia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -739,9 +806,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf43d: WiredSvgIconData(
+  /// The `auth0` icon.
+  static const WiredSvgIconData auth0 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -751,9 +819,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf43e: WiredSvgIconData(
+  /// The `automatic` icon.
+  static const WiredSvgIconData automatic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -763,9 +832,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf43f: WiredSvgIconData(
+  /// The `autotask` icon.
+  static const WiredSvgIconData autotask = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -775,9 +845,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf440: WiredSvgIconData(
+  /// The `aventrix` icon.
+  static const WiredSvgIconData aventrix = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -787,9 +858,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf441: WiredSvgIconData(
+  /// The `azure-artifacts` icon.
+  static const WiredSvgIconData azureArtifacts = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -799,9 +871,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf442: WiredSvgIconData(
+  /// The `azure-devops` icon.
+  static const WiredSvgIconData azureDevops = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -811,9 +884,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf443: WiredSvgIconData(
+  /// The `azure-pipelines` icon.
+  static const WiredSvgIconData azurePipelines = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -823,9 +897,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf444: WiredSvgIconData(
+  /// The `babel` icon.
+  static const WiredSvgIconData babel = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -835,9 +910,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf445: WiredSvgIconData(
+  /// The `baidu` icon.
+  static const WiredSvgIconData baidu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -847,9 +923,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf446: WiredSvgIconData(
+  /// The `bamboo` icon.
+  static const WiredSvgIconData bamboo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -859,9 +936,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf447: WiredSvgIconData(
+  /// The `bancontact` icon.
+  static const WiredSvgIconData bancontact = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -871,9 +949,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf448: WiredSvgIconData(
+  /// The `bandcamp` icon.
+  static const WiredSvgIconData bandcamp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -883,9 +962,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf449: WiredSvgIconData(
+  /// The `basecamp` icon.
+  static const WiredSvgIconData basecamp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -895,9 +975,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf44a: WiredSvgIconData(
+  /// The `bathasu` icon.
+  static const WiredSvgIconData bathasu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -907,9 +988,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf44b: WiredSvgIconData(
+  /// The `behance` icon.
+  static const WiredSvgIconData behance = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -919,9 +1001,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf44c: WiredSvgIconData(
+  /// The `big-cartel` icon.
+  static const WiredSvgIconData bigCartel = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -931,9 +1014,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf44d: WiredSvgIconData(
+  /// The `bing` icon.
+  static const WiredSvgIconData bing = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -943,9 +1027,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf44e: WiredSvgIconData(
+  /// The `bit` icon.
+  static const WiredSvgIconData bit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -955,9 +1040,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf44f: WiredSvgIconData(
+  /// The `bitbucket` icon.
+  static const WiredSvgIconData bitbucket = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -967,9 +1053,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf450: WiredSvgIconData(
+  /// The `bitcoin` icon.
+  static const WiredSvgIconData bitcoin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -979,9 +1066,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf451: WiredSvgIconData(
+  /// The `bitdefender` icon.
+  static const WiredSvgIconData bitdefender = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -991,9 +1079,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf452: WiredSvgIconData(
+  /// The `bitly` icon.
+  static const WiredSvgIconData bitly = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1003,9 +1092,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf453: WiredSvgIconData(
+  /// The `blackberry` icon.
+  static const WiredSvgIconData blackberry = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1015,9 +1105,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf454: WiredSvgIconData(
+  /// The `blender` icon.
+  static const WiredSvgIconData blender = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1027,9 +1118,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf455: WiredSvgIconData(
+  /// The `blogger` icon.
+  static const WiredSvgIconData blogger = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1039,9 +1131,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf456: WiredSvgIconData(
+  /// The `blogger-b` icon.
+  static const WiredSvgIconData bloggerB = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1051,9 +1144,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf457: WiredSvgIconData(
+  /// The `bluetooth` icon.
+  static const WiredSvgIconData bluetooth = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1063,9 +1157,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf458: WiredSvgIconData(
+  /// The `bluetooth-b` icon.
+  static const WiredSvgIconData bluetoothB = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1075,9 +1170,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf459: WiredSvgIconData(
+  /// The `boeing` icon.
+  static const WiredSvgIconData boeing = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1087,9 +1183,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf45a: WiredSvgIconData(
+  /// The `boost` icon.
+  static const WiredSvgIconData boost = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1099,9 +1196,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf45b: WiredSvgIconData(
+  /// The `bootstrap` icon.
+  static const WiredSvgIconData bootstrap = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1111,9 +1209,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf45c: WiredSvgIconData(
+  /// The `bower` icon.
+  static const WiredSvgIconData bower = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1123,9 +1222,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf45d: WiredSvgIconData(
+  /// The `brand-ai` icon.
+  static const WiredSvgIconData brandAi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1135,9 +1235,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf45e: WiredSvgIconData(
+  /// The `brave` icon.
+  static const WiredSvgIconData brave = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1147,9 +1248,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf45f: WiredSvgIconData(
+  /// The `btc` icon.
+  static const WiredSvgIconData btc = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1159,9 +1261,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf460: WiredSvgIconData(
+  /// The `buddy` icon.
+  static const WiredSvgIconData buddy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1171,9 +1274,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf461: WiredSvgIconData(
+  /// The `buffer` icon.
+  static const WiredSvgIconData buffer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1183,9 +1287,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf462: WiredSvgIconData(
+  /// The `buy-me-a-coffee` icon.
+  static const WiredSvgIconData buyMeACoffee = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1195,9 +1300,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf463: WiredSvgIconData(
+  /// The `buysellads` icon.
+  static const WiredSvgIconData buysellads = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1207,9 +1313,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf464: WiredSvgIconData(
+  /// The `buzzfeed` icon.
+  static const WiredSvgIconData buzzfeed = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1219,9 +1326,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf465: WiredSvgIconData(
+  /// The `c` icon.
+  static const WiredSvgIconData c = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1231,9 +1339,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf466: WiredSvgIconData(
+  /// The `cakephp` icon.
+  static const WiredSvgIconData cakephp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1243,9 +1352,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf467: WiredSvgIconData(
+  /// The `campaign-monitor` icon.
+  static const WiredSvgIconData campaignMonitor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1255,9 +1365,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf468: WiredSvgIconData(
+  /// The `canva` icon.
+  static const WiredSvgIconData canva = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1267,9 +1378,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf469: WiredSvgIconData(
+  /// The `cashapp` icon.
+  static const WiredSvgIconData cashapp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1279,9 +1391,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf46a: WiredSvgIconData(
+  /// The `cassandra` icon.
+  static const WiredSvgIconData cassandra = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1291,9 +1404,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf46b: WiredSvgIconData(
+  /// The `castro` icon.
+  static const WiredSvgIconData castro = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1303,9 +1417,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf46c: WiredSvgIconData(
+  /// The `cc-amazon-pay` icon.
+  static const WiredSvgIconData ccAmazonPay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1315,9 +1430,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf46d: WiredSvgIconData(
+  /// The `cc-amex` icon.
+  static const WiredSvgIconData ccAmex = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1327,9 +1443,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf46e: WiredSvgIconData(
+  /// The `cc-apple-pay` icon.
+  static const WiredSvgIconData ccApplePay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1339,9 +1456,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf46f: WiredSvgIconData(
+  /// The `cc-diners-club` icon.
+  static const WiredSvgIconData ccDinersClub = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1351,9 +1469,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf470: WiredSvgIconData(
+  /// The `cc-discover` icon.
+  static const WiredSvgIconData ccDiscover = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1363,9 +1482,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf471: WiredSvgIconData(
+  /// The `cc-jcb` icon.
+  static const WiredSvgIconData ccJcb = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1375,9 +1495,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf472: WiredSvgIconData(
+  /// The `cc-mastercard` icon.
+  static const WiredSvgIconData ccMastercard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1387,9 +1508,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf473: WiredSvgIconData(
+  /// The `cc-paypal` icon.
+  static const WiredSvgIconData ccPaypal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1399,9 +1521,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf474: WiredSvgIconData(
+  /// The `cc-stripe` icon.
+  static const WiredSvgIconData ccStripe = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1411,9 +1534,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf475: WiredSvgIconData(
+  /// The `cc-visa` icon.
+  static const WiredSvgIconData ccVisa = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1423,9 +1547,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf476: WiredSvgIconData(
+  /// The `centos` icon.
+  static const WiredSvgIconData centos = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1435,9 +1560,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf477: WiredSvgIconData(
+  /// The `cevo` icon.
+  static const WiredSvgIconData cevo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1447,9 +1573,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf478: WiredSvgIconData(
+  /// The `chase` icon.
+  static const WiredSvgIconData chase = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1459,9 +1586,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf479: WiredSvgIconData(
+  /// The `chef` icon.
+  static const WiredSvgIconData chef = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1471,9 +1599,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf47a: WiredSvgIconData(
+  /// The `chromecast` icon.
+  static const WiredSvgIconData chromecast = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1483,9 +1612,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf47b: WiredSvgIconData(
+  /// The `circle` icon.
+  static const WiredSvgIconData circle = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1495,9 +1625,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf47c: WiredSvgIconData(
+  /// The `circleci` icon.
+  static const WiredSvgIconData circleci = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1507,9 +1638,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf47d: WiredSvgIconData(
+  /// The `cirrusci` icon.
+  static const WiredSvgIconData cirrusci = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1519,9 +1651,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf47e: WiredSvgIconData(
+  /// The `cisco` icon.
+  static const WiredSvgIconData cisco = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1531,9 +1664,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf47f: WiredSvgIconData(
+  /// The `civicrm` icon.
+  static const WiredSvgIconData civicrm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1543,9 +1677,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf480: WiredSvgIconData(
+  /// The `clockify` icon.
+  static const WiredSvgIconData clockify = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1555,9 +1690,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf481: WiredSvgIconData(
+  /// The `clojure` icon.
+  static const WiredSvgIconData clojure = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1567,9 +1703,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf482: WiredSvgIconData(
+  /// The `cloudbees` icon.
+  static const WiredSvgIconData cloudbees = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1579,9 +1716,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf483: WiredSvgIconData(
+  /// The `cloudflare` icon.
+  static const WiredSvgIconData cloudflare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1591,9 +1729,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf484: WiredSvgIconData(
+  /// The `cmake` icon.
+  static const WiredSvgIconData cmake = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1603,9 +1742,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf485: WiredSvgIconData(
+  /// The `co-op` icon.
+  static const WiredSvgIconData coOp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1615,9 +1755,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf486: WiredSvgIconData(
+  /// The `codacy` icon.
+  static const WiredSvgIconData codacy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1627,9 +1768,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf487: WiredSvgIconData(
+  /// The `code-climate` icon.
+  static const WiredSvgIconData codeClimate = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1639,9 +1781,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf488: WiredSvgIconData(
+  /// The `codecademy` icon.
+  static const WiredSvgIconData codecademy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1651,9 +1794,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf489: WiredSvgIconData(
+  /// The `codecov` icon.
+  static const WiredSvgIconData codecov = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1663,9 +1807,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf48a: WiredSvgIconData(
+  /// The `codeigniter` icon.
+  static const WiredSvgIconData codeigniter = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1675,9 +1820,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf48b: WiredSvgIconData(
+  /// The `codepen` icon.
+  static const WiredSvgIconData codepen = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1687,9 +1833,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf48c: WiredSvgIconData(
+  /// The `coderwall` icon.
+  static const WiredSvgIconData coderwall = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1699,9 +1846,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf48d: WiredSvgIconData(
+  /// The `codesandbox` icon.
+  static const WiredSvgIconData codesandbox = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1711,9 +1859,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf48e: WiredSvgIconData(
+  /// The `codeship` icon.
+  static const WiredSvgIconData codeship = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1723,9 +1872,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf48f: WiredSvgIconData(
+  /// The `codewars` icon.
+  static const WiredSvgIconData codewars = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1735,9 +1885,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf490: WiredSvgIconData(
+  /// The `codio` icon.
+  static const WiredSvgIconData codio = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1747,9 +1898,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf491: WiredSvgIconData(
+  /// The `coffeescript` icon.
+  static const WiredSvgIconData coffeescript = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1759,9 +1911,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf492: WiredSvgIconData(
+  /// The `common-workflow-language` icon.
+  static const WiredSvgIconData commonWorkflowLanguage = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1771,9 +1924,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf493: WiredSvgIconData(
+  /// The `composer` icon.
+  static const WiredSvgIconData composer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1783,9 +1937,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf494: WiredSvgIconData(
+  /// The `conda-forge` icon.
+  static const WiredSvgIconData condaForge = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1795,9 +1950,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf495: WiredSvgIconData(
+  /// The `conekta` icon.
+  static const WiredSvgIconData conekta = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1807,9 +1963,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf496: WiredSvgIconData(
+  /// The `confluence` icon.
+  static const WiredSvgIconData confluence = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1819,9 +1976,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf497: WiredSvgIconData(
+  /// The `coreui` icon.
+  static const WiredSvgIconData coreui = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1836,9 +1994,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf498: WiredSvgIconData(
+  /// The `coreui-c` icon.
+  static const WiredSvgIconData coreuiC = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1853,9 +2012,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf499: WiredSvgIconData(
+  /// The `coursera` icon.
+  static const WiredSvgIconData coursera = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1865,9 +2025,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf49a: WiredSvgIconData(
+  /// The `coveralls` icon.
+  static const WiredSvgIconData coveralls = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1877,9 +2038,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf49b: WiredSvgIconData(
+  /// The `cpanel` icon.
+  static const WiredSvgIconData cpanel = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1889,9 +2051,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf49c: WiredSvgIconData(
+  /// The `cplusplus` icon.
+  static const WiredSvgIconData cplusplus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1901,9 +2064,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf49d: WiredSvgIconData(
+  /// The `creative-commons` icon.
+  static const WiredSvgIconData creativeCommons = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1913,9 +2077,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf49e: WiredSvgIconData(
+  /// The `creative-commons-by` icon.
+  static const WiredSvgIconData creativeCommonsBy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1925,9 +2090,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf49f: WiredSvgIconData(
+  /// The `creative-commons-nc` icon.
+  static const WiredSvgIconData creativeCommonsNc = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1937,9 +2103,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a0: WiredSvgIconData(
+  /// The `creative-commons-nc-eu` icon.
+  static const WiredSvgIconData creativeCommonsNcEu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1949,9 +2116,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a1: WiredSvgIconData(
+  /// The `creative-commons-nc-jp` icon.
+  static const WiredSvgIconData creativeCommonsNcJp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1961,9 +2129,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a2: WiredSvgIconData(
+  /// The `creative-commons-nd` icon.
+  static const WiredSvgIconData creativeCommonsNd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1973,9 +2142,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a3: WiredSvgIconData(
+  /// The `creative-commons-pd` icon.
+  static const WiredSvgIconData creativeCommonsPd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1985,9 +2155,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a4: WiredSvgIconData(
+  /// The `creative-commons-pd-alt` icon.
+  static const WiredSvgIconData creativeCommonsPdAlt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -1997,9 +2168,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a5: WiredSvgIconData(
+  /// The `creative-commons-remix` icon.
+  static const WiredSvgIconData creativeCommonsRemix = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2009,9 +2181,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a6: WiredSvgIconData(
+  /// The `creative-commons-sa` icon.
+  static const WiredSvgIconData creativeCommonsSa = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2021,9 +2194,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a7: WiredSvgIconData(
+  /// The `creative-commons-sampling` icon.
+  static const WiredSvgIconData creativeCommonsSampling = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2033,9 +2207,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a8: WiredSvgIconData(
+  /// The `creative-commons-sampling-plus` icon.
+  static const WiredSvgIconData creativeCommonsSamplingPlus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2045,9 +2220,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4a9: WiredSvgIconData(
+  /// The `creative-commons-share` icon.
+  static const WiredSvgIconData creativeCommonsShare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2057,9 +2233,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4aa: WiredSvgIconData(
+  /// The `creative-commons-zero` icon.
+  static const WiredSvgIconData creativeCommonsZero = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2069,9 +2246,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ab: WiredSvgIconData(
+  /// The `crunchbase` icon.
+  static const WiredSvgIconData crunchbase = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2081,9 +2259,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ac: WiredSvgIconData(
+  /// The `crunchyroll` icon.
+  static const WiredSvgIconData crunchyroll = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2093,9 +2272,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ad: WiredSvgIconData(
+  /// The `css3` icon.
+  static const WiredSvgIconData css3 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2105,9 +2285,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ae: WiredSvgIconData(
+  /// The `css3-shiled` icon.
+  static const WiredSvgIconData css3Shiled = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2117,9 +2298,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4af: WiredSvgIconData(
+  /// The `csswizardry` icon.
+  static const WiredSvgIconData csswizardry = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2129,9 +2311,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b0: WiredSvgIconData(
+  /// The `d3-js` icon.
+  static const WiredSvgIconData d3Js = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2141,9 +2324,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b1: WiredSvgIconData(
+  /// The `dailymotion` icon.
+  static const WiredSvgIconData dailymotion = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2153,9 +2337,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b2: WiredSvgIconData(
+  /// The `dashlane` icon.
+  static const WiredSvgIconData dashlane = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2165,9 +2350,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b3: WiredSvgIconData(
+  /// The `dazn` icon.
+  static const WiredSvgIconData dazn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2177,9 +2363,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b4: WiredSvgIconData(
+  /// The `dblp` icon.
+  static const WiredSvgIconData dblp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2189,9 +2376,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b5: WiredSvgIconData(
+  /// The `debian` icon.
+  static const WiredSvgIconData debian = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2201,9 +2389,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b6: WiredSvgIconData(
+  /// The `deepin` icon.
+  static const WiredSvgIconData deepin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2213,9 +2402,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b7: WiredSvgIconData(
+  /// The `deezer` icon.
+  static const WiredSvgIconData deezer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2225,9 +2415,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b8: WiredSvgIconData(
+  /// The `delicious` icon.
+  static const WiredSvgIconData delicious = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2237,9 +2428,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4b9: WiredSvgIconData(
+  /// The `dell` icon.
+  static const WiredSvgIconData dell = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2249,9 +2441,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ba: WiredSvgIconData(
+  /// The `deno` icon.
+  static const WiredSvgIconData deno = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2261,9 +2454,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4bb: WiredSvgIconData(
+  /// The `dependabot` icon.
+  static const WiredSvgIconData dependabot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2273,9 +2467,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4bc: WiredSvgIconData(
+  /// The `designer-news` icon.
+  static const WiredSvgIconData designerNews = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2285,9 +2480,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4bd: WiredSvgIconData(
+  /// The `dev-to` icon.
+  static const WiredSvgIconData devTo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2297,9 +2493,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4be: WiredSvgIconData(
+  /// The `deviantart` icon.
+  static const WiredSvgIconData deviantart = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2309,9 +2506,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4bf: WiredSvgIconData(
+  /// The `devrant` icon.
+  static const WiredSvgIconData devrant = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2321,9 +2519,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c0: WiredSvgIconData(
+  /// The `diaspora` icon.
+  static const WiredSvgIconData diaspora = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2333,9 +2532,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c1: WiredSvgIconData(
+  /// The `digg` icon.
+  static const WiredSvgIconData digg = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2345,9 +2545,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c2: WiredSvgIconData(
+  /// The `digital-ocean` icon.
+  static const WiredSvgIconData digitalOcean = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2357,9 +2558,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c3: WiredSvgIconData(
+  /// The `discord` icon.
+  static const WiredSvgIconData discord = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2369,9 +2571,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c4: WiredSvgIconData(
+  /// The `discourse` icon.
+  static const WiredSvgIconData discourse = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2381,9 +2584,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c5: WiredSvgIconData(
+  /// The `discover` icon.
+  static const WiredSvgIconData discover = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2393,9 +2597,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c6: WiredSvgIconData(
+  /// The `disqus` icon.
+  static const WiredSvgIconData disqus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2405,9 +2610,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c7: WiredSvgIconData(
+  /// The `disroot` icon.
+  static const WiredSvgIconData disroot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2417,9 +2623,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c8: WiredSvgIconData(
+  /// The `django` icon.
+  static const WiredSvgIconData django = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2429,9 +2636,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4c9: WiredSvgIconData(
+  /// The `docker` icon.
+  static const WiredSvgIconData docker = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2441,9 +2649,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ca: WiredSvgIconData(
+  /// The `docusign` icon.
+  static const WiredSvgIconData docusign = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2453,9 +2662,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4cb: WiredSvgIconData(
+  /// The `dot-net` icon.
+  static const WiredSvgIconData dotNet = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2465,9 +2675,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4cc: WiredSvgIconData(
+  /// The `draugiem-lv` icon.
+  static const WiredSvgIconData draugiemLv = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2477,9 +2688,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4cd: WiredSvgIconData(
+  /// The `dribbble` icon.
+  static const WiredSvgIconData dribbble = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2489,9 +2701,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ce: WiredSvgIconData(
+  /// The `drone` icon.
+  static const WiredSvgIconData drone = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2501,9 +2714,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4cf: WiredSvgIconData(
+  /// The `dropbox` icon.
+  static const WiredSvgIconData dropbox = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2513,9 +2727,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d0: WiredSvgIconData(
+  /// The `drupal` icon.
+  static const WiredSvgIconData drupal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2525,9 +2740,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d1: WiredSvgIconData(
+  /// The `dtube` icon.
+  static const WiredSvgIconData dtube = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2537,9 +2753,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d2: WiredSvgIconData(
+  /// The `duckduckgo` icon.
+  static const WiredSvgIconData duckduckgo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2549,9 +2766,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d3: WiredSvgIconData(
+  /// The `dynatrace` icon.
+  static const WiredSvgIconData dynatrace = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2561,9 +2779,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d4: WiredSvgIconData(
+  /// The `ebay` icon.
+  static const WiredSvgIconData ebay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2573,9 +2792,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d5: WiredSvgIconData(
+  /// The `eclipseide` icon.
+  static const WiredSvgIconData eclipseide = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2585,9 +2805,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d6: WiredSvgIconData(
+  /// The `elastic` icon.
+  static const WiredSvgIconData elastic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2597,9 +2818,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d7: WiredSvgIconData(
+  /// The `elastic-cloud` icon.
+  static const WiredSvgIconData elasticCloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2609,9 +2831,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d8: WiredSvgIconData(
+  /// The `elastic-search` icon.
+  static const WiredSvgIconData elasticSearch = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2621,9 +2844,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4d9: WiredSvgIconData(
+  /// The `elastic-stack` icon.
+  static const WiredSvgIconData elasticStack = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2633,9 +2857,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4da: WiredSvgIconData(
+  /// The `electron` icon.
+  static const WiredSvgIconData electron = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2645,9 +2870,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4db: WiredSvgIconData(
+  /// The `elementary` icon.
+  static const WiredSvgIconData elementary = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2657,9 +2883,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4dc: WiredSvgIconData(
+  /// The `eleventy` icon.
+  static const WiredSvgIconData eleventy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2669,9 +2896,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4dd: WiredSvgIconData(
+  /// The `ello` icon.
+  static const WiredSvgIconData ello = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2681,9 +2909,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4de: WiredSvgIconData(
+  /// The `elsevier` icon.
+  static const WiredSvgIconData elsevier = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2693,9 +2922,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4df: WiredSvgIconData(
+  /// The `emlakjet` icon.
+  static const WiredSvgIconData emlakjet = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2705,9 +2935,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e0: WiredSvgIconData(
+  /// The `empirekred` icon.
+  static const WiredSvgIconData empirekred = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2717,9 +2948,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e1: WiredSvgIconData(
+  /// The `envato` icon.
+  static const WiredSvgIconData envato = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2729,9 +2961,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e2: WiredSvgIconData(
+  /// The `epic-games` icon.
+  static const WiredSvgIconData epicGames = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2741,9 +2974,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e3: WiredSvgIconData(
+  /// The `epson` icon.
+  static const WiredSvgIconData epson = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2753,9 +2987,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e4: WiredSvgIconData(
+  /// The `esea` icon.
+  static const WiredSvgIconData esea = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2765,9 +3000,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e5: WiredSvgIconData(
+  /// The `eslint` icon.
+  static const WiredSvgIconData eslint = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2777,9 +3013,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e6: WiredSvgIconData(
+  /// The `ethereum` icon.
+  static const WiredSvgIconData ethereum = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2789,9 +3026,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e7: WiredSvgIconData(
+  /// The `etsy` icon.
+  static const WiredSvgIconData etsy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2801,9 +3039,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e8: WiredSvgIconData(
+  /// The `event-store` icon.
+  static const WiredSvgIconData eventStore = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2813,9 +3052,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4e9: WiredSvgIconData(
+  /// The `eventbrite` icon.
+  static const WiredSvgIconData eventbrite = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2825,9 +3065,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ea: WiredSvgIconData(
+  /// The `evernote` icon.
+  static const WiredSvgIconData evernote = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2837,9 +3078,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4eb: WiredSvgIconData(
+  /// The `everplaces` icon.
+  static const WiredSvgIconData everplaces = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2849,9 +3091,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ec: WiredSvgIconData(
+  /// The `evry` icon.
+  static const WiredSvgIconData evry = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2861,9 +3104,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ed: WiredSvgIconData(
+  /// The `exercism` icon.
+  static const WiredSvgIconData exercism = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2873,9 +3117,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ee: WiredSvgIconData(
+  /// The `experts-exchange` icon.
+  static const WiredSvgIconData expertsExchange = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2885,9 +3130,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ef: WiredSvgIconData(
+  /// The `expo` icon.
+  static const WiredSvgIconData expo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2897,9 +3143,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f0: WiredSvgIconData(
+  /// The `eyeem` icon.
+  static const WiredSvgIconData eyeem = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2909,9 +3156,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f1: WiredSvgIconData(
+  /// The `f-secure` icon.
+  static const WiredSvgIconData fSecure = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2921,9 +3169,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f2: WiredSvgIconData(
+  /// The `facebook` icon.
+  static const WiredSvgIconData facebook = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2933,9 +3182,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f3: WiredSvgIconData(
+  /// The `facebook-f` icon.
+  static const WiredSvgIconData facebookF = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2945,9 +3195,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f4: WiredSvgIconData(
+  /// The `faceit` icon.
+  static const WiredSvgIconData faceit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2957,9 +3208,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f5: WiredSvgIconData(
+  /// The `fandango` icon.
+  static const WiredSvgIconData fandango = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2969,9 +3221,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f6: WiredSvgIconData(
+  /// The `favro` icon.
+  static const WiredSvgIconData favro = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2981,9 +3234,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f7: WiredSvgIconData(
+  /// The `feathub` icon.
+  static const WiredSvgIconData feathub = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -2993,9 +3247,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f8: WiredSvgIconData(
+  /// The `fedex` icon.
+  static const WiredSvgIconData fedex = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3005,9 +3260,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4f9: WiredSvgIconData(
+  /// The `fedora` icon.
+  static const WiredSvgIconData fedora = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3017,9 +3273,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4fa: WiredSvgIconData(
+  /// The `feedly` icon.
+  static const WiredSvgIconData feedly = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3029,9 +3286,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4fb: WiredSvgIconData(
+  /// The `fido-alliance` icon.
+  static const WiredSvgIconData fidoAlliance = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3041,9 +3299,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4fc: WiredSvgIconData(
+  /// The `figma` icon.
+  static const WiredSvgIconData figma = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3053,9 +3312,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4fd: WiredSvgIconData(
+  /// The `filezilla` icon.
+  static const WiredSvgIconData filezilla = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3065,9 +3325,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4fe: WiredSvgIconData(
+  /// The `firebase` icon.
+  static const WiredSvgIconData firebase = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3077,9 +3338,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf4ff: WiredSvgIconData(
+  /// The `fitbit` icon.
+  static const WiredSvgIconData fitbit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3089,9 +3351,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf500: WiredSvgIconData(
+  /// The `flask` icon.
+  static const WiredSvgIconData flask = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3101,9 +3364,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf501: WiredSvgIconData(
+  /// The `flattr` icon.
+  static const WiredSvgIconData flattr = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3113,9 +3377,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf502: WiredSvgIconData(
+  /// The `flickr` icon.
+  static const WiredSvgIconData flickr = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3125,9 +3390,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf503: WiredSvgIconData(
+  /// The `flipboard` icon.
+  static const WiredSvgIconData flipboard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3137,9 +3403,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf504: WiredSvgIconData(
+  /// The `flutter` icon.
+  static const WiredSvgIconData flutter = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3149,9 +3416,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf505: WiredSvgIconData(
+  /// The `fnac` icon.
+  static const WiredSvgIconData fnac = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3161,9 +3429,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf506: WiredSvgIconData(
+  /// The `foursquare` icon.
+  static const WiredSvgIconData foursquare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3173,9 +3442,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf507: WiredSvgIconData(
+  /// The `framer` icon.
+  static const WiredSvgIconData framer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3185,9 +3455,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf508: WiredSvgIconData(
+  /// The `freebsd` icon.
+  static const WiredSvgIconData freebsd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3197,9 +3468,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf509: WiredSvgIconData(
+  /// The `freecodecamp` icon.
+  static const WiredSvgIconData freecodecamp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3209,9 +3481,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf50a: WiredSvgIconData(
+  /// The `fur-affinity` icon.
+  static const WiredSvgIconData furAffinity = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3221,9 +3494,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf50b: WiredSvgIconData(
+  /// The `furry-network` icon.
+  static const WiredSvgIconData furryNetwork = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3233,9 +3507,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf50c: WiredSvgIconData(
+  /// The `garmin` icon.
+  static const WiredSvgIconData garmin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3245,9 +3520,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf50d: WiredSvgIconData(
+  /// The `gatsby` icon.
+  static const WiredSvgIconData gatsby = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3257,9 +3533,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf50e: WiredSvgIconData(
+  /// The `gauges` icon.
+  static const WiredSvgIconData gauges = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3269,9 +3546,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf50f: WiredSvgIconData(
+  /// The `genius` icon.
+  static const WiredSvgIconData genius = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3281,9 +3559,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf510: WiredSvgIconData(
+  /// The `gentoo` icon.
+  static const WiredSvgIconData gentoo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3293,9 +3572,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf511: WiredSvgIconData(
+  /// The `geocaching` icon.
+  static const WiredSvgIconData geocaching = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3305,9 +3585,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf512: WiredSvgIconData(
+  /// The `gerrit` icon.
+  static const WiredSvgIconData gerrit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3317,9 +3598,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf513: WiredSvgIconData(
+  /// The `gg` icon.
+  static const WiredSvgIconData gg = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3329,9 +3611,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf514: WiredSvgIconData(
+  /// The `ghost` icon.
+  static const WiredSvgIconData ghost = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3341,9 +3624,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf515: WiredSvgIconData(
+  /// The `gimp` icon.
+  static const WiredSvgIconData gimp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3353,9 +3637,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf516: WiredSvgIconData(
+  /// The `git` icon.
+  static const WiredSvgIconData git = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3365,9 +3650,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf517: WiredSvgIconData(
+  /// The `gitea` icon.
+  static const WiredSvgIconData gitea = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3377,9 +3663,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf518: WiredSvgIconData(
+  /// The `github` icon.
+  static const WiredSvgIconData github = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3389,9 +3676,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf519: WiredSvgIconData(
+  /// The `gitkraken` icon.
+  static const WiredSvgIconData gitkraken = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3401,9 +3689,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf51a: WiredSvgIconData(
+  /// The `gitlab` icon.
+  static const WiredSvgIconData gitlab = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3413,9 +3702,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf51b: WiredSvgIconData(
+  /// The `gitpod` icon.
+  static const WiredSvgIconData gitpod = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3425,9 +3715,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf51c: WiredSvgIconData(
+  /// The `gitter` icon.
+  static const WiredSvgIconData gitter = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3437,9 +3728,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf51d: WiredSvgIconData(
+  /// The `glassdoor` icon.
+  static const WiredSvgIconData glassdoor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3449,9 +3741,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf51e: WiredSvgIconData(
+  /// The `glitch` icon.
+  static const WiredSvgIconData glitch = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3461,9 +3754,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf51f: WiredSvgIconData(
+  /// The `gmail` icon.
+  static const WiredSvgIconData gmail = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3473,9 +3767,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf520: WiredSvgIconData(
+  /// The `gnu` icon.
+  static const WiredSvgIconData gnu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3485,9 +3780,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf521: WiredSvgIconData(
+  /// The `gnu-privacy-guard` icon.
+  static const WiredSvgIconData gnuPrivacyGuard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3497,9 +3793,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf522: WiredSvgIconData(
+  /// The `gnu-social` icon.
+  static const WiredSvgIconData gnuSocial = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3509,9 +3806,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf523: WiredSvgIconData(
+  /// The `go` icon.
+  static const WiredSvgIconData go = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3521,9 +3819,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf524: WiredSvgIconData(
+  /// The `godot-engine` icon.
+  static const WiredSvgIconData godotEngine = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3533,9 +3832,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf525: WiredSvgIconData(
+  /// The `gog-com` icon.
+  static const WiredSvgIconData gogCom = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3545,9 +3845,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf526: WiredSvgIconData(
+  /// The `goldenline` icon.
+  static const WiredSvgIconData goldenline = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3557,9 +3858,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf527: WiredSvgIconData(
+  /// The `goodreads` icon.
+  static const WiredSvgIconData goodreads = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3569,9 +3871,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf528: WiredSvgIconData(
+  /// The `google` icon.
+  static const WiredSvgIconData google = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3581,9 +3884,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf529: WiredSvgIconData(
+  /// The `google-ads` icon.
+  static const WiredSvgIconData googleAds = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3593,9 +3897,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf52a: WiredSvgIconData(
+  /// The `google-allo` icon.
+  static const WiredSvgIconData googleAllo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3605,9 +3910,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf52b: WiredSvgIconData(
+  /// The `google-analytics` icon.
+  static const WiredSvgIconData googleAnalytics = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3617,9 +3923,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf52c: WiredSvgIconData(
+  /// The `google-chrome` icon.
+  static const WiredSvgIconData googleChrome = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3629,9 +3936,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf52d: WiredSvgIconData(
+  /// The `google-cloud` icon.
+  static const WiredSvgIconData googleCloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3641,9 +3949,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf52e: WiredSvgIconData(
+  /// The `google-keep` icon.
+  static const WiredSvgIconData googleKeep = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3653,9 +3962,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf52f: WiredSvgIconData(
+  /// The `google-pay` icon.
+  static const WiredSvgIconData googlePay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3665,9 +3975,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf530: WiredSvgIconData(
+  /// The `google-play` icon.
+  static const WiredSvgIconData googlePlay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3677,9 +3988,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf531: WiredSvgIconData(
+  /// The `google-podcasts` icon.
+  static const WiredSvgIconData googlePodcasts = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3689,9 +4001,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf532: WiredSvgIconData(
+  /// The `googles-cholar` icon.
+  static const WiredSvgIconData googlesCholar = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3701,9 +4014,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf533: WiredSvgIconData(
+  /// The `gov-uk` icon.
+  static const WiredSvgIconData govUk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3713,9 +4027,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf534: WiredSvgIconData(
+  /// The `gradle` icon.
+  static const WiredSvgIconData gradle = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3725,9 +4040,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf535: WiredSvgIconData(
+  /// The `grafana` icon.
+  static const WiredSvgIconData grafana = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3737,9 +4053,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf536: WiredSvgIconData(
+  /// The `graphcool` icon.
+  static const WiredSvgIconData graphcool = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3749,9 +4066,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf537: WiredSvgIconData(
+  /// The `graphql` icon.
+  static const WiredSvgIconData graphql = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3761,9 +4079,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf538: WiredSvgIconData(
+  /// The `grav` icon.
+  static const WiredSvgIconData grav = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3773,9 +4092,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf539: WiredSvgIconData(
+  /// The `gravatar` icon.
+  static const WiredSvgIconData gravatar = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3785,9 +4105,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf53a: WiredSvgIconData(
+  /// The `greenkeeper` icon.
+  static const WiredSvgIconData greenkeeper = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3797,9 +4118,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf53b: WiredSvgIconData(
+  /// The `greensock` icon.
+  static const WiredSvgIconData greensock = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3809,9 +4131,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf53c: WiredSvgIconData(
+  /// The `groovy` icon.
+  static const WiredSvgIconData groovy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3821,9 +4144,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf53d: WiredSvgIconData(
+  /// The `groupon` icon.
+  static const WiredSvgIconData groupon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3833,9 +4157,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf53e: WiredSvgIconData(
+  /// The `grunt` icon.
+  static const WiredSvgIconData grunt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3845,9 +4170,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf53f: WiredSvgIconData(
+  /// The `gulp` icon.
+  static const WiredSvgIconData gulp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3857,9 +4183,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf540: WiredSvgIconData(
+  /// The `gumroad` icon.
+  static const WiredSvgIconData gumroad = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3869,9 +4196,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf541: WiredSvgIconData(
+  /// The `gumtree` icon.
+  static const WiredSvgIconData gumtree = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3881,9 +4209,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf542: WiredSvgIconData(
+  /// The `habr` icon.
+  static const WiredSvgIconData habr = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3893,9 +4222,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf543: WiredSvgIconData(
+  /// The `hackaday` icon.
+  static const WiredSvgIconData hackaday = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3905,9 +4235,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf544: WiredSvgIconData(
+  /// The `hackerearth` icon.
+  static const WiredSvgIconData hackerearth = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3917,9 +4248,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf545: WiredSvgIconData(
+  /// The `hackerone` icon.
+  static const WiredSvgIconData hackerone = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3929,9 +4261,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf546: WiredSvgIconData(
+  /// The `hackerrank` icon.
+  static const WiredSvgIconData hackerrank = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3941,9 +4274,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf547: WiredSvgIconData(
+  /// The `hackhands` icon.
+  static const WiredSvgIconData hackhands = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3953,9 +4287,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf548: WiredSvgIconData(
+  /// The `hackster` icon.
+  static const WiredSvgIconData hackster = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3965,9 +4300,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf549: WiredSvgIconData(
+  /// The `happycow` icon.
+  static const WiredSvgIconData happycow = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3977,9 +4313,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf54a: WiredSvgIconData(
+  /// The `hashnode` icon.
+  static const WiredSvgIconData hashnode = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -3989,9 +4326,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf54b: WiredSvgIconData(
+  /// The `haskell` icon.
+  static const WiredSvgIconData haskell = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4001,9 +4339,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf54c: WiredSvgIconData(
+  /// The `hatena-bookmark` icon.
+  static const WiredSvgIconData hatenaBookmark = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4013,9 +4352,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf54d: WiredSvgIconData(
+  /// The `haxe` icon.
+  static const WiredSvgIconData haxe = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4025,9 +4365,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf54e: WiredSvgIconData(
+  /// The `helm` icon.
+  static const WiredSvgIconData helm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4037,9 +4378,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf54f: WiredSvgIconData(
+  /// The `here` icon.
+  static const WiredSvgIconData here = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4049,9 +4391,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf550: WiredSvgIconData(
+  /// The `heroku` icon.
+  static const WiredSvgIconData heroku = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4061,9 +4404,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf551: WiredSvgIconData(
+  /// The `hexo` icon.
+  static const WiredSvgIconData hexo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4073,9 +4417,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf552: WiredSvgIconData(
+  /// The `highly` icon.
+  static const WiredSvgIconData highly = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4085,9 +4430,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf553: WiredSvgIconData(
+  /// The `hipchat` icon.
+  static const WiredSvgIconData hipchat = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4097,9 +4443,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf554: WiredSvgIconData(
+  /// The `hitachi` icon.
+  static const WiredSvgIconData hitachi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4109,9 +4456,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf555: WiredSvgIconData(
+  /// The `hockeyapp` icon.
+  static const WiredSvgIconData hockeyapp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4121,9 +4469,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf556: WiredSvgIconData(
+  /// The `homify` icon.
+  static const WiredSvgIconData homify = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4133,9 +4482,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf557: WiredSvgIconData(
+  /// The `hootsuite` icon.
+  static const WiredSvgIconData hootsuite = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4145,9 +4495,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf558: WiredSvgIconData(
+  /// The `hotjar` icon.
+  static const WiredSvgIconData hotjar = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4157,9 +4508,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf559: WiredSvgIconData(
+  /// The `houzz` icon.
+  static const WiredSvgIconData houzz = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4169,9 +4521,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf55a: WiredSvgIconData(
+  /// The `hp` icon.
+  static const WiredSvgIconData hp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4181,9 +4534,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf55b: WiredSvgIconData(
+  /// The `html5` icon.
+  static const WiredSvgIconData html5 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4193,9 +4547,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf55c: WiredSvgIconData(
+  /// The `html5-shield` icon.
+  static const WiredSvgIconData html5Shield = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4205,9 +4560,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf55d: WiredSvgIconData(
+  /// The `htmlacademy` icon.
+  static const WiredSvgIconData htmlacademy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4217,9 +4573,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf55e: WiredSvgIconData(
+  /// The `huawei` icon.
+  static const WiredSvgIconData huawei = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4229,9 +4586,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf55f: WiredSvgIconData(
+  /// The `hubspot` icon.
+  static const WiredSvgIconData hubspot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4241,9 +4599,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf560: WiredSvgIconData(
+  /// The `hulu` icon.
+  static const WiredSvgIconData hulu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4253,9 +4612,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf561: WiredSvgIconData(
+  /// The `humble-bundle` icon.
+  static const WiredSvgIconData humbleBundle = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4265,9 +4625,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf562: WiredSvgIconData(
+  /// The `iata` icon.
+  static const WiredSvgIconData iata = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4277,9 +4638,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf563: WiredSvgIconData(
+  /// The `ibm` icon.
+  static const WiredSvgIconData ibm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4289,9 +4651,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf564: WiredSvgIconData(
+  /// The `icloud` icon.
+  static const WiredSvgIconData icloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4301,9 +4664,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf565: WiredSvgIconData(
+  /// The `iconjar` icon.
+  static const WiredSvgIconData iconjar = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4313,9 +4677,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf566: WiredSvgIconData(
+  /// The `icq` icon.
+  static const WiredSvgIconData icq = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4325,9 +4690,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf567: WiredSvgIconData(
+  /// The `ideal` icon.
+  static const WiredSvgIconData ideal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4337,9 +4703,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf568: WiredSvgIconData(
+  /// The `ifixit` icon.
+  static const WiredSvgIconData ifixit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4349,9 +4716,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf569: WiredSvgIconData(
+  /// The `imdb` icon.
+  static const WiredSvgIconData imdb = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4361,9 +4729,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf56a: WiredSvgIconData(
+  /// The `indeed` icon.
+  static const WiredSvgIconData indeed = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4373,9 +4742,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf56b: WiredSvgIconData(
+  /// The `inkscape` icon.
+  static const WiredSvgIconData inkscape = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4385,9 +4755,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf56c: WiredSvgIconData(
+  /// The `instacart` icon.
+  static const WiredSvgIconData instacart = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4397,9 +4768,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf56d: WiredSvgIconData(
+  /// The `instagram` icon.
+  static const WiredSvgIconData instagram = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4409,9 +4781,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf56e: WiredSvgIconData(
+  /// The `instapaper` icon.
+  static const WiredSvgIconData instapaper = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4421,9 +4794,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf56f: WiredSvgIconData(
+  /// The `intel` icon.
+  static const WiredSvgIconData intel = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4433,9 +4807,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf570: WiredSvgIconData(
+  /// The `intellijidea` icon.
+  static const WiredSvgIconData intellijidea = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4445,9 +4820,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf571: WiredSvgIconData(
+  /// The `intercom` icon.
+  static const WiredSvgIconData intercom = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4457,9 +4833,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf572: WiredSvgIconData(
+  /// The `internet-explorer` icon.
+  static const WiredSvgIconData internetExplorer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4469,9 +4846,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf573: WiredSvgIconData(
+  /// The `invision` icon.
+  static const WiredSvgIconData invision = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4481,9 +4859,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf574: WiredSvgIconData(
+  /// The `ionic` icon.
+  static const WiredSvgIconData ionic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4493,9 +4872,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf575: WiredSvgIconData(
+  /// The `issuu` icon.
+  static const WiredSvgIconData issuu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4505,9 +4885,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf576: WiredSvgIconData(
+  /// The `itch-io` icon.
+  static const WiredSvgIconData itchIo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4517,9 +4898,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf577: WiredSvgIconData(
+  /// The `jabber` icon.
+  static const WiredSvgIconData jabber = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4529,9 +4911,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf578: WiredSvgIconData(
+  /// The `java` icon.
+  static const WiredSvgIconData java = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4541,9 +4924,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf579: WiredSvgIconData(
+  /// The `javascript` icon.
+  static const WiredSvgIconData javascript = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4553,9 +4937,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf57a: WiredSvgIconData(
+  /// The `jekyll` icon.
+  static const WiredSvgIconData jekyll = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4565,9 +4950,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf57b: WiredSvgIconData(
+  /// The `jenkins` icon.
+  static const WiredSvgIconData jenkins = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4577,9 +4963,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf57c: WiredSvgIconData(
+  /// The `jest` icon.
+  static const WiredSvgIconData jest = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4589,9 +4976,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf57d: WiredSvgIconData(
+  /// The `jet` icon.
+  static const WiredSvgIconData jet = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4601,9 +4989,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf57e: WiredSvgIconData(
+  /// The `jetbrains` icon.
+  static const WiredSvgIconData jetbrains = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4613,9 +5002,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf57f: WiredSvgIconData(
+  /// The `jira` icon.
+  static const WiredSvgIconData jira = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4625,9 +5015,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf580: WiredSvgIconData(
+  /// The `joomla` icon.
+  static const WiredSvgIconData joomla = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4637,9 +5028,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf581: WiredSvgIconData(
+  /// The `jquery` icon.
+  static const WiredSvgIconData jquery = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4649,9 +5041,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf582: WiredSvgIconData(
+  /// The `js` icon.
+  static const WiredSvgIconData js = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4661,9 +5054,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf583: WiredSvgIconData(
+  /// The `jsdelivr` icon.
+  static const WiredSvgIconData jsdelivr = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4673,9 +5067,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf584: WiredSvgIconData(
+  /// The `jsfiddle` icon.
+  static const WiredSvgIconData jsfiddle = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4685,9 +5080,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf585: WiredSvgIconData(
+  /// The `json` icon.
+  static const WiredSvgIconData json = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4697,9 +5093,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf586: WiredSvgIconData(
+  /// The `jupyter` icon.
+  static const WiredSvgIconData jupyter = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4709,9 +5106,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf587: WiredSvgIconData(
+  /// The `justgiving` icon.
+  static const WiredSvgIconData justgiving = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4721,9 +5119,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf588: WiredSvgIconData(
+  /// The `kaggle` icon.
+  static const WiredSvgIconData kaggle = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4733,9 +5132,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf589: WiredSvgIconData(
+  /// The `kaios` icon.
+  static const WiredSvgIconData kaios = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4745,9 +5145,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf58a: WiredSvgIconData(
+  /// The `kaspersky` icon.
+  static const WiredSvgIconData kaspersky = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4757,9 +5158,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf58b: WiredSvgIconData(
+  /// The `kentico` icon.
+  static const WiredSvgIconData kentico = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4769,9 +5171,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf58c: WiredSvgIconData(
+  /// The `keras` icon.
+  static const WiredSvgIconData keras = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4781,9 +5184,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf58d: WiredSvgIconData(
+  /// The `keybase` icon.
+  static const WiredSvgIconData keybase = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4793,9 +5197,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf58e: WiredSvgIconData(
+  /// The `keycdn` icon.
+  static const WiredSvgIconData keycdn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4805,9 +5210,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf58f: WiredSvgIconData(
+  /// The `khan-academy` icon.
+  static const WiredSvgIconData khanAcademy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4817,9 +5223,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf590: WiredSvgIconData(
+  /// The `kibana` icon.
+  static const WiredSvgIconData kibana = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4829,9 +5236,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf591: WiredSvgIconData(
+  /// The `kickstarter` icon.
+  static const WiredSvgIconData kickstarter = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4841,9 +5249,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf592: WiredSvgIconData(
+  /// The `kik` icon.
+  static const WiredSvgIconData kik = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4853,9 +5262,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf593: WiredSvgIconData(
+  /// The `kirby` icon.
+  static const WiredSvgIconData kirby = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4865,9 +5275,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf594: WiredSvgIconData(
+  /// The `klout` icon.
+  static const WiredSvgIconData klout = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4877,9 +5288,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf595: WiredSvgIconData(
+  /// The `known` icon.
+  static const WiredSvgIconData known = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4889,9 +5301,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf596: WiredSvgIconData(
+  /// The `ko-fi` icon.
+  static const WiredSvgIconData koFi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4901,9 +5314,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf597: WiredSvgIconData(
+  /// The `kodi` icon.
+  static const WiredSvgIconData kodi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4913,9 +5327,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf598: WiredSvgIconData(
+  /// The `koding` icon.
+  static const WiredSvgIconData koding = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4925,9 +5340,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf599: WiredSvgIconData(
+  /// The `kotlin` icon.
+  static const WiredSvgIconData kotlin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4937,9 +5353,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf59a: WiredSvgIconData(
+  /// The `krita` icon.
+  static const WiredSvgIconData krita = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4949,9 +5366,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf59b: WiredSvgIconData(
+  /// The `kubernetes` icon.
+  static const WiredSvgIconData kubernetes = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4961,9 +5379,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf59c: WiredSvgIconData(
+  /// The `lanyrd` icon.
+  static const WiredSvgIconData lanyrd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4973,9 +5392,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf59d: WiredSvgIconData(
+  /// The `laravel` icon.
+  static const WiredSvgIconData laravel = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4985,9 +5405,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf59e: WiredSvgIconData(
+  /// The `laravel-horizon` icon.
+  static const WiredSvgIconData laravelHorizon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -4997,9 +5418,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf59f: WiredSvgIconData(
+  /// The `laravel-nova` icon.
+  static const WiredSvgIconData laravelNova = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5009,9 +5431,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a0: WiredSvgIconData(
+  /// The `last-fm` icon.
+  static const WiredSvgIconData lastFm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5021,9 +5444,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a1: WiredSvgIconData(
+  /// The `latex` icon.
+  static const WiredSvgIconData latex = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5033,9 +5457,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a2: WiredSvgIconData(
+  /// The `launchpad` icon.
+  static const WiredSvgIconData launchpad = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5045,9 +5470,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a3: WiredSvgIconData(
+  /// The `leetcode` icon.
+  static const WiredSvgIconData leetcode = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5057,9 +5483,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a4: WiredSvgIconData(
+  /// The `lenovo` icon.
+  static const WiredSvgIconData lenovo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5069,9 +5496,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a5: WiredSvgIconData(
+  /// The `less` icon.
+  static const WiredSvgIconData less = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5081,9 +5509,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a6: WiredSvgIconData(
+  /// The `lets-encrypt` icon.
+  static const WiredSvgIconData letsEncrypt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5093,9 +5522,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a7: WiredSvgIconData(
+  /// The `letterboxd` icon.
+  static const WiredSvgIconData letterboxd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5105,9 +5535,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a8: WiredSvgIconData(
+  /// The `lgtm` icon.
+  static const WiredSvgIconData lgtm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5117,9 +5548,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5a9: WiredSvgIconData(
+  /// The `liberapay` icon.
+  static const WiredSvgIconData liberapay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5129,9 +5561,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5aa: WiredSvgIconData(
+  /// The `librarything` icon.
+  static const WiredSvgIconData librarything = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5141,9 +5574,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ab: WiredSvgIconData(
+  /// The `libreoffice` icon.
+  static const WiredSvgIconData libreoffice = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5153,9 +5587,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ac: WiredSvgIconData(
+  /// The `line` icon.
+  static const WiredSvgIconData line = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5165,9 +5600,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ad: WiredSvgIconData(
+  /// The `linkedin` icon.
+  static const WiredSvgIconData linkedin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5177,9 +5613,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ae: WiredSvgIconData(
+  /// The `linkedin-in` icon.
+  static const WiredSvgIconData linkedinIn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5189,9 +5626,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5af: WiredSvgIconData(
+  /// The `linux` icon.
+  static const WiredSvgIconData linux = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5201,9 +5639,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b0: WiredSvgIconData(
+  /// The `linux-foundation` icon.
+  static const WiredSvgIconData linuxFoundation = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5213,9 +5652,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b1: WiredSvgIconData(
+  /// The `linux-mint` icon.
+  static const WiredSvgIconData linuxMint = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5225,9 +5665,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b2: WiredSvgIconData(
+  /// The `livejournal` icon.
+  static const WiredSvgIconData livejournal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5237,9 +5678,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b3: WiredSvgIconData(
+  /// The `livestream` icon.
+  static const WiredSvgIconData livestream = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5249,9 +5691,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b4: WiredSvgIconData(
+  /// The `logstash` icon.
+  static const WiredSvgIconData logstash = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5261,9 +5704,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b5: WiredSvgIconData(
+  /// The `lua` icon.
+  static const WiredSvgIconData lua = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5273,9 +5717,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b6: WiredSvgIconData(
+  /// The `lumen` icon.
+  static const WiredSvgIconData lumen = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5285,9 +5730,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b7: WiredSvgIconData(
+  /// The `lyft` icon.
+  static const WiredSvgIconData lyft = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5297,9 +5743,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b8: WiredSvgIconData(
+  /// The `macys` icon.
+  static const WiredSvgIconData macys = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5309,9 +5756,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5b9: WiredSvgIconData(
+  /// The `magento` icon.
+  static const WiredSvgIconData magento = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5321,9 +5769,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ba: WiredSvgIconData(
+  /// The `magisk` icon.
+  static const WiredSvgIconData magisk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5333,9 +5782,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5bb: WiredSvgIconData(
+  /// The `mail-ru` icon.
+  static const WiredSvgIconData mailRu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5345,9 +5795,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5bc: WiredSvgIconData(
+  /// The `mailchimp` icon.
+  static const WiredSvgIconData mailchimp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5357,9 +5808,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5bd: WiredSvgIconData(
+  /// The `makerbot` icon.
+  static const WiredSvgIconData makerbot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5369,9 +5821,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5be: WiredSvgIconData(
+  /// The `manjaro` icon.
+  static const WiredSvgIconData manjaro = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5381,9 +5834,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5bf: WiredSvgIconData(
+  /// The `markdown` icon.
+  static const WiredSvgIconData markdown = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5393,9 +5847,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c0: WiredSvgIconData(
+  /// The `marketo` icon.
+  static const WiredSvgIconData marketo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5405,9 +5860,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c1: WiredSvgIconData(
+  /// The `mastercard` icon.
+  static const WiredSvgIconData mastercard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5417,9 +5873,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c2: WiredSvgIconData(
+  /// The `mastodon` icon.
+  static const WiredSvgIconData mastodon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5429,9 +5886,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c3: WiredSvgIconData(
+  /// The `material-design` icon.
+  static const WiredSvgIconData materialDesign = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5441,9 +5899,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c4: WiredSvgIconData(
+  /// The `mathworks` icon.
+  static const WiredSvgIconData mathworks = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5453,9 +5912,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c5: WiredSvgIconData(
+  /// The `matrix` icon.
+  static const WiredSvgIconData matrix = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5465,9 +5925,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c6: WiredSvgIconData(
+  /// The `mattermost` icon.
+  static const WiredSvgIconData mattermost = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5477,9 +5938,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c7: WiredSvgIconData(
+  /// The `matternet` icon.
+  static const WiredSvgIconData matternet = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5489,9 +5951,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c8: WiredSvgIconData(
+  /// The `maxcdn` icon.
+  static const WiredSvgIconData maxcdn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5501,9 +5964,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5c9: WiredSvgIconData(
+  /// The `mcafee` icon.
+  static const WiredSvgIconData mcafee = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5513,9 +5977,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ca: WiredSvgIconData(
+  /// The `media-temple` icon.
+  static const WiredSvgIconData mediaTemple = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5525,9 +5990,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5cb: WiredSvgIconData(
+  /// The `mediafire` icon.
+  static const WiredSvgIconData mediafire = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5537,9 +6003,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5cc: WiredSvgIconData(
+  /// The `medium` icon.
+  static const WiredSvgIconData medium = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5549,9 +6016,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5cd: WiredSvgIconData(
+  /// The `medium-m` icon.
+  static const WiredSvgIconData mediumM = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5561,9 +6029,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ce: WiredSvgIconData(
+  /// The `meetup` icon.
+  static const WiredSvgIconData meetup = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5573,9 +6042,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5cf: WiredSvgIconData(
+  /// The `mega` icon.
+  static const WiredSvgIconData mega = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5585,9 +6055,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d0: WiredSvgIconData(
+  /// The `mendeley` icon.
+  static const WiredSvgIconData mendeley = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5597,9 +6068,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d1: WiredSvgIconData(
+  /// The `messenger` icon.
+  static const WiredSvgIconData messenger = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5609,9 +6081,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d2: WiredSvgIconData(
+  /// The `meteor` icon.
+  static const WiredSvgIconData meteor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5621,9 +6094,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d3: WiredSvgIconData(
+  /// The `micro-blog` icon.
+  static const WiredSvgIconData microBlog = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5633,9 +6107,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d4: WiredSvgIconData(
+  /// The `microgenetics` icon.
+  static const WiredSvgIconData microgenetics = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5645,9 +6120,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d5: WiredSvgIconData(
+  /// The `microsoft` icon.
+  static const WiredSvgIconData microsoft = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5657,9 +6133,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d6: WiredSvgIconData(
+  /// The `microsoft-edge` icon.
+  static const WiredSvgIconData microsoftEdge = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5669,9 +6146,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d7: WiredSvgIconData(
+  /// The `minetest` icon.
+  static const WiredSvgIconData minetest = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5681,9 +6159,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d8: WiredSvgIconData(
+  /// The `minutemailer` icon.
+  static const WiredSvgIconData minutemailer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5693,9 +6172,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5d9: WiredSvgIconData(
+  /// The `mix` icon.
+  static const WiredSvgIconData mix = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5705,9 +6185,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5da: WiredSvgIconData(
+  /// The `mixcloud` icon.
+  static const WiredSvgIconData mixcloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5717,9 +6198,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5db: WiredSvgIconData(
+  /// The `mixer` icon.
+  static const WiredSvgIconData mixer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5729,9 +6211,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5dc: WiredSvgIconData(
+  /// The `mojang` icon.
+  static const WiredSvgIconData mojang = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5741,9 +6224,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5dd: WiredSvgIconData(
+  /// The `monero` icon.
+  static const WiredSvgIconData monero = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5753,9 +6237,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5de: WiredSvgIconData(
+  /// The `mongodb` icon.
+  static const WiredSvgIconData mongodb = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5765,9 +6250,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5df: WiredSvgIconData(
+  /// The `monkeytie` icon.
+  static const WiredSvgIconData monkeytie = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5777,9 +6263,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e0: WiredSvgIconData(
+  /// The `monogram` icon.
+  static const WiredSvgIconData monogram = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5789,9 +6276,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e1: WiredSvgIconData(
+  /// The `monzo` icon.
+  static const WiredSvgIconData monzo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5801,9 +6289,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e2: WiredSvgIconData(
+  /// The `moo` icon.
+  static const WiredSvgIconData moo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5813,9 +6302,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e3: WiredSvgIconData(
+  /// The `mozilla` icon.
+  static const WiredSvgIconData mozilla = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5825,9 +6315,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e4: WiredSvgIconData(
+  /// The `mozilla-firefox` icon.
+  static const WiredSvgIconData mozillaFirefox = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5837,9 +6328,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e5: WiredSvgIconData(
+  /// The `musescore` icon.
+  static const WiredSvgIconData musescore = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5849,9 +6341,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e6: WiredSvgIconData(
+  /// The `mxlinux` icon.
+  static const WiredSvgIconData mxlinux = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5861,9 +6354,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e7: WiredSvgIconData(
+  /// The `myspace` icon.
+  static const WiredSvgIconData myspace = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5873,9 +6367,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e8: WiredSvgIconData(
+  /// The `mysql` icon.
+  static const WiredSvgIconData mysql = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5885,9 +6380,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5e9: WiredSvgIconData(
+  /// The `nativescript` icon.
+  static const WiredSvgIconData nativescript = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5897,9 +6393,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ea: WiredSvgIconData(
+  /// The `nec` icon.
+  static const WiredSvgIconData nec = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5909,9 +6406,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5eb: WiredSvgIconData(
+  /// The `neo4j` icon.
+  static const WiredSvgIconData neo4j = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5921,9 +6419,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ec: WiredSvgIconData(
+  /// The `netflix` icon.
+  static const WiredSvgIconData netflix = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5933,9 +6432,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ed: WiredSvgIconData(
+  /// The `netlify` icon.
+  static const WiredSvgIconData netlify = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5945,9 +6445,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ee: WiredSvgIconData(
+  /// The `next-js` icon.
+  static const WiredSvgIconData nextJs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5957,9 +6458,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ef: WiredSvgIconData(
+  /// The `nextcloud` icon.
+  static const WiredSvgIconData nextcloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5969,9 +6471,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f0: WiredSvgIconData(
+  /// The `nextdoor` icon.
+  static const WiredSvgIconData nextdoor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5981,9 +6484,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f1: WiredSvgIconData(
+  /// The `nginx` icon.
+  static const WiredSvgIconData nginx = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -5993,9 +6497,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f2: WiredSvgIconData(
+  /// The `nim` icon.
+  static const WiredSvgIconData nim = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6005,9 +6510,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f3: WiredSvgIconData(
+  /// The `nintendo` icon.
+  static const WiredSvgIconData nintendo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6017,9 +6523,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f4: WiredSvgIconData(
+  /// The `nintendo-3ds` icon.
+  static const WiredSvgIconData nintendo3ds = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6029,9 +6536,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f5: WiredSvgIconData(
+  /// The `nintendo-gamecube` icon.
+  static const WiredSvgIconData nintendoGamecube = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6041,9 +6549,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f6: WiredSvgIconData(
+  /// The `nintendo-switch` icon.
+  static const WiredSvgIconData nintendoSwitch = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6053,9 +6562,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f7: WiredSvgIconData(
+  /// The `node-js` icon.
+  static const WiredSvgIconData nodeJs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6065,9 +6575,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f8: WiredSvgIconData(
+  /// The `node-red` icon.
+  static const WiredSvgIconData nodeRed = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6077,9 +6588,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5f9: WiredSvgIconData(
+  /// The `nodemon` icon.
+  static const WiredSvgIconData nodemon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6089,9 +6601,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5fa: WiredSvgIconData(
+  /// The `nokia` icon.
+  static const WiredSvgIconData nokia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6101,9 +6614,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5fb: WiredSvgIconData(
+  /// The `notion` icon.
+  static const WiredSvgIconData notion = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6113,9 +6627,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5fc: WiredSvgIconData(
+  /// The `npm` icon.
+  static const WiredSvgIconData npm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6125,9 +6640,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5fd: WiredSvgIconData(
+  /// The `nucleo` icon.
+  static const WiredSvgIconData nucleo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6137,9 +6653,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5fe: WiredSvgIconData(
+  /// The `nuget` icon.
+  static const WiredSvgIconData nuget = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6149,9 +6666,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf5ff: WiredSvgIconData(
+  /// The `nuxt-js` icon.
+  static const WiredSvgIconData nuxtJs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6161,9 +6679,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf600: WiredSvgIconData(
+  /// The `nvidia` icon.
+  static const WiredSvgIconData nvidia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6173,9 +6692,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf601: WiredSvgIconData(
+  /// The `ocaml` icon.
+  static const WiredSvgIconData ocaml = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6185,9 +6705,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf602: WiredSvgIconData(
+  /// The `octave` icon.
+  static const WiredSvgIconData octave = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6197,9 +6718,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf603: WiredSvgIconData(
+  /// The `octopus-deploy` icon.
+  static const WiredSvgIconData octopusDeploy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6209,9 +6731,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf604: WiredSvgIconData(
+  /// The `oculus` icon.
+  static const WiredSvgIconData oculus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6221,9 +6744,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf605: WiredSvgIconData(
+  /// The `odnoklassniki` icon.
+  static const WiredSvgIconData odnoklassniki = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6233,9 +6757,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf606: WiredSvgIconData(
+  /// The `open-access` icon.
+  static const WiredSvgIconData openAccess = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6245,9 +6770,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf607: WiredSvgIconData(
+  /// The `open-collective` icon.
+  static const WiredSvgIconData openCollective = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6257,9 +6783,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf608: WiredSvgIconData(
+  /// The `open-id` icon.
+  static const WiredSvgIconData openId = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6269,9 +6796,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf609: WiredSvgIconData(
+  /// The `open-source-initiative` icon.
+  static const WiredSvgIconData openSourceInitiative = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6281,9 +6809,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf60a: WiredSvgIconData(
+  /// The `openstreetmap` icon.
+  static const WiredSvgIconData openstreetmap = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6293,9 +6822,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf60b: WiredSvgIconData(
+  /// The `opensuse` icon.
+  static const WiredSvgIconData opensuse = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6305,9 +6835,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf60c: WiredSvgIconData(
+  /// The `openvpn` icon.
+  static const WiredSvgIconData openvpn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6317,9 +6848,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf60d: WiredSvgIconData(
+  /// The `opera` icon.
+  static const WiredSvgIconData opera = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6329,9 +6861,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf60e: WiredSvgIconData(
+  /// The `opsgenie` icon.
+  static const WiredSvgIconData opsgenie = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6341,9 +6874,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf60f: WiredSvgIconData(
+  /// The `oracle` icon.
+  static const WiredSvgIconData oracle = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6353,9 +6887,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf610: WiredSvgIconData(
+  /// The `oracle-netsuite` icon.
+  static const WiredSvgIconData oracleNetsuite = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6365,9 +6900,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf611: WiredSvgIconData(
+  /// The `orcid` icon.
+  static const WiredSvgIconData orcid = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6377,9 +6913,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf612: WiredSvgIconData(
+  /// The `origin` icon.
+  static const WiredSvgIconData origin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6389,9 +6926,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf613: WiredSvgIconData(
+  /// The `osi` icon.
+  static const WiredSvgIconData osi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6401,9 +6939,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf614: WiredSvgIconData(
+  /// The `osmc` icon.
+  static const WiredSvgIconData osmc = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6413,9 +6952,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf615: WiredSvgIconData(
+  /// The `overcast` icon.
+  static const WiredSvgIconData overcast = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6425,9 +6965,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf616: WiredSvgIconData(
+  /// The `overleaf` icon.
+  static const WiredSvgIconData overleaf = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6437,9 +6978,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf617: WiredSvgIconData(
+  /// The `ovh` icon.
+  static const WiredSvgIconData ovh = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6449,9 +6991,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf618: WiredSvgIconData(
+  /// The `pagekit` icon.
+  static const WiredSvgIconData pagekit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6461,9 +7004,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf619: WiredSvgIconData(
+  /// The `palantir` icon.
+  static const WiredSvgIconData palantir = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6473,9 +7017,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf61a: WiredSvgIconData(
+  /// The `pandora` icon.
+  static const WiredSvgIconData pandora = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6485,9 +7030,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf61b: WiredSvgIconData(
+  /// The `pantheon` icon.
+  static const WiredSvgIconData pantheon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6497,9 +7043,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf61c: WiredSvgIconData(
+  /// The `patreon` icon.
+  static const WiredSvgIconData patreon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6509,9 +7056,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf61d: WiredSvgIconData(
+  /// The `paypal` icon.
+  static const WiredSvgIconData paypal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6521,9 +7069,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf61e: WiredSvgIconData(
+  /// The `periscope` icon.
+  static const WiredSvgIconData periscope = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6533,9 +7082,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf61f: WiredSvgIconData(
+  /// The `php` icon.
+  static const WiredSvgIconData php = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6545,9 +7095,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf620: WiredSvgIconData(
+  /// The `picarto-tv` icon.
+  static const WiredSvgIconData picartoTv = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6557,9 +7108,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf621: WiredSvgIconData(
+  /// The `pinboard` icon.
+  static const WiredSvgIconData pinboard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6569,9 +7121,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf622: WiredSvgIconData(
+  /// The `pingdom` icon.
+  static const WiredSvgIconData pingdom = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6581,9 +7134,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf623: WiredSvgIconData(
+  /// The `pingup` icon.
+  static const WiredSvgIconData pingup = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6593,9 +7147,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf624: WiredSvgIconData(
+  /// The `pinterest` icon.
+  static const WiredSvgIconData pinterest = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6605,9 +7160,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf625: WiredSvgIconData(
+  /// The `pinterest-p` icon.
+  static const WiredSvgIconData pinterestP = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6617,9 +7173,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf626: WiredSvgIconData(
+  /// The `pivotaltracker` icon.
+  static const WiredSvgIconData pivotaltracker = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6629,9 +7186,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf627: WiredSvgIconData(
+  /// The `plangrid` icon.
+  static const WiredSvgIconData plangrid = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6641,9 +7199,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf628: WiredSvgIconData(
+  /// The `player-me` icon.
+  static const WiredSvgIconData playerMe = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6653,9 +7212,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf629: WiredSvgIconData(
+  /// The `playerfm` icon.
+  static const WiredSvgIconData playerfm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6665,9 +7225,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf62a: WiredSvgIconData(
+  /// The `playstation` icon.
+  static const WiredSvgIconData playstation = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6677,9 +7238,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf62b: WiredSvgIconData(
+  /// The `playstation3` icon.
+  static const WiredSvgIconData playstation3 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6689,9 +7251,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf62c: WiredSvgIconData(
+  /// The `playstation4` icon.
+  static const WiredSvgIconData playstation4 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6701,9 +7264,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf62d: WiredSvgIconData(
+  /// The `plesk` icon.
+  static const WiredSvgIconData plesk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6713,9 +7277,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf62e: WiredSvgIconData(
+  /// The `plex` icon.
+  static const WiredSvgIconData plex = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6725,9 +7290,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf62f: WiredSvgIconData(
+  /// The `pluralsight` icon.
+  static const WiredSvgIconData pluralsight = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6737,9 +7303,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf630: WiredSvgIconData(
+  /// The `plurk` icon.
+  static const WiredSvgIconData plurk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6749,9 +7316,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf631: WiredSvgIconData(
+  /// The `pocket` icon.
+  static const WiredSvgIconData pocket = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6761,9 +7329,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf632: WiredSvgIconData(
+  /// The `postgresql` icon.
+  static const WiredSvgIconData postgresql = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6773,9 +7342,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf633: WiredSvgIconData(
+  /// The `postman` icon.
+  static const WiredSvgIconData postman = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6785,9 +7355,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf634: WiredSvgIconData(
+  /// The `postwoman` icon.
+  static const WiredSvgIconData postwoman = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6797,9 +7368,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf635: WiredSvgIconData(
+  /// The `powershell` icon.
+  static const WiredSvgIconData powershell = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6809,9 +7381,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf636: WiredSvgIconData(
+  /// The `prettier` icon.
+  static const WiredSvgIconData prettier = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6821,9 +7394,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf637: WiredSvgIconData(
+  /// The `prismic` icon.
+  static const WiredSvgIconData prismic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6833,9 +7407,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf638: WiredSvgIconData(
+  /// The `probot` icon.
+  static const WiredSvgIconData probot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6845,9 +7420,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf639: WiredSvgIconData(
+  /// The `processwire` icon.
+  static const WiredSvgIconData processwire = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6857,9 +7433,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf63a: WiredSvgIconData(
+  /// The `product-hunt` icon.
+  static const WiredSvgIconData productHunt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6869,9 +7446,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf63b: WiredSvgIconData(
+  /// The `proto-io` icon.
+  static const WiredSvgIconData protoIo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6881,9 +7459,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf63c: WiredSvgIconData(
+  /// The `protonmail` icon.
+  static const WiredSvgIconData protonmail = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6893,9 +7472,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf63d: WiredSvgIconData(
+  /// The `proxmox` icon.
+  static const WiredSvgIconData proxmox = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6905,9 +7485,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf63e: WiredSvgIconData(
+  /// The `pypi` icon.
+  static const WiredSvgIconData pypi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6917,9 +7498,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf63f: WiredSvgIconData(
+  /// The `python` icon.
+  static const WiredSvgIconData python = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6929,9 +7511,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf640: WiredSvgIconData(
+  /// The `pytorch` icon.
+  static const WiredSvgIconData pytorch = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6941,9 +7524,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf641: WiredSvgIconData(
+  /// The `qgis` icon.
+  static const WiredSvgIconData qgis = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6953,9 +7537,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf642: WiredSvgIconData(
+  /// The `qiita` icon.
+  static const WiredSvgIconData qiita = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6965,9 +7550,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf643: WiredSvgIconData(
+  /// The `qq` icon.
+  static const WiredSvgIconData qq = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6977,9 +7563,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf644: WiredSvgIconData(
+  /// The `qualcomm` icon.
+  static const WiredSvgIconData qualcomm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -6989,9 +7576,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf645: WiredSvgIconData(
+  /// The `quantcast` icon.
+  static const WiredSvgIconData quantcast = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7001,9 +7589,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf646: WiredSvgIconData(
+  /// The `quantopian` icon.
+  static const WiredSvgIconData quantopian = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7013,9 +7602,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf647: WiredSvgIconData(
+  /// The `quarkus` icon.
+  static const WiredSvgIconData quarkus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7025,9 +7615,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf648: WiredSvgIconData(
+  /// The `quora` icon.
+  static const WiredSvgIconData quora = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7037,9 +7628,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf649: WiredSvgIconData(
+  /// The `qwiklabs` icon.
+  static const WiredSvgIconData qwiklabs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7049,9 +7641,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf64a: WiredSvgIconData(
+  /// The `qzone` icon.
+  static const WiredSvgIconData qzone = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7061,9 +7654,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf64b: WiredSvgIconData(
+  /// The `r` icon.
+  static const WiredSvgIconData r = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7073,9 +7667,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf64c: WiredSvgIconData(
+  /// The `radiopublic` icon.
+  static const WiredSvgIconData radiopublic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7085,9 +7680,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf64d: WiredSvgIconData(
+  /// The `rails` icon.
+  static const WiredSvgIconData rails = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7097,9 +7693,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf64e: WiredSvgIconData(
+  /// The `raspberry-pi` icon.
+  static const WiredSvgIconData raspberryPi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7109,9 +7706,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf64f: WiredSvgIconData(
+  /// The `react` icon.
+  static const WiredSvgIconData react = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7121,9 +7719,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf650: WiredSvgIconData(
+  /// The `read-the-docs` icon.
+  static const WiredSvgIconData readTheDocs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7133,9 +7732,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf651: WiredSvgIconData(
+  /// The `readme` icon.
+  static const WiredSvgIconData readme = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7145,9 +7745,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf652: WiredSvgIconData(
+  /// The `realm` icon.
+  static const WiredSvgIconData realm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7157,9 +7758,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf653: WiredSvgIconData(
+  /// The `reason` icon.
+  static const WiredSvgIconData reason = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7169,9 +7771,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf654: WiredSvgIconData(
+  /// The `redbubble` icon.
+  static const WiredSvgIconData redbubble = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7181,9 +7784,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf655: WiredSvgIconData(
+  /// The `reddit` icon.
+  static const WiredSvgIconData reddit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7193,9 +7797,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf656: WiredSvgIconData(
+  /// The `reddit-alt` icon.
+  static const WiredSvgIconData redditAlt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7205,9 +7810,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf657: WiredSvgIconData(
+  /// The `redhat` icon.
+  static const WiredSvgIconData redhat = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7217,9 +7823,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf658: WiredSvgIconData(
+  /// The `redis` icon.
+  static const WiredSvgIconData redis = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7229,9 +7836,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf659: WiredSvgIconData(
+  /// The `redux` icon.
+  static const WiredSvgIconData redux = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7241,9 +7849,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf65a: WiredSvgIconData(
+  /// The `renren` icon.
+  static const WiredSvgIconData renren = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7253,9 +7862,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf65b: WiredSvgIconData(
+  /// The `reverbnation` icon.
+  static const WiredSvgIconData reverbnation = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7265,9 +7875,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf65c: WiredSvgIconData(
+  /// The `riot` icon.
+  static const WiredSvgIconData riot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7277,9 +7888,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf65d: WiredSvgIconData(
+  /// The `ripple` icon.
+  static const WiredSvgIconData ripple = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7289,9 +7901,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf65e: WiredSvgIconData(
+  /// The `riseup` icon.
+  static const WiredSvgIconData riseup = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7301,9 +7914,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf65f: WiredSvgIconData(
+  /// The `rollup-js` icon.
+  static const WiredSvgIconData rollupJs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7313,9 +7927,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf660: WiredSvgIconData(
+  /// The `roots` icon.
+  static const WiredSvgIconData roots = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7325,9 +7940,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf661: WiredSvgIconData(
+  /// The `roundcube` icon.
+  static const WiredSvgIconData roundcube = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7337,9 +7953,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf662: WiredSvgIconData(
+  /// The `rss` icon.
+  static const WiredSvgIconData rss = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7349,9 +7966,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf663: WiredSvgIconData(
+  /// The `rstudio` icon.
+  static const WiredSvgIconData rstudio = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7361,9 +7979,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf664: WiredSvgIconData(
+  /// The `ruby` icon.
+  static const WiredSvgIconData ruby = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7373,9 +7992,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf665: WiredSvgIconData(
+  /// The `rubygems` icon.
+  static const WiredSvgIconData rubygems = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7385,9 +8005,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf666: WiredSvgIconData(
+  /// The `runkeeper` icon.
+  static const WiredSvgIconData runkeeper = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7397,9 +8018,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf667: WiredSvgIconData(
+  /// The `rust` icon.
+  static const WiredSvgIconData rust = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7409,9 +8031,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf668: WiredSvgIconData(
+  /// The `safari` icon.
+  static const WiredSvgIconData safari = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7421,9 +8044,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf669: WiredSvgIconData(
+  /// The `sahibinden` icon.
+  static const WiredSvgIconData sahibinden = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7433,9 +8057,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf66a: WiredSvgIconData(
+  /// The `salesforce` icon.
+  static const WiredSvgIconData salesforce = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7445,9 +8070,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf66b: WiredSvgIconData(
+  /// The `saltstack` icon.
+  static const WiredSvgIconData saltstack = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7457,9 +8083,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf66c: WiredSvgIconData(
+  /// The `samsung` icon.
+  static const WiredSvgIconData samsung = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7469,9 +8096,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf66d: WiredSvgIconData(
+  /// The `samsung-pay` icon.
+  static const WiredSvgIconData samsungPay = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7481,9 +8109,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf66e: WiredSvgIconData(
+  /// The `sap` icon.
+  static const WiredSvgIconData sap = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7493,9 +8122,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf66f: WiredSvgIconData(
+  /// The `sass` icon.
+  static const WiredSvgIconData sass = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7505,9 +8135,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf670: WiredSvgIconData(
+  /// The `sass-alt` icon.
+  static const WiredSvgIconData sassAlt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7517,9 +8148,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf671: WiredSvgIconData(
+  /// The `saucelabs` icon.
+  static const WiredSvgIconData saucelabs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7529,9 +8161,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf672: WiredSvgIconData(
+  /// The `scala` icon.
+  static const WiredSvgIconData scala = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7541,9 +8174,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf673: WiredSvgIconData(
+  /// The `scaleway` icon.
+  static const WiredSvgIconData scaleway = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7553,9 +8187,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf674: WiredSvgIconData(
+  /// The `scribd` icon.
+  static const WiredSvgIconData scribd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7565,9 +8200,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf675: WiredSvgIconData(
+  /// The `scrutinizerci` icon.
+  static const WiredSvgIconData scrutinizerci = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7577,9 +8213,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf676: WiredSvgIconData(
+  /// The `seagate` icon.
+  static const WiredSvgIconData seagate = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7589,9 +8226,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf677: WiredSvgIconData(
+  /// The `sega` icon.
+  static const WiredSvgIconData sega = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7601,9 +8239,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf678: WiredSvgIconData(
+  /// The `sellfy` icon.
+  static const WiredSvgIconData sellfy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7613,9 +8252,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf679: WiredSvgIconData(
+  /// The `semaphoreci` icon.
+  static const WiredSvgIconData semaphoreci = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7625,9 +8265,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf67a: WiredSvgIconData(
+  /// The `sensu` icon.
+  static const WiredSvgIconData sensu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7637,9 +8278,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf67b: WiredSvgIconData(
+  /// The `sentry` icon.
+  static const WiredSvgIconData sentry = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7649,9 +8291,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf67c: WiredSvgIconData(
+  /// The `server-fault` icon.
+  static const WiredSvgIconData serverFault = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7661,9 +8304,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf67d: WiredSvgIconData(
+  /// The `shazam` icon.
+  static const WiredSvgIconData shazam = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7673,9 +8317,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf67e: WiredSvgIconData(
+  /// The `shell` icon.
+  static const WiredSvgIconData shell = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7685,9 +8330,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf67f: WiredSvgIconData(
+  /// The `shopify` icon.
+  static const WiredSvgIconData shopify = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7697,9 +8343,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf680: WiredSvgIconData(
+  /// The `showpad` icon.
+  static const WiredSvgIconData showpad = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7709,9 +8356,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf681: WiredSvgIconData(
+  /// The `siemens` icon.
+  static const WiredSvgIconData siemens = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7721,9 +8369,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf682: WiredSvgIconData(
+  /// The `signal` icon.
+  static const WiredSvgIconData signal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7733,9 +8382,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf683: WiredSvgIconData(
+  /// The `sina-weibo` icon.
+  static const WiredSvgIconData sinaWeibo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7745,9 +8395,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf684: WiredSvgIconData(
+  /// The `sitepoint` icon.
+  static const WiredSvgIconData sitepoint = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7757,9 +8408,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf685: WiredSvgIconData(
+  /// The `sketch` icon.
+  static const WiredSvgIconData sketch = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7769,9 +8421,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf686: WiredSvgIconData(
+  /// The `skillshare` icon.
+  static const WiredSvgIconData skillshare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7781,9 +8434,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf687: WiredSvgIconData(
+  /// The `skyliner` icon.
+  static const WiredSvgIconData skyliner = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7793,9 +8447,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf688: WiredSvgIconData(
+  /// The `skype` icon.
+  static const WiredSvgIconData skype = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7805,9 +8460,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf689: WiredSvgIconData(
+  /// The `slack` icon.
+  static const WiredSvgIconData slack = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7817,9 +8473,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf68a: WiredSvgIconData(
+  /// The `slashdot` icon.
+  static const WiredSvgIconData slashdot = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7829,9 +8486,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf68b: WiredSvgIconData(
+  /// The `slickpic` icon.
+  static const WiredSvgIconData slickpic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7841,9 +8499,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf68c: WiredSvgIconData(
+  /// The `slides` icon.
+  static const WiredSvgIconData slides = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7853,9 +8512,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf68d: WiredSvgIconData(
+  /// The `slideshare` icon.
+  static const WiredSvgIconData slideshare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7865,9 +8525,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf68e: WiredSvgIconData(
+  /// The `smashingmagazine` icon.
+  static const WiredSvgIconData smashingmagazine = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7877,9 +8538,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf68f: WiredSvgIconData(
+  /// The `snapchat` icon.
+  static const WiredSvgIconData snapchat = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7889,9 +8551,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf690: WiredSvgIconData(
+  /// The `snapcraft` icon.
+  static const WiredSvgIconData snapcraft = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7901,9 +8564,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf691: WiredSvgIconData(
+  /// The `snyk` icon.
+  static const WiredSvgIconData snyk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7913,9 +8577,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf692: WiredSvgIconData(
+  /// The `society6` icon.
+  static const WiredSvgIconData society6 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7925,9 +8590,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf693: WiredSvgIconData(
+  /// The `socket-io` icon.
+  static const WiredSvgIconData socketIo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7937,9 +8603,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf694: WiredSvgIconData(
+  /// The `sogou` icon.
+  static const WiredSvgIconData sogou = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7949,9 +8616,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf695: WiredSvgIconData(
+  /// The `solus` icon.
+  static const WiredSvgIconData solus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7961,9 +8629,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf696: WiredSvgIconData(
+  /// The `songkick` icon.
+  static const WiredSvgIconData songkick = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7973,9 +8642,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf697: WiredSvgIconData(
+  /// The `sonos` icon.
+  static const WiredSvgIconData sonos = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7985,9 +8655,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf698: WiredSvgIconData(
+  /// The `soundcloud` icon.
+  static const WiredSvgIconData soundcloud = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -7997,9 +8668,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf699: WiredSvgIconData(
+  /// The `sourceforge` icon.
+  static const WiredSvgIconData sourceforge = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8009,9 +8681,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf69a: WiredSvgIconData(
+  /// The `sourcegraph` icon.
+  static const WiredSvgIconData sourcegraph = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8021,9 +8694,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf69b: WiredSvgIconData(
+  /// The `spacemacs` icon.
+  static const WiredSvgIconData spacemacs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8033,9 +8707,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf69c: WiredSvgIconData(
+  /// The `spacex` icon.
+  static const WiredSvgIconData spacex = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8045,9 +8720,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf69d: WiredSvgIconData(
+  /// The `sparkfun` icon.
+  static const WiredSvgIconData sparkfun = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8057,9 +8733,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf69e: WiredSvgIconData(
+  /// The `sparkpost` icon.
+  static const WiredSvgIconData sparkpost = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8069,9 +8746,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf69f: WiredSvgIconData(
+  /// The `spdx` icon.
+  static const WiredSvgIconData spdx = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8081,9 +8759,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a0: WiredSvgIconData(
+  /// The `speaker-deck` icon.
+  static const WiredSvgIconData speakerDeck = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8093,9 +8772,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a1: WiredSvgIconData(
+  /// The `spectrum` icon.
+  static const WiredSvgIconData spectrum = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8105,9 +8785,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a2: WiredSvgIconData(
+  /// The `spotify` icon.
+  static const WiredSvgIconData spotify = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8117,9 +8798,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a3: WiredSvgIconData(
+  /// The `spotlight` icon.
+  static const WiredSvgIconData spotlight = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8129,9 +8811,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a4: WiredSvgIconData(
+  /// The `spreaker` icon.
+  static const WiredSvgIconData spreaker = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8141,9 +8824,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a5: WiredSvgIconData(
+  /// The `spring` icon.
+  static const WiredSvgIconData spring = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8153,9 +8837,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a6: WiredSvgIconData(
+  /// The `sprint` icon.
+  static const WiredSvgIconData sprint = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8165,9 +8850,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a7: WiredSvgIconData(
+  /// The `squarespace` icon.
+  static const WiredSvgIconData squarespace = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8177,9 +8863,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a8: WiredSvgIconData(
+  /// The `stack-overflow` icon.
+  static const WiredSvgIconData stackOverflow = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8189,9 +8876,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6a9: WiredSvgIconData(
+  /// The `stackbit` icon.
+  static const WiredSvgIconData stackbit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8201,9 +8889,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6aa: WiredSvgIconData(
+  /// The `stackexchange` icon.
+  static const WiredSvgIconData stackexchange = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8213,9 +8902,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ab: WiredSvgIconData(
+  /// The `stackoverflow` icon.
+  static const WiredSvgIconData stackoverflow = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8225,9 +8915,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ac: WiredSvgIconData(
+  /// The `stackpath` icon.
+  static const WiredSvgIconData stackpath = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8237,9 +8928,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ad: WiredSvgIconData(
+  /// The `stackshare` icon.
+  static const WiredSvgIconData stackshare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8249,9 +8941,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ae: WiredSvgIconData(
+  /// The `stadia` icon.
+  static const WiredSvgIconData stadia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8261,9 +8954,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6af: WiredSvgIconData(
+  /// The `statamic` icon.
+  static const WiredSvgIconData statamic = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8273,9 +8967,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b0: WiredSvgIconData(
+  /// The `staticman` icon.
+  static const WiredSvgIconData staticman = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8285,9 +8980,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b1: WiredSvgIconData(
+  /// The `statuspage` icon.
+  static const WiredSvgIconData statuspage = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8297,9 +8993,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b2: WiredSvgIconData(
+  /// The `steam` icon.
+  static const WiredSvgIconData steam = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8309,9 +9006,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b3: WiredSvgIconData(
+  /// The `steem` icon.
+  static const WiredSvgIconData steem = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8321,9 +9019,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b4: WiredSvgIconData(
+  /// The `steemit` icon.
+  static const WiredSvgIconData steemit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8333,9 +9032,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b5: WiredSvgIconData(
+  /// The `stitcher` icon.
+  static const WiredSvgIconData stitcher = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8345,9 +9045,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b6: WiredSvgIconData(
+  /// The `storify` icon.
+  static const WiredSvgIconData storify = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8357,9 +9058,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b7: WiredSvgIconData(
+  /// The `storybook` icon.
+  static const WiredSvgIconData storybook = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8369,9 +9071,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b8: WiredSvgIconData(
+  /// The `strapi` icon.
+  static const WiredSvgIconData strapi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8381,9 +9084,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6b9: WiredSvgIconData(
+  /// The `strava` icon.
+  static const WiredSvgIconData strava = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8393,9 +9097,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ba: WiredSvgIconData(
+  /// The `stripe` icon.
+  static const WiredSvgIconData stripe = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8405,9 +9110,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6bb: WiredSvgIconData(
+  /// The `stripe-s` icon.
+  static const WiredSvgIconData stripeS = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8417,9 +9123,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6bc: WiredSvgIconData(
+  /// The `stubhub` icon.
+  static const WiredSvgIconData stubhub = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8429,9 +9136,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6bd: WiredSvgIconData(
+  /// The `stumbleupon` icon.
+  static const WiredSvgIconData stumbleupon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8441,9 +9149,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6be: WiredSvgIconData(
+  /// The `styleshare` icon.
+  static const WiredSvgIconData styleshare = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8453,9 +9162,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6bf: WiredSvgIconData(
+  /// The `stylus` icon.
+  static const WiredSvgIconData stylus = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8465,9 +9175,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c0: WiredSvgIconData(
+  /// The `sublime-text` icon.
+  static const WiredSvgIconData sublimeText = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8477,9 +9188,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c1: WiredSvgIconData(
+  /// The `subversion` icon.
+  static const WiredSvgIconData subversion = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8489,9 +9201,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c2: WiredSvgIconData(
+  /// The `superuser` icon.
+  static const WiredSvgIconData superuser = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8501,9 +9214,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c3: WiredSvgIconData(
+  /// The `svelte` icon.
+  static const WiredSvgIconData svelte = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8513,9 +9227,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c4: WiredSvgIconData(
+  /// The `svg` icon.
+  static const WiredSvgIconData svg = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8525,9 +9240,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c5: WiredSvgIconData(
+  /// The `swagger` icon.
+  static const WiredSvgIconData swagger = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8537,9 +9253,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c6: WiredSvgIconData(
+  /// The `swarm` icon.
+  static const WiredSvgIconData swarm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8549,9 +9266,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c7: WiredSvgIconData(
+  /// The `swift` icon.
+  static const WiredSvgIconData swift = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8561,9 +9279,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c8: WiredSvgIconData(
+  /// The `symantec` icon.
+  static const WiredSvgIconData symantec = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8573,9 +9292,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6c9: WiredSvgIconData(
+  /// The `symfony` icon.
+  static const WiredSvgIconData symfony = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8585,9 +9305,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ca: WiredSvgIconData(
+  /// The `synology` icon.
+  static const WiredSvgIconData synology = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8597,9 +9318,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6cb: WiredSvgIconData(
+  /// The `t-mobile` icon.
+  static const WiredSvgIconData tMobile = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8609,9 +9331,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6cc: WiredSvgIconData(
+  /// The `tableau` icon.
+  static const WiredSvgIconData tableau = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8621,9 +9344,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6cd: WiredSvgIconData(
+  /// The `tails` icon.
+  static const WiredSvgIconData tails = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8633,9 +9357,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ce: WiredSvgIconData(
+  /// The `tapas` icon.
+  static const WiredSvgIconData tapas = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8645,9 +9370,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6cf: WiredSvgIconData(
+  /// The `teamviewer` icon.
+  static const WiredSvgIconData teamviewer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8657,9 +9383,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d0: WiredSvgIconData(
+  /// The `ted` icon.
+  static const WiredSvgIconData ted = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8669,9 +9396,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d1: WiredSvgIconData(
+  /// The `teespring` icon.
+  static const WiredSvgIconData teespring = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8681,9 +9409,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d2: WiredSvgIconData(
+  /// The `telegram` icon.
+  static const WiredSvgIconData telegram = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8693,9 +9422,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d3: WiredSvgIconData(
+  /// The `telegram-plane` icon.
+  static const WiredSvgIconData telegramPlane = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8705,9 +9435,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d4: WiredSvgIconData(
+  /// The `tencent-qq` icon.
+  static const WiredSvgIconData tencentQq = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8717,9 +9448,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d5: WiredSvgIconData(
+  /// The `tencent-weibo` icon.
+  static const WiredSvgIconData tencentWeibo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8729,9 +9461,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d6: WiredSvgIconData(
+  /// The `tensorflow` icon.
+  static const WiredSvgIconData tensorflow = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8741,9 +9474,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d7: WiredSvgIconData(
+  /// The `terraform` icon.
+  static const WiredSvgIconData terraform = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8753,9 +9487,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d8: WiredSvgIconData(
+  /// The `tesla` icon.
+  static const WiredSvgIconData tesla = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8765,9 +9500,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6d9: WiredSvgIconData(
+  /// The `the-mighty` icon.
+  static const WiredSvgIconData theMighty = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8777,9 +9513,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6da: WiredSvgIconData(
+  /// The `the-movie-database` icon.
+  static const WiredSvgIconData theMovieDatabase = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8789,9 +9526,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6db: WiredSvgIconData(
+  /// The `tidal` icon.
+  static const WiredSvgIconData tidal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8801,9 +9539,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6dc: WiredSvgIconData(
+  /// The `tiktok` icon.
+  static const WiredSvgIconData tiktok = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8813,9 +9552,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6dd: WiredSvgIconData(
+  /// The `tinder` icon.
+  static const WiredSvgIconData tinder = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8825,9 +9565,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6de: WiredSvgIconData(
+  /// The `todoist` icon.
+  static const WiredSvgIconData todoist = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8837,9 +9578,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6df: WiredSvgIconData(
+  /// The `toggl` icon.
+  static const WiredSvgIconData toggl = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8849,9 +9591,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e0: WiredSvgIconData(
+  /// The `topcoder` icon.
+  static const WiredSvgIconData topcoder = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8861,9 +9604,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e1: WiredSvgIconData(
+  /// The `toptal` icon.
+  static const WiredSvgIconData toptal = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8873,9 +9617,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e2: WiredSvgIconData(
+  /// The `tor` icon.
+  static const WiredSvgIconData tor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8885,9 +9630,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e3: WiredSvgIconData(
+  /// The `toshiba` icon.
+  static const WiredSvgIconData toshiba = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8897,9 +9643,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e4: WiredSvgIconData(
+  /// The `trainerroad` icon.
+  static const WiredSvgIconData trainerroad = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8909,9 +9656,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e5: WiredSvgIconData(
+  /// The `trakt` icon.
+  static const WiredSvgIconData trakt = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8921,9 +9669,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e6: WiredSvgIconData(
+  /// The `travisci` icon.
+  static const WiredSvgIconData travisci = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8933,9 +9682,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e7: WiredSvgIconData(
+  /// The `treehouse` icon.
+  static const WiredSvgIconData treehouse = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8945,9 +9695,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e8: WiredSvgIconData(
+  /// The `trello` icon.
+  static const WiredSvgIconData trello = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8957,9 +9708,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6e9: WiredSvgIconData(
+  /// The `tripadvisor` icon.
+  static const WiredSvgIconData tripadvisor = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8969,9 +9721,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ea: WiredSvgIconData(
+  /// The `trulia` icon.
+  static const WiredSvgIconData trulia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8981,9 +9734,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6eb: WiredSvgIconData(
+  /// The `tumblr` icon.
+  static const WiredSvgIconData tumblr = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -8993,9 +9747,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ec: WiredSvgIconData(
+  /// The `twilio` icon.
+  static const WiredSvgIconData twilio = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9005,9 +9760,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ed: WiredSvgIconData(
+  /// The `twitch` icon.
+  static const WiredSvgIconData twitch = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9017,9 +9773,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ee: WiredSvgIconData(
+  /// The `twitter` icon.
+  static const WiredSvgIconData twitter = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9029,9 +9786,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ef: WiredSvgIconData(
+  /// The `twoo` icon.
+  static const WiredSvgIconData twoo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9041,9 +9799,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f0: WiredSvgIconData(
+  /// The `typescript` icon.
+  static const WiredSvgIconData typescript = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9053,9 +9812,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f1: WiredSvgIconData(
+  /// The `typo3` icon.
+  static const WiredSvgIconData typo3 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9065,9 +9825,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f2: WiredSvgIconData(
+  /// The `uber` icon.
+  static const WiredSvgIconData uber = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9077,9 +9838,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f3: WiredSvgIconData(
+  /// The `ubisoft` icon.
+  static const WiredSvgIconData ubisoft = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9089,9 +9851,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f4: WiredSvgIconData(
+  /// The `ublock-origin` icon.
+  static const WiredSvgIconData ublockOrigin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9101,9 +9864,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f5: WiredSvgIconData(
+  /// The `ubuntu` icon.
+  static const WiredSvgIconData ubuntu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9113,9 +9877,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f6: WiredSvgIconData(
+  /// The `udacity` icon.
+  static const WiredSvgIconData udacity = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9125,9 +9890,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f7: WiredSvgIconData(
+  /// The `udemy` icon.
+  static const WiredSvgIconData udemy = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9137,9 +9903,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f8: WiredSvgIconData(
+  /// The `uikit` icon.
+  static const WiredSvgIconData uikit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9149,9 +9916,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6f9: WiredSvgIconData(
+  /// The `umbraco` icon.
+  static const WiredSvgIconData umbraco = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9161,9 +9929,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6fa: WiredSvgIconData(
+  /// The `unity` icon.
+  static const WiredSvgIconData unity = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9173,9 +9942,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6fb: WiredSvgIconData(
+  /// The `unreal-engine` icon.
+  static const WiredSvgIconData unrealEngine = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9185,9 +9955,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6fc: WiredSvgIconData(
+  /// The `unsplash` icon.
+  static const WiredSvgIconData unsplash = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9197,9 +9968,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6fd: WiredSvgIconData(
+  /// The `untappd` icon.
+  static const WiredSvgIconData untappd = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9209,9 +9981,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6fe: WiredSvgIconData(
+  /// The `upwork` icon.
+  static const WiredSvgIconData upwork = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9221,9 +9994,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf6ff: WiredSvgIconData(
+  /// The `usb` icon.
+  static const WiredSvgIconData usb = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9233,9 +10007,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf700: WiredSvgIconData(
+  /// The `v8` icon.
+  static const WiredSvgIconData v8 = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9245,9 +10020,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf701: WiredSvgIconData(
+  /// The `vagrant` icon.
+  static const WiredSvgIconData vagrant = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9257,9 +10033,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf702: WiredSvgIconData(
+  /// The `venmo` icon.
+  static const WiredSvgIconData venmo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9269,9 +10046,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf703: WiredSvgIconData(
+  /// The `verizon` icon.
+  static const WiredSvgIconData verizon = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9281,9 +10059,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf704: WiredSvgIconData(
+  /// The `viadeo` icon.
+  static const WiredSvgIconData viadeo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9293,9 +10072,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf705: WiredSvgIconData(
+  /// The `viber` icon.
+  static const WiredSvgIconData viber = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9305,9 +10085,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf706: WiredSvgIconData(
+  /// The `vim` icon.
+  static const WiredSvgIconData vim = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9317,9 +10098,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf707: WiredSvgIconData(
+  /// The `vimeo` icon.
+  static const WiredSvgIconData vimeo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9329,9 +10111,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf708: WiredSvgIconData(
+  /// The `vimeo-v` icon.
+  static const WiredSvgIconData vimeoV = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9341,9 +10124,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf709: WiredSvgIconData(
+  /// The `vine` icon.
+  static const WiredSvgIconData vine = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9353,9 +10137,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf70a: WiredSvgIconData(
+  /// The `virb` icon.
+  static const WiredSvgIconData virb = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9365,9 +10150,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf70b: WiredSvgIconData(
+  /// The `visa` icon.
+  static const WiredSvgIconData visa = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9377,9 +10163,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf70c: WiredSvgIconData(
+  /// The `visual-studio` icon.
+  static const WiredSvgIconData visualStudio = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9389,9 +10176,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf70d: WiredSvgIconData(
+  /// The `visual-studio-code` icon.
+  static const WiredSvgIconData visualStudioCode = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9401,9 +10189,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf70e: WiredSvgIconData(
+  /// The `vk` icon.
+  static const WiredSvgIconData vk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9413,9 +10202,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf70f: WiredSvgIconData(
+  /// The `vlc` icon.
+  static const WiredSvgIconData vlc = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9425,9 +10215,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf710: WiredSvgIconData(
+  /// The `vsco` icon.
+  static const WiredSvgIconData vsco = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9437,9 +10228,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf711: WiredSvgIconData(
+  /// The `vue-js` icon.
+  static const WiredSvgIconData vueJs = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9449,9 +10241,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf712: WiredSvgIconData(
+  /// The `wattpad` icon.
+  static const WiredSvgIconData wattpad = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9461,9 +10254,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf713: WiredSvgIconData(
+  /// The `weasyl` icon.
+  static const WiredSvgIconData weasyl = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9473,9 +10267,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf714: WiredSvgIconData(
+  /// The `webcomponents-org` icon.
+  static const WiredSvgIconData webcomponentsOrg = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9485,9 +10280,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf715: WiredSvgIconData(
+  /// The `webpack` icon.
+  static const WiredSvgIconData webpack = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9497,9 +10293,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf716: WiredSvgIconData(
+  /// The `webstorm` icon.
+  static const WiredSvgIconData webstorm = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9509,9 +10306,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf717: WiredSvgIconData(
+  /// The `wechat` icon.
+  static const WiredSvgIconData wechat = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9521,9 +10319,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf718: WiredSvgIconData(
+  /// The `whatsapp` icon.
+  static const WiredSvgIconData whatsapp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9533,9 +10332,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf719: WiredSvgIconData(
+  /// The `when-i-work` icon.
+  static const WiredSvgIconData whenIWork = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9545,9 +10345,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf71a: WiredSvgIconData(
+  /// The `wii` icon.
+  static const WiredSvgIconData wii = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9557,9 +10358,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf71b: WiredSvgIconData(
+  /// The `wiiu` icon.
+  static const WiredSvgIconData wiiu = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9569,9 +10371,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf71c: WiredSvgIconData(
+  /// The `wikipedia` icon.
+  static const WiredSvgIconData wikipedia = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9581,9 +10384,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf71d: WiredSvgIconData(
+  /// The `windows` icon.
+  static const WiredSvgIconData windows = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9593,9 +10397,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf71e: WiredSvgIconData(
+  /// The `wire` icon.
+  static const WiredSvgIconData wire = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9605,9 +10410,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf71f: WiredSvgIconData(
+  /// The `wireguard` icon.
+  static const WiredSvgIconData wireguard = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9617,9 +10423,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf720: WiredSvgIconData(
+  /// The `wix` icon.
+  static const WiredSvgIconData wix = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9629,9 +10436,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf721: WiredSvgIconData(
+  /// The `wolfram` icon.
+  static const WiredSvgIconData wolfram = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9641,9 +10449,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf722: WiredSvgIconData(
+  /// The `wolfram-language` icon.
+  static const WiredSvgIconData wolframLanguage = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9653,9 +10462,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf723: WiredSvgIconData(
+  /// The `wolfram-mathematica` icon.
+  static const WiredSvgIconData wolframMathematica = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9665,9 +10475,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf724: WiredSvgIconData(
+  /// The `wordpress` icon.
+  static const WiredSvgIconData wordpress = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9677,9 +10488,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf725: WiredSvgIconData(
+  /// The `wpengine` icon.
+  static const WiredSvgIconData wpengine = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9689,9 +10501,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf726: WiredSvgIconData(
+  /// The `x-pack` icon.
+  static const WiredSvgIconData xPack = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9701,9 +10514,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf727: WiredSvgIconData(
+  /// The `xbox` icon.
+  static const WiredSvgIconData xbox = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9713,9 +10527,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf728: WiredSvgIconData(
+  /// The `xcode` icon.
+  static const WiredSvgIconData xcode = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9725,9 +10540,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf729: WiredSvgIconData(
+  /// The `xero` icon.
+  static const WiredSvgIconData xero = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9737,9 +10553,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf72a: WiredSvgIconData(
+  /// The `xiaomi` icon.
+  static const WiredSvgIconData xiaomi = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9749,9 +10566,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf72b: WiredSvgIconData(
+  /// The `xing` icon.
+  static const WiredSvgIconData xing = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9761,9 +10579,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf72c: WiredSvgIconData(
+  /// The `xrp` icon.
+  static const WiredSvgIconData xrp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9773,9 +10592,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf72d: WiredSvgIconData(
+  /// The `xsplit` icon.
+  static const WiredSvgIconData xsplit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9785,9 +10605,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf72e: WiredSvgIconData(
+  /// The `y-combinator` icon.
+  static const WiredSvgIconData yCombinator = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9797,9 +10618,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf72f: WiredSvgIconData(
+  /// The `yahoo` icon.
+  static const WiredSvgIconData yahoo = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9809,9 +10631,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf730: WiredSvgIconData(
+  /// The `yammer` icon.
+  static const WiredSvgIconData yammer = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9821,9 +10644,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf731: WiredSvgIconData(
+  /// The `yandex` icon.
+  static const WiredSvgIconData yandex = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9833,9 +10657,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf732: WiredSvgIconData(
+  /// The `yarn` icon.
+  static const WiredSvgIconData yarn = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9845,9 +10670,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf733: WiredSvgIconData(
+  /// The `yelp` icon.
+  static const WiredSvgIconData yelp = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9857,9 +10683,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf734: WiredSvgIconData(
+  /// The `youtube` icon.
+  static const WiredSvgIconData youtube = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9869,9 +10696,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf735: WiredSvgIconData(
+  /// The `zalando` icon.
+  static const WiredSvgIconData zalando = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9881,9 +10709,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf736: WiredSvgIconData(
+  /// The `zapier` icon.
+  static const WiredSvgIconData zapier = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9893,9 +10722,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf737: WiredSvgIconData(
+  /// The `zeit` icon.
+  static const WiredSvgIconData zeit = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9905,9 +10735,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf738: WiredSvgIconData(
+  /// The `zendesk` icon.
+  static const WiredSvgIconData zendesk = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9917,9 +10748,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf739: WiredSvgIconData(
+  /// The `zerply` icon.
+  static const WiredSvgIconData zerply = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9929,9 +10761,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf73a: WiredSvgIconData(
+  /// The `zillow` icon.
+  static const WiredSvgIconData zillow = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9941,9 +10774,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf73b: WiredSvgIconData(
+  /// The `zingat` icon.
+  static const WiredSvgIconData zingat = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9953,9 +10787,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf73c: WiredSvgIconData(
+  /// The `zoom` icon.
+  static const WiredSvgIconData zoom = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9965,9 +10800,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf73d: WiredSvgIconData(
+  /// The `zorin` icon.
+  static const WiredSvgIconData zorin = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9977,9 +10813,10 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
 
-  0xf73e: WiredSvgIconData(
+  /// The `zulip` icon.
+  static const WiredSvgIconData zulip = WiredSvgIconData(
     width: 32,
     height: 32,
     primitives: <WiredSvgPrimitive>[
@@ -9989,7 +10826,841 @@ const Map<int, WiredSvgIconData> kCibIcons = {
         fillColor: 'currentColor',
       ),
     ],
-  ),
+  );
+}
+
+const Map<int, WiredSvgIconData> kCibIcons = {
+  0xf400: CibIcons.$500px,
+  0xf401: CibIcons.$500px5,
+  0xf402: CibIcons.aboutMe,
+  0xf403: CibIcons.abstract,
+  0xf404: CibIcons.acm,
+  0xf405: CibIcons.addthis,
+  0xf406: CibIcons.adguard,
+  0xf407: CibIcons.adobe,
+  0xf408: CibIcons.adobeAcrobatReader,
+  0xf409: CibIcons.adobeAfterEffects,
+  0xf40a: CibIcons.adobeAudition,
+  0xf40b: CibIcons.adobeCreativeCloud,
+  0xf40c: CibIcons.adobeDreamweaver,
+  0xf40d: CibIcons.adobeIllustrator,
+  0xf40e: CibIcons.adobeIndesign,
+  0xf40f: CibIcons.adobeLightroom,
+  0xf410: CibIcons.adobeLightroomClassic,
+  0xf411: CibIcons.adobePhotoshop,
+  0xf412: CibIcons.adobePremiere,
+  0xf413: CibIcons.adobeTypekit,
+  0xf414: CibIcons.adobeXd,
+  0xf415: CibIcons.airbnb,
+  0xf416: CibIcons.algolia,
+  0xf417: CibIcons.alipay,
+  0xf418: CibIcons.allocine,
+  0xf419: CibIcons.amazon,
+  0xf41a: CibIcons.amazonAws,
+  0xf41b: CibIcons.amazonPay,
+  0xf41c: CibIcons.amd,
+  0xf41d: CibIcons.americanExpress,
+  0xf41e: CibIcons.anaconda,
+  0xf41f: CibIcons.analogue,
+  0xf420: CibIcons.android,
+  0xf421: CibIcons.androidAlt,
+  0xf422: CibIcons.angellist,
+  0xf423: CibIcons.angular,
+  0xf424: CibIcons.angularUniversal,
+  0xf425: CibIcons.ansible,
+  0xf426: CibIcons.apache,
+  0xf427: CibIcons.apacheAirflow,
+  0xf428: CibIcons.apacheFlink,
+  0xf429: CibIcons.apacheSpark,
+  0xf42a: CibIcons.appStore,
+  0xf42b: CibIcons.appStoreIos,
+  0xf42c: CibIcons.apple,
+  0xf42d: CibIcons.appleMusic,
+  0xf42e: CibIcons.applePay,
+  0xf42f: CibIcons.applePodcasts,
+  0xf430: CibIcons.appveyor,
+  0xf431: CibIcons.aral,
+  0xf432: CibIcons.archLinux,
+  0xf433: CibIcons.archiveOfOurOwn,
+  0xf434: CibIcons.arduino,
+  0xf435: CibIcons.artstation,
+  0xf436: CibIcons.arxiv,
+  0xf437: CibIcons.asana,
+  0xf438: CibIcons.atAndT,
+  0xf439: CibIcons.atlassian,
+  0xf43a: CibIcons.atom,
+  0xf43b: CibIcons.audible,
+  0xf43c: CibIcons.aurelia,
+  0xf43d: CibIcons.auth0,
+  0xf43e: CibIcons.automatic,
+  0xf43f: CibIcons.autotask,
+  0xf440: CibIcons.aventrix,
+  0xf441: CibIcons.azureArtifacts,
+  0xf442: CibIcons.azureDevops,
+  0xf443: CibIcons.azurePipelines,
+  0xf444: CibIcons.babel,
+  0xf445: CibIcons.baidu,
+  0xf446: CibIcons.bamboo,
+  0xf447: CibIcons.bancontact,
+  0xf448: CibIcons.bandcamp,
+  0xf449: CibIcons.basecamp,
+  0xf44a: CibIcons.bathasu,
+  0xf44b: CibIcons.behance,
+  0xf44c: CibIcons.bigCartel,
+  0xf44d: CibIcons.bing,
+  0xf44e: CibIcons.bit,
+  0xf44f: CibIcons.bitbucket,
+  0xf450: CibIcons.bitcoin,
+  0xf451: CibIcons.bitdefender,
+  0xf452: CibIcons.bitly,
+  0xf453: CibIcons.blackberry,
+  0xf454: CibIcons.blender,
+  0xf455: CibIcons.blogger,
+  0xf456: CibIcons.bloggerB,
+  0xf457: CibIcons.bluetooth,
+  0xf458: CibIcons.bluetoothB,
+  0xf459: CibIcons.boeing,
+  0xf45a: CibIcons.boost,
+  0xf45b: CibIcons.bootstrap,
+  0xf45c: CibIcons.bower,
+  0xf45d: CibIcons.brandAi,
+  0xf45e: CibIcons.brave,
+  0xf45f: CibIcons.btc,
+  0xf460: CibIcons.buddy,
+  0xf461: CibIcons.buffer,
+  0xf462: CibIcons.buyMeACoffee,
+  0xf463: CibIcons.buysellads,
+  0xf464: CibIcons.buzzfeed,
+  0xf465: CibIcons.c,
+  0xf466: CibIcons.cakephp,
+  0xf467: CibIcons.campaignMonitor,
+  0xf468: CibIcons.canva,
+  0xf469: CibIcons.cashapp,
+  0xf46a: CibIcons.cassandra,
+  0xf46b: CibIcons.castro,
+  0xf46c: CibIcons.ccAmazonPay,
+  0xf46d: CibIcons.ccAmex,
+  0xf46e: CibIcons.ccApplePay,
+  0xf46f: CibIcons.ccDinersClub,
+  0xf470: CibIcons.ccDiscover,
+  0xf471: CibIcons.ccJcb,
+  0xf472: CibIcons.ccMastercard,
+  0xf473: CibIcons.ccPaypal,
+  0xf474: CibIcons.ccStripe,
+  0xf475: CibIcons.ccVisa,
+  0xf476: CibIcons.centos,
+  0xf477: CibIcons.cevo,
+  0xf478: CibIcons.chase,
+  0xf479: CibIcons.chef,
+  0xf47a: CibIcons.chromecast,
+  0xf47b: CibIcons.circle,
+  0xf47c: CibIcons.circleci,
+  0xf47d: CibIcons.cirrusci,
+  0xf47e: CibIcons.cisco,
+  0xf47f: CibIcons.civicrm,
+  0xf480: CibIcons.clockify,
+  0xf481: CibIcons.clojure,
+  0xf482: CibIcons.cloudbees,
+  0xf483: CibIcons.cloudflare,
+  0xf484: CibIcons.cmake,
+  0xf485: CibIcons.coOp,
+  0xf486: CibIcons.codacy,
+  0xf487: CibIcons.codeClimate,
+  0xf488: CibIcons.codecademy,
+  0xf489: CibIcons.codecov,
+  0xf48a: CibIcons.codeigniter,
+  0xf48b: CibIcons.codepen,
+  0xf48c: CibIcons.coderwall,
+  0xf48d: CibIcons.codesandbox,
+  0xf48e: CibIcons.codeship,
+  0xf48f: CibIcons.codewars,
+  0xf490: CibIcons.codio,
+  0xf491: CibIcons.coffeescript,
+  0xf492: CibIcons.commonWorkflowLanguage,
+  0xf493: CibIcons.composer,
+  0xf494: CibIcons.condaForge,
+  0xf495: CibIcons.conekta,
+  0xf496: CibIcons.confluence,
+  0xf497: CibIcons.coreui,
+  0xf498: CibIcons.coreuiC,
+  0xf499: CibIcons.coursera,
+  0xf49a: CibIcons.coveralls,
+  0xf49b: CibIcons.cpanel,
+  0xf49c: CibIcons.cplusplus,
+  0xf49d: CibIcons.creativeCommons,
+  0xf49e: CibIcons.creativeCommonsBy,
+  0xf49f: CibIcons.creativeCommonsNc,
+  0xf4a0: CibIcons.creativeCommonsNcEu,
+  0xf4a1: CibIcons.creativeCommonsNcJp,
+  0xf4a2: CibIcons.creativeCommonsNd,
+  0xf4a3: CibIcons.creativeCommonsPd,
+  0xf4a4: CibIcons.creativeCommonsPdAlt,
+  0xf4a5: CibIcons.creativeCommonsRemix,
+  0xf4a6: CibIcons.creativeCommonsSa,
+  0xf4a7: CibIcons.creativeCommonsSampling,
+  0xf4a8: CibIcons.creativeCommonsSamplingPlus,
+  0xf4a9: CibIcons.creativeCommonsShare,
+  0xf4aa: CibIcons.creativeCommonsZero,
+  0xf4ab: CibIcons.crunchbase,
+  0xf4ac: CibIcons.crunchyroll,
+  0xf4ad: CibIcons.css3,
+  0xf4ae: CibIcons.css3Shiled,
+  0xf4af: CibIcons.csswizardry,
+  0xf4b0: CibIcons.d3Js,
+  0xf4b1: CibIcons.dailymotion,
+  0xf4b2: CibIcons.dashlane,
+  0xf4b3: CibIcons.dazn,
+  0xf4b4: CibIcons.dblp,
+  0xf4b5: CibIcons.debian,
+  0xf4b6: CibIcons.deepin,
+  0xf4b7: CibIcons.deezer,
+  0xf4b8: CibIcons.delicious,
+  0xf4b9: CibIcons.dell,
+  0xf4ba: CibIcons.deno,
+  0xf4bb: CibIcons.dependabot,
+  0xf4bc: CibIcons.designerNews,
+  0xf4bd: CibIcons.devTo,
+  0xf4be: CibIcons.deviantart,
+  0xf4bf: CibIcons.devrant,
+  0xf4c0: CibIcons.diaspora,
+  0xf4c1: CibIcons.digg,
+  0xf4c2: CibIcons.digitalOcean,
+  0xf4c3: CibIcons.discord,
+  0xf4c4: CibIcons.discourse,
+  0xf4c5: CibIcons.discover,
+  0xf4c6: CibIcons.disqus,
+  0xf4c7: CibIcons.disroot,
+  0xf4c8: CibIcons.django,
+  0xf4c9: CibIcons.docker,
+  0xf4ca: CibIcons.docusign,
+  0xf4cb: CibIcons.dotNet,
+  0xf4cc: CibIcons.draugiemLv,
+  0xf4cd: CibIcons.dribbble,
+  0xf4ce: CibIcons.drone,
+  0xf4cf: CibIcons.dropbox,
+  0xf4d0: CibIcons.drupal,
+  0xf4d1: CibIcons.dtube,
+  0xf4d2: CibIcons.duckduckgo,
+  0xf4d3: CibIcons.dynatrace,
+  0xf4d4: CibIcons.ebay,
+  0xf4d5: CibIcons.eclipseide,
+  0xf4d6: CibIcons.elastic,
+  0xf4d7: CibIcons.elasticCloud,
+  0xf4d8: CibIcons.elasticSearch,
+  0xf4d9: CibIcons.elasticStack,
+  0xf4da: CibIcons.electron,
+  0xf4db: CibIcons.elementary,
+  0xf4dc: CibIcons.eleventy,
+  0xf4dd: CibIcons.ello,
+  0xf4de: CibIcons.elsevier,
+  0xf4df: CibIcons.emlakjet,
+  0xf4e0: CibIcons.empirekred,
+  0xf4e1: CibIcons.envato,
+  0xf4e2: CibIcons.epicGames,
+  0xf4e3: CibIcons.epson,
+  0xf4e4: CibIcons.esea,
+  0xf4e5: CibIcons.eslint,
+  0xf4e6: CibIcons.ethereum,
+  0xf4e7: CibIcons.etsy,
+  0xf4e8: CibIcons.eventStore,
+  0xf4e9: CibIcons.eventbrite,
+  0xf4ea: CibIcons.evernote,
+  0xf4eb: CibIcons.everplaces,
+  0xf4ec: CibIcons.evry,
+  0xf4ed: CibIcons.exercism,
+  0xf4ee: CibIcons.expertsExchange,
+  0xf4ef: CibIcons.expo,
+  0xf4f0: CibIcons.eyeem,
+  0xf4f1: CibIcons.fSecure,
+  0xf4f2: CibIcons.facebook,
+  0xf4f3: CibIcons.facebookF,
+  0xf4f4: CibIcons.faceit,
+  0xf4f5: CibIcons.fandango,
+  0xf4f6: CibIcons.favro,
+  0xf4f7: CibIcons.feathub,
+  0xf4f8: CibIcons.fedex,
+  0xf4f9: CibIcons.fedora,
+  0xf4fa: CibIcons.feedly,
+  0xf4fb: CibIcons.fidoAlliance,
+  0xf4fc: CibIcons.figma,
+  0xf4fd: CibIcons.filezilla,
+  0xf4fe: CibIcons.firebase,
+  0xf4ff: CibIcons.fitbit,
+  0xf500: CibIcons.flask,
+  0xf501: CibIcons.flattr,
+  0xf502: CibIcons.flickr,
+  0xf503: CibIcons.flipboard,
+  0xf504: CibIcons.flutter,
+  0xf505: CibIcons.fnac,
+  0xf506: CibIcons.foursquare,
+  0xf507: CibIcons.framer,
+  0xf508: CibIcons.freebsd,
+  0xf509: CibIcons.freecodecamp,
+  0xf50a: CibIcons.furAffinity,
+  0xf50b: CibIcons.furryNetwork,
+  0xf50c: CibIcons.garmin,
+  0xf50d: CibIcons.gatsby,
+  0xf50e: CibIcons.gauges,
+  0xf50f: CibIcons.genius,
+  0xf510: CibIcons.gentoo,
+  0xf511: CibIcons.geocaching,
+  0xf512: CibIcons.gerrit,
+  0xf513: CibIcons.gg,
+  0xf514: CibIcons.ghost,
+  0xf515: CibIcons.gimp,
+  0xf516: CibIcons.git,
+  0xf517: CibIcons.gitea,
+  0xf518: CibIcons.github,
+  0xf519: CibIcons.gitkraken,
+  0xf51a: CibIcons.gitlab,
+  0xf51b: CibIcons.gitpod,
+  0xf51c: CibIcons.gitter,
+  0xf51d: CibIcons.glassdoor,
+  0xf51e: CibIcons.glitch,
+  0xf51f: CibIcons.gmail,
+  0xf520: CibIcons.gnu,
+  0xf521: CibIcons.gnuPrivacyGuard,
+  0xf522: CibIcons.gnuSocial,
+  0xf523: CibIcons.go,
+  0xf524: CibIcons.godotEngine,
+  0xf525: CibIcons.gogCom,
+  0xf526: CibIcons.goldenline,
+  0xf527: CibIcons.goodreads,
+  0xf528: CibIcons.google,
+  0xf529: CibIcons.googleAds,
+  0xf52a: CibIcons.googleAllo,
+  0xf52b: CibIcons.googleAnalytics,
+  0xf52c: CibIcons.googleChrome,
+  0xf52d: CibIcons.googleCloud,
+  0xf52e: CibIcons.googleKeep,
+  0xf52f: CibIcons.googlePay,
+  0xf530: CibIcons.googlePlay,
+  0xf531: CibIcons.googlePodcasts,
+  0xf532: CibIcons.googlesCholar,
+  0xf533: CibIcons.govUk,
+  0xf534: CibIcons.gradle,
+  0xf535: CibIcons.grafana,
+  0xf536: CibIcons.graphcool,
+  0xf537: CibIcons.graphql,
+  0xf538: CibIcons.grav,
+  0xf539: CibIcons.gravatar,
+  0xf53a: CibIcons.greenkeeper,
+  0xf53b: CibIcons.greensock,
+  0xf53c: CibIcons.groovy,
+  0xf53d: CibIcons.groupon,
+  0xf53e: CibIcons.grunt,
+  0xf53f: CibIcons.gulp,
+  0xf540: CibIcons.gumroad,
+  0xf541: CibIcons.gumtree,
+  0xf542: CibIcons.habr,
+  0xf543: CibIcons.hackaday,
+  0xf544: CibIcons.hackerearth,
+  0xf545: CibIcons.hackerone,
+  0xf546: CibIcons.hackerrank,
+  0xf547: CibIcons.hackhands,
+  0xf548: CibIcons.hackster,
+  0xf549: CibIcons.happycow,
+  0xf54a: CibIcons.hashnode,
+  0xf54b: CibIcons.haskell,
+  0xf54c: CibIcons.hatenaBookmark,
+  0xf54d: CibIcons.haxe,
+  0xf54e: CibIcons.helm,
+  0xf54f: CibIcons.here,
+  0xf550: CibIcons.heroku,
+  0xf551: CibIcons.hexo,
+  0xf552: CibIcons.highly,
+  0xf553: CibIcons.hipchat,
+  0xf554: CibIcons.hitachi,
+  0xf555: CibIcons.hockeyapp,
+  0xf556: CibIcons.homify,
+  0xf557: CibIcons.hootsuite,
+  0xf558: CibIcons.hotjar,
+  0xf559: CibIcons.houzz,
+  0xf55a: CibIcons.hp,
+  0xf55b: CibIcons.html5,
+  0xf55c: CibIcons.html5Shield,
+  0xf55d: CibIcons.htmlacademy,
+  0xf55e: CibIcons.huawei,
+  0xf55f: CibIcons.hubspot,
+  0xf560: CibIcons.hulu,
+  0xf561: CibIcons.humbleBundle,
+  0xf562: CibIcons.iata,
+  0xf563: CibIcons.ibm,
+  0xf564: CibIcons.icloud,
+  0xf565: CibIcons.iconjar,
+  0xf566: CibIcons.icq,
+  0xf567: CibIcons.ideal,
+  0xf568: CibIcons.ifixit,
+  0xf569: CibIcons.imdb,
+  0xf56a: CibIcons.indeed,
+  0xf56b: CibIcons.inkscape,
+  0xf56c: CibIcons.instacart,
+  0xf56d: CibIcons.instagram,
+  0xf56e: CibIcons.instapaper,
+  0xf56f: CibIcons.intel,
+  0xf570: CibIcons.intellijidea,
+  0xf571: CibIcons.intercom,
+  0xf572: CibIcons.internetExplorer,
+  0xf573: CibIcons.invision,
+  0xf574: CibIcons.ionic,
+  0xf575: CibIcons.issuu,
+  0xf576: CibIcons.itchIo,
+  0xf577: CibIcons.jabber,
+  0xf578: CibIcons.java,
+  0xf579: CibIcons.javascript,
+  0xf57a: CibIcons.jekyll,
+  0xf57b: CibIcons.jenkins,
+  0xf57c: CibIcons.jest,
+  0xf57d: CibIcons.jet,
+  0xf57e: CibIcons.jetbrains,
+  0xf57f: CibIcons.jira,
+  0xf580: CibIcons.joomla,
+  0xf581: CibIcons.jquery,
+  0xf582: CibIcons.js,
+  0xf583: CibIcons.jsdelivr,
+  0xf584: CibIcons.jsfiddle,
+  0xf585: CibIcons.json,
+  0xf586: CibIcons.jupyter,
+  0xf587: CibIcons.justgiving,
+  0xf588: CibIcons.kaggle,
+  0xf589: CibIcons.kaios,
+  0xf58a: CibIcons.kaspersky,
+  0xf58b: CibIcons.kentico,
+  0xf58c: CibIcons.keras,
+  0xf58d: CibIcons.keybase,
+  0xf58e: CibIcons.keycdn,
+  0xf58f: CibIcons.khanAcademy,
+  0xf590: CibIcons.kibana,
+  0xf591: CibIcons.kickstarter,
+  0xf592: CibIcons.kik,
+  0xf593: CibIcons.kirby,
+  0xf594: CibIcons.klout,
+  0xf595: CibIcons.known,
+  0xf596: CibIcons.koFi,
+  0xf597: CibIcons.kodi,
+  0xf598: CibIcons.koding,
+  0xf599: CibIcons.kotlin,
+  0xf59a: CibIcons.krita,
+  0xf59b: CibIcons.kubernetes,
+  0xf59c: CibIcons.lanyrd,
+  0xf59d: CibIcons.laravel,
+  0xf59e: CibIcons.laravelHorizon,
+  0xf59f: CibIcons.laravelNova,
+  0xf5a0: CibIcons.lastFm,
+  0xf5a1: CibIcons.latex,
+  0xf5a2: CibIcons.launchpad,
+  0xf5a3: CibIcons.leetcode,
+  0xf5a4: CibIcons.lenovo,
+  0xf5a5: CibIcons.less,
+  0xf5a6: CibIcons.letsEncrypt,
+  0xf5a7: CibIcons.letterboxd,
+  0xf5a8: CibIcons.lgtm,
+  0xf5a9: CibIcons.liberapay,
+  0xf5aa: CibIcons.librarything,
+  0xf5ab: CibIcons.libreoffice,
+  0xf5ac: CibIcons.line,
+  0xf5ad: CibIcons.linkedin,
+  0xf5ae: CibIcons.linkedinIn,
+  0xf5af: CibIcons.linux,
+  0xf5b0: CibIcons.linuxFoundation,
+  0xf5b1: CibIcons.linuxMint,
+  0xf5b2: CibIcons.livejournal,
+  0xf5b3: CibIcons.livestream,
+  0xf5b4: CibIcons.logstash,
+  0xf5b5: CibIcons.lua,
+  0xf5b6: CibIcons.lumen,
+  0xf5b7: CibIcons.lyft,
+  0xf5b8: CibIcons.macys,
+  0xf5b9: CibIcons.magento,
+  0xf5ba: CibIcons.magisk,
+  0xf5bb: CibIcons.mailRu,
+  0xf5bc: CibIcons.mailchimp,
+  0xf5bd: CibIcons.makerbot,
+  0xf5be: CibIcons.manjaro,
+  0xf5bf: CibIcons.markdown,
+  0xf5c0: CibIcons.marketo,
+  0xf5c1: CibIcons.mastercard,
+  0xf5c2: CibIcons.mastodon,
+  0xf5c3: CibIcons.materialDesign,
+  0xf5c4: CibIcons.mathworks,
+  0xf5c5: CibIcons.matrix,
+  0xf5c6: CibIcons.mattermost,
+  0xf5c7: CibIcons.matternet,
+  0xf5c8: CibIcons.maxcdn,
+  0xf5c9: CibIcons.mcafee,
+  0xf5ca: CibIcons.mediaTemple,
+  0xf5cb: CibIcons.mediafire,
+  0xf5cc: CibIcons.medium,
+  0xf5cd: CibIcons.mediumM,
+  0xf5ce: CibIcons.meetup,
+  0xf5cf: CibIcons.mega,
+  0xf5d0: CibIcons.mendeley,
+  0xf5d1: CibIcons.messenger,
+  0xf5d2: CibIcons.meteor,
+  0xf5d3: CibIcons.microBlog,
+  0xf5d4: CibIcons.microgenetics,
+  0xf5d5: CibIcons.microsoft,
+  0xf5d6: CibIcons.microsoftEdge,
+  0xf5d7: CibIcons.minetest,
+  0xf5d8: CibIcons.minutemailer,
+  0xf5d9: CibIcons.mix,
+  0xf5da: CibIcons.mixcloud,
+  0xf5db: CibIcons.mixer,
+  0xf5dc: CibIcons.mojang,
+  0xf5dd: CibIcons.monero,
+  0xf5de: CibIcons.mongodb,
+  0xf5df: CibIcons.monkeytie,
+  0xf5e0: CibIcons.monogram,
+  0xf5e1: CibIcons.monzo,
+  0xf5e2: CibIcons.moo,
+  0xf5e3: CibIcons.mozilla,
+  0xf5e4: CibIcons.mozillaFirefox,
+  0xf5e5: CibIcons.musescore,
+  0xf5e6: CibIcons.mxlinux,
+  0xf5e7: CibIcons.myspace,
+  0xf5e8: CibIcons.mysql,
+  0xf5e9: CibIcons.nativescript,
+  0xf5ea: CibIcons.nec,
+  0xf5eb: CibIcons.neo4j,
+  0xf5ec: CibIcons.netflix,
+  0xf5ed: CibIcons.netlify,
+  0xf5ee: CibIcons.nextJs,
+  0xf5ef: CibIcons.nextcloud,
+  0xf5f0: CibIcons.nextdoor,
+  0xf5f1: CibIcons.nginx,
+  0xf5f2: CibIcons.nim,
+  0xf5f3: CibIcons.nintendo,
+  0xf5f4: CibIcons.nintendo3ds,
+  0xf5f5: CibIcons.nintendoGamecube,
+  0xf5f6: CibIcons.nintendoSwitch,
+  0xf5f7: CibIcons.nodeJs,
+  0xf5f8: CibIcons.nodeRed,
+  0xf5f9: CibIcons.nodemon,
+  0xf5fa: CibIcons.nokia,
+  0xf5fb: CibIcons.notion,
+  0xf5fc: CibIcons.npm,
+  0xf5fd: CibIcons.nucleo,
+  0xf5fe: CibIcons.nuget,
+  0xf5ff: CibIcons.nuxtJs,
+  0xf600: CibIcons.nvidia,
+  0xf601: CibIcons.ocaml,
+  0xf602: CibIcons.octave,
+  0xf603: CibIcons.octopusDeploy,
+  0xf604: CibIcons.oculus,
+  0xf605: CibIcons.odnoklassniki,
+  0xf606: CibIcons.openAccess,
+  0xf607: CibIcons.openCollective,
+  0xf608: CibIcons.openId,
+  0xf609: CibIcons.openSourceInitiative,
+  0xf60a: CibIcons.openstreetmap,
+  0xf60b: CibIcons.opensuse,
+  0xf60c: CibIcons.openvpn,
+  0xf60d: CibIcons.opera,
+  0xf60e: CibIcons.opsgenie,
+  0xf60f: CibIcons.oracle,
+  0xf610: CibIcons.oracleNetsuite,
+  0xf611: CibIcons.orcid,
+  0xf612: CibIcons.origin,
+  0xf613: CibIcons.osi,
+  0xf614: CibIcons.osmc,
+  0xf615: CibIcons.overcast,
+  0xf616: CibIcons.overleaf,
+  0xf617: CibIcons.ovh,
+  0xf618: CibIcons.pagekit,
+  0xf619: CibIcons.palantir,
+  0xf61a: CibIcons.pandora,
+  0xf61b: CibIcons.pantheon,
+  0xf61c: CibIcons.patreon,
+  0xf61d: CibIcons.paypal,
+  0xf61e: CibIcons.periscope,
+  0xf61f: CibIcons.php,
+  0xf620: CibIcons.picartoTv,
+  0xf621: CibIcons.pinboard,
+  0xf622: CibIcons.pingdom,
+  0xf623: CibIcons.pingup,
+  0xf624: CibIcons.pinterest,
+  0xf625: CibIcons.pinterestP,
+  0xf626: CibIcons.pivotaltracker,
+  0xf627: CibIcons.plangrid,
+  0xf628: CibIcons.playerMe,
+  0xf629: CibIcons.playerfm,
+  0xf62a: CibIcons.playstation,
+  0xf62b: CibIcons.playstation3,
+  0xf62c: CibIcons.playstation4,
+  0xf62d: CibIcons.plesk,
+  0xf62e: CibIcons.plex,
+  0xf62f: CibIcons.pluralsight,
+  0xf630: CibIcons.plurk,
+  0xf631: CibIcons.pocket,
+  0xf632: CibIcons.postgresql,
+  0xf633: CibIcons.postman,
+  0xf634: CibIcons.postwoman,
+  0xf635: CibIcons.powershell,
+  0xf636: CibIcons.prettier,
+  0xf637: CibIcons.prismic,
+  0xf638: CibIcons.probot,
+  0xf639: CibIcons.processwire,
+  0xf63a: CibIcons.productHunt,
+  0xf63b: CibIcons.protoIo,
+  0xf63c: CibIcons.protonmail,
+  0xf63d: CibIcons.proxmox,
+  0xf63e: CibIcons.pypi,
+  0xf63f: CibIcons.python,
+  0xf640: CibIcons.pytorch,
+  0xf641: CibIcons.qgis,
+  0xf642: CibIcons.qiita,
+  0xf643: CibIcons.qq,
+  0xf644: CibIcons.qualcomm,
+  0xf645: CibIcons.quantcast,
+  0xf646: CibIcons.quantopian,
+  0xf647: CibIcons.quarkus,
+  0xf648: CibIcons.quora,
+  0xf649: CibIcons.qwiklabs,
+  0xf64a: CibIcons.qzone,
+  0xf64b: CibIcons.r,
+  0xf64c: CibIcons.radiopublic,
+  0xf64d: CibIcons.rails,
+  0xf64e: CibIcons.raspberryPi,
+  0xf64f: CibIcons.react,
+  0xf650: CibIcons.readTheDocs,
+  0xf651: CibIcons.readme,
+  0xf652: CibIcons.realm,
+  0xf653: CibIcons.reason,
+  0xf654: CibIcons.redbubble,
+  0xf655: CibIcons.reddit,
+  0xf656: CibIcons.redditAlt,
+  0xf657: CibIcons.redhat,
+  0xf658: CibIcons.redis,
+  0xf659: CibIcons.redux,
+  0xf65a: CibIcons.renren,
+  0xf65b: CibIcons.reverbnation,
+  0xf65c: CibIcons.riot,
+  0xf65d: CibIcons.ripple,
+  0xf65e: CibIcons.riseup,
+  0xf65f: CibIcons.rollupJs,
+  0xf660: CibIcons.roots,
+  0xf661: CibIcons.roundcube,
+  0xf662: CibIcons.rss,
+  0xf663: CibIcons.rstudio,
+  0xf664: CibIcons.ruby,
+  0xf665: CibIcons.rubygems,
+  0xf666: CibIcons.runkeeper,
+  0xf667: CibIcons.rust,
+  0xf668: CibIcons.safari,
+  0xf669: CibIcons.sahibinden,
+  0xf66a: CibIcons.salesforce,
+  0xf66b: CibIcons.saltstack,
+  0xf66c: CibIcons.samsung,
+  0xf66d: CibIcons.samsungPay,
+  0xf66e: CibIcons.sap,
+  0xf66f: CibIcons.sass,
+  0xf670: CibIcons.sassAlt,
+  0xf671: CibIcons.saucelabs,
+  0xf672: CibIcons.scala,
+  0xf673: CibIcons.scaleway,
+  0xf674: CibIcons.scribd,
+  0xf675: CibIcons.scrutinizerci,
+  0xf676: CibIcons.seagate,
+  0xf677: CibIcons.sega,
+  0xf678: CibIcons.sellfy,
+  0xf679: CibIcons.semaphoreci,
+  0xf67a: CibIcons.sensu,
+  0xf67b: CibIcons.sentry,
+  0xf67c: CibIcons.serverFault,
+  0xf67d: CibIcons.shazam,
+  0xf67e: CibIcons.shell,
+  0xf67f: CibIcons.shopify,
+  0xf680: CibIcons.showpad,
+  0xf681: CibIcons.siemens,
+  0xf682: CibIcons.signal,
+  0xf683: CibIcons.sinaWeibo,
+  0xf684: CibIcons.sitepoint,
+  0xf685: CibIcons.sketch,
+  0xf686: CibIcons.skillshare,
+  0xf687: CibIcons.skyliner,
+  0xf688: CibIcons.skype,
+  0xf689: CibIcons.slack,
+  0xf68a: CibIcons.slashdot,
+  0xf68b: CibIcons.slickpic,
+  0xf68c: CibIcons.slides,
+  0xf68d: CibIcons.slideshare,
+  0xf68e: CibIcons.smashingmagazine,
+  0xf68f: CibIcons.snapchat,
+  0xf690: CibIcons.snapcraft,
+  0xf691: CibIcons.snyk,
+  0xf692: CibIcons.society6,
+  0xf693: CibIcons.socketIo,
+  0xf694: CibIcons.sogou,
+  0xf695: CibIcons.solus,
+  0xf696: CibIcons.songkick,
+  0xf697: CibIcons.sonos,
+  0xf698: CibIcons.soundcloud,
+  0xf699: CibIcons.sourceforge,
+  0xf69a: CibIcons.sourcegraph,
+  0xf69b: CibIcons.spacemacs,
+  0xf69c: CibIcons.spacex,
+  0xf69d: CibIcons.sparkfun,
+  0xf69e: CibIcons.sparkpost,
+  0xf69f: CibIcons.spdx,
+  0xf6a0: CibIcons.speakerDeck,
+  0xf6a1: CibIcons.spectrum,
+  0xf6a2: CibIcons.spotify,
+  0xf6a3: CibIcons.spotlight,
+  0xf6a4: CibIcons.spreaker,
+  0xf6a5: CibIcons.spring,
+  0xf6a6: CibIcons.sprint,
+  0xf6a7: CibIcons.squarespace,
+  0xf6a8: CibIcons.stackOverflow,
+  0xf6a9: CibIcons.stackbit,
+  0xf6aa: CibIcons.stackexchange,
+  0xf6ab: CibIcons.stackoverflow,
+  0xf6ac: CibIcons.stackpath,
+  0xf6ad: CibIcons.stackshare,
+  0xf6ae: CibIcons.stadia,
+  0xf6af: CibIcons.statamic,
+  0xf6b0: CibIcons.staticman,
+  0xf6b1: CibIcons.statuspage,
+  0xf6b2: CibIcons.steam,
+  0xf6b3: CibIcons.steem,
+  0xf6b4: CibIcons.steemit,
+  0xf6b5: CibIcons.stitcher,
+  0xf6b6: CibIcons.storify,
+  0xf6b7: CibIcons.storybook,
+  0xf6b8: CibIcons.strapi,
+  0xf6b9: CibIcons.strava,
+  0xf6ba: CibIcons.stripe,
+  0xf6bb: CibIcons.stripeS,
+  0xf6bc: CibIcons.stubhub,
+  0xf6bd: CibIcons.stumbleupon,
+  0xf6be: CibIcons.styleshare,
+  0xf6bf: CibIcons.stylus,
+  0xf6c0: CibIcons.sublimeText,
+  0xf6c1: CibIcons.subversion,
+  0xf6c2: CibIcons.superuser,
+  0xf6c3: CibIcons.svelte,
+  0xf6c4: CibIcons.svg,
+  0xf6c5: CibIcons.swagger,
+  0xf6c6: CibIcons.swarm,
+  0xf6c7: CibIcons.swift,
+  0xf6c8: CibIcons.symantec,
+  0xf6c9: CibIcons.symfony,
+  0xf6ca: CibIcons.synology,
+  0xf6cb: CibIcons.tMobile,
+  0xf6cc: CibIcons.tableau,
+  0xf6cd: CibIcons.tails,
+  0xf6ce: CibIcons.tapas,
+  0xf6cf: CibIcons.teamviewer,
+  0xf6d0: CibIcons.ted,
+  0xf6d1: CibIcons.teespring,
+  0xf6d2: CibIcons.telegram,
+  0xf6d3: CibIcons.telegramPlane,
+  0xf6d4: CibIcons.tencentQq,
+  0xf6d5: CibIcons.tencentWeibo,
+  0xf6d6: CibIcons.tensorflow,
+  0xf6d7: CibIcons.terraform,
+  0xf6d8: CibIcons.tesla,
+  0xf6d9: CibIcons.theMighty,
+  0xf6da: CibIcons.theMovieDatabase,
+  0xf6db: CibIcons.tidal,
+  0xf6dc: CibIcons.tiktok,
+  0xf6dd: CibIcons.tinder,
+  0xf6de: CibIcons.todoist,
+  0xf6df: CibIcons.toggl,
+  0xf6e0: CibIcons.topcoder,
+  0xf6e1: CibIcons.toptal,
+  0xf6e2: CibIcons.tor,
+  0xf6e3: CibIcons.toshiba,
+  0xf6e4: CibIcons.trainerroad,
+  0xf6e5: CibIcons.trakt,
+  0xf6e6: CibIcons.travisci,
+  0xf6e7: CibIcons.treehouse,
+  0xf6e8: CibIcons.trello,
+  0xf6e9: CibIcons.tripadvisor,
+  0xf6ea: CibIcons.trulia,
+  0xf6eb: CibIcons.tumblr,
+  0xf6ec: CibIcons.twilio,
+  0xf6ed: CibIcons.twitch,
+  0xf6ee: CibIcons.twitter,
+  0xf6ef: CibIcons.twoo,
+  0xf6f0: CibIcons.typescript,
+  0xf6f1: CibIcons.typo3,
+  0xf6f2: CibIcons.uber,
+  0xf6f3: CibIcons.ubisoft,
+  0xf6f4: CibIcons.ublockOrigin,
+  0xf6f5: CibIcons.ubuntu,
+  0xf6f6: CibIcons.udacity,
+  0xf6f7: CibIcons.udemy,
+  0xf6f8: CibIcons.uikit,
+  0xf6f9: CibIcons.umbraco,
+  0xf6fa: CibIcons.unity,
+  0xf6fb: CibIcons.unrealEngine,
+  0xf6fc: CibIcons.unsplash,
+  0xf6fd: CibIcons.untappd,
+  0xf6fe: CibIcons.upwork,
+  0xf6ff: CibIcons.usb,
+  0xf700: CibIcons.v8,
+  0xf701: CibIcons.vagrant,
+  0xf702: CibIcons.venmo,
+  0xf703: CibIcons.verizon,
+  0xf704: CibIcons.viadeo,
+  0xf705: CibIcons.viber,
+  0xf706: CibIcons.vim,
+  0xf707: CibIcons.vimeo,
+  0xf708: CibIcons.vimeoV,
+  0xf709: CibIcons.vine,
+  0xf70a: CibIcons.virb,
+  0xf70b: CibIcons.visa,
+  0xf70c: CibIcons.visualStudio,
+  0xf70d: CibIcons.visualStudioCode,
+  0xf70e: CibIcons.vk,
+  0xf70f: CibIcons.vlc,
+  0xf710: CibIcons.vsco,
+  0xf711: CibIcons.vueJs,
+  0xf712: CibIcons.wattpad,
+  0xf713: CibIcons.weasyl,
+  0xf714: CibIcons.webcomponentsOrg,
+  0xf715: CibIcons.webpack,
+  0xf716: CibIcons.webstorm,
+  0xf717: CibIcons.wechat,
+  0xf718: CibIcons.whatsapp,
+  0xf719: CibIcons.whenIWork,
+  0xf71a: CibIcons.wii,
+  0xf71b: CibIcons.wiiu,
+  0xf71c: CibIcons.wikipedia,
+  0xf71d: CibIcons.windows,
+  0xf71e: CibIcons.wire,
+  0xf71f: CibIcons.wireguard,
+  0xf720: CibIcons.wix,
+  0xf721: CibIcons.wolfram,
+  0xf722: CibIcons.wolframLanguage,
+  0xf723: CibIcons.wolframMathematica,
+  0xf724: CibIcons.wordpress,
+  0xf725: CibIcons.wpengine,
+  0xf726: CibIcons.xPack,
+  0xf727: CibIcons.xbox,
+  0xf728: CibIcons.xcode,
+  0xf729: CibIcons.xero,
+  0xf72a: CibIcons.xiaomi,
+  0xf72b: CibIcons.xing,
+  0xf72c: CibIcons.xrp,
+  0xf72d: CibIcons.xsplit,
+  0xf72e: CibIcons.yCombinator,
+  0xf72f: CibIcons.yahoo,
+  0xf730: CibIcons.yammer,
+  0xf731: CibIcons.yandex,
+  0xf732: CibIcons.yarn,
+  0xf733: CibIcons.yelp,
+  0xf734: CibIcons.youtube,
+  0xf735: CibIcons.zalando,
+  0xf736: CibIcons.zapier,
+  0xf737: CibIcons.zeit,
+  0xf738: CibIcons.zendesk,
+  0xf739: CibIcons.zerply,
+  0xf73a: CibIcons.zillow,
+  0xf73b: CibIcons.zingat,
+  0xf73c: CibIcons.zoom,
+  0xf73d: CibIcons.zorin,
+  0xf73e: CibIcons.zulip,
 };
 
 const Map<String, int> kCibIconCodePoints = {

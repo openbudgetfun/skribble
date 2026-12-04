@@ -16,6 +16,19 @@ To pull in every skribble icon set at once, use [`skribble_icons`](https://pub.d
 
 ## Usage
 
+Name the icons you draw through `SimpleIcons`. A release build keeps only the icons an app names and drops the rest of the set:
+
+```dart
+import 'package:skribble/skribble.dart';
+import 'package:skribble_icons_simple/skribble_icons_simple.dart';
+
+const icon = WiredSvgIcon(data: SimpleIcons.github, size: 32);
+```
+
+Members are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$`, and a Dart reserved word a trailing `_`.
+
+To look an icon up by a name chosen at runtime, use `lookupSimpleIconByIdentifier`. A lookup keeps every icon in the set in the build, since any name could arrive:
+
 ```dart
 import 'package:skribble/skribble.dart';
 import 'package:skribble_icons_simple/skribble_icons_simple.dart';
@@ -39,7 +52,7 @@ Every identifier is also available through the umbrella package's `lookupSkribbl
 | Codepoint band | `0xF0000-0xF0FFF`         |
 | License        | CC0-1.0                   |
 
-`kSimpleIcons` maps codepoints to `WiredSvgIconData`. `kSimpleIconCodePoints` maps identifiers to codepoints. Names include upstream aliases, so several identifiers can resolve to the same artwork.
+`SimpleIcons` names every icon as a constant. `kSimpleIcons` maps codepoints to those constants. `kSimpleIconCodePoints` maps identifiers to codepoints. Names include upstream aliases, so several identifiers can resolve to the same artwork.
 
 The band sits in the supplementary private-use plane rather than the BMP one the other sets share, because 3,460 names do not fit in the 6,400 codepoints the BMP area has left after Curated, Lucide, Boxicons, and CoreUI. Codepoints here are internal keys, not font glyphs, so the higher plane has no practical effect.
 
