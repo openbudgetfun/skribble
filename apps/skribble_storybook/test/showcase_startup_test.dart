@@ -40,7 +40,9 @@ void main() {
           expect(
             families,
             contains(
-              'packages/${font.package}/${font.familyFor(roughness)}',
+              font.package == null
+                  ? font.familyFor(roughness)
+                  : 'packages/${font.package}/${font.familyFor(roughness)}',
             ),
           );
         }
@@ -48,7 +50,7 @@ void main() {
         expect(
           families,
           contains(
-            'packages/skribble_font_recursive/${WiredFont.variableFamilyFor(roughness)}',
+            WiredFont.variableFamilyFor(roughness),
           ),
         );
       }
@@ -59,7 +61,7 @@ void main() {
         DefaultTextStyle.of(tester.element(find.text('Ink style')))
             .style
             .fontFamily,
-        'packages/skribble_font_recursive/SkribbleMonoPlayful',
+        'SkribbleMonoPlayful',
       );
       expect(tester.takeException(), isNull);
     },

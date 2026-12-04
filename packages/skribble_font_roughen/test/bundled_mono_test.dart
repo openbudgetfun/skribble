@@ -15,7 +15,7 @@ void main() {
         );
         final rough = TrueTypeFont(
           File(
-            '../skribble_font_recursive/assets/fonts/SkribbleMono$level-$style.ttf',
+            '../skribble_font_recursive/lib/fonts/SkribbleMono$level-$style.ttf',
           ).readAsBytesSync(),
         );
         expect(rough.glyphCount, original.glyphCount);

@@ -21,10 +21,7 @@ Future<void> _loadComparisonFonts() => _loadDeferred((_) => true);
 ///
 /// The release build starts with only the playful Mono's upright faces.
 Future<void> loadMonoFontsFor(WiredRoughness roughness) => _loadDeferred(
-  (family) =>
-      family ==
-      'packages/skribble_font_recursive/'
-          '${WiredFont.mono.familyFor(roughness)}',
+  (family) => family == WiredFont.mono.familyFor(roughness),
 );
 
 Future<List<Map<String, dynamic>>>? _manifest;

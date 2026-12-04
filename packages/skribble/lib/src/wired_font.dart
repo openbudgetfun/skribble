@@ -5,7 +5,10 @@ import 'wired_roughness.dart';
 /// [casual], [linear], and [mono] come from `skribble_font_recursive`. They
 /// follow the theme's [WiredRoughness] and contain upright and italic static
 /// faces at weights 300–900. [variableFamilyFor] resolves a shared font with
-/// continuous style axes.
+/// continuous style axes. That package registers no families itself: an app
+/// lists the faces it uses in its own pubspec, under their plain family
+/// names, so it bundles only those. `dart run
+/// skribble_font_recursive:pubspec_fonts` prints the entries.
 ///
 /// [noto], [notoSketch], and [notoLively] are Skribble Noto, generated from
 /// Google Noto Sans. Each is a fixed level of hand-drawn character in its own
@@ -14,7 +17,8 @@ import 'wired_roughness.dart';
 /// font kit attached to each release.
 enum WiredFont {
   /// Recursive Sans Casual, a warped handwriting that follows the roughness
-  /// level. Requires the `skribble_font_recursive` package.
+  /// level. Requires the `skribble_font_recursive` package and its faces
+  /// declared in the app's pubspec.
   casual,
 
   /// Recursive Sans Linear, with simpler shapes before roughening.
@@ -42,15 +46,21 @@ enum WiredFont {
   /// The Skribble Noto typefaces, from calmest to most playful.
   static const List<WiredFont> notoFonts = [noto, notoSketch, notoLively];
 
-  /// The package whose pubspec registers this typeface's families.
-  ///
-  /// Pass it as `TextStyle.package` when using [familyFor] directly.
-  String get package => switch (this) {
+  /// The package that ships this typeface's font files.
+  String get assetPackage => switch (this) {
     casual || linear || mono => 'skribble_font_recursive',
     noto => 'skribble_font_noto',
     notoSketch => 'skribble_font_noto_sketch',
     notoLively => 'skribble_font_noto_lively',
   };
+
+  /// The package whose pubspec registers this typeface's families, or null
+  /// when the app registers them.
+  ///
+  /// Pass it as `TextStyle.package` when using [familyFor] directly. The
+  /// Recursive typefaces return null: the app declares the faces it uses,
+  /// from [assetPackage], under their plain family names.
+  String? get package => followsRoughness ? null : assetPackage;
 
   /// Whether [familyFor] changes with the roughness level.
   bool get followsRoughness => recursiveFonts.contains(this);
@@ -86,9 +96,9 @@ enum WiredFont {
   }
 
   /// Shared variable family for [roughness], with weight 300–900, casualness,
-  /// monospace, slant, and cursive axes. Use
-  /// `package: 'skribble_font_recursive'` and explicit `FontVariation` values
-  /// in a TextStyle. Defaults are linear sans at 400.
+  /// monospace, slant, and cursive axes. Declare it in the app's pubspec
+  /// (`pubspec_fonts --variable`) and use explicit `FontVariation` values in a
+  /// TextStyle, with no `package`. Defaults are linear sans at 400.
   static String variableFamilyFor(WiredRoughness roughness) =>
       switch (roughness) {
         WiredRoughness.gentle => 'SkribbleVariableGentle',
@@ -96,25 +106,33 @@ enum WiredFont {
         WiredRoughness.expressive => 'SkribbleVariableExpressive',
       };
 
-  /// The package that ships [family], or null for an app-provided family.
-  static String? packageFor(String family) {
+  /// The package whose pubspec registers [family], or null when the app
+  /// registers it: an app font, or a Recursive family the app declared from
+  /// `skribble_font_recursive`.
+  static String? packageFor(String family) => _fontFor(family)?.package;
+
+  /// The package that ships [family]'s font files, or null for an app font.
+  static String? assetPackageFor(String family) =>
+      _fontFor(family)?.assetPackage;
+
+  /// Whether [family] is a font supplied by a skribble font package.
+  static bool isBundled(String family) => _fontFor(family) != null;
+
+  static WiredFont? _fontFor(String family) {
     if (WiredRoughness.values.any(
       (roughness) => variableFamilyFor(roughness) == family,
     )) {
-      return casual.package;
+      return casual;
     }
 
     for (final font in values) {
       if (WiredRoughness.values.any(
         (roughness) => font.familyFor(roughness) == family,
       )) {
-        return font.package;
+        return font;
       }
     }
 
     return null;
   }
-
-  /// Whether [family] is a font supplied by a skribble font package.
-  static bool isBundled(String family) => packageFor(family) != null;
 }

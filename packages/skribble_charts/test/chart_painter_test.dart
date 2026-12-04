@@ -19,7 +19,7 @@ void main() {
     // Flutter tests can start from the package directory or workspace root.
     // Read the checked-in font directly so unrelated test asset bundles do not
     // decide whether golden labels use the real font or Ahem rectangles.
-    const fontPath = 'assets/fonts/SkribbleMonoGentle-Regular.ttf';
+    const fontPath = 'lib/fonts/SkribbleMonoGentle-Regular.ttf';
     // The typefaces ship from skribble_font_recursive, not core.
     final packageFont = File('../skribble_font_recursive/$fontPath');
     final font = packageFont.existsSync()

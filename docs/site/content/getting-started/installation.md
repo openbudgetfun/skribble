@@ -54,20 +54,44 @@ Skribble Noto Sketch is the recommended lettering, and you need no code to use i
 | Skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
 | Recursive Casual, Linear, and Mono (code) | `skribble_font_recursive`   | `WiredThemeData(font: WiredFont.casual)`, `.linear`, `.mono` | Yes                         |
 
-Install the package for each typeface you select; every package bundles its own font files, so it works offline. The Skribble Noto packages cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics. An explicit `fontFamily` on `WiredThemeData` overrides the choice.
+Install the package for each typeface you select; every package bundles its own font files, so it works offline. The Skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
 
 <!-- {/docsTypefaceTable} -->
 
-For example, the Recursive typefaces are the right choice for code (`WiredFont.mono`) or when you need real bold and italic faces:
+### Recursive faces
+
+The Recursive typefaces are the right choice for code (`WiredFont.mono`) or when you need real bold and italic faces. Their package ships 129 faces (57 MiB) and registers none of them, so your app lists the ones it uses and bundles only those. Add the package, then print the pubspec entries for the typeface and level you use:
 
 ```bash
 flutter pub add skribble_font_recursive
+dart run skribble_font_recursive:pubspec_fonts --font casual --level playful
 ```
+
+Paste the output under `flutter:` in your `pubspec.yaml`. By default it lists the four weights skribble's widgets draw with (400 to 700), upright, about 1.4 MiB:
+
+```yaml
+flutter:
+  fonts:
+    - family: SkribblePlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Bold.ttf
+          weight: 700
+```
+
+Repeat `--font` and `--level` for every typeface and roughness level your app switches between, and add `--weight`, `--italic`, `--variable`, or `--all` for more faces. Then select the typeface:
 
 ```dart
 // Static example: configuration
 WiredThemeData(font: WiredFont.casual)
 ```
+
+The families register under their plain names, so a `TextStyle` of your own names one with no `package`, as in `TextStyle(fontFamily: 'SkribblePlayful')`. Flutter prefixes a family with the `package` of the nearest ancestor `DefaultTextStyle` that names one, so set your own text style ancestors with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.
 
 To use the default family on a single `TextStyle` outside the theme, qualify it with its package:
 
@@ -83,9 +107,9 @@ Every other script Noto covers, including Arabic, Hebrew, Devanagari, Thai, Chin
 
 ## Troubleshooting
 
-**Text is drawn in the system font.** Borders, buttons, and cards render hand-drawn without a font package, but text needs one. Check that `skribble_font_noto_sketch` (or the package for the typeface you selected) is listed under `dependencies` in your `pubspec.yaml`, then stop the app and run it again: a hot reload does not load newly added font assets.
+**Text is drawn in the system font.** Borders, buttons, and cards render hand-drawn without a font package, but text needs one. Check that `skribble_font_noto_sketch` (or the package for the typeface you selected) is listed under `dependencies` in your `pubspec.yaml`, then stop the app and run it again: a hot reload does not load newly added font assets. For a Recursive typeface, also check that your pubspec declares its faces at the theme's roughness level ([Recursive faces](#recursive-faces)).
 
-**pub resolved `skribble_font_noto_sketch 0.0.0`.** Version `0.0.0` only reserves the package name and contains no fonts. These docs follow the `main` branch, so a package they describe can reach pub.dev with the next release. Until it does, keep the lettering of the latest published release with `flutter pub add skribble_font_recursive`; the Recursive Casual face is that release's default.
+**pub resolved `skribble_font_noto_sketch 0.0.0`.** Version `0.0.0` only reserves the package name and contains no fonts. These docs follow the `main` branch, so a package they describe can reach pub.dev with the next release. Until it does, keep the lettering of the latest published release with `flutter pub add skribble_font_recursive`; the Recursive Casual face is that release's default. From `skribble_font_recursive` 0.5, also declare its faces ([Recursive faces](#recursive-faces)).
 
 **Version solving failed.** Check the [requirements](#requirements) with `flutter --version`, and run `flutter upgrade` if your Flutter is older.
 

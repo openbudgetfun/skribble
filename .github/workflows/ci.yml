@@ -259,8 +259,8 @@ jobs:
           dart format packages/skribble/lib/src/generated/brand_rough_icons.g.dart
           git diff --exit-code -- packages/skribble/lib/src/generated/brand_rough_icons.g.dart
           (cd docs/site && dart run tool/generate_examples.dart --check)
-          git diff --exit-code -- packages/skribble_font_recursive/assets/fonts packages/skribble/tool/font apps/skribble_storybook/assets/fonts packages/skribble_emoji/lib/src/generated
-          test -z "$(git ls-files --others --exclude-standard -- packages/skribble_font_recursive/assets/fonts packages/skribble/tool/font apps/skribble_storybook/assets/fonts packages/skribble_emoji/lib/src/generated)"
+          git diff --exit-code -- packages/skribble_font_recursive/lib/fonts packages/skribble/tool/font apps/skribble_storybook/assets/fonts packages/skribble_emoji/lib/src/generated
+          test -z "$(git ls-files --others --exclude-standard -- packages/skribble_font_recursive/lib/fonts packages/skribble/tool/font apps/skribble_storybook/assets/fonts packages/skribble_emoji/lib/src/generated)"
         shell: devenv shell -- bash -e {0}
 
   # The icon catalogs regenerate in pure Dart in seconds, so CI re-derives every

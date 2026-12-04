@@ -65,8 +65,7 @@ class PromoReel extends StatelessWidget {
         color: paper,
         child: DefaultTextStyle(
           style: TextStyle(
-            fontFamily: theme.fontFamily,
-            package: theme.fontPackage,
+            fontFamily: theme.qualifiedFontFamily,
             color: theme.textColor,
             fontSize: 22,
             decoration: TextDecoration.none,
@@ -457,7 +456,6 @@ class _EndCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 22,
                   fontFamily: 'SkribbleMonoPlayful',
-                  package: 'skribble_font_recursive',
                 ),
               ),
             ),

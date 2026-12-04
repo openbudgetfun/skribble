@@ -7,9 +7,12 @@ void main() {
     for (final level in WiredRoughness.values) {
       final family = WiredFont.variableFamilyFor(level);
       expect(WiredFont.isBundled(family), isTrue);
+      expect(WiredFont.assetPackageFor(family), 'skribble_font_recursive');
+      // The app registers Recursive faces under their plain names.
+      expect(WiredThemeData(fontFamily: family).fontPackage, isNull);
       expect(
-        WiredThemeData(fontFamily: family).fontPackage,
-        'skribble_font_recursive',
+        WiredThemeData(fontFamily: family).qualifiedFontFamily,
+        family,
       );
     }
   });
@@ -27,7 +30,9 @@ void main() {
         expect(theme.copyWith(strokeWidth: 3).font, font);
         expect(
           theme.toThemeData().textTheme.bodyMedium!.fontFamily,
-          'packages/${font.package}/${font.familyFor(level)}',
+          font.package == null
+              ? font.familyFor(level)
+              : 'packages/${font.package}/${font.familyFor(level)}',
         );
       }
     }
@@ -72,14 +77,14 @@ void main() {
 
           expect(theme.font, font);
           expect(theme.fontFamily, font.familyFor(level));
-          expect(theme.fontPackage, 'skribble_font_recursive');
+          expect(theme.fontPackage, isNull);
           expect(
             theme
                 .toThemeData(brightness: brightness)
                 .textTheme
                 .bodyMedium!
                 .fontFamily,
-            'packages/skribble_font_recursive/${font.familyFor(level)}',
+            font.familyFor(level),
           );
         }
       }
@@ -94,7 +99,9 @@ void main() {
     ]);
     for (final font in WiredFont.recursiveFonts) {
       expect(font.followsRoughness, isTrue);
-      expect(font.package, 'skribble_font_recursive');
+      expect(font.assetPackage, 'skribble_font_recursive');
+      // Apps declare the faces they use, so no package registers them.
+      expect(font.package, isNull);
       final families = {
         for (final level in WiredRoughness.values) font.familyFor(level),
       };
@@ -117,11 +124,13 @@ void main() {
         in expected.entries) {
       expect(font.followsRoughness, isFalse);
       expect(font.package, package);
+      expect(font.assetPackage, package);
       for (final level in WiredRoughness.values) {
         expect(font.familyFor(level), family);
       }
       expect(WiredFont.isBundled(family), isTrue);
       expect(WiredFont.packageFor(family), package);
+      expect(WiredFont.assetPackageFor(family), package);
       expect(WiredThemeData(fontFamily: family).fontPackage, package);
     }
   });
@@ -135,15 +144,13 @@ void main() {
     expect(theme.fontPackage, 'skribble_font_noto_sketch');
     expect(theme.roughness, WiredRoughness.expressive.roughness);
     expect(theme.copyWith(font: WiredFont.noto).fontFamily, 'SkribbleNoto');
-    expect(
-      theme.copyWith(font: WiredFont.casual).fontPackage,
-      'skribble_font_recursive',
-    );
+    expect(theme.copyWith(font: WiredFont.casual).fontPackage, isNull);
   });
 
   test('unknown families resolve to no package', () {
     expect(WiredFont.packageFor('Noto Sans'), isNull);
     expect(WiredFont.packageFor(''), isNull);
+    expect(WiredFont.assetPackageFor('Noto Sans'), isNull);
     expect(WiredFont.isBundled('SkribbleNotoSoft'), isFalse);
   });
 
@@ -154,7 +161,8 @@ void main() {
     expect(custom.fontFamily, 'MyFont');
     expect(custom.fontPackage, isNull);
     final bundled = WiredThemeData(fontFamily: 'SkribbleMonoGentle');
-    expect(bundled.fontPackage, 'skribble_font_recursive');
+    expect(bundled.fontPackage, isNull);
+    expect(WiredFont.isBundled(bundled.fontFamily), isTrue);
   });
 
   testWidgets('nested themes resolve typefaces without changing parent ink', (
@@ -243,12 +251,16 @@ void main() {
     ]);
   });
 
-  test('qualified family carries the package only for bundled fonts', () {
+  test('qualified family carries the package only for package fonts', () {
     expect(
       WiredThemeData(font: WiredFont.notoSketch).qualifiedFontFamily,
       'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
     );
     expect(WiredThemeData(fontFamily: 'MyFont').qualifiedFontFamily, 'MyFont');
+    expect(
+      WiredThemeData(font: WiredFont.casual).qualifiedFontFamily,
+      'SkribblePlayful',
+    );
   });
 
   testWidgets('a Skribble app starts on Noto Sketch without a theme', (

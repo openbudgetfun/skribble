@@ -21,11 +21,10 @@ To use Mono just for a code block, resolve its family against the surrounding th
 // Static example: configuration
 TextStyle(
   fontFamily: WiredFont.mono.familyFor(WiredTheme.of(context).roughnessLevel),
-  package: 'skribble_font_recursive',
 )
 ```
 
-The bundled families live in the `skribble_font_recursive` package, so a bare `TextStyle` qualifies the family with `package: 'skribble_font_recursive'`. Add it with `flutter pub add skribble_font_recursive` first — see [Installation](/getting-started/installation).
+The families come from the `skribble_font_recursive` package, which registers none of them: your app declares the faces it uses in its own pubspec, under their plain names, so a bare `TextStyle` names the family with no `package`. Print the entries for Mono at every level with `dart run skribble_font_recursive:pubspec_fonts --font mono --level gentle --level playful --level expressive`; see [Recursive faces](/getting-started/installation#recursive-faces).
 
 Each comparison uses the same generator, strength, weight, style, and size. Gentle uses strength 12, Playful 20, and Expressive 28 per 1,000 font units. These levels keep body text readable while retaining the source's character. Use **Code specimen** to compare aligned text, or type your own sample. On narrow screens the three specimens stack within each roughness level.
 
@@ -97,7 +96,7 @@ The existing Regular and Bold Casual fonts have optional programming substitutio
 
 Every Casual, Linear, and Mono family includes dedicated upright and italic files at 300 (Light), 400 (Regular), 500 (Medium), 600 (SemiBold), 700 (Bold), 800 (ExtraBold), and 900 (Black). Select these through `TextStyle.fontWeight` and `fontStyle` as usual.
 
-The three shared variable families, one per roughness level, contain all these weights and continuous style axes. The playground compares a variable specimen against the nearest dedicated static face. Weight buttons set exact 100-step values; sliders allow intermediate values. Cursive uses three choices because Recursive switches letterforms rather than blending them continuously.
+The three shared variable families, one per roughness level, contain all these weights and continuous style axes. Declare the ones you use with `pubspec_fonts --variable`. The playground compares a variable specimen against the nearest dedicated static face. Weight buttons set exact 100-step values; sliders allow intermediate values. Cursive uses three choices because Recursive switches letterforms rather than blending them continuously.
 
 | Axis   | Range     | Purpose                            |
 | ------ | --------- | ---------------------------------- |
@@ -111,7 +110,6 @@ The three shared variable families, one per roughness level, contain all these w
 // Static example: configuration
 TextStyle(
   fontFamily: WiredFont.variableFamilyFor(WiredRoughness.playful),
-  package: 'skribble_font_recursive',
   fontVariations: const [
     FontVariation('wght', 575),
     FontVariation('CASL', 0.7),

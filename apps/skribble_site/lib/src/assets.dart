@@ -48,6 +48,7 @@ final class LetteringFamily {
     required this.family,
     required this.package,
     required this.faces,
+    this.pubspecFontsArguments,
   });
 
   /// The name shown on the page, such as `Playful`.
@@ -57,12 +58,30 @@ final class LetteringFamily {
   final String family;
 
   /// The workspace package that bundles the family, such as
-  /// `skribble_font_recursive`. Its `assets/fonts` folder holds the faces
-  /// and the licence.
+  /// `skribble_font_recursive`. Its [fontsFolder] holds the faces and the
+  /// licence.
   final String package;
+
+  /// The folder inside [package] that holds the font files: `lib/fonts` for
+  /// `skribble_font_recursive`, whose faces apps declare themselves, and
+  /// `assets/fonts` for the packages that register their own.
+  String get fontsFolder =>
+      package == recursivePackage ? 'lib/fonts' : 'assets/fonts';
 
   /// The faces served for this family.
   final List<LetteringFace> faces;
+
+  /// The `pubspec_fonts` options that print this family's pubspec entries,
+  /// for a family an app declares itself, such as `--level gentle`.
+  final String? pubspecFontsArguments;
+
+  /// The command that installs this family in a Flutter app.
+  String get installCommand => switch (pubspecFontsArguments) {
+    null => 'flutter pub add $package',
+    final arguments =>
+      'flutter pub add $package && '
+          'dart run $package:pubspec_fonts $arguments',
+  };
 }
 
 /// A single font file and the CSS descriptors it is served under.
@@ -173,17 +192,18 @@ final List<LetteringFamily> fontFamilies = [
       package: package,
       faces: [LetteringFace(file: '$family-Regular.ttf', weight: 400)],
     ),
-  for (final (label, family) in const [
-    ('Playful', 'SkribblePlayful'),
-    ('Gentle', 'SkribbleGentle'),
-    ('Expressive', 'Skribble'),
-    ('Mono', 'SkribbleMonoPlayful'),
+  for (final (label, family, arguments) in const [
+    ('Playful', 'SkribblePlayful', '--level playful'),
+    ('Gentle', 'SkribbleGentle', '--level gentle'),
+    ('Expressive', 'Skribble', '--level expressive'),
+    ('Mono', 'SkribbleMonoPlayful', '--font mono --level playful'),
   ])
     LetteringFamily(
       label: label,
       family: family,
       package: recursivePackage,
       faces: facesFor(family),
+      pubspecFontsArguments: arguments,
     ),
 ];
 

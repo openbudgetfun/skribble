@@ -20,7 +20,6 @@ void main() {
               child: DefaultTextStyle(
                 style: TextStyle(
                   fontFamily: 'SkribblePlayful',
-                  package: 'skribble_font_recursive',
                 ),
                 child: FontComparison(),
               ),
@@ -52,15 +51,15 @@ void main() {
         'RecursiveCasualOriginal',
         'RecursiveLinearOriginal',
         'RecursiveMonoOriginal',
-        'packages/skribble_font_recursive/SkribbleMonoGentle',
-        'packages/skribble_font_recursive/SkribbleMonoPlayful',
-        'packages/skribble_font_recursive/SkribbleMonoExpressive',
-        'packages/skribble_font_recursive/SkribbleGentle',
-        'packages/skribble_font_recursive/SkribblePlayful',
-        'packages/skribble_font_recursive/Skribble',
-        'packages/skribble_font_recursive/SkribbleLinearGentle',
-        'packages/skribble_font_recursive/SkribbleLinearPlayful',
-        'packages/skribble_font_recursive/SkribbleLinearExpressive',
+        'SkribbleMonoGentle',
+        'SkribbleMonoPlayful',
+        'SkribbleMonoExpressive',
+        'SkribbleGentle',
+        'SkribblePlayful',
+        'Skribble',
+        'SkribbleLinearGentle',
+        'SkribbleLinearPlayful',
+        'SkribbleLinearExpressive',
       });
       for (final text in specimens) {
         expect(text.style!.fontSize, 72);

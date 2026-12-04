@@ -38,8 +38,7 @@ class WiredStudioPage extends HookWidget {
       home: Builder(
         builder: (context) => DefaultTextStyle(
           style: TextStyle(
-            fontFamily: theme.fontFamily,
-            package: theme.fontPackage,
+            fontFamily: theme.qualifiedFontFamily,
             color: theme.textColor,
             fontSize: 16,
           ),

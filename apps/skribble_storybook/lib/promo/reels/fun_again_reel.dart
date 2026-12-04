@@ -209,7 +209,6 @@ class _ScribbleWipe extends CustomPainter {
 
 const _plain = TextStyle(
   fontFamily: 'SkribbleLinearGentle',
-  package: 'skribble_font_recursive',
   color: Color(0xFF6F6F6F),
 );
 
