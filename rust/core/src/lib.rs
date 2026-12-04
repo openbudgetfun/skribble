@@ -43,6 +43,7 @@ pub mod charts;
 pub mod colorway;
 pub mod components;
 mod drawing;
+pub mod icons;
 mod ink;
 pub mod maps;
 mod scribble;

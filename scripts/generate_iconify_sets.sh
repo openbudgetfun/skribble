@@ -107,4 +107,16 @@ while read -r prefix version sha base license package attribution url; do
     "$package" "$attribution" "$url"
 done < <(sed -n '/^# >>> iconify/,/^# <<< iconify/p' "$SOURCES")
 
+# skribble_core carries the Lucide set over to Rust from the Dart catalog.
+rust_args=(
+  run packages/skribble_emoji_gen/bin/generate_rust_icon_set.dart
+  --input packages/skribble_icons_lucide/lib/src/generated/lucide_icons.g.dart
+  --output rust/core/src/icons/lucide.rs
+  --set Lucide
+  --license ISC
+  --attribution-url https://lucide.dev
+)
+[[ "$CHECK" -eq 1 ]] && rust_args+=(--check)
+"$DART" "${rust_args[@]}"
+
 echo "Iconify catalogs are current."

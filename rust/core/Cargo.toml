@@ -12,6 +12,10 @@ repository = "https://github.com/openbudgetfun/skribble/tree/main/rust/core"
 rust-version.workspace = true
 description = "skribble's hand-drawn design system for Rust, free of any UI framework: colourways and themes, component ink, sketches, charts, and maps as plain path data that any renderer can draw."
 
+[features]
+# The 2,056 Lucide outline icons as path data: `skribble_core::icons::lucide`.
+icons-lucide = []
+
 [dependencies]
 skribble_rough = { workspace = true }
 
