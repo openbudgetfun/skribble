@@ -7,6 +7,7 @@ skribble's hand-drawn design system for Rust, free of any UI framework. It holds
 - **Scribbles.** `Scribble` draws arrows, curves, and annotations at an explicit size with the pen's tapered ink.
 - **Charts.** The `charts` module draws candlesticks, OHLC bars, lines, areas, bars, volume, and SMA, EMA, and Bollinger overlays with exact price geometry, and computes SMA, EMA, Bollinger Bands, RSI, and MACD with the same numbers as the Flutter `skribble_charts` package.
 - **Maps.** The `maps` module has a Web Mercator `Camera`, rough areas, routes, and dots, pastel pins, a paper background with a graticule, and zoom-button borders. There are no tiles and no network.
+- **Icons.** With the `icons-lucide` feature, the `icons::lucide` module has the 2,056 Lucide outline icons as hand-drawn path data, one constant per icon (`lucide::HOUSE.drawing(tone)`), so the linker keeps only the icons an app names.
 
 Everything ends in an `InkDrawing`: SVG path data in its own coordinate space, each path filled or stroked with a `Tone` that has a light and a dark colour. The ink comes from [`skribble_rough`](https://github.com/openbudgetfun/skribble/tree/main/rust/rough), so the same seed draws the same wobble as skribble's Flutter widgets, its Jaspr components, and the [`@skribble.dev/rough`](https://github.com/openbudgetfun/skribble/tree/main/js/rough) npm package. The crate has no other dependencies and builds for every target, including `wasm32-unknown-unknown`.
 

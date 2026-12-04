@@ -156,6 +156,27 @@ let ink = features_drawing(
 
 `pin_drawing` draws a pastel `PinCategory` pin with a cream sticker edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
 
+## 7. Icons
+
+Turn on the `icons-lucide` feature for the 2,056 Lucide outline icons as path data, with the same hand-drawn geometry as the Flutter [`skribble_icons_lucide`](/widgets/icons) package. Each icon is a constant named after it in upper snake case, so the linker keeps only the icons an app names:
+
+```toml
+[dependencies]
+skribble_core = { version = "0.1", features = ["icons-lucide"] }
+```
+
+```rust
+use skribble_core::Theme;
+use skribble_core::icons::lucide;
+
+let ink = Theme::SKRIBBLE.ink();
+let house = lucide::HOUSE.drawing(ink); // a 24 by 24 InkDrawing, stroked 2 wide
+let light = lucide::HOUSE.drawing_with_stroke(ink, 1.5);
+let picked = lucide::by_name("calendar-days"); // keeps every icon in the build
+```
+
+`a-arrow-down` is `A_ARROW_DOWN`, and an underscore keeps two numbers apart, so `arrow-down-0-1` is `ARROW_DOWN_0_1` and `arrow-down-01` is `ARROW_DOWN_01`. `lucide::NAMES` lists every name. The module is generated from the Dart catalog, and `melos run icons-check` fails when the two differ.
+
 ## Painting an `InkDrawing`
 
 Everything above ends in an `InkDrawing`: a `width` by `height` coordinate space, a scaling, and paths in paint order, each filled or stroked with a `Tone`.
