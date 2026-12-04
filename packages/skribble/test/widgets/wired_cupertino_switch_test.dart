@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   Future<void> pumpSubject(
@@ -30,6 +30,46 @@ void main() {
   }
 
   group('WiredCupertinoSwitch', () {
+    testWidgets('pads its tap target to 48 and takes taps in the padding', (
+      tester,
+    ) async {
+      var toggled = false;
+      await pumpWired(
+        tester,
+        WiredCupertinoSwitch(
+          value: false,
+          onChanged: (value) => toggled = value,
+        ),
+      );
+
+      expectRenders(
+        tester,
+        findWired<WiredCupertinoSwitch>(),
+        size: const Size(52, 48),
+      );
+      final box = tester.getRect(findWired<WiredCupertinoSwitch>());
+      await tester.tapAt(box.topCenter + const Offset(0, 3));
+      await tester.pump();
+
+      expect(toggled, isTrue);
+    });
+
+    testWidgets('shrink-wraps to its drawing when asked', (tester) async {
+      await pumpWired(
+        tester,
+        WiredCupertinoSwitch(
+          value: false,
+          onChanged: (_) {},
+          tapTargetSize: WiredTapTargetSize.shrinkWrap,
+        ),
+      );
+
+      expectRenders(
+        tester,
+        findWired<WiredCupertinoSwitch>(),
+        size: const Size(52, 32),
+      );
+    });
     testWidgets('renders without error', (tester) async {
       await pumpSubject(tester, onChanged: (_) {});
       expect(find.byType(WiredCupertinoSwitch), findsOneWidget);

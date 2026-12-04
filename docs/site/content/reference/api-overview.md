@@ -131,29 +131,30 @@ All widgets follow the `Wired*` naming convention and extend `HookWidget`.
 
 #### Inputs (19)
 
-| Widget                          | File                                     |
-| ------------------------------- | ---------------------------------------- |
-| `WiredInput`                    | `wired_input.dart`                       |
-| `WiredTextArea`                 | `wired_text_area.dart`                   |
-| `WiredSearchBar`                | `wired_search_bar.dart`                  |
-| `WiredSearchAnchor`             | `wired_search_anchor.dart`               |
-| `WiredCheckbox`                 | `wired_checkbox.dart`                    |
-| `WiredCheckboxListTile`         | `wired_checkbox_list_tile.dart`          |
-| `WiredRadio`                    | `wired_radio.dart`                       |
-| `WiredRadioListTile`            | `wired_radio_list_tile.dart`             |
-| `WiredSwitch`                   | `wired_switch.dart`                      |
-| `WiredSwitchListTile`           | `wired_switch_list_tile.dart`            |
-| `WiredSlider`                   | `wired_slider.dart`                      |
-| `WiredRangeSlider`              | `wired_range_slider.dart`                |
-| `WiredToggle`                   | `wired_toggle.dart`                      |
-| `WiredRefreshIndicator`         | `wired_refresh_indicator.dart`           |
-| `WiredForm`                     | `wired_form.dart`                        |
-| `WiredAutocomplete`             | `wired_autocomplete.dart`                |
-| `WiredCupertinoTextField`       | `wired_cupertino_text_field.dart`        |
-| `WiredCupertinoSlider`          | `wired_cupertino_slider.dart`            |
-| `WiredCupertinoSwitch`          | `wired_cupertino_switch.dart`            |
-| `WiredCupertinoSearchTextField` | `wired_cupertino_search_text_field.dart` |
-| `WiredCupertinoFormSection`     | `wired_cupertino_form_section.dart`      |
+| Widget                                                       | File                                     |
+| ------------------------------------------------------------ | ---------------------------------------- |
+| `WiredInput`                                                 | `wired_input.dart`                       |
+| `WiredTextArea`                                              | `wired_text_area.dart`                   |
+| `WiredSearchBar`                                             | `wired_search_bar.dart`                  |
+| `WiredSearchAnchor`                                          | `wired_search_anchor.dart`               |
+| `WiredCheckbox`                                              | `wired_checkbox.dart`                    |
+| `WiredCheckboxListTile`                                      | `wired_checkbox_list_tile.dart`          |
+| `WiredRadio`                                                 | `wired_radio.dart`                       |
+| `WiredRadioListTile`                                         | `wired_radio_list_tile.dart`             |
+| `WiredSwitch`                                                | `wired_switch.dart`                      |
+| `WiredSwitchListTile`                                        | `wired_switch_list_tile.dart`            |
+| `WiredSlider`                                                | `wired_slider.dart`                      |
+| `WiredRangeSlider`                                           | `wired_range_slider.dart`                |
+| `WiredToggle`                                                | `wired_toggle.dart`                      |
+| `WiredTapTarget`, `WiredTapTargetSize`, `kWiredMinTapTarget` | `wired_tap_target.dart`                  |
+| `WiredRefreshIndicator`                                      | `wired_refresh_indicator.dart`           |
+| `WiredForm`                                                  | `wired_form.dart`                        |
+| `WiredAutocomplete`                                          | `wired_autocomplete.dart`                |
+| `WiredCupertinoTextField`                                    | `wired_cupertino_text_field.dart`        |
+| `WiredCupertinoSlider`                                       | `wired_cupertino_slider.dart`            |
+| `WiredCupertinoSwitch`                                       | `wired_cupertino_switch.dart`            |
+| `WiredCupertinoSearchTextField`                              | `wired_cupertino_search_text_field.dart` |
+| `WiredCupertinoFormSection`                                  | `wired_cupertino_form_section.dart`      |
 
 #### Navigation (15)
 

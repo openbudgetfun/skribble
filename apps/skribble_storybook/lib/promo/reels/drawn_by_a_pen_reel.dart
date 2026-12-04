@@ -319,7 +319,13 @@ class _PenFrame extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 3),
                           child: Row(
                             children: [
-                              WiredCheckbox(value: done, onChanged: (_) {}),
+                              // The reel lays its list out at fixed
+                              // sizes, and nothing here is tapped.
+                              WiredCheckbox(
+                                value: done,
+                                onChanged: (_) {},
+                                tapTargetSize: WiredTapTargetSize.shrinkWrap,
+                              ),
                               const SizedBox(width: 12),
                               WiredEmojiText(
                                 '$emoji  $label',

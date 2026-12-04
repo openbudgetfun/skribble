@@ -163,7 +163,7 @@ Also exported: `WiredSearchController` (a `TextEditingController` plus `openView
 
 ## WiredCheckbox
 
-The 27 px visual uses 6 px rounded ink corners. Override `borderRadius` when needed; compose it with a label and a larger touch area for small-screen use.
+The 27 px visual uses 6 px rounded ink corners. Override `borderRadius` when needed. The box takes taps across a 48x48 area around it, so it is easy to hit on a phone; pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` where a list tile or row already takes the tap.
 
 A hand-drawn checkbox with a sketchy rectangle border. The checkmark is rendered by an underlying transparent `Checkbox` widget, scaled up for visual presence.
 
@@ -190,14 +190,15 @@ HookBuilder(
 
 ### Constructor parameters
 
-| Parameter   | Type                   | Default      | Description                                               |
-| ----------- | ---------------------- | ------------ | --------------------------------------------------------- |
-| `value`     | `bool?`                | **required** | Current checked state. Supports tristate (`null`).        |
-| `onChanged` | `ValueChanged<bool?>?` | `null`       | Called when the user taps the checkbox. Null disables it. |
+| Parameter       | Type                   | Default      | Description                                                                                   |
+| --------------- | ---------------------- | ------------ | --------------------------------------------------------------------------------------------- |
+| `value`         | `bool?`                | **required** | Current checked state. Supports tristate (`null`).                                            |
+| `onChanged`     | `ValueChanged<bool?>?` | `null`       | Called when the user taps the checkbox. Null disables it.                                     |
+| `tapTargetSize` | `WiredTapTargetSize`   | `padded`     | Pads the tap area to at least 48x48 around the drawing. `shrinkWrap` claims only the drawing. |
 
 ### Notes
 
-- The checkbox is 27x27 logical pixels.
+- The checkbox draws 27x27 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it.
 - The underlying `Checkbox` uses transparent fill with `theme.borderColor` for the check color.
 - The checkbox is controlled, like Material's: it always shows `value`, and a tap only reports the new value through `onChanged`. Rebuild it with that value to check it; a parent that ignores the change keeps it as it was.
 - Passing `null` for `onChanged` disables the checkbox the Material way: the box and its check are drawn in `theme.disabledTextColor`, and no tap action is advertised to assistive technology.
@@ -320,17 +321,18 @@ HookBuilder(
 
 ### Constructor parameters
 
-| Parameter       | Type                  | Default      | Description                                           |
-| --------------- | --------------------- | ------------ | ----------------------------------------------------- |
-| `value`         | `bool`                | **required** | Current on/off state.                                 |
-| `onChanged`     | `ValueChanged<bool>?` | `null`       | Called when toggled.                                  |
-| `activeColor`   | `Color?`              | `null`       | Track color when on. Defaults to `theme.markerColor`. |
-| `inactiveColor` | `Color?`              | `null`       | Track color when off. Defaults to `theme.fillColor`.  |
-| `semanticLabel` | `String?`             | `null`       | Accessibility label.                                  |
+| Parameter       | Type                  | Default      | Description                                                                                   |
+| --------------- | --------------------- | ------------ | --------------------------------------------------------------------------------------------- |
+| `value`         | `bool`                | **required** | Current on/off state.                                                                         |
+| `onChanged`     | `ValueChanged<bool>?` | `null`       | Called when toggled.                                                                          |
+| `activeColor`   | `Color?`              | `null`       | Track color when on. Defaults to `theme.markerColor`.                                         |
+| `inactiveColor` | `Color?`              | `null`       | Track color when off. Defaults to `theme.fillColor`.                                          |
+| `semanticLabel` | `String?`             | `null`       | Accessibility label.                                                                          |
+| `tapTargetSize` | `WiredTapTargetSize`  | `padded`     | Pads the tap area to at least 48x48 around the drawing. `shrinkWrap` claims only the drawing. |
 
 ### Notes
 
-- Track dimensions: 60x24 logical pixels.
+- Track dimensions: 60x24 logical pixels. The switch lays out 60x48, with the track centred in its tap target; `WiredTapTargetSize.shrinkWrap` makes it 60x24.
 - Thumb diameter: 24px.
 - Animation duration: 200ms with `Curves.easeInOut`.
 - The active track is washed with `markerColor`; the inactive track has no fill unless `inactiveColor` is set, which is then painted.
@@ -438,16 +440,17 @@ HookBuilder(
 
 ### Constructor parameters
 
-| Parameter       | Type                   | Default      | Description                             |
-| --------------- | ---------------------- | ------------ | --------------------------------------- |
-| `value`         | `bool`                 | **required** | Current toggle state.                   |
-| `onChange`      | `bool Function(bool)?` | `null`       | Called on tap. Return `true` to accept. |
-| `thumbRadius`   | `double`               | `24.0`       | Radius of the thumb circle.             |
-| `semanticLabel` | `String?`              | `null`       | Accessibility label.                    |
+| Parameter       | Type                   | Default      | Description                                                                                   |
+| --------------- | ---------------------- | ------------ | --------------------------------------------------------------------------------------------- |
+| `value`         | `bool`                 | **required** | Current toggle state.                                                                         |
+| `onChange`      | `bool Function(bool)?` | `null`       | Called on tap. Return `true` to accept.                                                       |
+| `thumbRadius`   | `double`               | `24.0`       | Radius of the thumb circle.                                                                   |
+| `semanticLabel` | `String?`              | `null`       | Accessibility label.                                                                          |
+| `tapTargetSize` | `WiredTapTargetSize`   | `padded`     | Pads the tap area to at least 48x48 around the drawing. `shrinkWrap` claims only the drawing. |
 
 ### Notes
 
-- Track width is `thumbRadius * 2.5`; track height is `thumbRadius`.
+- Track width is `thumbRadius * 2.5`; track height is `thumbRadius`. The toggle lays out at least 48 tall, which also keeps its overhanging thumb inside its own box.
 - The thumb animates with a 250ms ease-in curve.
 - The `onChange` callback uses a `bool` return value pattern -- the toggle position only updates when `true` is returned, enabling controlled state management.
 
@@ -541,7 +544,7 @@ HookBuilder(
 
 A Cupertino-styled toggle switch with hand-drawn track and thumb. Mirrors the `CupertinoSwitch` API.
 
-It joins focus traversal while enabled, toggles with a tap, Enter, or Space, and reports its toggled and enabled state. `applyTheme` is accepted for parity but has no effect; colours come from `WiredTheme`.
+It joins focus traversal while enabled, toggles with a tap, Enter, or Space, and reports its toggled and enabled state. `applyTheme` is accepted for parity but has no effect; colours come from `WiredTheme`. The 52x32 switch lays out 52x48 so its tap target meets the 48 px minimum; `tapTargetSize: WiredTapTargetSize.shrinkWrap` claims only the drawing.
 
 ```dart
 // Live example: cupertino-switch
@@ -553,6 +556,19 @@ HookBuilder(
       onChanged: true ? (next) => value.value = next : null,
     );
   },
+)
+```
+
+## Tap targets
+
+`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` draw small, but each takes taps across at least 48x48 logical pixels (`kWiredMinTapTarget`), the minimum in [Material's accessibility guidance](https://m3.material.io/foundations/designing/structure) and above [Apple's 44 pt](https://developer.apple.com/design/human-interface-guidelines/accessibility). The drawing keeps its size and sits in the middle of that area, and a tap in the padding counts as a tap on the control. Pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` where something larger, such as a list tile, already takes the tap.
+
+Wrap a small control of your own in `WiredTapTarget` for the same behaviour:
+
+```dart
+// Static example: api
+WiredTapTarget(
+  child: GestureDetector(onTap: onTap, child: const SkribbleIcon(data: SkribbleGlyphs.star, size: 20)),
 )
 ```
 

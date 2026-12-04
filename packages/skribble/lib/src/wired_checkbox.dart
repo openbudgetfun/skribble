@@ -5,6 +5,7 @@ import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn checkbox, corresponding to Flutter's `Checkbox`.
@@ -43,13 +44,20 @@ class WiredCheckbox extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
-  /// Creates a hand-drawn checkbox.
+  /// How much room the control claims for taps. [WiredTapTargetSize.padded],
+  /// the default, pads it to at least 48 by 48 logical pixels around the
+  /// drawing; [WiredTapTargetSize.shrinkWrap] claims only the drawing.
+  final WiredTapTargetSize tapTargetSize;
+
+  /// Creates a hand-drawn checkbox. It draws 27 by 27 logical pixels and, by
+  /// default, takes taps across a 48 by 48 area.
   const WiredCheckbox({
     super.key,
     required this.value,
     this.onChanged,
     this.semanticLabel,
     this.borderRadius = const BorderRadius.all(Radius.circular(6)),
+    this.tapTargetSize = WiredTapTargetSize.padded,
   });
 
   @override
@@ -66,32 +74,35 @@ class WiredCheckbox extends HookWidget {
       checked: checked,
       enabled: enabled,
       onTap: !enabled ? null : () => onChanged!(!checked),
-      child: buildWiredElement(
-        child: Container(
-          padding: EdgeInsets.zero,
-          height: 27.0,
-          width: 27.0,
-          decoration: RoughBoxDecoration(
-            progress: WiredDrawTransition.progressOf(context),
-            pressure: WiredInkResponse.pressureOf(context),
-            drawConfig: theme.drawConfig,
-            shape: RoughBoxShape.roundedRectangle,
-            borderRadius: borderRadius,
-            borderStyle: RoughDrawingStyle(
-              width: theme.strokeWidth,
-              color: ink,
+      child: WiredTapTarget(
+        size: tapTargetSize,
+        child: buildWiredElement(
+          child: Container(
+            padding: EdgeInsets.zero,
+            height: 27.0,
+            width: 27.0,
+            decoration: RoughBoxDecoration(
+              progress: WiredDrawTransition.progressOf(context),
+              pressure: WiredInkResponse.pressureOf(context),
+              drawConfig: theme.drawConfig,
+              shape: RoughBoxShape.roundedRectangle,
+              borderRadius: borderRadius,
+              borderStyle: RoughDrawingStyle(
+                width: theme.strokeWidth,
+                color: ink,
+              ),
             ),
-          ),
-          child: SizedBox(
-            height: double.infinity,
-            child: Transform.scale(
-              scale: 1.5,
-              child: Checkbox(
-                side: BorderSide.none,
-                fillColor: WidgetStateProperty.all(Colors.transparent),
-                checkColor: ink,
-                onChanged: !enabled ? null : onChanged,
-                value: checked,
+            child: SizedBox(
+              height: double.infinity,
+              child: Transform.scale(
+                scale: 1.5,
+                child: Checkbox(
+                  side: BorderSide.none,
+                  fillColor: WidgetStateProperty.all(Colors.transparent),
+                  checkColor: ink,
+                  onChanged: !enabled ? null : onChanged,
+                  value: checked,
+                ),
               ),
             ),
           ),

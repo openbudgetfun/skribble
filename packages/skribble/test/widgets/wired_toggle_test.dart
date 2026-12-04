@@ -6,6 +6,22 @@ import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredToggle', () {
+    testWidgets('pads its tap target to 48 tall and shrink-wraps on request', (
+      tester,
+    ) async {
+      await pumpWired(tester, WiredToggle(value: false, onChanged: (_) {}));
+      expect(tester.getSize(findWired<WiredToggle>()).height, 48);
+
+      await pumpWired(
+        tester,
+        WiredToggle(
+          value: false,
+          onChanged: (_) {},
+          tapTargetSize: WiredTapTargetSize.shrinkWrap,
+        ),
+      );
+      expect(tester.getSize(findWired<WiredToggle>()).height, 24);
+    });
     testWidgets('renders and paints', (tester) async {
       await pumpWired(
         tester,

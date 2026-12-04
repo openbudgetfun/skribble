@@ -7,6 +7,7 @@ import 'canvas/wired_canvas.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
 /// A simple hand-drawn on/off toggle.
@@ -33,6 +34,7 @@ class WiredToggle extends HookWidget {
     this.thumbRadius = 24.0,
     this.semanticLabel,
     this.seed,
+    this.tapTargetSize = WiredTapTargetSize.padded,
   }) : _legacyOnChange = onChange;
 
   /// <!-- {=dartInkSeed|trim|linePrefix:"  /// "} -->
@@ -71,6 +73,11 @@ class WiredToggle extends HookWidget {
   /// Semantic label for accessibility.
   /// <!-- {/dartSemanticLabel} -->
   final String? semanticLabel;
+
+  /// How much room the control claims for taps. [WiredTapTargetSize.padded],
+  /// the default, pads it to at least 48 by 48 logical pixels around the
+  /// drawing; [WiredTapTargetSize.shrinkWrap] claims only the drawing.
+  final WiredTapTargetSize tapTargetSize;
 
   @override
   Widget build(BuildContext context) {
@@ -124,55 +131,58 @@ class WiredToggle extends HookWidget {
       toggled: value,
       enabled: enabled,
       child: buildWiredElement(
-        child: WiredActivatable(
-          enabled: enabled,
-          onActivate: enabled
-              ? () {
-                  final nextValue = !isSwitched.value;
-                  bool accepted;
-                  if (_legacyOnChange != null) {
-                    accepted = _legacyOnChange(nextValue);
-                  } else {
-                    onChanged?.call(nextValue);
-                    accepted = true;
-                  }
+        child: WiredTapTarget(
+          size: tapTargetSize,
+          child: WiredActivatable(
+            enabled: enabled,
+            onActivate: enabled
+                ? () {
+                    final nextValue = !isSwitched.value;
+                    bool accepted;
+                    if (_legacyOnChange != null) {
+                      accepted = _legacyOnChange(nextValue);
+                    } else {
+                      onChanged?.call(nextValue);
+                      accepted = true;
+                    }
 
-                  if (accepted) {
-                    isSwitched.value = nextValue;
-                    toggle();
+                    if (accepted) {
+                      isSwitched.value = nextValue;
+                      toggle();
+                    }
                   }
-                }
-              : null,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              AnimatedBuilder(
-                animation: controller,
-                child: thumb,
-                builder: (context, child) => Positioned(
-                  // Mirror the thumb travel so "on" sits at the inline end.
-                  left: isRtl
-                      ? thumbRadius * 0.5 - thumbTravel.evaluate(controller)
-                      : thumbTravel.evaluate(controller),
-                  top: -thumbRadius / 2,
-                  child: child!,
-                ),
-              ),
-              SizedBox(
-                width: thumbRadius * 2.5,
-                height: thumbRadius,
-                child: WiredCanvas(
-                  painter: WiredRectangleBase(
-                    strokeWidth: theme.strokeWidth,
-                    fillColor: theme.fillColor,
-                    borderColor: theme.borderColor,
+                : null,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                AnimatedBuilder(
+                  animation: controller,
+                  child: thumb,
+                  builder: (context, child) => Positioned(
+                    // Mirror the thumb travel so "on" sits at the inline end.
+                    left: isRtl
+                        ? thumbRadius * 0.5 - thumbTravel.evaluate(controller)
+                        : thumbTravel.evaluate(controller),
+                    top: -thumbRadius / 2,
+                    child: child!,
                   ),
-                  seed: seed,
-                  fillerType: RoughFilter.noFiller,
-                  fillerConfig: FillerConfig.build(fillWeight: 3.0),
                 ),
-              ),
-            ],
+                SizedBox(
+                  width: thumbRadius * 2.5,
+                  height: thumbRadius,
+                  child: WiredCanvas(
+                    painter: WiredRectangleBase(
+                      strokeWidth: theme.strokeWidth,
+                      fillColor: theme.fillColor,
+                      borderColor: theme.borderColor,
+                    ),
+                    seed: seed,
+                    fillerType: RoughFilter.noFiller,
+                    fillerConfig: FillerConfig.build(fillWeight: 3.0),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

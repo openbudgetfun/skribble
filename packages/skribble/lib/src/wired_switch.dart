@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_thumb_animation.dart';
 
@@ -28,7 +29,13 @@ class WiredSwitch extends HookWidget {
   /// <!-- {/dartSemanticLabel} -->
   final String? semanticLabel;
 
-  /// Creates a hand-drawn switch, 60 by 24 logical pixels.
+  /// How much room the control claims for taps. [WiredTapTargetSize.padded],
+  /// the default, pads it to at least 48 by 48 logical pixels around the
+  /// drawing; [WiredTapTargetSize.shrinkWrap] claims only the drawing.
+  final WiredTapTargetSize tapTargetSize;
+
+  /// Creates a hand-drawn switch. It draws 60 by 24 logical pixels and, by
+  /// default, takes taps across a 60 by 48 area.
   const WiredSwitch({
     super.key,
     required this.value,
@@ -36,6 +43,7 @@ class WiredSwitch extends HookWidget {
     this.activeColor,
     this.inactiveColor,
     this.semanticLabel,
+    this.tapTargetSize = WiredTapTargetSize.padded,
   });
 
   static const double _trackWidth = 60.0;
@@ -59,51 +67,54 @@ class WiredSwitch extends HookWidget {
       label: semanticLabel,
       toggled: value,
       enabled: onChanged != null,
-      child: WiredActivatable(
-        enabled: onChanged != null,
-        onActivate: onChanged == null ? null : () => onChanged!(!value),
-        child: SizedBox(
-          width: _trackWidth,
-          height: _thumbSize,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.centerLeft,
-            children: [
-              SizedBox(
-                width: _trackWidth,
-                height: _trackHeight,
-                child: WiredCanvas(
-                  painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
-                    borderRadius: BorderRadius.circular(12),
-                    fillColor: value
-                        ? effectiveActiveColor
-                        : effectiveInactiveColor,
-                    borderColor: theme.borderColor,
-                  ),
-                  // The off track stays bare paper unless a colour is given.
-                  fillerType: value || inactiveColor != null
-                      ? RoughFilter.solidFiller
-                      : RoughFilter.noFiller,
-                ),
-              ),
-              Positioned(
-                left: animation,
-                child: SizedBox(
-                  width: _thumbSize,
-                  height: _thumbSize,
+      child: WiredTapTarget(
+        size: tapTargetSize,
+        child: WiredActivatable(
+          enabled: onChanged != null,
+          onActivate: onChanged == null ? null : () => onChanged!(!value),
+          child: SizedBox(
+            width: _trackWidth,
+            height: _thumbSize,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.centerLeft,
+              children: [
+                SizedBox(
+                  width: _trackWidth,
+                  height: _trackHeight,
                   child: WiredCanvas(
-                    painter: WiredCircleBase(
+                    painter: WiredRoundedRectangleBase(
                       strokeWidth: theme.strokeWidth,
-                      diameterRatio: 1,
-                      fillColor: theme.fillColor,
+                      borderRadius: BorderRadius.circular(12),
+                      fillColor: value
+                          ? effectiveActiveColor
+                          : effectiveInactiveColor,
                       borderColor: theme.borderColor,
                     ),
-                    fillerType: RoughFilter.solidFiller,
+                    // The off track stays bare paper unless a colour is given.
+                    fillerType: value || inactiveColor != null
+                        ? RoughFilter.solidFiller
+                        : RoughFilter.noFiller,
                   ),
                 ),
-              ),
-            ],
+                Positioned(
+                  left: animation,
+                  child: SizedBox(
+                    width: _thumbSize,
+                    height: _thumbSize,
+                    child: WiredCanvas(
+                      painter: WiredCircleBase(
+                        strokeWidth: theme.strokeWidth,
+                        diameterRatio: 1,
+                        fillColor: theme.fillColor,
+                        borderColor: theme.borderColor,
+                      ),
+                      fillerType: RoughFilter.solidFiller,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

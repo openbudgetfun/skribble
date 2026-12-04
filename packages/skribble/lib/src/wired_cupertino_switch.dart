@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_thumb_animation.dart';
 
@@ -37,6 +38,11 @@ class WiredCupertinoSwitch extends HookWidget {
   /// <!-- {/dartSemanticLabel} -->
   final String? semanticLabel;
 
+  /// How much room the control claims for taps. [WiredTapTargetSize.padded],
+  /// the default, pads it to at least 48 by 48 logical pixels around the
+  /// drawing; [WiredTapTargetSize.shrinkWrap] claims only the drawing.
+  final WiredTapTargetSize tapTargetSize;
+
   static const double _trackWidth = 52.0;
   static const double _trackHeight = 32.0;
   static const double _thumbSize = 28.0;
@@ -51,6 +57,7 @@ class WiredCupertinoSwitch extends HookWidget {
     this.thumbColor,
     this.applyTheme = false,
     this.semanticLabel,
+    this.tapTargetSize = WiredTapTargetSize.padded,
   });
 
   @override
@@ -73,51 +80,54 @@ class WiredCupertinoSwitch extends HookWidget {
       label: semanticLabel,
       toggled: value,
       enabled: enabled,
-      child: WiredActivatable(
-        onActivate: enabled ? () => onChanged!(!value) : null,
-        child: buildWiredElement(
-          child: AnimatedOpacity(
-            opacity: enabled ? 1.0 : 0.4,
-            duration: const Duration(milliseconds: 150),
-            child: SizedBox(
-              width: _trackWidth,
-              height: _trackHeight,
-              child: Stack(
-                alignment: Alignment.centerLeft,
-                children: [
-                  // Track
-                  SizedBox(
-                    width: _trackWidth,
-                    height: _trackHeight,
-                    child: WiredCanvas(
-                      painter: WiredRoundedRectangleBase(
-                        strokeWidth: theme.strokeWidth,
-                        borderRadius: BorderRadius.circular(16),
-                        fillColor: value
-                            ? effectiveActiveColor
-                            : effectiveInactiveColor,
-                        borderColor: theme.borderColor,
-                      ),
-                      fillerType: RoughFilter.solidFiller,
-                    ),
-                  ),
-                  // Thumb
-                  Positioned(
-                    left: animation,
-                    child: SizedBox(
-                      width: _thumbSize,
-                      height: _thumbSize,
+      child: WiredTapTarget(
+        size: tapTargetSize,
+        child: WiredActivatable(
+          onActivate: enabled ? () => onChanged!(!value) : null,
+          child: buildWiredElement(
+            child: AnimatedOpacity(
+              opacity: enabled ? 1.0 : 0.4,
+              duration: const Duration(milliseconds: 150),
+              child: SizedBox(
+                width: _trackWidth,
+                height: _trackHeight,
+                child: Stack(
+                  alignment: Alignment.centerLeft,
+                  children: [
+                    // Track
+                    SizedBox(
+                      width: _trackWidth,
+                      height: _trackHeight,
                       child: WiredCanvas(
-                        painter: WiredCircleBase(
+                        painter: WiredRoundedRectangleBase(
                           strokeWidth: theme.strokeWidth,
-                          fillColor: effectiveThumbColor,
+                          borderRadius: BorderRadius.circular(16),
+                          fillColor: value
+                              ? effectiveActiveColor
+                              : effectiveInactiveColor,
                           borderColor: theme.borderColor,
                         ),
                         fillerType: RoughFilter.solidFiller,
                       ),
                     ),
-                  ),
-                ],
+                    // Thumb
+                    Positioned(
+                      left: animation,
+                      child: SizedBox(
+                        width: _thumbSize,
+                        height: _thumbSize,
+                        child: WiredCanvas(
+                          painter: WiredCircleBase(
+                            strokeWidth: theme.strokeWidth,
+                            fillColor: effectiveThumbColor,
+                            borderColor: theme.borderColor,
+                          ),
+                          fillerType: RoughFilter.solidFiller,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
