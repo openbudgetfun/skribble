@@ -143,8 +143,8 @@ class WiredSlider extends HookWidget {
                       painter: WiredRoundedRectangleBase(
                         strokeWidth: theme.strokeWidth,
                         borderRadius: BorderRadius.circular(9),
-                        fillColor: theme.markerColor,
-                        borderColor: theme.markerColor,
+                        fillColor: theme.activeColor,
+                        borderColor: theme.activeColor,
                       ),
                       fillerType: RoughFilter.solidFiller,
                     ),

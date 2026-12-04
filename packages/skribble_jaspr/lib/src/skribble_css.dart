@@ -24,7 +24,10 @@
 /// | `--skribble-on-accent`    | Text on accent fills                       |
 /// | `--skribble-marker`       | Marker highlights                          |
 /// | `--skribble-on-marker`    | Text on a marker highlight                 |
+/// | `--skribble-active`       | Switched-on and filled controls            |
 /// | `--skribble-wash-1` … `6` | Vivid washes for colour-coding content     |
+/// | `--skribble-on-wash`      | Text on a solid wash                       |
+/// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in (30%) |
 /// | `--skribble-stroke-width` | Outline width at every size                |
 /// | `--skribble-font`         | Button labels and `.skribble-page`         |
 ///
@@ -32,11 +35,24 @@
 /// and `--skribble-highlight` (set by `WiredHighlight.color`). The classes
 /// `skribble-wash-1` to `skribble-wash-6` set `--skribble-fill` to one of
 /// the washes, so `WiredBox(fillStyle: RoughFillStyle.solid, classes:
-/// 'skribble-wash-3', ...)` colour-codes a box.
+/// 'skribble-wash-3', ...)` colour-codes a box, and text inside a solid
+/// wash turns to `--skribble-on-wash`. The classes `skribble-tint-1` to
+/// `skribble-tint-6` give any element a soft tint of a wash as its
+/// background, for sections and panels that carry colour without shouting.
 ///
-/// The defaults are skribble's sunny colourway: plum ink on warm paper, a
-/// tomato accent, a highlighter-yellow marker, and sky, bubblegum, mint,
-/// grape, and tangerine washes. Every wash reads with plum or night text.
+/// The defaults are skribble's sunny colourway: indigo ink on clean paper,
+/// a tomato accent, a highlighter-yellow marker, a sky-blue active colour,
+/// and bubblegum, sky, sunshine, mint, grape, and tangerine washes. Every
+/// wash reads with indigo or night text.
+///
+/// The stylesheet uses modern CSS colour: each colour is an sRGB hex value
+/// that every browser understands, upgraded to a wider-gamut `oklch()`
+/// colour on Display P3 screens (`@media (color-gamut: p3)`), so the washes
+/// glow as brightly as the screen allows. Light and dark values are paired
+/// with `light-dark()`, so setting `color-scheme: light` or `dark` on any
+/// element pins its subtree to that appearance; browsers without
+/// `light-dark()` follow `prefers-color-scheme`. Tints are mixed with
+/// `color-mix(in oklab, …)`, the same mix as Flutter's `theme.tintAt`.
 ///
 /// Motion classes, which all stay still under `prefers-reduced-motion: reduce`:
 ///
@@ -60,28 +76,64 @@
 /// casual faces.
 const String skribbleCss = '''
 :where(:root) {
-  --skribble-ink: #34283f;
-  --skribble-paper: #fffaf0;
-  --skribble-accent: #ff6b4a;
-  --skribble-on-accent: #34283f;
-  --skribble-marker: #ffd43b;
-  --skribble-on-marker: #34283f;
-  --skribble-wash-1: #ffd43b;
-  --skribble-wash-2: #4cc3ff;
-  --skribble-wash-3: #ff85c0;
-  --skribble-wash-4: #3ddc97;
-  --skribble-wash-5: #a98bff;
-  --skribble-wash-6: #ff9f1c;
+  color-scheme: light dark;
+  --skribble-ink: #2a1a40;
+  --skribble-paper: #fffafe;
+  --skribble-accent: #fb6a50;
+  --skribble-on-accent: #2a1a40;
+  --skribble-marker: #fadb2c;
+  --skribble-on-marker: #2a1a40;
+  --skribble-active: #60ccfc;
+  --skribble-wash-1: #fc7eb3;
+  --skribble-wash-2: #60ccfc;
+  --skribble-wash-3: #fadb2c;
+  --skribble-wash-4: #2feda1;
+  --skribble-wash-5: #a879fa;
+  --skribble-wash-6: #fca35a;
+  --skribble-on-wash: #2a1a40;
+  --skribble-tint-amount: 30%;
   --skribble-stroke-width: 2px;
   --skribble-font: "SkribbleNotoSketch", "Skribble Noto Sketch", "Skribble", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
 }
 
+/* Browsers without light-dark() switch on the system appearance. */
 @media (prefers-color-scheme: dark) {
   :where(:root) {
-    --skribble-ink: #fffaf0;
-    --skribble-paper: #292331;
-    --skribble-on-accent: #292331;
-    --skribble-on-marker: #292331;
+    --skribble-ink: #fffafe;
+    --skribble-paper: #181232;
+    --skribble-on-accent: #181232;
+    --skribble-on-marker: #181232;
+    --skribble-on-wash: #181232;
+  }
+}
+
+/* light-dark() follows color-scheme, so `color-scheme: dark` on any element
+   pins its subtree to night paper whatever the system says. */
+@supports (color: light-dark(#000, #fff)) {
+  :where(:root) {
+    --skribble-ink: light-dark(#2a1a40, #fffafe);
+    --skribble-paper: light-dark(#fffafe, #181232);
+    --skribble-on-accent: light-dark(#2a1a40, #181232);
+    --skribble-on-marker: light-dark(#2a1a40, #181232);
+    --skribble-on-wash: light-dark(#2a1a40, #181232);
+  }
+}
+
+/* On wide-gamut screens every vivid colour reaches further into Display P3:
+   the same lightness and hue as the hex value, with more chroma. */
+@media (color-gamut: p3) {
+  @supports (color: oklch(0% 0 0)) {
+    :where(:root) {
+      --skribble-accent: oklch(70% 0.232 32);
+      --skribble-marker: oklch(89% 0.202 98);
+      --skribble-active: oklch(80% 0.13 230);
+      --skribble-wash-1: oklch(75% 0.212 355);
+      --skribble-wash-2: oklch(80% 0.13 230);
+      --skribble-wash-3: oklch(89% 0.202 98);
+      --skribble-wash-4: oklch(84% 0.249 160);
+      --skribble-wash-5: oklch(68% 0.202 298);
+      --skribble-wash-6: oklch(79% 0.174 58);
+    }
   }
 }
 
@@ -304,9 +356,9 @@ const String skribbleCss = '''
   stroke: var(--skribble-highlight, var(--skribble-ink));
 }
 
+/* Full strength: a translucent marker on night paper turns muddy. */
 .skribble-highlight .skribble-ink-solid {
   fill: var(--skribble-highlight, var(--skribble-marker));
-  opacity: 0.9;
 }
 
 .skribble-highlight--underline > .skribble-ink {
@@ -353,6 +405,18 @@ const String skribbleCss = '''
 .skribble-wash-4 { --skribble-fill: var(--skribble-wash-4); }
 .skribble-wash-5 { --skribble-fill: var(--skribble-wash-5); }
 .skribble-wash-6 { --skribble-fill: var(--skribble-wash-6); }
+
+/* Text on a solid wash keeps 4.5:1 in both appearances. */
+.skribble-box:has(> .skribble-ink > .skribble-ink-solid)[class*="skribble-wash-"] {
+  color: var(--skribble-on-wash);
+}
+
+.skribble-tint-1 { background-color: color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-2 { background-color: color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-3 { background-color: color-mix(in oklab, var(--skribble-wash-3) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-4 { background-color: color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-5 { background-color: color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-6 { background-color: color-mix(in oklab, var(--skribble-wash-6) var(--skribble-tint-amount), var(--skribble-paper)); }
 
 .skribble-highlight--marker > .skribble-ink {
   top: 0.08em;

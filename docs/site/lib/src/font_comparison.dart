@@ -183,7 +183,7 @@ class _Specimen extends HookWidget {
             key: DocsKeys.fontSpecimen(font.name, level?.name ?? 'original'),
             style: TextStyle(
               inherit: false,
-              color: const Color(0xff34283f),
+              color: const Color(0xff2a1a40),
               fontFamily: family,
               package: original == null ? font.package : null,
               fontSize: size,

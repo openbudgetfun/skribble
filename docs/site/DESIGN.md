@@ -1,9 +1,9 @@
 ---
 name: skribble documentation
-description: Warm paper, playful ink, and working hand-drawn Flutter components.
+description: Clean paper, deep indigo ink, vivid washes, and working hand-drawn Flutter components.
 colors:
-  paper: "#fffaf0"
-  ink: "#34283f"
+  paper: "#fffafe"
+  ink: "#2a1a40"
   quiet-ink: "#796c7a"
   link-ink: "#714265"
   coral: "#e87960"
@@ -100,13 +100,13 @@ components:
 
 **Creative North Star: "A little ink. A lot of possibility."**
 
-The documentation is a working expression of the Wired identity: warm paper, hand-lettered plum text, rough outlines, restrained marker overlap, and coloured hatching. Playful is the default. The Pen picker offers Gentle, Playful, and Expressive, changing the rough geometry and code lettering throughout the site; prose stays in Noto Sketch.
+The documentation is a working expression of the Wired identity: clean paper, hand-lettered indigo text, rough outlines, vivid washes, and coloured hatching. Playful is the default. The Pen picker offers Gentle, Playful, and Expressive, changing the rough geometry and code lettering throughout the site; prose stays in Noto Sketch.
 
 Reading space stays calm around the interactive ink. Examples use real Wired controls, and decorative movement leaves text and layout available. The binding product constraints are readable, selectable documentation on phones and desktops, keyboard navigation, accessible controls, and reduced-motion support; see [PRODUCT.md](PRODUCT.md).
 
 **Key Characteristics:**
 
-- Warm paper and dark plum ink.
+- Clean paper and deep indigo ink.
 - Playful lettering and seed-stable rough geometry.
 - Colour and hatching on working examples.
 - Open reading space with compact navigation.
@@ -129,7 +129,7 @@ Warm neutral surfaces carry plum text, with coral marking the working filled act
 
 ### Neutral
 
-- **Warm paper** (`paper`) is the documentation canvas.
+- **Clean paper** (`paper`) is the documentation canvas.
 - **Quiet ink** (`quiet-ink`) identifies secondary copy, navigation groups, breadcrumbs, and the search hint.
 - **Selected paper** (`selected-paper`) identifies the current navigation item.
 - **Code paper** and **inline code paper** distinguish source text from surrounding prose.

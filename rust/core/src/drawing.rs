@@ -72,7 +72,7 @@ pub enum InkScaling {
 /// drawing.push_stroke("M 1 1 L 19 9".to_owned(), Theme::SKRIBBLE.ink(), 1.6);
 /// let svg = drawing.to_svg(Appearance::Light);
 /// assert!(svg.starts_with("<svg"));
-/// assert!(svg.contains(r##"stroke="#34283f""##));
+/// assert!(svg.contains(r##"stroke="#2a1a40""##));
 /// ```
 #[derive(Debug, Clone, PartialEq)]
 pub struct InkDrawing {
@@ -228,9 +228,9 @@ mod tests {
 		let light = drawing.to_svg(Appearance::Light);
 		let dark = drawing.to_svg(Appearance::Dark);
 		assert!(light.contains(r#"viewBox="0 0 100 50""#));
-		assert!(light.contains(r##"fill="#ffd43b""##));
-		assert!(light.contains(r##"stroke="#34283f""##));
-		assert!(dark.contains(r##"stroke="#fffaf0""##));
+		assert!(light.contains(r##"fill="#fadb2c""##));
+		assert!(light.contains(r##"stroke="#2a1a40""##));
+		assert!(dark.contains(r##"stroke="#fffafe""##));
 		assert!(!light.contains("preserveAspectRatio"));
 	}
 

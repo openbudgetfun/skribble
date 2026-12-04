@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:skribble/skribble.dart';
 
 /// A reusable showcase wrapper that displays a component with a title
 /// and optional description.
@@ -7,7 +8,7 @@ class ComponentShowcase extends HookWidget {
   /// Bold heading shown above the component.
   final String title;
 
-  /// Optional grey caption under the [title].
+  /// Optional caption under the [title], in the theme's muted ink.
   final String? description;
 
   /// The component being shown.
@@ -23,6 +24,7 @@ class ComponentShowcase extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       child: Column(
@@ -36,7 +38,7 @@ class ComponentShowcase extends HookWidget {
             const SizedBox(height: 4),
             Text(
               description!,
-              style: TextStyle(fontSize: 13, color: Colors.grey[600]),
+              style: TextStyle(fontSize: 13, color: theme.disabledTextColor),
             ),
           ],
           const SizedBox(height: 12),
@@ -47,7 +49,8 @@ class ComponentShowcase extends HookWidget {
   }
 }
 
-/// Groups multiple showcases under a section heading.
+/// Groups multiple showcases under a section heading, marked with a
+/// highlighter in one of the theme's washes so every page carries colour.
 class ShowcaseSection extends HookWidget {
   /// Section heading, usually the widget's class name.
   final String title;
@@ -64,17 +67,28 @@ class ShowcaseSection extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    // The same title always takes the same wash, and neighbouring sections
+    // usually differ.
+    final index = title.codeUnits.fold(0, (sum, unit) => sum + unit);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-          child: Text(
-            title,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          child: WiredHighlight(
+            color: theme.accentAt(index),
+            seed: index,
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ),
-        const Divider(),
+        const WiredDivider(),
         ...children,
       ],
     );

@@ -285,8 +285,8 @@ String sliderThumbDataUri() {
   );
   final svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">',
-    '<path d="${ink.solid}" fill="#e87960"/>',
-    '<path d="${ink.outline}" fill="none" stroke="#34283f" ',
+    '<path d="${ink.solid}" fill="#fb6a50"/>',
+    '<path d="${ink.outline}" fill="none" stroke="#2a1a40" ',
     'stroke-width="2" stroke-linecap="round"/></svg>',
   ].join();
 

@@ -71,7 +71,7 @@ class SitePage extends StatelessComponent {
       base: config.basePath,
       meta: {
         'description': description,
-        'theme-color': '#fffaf0',
+        'theme-color': '#fffafe',
         'color-scheme': 'light dark',
         if (noIndex) 'robots': 'noindex',
       },

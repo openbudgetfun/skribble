@@ -14,9 +14,10 @@
 //! let sunny = Colorway::default();
 //! assert_eq!(sunny.marker(Appearance::Light), swatch::SUNSHINE);
 //! assert_eq!(sunny.accent(Appearance::Light), swatch::TOMATO);
+//! assert_eq!(sunny.active(Appearance::Light), swatch::SKY);
 //! assert_eq!(sunny.wash(Appearance::Light, 1), swatch::SKY);
-//! assert_eq!(sunny.wash(Appearance::Light, 6), swatch::SUNSHINE);
-//! assert_eq!(swatch::SUNSHINE.css_hex(), "#ffd43b");
+//! assert_eq!(sunny.wash(Appearance::Light, 6), swatch::BUBBLEGUM);
+//! assert_eq!(swatch::SUNSHINE.css_hex(), "#fadb2c");
 //! ```
 
 /// The outline width, in logical pixels, skribble draws with by default.
@@ -55,7 +56,7 @@ impl Rgba {
 		Self::new((rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8, 0xff)
 	}
 
-	/// This colour as a CSS hex colour, such as `#ffd43b`, with an alpha pair
+	/// This colour as a CSS hex colour, such as `#fadb2c`, with an alpha pair
 	/// only when it is translucent.
 	pub fn css_hex(self) -> String {
 		let rgb = format!("#{:02x}{:02x}{:02x}", self.red, self.green, self.blue);
@@ -94,7 +95,7 @@ impl Rgba {
 /// use skribble_core::colorway::readable_on;
 /// use skribble_core::colorway::swatch;
 ///
-/// // Plum ink reads on sunshine in the light appearance…
+/// // Indigo ink reads on sunshine in the light appearance…
 /// assert_eq!(readable_on(swatch::SUNSHINE, swatch::INK, swatch::PAPER), swatch::INK);
 /// // …and on night paper the label flips to the dark paper colour.
 /// assert_eq!(readable_on(swatch::SUNSHINE, swatch::PAPER, swatch::NIGHT), swatch::NIGHT);
@@ -110,21 +111,22 @@ pub fn readable_on(background: Rgba, ink: Rgba, paper: Rgba) -> Rgba {
 /// skribble's named colours, the same values as Flutter's `WiredPalette`.
 ///
 /// The vivid colours ([`SUNSHINE`](swatch::SUNSHINE) through [`CHERRY_GLOW`](swatch::CHERRY_GLOW)) are the markers,
-/// accents, and washes of the [`Colorway`]s. Each reads with plum [`INK`](swatch::INK) or
+/// accents, and washes of the [`Colorway`]s. Each sits at the edge of the sRGB gamut for its lightness, defined in
+/// OKLCH as in the `skribble_jaspr` stylesheet, and reads with indigo [`INK`](swatch::INK) or
 /// with [`NIGHT`](swatch::NIGHT) text at 4.5:1 or better.
 pub mod swatch {
 	use super::Rgba;
 
-	/// Warm paper: the light page and the dark appearance's ink.
-	pub const PAPER: Rgba = Rgba::hex(0xff_fa_f0);
-	/// A deep plum night: the dark page.
-	pub const NIGHT: Rgba = Rgba::hex(0x29_23_31);
-	/// Plum ink: outlines and running text on paper.
-	pub const INK: Rgba = Rgba::hex(0x34_28_3f);
-	/// Faded plum ink, for disabled labels on paper.
-	pub const MUTED_INK: Rgba = Rgba::hex(0x73_66_78);
+	/// Clean paper with a whisper of pink, `oklch(99% 0.012 330)`: the light page and the dark appearance's ink.
+	pub const PAPER: Rgba = Rgba::hex(0xff_fa_fe);
+	/// A deep indigo night, `oklch(21% 0.06 288)`: the dark page.
+	pub const NIGHT: Rgba = Rgba::hex(0x18_1232);
+	/// Deep indigo ink, `oklch(26% 0.07 300)`: outlines and running text on paper.
+	pub const INK: Rgba = Rgba::hex(0x2a_1a_40);
+	/// Faded indigo ink, for disabled labels on paper.
+	pub const MUTED_INK: Rgba = Rgba::hex(0x6c_59_84);
 	/// Faded paper, for disabled labels on night.
-	pub const MUTED_PAPER: Rgba = Rgba::hex(0xb9_ac_bf);
+	pub const MUTED_PAPER: Rgba = Rgba::hex(0xbc_b1_d3);
 
 	/// A pale purple wash: the quiet colourway's marker.
 	pub const LILAC: Rgba = Rgba::hex(0xe5_dd_f4);
@@ -134,46 +136,48 @@ pub mod swatch {
 	pub const SAGE: Rgba = Rgba::hex(0xdd_ea_d9);
 	/// A pale butter wash.
 	pub const BUTTER: Rgba = Rgba::hex(0xf6_e8_af);
-	/// A deep plum wash: the quiet colourway's marker on night.
-	pub const DUSK: Rgba = Rgba::hex(0x4a_3b_5e);
+	/// A deep violet wash: the quiet colourway's marker on night.
+	pub const DUSK: Rgba = Rgba::hex(0x41_33_62);
 	/// A soft coral.
 	pub const CORAL: Rgba = Rgba::hex(0xe8_79_60);
 	/// A soft blush pink.
 	pub const BLUSH: Rgba = Rgba::hex(0xf5_9c_9c);
 
 	/// Highlighter yellow: the default marker.
-	pub const SUNSHINE: Rgba = Rgba::hex(0xff_d4_3b);
+	pub const SUNSHINE: Rgba = Rgba::hex(0xfa_db_2c);
 	/// A juicy tomato red: the default accent on primary actions.
-	pub const TOMATO: Rgba = Rgba::hex(0xff_6b_4a);
+	pub const TOMATO: Rgba = Rgba::hex(0xfb_6a_50);
 	/// A bright tangerine orange.
-	pub const TANGERINE: Rgba = Rgba::hex(0xff_9f_1c);
+	pub const TANGERINE: Rgba = Rgba::hex(0xfc_a3_5a);
 	/// A clear sky blue.
-	pub const SKY: Rgba = Rgba::hex(0x4c_c3_ff);
+	pub const SKY: Rgba = Rgba::hex(0x60_cc_fc);
 	/// A glowing aqua.
-	pub const AQUA: Rgba = Rgba::hex(0x6b_e3_f2);
+	pub const AQUA: Rgba = Rgba::hex(0x31_ef_f8);
 	/// A fresh mint green.
-	pub const MINT: Rgba = Rgba::hex(0x3d_dc_97);
+	pub const MINT: Rgba = Rgba::hex(0x2f_ed_a1);
 	/// An acid lime.
-	pub const LIME: Rgba = Rgba::hex(0xc4_f0_4d);
+	pub const LIME: Rgba = Rgba::hex(0xc1_f9_2e);
 	/// A bubblegum pink.
-	pub const BUBBLEGUM: Rgba = Rgba::hex(0xff_85_c0);
+	pub const BUBBLEGUM: Rgba = Rgba::hex(0xfc_7e_b3);
+	/// A shocking magenta, `oklch(68% 0.254 345)`: the loudest colour.
+	pub const MAGENTA: Rgba = Rgba::hex(0xfb_39_bb);
 	/// A grape violet.
-	pub const GRAPE: Rgba = Rgba::hex(0xa9_8b_ff);
+	pub const GRAPE: Rgba = Rgba::hex(0xa8_79_fa);
 	/// A cornflower cobalt blue.
-	pub const COBALT: Rgba = Rgba::hex(0x6a_a6_ff);
+	pub const COBALT: Rgba = Rgba::hex(0x54_97_fa);
 	/// A cherry red for errors on paper.
-	pub const CHERRY: Rgba = Rgba::hex(0xd6_1f_45);
+	pub const CHERRY: Rgba = Rgba::hex(0xcf_17_48);
 	/// A glowing cherry for errors on night.
-	pub const CHERRY_GLOW: Rgba = Rgba::hex(0xff_6b_81);
+	pub const CHERRY_GLOW: Rgba = Rgba::hex(0xfb_71_88);
 }
 
 /// Light or dark: which page a colour is drawn on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Appearance {
-	/// Plum ink on warm paper.
+	/// Indigo ink on clean paper.
 	#[default]
 	Light,
-	/// Paper-coloured ink on a plum night.
+	/// Paper-coloured ink on a deep indigo night.
 	Dark,
 }
 
@@ -212,15 +216,15 @@ impl Appearance {
 }
 
 const SUNNY: [Rgba; 6] = [
-	swatch::SUNSHINE,
-	swatch::SKY,
 	swatch::BUBBLEGUM,
+	swatch::SKY,
+	swatch::SUNSHINE,
 	swatch::MINT,
 	swatch::GRAPE,
 	swatch::TANGERINE,
 ];
 const BERRY: [Rgba; 6] = [
-	swatch::BUBBLEGUM,
+	swatch::MAGENTA,
 	swatch::GRAPE,
 	swatch::TANGERINE,
 	swatch::AQUA,
@@ -247,22 +251,26 @@ const QUIET: [Rgba; 4] = [swatch::LILAC, swatch::PEACH, swatch::SAGE, swatch::BU
 const QUIET_DARK: [Rgba; 1] = [swatch::DUSK];
 
 /// A named set of vivid colours: the marker under selected things, the accent
-/// on the one primary action, and a run of washes for colour-coding content.
+/// on the one primary action, the active colour of switched-on controls, and
+/// a run of washes for colour-coding content.
 ///
-/// Every colourway keeps plum ink on warm paper (or paper ink on night) and
+/// Every colourway keeps indigo ink on clean paper (or paper ink on night) and
 /// changes only the colour. [`Colorway::Sunny`] is the default;
 /// [`Colorway::Quiet`] is the calm lilac look for briefs that ask for one.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Colorway {
-	/// Highlighter yellow and tomato red, with sky, bubblegum, mint, grape,
-	/// and tangerine washes. The default.
+	/// Highlighter yellow, tomato red, and sky blue, with bubblegum, mint,
+	/// grape, and tangerine washes. The default.
 	#[default]
 	Sunny,
-	/// Bubblegum pink and grape violet, with tangerine, aqua, and sunshine.
+	/// Bubblegum pink, grape violet, and electric aqua, with magenta,
+	/// tangerine, and sunshine.
 	Berry,
-	/// Glowing aqua and cobalt blue, with mint, lime, and a tangerine spark.
+	/// Electric aqua, cobalt blue, and neon mint, with lime, grape, and a
+	/// tangerine spark.
 	Ocean,
-	/// Acid lime and juicy tangerine, with sunshine, bubblegum, and sky.
+	/// Acid lime, juicy tangerine, and hot magenta, with sunshine, bubblegum,
+	/// and sky.
 	Citrus,
 	/// Lilac, peach, sage, and butter washes, for apps that want to whisper.
 	Quiet,
@@ -303,6 +311,19 @@ impl Colorway {
 		}
 	}
 
+	/// The fill of switched-on and filled controls: switch tracks, slider and
+	/// progress fills, checked boxes, and completed steps. It differs from the
+	/// marker and the accent, so a screen shows three colours, not one.
+	pub const fn active(self, appearance: Appearance) -> Rgba {
+		match (self, appearance) {
+			(Self::Sunny, _) => swatch::SKY,
+			(Self::Berry, _) => swatch::AQUA,
+			(Self::Ocean, _) => swatch::MINT,
+			(Self::Citrus, _) => swatch::MAGENTA,
+			(Self::Quiet, Appearance::Light) => swatch::SAGE,
+			(Self::Quiet, Appearance::Dark) => swatch::DUSK,
+		}
+	}
 	/// The washes for colour-coding cards, chips, and series, in order. Never
 	/// empty.
 	pub const fn washes(self, appearance: Appearance) -> &'static [Rgba] {
@@ -330,9 +351,9 @@ mod tests {
 
 	#[test]
 	fn hex_unpacks_channels() {
-		assert_eq!(swatch::TOMATO, Rgba::new(0xff, 0x6b, 0x4a, 0xff));
+		assert_eq!(swatch::TOMATO, Rgba::new(0xfb, 0x6a, 0x50, 0xff));
 		assert_eq!(Rgba::new(1, 2, 3, 0x80).css_hex(), "#01020380");
-		assert_eq!(swatch::INK.css_hex(), "#34283f");
+		assert_eq!(swatch::INK.css_hex(), "#2a1a40");
 	}
 
 	#[test]
@@ -348,7 +369,11 @@ mod tests {
 	fn every_wash_keeps_readable_ink_in_both_appearances() {
 		for colorway in Colorway::ALL {
 			for appearance in Appearance::ALL {
-				let marks = [colorway.marker(appearance), colorway.accent(appearance)];
+				let marks = [
+					colorway.marker(appearance),
+					colorway.accent(appearance),
+					colorway.active(appearance),
+				];
 				for wash in colorway.washes(appearance).iter().chain(&marks) {
 					let ink = appearance.ink_on(*wash);
 					assert!(
@@ -374,7 +399,7 @@ mod tests {
 	#[test]
 	fn washes_cycle() {
 		let sunny = Colorway::Sunny;
-		assert_eq!(sunny.wash(Appearance::Light, 0), swatch::SUNSHINE);
+		assert_eq!(sunny.wash(Appearance::Light, 0), swatch::BUBBLEGUM);
 		assert_eq!(sunny.wash(Appearance::Light, 7), swatch::SKY);
 		assert_eq!(Colorway::Quiet.wash(Appearance::Dark, 3), swatch::DUSK);
 		for colorway in Colorway::ALL {

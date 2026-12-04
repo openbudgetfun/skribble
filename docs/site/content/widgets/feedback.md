@@ -147,7 +147,7 @@ const WiredProgress(semanticLabel: 'Working');
 
 ### Notes
 
-- The fill is the theme's `markerColor` under an ink outline.
+- The fill is the theme's `activeColor` under an ink outline.
 - The glide is decorative and settles immediately when `WiredMotion` or the platform turns motion off. The indeterminate sweep keeps moving, like Flutter's own indicators, because it tells people work is happening.
 - Values outside 0 to 1 are clamped. Right-to-left text fills from the right.
 - The fill is laid out inside the track's ink, so its painted edge lands exactly on the value and even a small value shows.

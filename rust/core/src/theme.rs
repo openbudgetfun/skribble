@@ -16,19 +16,23 @@ pub struct Palette {
 	pub paper: Rgba,
 	/// Disabled labels.
 	pub muted_ink: Rgba,
-	/// The highlighter under selected and active things: switches, progress,
-	/// marker highlights, and default box fills.
+	/// The highlighter under selected things: marker highlights and default
+	/// box fills.
 	pub marker: Rgba,
 	/// The fill of the one primary action on a screen.
 	pub accent: Rgba,
+	/// The fill of switched-on and filled controls: switch tracks and
+	/// progress fills.
+	pub active: Rgba,
 	/// The washes for colour-coding cards, chips, and series, in order.
 	/// Never empty.
 	pub washes: &'static [Rgba],
 }
 
 impl Palette {
-	/// `colorway` in `appearance`: plum ink on warm paper, or paper ink on a
-	/// plum night, with the colourway's marker, accent, and washes.
+	/// `colorway` in `appearance`: indigo ink on clean paper, or paper ink on
+	/// a deep indigo night, with the colourway's marker, accent, active
+	/// colour, and washes.
 	pub const fn colorway(colorway: Colorway, appearance: Appearance) -> Self {
 		Self {
 			ink: appearance.ink(),
@@ -36,14 +40,15 @@ impl Palette {
 			muted_ink: appearance.muted_ink(),
 			marker: colorway.marker(appearance),
 			accent: colorway.accent(appearance),
+			active: colorway.active(appearance),
 			washes: colorway.washes(appearance),
 		}
 	}
 
-	/// skribble's light palette: the sunny colourway on warm paper.
+	/// skribble's light palette: the sunny colourway on clean paper.
 	pub const LIGHT: Self = Self::colorway(Colorway::Sunny, Appearance::Light);
 
-	/// skribble's dark palette: the sunny colourway on a plum night.
+	/// skribble's dark palette: the sunny colourway on a deep indigo night.
 	pub const DARK: Self = Self::colorway(Colorway::Sunny, Appearance::Dark);
 
 	/// The wash for item `index`, cycling through [`Self::washes`].
@@ -180,7 +185,7 @@ impl Theme {
 		}
 	}
 
-	/// The marker tone, the highlighter under selected and active things.
+	/// The marker tone, the highlighter under selected things.
 	pub const fn marker(&self) -> Tone {
 		Tone {
 			light: self.light.marker,
@@ -193,6 +198,14 @@ impl Theme {
 		Tone {
 			light: self.light.accent,
 			dark: self.dark.accent,
+		}
+	}
+
+	/// The active tone, for switched-on and filled controls.
+	pub const fn active(&self) -> Tone {
+		Tone {
+			light: self.light.active,
+			dark: self.dark.active,
 		}
 	}
 
@@ -223,6 +236,11 @@ impl Theme {
 	pub fn on_marker(&self) -> Tone {
 		self.on(self.marker())
 	}
+
+	/// The tone for marks on the active colour.
+	pub fn on_active(&self) -> Tone {
+		self.on(self.active())
+	}
 }
 
 impl Default for Theme {
@@ -242,6 +260,7 @@ mod tests {
 		assert_eq!(theme, Theme::colorway(Colorway::Sunny));
 		assert_eq!(theme.marker().light, swatch::SUNSHINE);
 		assert_eq!(theme.accent().light, swatch::TOMATO);
+		assert_eq!(theme.active().light, swatch::SKY);
 		assert_eq!(theme.ink().light, swatch::INK);
 		assert_eq!(theme.paper().dark, swatch::NIGHT);
 	}
@@ -249,7 +268,7 @@ mod tests {
 	#[test]
 	fn washes_cycle_by_index() {
 		let theme = Theme::SKRIBBLE;
-		assert_eq!(theme.accent_at(0).light, swatch::SUNSHINE);
+		assert_eq!(theme.accent_at(0).light, swatch::BUBBLEGUM);
 		assert_eq!(theme.accent_at(1).light, swatch::SKY);
 		assert_eq!(theme.accent_at(6), theme.accent_at(0));
 		let quiet = Theme::colorway(Colorway::Quiet);

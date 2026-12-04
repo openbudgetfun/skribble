@@ -619,6 +619,45 @@ void main() {
       );
     });
 
+    test('copyWith and equality cover the active colour', () {
+      final theme = WiredThemeData();
+      expect(theme.activeColor, WiredPalette.sky);
+      final changed = theme.copyWith(activeColor: WiredPalette.mint);
+      expect(changed.activeColor, WiredPalette.mint);
+      expect(changed, isNot(theme));
+      expect(changed.hashCode, isNot(theme.hashCode));
+      expect(theme.onActiveColor, WiredPalette.ink);
+      expect(
+        WiredThemeData.cuddly(brightness: Brightness.dark).onActiveColor,
+        WiredPalette.night,
+      );
+    });
+
+    test('tintAt mixes a wash into the paper', () {
+      final day = WiredThemeData();
+      final night = WiredThemeData.cuddly(brightness: Brightness.dark);
+      for (final theme in [day, night]) {
+        for (var i = 0; i < theme.accents.length; i++) {
+          final tint = theme.tintAt(i);
+          expect(tint, isNot(theme.fillColor));
+          expect(tint, isNot(theme.accentAt(i)));
+          // Running text keeps AA contrast on every tint.
+          final ink = theme.textColor.computeLuminance();
+          final wash = tint.computeLuminance();
+          final ratio = ink > wash
+              ? (ink + .05) / (wash + .05)
+              : (wash + .05) / (ink + .05);
+          expect(ratio, greaterThanOrEqualTo(4.5), reason: '$i on $tint');
+        }
+      }
+      expect(day.tintAt(0, amount: 0), day.fillColor);
+    });
+
+    test('dark paper is never lifted toward white', () {
+      final night = WiredThemeData.cuddly(brightness: Brightness.dark);
+      expect(night.paperBackgroundColor, night.fillColor);
+    });
+
     test('the Material scheme carries the accent as tertiary', () {
       final scheme = WiredThemeData().toColorScheme();
       expect(scheme.tertiary, WiredPalette.tomato);

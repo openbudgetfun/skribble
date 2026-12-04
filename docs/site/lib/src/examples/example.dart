@@ -269,7 +269,7 @@ class _PaperDotsPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0x2e34283f);
+    final paint = Paint()..color = const Color(0x2e2a1a40);
     for (var y = _spacing / 2; y < size.height; y += _spacing) {
       for (var x = _spacing / 2; x < size.width; x += _spacing) {
         canvas.drawCircle(Offset(x, y), .9, paint);

@@ -2,7 +2,7 @@
 
 skribble's hand-drawn design system for Rust, free of any UI framework. It holds the primitives every Rust renderer of [skribble](https://openbudgetfun.github.io/skribble/) shares:
 
-- **Colours.** The `colorway` module has the sunny, berry, ocean, citrus, and quiet colourways, the named swatches (the same values as Flutter's `WiredPalette`), and WCAG contrast maths. `Theme` and `Palette` build on them: plum ink on warm paper, a marker, an accent for the one loud action, washes for colour-coding with `theme.accent_at(i)`, and `theme.on(wash)` for labels that stay readable on any fill.
+- **Colours.** The `colorway` module has the sunny, berry, ocean, citrus, and quiet colourways, the named swatches (the same values as Flutter's `WiredPalette`), and WCAG contrast maths. `Theme` and `Palette` build on them: indigo ink on clean paper, a marker, an accent for the one loud action, an active colour for switched-on controls, washes for colour-coding with `theme.accent_at(i)`, and `theme.on(wash)` for labels that stay readable on any fill.
 - **Component ink.** The `components` module has the ink behind every skribble component: buttons, boxes, cards, circles, badges, text fields, dividers, checkboxes, radios, switches, progress bars, and highlights. An `Ink` is a shape, its outline, and its fill; its drawing stretches to the component it sits behind.
 - **Scribbles.** `Scribble` draws arrows, curves, and annotations at an explicit size with the pen's tapered ink.
 - **Charts.** The `charts` module draws candlesticks, OHLC bars, lines, areas, bars, volume, and SMA, EMA, and Bollinger overlays with exact price geometry, and computes SMA, EMA, Bollinger Bands, RSI, and MACD with the same numbers as the Flutter `skribble_charts` package.

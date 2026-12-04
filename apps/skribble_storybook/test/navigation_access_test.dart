@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/app.dart';
+import 'package:skribble_storybook/pages/home_page.dart';
 import 'package:skribble_storybook/widgets/roughness_picker.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -52,7 +53,10 @@ void main() {
         await tester.tap(find.byType(StorybookBackButton));
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
-        expect(find.text('Hand-drawn UI components for Flutter'), findsOne);
+        expect(
+          find.byKey(HomePage.titleKey),
+          findsOne,
+        );
       });
     }
   });
@@ -69,7 +73,9 @@ void main() {
     await _pumpAt(tester, '/');
 
     Color paper() => WiredTheme.of(
-      tester.element(find.text('Hand-drawn UI components for Flutter')),
+      tester.element(
+        find.byKey(HomePage.titleKey),
+      ),
     ).fillColor;
     final day = paper();
     final toolbar = tester.getSize(find.byType(WiredRoughnessPicker));

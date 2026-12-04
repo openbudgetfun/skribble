@@ -67,7 +67,7 @@ Buttons and controls are at least 44 pixels tall and grow with their text. Conte
 
 ## 3. Colour it
 
-skribble is a sticker book, not a pencil sketch on grey paper (see [Vivid and alive](vivid-design)). The default `Theme` is the sunny colourway, the same one the Flutter widgets and `skribble_jaspr` use: plum ink on warm paper, paper ink on a plum night in dark mode, a sunshine marker, a tomato accent, and six washes for colour-coding content. Outlines are 1.6 pixels wide with playful roughness.
+skribble is a sticker book, not a pencil sketch on grey paper (see [Vivid and alive](vivid-design)). The default `Theme` is the sunny colourway, the same one the Flutter widgets and `skribble_jaspr` use: deep indigo ink on clean paper, paper ink on a deep indigo night in dark mode, a sunshine marker, a tomato accent, a sky-blue `active()` colour for switched-on controls, and six washes for colour-coding content. Outlines are 1.6 pixels wide with playful roughness.
 
 | Role        | Used by                                                                                       |
 | ----------- | --------------------------------------------------------------------------------------------- |

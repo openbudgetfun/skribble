@@ -26,6 +26,7 @@ WiredThemeData({
   Color fillColor = WiredPalette.paper,
   Color markerColor = WiredPalette.sunshine,
   Color accentColor = WiredPalette.tomato,
+  Color activeColor = WiredPalette.sky,
   List<Color>? accents, // the WiredColorway.sunny washes
   double strokeWidth = kWiredStrokeWidth, // 1.6
   WiredRoughness roughnessLevel = WiredRoughness.playful,
@@ -48,13 +49,14 @@ Most apps start from a colourway instead of the constructor: `WiredThemeData.col
 
 | Parameter            | Type                  | Default                                              | Description                                                                                                                                                |
 | -------------------- | --------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `borderColor`        | `Color`               | `WiredPalette.ink`                                   | The color of every hand-drawn border, outline, and stroke. Plum ink by default.                                                                            |
+| `borderColor`        | `Color`               | `WiredPalette.ink`                                   | The color of every hand-drawn border, outline, and stroke. Deep indigo ink by default.                                                                     |
 | `textColor`          | `Color`               | `WiredPalette.ink`                                   | Primary text color for labels and button text.                                                                                                             |
-| `disabledTextColor`  | `Color`               | `WiredPalette.mutedInk`                              | Text color for disabled widgets. A muted plum by default.                                                                                                  |
+| `disabledTextColor`  | `Color`               | `WiredPalette.mutedInk`                              | Text color for disabled widgets. A muted indigo by default.                                                                                                |
 | `errorColor`         | `Color`               | `WiredPalette.cherry`                                | Ink for errors: the border of an input with error text and the error text itself.                                                                          |
-| `fillColor`          | `Color`               | `WiredPalette.paper`                                 | Background fill for cards, inputs, dialogs, and other surfaces. Warm paper by default.                                                                     |
-| `markerColor`        | `Color`               | `WiredPalette.sunshine`                              | The highlighter wash under selected and active things: navigation indicators, progress and slider fills, switch tracks, selected chips, and segments.      |
+| `fillColor`          | `Color`               | `WiredPalette.paper`                                 | Background fill for cards, inputs, dialogs, and other surfaces. Clean paper by default.                                                                    |
+| `markerColor`        | `Color`               | `WiredPalette.sunshine`                              | The highlighter wash under selected things: navigation indicators, selected chips and segments, toggle buttons, and `WiredHighlight`.                      |
 | `accentColor`        | `Color`               | `WiredPalette.tomato`                                | The fill of primary actions: `WiredFilledButton`, the floating action button, and badges. Labels on it use `onAccentColor`.                                |
+| `activeColor`        | `Color`               | `WiredPalette.sky`                                   | The fill of switched-on and filled controls: switch tracks, checked boxes, selected radios, slider and progress fills, and steps.                          |
 | `accents`            | `List<Color>?`        | `null`: the `WiredColorway.sunny` washes             | Vivid washes for colour-coding cards, chips, tags, and chart series. Read one with `theme.accentAt(index)`, which cycles through the list.                 |
 | `strokeWidth`        | `double`              | `kWiredStrokeWidth` (1.6)                            | Width in logical pixels of the rough-drawn strokes.                                                                                                        |
 | `roughnessLevel`     | `WiredRoughness`      | `WiredRoughness.playful`                             | Coordinated border, icon, pen, and Recursive lettering defaults: `gentle`, `playful`, or `expressive`.                                                     |
@@ -147,7 +149,8 @@ import 'package:skribble/skribble.dart';
 void main() {
   runApp(
     SkribbleApp(
-      // Plum ink on warm paper, with a vivid marker, accent, and washes.
+      // Indigo ink on clean paper, with a vivid marker, accent, active
+      // colour, and washes.
       wiredTheme: WiredThemeData.colorway(WiredColorway.sunny),
       darkWiredTheme: WiredThemeData.colorway(
         WiredColorway.sunny,

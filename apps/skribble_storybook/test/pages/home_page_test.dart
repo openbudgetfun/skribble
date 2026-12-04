@@ -16,7 +16,10 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      expect(find.text('Hand-drawn UI components for Flutter'), findsOneWidget);
+      expect(
+        find.byKey(HomePage.titleKey),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders chart, map, and component category cards', (

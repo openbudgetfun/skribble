@@ -18,7 +18,7 @@ class WiredSwitch extends HookWidget {
   /// traversal.
   final ValueChanged<bool>? onChanged;
 
-  /// The track's fill while on. Defaults to the theme's `markerColor`.
+  /// The track's fill while on. Defaults to the theme's `activeColor`.
   final Color? activeColor;
 
   /// The track's fill while off. Defaults to the theme's `fillColor`.
@@ -60,7 +60,7 @@ class WiredSwitch extends HookWidget {
       end: _trackWidth - _thumbSize,
     );
 
-    final effectiveActiveColor = activeColor ?? theme.markerColor;
+    final effectiveActiveColor = activeColor ?? theme.activeColor;
     final effectiveInactiveColor = inactiveColor ?? theme.fillColor;
     return Semantics(
       container: true,

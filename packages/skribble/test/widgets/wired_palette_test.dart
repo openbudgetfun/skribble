@@ -86,6 +86,7 @@ void main() {
       for (final wash in [
         colorway.marker,
         colorway.accent,
+        colorway.active,
         ...colorway.accents,
       ]) {
         expect(
@@ -136,5 +137,69 @@ void main() {
       WiredColorway.sunny.markerFor(Brightness.dark),
       WiredPalette.sunshine,
     );
+  });
+
+  group('mix', () {
+    test('matches the ends and stays opaque', () {
+      // Round trips through OKLab land within a rounding step of the input.
+      void close(Color a, Color b) {
+        expect((a.r - b.r).abs(), lessThan(0.005));
+        expect((a.g - b.g).abs(), lessThan(0.005));
+        expect((a.b - b.b).abs(), lessThan(0.005));
+      }
+
+      close(
+        WiredPalette.mix(WiredPalette.sky, WiredPalette.paper, 0),
+        WiredPalette.paper,
+      );
+      close(
+        WiredPalette.mix(WiredPalette.sky, WiredPalette.paper, 1),
+        WiredPalette.sky,
+      );
+      close(
+        WiredPalette.mix(WiredPalette.sky, WiredPalette.paper, 5),
+        WiredPalette.sky,
+      );
+      expect(
+        WiredPalette.mix(WiredPalette.grape, WiredPalette.night, .3).a,
+        1,
+      );
+    });
+
+    test('keeps the hue instead of greying out', () {
+      // Halfway from sky to paper stays blue: blue leads red and green.
+      final tint = WiredPalette.mix(WiredPalette.sky, WiredPalette.paper, .5);
+      expect(tint.b, greaterThan(tint.r));
+      expect(
+        tint.computeLuminance(),
+        lessThan(WiredPalette.paper.computeLuminance()),
+      );
+      expect(
+        tint.computeLuminance(),
+        greaterThan(WiredPalette.sky.computeLuminance()),
+      );
+    });
+  });
+
+  test('each vivid colourway gives every role its own colour', () {
+    for (final colorway in WiredColorway.values) {
+      if (colorway == WiredColorway.quiet) continue;
+      for (final brightness in Brightness.values) {
+        final roles = {
+          colorway.markerFor(brightness),
+          colorway.accentFor(brightness),
+          colorway.activeFor(brightness),
+        };
+        expect(roles, hasLength(3), reason: '$colorway $brightness');
+      }
+    }
+    expect(
+      WiredColorway.quiet.activeFor(Brightness.dark),
+      WiredPalette.dusk,
+    );
+  });
+
+  test('the sunny washes do not start with the marker', () {
+    expect(WiredColorway.sunny.accents.first, isNot(WiredPalette.sunshine));
   });
 }

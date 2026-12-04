@@ -199,7 +199,7 @@ HookBuilder(
 ### Notes
 
 - The checkbox draws 27x27 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it.
-- The underlying `Checkbox` uses transparent fill with `theme.borderColor` for the check color.
+- A checked box fills with the theme's `activeColor`, and its check is drawn in `theme.onActiveColor`, so it reads on the wash in light and dark themes. An unchecked box shows the paper.
 - The checkbox is controlled, like Material's: it always shows `value`, and a tap only reports the new value through `onChanged`. Rebuild it with that value to check it; a parent that ignores the change keeps it as it was.
 - Passing `null` for `onChanged` disables the checkbox the Material way: the box and its check are drawn in `theme.disabledTextColor`, and no tap action is advertised to assistive technology.
 
@@ -263,7 +263,7 @@ HookBuilder(
 ### Notes
 
 - The outer circle is 48x48px using `WiredCircleBase` with a 0.7 diameter ratio.
-- The inner selection indicator is a solid dot in a 24x24px box with a 0.6 diameter ratio.
+- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot in a 24x24px box with a 0.6 diameter ratio, is drawn in `theme.onActiveColor`. A disabled radio keeps an ink dot on paper.
 - An underlying `Radio` with transparent fill handles hit testing and keyboard focus. The radio is one semantics node in a mutually exclusive group. With `onChanged: null` it is disabled: it leaves focus traversal and offers no tap action. `WiredRadioListTile` and `WiredSwitchListTile` likewise disable the whole row when `onChanged` is null.
 
 ---
@@ -325,7 +325,7 @@ HookBuilder(
 | --------------- | --------------------- | ------------ | --------------------------------------------------------------------------------------------- |
 | `value`         | `bool`                | **required** | Current on/off state.                                                                         |
 | `onChanged`     | `ValueChanged<bool>?` | `null`       | Called when toggled.                                                                          |
-| `activeColor`   | `Color?`              | `null`       | Track color when on. Defaults to `theme.markerColor`.                                         |
+| `activeColor`   | `Color?`              | `null`       | Track color when on. Defaults to `theme.activeColor`.                                         |
 | `inactiveColor` | `Color?`              | `null`       | Track color when off. Defaults to `theme.fillColor`.                                          |
 | `semanticLabel` | `String?`             | `null`       | Accessibility label.                                                                          |
 | `tapTargetSize` | `WiredTapTargetSize`  | `padded`     | Pads the tap area to at least 48x48 around the drawing. `shrinkWrap` claims only the drawing. |
@@ -335,7 +335,7 @@ HookBuilder(
 - Track dimensions: 60x24 logical pixels. The switch lays out 60x48, with the track centred in its tap target; `WiredTapTargetSize.shrinkWrap` makes it 60x24.
 - Thumb diameter: 24px.
 - Animation duration: 200ms with `Curves.easeInOut`.
-- The active track is washed with `markerColor`; the inactive track has no fill unless `inactiveColor` is set, which is then painted.
+- The active track is washed with the theme's `activeColor`; the inactive track has no fill unless `inactiveColor` is set, which is then painted.
 
 ---
 
@@ -387,7 +387,7 @@ WiredSlider(
 
 ### Notes
 
-- The track is drawn with `WiredLineBase` at full width, over a `markerColor` wash up to the value.
+- The track is drawn with `WiredLineBase` at full width, over an `activeColor` wash up to the value.
 - The thumb is a 24px paper `WiredCircleBase` with a 0.8 diameter ratio.
 - The `onChanged` callback returns a `bool` -- return `true` to accept the value and update the thumb position.
 - Omitting `onChanged` renders a disabled slider; previously the parameter was `required`, so callers passed `null` explicitly.
