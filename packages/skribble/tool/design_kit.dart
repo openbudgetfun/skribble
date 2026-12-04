@@ -41,7 +41,7 @@ Future<void> exportDesignKit(
     final family = font.familyFor(WiredRoughness.playful);
     final filename = '$family-Regular.ttf';
     await File(
-      '${repository.path}/packages/${font.package}/assets/fonts/$filename',
+      '${repository.path}/packages/${font.assetPackage}/assets/fonts/$filename',
     ).copy('${fonts.path}/$filename');
     fontRecords.add({
       'file': 'fonts/$filename',
@@ -72,7 +72,7 @@ Future<void> exportDesignKit(
         final weight = style.startsWith('Bold') ? 700 : 400;
         final italic = style.endsWith('Italic');
         await File(
-          '${repository.path}/packages/skribble_font_recursive/assets/fonts/$filename',
+          '${repository.path}/packages/skribble_font_recursive/lib/fonts/$filename',
         ).copy('${fonts.path}/$filename');
         fontRecords.add({
           'file': 'fonts/$filename',
@@ -97,7 +97,7 @@ Future<void> exportDesignKit(
   }
 
   await File(
-    '${repository.path}/packages/skribble_font_recursive/assets/fonts/OFL.txt',
+    '${repository.path}/packages/skribble_font_recursive/lib/fonts/OFL.txt',
   ).copy('${fonts.path}/OFL.txt');
   await File(
     '${repository.path}/packages/skribble_font_noto_sketch/assets/fonts/OFL.txt',

@@ -112,7 +112,12 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 
 for package in "${FONT_PACKAGES[@]}"; do
+  # skribble_font_recursive keeps its faces in lib/fonts, where apps declare
+  # them from; it used assets/fonts before 0.5, as the other packages do.
   fonts_path="packages/$package/assets/fonts"
+  if git cat-file -e "$TAG:packages/$package/lib/fonts" 2>/dev/null; then
+    fonts_path="packages/$package/lib/fonts"
+  fi
   pubspec_path="packages/$package/pubspec.yaml"
 
   if ! git cat-file -e "$TAG:$fonts_path" 2>/dev/null; then

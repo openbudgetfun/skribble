@@ -334,17 +334,19 @@ Future<void> buildSite({
         for (final subset in WebFontSubset.values)
           () => writeWebFont(
             File(
-              '${root.path}/packages/${family.package}/assets/fonts/'
+              '${root.path}/packages/${family.package}/${family.fontsFolder}/'
               '${face.file}',
             ),
             File('${fonts.path}/${face.webFileFor(subset)}'),
             subset: subset,
           ),
   ]);
-  for (final package in {for (final family in assets.fonts) family.package}) {
+  for (final family in {
+    for (final family in assets.fonts) family.package: family,
+  }.values) {
     File(
-      '${root.path}/packages/$package/assets/fonts/OFL.txt',
-    ).copySync('${fonts.path}/${licenceFile(package)}');
+      '${root.path}/packages/${family.package}/${family.fontsFolder}/OFL.txt',
+    ).copySync('${fonts.path}/${licenceFile(family.package)}');
   }
 
   final emoji = Directory('${output.path}/emoji')..createSync();

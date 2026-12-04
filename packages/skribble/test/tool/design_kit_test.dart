@@ -28,11 +28,14 @@ void main() {
 
       for (final entry in fonts.cast<Map<String, dynamic>>()) {
         final name = (entry['file'] as String).split('/').last;
-        final package = WiredFont.packageFor(entry['family'] as String);
+        final package = WiredFont.assetPackageFor(entry['family'] as String);
+        final folder = package == 'skribble_font_recursive'
+            ? 'lib/fonts'
+            : 'assets/fonts';
         expect(
           await File('${destination.path}/${entry['file']}').readAsBytes(),
           await File(
-            '${repository.path}/packages/$package/assets/fonts/$name',
+            '${repository.path}/packages/$package/$folder/$name',
           ).readAsBytes(),
         );
       }

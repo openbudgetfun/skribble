@@ -98,7 +98,7 @@ class DocsApp extends HookWidget {
 }
 
 /// The loaded font that draws the arrows Noto Sketch lacks.
-const _arrowFallback = 'packages/skribble_font_recursive/SkribbleMonoPlayful';
+const _arrowFallback = 'SkribbleMonoPlayful';
 
 class _DocsRoughness extends InheritedWidget {
   const _DocsRoughness({required this.value, required super.child});

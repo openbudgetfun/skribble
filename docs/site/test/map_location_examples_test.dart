@@ -34,19 +34,19 @@ void main() {
   });
 
   testWidgets('compare location ink and update all previews', (tester) async {
-    final font = FontLoader('packages/skribble_font_recursive/Skribble')
+    final font = FontLoader('Skribble')
       ..addFont(
         rootBundle.load(
-          'packages/skribble_font_recursive/assets/fonts/Skribble-Regular.ttf',
+          'packages/skribble_font_recursive/fonts/Skribble-Regular.ttf',
         ),
       );
     await font.load();
-    final buttonFont =
-        FontLoader('packages/skribble_font_recursive/SkribblePlayful')..addFont(
-          rootBundle.load(
-            'packages/skribble_font_recursive/assets/fonts/SkribblePlayful-Regular.ttf',
-          ),
-        );
+    final buttonFont = FontLoader('SkribblePlayful')
+      ..addFont(
+        rootBundle.load(
+          'packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf',
+        ),
+      );
     await buttonFont.load();
     await tester.binding.setSurfaceSize(const Size(660, 500));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -62,7 +62,6 @@ void main() {
               child: DefaultTextStyle(
                 style: const TextStyle(
                   fontFamily: 'Skribble',
-                  package: 'skribble_font_recursive',
                   fontSize: 16,
                   color: Color(0xFF292C30),
                 ),

@@ -9,9 +9,12 @@
 #   SkribbleLinearGentle-v1.0.0.zip
 #   ...
 #
-# Families come from the `fonts:` block of packages/skribble/pubspec.yaml, so a
-# newly declared family ships without editing this script. A TTF that no
-# declared family claims fails the run instead of being silently left out.
+# Families come from the `fonts:` block of the package's pubspec, so a newly
+# declared family ships without editing this script. A TTF that no declared
+# family claims fails the run instead of being silently left out. A package
+# whose pubspec registers no fonts, such as skribble_font_recursive (apps
+# declare its faces themselves), ships one zip per family named by its files:
+# `SkribblePlayful-Bold.ttf` belongs to `SkribblePlayful`.
 # The stem is the family name except where `zip_stem` overrides it to keep an
 # already-published archive name stable.
 #
@@ -19,7 +22,7 @@
 #   ./scripts/release/package_fonts.sh <fonts-dir> <output-dir> <tag> [pubspec]
 #
 # Example:
-#   ./scripts/release/package_fonts.sh packages/skribble_font_recursive/assets/fonts dist v1.0.0
+#   ./scripts/release/package_fonts.sh packages/skribble_font_recursive/lib/fonts dist v1.0.0
 
 set -euo pipefail
 
@@ -62,14 +65,22 @@ mkdir -p "$OUTPUT_DIR"
 # two-space `flutter:` child key such as `assets:`.
 families="$(
   sed -n '/^  fonts:/,/^  [a-z]/p' "$PUBSPEC" |
-    grep -E '^[[:space:]]*-[[:space:]]*family:' |
+    { grep -E '^[[:space:]]*-[[:space:]]*family:' || true; } |
     sed -E 's/^[[:space:]]*-[[:space:]]*family:[[:space:]]*//' |
     tr -d '"' |
     sort -u
 )"
 
 if [[ -z "$families" ]]; then
-  echo "Error: no font families declared in $PUBSPEC" >&2
+  families="$(
+    find "$FONTS_DIR" -maxdepth 1 -type f -name '*-*.ttf' -exec basename {} \; |
+      sed -E 's/-[^-]*\.ttf$//' |
+      sort -u
+  )"
+fi
+
+if [[ -z "$families" ]]; then
+  echo "Error: no font families declared in $PUBSPEC or found in $FONTS_DIR" >&2
   exit 1
 fi
 

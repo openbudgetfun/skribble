@@ -13,11 +13,17 @@ void main() {
     final manifest = File('${assets.path}/FontManifest.json');
     final deferred = File('${assets.path}/DeferredFontManifest.json');
 
-    Map<String, Object> family(String name, {bool variable = false}) => {
+    // Recursive faces are declared by the docs app under plain names, from
+    // files in skribble_font_recursive.
+    Map<String, Object> family(
+      String name, {
+      bool variable = false,
+      String folder = 'packages/skribble_font_recursive/fonts',
+    }) => {
       'family': name,
       'fonts': variable
           ? [
-              {'asset': 'fonts/$name.ttf'},
+              {'asset': '$folder/$name.ttf'},
             ]
           : [
               for (final weight in [300, 400, 500, 600, 700, 800, 900])
@@ -25,23 +31,20 @@ void main() {
                   {
                     'weight': weight,
                     if (style == 'italic') 'style': style,
-                    'asset': 'fonts/$name-$weight-$style.ttf',
+                    'asset': '$folder/$name-$weight-$style.ttf',
                   },
             ],
     };
 
     manifest.writeAsStringSync(
       jsonEncode([
-        family('MaterialIcons', variable: true),
-        family('packages/skribble_font_recursive/SkribblePlayful'),
-        family('packages/skribble_font_recursive/SkribbleMonoPlayful'),
-        family('packages/skribble_font_recursive/SkribbleMonoGentle'),
-        family('packages/skribble_font_recursive/SkribbleLinearPlayful'),
-        family(
-          'packages/skribble_font_recursive/SkribbleVariablePlayful',
-          variable: true,
-        ),
-        family('RecursiveCasualOriginal'),
+        family('MaterialIcons', variable: true, folder: 'fonts'),
+        family('SkribblePlayful'),
+        family('SkribbleMonoPlayful'),
+        family('SkribbleMonoGentle'),
+        family('SkribbleLinearPlayful'),
+        family('SkribbleVariablePlayful', variable: true),
+        family('RecursiveCasualOriginal', folder: 'assets/fonts'),
       ]),
     );
 
@@ -53,18 +56,18 @@ void main() {
         .cast<Map<String, dynamic>>();
     expect(startup.map((family) => family['family']), [
       'MaterialIcons',
-      'packages/skribble_font_recursive/SkribbleMonoPlayful',
+      'SkribbleMonoPlayful',
     ]);
     expect(
       startup.skip(1).map((family) => (family['fonts'] as List).length),
       [2],
     );
     expect(comparison.map((family) => family['family']), [
-      'packages/skribble_font_recursive/SkribblePlayful',
-      'packages/skribble_font_recursive/SkribbleMonoPlayful',
-      'packages/skribble_font_recursive/SkribbleMonoGentle',
-      'packages/skribble_font_recursive/SkribbleLinearPlayful',
-      'packages/skribble_font_recursive/SkribbleVariablePlayful',
+      'SkribblePlayful',
+      'SkribbleMonoPlayful',
+      'SkribbleMonoGentle',
+      'SkribbleLinearPlayful',
+      'SkribbleVariablePlayful',
       'RecursiveCasualOriginal',
     ]);
     expect(

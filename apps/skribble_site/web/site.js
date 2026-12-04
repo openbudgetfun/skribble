@@ -133,12 +133,13 @@
     });
   }
 
-  // The install command follows the chosen font family's package.
+  // The install command follows the chosen font family. Recursive families
+  // add the command that prints the faces an app declares in its pubspec.
   var fontInstall = document.querySelector("[data-font-install]");
   document.querySelectorAll('input[name="font-family"]').forEach(function (input) {
     input.addEventListener("change", function () {
       if (fontInstall && input.checked) {
-        fontInstall.textContent = "flutter pub add " + input.dataset.package;
+        fontInstall.textContent = input.dataset.install;
       }
     });
   });

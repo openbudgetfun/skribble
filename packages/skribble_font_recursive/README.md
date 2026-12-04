@@ -11,7 +11,7 @@ The bundled typefaces are generated, never hand-tuned. Every face descends from 
 | Source typeface  | [Recursive](https://recursive.design) `1.085` by Arrow Type        |
 | Upstream commit  | `6d491202cea5cf6a493ef710cbef2527b9b08939`                         |
 | Source SHA-256   | `653221ca467f4732fe6856ac493f6c409e9f56a7674abe36b2364acc89796f7c` |
-| License          | SIL OFL 1.1 (`assets/fonts/OFL.txt` ships alongside the faces)     |
+| License          | SIL OFL 1.1 (`lib/fonts/OFL.txt` ships alongside the faces)        |
 | Roughness levels | Gentle 12.0, Playful 20.0, Expressive 28.0 (per 1,000 units)       |
 | Families         | Casual, Linear, Mono Linear × 3 roughness levels                   |
 | Static faces     | 126 (7 weights × 2 italics × 3 levels × 3 spacing styles)          |
@@ -32,7 +32,32 @@ Generation is deterministic. Each glyph's index sets the phase of smooth coordin
 flutter pub add skribble_font_recursive
 ```
 
-No code is required — Flutter registers the families from this package's pubspec. Then select them through core's theme:
+The package registers no fonts. Each app lists the faces it uses in its own `pubspec.yaml`, so it bundles only those instead of all 57 MiB. Print the entries with:
+
+```bash
+dart run skribble_font_recursive:pubspec_fonts --font casual --level playful
+```
+
+and paste them under `flutter:`:
+
+```yaml
+flutter:
+  fonts:
+    - family: SkribblePlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Bold.ttf
+          weight: 700
+```
+
+By default the command prints the four weights skribble's widgets draw with (400, 500, 600, and 700), upright only, about 1.4 MiB. Repeat `--font` (`casual`, `linear`, `mono`), `--level` (`gentle`, `playful`, `expressive`), and `--weight` (300 to 900) for more, add `--italic` for the italics and `--variable` for the variable font at each level, or pass `--all` for every face. Declare every level your app switches between: a theme at a level whose faces are missing falls back to the platform font.
+
+Then select the typeface through core's theme:
 
 ```dart
 import 'package:skribble/skribble.dart';
@@ -43,4 +68,10 @@ WiredTheme(
 )
 ```
 
+The families are registered under their plain names, such as `SkribblePlayful`, so a `TextStyle` of your own uses `fontFamily: 'SkribblePlayful'` with no `package`. Flutter prefixes a family with the `package` of the nearest ancestor `DefaultTextStyle` that names one, so set your own text style ancestors with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does. The same selection is available from Dart through `selectRecursiveFaces` and `recursivePubspecFonts`.
+
 `WiredFont` and `WiredRoughness` in the core `skribble` package own the family names; this package owns the bytes. Keep the two in step when upgrading.
+
+### Upgrading from 0.4
+
+Before 0.5 this package registered all 129 faces itself, so every app that depended on `skribble` shipped them, even with the default Skribble Noto Sketch lettering. Apps that select `WiredFont.casual`, `.linear`, or `.mono` now declare the faces as above. A `TextStyle` that named `package: 'skribble_font_recursive'` drops the `package`.

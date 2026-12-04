@@ -41,7 +41,6 @@ class WiredVariableFontsPage extends HookWidget {
             key: const ValueKey('variable-specimen'),
             style: TextStyle(
               fontFamily: WiredFont.variableFamilyFor(level),
-              package: 'skribble_font_recursive',
               fontSize: 36,
               fontVariations: [
                 FontVariation('wght', weight.value),

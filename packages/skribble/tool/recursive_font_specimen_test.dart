@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _output = String.fromEnvironment('FONT_SPECIMEN_OUT');
 const _fonts = String.fromEnvironment(
   'FONT_SPECIMEN_FONTS',
-  defaultValue: '../skribble_font_recursive/assets/fonts',
+  defaultValue: '../skribble_font_recursive/lib/fonts',
 );
 
 String _family(String prefix, String level) =>

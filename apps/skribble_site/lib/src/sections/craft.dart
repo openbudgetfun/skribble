@@ -46,6 +46,7 @@ class Lettering extends StatelessComponent {
                         'name': 'font-family',
                         'value': font.family,
                         'data-package': font.package,
+                        'data-install': font.installCommand,
                         if (index == 0) 'checked': '',
                       }),
                       el('span', [t(font.label)], 'font-pick-label'),
@@ -121,7 +122,7 @@ class Lettering extends StatelessComponent {
           ),
           el(
             'code',
-            [t('flutter pub add ${fonts.first.package}')],
+            [t(fonts.first.installCommand)],
             null,
             {
               'data-font-install': '',

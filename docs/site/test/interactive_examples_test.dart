@@ -29,7 +29,7 @@ void main() {
           );
       expect(
         text.style!.fontFamily,
-        'packages/skribble_font_recursive/${WiredFont.mono.familyFor(level)}',
+        WiredFont.mono.familyFor(level),
       );
     }
   });

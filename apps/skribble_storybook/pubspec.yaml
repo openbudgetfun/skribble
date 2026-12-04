@@ -55,3 +55,348 @@ patrol:
 
 flutter:
   uses-material-design: true
+  fonts:
+    # Every skribble_font_recursive face, from
+    # `dart run skribble_font_recursive:pubspec_fonts --all`.
+    - family: SkribbleGentle
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleGentle-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribblePlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: Skribble
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/Skribble-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/Skribble-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/Skribble-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/Skribble-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/Skribble-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/Skribble-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/Skribble-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/Skribble-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/Skribble-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/Skribble-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/Skribble-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/Skribble-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/Skribble-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/Skribble-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleLinearGentle
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearGentle-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleLinearPlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearPlayful-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleLinearExpressive
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleLinearExpressive-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleMonoGentle
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoGentle-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleMonoPlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoPlayful-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleMonoExpressive
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-Light.ttf
+          weight: 300
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-Regular.ttf
+          weight: 400
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-Medium.ttf
+          weight: 500
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-SemiBold.ttf
+          weight: 600
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-Bold.ttf
+          weight: 700
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-ExtraBold.ttf
+          weight: 800
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-Black.ttf
+          weight: 900
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: packages/skribble_font_recursive/fonts/SkribbleMonoExpressive-BlackItalic.ttf
+          weight: 900
+          style: italic
+    - family: SkribbleVariableGentle
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleVariableGentle-Regular.ttf
+    - family: SkribbleVariablePlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleVariablePlayful-Regular.ttf
+    - family: SkribbleVariableExpressive
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribbleVariableExpressive-Regular.ttf

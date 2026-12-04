@@ -13,7 +13,7 @@ void main() {
       final result = await VisualDiff(
         originalPath: '../skribble/tool/font/RecursiveSansCslSt-Regular.ttf',
         roughenedPath:
-            '../skribble_font_recursive/assets/fonts/Skribble-Regular.ttf',
+            '../skribble_font_recursive/lib/fonts/Skribble-Regular.ttf',
         outputPath: output,
         sampleText: '<script>alert("test")</script> Café',
       ).compare();

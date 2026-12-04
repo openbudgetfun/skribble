@@ -17,8 +17,6 @@ dependencies:
     path: ../../packages/skribble
   skribble_font_noto_sketch:
     path: ../../packages/skribble_font_noto_sketch
-  skribble_font_recursive:
-    path: ../../packages/skribble_font_recursive
   skribble_icons:
     path: ../../packages/skribble_icons
 

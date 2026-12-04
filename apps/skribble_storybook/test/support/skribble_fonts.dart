@@ -2,25 +2,44 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-/// Loads every bundled skribble font family from the repository, so text in
-/// tests and rendered frames uses the real typefaces instead of the test
-/// font. Run from a package two levels below the repository root.
+/// Loads every skribble font family this app uses from the repository, so
+/// text in tests and rendered frames uses the real typefaces instead of the
+/// test font. Run from a package two levels below the repository root.
+///
+/// The Skribble Noto packages register their own families, under
+/// `packages/<package>/<family>`. The Recursive faces are declared in this
+/// app's pubspec from `skribble_font_recursive`, under their plain names.
 Future<void> loadSkribbleFonts() async {
   for (final package in const [
-    'skribble_font_recursive',
     'skribble_font_noto',
     'skribble_font_noto_sketch',
     'skribble_font_noto_lively',
   ]) {
-    await _loadPackageFonts(package);
+    final root = '../../packages/$package';
+    await _loadFamilies(
+      _familiesIn('$root/pubspec.yaml'),
+      name: (family) => 'packages/$package/$family',
+      file: (asset) => '$root/$asset',
+    );
   }
+
+  await _loadFamilies(
+    _familiesIn('pubspec.yaml'),
+    name: (family) => family,
+    file: (asset) {
+      final match = RegExp(r'^packages/([^/]+)/(.+)$').firstMatch(asset);
+      return match == null
+          ? null
+          : '../../packages/${match.group(1)}/lib/${match.group(2)}';
+    },
+  );
 }
 
-Future<void> _loadPackageFonts(String package) async {
-  final root = '../../packages/$package';
+/// The `fonts:` families in the pubspec at [path], with their asset paths.
+Map<String, List<String>> _familiesIn(String path) {
   String? family;
   final families = <String, List<String>>{};
-  for (final line in File('$root/pubspec.yaml').readAsLinesSync()) {
+  for (final line in File(path).readAsLinesSync()) {
     final name = RegExp(r'^\s*- family:\s*(\S+)').firstMatch(line);
     if (name != null) {
       family = name.group(1);
@@ -30,10 +49,24 @@ Future<void> _loadPackageFonts(String package) async {
     final asset = RegExp(r'asset:\s*(\S+)').firstMatch(line);
     if (asset != null && family != null) families[family]!.add(asset.group(1)!);
   }
-  for (final MapEntry(key: name, value: assets) in families.entries) {
-    final loader = FontLoader('packages/$package/$name');
-    for (final asset in assets) {
-      final bytes = File('$root/$asset').readAsBytesSync();
+
+  return families;
+}
+
+Future<void> _loadFamilies(
+  Map<String, List<String>> families, {
+  required String Function(String family) name,
+  required String? Function(String asset) file,
+}) async {
+  for (final MapEntry(key: family, value: assets) in families.entries) {
+    final paths = [
+      for (final asset in assets) ?file(asset),
+    ];
+    if (paths.isEmpty) continue;
+
+    final loader = FontLoader(name(family));
+    for (final path in paths) {
+      final bytes = File(path).readAsBytesSync();
       loader.addFont(Future.value(ByteData.sublistView(bytes)));
     }
     await loader.load();

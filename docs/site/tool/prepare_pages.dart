@@ -140,7 +140,13 @@ void deferComparisonFonts(Directory output) {
   for (final family in families) {
     final name = family['family'] as String;
     final fonts = (family['fonts'] as List).cast<Map<String, dynamic>>();
-    final isSkribble = name.startsWith('packages/skribble_font_recursive/');
+    // The app declares the Recursive faces under their plain family names,
+    // so they are recognised by where their files come from.
+    final isSkribble = fonts.any(
+      (font) => (font['asset'] as String).startsWith(
+        'packages/skribble_font_recursive/',
+      ),
+    );
     final isOriginal =
         name.startsWith('Recursive') && name.endsWith('Original');
 
@@ -154,8 +160,7 @@ void deferComparisonFonts(Directory output) {
     // in the default playful pen (about 300 KB); the pen picker loads the
     // gentle and expressive Mono when chosen, and the comparison page loads
     // everything else when it opens.
-    final isReadingFamily =
-        name == 'packages/skribble_font_recursive/SkribbleMonoPlayful';
+    final isReadingFamily = name == 'SkribbleMonoPlayful';
 
     if (isReadingFamily) {
       final readingFaces = fonts.where((font) {

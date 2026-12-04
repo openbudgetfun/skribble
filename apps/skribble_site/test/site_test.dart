@@ -263,6 +263,26 @@ void main() {
       );
     });
 
+    test('tells Recursive users to declare the faces they use', () {
+      String? install(String family) => page
+          .querySelector('input[name="font-family"][value="$family"]')
+          ?.attributes['data-install'];
+
+      expect(
+        install('SkribbleNotoLively'),
+        'flutter pub add skribble_font_noto_lively',
+      );
+      expect(
+        install('SkribbleGentle'),
+        'flutter pub add skribble_font_recursive && '
+        'dart run skribble_font_recursive:pubspec_fonts --level gentle',
+      );
+      expect(
+        install('SkribbleMonoPlayful'),
+        endsWith('--font mono --level playful'),
+      );
+    });
+
     test('keeps internal links relative so the base path applies', () {
       for (final link in page.querySelectorAll('a[href]')) {
         final href = link.attributes['href']!;
@@ -366,7 +386,8 @@ void main() {
 
     test('ships font files that exist', () {
       for (final family in _assets.fonts) {
-        final fonts = '${_root.path}/packages/${family.package}/assets/fonts';
+        final fonts =
+            '${_root.path}/packages/${family.package}/${family.fontsFolder}';
 
         for (final face in family.faces) {
           expect(

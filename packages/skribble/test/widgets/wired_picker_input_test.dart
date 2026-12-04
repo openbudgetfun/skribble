@@ -27,7 +27,7 @@ void main() {
         paragraph.text.style!.fontFamily,
         theme.fontPackage == null
             ? theme.fontFamily
-            : 'packages/skribble_font_recursive/${theme.fontFamily}',
+            : 'packages/${theme.fontPackage}/${theme.fontFamily}',
       );
       final wheel = tester.widget<ListWheelScrollView>(
         find.byType(ListWheelScrollView),

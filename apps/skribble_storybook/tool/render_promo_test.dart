@@ -9,43 +9,16 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble_storybook/promo/promo_reel.dart';
+
+import '../test/support/skribble_fonts.dart';
 
 const String _out = String.fromEnvironment('PROMO_OUT');
 const int _fps = 30;
 const double _side = 540;
 const double _pixelRatio = 2;
-
-/// Loads every bundled skribble font family, so text renders in the real
-/// typefaces instead of the test font.
-Future<void> _loadFonts() async {
-  final manifest = File('../../packages/skribble_font_recursive/pubspec.yaml');
-  String? family;
-  final families = <String, List<String>>{};
-  for (final line in manifest.readAsLinesSync()) {
-    final name = RegExp(r'^\s*- family:\s*(\S+)').firstMatch(line);
-    if (name != null) {
-      family = name.group(1);
-      families[family!] = [];
-      continue;
-    }
-    final asset = RegExp(r'asset:\s*(\S+)').firstMatch(line);
-    if (asset != null && family != null) families[family]!.add(asset.group(1)!);
-  }
-  for (final MapEntry(key: name, value: assets) in families.entries) {
-    final loader = FontLoader('packages/skribble_font_recursive/$name');
-    for (final asset in assets) {
-      final bytes = File(
-        '../../packages/skribble_font_recursive/$asset',
-      ).readAsBytesSync();
-      loader.addFont(Future.value(ByteData.sublistView(bytes)));
-    }
-    await loader.load();
-  }
-}
 
 void main() {
   testWidgets('render the promo reel', (tester) async {
@@ -53,7 +26,7 @@ void main() {
       markTestSkipped('Set --dart-define=PROMO_OUT=<dir> to render frames.');
       return;
     }
-    await tester.runAsync(_loadFonts);
+    await tester.runAsync(loadSkribbleFonts);
     tester.view
       ..physicalSize = const Size(_side * _pixelRatio, _side * _pixelRatio)
       ..devicePixelRatio = _pixelRatio;

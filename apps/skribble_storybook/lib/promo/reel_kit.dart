@@ -61,8 +61,7 @@ class ReelStage extends StatelessWidget {
         color: paper ?? theme.fillColor,
         child: DefaultTextStyle(
           style: TextStyle(
-            fontFamily: theme.fontFamily,
-            package: theme.fontPackage,
+            fontFamily: theme.qualifiedFontFamily,
             color: theme.textColor,
             fontSize: 22,
             decoration: TextDecoration.none,
@@ -313,7 +312,6 @@ class EndCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontFamily: 'SkribbleMonoPlayful',
-              package: 'skribble_font_recursive',
             ),
           ),
         ),

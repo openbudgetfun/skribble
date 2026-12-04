@@ -105,10 +105,11 @@ class WiredThemeData {
   /// Font family; an explicit constructor value overrides the level.
   String get fontFamily => _fontFamily ?? font.familyFor(roughnessLevel);
 
-  /// Asset package for bundled fonts, or null for an app-provided family.
+  /// The package that registers [fontFamily], or null when the app does.
   ///
-  /// Recursive families resolve to `skribble_font_recursive`; Skribble Noto
-  /// families resolve to their own `skribble_font_noto*` package.
+  /// Skribble Noto families resolve to their own `skribble_font_noto*`
+  /// package. Recursive families resolve to null: the app declares the faces
+  /// it uses from `skribble_font_recursive` in its own pubspec.
   String? get fontPackage => WiredFont.packageFor(fontFamily);
 
   /// App font families to try for characters [fontFamily] lacks, such as the

@@ -53,7 +53,7 @@ void main() {
       var previousDistance = 0.0;
       for (final family in ['SkribbleGentle', 'SkribblePlayful', 'Skribble']) {
         final bytes = File(
-          '../skribble_font_recursive/assets/fonts/$family-$suffix.ttf',
+          '../skribble_font_recursive/lib/fonts/$family-$suffix.ttf',
         ).readAsBytesSync();
         final font = TrueTypeFont(bytes);
         expect(familyName(font), family);

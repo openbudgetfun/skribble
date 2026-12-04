@@ -105,7 +105,7 @@ void main() {
         Future.value(
           ByteData.sublistView(
             File(
-              '../skribble_font_recursive/assets/fonts/SkribbleGentle-Regular.ttf',
+              '../skribble_font_recursive/lib/fonts/SkribbleGentle-Regular.ttf',
             ).readAsBytesSync(),
           ),
         ),
