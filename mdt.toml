@@ -40,5 +40,9 @@ patterns = [
   "**/.claude/**",
   "**/node_modules/**",
   "js/*/dist/**",
+  # Machine-written icon and emoji catalogs hold no mdt blocks, and the
+  # largest (Simple Icons) is past mdt's 10 MiB per-file limit.
+  "packages/skribble_icons*/lib/src/generated/**",
+  "packages/skribble_emoji/lib/src/generated/**",
 ]
 markdown_codeblocks = true

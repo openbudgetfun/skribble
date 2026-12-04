@@ -73,4 +73,13 @@ void main() {
       expect(bxsIconCount, kBxsIconCodePoints.length);
     });
   });
+
+  group('BxsIcons', () {
+    test('names the same geometry the lookup returns', () {
+      expect(
+        identical(BxsIcons.analyse, lookupBxsIconByIdentifier('analyse')),
+        isTrue,
+      );
+    });
+  });
 }

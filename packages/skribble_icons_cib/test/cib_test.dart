@@ -73,4 +73,13 @@ void main() {
       expect(cibIconCount, kCibIconCodePoints.length);
     });
   });
+
+  group('CibIcons', () {
+    test('names the same geometry the lookup returns', () {
+      expect(
+        identical(CibIcons.github, lookupCibIconByIdentifier('github')),
+        isTrue,
+      );
+    });
+  });
 }

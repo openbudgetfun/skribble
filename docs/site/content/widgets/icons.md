@@ -360,6 +360,23 @@ if (data != null) {
 }
 ```
 
+### Ship only the icons you name
+
+Each Iconify set has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Name icons through it and a release build keeps only those icons, because the compiler drops every constant nothing references. A lookup by string (`lookupLucideIconByIdentifier`, `lookupSkribbleIcon`, or the `kLucideIcons` map) has to keep every icon in the set, since any name could arrive at runtime.
+
+```dart
+// Static example: api
+import 'package:skribble/skribble.dart';
+import 'package:skribble_icons_lucide/skribble_icons_lucide.dart';
+
+const home = WiredSvgIcon(data: LucideIcons.house, size: 32);
+const brand = WiredSvgIcon(data: SimpleIcons.github);
+```
+
+A web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`. The same app looking that icon up by string builds to 2.33 MB, because it carries all 2,056 Lucide icons. You no longer need a script that copies the icons an app uses into its own constants.
+
+Members are the icon's kebab-case name in lowerCamelCase: `a-arrow-down` is `LucideIcons.aArrowDown`. A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, as in Flutter's `Icons.class_`, and an `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`, `arrow-down-01` is `arrowDown01`). `SkribbleGlyphs` already works this way. The Material catalog is still a map; named Material constants are a follow-up.
+
 ### Unified lookup API
 
 `lookupSkribbleIcon` searches the sets in a fixed order and reports which one matched. `SkribbleGlyphs` win ties because their names are chosen to match the component library's own vocabulary.

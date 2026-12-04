@@ -319,13 +319,14 @@ The main library depends on:
 import 'package:skribble_icons/skribble_icons.dart';
 ```
 
-| Export                             | Type             | Purpose                                                |
-| ---------------------------------- | ---------------- | ------------------------------------------------------ |
-| `registerSkribbleIcons()`          | function         | Registers the Material catalog for `WiredIcon`         |
-| `lookupSkribbleIconByIdentifier()` | function         | Geometry for a name, searching glyphs first, then sets |
-| `lookupSkribbleIcon()`             | function         | The same, plus the `SkribbleIconSet` that matched      |
-| `SkribbleIconSet`                  | enum             | `glyphs`, `simple`, `material`, `lucide`, `bxs`, `cib` |
-| Each set's catalog                 | maps and lookups | Re-exported from the individual icon packages          |
+| Export                                               | Type             | Purpose                                                      |
+| ---------------------------------------------------- | ---------------- | ------------------------------------------------------------ |
+| `registerSkribbleIcons()`                            | function         | Registers the Material catalog for `WiredIcon`               |
+| `lookupSkribbleIconByIdentifier()`                   | function         | Geometry for a name, searching glyphs first, then sets       |
+| `lookupSkribbleIcon()`                               | function         | The same, plus the `SkribbleIconSet` that matched            |
+| `SkribbleIconSet`                                    | enum             | `glyphs`, `simple`, `material`, `lucide`, `bxs`, `cib`       |
+| Each set's catalog                                   | maps and lookups | Re-exported from the individual icon packages                |
+| `LucideIcons`, `BxsIcons`, `CibIcons`, `SimpleIcons` | classes          | One constant per icon; a build keeps only the icons it names |
 
 `WiredSvgIcon`, `WiredIcon`, and `SkribbleIcon` (from `package:skribble/skribble.dart`) inherit the theme's Gentle, Playful, or Expressive treatment. `SkribbleIcon.drawConfig` optionally overrides that treatment, including `DrawConfig.build(roughness: 0)` to draw the supplied geometry without additional wavering.
 

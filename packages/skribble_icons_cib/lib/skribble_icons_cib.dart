@@ -13,6 +13,10 @@
 /// import 'package:skribble/skribble.dart';
 /// import 'package:skribble_icons_cib/skribble_icons_cib.dart';
 ///
+/// // Name icons as constants. A build keeps only the icons it names.
+/// const icon = WiredSvgIcon(data: CibIcons.github);
+///
+/// // A lookup by name works too, but keeps every icon in the build.
 /// final data = lookupCibIconByIdentifier('github');
 /// if (data != null) WiredSvgIcon(data: data);
 /// ```
@@ -22,7 +26,7 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_icons_cib/src/generated/cib_icons.g.dart';
 
 export 'package:skribble_icons_cib/src/generated/cib_icons.g.dart'
-    show kCibIconCodePoints, kCibIcons;
+    show CibIcons, kCibIconCodePoints, kCibIcons;
 
 /// Returns hand-drawn geometry for a CoreUI Brands icon [identifier], or `null`
 /// when this set does not ship it.

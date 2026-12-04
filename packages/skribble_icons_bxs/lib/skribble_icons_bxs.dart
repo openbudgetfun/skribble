@@ -13,6 +13,10 @@
 /// import 'package:skribble/skribble.dart';
 /// import 'package:skribble_icons_bxs/skribble_icons_bxs.dart';
 ///
+/// // Name icons as constants. A build keeps only the icons it names.
+/// const icon = WiredSvgIcon(data: BxsIcons.analyse);
+///
+/// // A lookup by name works too, but keeps every icon in the build.
 /// final data = lookupBxsIconByIdentifier('analyse');
 /// if (data != null) WiredSvgIcon(data: data);
 /// ```
@@ -22,7 +26,7 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_icons_bxs/src/generated/bxs_icons.g.dart';
 
 export 'package:skribble_icons_bxs/src/generated/bxs_icons.g.dart'
-    show kBxsIconCodePoints, kBxsIcons;
+    show BxsIcons, kBxsIconCodePoints, kBxsIcons;
 
 /// Returns hand-drawn geometry for a Boxicons Solid icon [identifier], or
 /// `null` when this set does not ship it.

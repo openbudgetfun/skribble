@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/args.dart';
+import 'package:skribble_emoji_gen/dart_identifier.dart';
 import 'package:skribble_emoji_gen/svg_shapes.dart';
 
 /// Filename of the pinned Iconify payload inside the cache directory.
@@ -122,7 +123,10 @@ Future<void> main(List<String> arguments) async {
 
   final buffer = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
-    ..writeln('// ignore_for_file: lines_longer_than_80_chars')
+    ..writeln(
+      '// ignore_for_file: lines_longer_than_80_chars, '
+      'non_constant_identifier_names',
+    )
     ..writeln('//')
     ..writeln(
       '// Source: $prefix (${icons.length} icons, '
@@ -135,13 +139,45 @@ Future<void> main(List<String> arguments) async {
     ..writeln("import '../wired_svg_icon_data.dart';")
     ..writeln();
 
+  // One named constant per icon lets an app that names its icons
+  // (`LucideIcons.house`) ship only those: the compiler drops every constant
+  // nothing references. The codepoint map points at the same constants, so a
+  // name lookup still finds every icon, at the cost of keeping them all.
+  final className = '${stem}Icons';
+  final members = iconMemberNames(codePoints.keys);
+  final nameByCodePoint = {
+    for (final entry in codePoints.entries) entry.value: entry.key,
+  };
+  final sortedCodePoints = dataByCodePoint.keys.toList()..sort();
+  buffer
+    ..writeln('/// Every $attribution icon, by name, as hand-drawn geometry.')
+    ..writeln('///')
+    ..writeln("/// Each member is an icon's name in lowerCamelCase:")
+    ..writeln(
+      '/// `$className.${members[codePoints.keys.first]}` is '
+      "`'${codePoints.keys.first}'`.",
+    )
+    ..writeln('/// Naming icons here, rather than looking them up by string,')
+    ..writeln('/// keeps unused icons out of a build.')
+    ..writeln('abstract final class $className {');
+  for (final codePoint in sortedCodePoints) {
+    final name = nameByCodePoint[codePoint]!;
+    buffer
+      ..writeln("  /// The `${_escape(name)}` icon.")
+      ..writeln('  static const WiredSvgIconData ${members[name]} =')
+      ..writeln(dataByCodePoint[codePoint]!.replaceFirst(RegExp(r',\n$'), ';'));
+  }
+  buffer
+    ..writeln('}')
+    ..writeln();
+
   final mapName = 'k${stem}Icons';
   buffer.writeln('const Map<int, WiredSvgIconData> $mapName = {');
-  final sortedCodePoints = dataByCodePoint.keys.toList()..sort();
   for (final codePoint in sortedCodePoints) {
-    buffer
-      ..writeln('  0x${codePoint.toRadixString(16)}:')
-      ..writeln(dataByCodePoint[codePoint]);
+    final name = nameByCodePoint[codePoint]!;
+    buffer.writeln(
+      '  0x${codePoint.toRadixString(16)}: $className.${members[name]},',
+    );
   }
   buffer.writeln('};');
   buffer.writeln();
