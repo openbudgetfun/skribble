@@ -6,6 +6,46 @@ import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredCheckbox', () {
+    testWidgets('pads its tap target to 48 and takes taps in the padding', (
+      tester,
+    ) async {
+      var toggled = false;
+      await pumpWired(
+        tester,
+        WiredCheckbox(
+          value: false,
+          onChanged: (value) => toggled = value ?? false,
+        ),
+      );
+
+      expectRenders(
+        tester,
+        findWired<WiredCheckbox>(),
+        size: const Size(48, 48),
+      );
+      final box = tester.getRect(findWired<WiredCheckbox>());
+      await tester.tapAt(box.topCenter + const Offset(0, 3));
+      await tester.pump();
+
+      expect(toggled, isTrue);
+    });
+
+    testWidgets('shrink-wraps to its drawing when asked', (tester) async {
+      await pumpWired(
+        tester,
+        WiredCheckbox(
+          value: false,
+          onChanged: (_) {},
+          tapTargetSize: WiredTapTargetSize.shrinkWrap,
+        ),
+      );
+
+      expectRenders(
+        tester,
+        findWired<WiredCheckbox>(),
+        size: const Size(27, 27),
+      );
+    });
     testWidgets('renders without error', (tester) async {
       await pumpWired(
         tester,

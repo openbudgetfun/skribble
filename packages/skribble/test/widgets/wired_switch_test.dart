@@ -10,8 +10,36 @@ void main() {
     testWidgets('has the documented track size and paints', (tester) async {
       await pumpWired(tester, WiredSwitch(value: false, onChanged: (_) {}));
 
-      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(60, 24));
+      // The 60 by 24 track sits in a tap target at least 48 tall.
+      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(60, 48));
       expectPaints(findWired<WiredSwitch>());
+    });
+
+    testWidgets('takes a tap in the padding around the track', (tester) async {
+      var toggled = false;
+      await pumpWired(
+        tester,
+        WiredSwitch(value: false, onChanged: (value) => toggled = value),
+      );
+
+      final box = tester.getRect(findWired<WiredSwitch>());
+      await tester.tapAt(box.topCenter + const Offset(0, 4));
+      await tester.pump();
+
+      expect(toggled, isTrue);
+    });
+
+    testWidgets('shrink-wraps to the track when asked', (tester) async {
+      await pumpWired(
+        tester,
+        WiredSwitch(
+          value: false,
+          onChanged: (_) {},
+          tapTargetSize: WiredTapTargetSize.shrinkWrap,
+        ),
+      );
+
+      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(60, 24));
     });
 
     testWidgets('rebuilding a disabled switch leaves its focus node alone', (
@@ -275,7 +303,7 @@ void main() {
         WiredSwitch(value: true, onChanged: (_) {}),
       );
 
-      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(60, 24));
+      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(60, 48));
       expect(tester.takeException(), isNull);
     });
   });

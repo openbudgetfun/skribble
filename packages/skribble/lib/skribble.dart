@@ -200,6 +200,7 @@ export 'src/wired_svg_icon_painter.dart'
 export 'src/wired_switch.dart';
 export 'src/wired_switch_list_tile.dart';
 export 'src/wired_tab_bar.dart';
+export 'src/wired_tap_target.dart';
 export 'src/wired_text_area.dart';
 export 'src/wired_text_button.dart';
 export 'src/wired_theme.dart';

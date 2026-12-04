@@ -84,7 +84,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       final bytes = await pixels(tester, key);
-      final center = (12 * 60 + (value ? 48 : 12)) * 4;
+      // The 24 tall track sits in the middle of a 48 tall tap target.
+      final center = (24 * 60 + (value ? 48 : 12)) * 4;
       expect(bytes.sublist(center, center + 4), [255, 251, 239, 255]);
     }
   });
