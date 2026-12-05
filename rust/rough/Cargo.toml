@@ -1,6 +1,6 @@
 [package]
 name = "skribble_rough"
-version = "0.1.1"
+version = "0.2.0"
 authors.workspace = true
 categories = ["graphics", "rendering", "wasm"]
 edition.workspace = true
