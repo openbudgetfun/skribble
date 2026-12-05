@@ -21,10 +21,11 @@ const String skribbleFontFamily = 'SkribbleNotoSketch';
 /// Theme data for Wired widgets: the palette, the pen, the roughness level,
 /// the typeface, and the motion policy.
 ///
-/// The defaults are skribble's light theme: plum [WiredPalette.ink] on warm
-/// [WiredPalette.paper], with the vivid [WiredColorway.sunny] colours: a
+/// The defaults are skribble's light theme: indigo [WiredPalette.ink] on
+/// clean [WiredPalette.paper], with the vivid [WiredColorway.sunny] colours: a
 /// highlighter-yellow [markerColor], a tomato [accentColor] on primary
-/// actions, and a run of [accents] for colour-coding content.
+/// actions, a sky-blue [activeColor] in switched-on controls, and a run of
+/// [accents] for colour-coding content.
 /// [WiredThemeData.colorway] picks another colourway and brightness, and
 /// [WiredThemeData.cuddly] builds the sunny theme for either brightness. Install a theme with
 /// `SkribbleApp`, [WiredThemeScope], or [WiredTheme], and read it with
@@ -56,9 +57,8 @@ class WiredThemeData {
   /// The paper: the fill inside controls and surfaces.
   final Color fillColor;
 
-  /// The highlighter wash under selected and active things: navigation
-  /// indicators, progress and slider fills, switch tracks, and selected
-  /// segments.
+  /// The highlighter wash under selected things: navigation indicators,
+  /// selected chips and segments, toggle buttons, and `WiredHighlight`.
   ///
   /// Ink still draws the shape and the label on top, so selection never
   /// relies on this colour alone.
@@ -69,6 +69,14 @@ class WiredThemeData {
   ///
   /// Labels on it use [onAccentColor], so any accent stays legible.
   final Color accentColor;
+
+  /// The fill of switched-on and filled controls: switch tracks, slider and
+  /// progress fills, and completed steps. Defaults to [WiredPalette.sky], so
+  /// a switch, a selected chip, and a primary button show three colours.
+  ///
+  /// Ink still draws the shape on top, so state never relies on this colour
+  /// alone.
+  final Color activeColor;
 
   /// Vivid washes for colour-coding content: cards, chips, tags, and chart
   /// series. Read one with [accentAt], which cycles through the list.
@@ -143,6 +151,7 @@ class WiredThemeData {
     this.fillColor = WiredPalette.paper,
     this.markerColor = WiredPalette.sunshine,
     this.accentColor = WiredPalette.tomato,
+    this.activeColor = WiredPalette.sky,
     List<Color>? accents,
     this.strokeWidth = kWiredStrokeWidth,
     this.roughnessLevel = WiredRoughness.playful,
@@ -156,7 +165,7 @@ class WiredThemeData {
            ? WiredColorway.sunny.accents
            : List.unmodifiable(accents);
 
-  /// Warm paper and plum ink with the default [WiredColorway.sunny]
+  /// Clean paper and indigo ink with the default [WiredColorway.sunny]
   /// colours, for either [brightness].
   ///
   /// `WiredThemeData.cuddly(brightness: Brightness.dark)` is skribble's night
@@ -171,7 +180,7 @@ class WiredThemeData {
     roughnessLevel: roughnessLevel,
   );
 
-  /// Warm paper and plum ink (or paper ink on night) in one of skribble's
+  /// Clean paper and indigo ink (or paper ink on night) in one of skribble's
   /// [WiredColorway]s.
   ///
   /// ```dart
@@ -198,6 +207,7 @@ class WiredThemeData {
       fillColor: dark ? WiredPalette.night : WiredPalette.paper,
       markerColor: colorway.markerFor(brightness),
       accentColor: colorway.accentFor(brightness),
+      activeColor: colorway.activeFor(brightness),
       accents: colorway.accentsFor(brightness),
       roughnessLevel: roughnessLevel,
     );
@@ -233,6 +243,7 @@ class WiredThemeData {
           fillColor == other.fillColor &&
           markerColor == other.markerColor &&
           accentColor == other.accentColor &&
+          activeColor == other.activeColor &&
           listEquals(accents, other.accents) &&
           strokeWidth == other.strokeWidth &&
           roughnessLevel == other.roughnessLevel &&
@@ -254,6 +265,7 @@ class WiredThemeData {
     fillColor,
     markerColor,
     accentColor,
+    activeColor,
     Object.hashAll(accents),
     strokeWidth,
     roughnessLevel,
@@ -280,6 +292,7 @@ class WiredThemeData {
     Color? fillColor,
     Color? markerColor,
     Color? accentColor,
+    Color? activeColor,
     List<Color>? accents,
     double? strokeWidth,
     DrawConfig? drawConfig,
@@ -300,6 +313,7 @@ class WiredThemeData {
       fillColor: fillColor ?? this.fillColor,
       markerColor: markerColor ?? this.markerColor,
       accentColor: accentColor ?? this.accentColor,
+      activeColor: activeColor ?? this.activeColor,
       accents: accents ?? this.accents,
       strokeWidth: strokeWidth ?? this.strokeWidth,
       drawConfig: drawConfig ?? _drawConfig,
@@ -317,6 +331,16 @@ class WiredThemeData {
   ///
   /// Negative indexes count back from the end.
   Color accentAt(int index) => accents[index % accents.length];
+
+  /// A soft tint of [accentAt] for large surfaces: [amount] of the wash mixed
+  /// into [fillColor] in the OKLab colour space, the same colour as CSS
+  /// `color-mix(in oklab, wash 30%, paper)`.
+  ///
+  /// Use it for page sections, panels, and banners that should carry colour
+  /// without the full wash shouting. Ink stays readable on it in light and
+  /// dark themes.
+  Color tintAt(int index, {double amount = 0.3}) =>
+      WiredPalette.mix(accentAt(index), fillColor, amount);
 
   /// Whichever of [textColor] and [fillColor] reads better on [background]:
   /// the colour for a label, icon, or number drawn on a wash.
@@ -350,15 +374,23 @@ class WiredThemeData {
   /// The ink for labels and icons on [accentColor].
   Color get onAccentColor => onColor(accentColor);
 
+  /// The ink for marks drawn on [activeColor], such as a switch thumb.
+  Color get onActiveColor => onColor(activeColor);
+
   /// Space required by a divider's pen, wobble, and anti-aliased edges.
   double get inkExtent =>
       strokeWidth * drawConfig.pen.reach * 2 +
       2 +
       drawConfig.maxRandomnessOffset * drawConfig.roughness * 2;
 
-  /// A softly lifted paper tone for Material page backgrounds.
-  Color get paperBackgroundColor =>
-      Color.alphaBlend(fillColor.withValues(alpha: 0.92), Colors.white);
+  /// The page behind surfaces: light paper softly lifted toward white, or
+  /// dark paper as it is.
+  ///
+  /// Dark paper is never lifted: mixing white into the night greys it out,
+  /// and the vivid washes glow best against the deep colour itself.
+  Color get paperBackgroundColor => fillColor.computeLuminance() < 0.5
+      ? fillColor
+      : Color.alphaBlend(fillColor.withValues(alpha: 0.92), Colors.white);
 
   /// Builds a Material [ColorScheme] from skribble theme colors.
   ColorScheme toColorScheme({Brightness brightness = Brightness.light}) {

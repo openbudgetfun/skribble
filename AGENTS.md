@@ -43,10 +43,13 @@ skribble is a sticker book, not a pencil sketch on grey paper. Whether you are a
 
 - Start from a colourway: `WiredThemeData.colorway(WiredColorway.sunny)` (the default), `berry`, `ocean`, or `citrus`, and pass the same colourway with `brightness: Brightness.dark` as the dark theme. Use `WiredColorway.quiet` only when the brief asks for a calm, muted look.
 - Give each screen one loud action: `WiredFilledButton` fills with the theme's `accentColor`. Secondary actions use `WiredOutlinedButton` or `WiredTextButton`.
+- Each colour role takes its own colour, so a screen never collapses into one hue: the `markerColor` (sunshine yellow in sunny) marks selected chips, segments, and navigation; the `accentColor` (tomato) fills the primary action; and the `activeColor` (sky blue) fills switched-on switches, checked boxes, radios, sliders, and progress.
 - Colour-code content. Cards, chips, tags, and chart series take `theme.accentAt(index)`, as in `WiredCard(color: theme.accentAt(i), ...)`. Five cards should be five colours, not five beige boxes.
+- Give big surfaces, such as page sections, panels, and banners, a soft tint with `theme.tintAt(index)` (the wash mixed into the paper in OKLab, like CSS `color-mix(in oklab, …)`) instead of leaving a whole screen on bare paper.
 - Mark the words that matter with `WiredHighlight`, and fill empty space with a `WiredDoodle` (sun, sparkle, rainbow, confetti) in an accent colour.
-- Keep plum ink on paper for running text, and put the colour in fills, washes, highlights, and doodles. Labels on a wash use `theme.onColor(wash)`, or `theme.inkOn(wash)` for a whole subtree, which keeps 4.5:1 contrast in light and dark themes.
-- Don't reach for greys, beiges, or washed-out pastels to look tasteful, and don't hardcode hex colours: use the theme and `WiredPalette`.
+- Keep indigo ink on paper for running text, and put the colour in fills, washes, highlights, and doodles. Labels on a wash use `theme.onColor(wash)`, or `theme.inkOn(wash)` for a whole subtree, which keeps 4.5:1 contrast in light and dark themes.
+- Don't reach for greys, beiges, or washed-out pastels to look tasteful, don't fade a wash with opacity (a translucent marker turns muddy on night paper), and don't hardcode hex colours: use the theme and `WiredPalette`.
+- Dark mode is a deep indigo night, not grey: the same vivid washes glow on it, with night-coloured labels.
 
 **Motion**
 
@@ -56,9 +59,9 @@ skribble is a sticker book, not a pencil sketch on grey paper. Whether you are a
 - Give the one or two most important buttons `inkInteraction: WiredInkInteraction.redraw`.
 - Motion is decoration, so never hide content behind it. skribble settles everything when motion is off or the platform asks for reduced motion; check `WiredMotion.enabledOf(context)` in animations of your own.
 
-**On the web**, `skribble_jaspr`'s stylesheet uses the same sunny colours. Colour-code boxes with the `skribble-wash-1` to `skribble-wash-6` classes, stagger entrances with `skribble-pop` and an inline `--i`, draw ink on with `skribble-draw`, and lift cards on hover with `skribble-lift`.
+**On the web**, `skribble_jaspr`'s stylesheet uses the same sunny colours, written as modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, light and dark pairs in `light-dark()`, and tints mixed with `color-mix(in oklab, …)`. Colour-code boxes with the `skribble-wash-1` to `skribble-wash-6` classes, tint big surfaces with `skribble-tint-1` to `skribble-tint-6`, stagger entrances with `skribble-pop` and an inline `--i`, draw ink on with `skribble-draw`, and lift cards on hover with `skribble-lift`.
 
-**In Rust**, `skribble_core`'s default `Theme` is the same sunny colourway, and leptoskit's `leptoskit_skribble` draws with it. Colour-code cards with `theme.accent_at(i)`, keep `ButtonVariant::Primary` for the one loud action, and pick another colourway with `Theme::colorway(Colorway::Berry)`.
+**In Rust**, `skribble_core`'s default `Theme` is the same sunny colourway, and leptoskit's `leptoskit_skribble` draws with it. Colour-code cards with `theme.accent_at(i)`, fill switched-on controls with `theme.active()`, keep `ButtonVariant::Primary` for the one loud action, and pick another colourway with `Theme::colorway(Colorway::Berry)`.
 
 <!-- {/docsVividDesignRules} -->
 

@@ -172,9 +172,62 @@ void main() {
     });
     test('defaults to the sunny colourway', () {
       final root = ruleFor(skribbleCss, ':where(:root)');
-      expect(root['--skribble-ink'], '#34283f');
-      expect(root['--skribble-accent'], '#ff6b4a');
-      expect(root['--skribble-marker'], '#ffd43b');
+      expect(root['--skribble-ink'], '#2a1a40');
+      expect(root['--skribble-paper'], '#fffafe');
+      expect(root['--skribble-accent'], '#fb6a50');
+      expect(root['--skribble-marker'], '#fadb2c');
+      expect(root['--skribble-active'], '#60ccfc');
+      expect(root['color-scheme'], 'light dark');
+    });
+
+    test('pairs light and dark ink with light-dark()', () {
+      final paired = cssRules(skribbleCss).singleWhere(
+        (rule) =>
+            rule.selector == ':where(:root)' &&
+            rule.atRules.any((at) => at.contains('light-dark')),
+      );
+      expect(
+        paired.declarations['--skribble-ink'],
+        'light-dark(#2a1a40, #fffafe)',
+      );
+      expect(
+        paired.declarations['--skribble-paper'],
+        'light-dark(#fffafe, #181232)',
+      );
+      expect(
+        paired.declarations['--skribble-on-wash'],
+        'light-dark(#2a1a40, #181232)',
+      );
+    });
+
+    test('upgrades every vivid colour to oklch on Display P3 screens', () {
+      final wide = cssRules(skribbleCss).singleWhere(
+        (rule) =>
+            rule.selector == ':where(:root)' &&
+            rule.atRules.contains('@media (color-gamut: p3)'),
+      );
+      for (final name in [
+        'accent',
+        'marker',
+        'active',
+        for (var i = 1; i <= 6; i++) 'wash-$i',
+      ]) {
+        expect(
+          wide.declarations['--skribble-$name'],
+          startsWith('oklch('),
+          reason: name,
+        );
+      }
+    });
+
+    test('tint classes mix a wash into the paper in oklab', () {
+      for (var i = 1; i <= 6; i++) {
+        expect(ruleFor(skribbleCss, '.skribble-tint-$i'), {
+          'background-color':
+              'color-mix(in oklab, var(--skribble-wash-$i) '
+              'var(--skribble-tint-amount), var(--skribble-paper))',
+        });
+      }
     });
 
     test('wash classes colour-code a fill', () {

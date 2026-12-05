@@ -1,30 +1,34 @@
-/* skribble.dev: paper, plum ink, and skribble's vivid sunny colourway,
-   matching the Flutter theme (WiredColorway.sunny). */
+/* skribble.dev: clean paper, deep indigo ink, a deep indigo night, and
+   skribble's vivid sunny colourway, matching the Flutter theme
+   (WiredColorway.sunny) and the skribble_jaspr stylesheet. Every vivid
+   colour is an sRGB hex value, upgraded to a wider-gamut oklch() colour on
+   Display P3 screens below. */
 
 :root {
-  --paper: #fffaf0;
-  --paper-2: #fdf3e4;
-  --paper-3: #f6dfd5;
-  --ink: #34283f;
-  --quiet: #6f6273;
-  --coral: #ff6b4a;
-  --coral-text: #c2381c;
-  --sun: #ffd43b;
-  --lilac: #a98bff;
-  --mint: #3ddc97;
-  --sky: #4cc3ff;
-  --pink: #ff85c0;
-  --tangerine: #ff9f1c;
-  --rule: #d9cdc1;
-  --rise: #267755;
-  --fall: #ba4945;
-  --on-coral: #2a2033;
-  --logo-face: #e5ddf4;
-  --tok-k: #784175;
-  --tok-s: #35634b;
-  --tok-t: #315c83;
-  --tok-f: #9c482b;
-  --tok-a: #6f6273;
+  --paper: #fffafe;
+  --paper-2: #fef0fc;
+  --paper-3: #ffddef;
+  --ink: #2a1a40;
+  --quiet: #6c5984;
+  --coral: #fb6a50;
+  --coral-text: #cc361e;
+  --sun: #fadb2c;
+  --lilac: #a879fa;
+  --mint: #2feda1;
+  --sky: #60ccfc;
+  --pink: #fc7eb3;
+  --magenta: #fb39bb;
+  --tangerine: #fca35a;
+  --rule: #dfcde3;
+  --rise: #007d51;
+  --fall: #ba3535;
+  --on-coral: #2a1a40;
+  --logo-face: #fadb2c;
+  --tok-k: #8a2f86;
+  --tok-s: #1d6a45;
+  --tok-t: #1f5f99;
+  --tok-f: #a83d1c;
+  --tok-a: #6c5984;
 
   /* Skribble Noto Sketch letters everything but code, headings included.
      It has one Regular face, and font-synthesis is off, so bold headings
@@ -40,6 +44,7 @@
   --skribble-on-accent: var(--on-coral);
   --skribble-marker: var(--sun);
   --skribble-on-marker: var(--on-coral);
+  --skribble-active: var(--sky);
   --spring: linear(0, 0.0314, 0.1111, 0.2202, 0.3438, 0.4702, 0.5911, 0.701, 0.7965, 0.8762, 0.94, 0.9887, 1.0238, 1.0473, 1.0611, 1.0673, 1.0676, 1.0639, 1.0574, 1.0495, 1.0409, 1.0324, 1.0244, 1.0174, 1.0113, 1.0064, 1.0025, 0.9996, 0.9976, 0.9963, 0.9956, 0.9954, 0.9958, 0.9969, 0.998, 0.999, 1);
   --bounce: linear(0, 0.0651, 0.2261, 0.4354, 0.6529, 0.8497, 1.0074, 1.1182, 1.1821, 1.2049, 1.1959, 1.1654, 1.1234, 1.0786, 1.0371, 1.0032, 0.9788, 0.9642, 0.9582, 0.9591, 0.9648, 0.9731, 0.9824, 0.991, 0.9983, 1.0037, 1.007, 1.0085, 1.0058, 1.0021, 0.9994, 0.9983, 0.9987, 1);
   --skribble-font: var(--font-body);
@@ -50,58 +55,61 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #1f1a24;
-    --paper-2: #28212f;
-    --paper-3: #3a2c3b;
-    --ink: #f3ebdf;
-    --quiet: #bcb0bf;
-    --coral: #ff6b4a;
-    --coral-text: #ff8f75;
-    --sun: #ffd43b;
-    --lilac: #a98bff;
-    --mint: #3ddc97;
-    --sky: #4cc3ff;
-    --pink: #ff85c0;
-    --tangerine: #ff9f1c;
-    --rule: #4a4050;
-    --rise: #5fbf8f;
-    --fall: #ec857c;
-    --on-coral: #231c28;
-  --logo-face: #4a3b5e;
-    --tok-k: #d7a6d3;
-    --tok-s: #9fd1a8;
-    --tok-t: #9cc1ea;
-    --tok-f: #f0a785;
-    --tok-a: #bcb0bf;
+    --paper: #181232;
+    --paper-2: #211a41;
+    --paper-3: #342556;
+    --ink: #fffafe;
+    --quiet: #bcb1d3;
+    --coral-text: #ff8c70;
+    --rule: #474266;
+    --rise: #4ad496;
+    --fall: #f7857d;
+    --on-coral: #181232;
+    --logo-face: #413362;
+    --tok-k: #f0a6e4;
+    --tok-s: #8ae6b4;
+    --tok-t: #8fd0ff;
+    --tok-f: #ffb08a;
+    --tok-a: #bcb1d3;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --paper: #1f1a24;
-  --paper-2: #28212f;
-  --paper-3: #3a2c3b;
-  --ink: #f3ebdf;
-  --quiet: #bcb0bf;
-  --coral: #ff6b4a;
-  --coral-text: #ff8f75;
-  --sun: #ffd43b;
-  --lilac: #a98bff;
-  --mint: #3ddc97;
-  --sky: #4cc3ff;
-  --pink: #ff85c0;
-  --tangerine: #ff9f1c;
-  --rule: #4a4050;
-  --rise: #5fbf8f;
-  --fall: #ec857c;
-  --on-coral: #231c28;
-  --logo-face: #4a3b5e;
-  --tok-k: #d7a6d3;
-  --tok-s: #9fd1a8;
-  --tok-t: #9cc1ea;
-  --tok-f: #f0a785;
-  --tok-a: #bcb0bf;
+  --paper: #181232;
+  --paper-2: #211a41;
+  --paper-3: #342556;
+  --ink: #fffafe;
+  --quiet: #bcb1d3;
+  --coral-text: #ff8c70;
+  --rule: #474266;
+  --rise: #4ad496;
+  --fall: #f7857d;
+  --on-coral: #181232;
+  --logo-face: #413362;
+  --tok-k: #f0a6e4;
+  --tok-s: #8ae6b4;
+  --tok-t: #8fd0ff;
+  --tok-f: #ffb08a;
+  --tok-a: #bcb1d3;
   color-scheme: dark;
+}
+
+/* Wide-gamut screens: the same lightness and hue as each hex value, with
+   the extra chroma Display P3 can show. */
+@media (color-gamut: p3) {
+  @supports (color: oklch(0% 0 0)) {
+    :root {
+      --coral: oklch(70% 0.232 32);
+      --sun: oklch(89% 0.202 98);
+      --lilac: oklch(68% 0.202 298);
+      --mint: oklch(84% 0.249 160);
+      --sky: oklch(80% 0.13 230);
+      --pink: oklch(75% 0.212 355);
+      --magenta: oklch(68% 0.307 345);
+      --tangerine: oklch(79% 0.174 58);
+    }
+  }
 }
 
 /* ---------- Base ---------- */
@@ -137,7 +145,7 @@ body.skribble-page {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    radial-gradient(color-mix(in oklab, var(--ink) 13%, transparent) 1px, transparent 1.5px) 0 0 / 24px 24px,
     var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -371,9 +379,9 @@ svg {
   gap: 16px;
   align-items: center;
   padding: 10px max(16px, (100% - 1180px) / 2);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: color-mix(in oklab, var(--paper) 88%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-bottom: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
 }
 
 .brand {
@@ -602,7 +610,6 @@ svg {
   inset: 0.08em -0.1em -0.02em;
   width: calc(100% + 0.2em);
   height: 0.94em;
-  opacity: 0.85;
 }
 
 .hero-underline.ink--stretch {
@@ -732,32 +739,26 @@ svg {
 }
 
 .phone:has(.phone-dark input:checked) {
-  --paper: #1f1a24;
-  --ink: #f3ebdf;
-  --quiet: #bcb0bf;
-  --lilac: #b89ce6;
-  --mint: #5cc8b8;
-  --coral: #f08e76;
+  --paper: #181232;
+  --ink: #fffafe;
+  --quiet: #bcb1d3;
+  color-scheme: dark;
 }
 
 /* On dark paper the phone's switch flips it to light paper instead. */
 :root[data-theme="dark"] .phone:has(.phone-dark input:checked) {
-  --paper: #fffaf0;
-  --ink: #34283f;
-  --quiet: #6f6273;
-  --lilac: #9c7bd4;
-  --mint: #3fb3a4;
-  --coral: #e87960;
+  --paper: #fffafe;
+  --ink: #2a1a40;
+  --quiet: #6c5984;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .phone:has(.phone-dark input:checked) {
-    --paper: #fffaf0;
-    --ink: #34283f;
-    --quiet: #6f6273;
-    --lilac: #9c7bd4;
-    --mint: #3fb3a4;
-    --coral: #e87960;
+    --paper: #fffafe;
+    --ink: #2a1a40;
+    --quiet: #6c5984;
+    color-scheme: light;
   }
 }
 
@@ -1491,18 +1492,18 @@ svg {
 }
 
 .map-park {
-  fill: color-mix(in srgb, var(--mint) 22%, var(--paper-2));
+  fill: color-mix(in oklab, var(--mint) 22%, var(--paper-2));
 }
 
 .map-water {
   fill: none;
-  stroke: color-mix(in srgb, var(--sky) 30%, var(--paper-2));
+  stroke: color-mix(in oklab, var(--sky) 30%, var(--paper-2));
   stroke-width: 22;
   stroke-linecap: round;
 }
 
 .map-block {
-  fill: color-mix(in srgb, var(--rule) 55%, var(--paper-2));
+  fill: color-mix(in oklab, var(--rule) 55%, var(--paper-2));
 }
 
 .map-road {
@@ -1513,7 +1514,7 @@ svg {
 }
 
 .map-road--major {
-  stroke: color-mix(in srgb, var(--sun) 35%, var(--paper));
+  stroke: color-mix(in oklab, var(--sun) 35%, var(--paper));
   stroke-width: 8;
 }
 
@@ -1521,7 +1522,7 @@ svg {
   transform: translate(-50%, 0);
   padding: 2px 6px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  background: color-mix(in oklab, var(--paper) 85%, transparent);
   color: var(--ink);
   font-family: var(--font-body);
 }

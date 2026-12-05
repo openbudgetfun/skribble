@@ -77,7 +77,7 @@ class WiredCupertinoSlider extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final enabled = onChanged != null;
-    final effectiveActiveColor = activeColor ?? theme.markerColor;
+    final effectiveActiveColor = activeColor ?? theme.activeColor;
     final effectiveInactiveColor = inactiveColor ?? CupertinoColors.systemGrey4;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     // A one-value range has nowhere to travel; keep the thumb at the start

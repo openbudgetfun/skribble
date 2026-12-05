@@ -119,7 +119,7 @@ class WiredStepper extends HookWidget {
                   painter: WiredCircleBase(
                     strokeWidth: theme.strokeWidth,
                     diameterRatio: 0.85,
-                    fillColor: theme.markerColor,
+                    fillColor: theme.activeColor,
                     borderColor: theme.borderColor,
                   ),
                   fillerType: isCompleted || isActive

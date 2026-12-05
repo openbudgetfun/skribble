@@ -170,17 +170,26 @@ Every colour and width is a custom property, so theming needs no Dart:
 | `--skribble-on-accent`    | Text on accent fills                    |
 | `--skribble-marker`       | Marker highlights                       |
 | `--skribble-on-marker`    | Text on a marker highlight              |
+| `--skribble-active`       | Switched-on and filled controls         |
 | `--skribble-wash-1` … `6` | Vivid washes for colour-coding content  |
+| `--skribble-on-wash`      | Text on a solid wash                    |
+| `--skribble-tint-amount`  | How much wash a `skribble-tint-*` mixes |
 | `--skribble-stroke-width` | Outline width at every size             |
 | `--skribble-font`         | Button labels and `.skribble-page`      |
 | `--skribble-fill`         | Set by a component's `fill` argument    |
 | `--skribble-highlight`    | Set by `WiredHighlight.color`           |
 
-The defaults are skribble's sunny colourway, the same colours as `WiredColorway.sunny` in Flutter: plum ink on warm paper, a tomato accent, a highlighter-yellow marker, and sky, bubblegum, mint, grape, and tangerine washes. Every wash reads with plum text in light mode and night text in dark mode. Defaults are declared with `:where(:root)`, so any rule of yours overrides them. A dark palette applies under `prefers-color-scheme: dark`; override the properties inside your own dark-mode selector to change it. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
+The defaults are skribble's sunny colourway, the same colours as `WiredColorway.sunny` in Flutter: deep indigo ink on clean paper, a tomato accent, a highlighter-yellow marker, a sky-blue active colour, and bubblegum, sky, sunshine, mint, grape, and tangerine washes. Every wash reads with indigo text in light mode and night text on the deep indigo night of dark mode. Defaults are declared with `:where(:root)`, so any rule of yours overrides them.
+
+The stylesheet is written in modern CSS colour:
+
+- Every colour is an sRGB hex value that every browser understands. On Display P3 screens (`@media (color-gamut: p3)`) the vivid colours upgrade to [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) values with the same lightness and hue and more chroma, so the washes glow as brightly as the screen allows.
+- Light and dark values are paired with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), which follows `color-scheme`. Set `color-scheme: dark` on any element to pin its subtree to night paper, or `color-scheme: light` to keep a panel on day paper. Browsers without `light-dark()` follow `prefers-color-scheme` instead.
+- The `skribble-tint-1` to `skribble-tint-6` classes give a section or panel a soft tint with [`color-mix(in oklab, …)`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix): 30% of the wash mixed into the paper, or `--skribble-tint-amount`. It is the same mix as Flutter's `theme.tintAt(i)`. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
 
 ### Colour and motion classes
 
-Colour-code a set of boxes with `skribble-wash-1` to `skribble-wash-6`, which set `--skribble-fill` to one of the washes. Three motion classes bring a page to life:
+Colour-code a set of boxes with `skribble-wash-1` to `skribble-wash-6`, which set `--skribble-fill` to one of the washes. Text inside a box with a solid wash turns to `--skribble-on-wash`, so it stays readable in both appearances. Three motion classes bring a page to life:
 
 | Class           | Effect                                                                                    |
 | --------------- | ----------------------------------------------------------------------------------------- |

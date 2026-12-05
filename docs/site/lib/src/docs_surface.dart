@@ -19,7 +19,7 @@ RoughBoxDecoration docsSurface(
     filler: SolidFiller(FillerConfig.build(drawConfig: config)),
     fillStyle: RoughDrawingStyle(color: color),
     borderStyle: RoughDrawingStyle(
-      color: focused ? const Color(0xff34283f) : const Color(0x00000000),
+      color: focused ? const Color(0xff2a1a40) : const Color(0x00000000),
       width: focused ? 1.5 : 0,
     ),
   );

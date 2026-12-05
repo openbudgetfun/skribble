@@ -87,14 +87,21 @@ Give neighbouring components different seeds so their wobbles differ.
 
 ## Theming
 
-| Property                  | Default (light / dark)                           | Used for                                |
-| ------------------------- | ------------------------------------------------ | --------------------------------------- |
-| `--skribble-ink`          | `#1f1d1a` / `#f2efe6`                            | Outlines, pen highlights, button labels |
-| `--skribble-paper`        | `#fffdf6` / `#1b1a17`                            | The `.skribble-page` background         |
-| `--skribble-accent`       | `#ffd43b` / `#e3b62f`                            | Default fills, primary buttons, markers |
-| `--skribble-on-accent`    | `#1f1d1a` / `#1b1a17`                            | Text on accent fills                    |
-| `--skribble-stroke-width` | `2px`                                            | Outline width at every size             |
-| `--skribble-font`         | `"SkribbleNotoSketch"`, then casual system faces | Button labels and `.skribble-page`      |
+| Property                  | Default (light / dark)                           | Used for                                 |
+| ------------------------- | ------------------------------------------------ | ---------------------------------------- |
+| `--skribble-ink`          | `#2a1a40` / `#fffafe`                            | Outlines, pen highlights, button labels  |
+| `--skribble-paper`        | `#fffafe` / `#181232`                            | The `.skribble-page` background          |
+| `--skribble-accent`       | `#fb6a50`                                        | Default fills and primary buttons        |
+| `--skribble-on-accent`    | `#2a1a40` / `#181232`                            | Text on accent fills                     |
+| `--skribble-marker`       | `#fadb2c`                                        | Marker highlights                        |
+| `--skribble-active`       | `#60ccfc`                                        | Switched-on and filled controls          |
+| `--skribble-wash-1` … `6` | bubblegum, sky, sunshine, mint, grape, tangerine | Colour-coding, with `skribble-wash-N`    |
+| `--skribble-on-wash`      | `#2a1a40` / `#181232`                            | Text on a solid wash                     |
+| `--skribble-tint-amount`  | `30%`                                            | How much wash `skribble-tint-N` mixes in |
+| `--skribble-stroke-width` | `2px`                                            | Outline width at every size              |
+| `--skribble-font`         | `"SkribbleNotoSketch"`, then casual system faces | Button labels and `.skribble-page`       |
+
+The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes tint a section with `color-mix(in oklab, …)`.
 
 Defaults use `:where(:root)`, so any rule of yours wins. The `fill` and `color` arguments set `--skribble-fill` and `--skribble-highlight` on the element.
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:skribble/skribble.dart';
 
 /// A panel for interactive property editors in the storybook.
 class PropertyPanel extends HookWidget {
@@ -14,7 +15,8 @@ class PropertyPanel extends HookWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.grey[100],
+        // A soft wash, not grey, which disappears on night paper.
+        color: WiredTheme.of(context).tintAt(1),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(

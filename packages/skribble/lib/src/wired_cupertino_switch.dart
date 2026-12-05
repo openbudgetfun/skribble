@@ -71,7 +71,7 @@ class WiredCupertinoSwitch extends HookWidget {
     );
 
     final enabled = onChanged != null;
-    final effectiveActiveColor = activeTrackColor ?? theme.markerColor;
+    final effectiveActiveColor = activeTrackColor ?? theme.activeColor;
     final effectiveInactiveColor = inactiveTrackColor ?? theme.fillColor;
     final effectiveThumbColor = thumbColor ?? theme.fillColor;
 

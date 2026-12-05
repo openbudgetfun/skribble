@@ -163,7 +163,7 @@ pub fn radio(selected: bool, seed: i64, theme: Theme) -> RadioInk {
 /// The ink of a switch.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SwitchInk {
-	/// The rough capsule, filled with the marker when on. It is
+	/// The rough capsule, filled with the active colour when on. It is
 	/// [`SWITCH_WIDTH`] by [`SWITCH_HEIGHT`].
 	pub track: Ink,
 	/// The paper knob, [`KNOB_SIZE`] square, drawn over the track.
@@ -173,7 +173,7 @@ pub struct SwitchInk {
 	pub knob_left: f32,
 }
 
-/// A switch: a rough capsule that fills with the marker, and a knob that
+/// A switch: a rough capsule that fills with the active colour, and a knob that
 /// slides to the end when `on`.
 pub fn switch(on: bool, seed: i64, theme: Theme) -> SwitchInk {
 	let track_fill = if on {
@@ -183,7 +183,7 @@ pub fn switch(on: bool, seed: i64, theme: Theme) -> SwitchInk {
 	};
 	SwitchInk {
 		track: Ink::outline(InkShape::Capsule, TRACK_CANVAS, seed, theme)
-			.filled(track_fill, theme.marker()),
+			.filled(track_fill, theme.active()),
 		knob: Ink::outline(InkShape::Ellipse, KNOB_CANVAS, seed.wrapping_add(1), theme)
 			.filled(FillStyle::Solid, theme.paper()),
 		knob_left: if on {
@@ -225,7 +225,7 @@ pub fn progress(value: f64, seed: i64, theme: Theme) -> ProgressInk {
 		};
 		Ink::outline(InkShape::Rectangle, canvas, seed.wrapping_add(1), theme)
 			.without_outline()
-			.filled(FillStyle::Hachure, theme.marker())
+			.filled(FillStyle::Hachure, theme.active())
 	});
 	ProgressInk {
 		track: Ink::outline(InkShape::Rectangle, PROGRESS_CANVAS, seed, theme),
@@ -348,7 +348,7 @@ mod tests {
 		let off = switch(false, 1, THEME);
 		let on = switch(true, 1, THEME);
 		assert!(off.track.fill.is_none());
-		assert_eq!(on.track.fill.map(|fill| fill.tone), Some(THEME.marker()));
+		assert_eq!(on.track.fill.map(|fill| fill.tone), Some(THEME.active()));
 		assert_eq!(off.knob_left, 4.0);
 		assert_eq!(on.knob_left, 28.0);
 		assert_eq!(on.knob.fill.map(|fill| fill.tone), Some(THEME.paper()));

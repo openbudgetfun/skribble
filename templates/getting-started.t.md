@@ -198,7 +198,8 @@ import 'package:skribble/skribble.dart';
 void main() {
   runApp(
     SkribbleApp(
-      // Plum ink on warm paper, with a vivid marker, accent, and washes.
+      // Indigo ink on clean paper, with a vivid marker, accent, active
+      // colour, and washes.
       wiredTheme: WiredThemeData.colorway(WiredColorway.sunny),
       darkWiredTheme: WiredThemeData.colorway(
         WiredColorway.sunny,

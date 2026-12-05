@@ -66,6 +66,10 @@ class WiredCheckbox extends HookWidget {
     final checked = value ?? false;
     final enabled = onChanged != null;
     final ink = enabled ? theme.borderColor : theme.disabledTextColor;
+    // A checked box fills with the theme's active wash, so a ticked list
+    // carries colour; the tick switches to whichever ink reads on it.
+    final washed = checked && enabled;
+    final tick = washed ? theme.onActiveColor : ink;
 
     return Semantics(
       container: true,
@@ -87,6 +91,7 @@ class WiredCheckbox extends HookWidget {
               drawConfig: theme.drawConfig,
               shape: RoughBoxShape.roundedRectangle,
               borderRadius: borderRadius,
+              color: washed ? theme.activeColor : null,
               borderStyle: RoughDrawingStyle(
                 width: theme.strokeWidth,
                 color: ink,
@@ -99,7 +104,7 @@ class WiredCheckbox extends HookWidget {
                 child: Checkbox(
                   side: BorderSide.none,
                   fillColor: WidgetStateProperty.all(Colors.transparent),
-                  checkColor: ink,
+                  checkColor: tick,
                   onChanged: !enabled ? null : onChanged,
                   value: checked,
                 ),

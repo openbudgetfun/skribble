@@ -19,10 +19,11 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 | `textColor`           | `Color`          | `WiredPalette.ink`                     | Primary text color                                                              |
 | `disabledTextColor`   | `Color`          | `WiredPalette.mutedInk`                | Text color for disabled states                                                  |
 | `fillColor`           | `Color`          | `WiredPalette.paper`                   | Interior fill color for shapes                                                  |
-| `markerColor`         | `Color`          | `WiredPalette.sunshine`                | Highlighter wash under selected and active things, with ink on top              |
+| `markerColor`         | `Color`          | `WiredPalette.sunshine`                | Highlighter wash under selected things, with ink on top                         |
 | `accentColor`         | `Color`          | `WiredPalette.tomato`                  | Fill of primary actions: filled buttons, the FAB, and badges                    |
+| `activeColor`         | `Color`          | `WiredPalette.sky`                     | Fill of switched-on controls: switches, checkboxes, radios, sliders, progress   |
 | `accents`             | `List<Color>`    | The `WiredColorway.sunny` washes       | Vivid washes for colour-coding content; read one with `accentAt(index)`         |
-| `errorColor`          | `Color`          | `WiredPalette.cherry`                  | Ink for errors, 4.8:1 on paper                                                  |
+| `errorColor`          | `Color`          | `WiredPalette.cherry`                  | Ink for errors, 5.3:1 on paper                                                  |
 | `strokeWidth`         | `double`         | `1.6` (`kWiredStrokeWidth`)            | Default border stroke width                                                     |
 | `roughnessLevel`      | `WiredRoughness` | `playful`                              | Coordinated defaults for borders, icons, pens, and lettering                    |
 | `pen`                 | `RoughPen`       | Level pen (`RoughPen.ink` for playful) | How lines are inked; an explicit constructor value overrides the preset         |
@@ -52,15 +53,15 @@ final theme = WiredThemeData(
 
 ### Colourways
 
-skribble's colour lives in its colourways. Each keeps plum ink on warm paper, or paper ink on night, and adds a vivid marker for selection, an accent for primary actions, and a run of washes for colour-coding content.
+skribble's colour lives in its colourways. Each keeps deep indigo ink on clean paper, or paper ink on a deep indigo night, and gives every colour role its own colour: a marker for selection, an accent for primary actions, an active colour for switched-on controls, and a run of washes for colour-coding content. A screen with a primary button, a switch, and a selected chip shows three colours, not one.
 
-| Colourway | Marker      | Accent      | Washes                                            | Mood                         |
-| --------- | ----------- | ----------- | ------------------------------------------------- | ---------------------------- |
-| `sunny`   | `sunshine`  | `tomato`    | sunshine, sky, bubblegum, mint, grape, tangerine  | The default: bright and warm |
-| `berry`   | `bubblegum` | `grape`     | bubblegum, grape, tangerine, aqua, sunshine, mint | Sweet and playful            |
-| `ocean`   | `aqua`      | `cobalt`    | aqua, cobalt, mint, tangerine, lime, grape        | Fresh and cool               |
-| `citrus`  | `lime`      | `tangerine` | lime, tangerine, sunshine, bubblegum, sky, mint   | Loud and zesty               |
-| `quiet`   | `lilac`     | `lilac`     | lilac, peach, sage, butter (dusk on night)        | Calm: the earlier default    |
+| Colourway | Marker      | Accent      | Active    | Washes                                           | Mood                         |
+| --------- | ----------- | ----------- | --------- | ------------------------------------------------ | ---------------------------- |
+| `sunny`   | `sunshine`  | `tomato`    | `sky`     | bubblegum, sky, sunshine, mint, grape, tangerine | The default: bright and warm |
+| `berry`   | `bubblegum` | `grape`     | `aqua`    | magenta, grape, tangerine, aqua, sunshine, mint  | Sweet and playful            |
+| `ocean`   | `aqua`      | `cobalt`    | `mint`    | aqua, cobalt, mint, tangerine, lime, grape       | Fresh and cool               |
+| `citrus`  | `lime`      | `tangerine` | `magenta` | lime, tangerine, sunshine, bubblegum, sky, mint  | Loud and zesty               |
+| `quiet`   | `lilac`     | `lilac`     | `sage`    | lilac, peach, sage, butter (dusk on night)       | Calm: for briefs that ask    |
 
 ```dart
 // Static example: configuration
@@ -72,9 +73,30 @@ final night = WiredThemeData.colorway(
 );
 ```
 
-Every vivid wash reads with plum or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: plum on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor` and `theme.onAccentColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you.
+Every vivid wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you.
 
-`WiredThemeData.cuddly(brightness: ...)` is the sunny colourway at either brightness. `WiredPalette` exposes every colour by name: the paper, night, ink, and muted inks, the vivid sunshine, tomato, tangerine, sky, aqua, mint, lime, bubblegum, grape, cobalt, and cherry, and the quiet lilac, peach, sage, butter, and dusk washes from the Figma kit. See [Vivid and alive](/guides/vivid-design) for how to use them.
+`WiredThemeData.cuddly(brightness: ...)` is the sunny colourway at either brightness. `WiredPalette` exposes every colour by name: the paper, night, ink, and muted inks, the vivid sunshine, tomato, tangerine, sky, aqua, mint, lime, bubblegum, magenta, grape, cobalt, and cherry, and the quiet lilac, peach, sage, butter, and dusk washes from the Figma kit. See [Vivid and alive](/guides/vivid-design) for how to use them.
+
+### Modern colour: OKLCH, Display P3, and tints
+
+Every vivid colour is defined in OKLCH, the perceptual colour space of modern CSS (`oklch(L C h)`), and sits at the edge of the sRGB gamut for its lightness: the most saturated colour a screen can show there. Each constant's dartdoc gives its `oklch()` value, and the `skribble_jaspr` stylesheet pushes the same lightness and hue further into the Display P3 gamut on screens that can show it.
+
+For big surfaces such as page sections, panels, and banners, a full wash shouts. `theme.tintAt(index)` mixes the wash into the paper instead, 30% by default:
+
+```dart
+// Static example: configuration
+final theme = WiredTheme.of(context);
+WiredCard(
+  height: null,
+  color: theme.tintAt(2), // a soft sunshine tint in sunny
+  child: const Text('This week'),
+);
+final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
+```
+
+`WiredPalette.mix` blends in the OKLab colour space, the same as CSS `color-mix(in oklab, grape 15%, paper)`, so a tint keeps its hue instead of greying out the way an sRGB blend does. Indigo ink reads on every tint in light and dark themes.
+
+`paperBackgroundColor` lifts light paper softly toward white and leaves dark paper as it is: mixing white into the night would grey it out.
 
 ### copyWith
 
