@@ -386,6 +386,12 @@ const _categories = [
     emoji: '📐',
   ),
   _Category(
+    title: 'Glass',
+    description: 'Hand-drawn glass for bars, sidebars, and floating controls.',
+    route: '/glass',
+    emoji: '🫧',
+  ),
+  _Category(
     title: 'Data Display',
     description: 'Calendars, date and time pickers, steppers, and tables.',
     route: '/data-display',

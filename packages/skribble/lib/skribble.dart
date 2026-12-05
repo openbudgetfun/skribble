@@ -152,6 +152,7 @@ export 'src/wired_filter_chip.dart';
 export 'src/wired_fit_text.dart';
 export 'src/wired_font.dart';
 export 'src/wired_form.dart';
+export 'src/wired_glass.dart';
 export 'src/wired_grid_tile.dart';
 export 'src/wired_highlight.dart';
 export 'src/wired_icon.dart';

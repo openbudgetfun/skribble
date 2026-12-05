@@ -242,6 +242,14 @@ final Map<String, ExampleDefinition> examples = {
     source: "HookBuilder(\n  builder: (context) {\n    final controller = useAnimationController(\n      duration: const Duration(milliseconds: 350),\n    );\n    final open = useState(false);\n    return WiredButton(\n      onPressed: () {\n        open.value = !open.value;\n        if (MediaQuery.disableAnimationsOf(context)) {\n          controller.value = open.value ? 1 : 0;\n        } else if (open.value) {\n          controller.forward();\n        } else {\n          controller.reverse();\n        }\n      },\n      child: WiredAnimatedIcon.menuClose(\n        progress: controller,\n        semanticLabel: open.value ? 'Close' : 'Open menu',\n      ),\n    );\n  },\n)",
     edits: [],
   ),
+  'glass': ExampleDefinition(
+    builder: _glass,
+    source: "SizedBox(\n  height: 140,\n  child: Stack(\n    alignment: Alignment.center,\n    children: [\n      Positioned.fill(\n        child: Row(\n          crossAxisAlignment: CrossAxisAlignment.stretch,\n          children: [\n            for (final wash in WiredColorway.sunny.accents)\n              Expanded(child: ColoredBox(color: wash)),\n          ],\n        ),\n      ),\n      WiredGlassGroup(\n        child: Row(\n          mainAxisSize: MainAxisSize.min,\n          children: [\n            Flexible(\n              child: WiredGlass(\n                padding: kWiredButtonPadding,\n                child: Text(settings.label),\n              ),\n            ),\n            const SizedBox(width: 12),\n            WiredGlass(\n              variant: WiredGlassVariant.prominent,\n              tint: settings.color,\n              padding: kWiredButtonPadding,\n              child: const Text('Go'),\n            ),\n          ],\n        ),\n      ),\n    ],\n  ),\n)",
+    edits: [
+      ExampleEdit(598, 612, ExampleParameter.label),
+      ExampleEdit(782, 796, ExampleParameter.color),
+    ],
+  ),
   'icon': ExampleDefinition(
     builder: _wiredIcon,
     source: "const Wrap(\n  spacing: 24,\n  children: [\n    WiredIcon(\n      icon: IconData(0xe318, fontFamily: 'MaterialIcons'),\n      semanticLabel: 'Home',\n      size: 48,\n    ),\n    WiredIcon(\n      icon: IconData(0xe25b, fontFamily: 'MaterialIcons'),\n      semanticLabel: 'Favourite',\n      size: 48,\n    ),\n    WiredIcon(\n      icon: IconData(0xe047, fontFamily: 'MaterialIcons'),\n      semanticLabel: 'Add',\n      size: 48,\n    ),\n  ],\n)",

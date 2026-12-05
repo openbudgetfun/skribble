@@ -15,6 +15,7 @@ const _routes = [
   '/selection',
   '/feedback',
   '/layout',
+  '/glass',
   '/data-display',
   '/studio',
   '/drawing',

@@ -21,6 +21,7 @@ part 'charts.examples.dart';
 part 'cupertino.examples.dart';
 part 'emoji.examples.dart';
 part 'feedback.examples.dart';
+part 'glass.examples.dart';
 part 'icons.examples.dart';
 part 'inputs.examples.dart';
 part 'layout.examples.dart';
