@@ -65,6 +65,8 @@ Every push to `main` runs the `Release PR` workflow. When changesets are pending
 
 The release commit is verified and the pull request is opened by the monochange bot, so CI starts on the release pull request by itself; no run needs approving.
 
+monochange.dev signs the release pull request with a `<!-- monochange-release-pr:v1:… -->` marker and reads it only from the **last line** of the body. Anything added after it makes the next refresh fail with `422 … not a verified monochange release request`. So `scripts/release/attribute_release_pr.sh` puts the workflow's attribution line just above the marker, and runs once before `monochange run release` to move the marker back to the last line of a body that an earlier run broke. Edit the release pull request body by hand only above that marker.
+
 To open or refresh the release pull request by hand, dispatch the workflow:
 
 ```bash

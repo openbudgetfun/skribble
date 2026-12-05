@@ -16,6 +16,7 @@ DISPATCH_SCRIPT="$SCRIPT_DIR/dispatch_publish_runs.sh"
 PUBLISH_OWNED_SCRIPT="$SCRIPT_DIR/publish_owned_packages.sh"
 PUBLISH_RELEASE_SCRIPT="$SCRIPT_DIR/publish_github_release.sh"
 DEPLOY_WEBSITE_SCRIPT="$SCRIPT_DIR/deploy_website.sh"
+ATTRIBUTE_SCRIPT="$SCRIPT_DIR/attribute_release_pr.sh"
 
 for tool in jq git awk; do
 	command -v "$tool" >/dev/null || {
@@ -949,6 +950,85 @@ for invalid_tag in main v0.4 v01.2.3 other/v0.4.1 "v0.4.1;id" ../v0.4.1 v0.4.1/e
 		fail "tag_regex should reject invalid tag '$invalid_tag'"
 	fi
 done
+
+echo "=== 7. attribute_release_pr.sh: monochange's signature stays on the last line ==="
+
+# monochange.dev reads its release PR signature only from the body's last
+# line, so the attribution must go above it (see attribute_release_pr.sh).
+# shellcheck disable=SC2016
+ATTRIBUTION='Created on behalf of Ifiok Jr. (`@ifiokjr`) by the Release PR workflow, set up with Claude Opus 5.5 (medium thinking).'
+# shellcheck disable=SC2016
+RELEASE_LINE='- group `main` -> `v0.4.2`'
+MARKER='<!-- monochange-release-pr:v1:170bcba37974de35547f3c947944e22972fc79de2f35787fac944ebf31e79ca9 -->'
+EXPECTED_BODY="$(printf '## Prepared release\n\n%s\n\n%s\n\n%s' "$RELEASE_LINE" "$ATTRIBUTION" "$MARKER")"
+
+fresh_body="$(printf '## Prepared release\n\n%s\n\n%s\n' "$RELEASE_LINE" "$MARKER")"
+out="$("$ATTRIBUTE_SCRIPT" --transform <<<"$fresh_body")"
+assert_eq "a fresh monochange body gets the attribution above its signature" "$EXPECTED_BODY" "$out"
+assert_eq "the signature is the body's last line" "$MARKER" "$(tail -n 1 <<<"$out")"
+
+# PR #300's shape: an older workflow appended the attribution after the marker,
+# and every later run failed with "not a verified monochange release request".
+broken_body="$(printf '## Prepared release\n\n%s\n\n%s\n\n%s' "$RELEASE_LINE" "$MARKER" "$ATTRIBUTION")"
+out="$("$ATTRIBUTE_SCRIPT" --transform <<<"$broken_body")"
+assert_eq "an attribution after the signature moves above it" "$EXPECTED_BODY" "$out"
+
+out="$("$ATTRIBUTE_SCRIPT" --transform <<<"$EXPECTED_BODY")"
+assert_eq "an attributed body is left unchanged" "$EXPECTED_BODY" "$out"
+
+crlf_body="$(printf '## Prepared release\r\n\r\n%s\r\n\r\n%s\r\n\r\n%s\r\n\r\n%s\r\n' "$RELEASE_LINE" "$ATTRIBUTION" "$MARKER" "$ATTRIBUTION")"
+out="$("$ATTRIBUTE_SCRIPT" --transform <<<"$crlf_body")"
+assert_eq "CRLF bodies and repeated attributions collapse to one attribution" "$EXPECTED_BODY" "$out"
+
+out="$("$ATTRIBUTE_SCRIPT" --transform <<<"$(printf '## Prepared release\n\n%s\n' "$RELEASE_LINE")")"
+assert_eq "a body without a signature gets the attribution at the end" "$ATTRIBUTION" "$(tail -n 1 <<<"$out")"
+
+ATTR_STUB_BIN="$TMP_ROOT/attr-stub-bin"
+mkdir -p "$ATTR_STUB_BIN"
+cat >"$ATTR_STUB_BIN/gh" <<'EOF'
+#!/usr/bin/env bash
+# Stub gh for attribute_release_pr.sh: one open release PR whose body is in
+# $STUB_PR_BODY_FILE; a PATCH records the new body in $STUB_PATCH_FILE.
+set -euo pipefail
+args=("$@")
+if [[ " ${args[*]} " == *" --method PATCH "* ]]; then
+	for arg in "${args[@]}"; do
+		if [[ "$arg" == body=* ]]; then
+			printf '%s' "${arg#body=}" >"$STUB_PATCH_FILE"
+		fi
+	done
+	exit 0
+fi
+case "${args[1]}" in
+*"/pulls?"*) echo 300 ;;
+*/pulls/300) cat "$STUB_PR_BODY_FILE" ;;
+*) echo "unexpected gh call: ${args[*]}" >&2 && exit 1 ;;
+esac
+EOF
+chmod +x "$ATTR_STUB_BIN/gh"
+
+printf '%s' "$broken_body" >"$TMP_ROOT/pr-body.md"
+out="$(PATH="$ATTR_STUB_BIN:$PATH" STUB_PR_BODY_FILE="$TMP_ROOT/pr-body.md" STUB_PATCH_FILE="$TMP_ROOT/pr-patch.md" \
+	"$ATTRIBUTE_SCRIPT" --repo openbudgetfun/skribble)"
+assert_contains "a broken release PR body is repaired on GitHub" "Release PR #300: attribution placed above" "$out"
+assert_eq "the repaired body ends with the signature" "$EXPECTED_BODY" "$(cat "$TMP_ROOT/pr-patch.md")"
+
+printf '%s' "$EXPECTED_BODY" >"$TMP_ROOT/pr-body.md"
+rm -f "$TMP_ROOT/pr-patch.md"
+out="$(PATH="$ATTR_STUB_BIN:$PATH" STUB_PR_BODY_FILE="$TMP_ROOT/pr-body.md" STUB_PATCH_FILE="$TMP_ROOT/pr-patch.md" \
+	"$ATTRIBUTE_SCRIPT" --repo openbudgetfun/skribble)"
+assert_contains "an attributed release PR is not patched again" "already carries the attribution" "$out"
+if [[ ! -e "$TMP_ROOT/pr-patch.md" ]]; then
+	pass "no PATCH is sent for an attributed release PR"
+else
+	fail "no PATCH is sent for an attributed release PR"
+fi
+
+RELEASE_WORKFLOW="$ROOT_DIR/.github/workflows/release.yml"
+assert_eq "release.yml runs attribute_release_pr.sh before and after monochange run release" "2" \
+	"$(grep -c 'scripts/release/attribute_release_pr.sh' "$RELEASE_WORKFLOW")"
+# shellcheck disable=SC2016
+assert_not_contains "release.yml no longer appends to the release PR body itself" '"${body}"$' "$(cat "$RELEASE_WORKFLOW")"
 
 echo
 printf 'Results: %d passed, %d failed\n' "$PASSED" "$FAILED"
