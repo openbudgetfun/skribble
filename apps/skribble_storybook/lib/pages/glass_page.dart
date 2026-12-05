@@ -64,7 +64,7 @@ class GlassPage extends HookWidget {
 
 /// A desktop-style window: a sketched hero and colour-coded cards, with
 /// glass floating above them.
-class _GlassWindow extends StatelessWidget {
+class _GlassWindow extends HookWidget {
   const _GlassWindow();
 
   static const _plans = [
@@ -218,7 +218,7 @@ class _GlassWindow extends StatelessWidget {
   }
 }
 
-class _Sidebar extends StatelessWidget {
+class _Sidebar extends HookWidget {
   const _Sidebar();
 
   @override
@@ -258,7 +258,7 @@ class _Sidebar extends StatelessWidget {
   }
 }
 
-class _Toolbar extends StatelessWidget {
+class _Toolbar extends HookWidget {
   const _Toolbar({required this.wide, required this.roomy});
 
   final bool wide;
@@ -346,7 +346,7 @@ class _Toolbar extends StatelessWidget {
   }
 }
 
-class _ActionBar extends StatelessWidget {
+class _ActionBar extends HookWidget {
   const _ActionBar();
 
   @override
@@ -366,7 +366,7 @@ class _ActionBar extends StatelessWidget {
 }
 
 /// Each variant over the same colourful stripes.
-class _Variants extends StatelessWidget {
+class _Variants extends HookWidget {
   const _Variants();
 
   @override
