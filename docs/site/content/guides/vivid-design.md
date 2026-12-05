@@ -205,6 +205,10 @@ The [Ink motion](/core/motion) page covers every motion tool. In short:
 
 All of it settles at once when `WiredMotion` is off, `WiredThemeData.motionEnabled` is false, or the platform asks for reduced motion.
 
+## Float controls on glass
+
+Colour-coded content looks best when it scrolls under the controls. Put toolbars, sidebars, tab bars, and floating buttons on [`WiredGlass`](/widgets/glass): the washes behind them show through the frosted pane, brighter, while the ink rim and glint keep the control readable. Make the one loud action `WiredGlassVariant.prominent`, keep glass on the navigation layer only, and never put glass on glass.
+
 ## For agents
 
 Agents tend to play safe with colour, and a safe hand-drawn app looks like a photocopy. If you drive skribble with a coding agent, put the rules above into its instructions (`AGENTS.md`, `CLAUDE.md`, or your tool's equivalent) together with a link to this page. The skribble repository's own `AGENTS.md` carries the same rules for the storybook, the example app, and the sites.

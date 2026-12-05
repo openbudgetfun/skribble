@@ -8,6 +8,7 @@ import 'package:skribble_storybook/pages/drawing_page.dart';
 import 'package:skribble_storybook/pages/emoji_page.dart';
 import 'package:skribble_storybook/pages/feedback_page.dart';
 import 'package:skribble_storybook/pages/font_specimen_page.dart';
+import 'package:skribble_storybook/pages/glass_page.dart';
 import 'package:skribble_storybook/pages/home_page.dart';
 import 'package:skribble_storybook/pages/inputs_page.dart';
 import 'package:skribble_storybook/pages/layout_page.dart';
@@ -89,6 +90,7 @@ class SkribbleStorybookApp extends HookWidget {
         '/selection': (context) => const SelectionPage(),
         '/feedback': (context) => const FeedbackPage(),
         '/layout': (context) => const LayoutPage(),
+        '/glass': (context) => const GlassPage(),
         '/maps': (context) => const MapsPage(),
         '/charts': (context) => const ChartsPage(),
         '/data-display': (context) => const DataDisplayPage(),

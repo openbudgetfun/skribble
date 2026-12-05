@@ -244,6 +244,12 @@ The navigation bar and rail take `WiredNavigationDestination` and `WiredNavigati
 | `WiredMergeableMaterial`    | `wired_mergeable_material.dart`     |
 | `WiredSelectableText`       | `wired_selectable_text.dart`        |
 | `WiredFitText`              | `wired_fit_text.dart`               |
+| `WiredGlass`                | `wired_glass.dart`                  |
+| `WiredGlassVariant`         | `wired_glass.dart`                  |
+| `WiredGlassGroup`           | `wired_glass.dart`                  |
+| `WiredGlassStyle`           | `wired_glass.dart`                  |
+| `WiredGlassTheme`           | `wired_glass.dart`                  |
+| `WiredGlassInkBase`         | `wired_glass.dart`                  |
 | `WiredDrawerHeader`         | `wired_drawer_header.dart`          |
 | `WiredAvatar`               | `wired_avatar.dart`                 |
 | `WiredPageScaffold`         | `wired_cupertino_scaffold.dart`     |

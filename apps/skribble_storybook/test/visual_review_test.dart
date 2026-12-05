@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:skribble/skribble.dart';
 import 'package:skribble_icons/skribble_icons.dart';
 import 'package:skribble_storybook/app.dart';
+import 'package:skribble_storybook/pages/glass_page.dart';
 
 import 'support/skribble_fonts.dart';
 
@@ -70,6 +72,42 @@ void main() {
         },
         skip: runningInCi || !(captured || autoUpdateGoldenFiles),
       );
+    }
+  });
+
+  // Glass shows what is behind it, so it is reviewed in both themes and at a
+  // phone and a desktop width: `.screenshots/review/glass-<theme>-<width>.png`.
+  group('Glass review', () {
+    for (final brightness in Brightness.values) {
+      for (final width in const [360.0, 1280.0]) {
+        final golden =
+            '$_reviewDirectory/glass-${brightness.name}-${width.toInt()}.png';
+        final captured = File('test/$golden').existsSync();
+
+        testWidgets(
+          'glass in ${brightness.name} at ${width.toInt()} pixels matches its '
+          'review capture',
+          (tester) async {
+            tester.view
+              ..physicalSize = Size(width * 2, (width < 720 ? 1760 : 1120) * 2)
+              ..devicePixelRatio = 2;
+            addTearDown(tester.view.reset);
+            await tester.pumpWidget(
+              WiredMaterialApp(
+                wiredTheme: WiredThemeData.cuddly(brightness: brightness),
+                home: const GlassPage(),
+              ),
+            );
+            await tester.pump(const Duration(seconds: 2));
+
+            await expectLater(
+              find.byType(MaterialApp),
+              matchesGoldenFile(golden),
+            );
+          },
+          skip: runningInCi || !(captured || autoUpdateGoldenFiles),
+        );
+      }
     }
   });
 }
