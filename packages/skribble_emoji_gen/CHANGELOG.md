@@ -2,6 +2,26 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)
+
+### Features
+
+#### Name every icon as a constant so builds ship only the icons they use
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)
+
+Each Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.
+
+Members are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.
+
+#### Draw Lucide icons from Rust
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)
+
+`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.
+
+The module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ.
+
 ## [0.4.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.4.1) (2026-11-25)
 
 ### Changed

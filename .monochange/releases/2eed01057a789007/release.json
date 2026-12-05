@@ -1,0 +1,2084 @@
+{
+  "schema_version": "0.10",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-12-05T12:33:20Z",
+  "command": "release",
+  "version": null,
+  "versions": {
+    "main": "0.5.0",
+    "rust": "0.2.0",
+    "skribble_charts": "0.5.0",
+    "skribble_maps": "0.5.0",
+    "skribble_site": "2.0.0"
+  },
+  "release_targets": [
+    {
+      "id": "main",
+      "kind": "group",
+      "version": "0.5.0",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.5.0",
+      "rendered_title": "v0.5.0 (2026-12-05)",
+      "rendered_changelog_title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+      "members": [
+        "skribble",
+        "skribble_icons",
+        "skribble_icons_simple",
+        "skribble_icons_material",
+        "skribble_icons_lucide",
+        "skribble_icons_bxs",
+        "skribble_icons_cib",
+        "skribble_emoji",
+        "skribble_emoji_gen",
+        "skribble_font_noto",
+        "skribble_font_noto_sketch",
+        "skribble_font_noto_lively",
+        "skribble_font_recursive",
+        "skribble_font_roughen",
+        "skribble_lints",
+        "dart:skribble_rough",
+        "skribble_jaspr"
+      ]
+    },
+    {
+      "id": "rust",
+      "kind": "group",
+      "version": "0.2.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "rust/v0.2.0",
+      "rendered_title": "rust v0.2.0 (2026-12-05)",
+      "rendered_changelog_title": "rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)",
+      "members": [
+        "rust:skribble_rough",
+        "skribble_core"
+      ]
+    },
+    {
+      "id": "skribble_charts",
+      "kind": "package",
+      "version": "0.5.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_charts/v0.5.0",
+      "rendered_title": "skribble_charts v0.5.0 (2026-12-05)",
+      "rendered_changelog_title": "skribble_charts [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.0) (2026-12-05)",
+      "members": [
+        "skribble_charts"
+      ]
+    },
+    {
+      "id": "skribble_maps",
+      "kind": "package",
+      "version": "0.5.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_maps/v0.5.0",
+      "rendered_title": "skribble_maps v0.5.0 (2026-12-05)",
+      "rendered_changelog_title": "skribble_maps [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.0) (2026-12-05)",
+      "members": [
+        "skribble_maps"
+      ]
+    },
+    {
+      "id": "skribble_site",
+      "kind": "package",
+      "version": "2.0.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_site/v2.0.0",
+      "rendered_title": "skribble.dev v2.0.0 (2026-12-05)",
+      "rendered_changelog_title": "[2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-05)",
+      "members": [
+        "skribble_site"
+      ]
+    }
+  ],
+  "released_packages": [
+    "skribble",
+    "skribble_charts",
+    "skribble_core",
+    "skribble_emoji",
+    "skribble_emoji_gen",
+    "skribble_font_noto",
+    "skribble_font_noto_lively",
+    "skribble_font_noto_sketch",
+    "skribble_font_recursive",
+    "skribble_font_roughen",
+    "skribble_icons",
+    "skribble_icons_bxs",
+    "skribble_icons_cib",
+    "skribble_icons_lucide",
+    "skribble_icons_material",
+    "skribble_icons_simple",
+    "skribble_jaspr",
+    "skribble_lints",
+    "skribble_maps",
+    "skribble_rough",
+    "skribble_site"
+  ],
+  "changed_files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "apps/skribble_benchmark/pubspec.yaml",
+    "apps/skribble_example/pubspec.yaml",
+    "apps/skribble_site/CHANGELOG.md",
+    "apps/skribble_site/pubspec.yaml",
+    "apps/skribble_storybook/pubspec.yaml",
+    "docs/site/content/reference/whats-new.md",
+    "docs/site/pubspec.yaml",
+    "packages/skribble/CHANGELOG.md",
+    "packages/skribble/pubspec.yaml",
+    "packages/skribble_charts/CHANGELOG.md",
+    "packages/skribble_charts/pubspec.yaml",
+    "packages/skribble_emoji/CHANGELOG.md",
+    "packages/skribble_emoji/pubspec.yaml",
+    "packages/skribble_emoji_gen/CHANGELOG.md",
+    "packages/skribble_emoji_gen/pubspec.yaml",
+    "packages/skribble_font_noto/CHANGELOG.md",
+    "packages/skribble_font_noto/pubspec.yaml",
+    "packages/skribble_font_noto_lively/CHANGELOG.md",
+    "packages/skribble_font_noto_lively/pubspec.yaml",
+    "packages/skribble_font_noto_sketch/CHANGELOG.md",
+    "packages/skribble_font_noto_sketch/pubspec.yaml",
+    "packages/skribble_font_recursive/CHANGELOG.md",
+    "packages/skribble_font_recursive/pubspec.yaml",
+    "packages/skribble_font_roughen/CHANGELOG.md",
+    "packages/skribble_font_roughen/pubspec.yaml",
+    "packages/skribble_icons/CHANGELOG.md",
+    "packages/skribble_icons/pubspec.yaml",
+    "packages/skribble_icons_bxs/CHANGELOG.md",
+    "packages/skribble_icons_bxs/pubspec.yaml",
+    "packages/skribble_icons_cib/CHANGELOG.md",
+    "packages/skribble_icons_cib/pubspec.yaml",
+    "packages/skribble_icons_lucide/CHANGELOG.md",
+    "packages/skribble_icons_lucide/pubspec.yaml",
+    "packages/skribble_icons_material/CHANGELOG.md",
+    "packages/skribble_icons_material/pubspec.yaml",
+    "packages/skribble_icons_simple/CHANGELOG.md",
+    "packages/skribble_icons_simple/pubspec.yaml",
+    "packages/skribble_jaspr/CHANGELOG.md",
+    "packages/skribble_jaspr/pubspec.yaml",
+    "packages/skribble_lints/CHANGELOG.md",
+    "packages/skribble_lints/pubspec.yaml",
+    "packages/skribble_maps/CHANGELOG.md",
+    "packages/skribble_maps/pubspec.yaml",
+    "packages/skribble_rough/CHANGELOG.md",
+    "packages/skribble_rough/pubspec.yaml",
+    "pubspec.yaml",
+    "rust/CHANGELOG.md",
+    "rust/core/CHANGELOG.md",
+    "rust/core/Cargo.toml",
+    "rust/rough/CHANGELOG.md",
+    "rust/rough/Cargo.toml"
+  ],
+  "package_publications": [
+    {
+      "package": "dart:skribble_rough",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "rust:skribble_rough",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.2.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "skribble",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_charts",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_core",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.2.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "skribble_emoji",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_emoji_gen",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto_lively",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto_sketch",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_recursive",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_roughen",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_bxs",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_cib",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_lucide",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_material",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_simple",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_jaspr",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_lints",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_maps",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "CHANGELOG.md",
+    "apps/skribble_site/CHANGELOG.md",
+    "docs/site/content/reference/whats-new.md",
+    "packages/skribble/CHANGELOG.md",
+    "packages/skribble_charts/CHANGELOG.md",
+    "packages/skribble_emoji/CHANGELOG.md",
+    "packages/skribble_emoji_gen/CHANGELOG.md",
+    "packages/skribble_font_noto/CHANGELOG.md",
+    "packages/skribble_font_noto_lively/CHANGELOG.md",
+    "packages/skribble_font_noto_sketch/CHANGELOG.md",
+    "packages/skribble_font_recursive/CHANGELOG.md",
+    "packages/skribble_font_roughen/CHANGELOG.md",
+    "packages/skribble_icons/CHANGELOG.md",
+    "packages/skribble_icons_bxs/CHANGELOG.md",
+    "packages/skribble_icons_cib/CHANGELOG.md",
+    "packages/skribble_icons_lucide/CHANGELOG.md",
+    "packages/skribble_icons_material/CHANGELOG.md",
+    "packages/skribble_icons_simple/CHANGELOG.md",
+    "packages/skribble_jaspr/CHANGELOG.md",
+    "packages/skribble_lints/CHANGELOG.md",
+    "packages/skribble_maps/CHANGELOG.md",
+    "packages/skribble_rough/CHANGELOG.md",
+    "rust/CHANGELOG.md",
+    "rust/core/CHANGELOG.md",
+    "rust/rough/CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/colourful-design.md",
+    ".changeset/colourful-site.md",
+    ".changeset/jaspr-sketch-layers.md",
+    ".changeset/named-icon-constants.md",
+    ".changeset/recursive-faces-declared-by-apps.md",
+    ".changeset/rust-lucide-icons.md",
+    ".changeset/tap-targets.md",
+    ".changeset/wired-glass.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/colourful-design.md",
+      "summary": "Brighter, more colourful skribble in light and dark",
+      "details": "skribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_jaspr",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_core",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "short_sha": "8476ca8",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "authored_at": "2026-12-05T06:31:34Z",
+            "committed_at": "2026-12-05T06:31:34Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#303",
+            "title": "feat: brighter, multi-colour skribble in light and dark",
+            "url": "https://github.com/openbudgetfun/skribble/pull/303",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "short_sha": "8476ca8",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "authored_at": "2026-12-05T06:31:34Z",
+            "committed_at": "2026-12-05T06:31:34Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#303",
+            "title": "feat: brighter, multi-colour skribble in light and dark",
+            "url": "https://github.com/openbudgetfun/skribble/pull/303",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/colourful-site.md",
+      "summary": "A brighter skribble.dev in light and dark",
+      "details": "skribble.dev now sits on clean paper by day and a deep indigo night in dark mode, with skribble's vivid colours pushed into the wider Display P3 gamut on screens that can show it. Highlights no longer fade on the dark page.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_feat"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "short_sha": "8476ca8",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "authored_at": "2026-12-05T06:31:34Z",
+            "committed_at": "2026-12-05T06:31:34Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#303",
+            "title": "feat: brighter, multi-colour skribble in light and dark",
+            "url": "https://github.com/openbudgetfun/skribble/pull/303",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "short_sha": "8476ca8",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8476ca8a721c180a2e2df0c59a5ee531a39a7a20",
+            "authored_at": "2026-12-05T06:31:34Z",
+            "committed_at": "2026-12-05T06:31:34Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#303",
+            "title": "feat: brighter, multi-colour skribble in light and dark",
+            "url": "https://github.com/openbudgetfun/skribble/pull/303",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/jaspr-sketch-layers.md",
+      "summary": "Draw multi-colour scenes with `WiredSketch.layers`",
+      "details": "Sites built with `skribble_jaspr` drew each doodle as its own `WiredSketch`, one shape and one ink colour per `<svg>`, so a small illustration meant stacking positioned sketches or hand-writing SVG paths. `WiredSketch.layers` draws several `SketchLayer` shapes (rectangle, ellipse, line, polygon, curve) in one `<svg>`, bottom first. Each layer is a `<g class=\"skribble-sketch-layer\">` with its own `color`, `fill`, `fillStyle`, `seed`, `roughness`, and `classes`, so `skribble-wash-1` to `skribble-wash-6` colour-code it from the stylesheet.",
+      "targets": [
+        {
+          "id": "skribble_jaspr",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "c4e7f8d470b75d3f00d2eca07d02d9ca9b014758",
+            "short_sha": "c4e7f8d",
+            "url": "https://github.com/openbudgetfun/skribble/commit/c4e7f8d470b75d3f00d2eca07d02d9ca9b014758",
+            "authored_at": "2026-12-04T15:39:31Z",
+            "committed_at": "2026-12-04T15:39:31Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#299",
+            "title": "feat(jaspr): draw multi-colour scenes with WiredSketch.layers",
+            "url": "https://github.com/openbudgetfun/skribble/pull/299",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4007fe1a7c9c9eeaa26886bbec2a223bf74fe7be",
+            "short_sha": "4007fe1",
+            "url": "https://github.com/openbudgetfun/skribble/commit/4007fe1a7c9c9eeaa26886bbec2a223bf74fe7be",
+            "authored_at": "2026-12-04T15:51:21Z",
+            "committed_at": "2026-12-04T15:51:21Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#301",
+            "title": "chore(changeset): drop the trailing blank line dprint rejects",
+            "url": "https://github.com/openbudgetfun/skribble/pull/301",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/named-icon-constants.md",
+      "summary": "Name every icon as a constant so builds ship only the icons they use",
+      "details": "Each Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.",
+      "targets": [
+        {
+          "id": "skribble_icons_lucide",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_icons_bxs",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_icons_cib",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_icons_simple",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_emoji_gen",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "f7ed64dbba15c518b6dfd9e766c9f918bdcf929c",
+            "short_sha": "f7ed64d",
+            "url": "https://github.com/openbudgetfun/skribble/commit/f7ed64dbba15c518b6dfd9e766c9f918bdcf929c",
+            "authored_at": "2026-12-04T15:34:38Z",
+            "committed_at": "2026-12-04T15:34:38Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#296",
+            "title": "feat(icons): name every Iconify icon as a tree-shakeable constant",
+            "url": "https://github.com/openbudgetfun/skribble/pull/296",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "f7ed64dbba15c518b6dfd9e766c9f918bdcf929c",
+            "short_sha": "f7ed64d",
+            "url": "https://github.com/openbudgetfun/skribble/commit/f7ed64dbba15c518b6dfd9e766c9f918bdcf929c",
+            "authored_at": "2026-12-04T15:34:38Z",
+            "committed_at": "2026-12-04T15:34:38Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#296",
+            "title": "feat(icons): name every Iconify icon as a tree-shakeable constant",
+            "url": "https://github.com/openbudgetfun/skribble/pull/296",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/recursive-faces-declared-by-apps.md",
+      "summary": "Apps declare the Recursive faces they use",
+      "details": "`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart.",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        },
+        {
+          "id": "skribble_font_recursive",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "12f46dee3d669c071532830262cf94c332c248cd",
+            "short_sha": "12f46de",
+            "url": "https://github.com/openbudgetfun/skribble/commit/12f46dee3d669c071532830262cf94c332c248cd",
+            "authored_at": "2026-12-04T16:04:23Z",
+            "committed_at": "2026-12-04T16:04:23Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#302",
+            "title": "feat(fonts)!: apps declare the Recursive faces they use",
+            "url": "https://github.com/openbudgetfun/skribble/pull/302",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "12f46dee3d669c071532830262cf94c332c248cd",
+            "short_sha": "12f46de",
+            "url": "https://github.com/openbudgetfun/skribble/commit/12f46dee3d669c071532830262cf94c332c248cd",
+            "authored_at": "2026-12-04T16:04:23Z",
+            "committed_at": "2026-12-04T16:04:23Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#302",
+            "title": "feat(fonts)!: apps declare the Recursive faces they use",
+            "url": "https://github.com/openbudgetfun/skribble/pull/302",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/rust-lucide-icons.md",
+      "summary": "Draw Lucide icons from Rust",
+      "details": "`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ.",
+      "targets": [
+        {
+          "id": "skribble_core",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_emoji_gen",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "c6e9b9ef65c4df55afd4f4457a024991ac8dbabd",
+            "short_sha": "c6e9b9e",
+            "url": "https://github.com/openbudgetfun/skribble/commit/c6e9b9ef65c4df55afd4f4457a024991ac8dbabd",
+            "authored_at": "2026-12-04T15:38:39Z",
+            "committed_at": "2026-12-04T15:38:39Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#298",
+            "title": "feat(rust): draw Lucide icons from skribble_core",
+            "url": "https://github.com/openbudgetfun/skribble/pull/298",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "c6e9b9ef65c4df55afd4f4457a024991ac8dbabd",
+            "short_sha": "c6e9b9e",
+            "url": "https://github.com/openbudgetfun/skribble/commit/c6e9b9ef65c4df55afd4f4457a024991ac8dbabd",
+            "authored_at": "2026-12-04T15:38:39Z",
+            "committed_at": "2026-12-04T15:38:39Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#298",
+            "title": "feat(rust): draw Lucide icons from skribble_core",
+            "url": "https://github.com/openbudgetfun/skribble/pull/298",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/tap-targets.md",
+      "summary": "Give small controls a 48 pixel tap target",
+      "details": "`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.\n\nPass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "695cbc17d66d5f369c01aa37f89fcf7351e91d73",
+            "short_sha": "695cbc1",
+            "url": "https://github.com/openbudgetfun/skribble/commit/695cbc17d66d5f369c01aa37f89fcf7351e91d73",
+            "authored_at": "2026-12-04T15:36:48Z",
+            "committed_at": "2026-12-04T15:36:48Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#297",
+            "title": "feat(skribble): give small controls a 48 pixel tap target",
+            "url": "https://github.com/openbudgetfun/skribble/pull/297",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "695cbc17d66d5f369c01aa37f89fcf7351e91d73",
+            "short_sha": "695cbc1",
+            "url": "https://github.com/openbudgetfun/skribble/commit/695cbc17d66d5f369c01aa37f89fcf7351e91d73",
+            "authored_at": "2026-12-04T15:36:48Z",
+            "committed_at": "2026-12-04T15:36:48Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#297",
+            "title": "feat(skribble): give small controls a 48 pixel tap target",
+            "url": "https://github.com/openbudgetfun/skribble/pull/297",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/wired-glass.md",
+      "summary": "Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls",
+      "details": "`WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page.",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "048d502d01cf94a1467fdb4df60a7631c760963c",
+            "short_sha": "048d502",
+            "url": "https://github.com/openbudgetfun/skribble/commit/048d502d01cf94a1467fdb4df60a7631c760963c",
+            "authored_at": "2026-12-05T12:03:46Z",
+            "committed_at": "2026-12-05T12:03:46Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#304",
+            "title": "feat(skribble): add WiredGlass, hand-drawn Liquid Glass for floating controls",
+            "url": "https://github.com/openbudgetfun/skribble/pull/304",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "048d502d01cf94a1467fdb4df60a7631c760963c",
+            "short_sha": "048d502",
+            "url": "https://github.com/openbudgetfun/skribble/commit/048d502d01cf94a1467fdb4df60a7631c760963c",
+            "authored_at": "2026-12-05T12:03:46Z",
+            "committed_at": "2026-12-05T12:03:46Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#304",
+            "title": "feat(skribble): add WiredGlass, hand-drawn Liquid Glass for floating controls",
+            "url": "https://github.com/openbudgetfun/skribble/pull/304",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "main",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [
+          "Grouped release for `main`."
+        ],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Apps declare the Recursive faces they use\n\n_Packages:_ 🔴 _skribble_, 🔴 _skribble_font_recursive_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)\n\n`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart."
+            ]
+          },
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Brighter, more colourful skribble in light and dark\n\n_Packages:_ 🟠 _skribble_, 🟠 _skribble_jaspr_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.",
+              "#### Give small controls a 48 pixel tap target\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #297](https://github.com/openbudgetfun/skribble/pull/297)\n\n`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.\n\nPass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.",
+              "- **Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls.** `WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page.\n  _Packages:_ 🟠 _skribble_\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #304](https://github.com/openbudgetfun/skribble/pull/304)",
+              "#### Name every icon as a constant so builds ship only the icons they use\n\n_Packages:_ 🟠 _skribble_icons_simple_, 🟠 _skribble_icons_lucide_, 🟠 _skribble_icons_bxs_, 🟠 _skribble_icons_cib_, 🟠 _skribble_emoji_gen_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.",
+              "#### Draw Lucide icons from Rust\n\n_Packages:_ 🟠 _skribble_emoji_gen_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ.",
+              "- **Draw multi-colour scenes with `WiredSketch.layers`.** Sites built with `skribble_jaspr` drew each doodle as its own `WiredSketch`, one shape and one ink colour per `<svg>`, so a small illustration meant stacking positioned sketches or hand-writing SVG paths. `WiredSketch.layers` draws several `SketchLayer` shapes (rectangle, ellipse, line, polygon, curve) in one `<svg>`, bottom first. Each layer is a `<g class=\"skribble-sketch-layer\">` with its own `color`, `fill`, `fillStyle`, `seed`, `roughness`, and `classes`, so `skribble-wash-1` to `skribble-wash-6` colour-code it from the stylesheet.\n  _Packages:_ 🟠 _skribble_jaspr_\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #299](https://github.com/openbudgetfun/skribble/pull/299)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\nGrouped release for `main`.\n\n### Breaking changes\n\n#### Apps declare the Recursive faces they use\n\n_Packages:_ 🔴 _skribble_, 🔴 _skribble_font_recursive_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)\n\n`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart.\n\n### Features\n\n#### Brighter, more colourful skribble in light and dark\n\n_Packages:_ 🟠 _skribble_, 🟠 _skribble_jaspr_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.\n\n#### Give small controls a 48 pixel tap target\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #297](https://github.com/openbudgetfun/skribble/pull/297)\n\n`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.\n\nPass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.\n\n- **Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls.** `WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page.\n  _Packages:_ 🟠 _skribble_\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #304](https://github.com/openbudgetfun/skribble/pull/304)\n#### Name every icon as a constant so builds ship only the icons they use\n\n_Packages:_ 🟠 _skribble_icons_simple_, 🟠 _skribble_icons_lucide_, 🟠 _skribble_icons_bxs_, 🟠 _skribble_icons_cib_, 🟠 _skribble_emoji_gen_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.\n\n#### Draw Lucide icons from Rust\n\n_Packages:_ 🟠 _skribble_emoji_gen_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ.\n\n- **Draw multi-colour scenes with `WiredSketch.layers`.** Sites built with `skribble_jaspr` drew each doodle as its own `WiredSketch`, one shape and one ink colour per `<svg>`, so a small illustration meant stacking positioned sketches or hand-writing SVG paths. `WiredSketch.layers` draws several `SketchLayer` shapes (rectangle, ellipse, line, polygon, curve) in one `<svg>`, bottom first. Each layer is a `<g class=\"skribble-sketch-layer\">` with its own `color`, `fill`, `fillStyle`, `seed`, `roughness`, and `classes`, so `skribble-wash-1` to `skribble-wash-6` colour-code it from the stylesheet.\n  _Packages:_ 🟠 _skribble_jaspr_\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #299](https://github.com/openbudgetfun/skribble/pull/299)"
+    },
+    {
+      "owner_id": "skribble_site",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "apps/skribble_site/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_site` was updated to 2.0.0."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_site` was updated to 2.0.0."
+    },
+    {
+      "owner_id": "skribble_site",
+      "owner_kind": "package",
+      "output": "user",
+      "stream": "user",
+      "path": "docs/site/content/reference/whats-new.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "- **A brighter skribble.dev in light and dark.** skribble.dev now sits on clean paper by day and a deep indigo night in dark mode, with skribble's vivid colours pushed into the wider Display P3 gamut on screens that can show it. Highlights no longer fade on the dark page.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-05)\n\n### Features\n\n- **A brighter skribble.dev in light and dark.** skribble.dev now sits on clean paper by day and a deep indigo night in dark mode, with skribble's vivid colours pushed into the wider Display P3 gamut on screens that can show it. Highlights no longer fade on the dark page.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)"
+    },
+    {
+      "owner_id": "skribble",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Apps declare the Recursive faces they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)\n\n`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart."
+            ]
+          },
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Brighter, more colourful skribble in light and dark\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.",
+              "#### Give small controls a 48 pixel tap target\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #297](https://github.com/openbudgetfun/skribble/pull/297)\n\n`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.\n\nPass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.",
+              "- **Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls.** `WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #304](https://github.com/openbudgetfun/skribble/pull/304)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Breaking changes\n\n#### Apps declare the Recursive faces they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)\n\n`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart.\n\n### Features\n\n#### Brighter, more colourful skribble in light and dark\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.\n\n#### Give small controls a 48 pixel tap target\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #297](https://github.com/openbudgetfun/skribble/pull/297)\n\n`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.\n\nPass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.\n\n- **Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls.** `WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #304](https://github.com/openbudgetfun/skribble/pull/304)"
+    },
+    {
+      "owner_id": "skribble_charts",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_charts/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "skribble_charts [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_charts` was updated to 0.5.0."
+            ]
+          }
+        ]
+      },
+      "rendered": "## skribble_charts [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_charts` was updated to 0.5.0."
+    },
+    {
+      "owner_id": "skribble_emoji",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_emoji/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_emoji` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_emoji` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_emoji_gen",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_emoji_gen/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.",
+              "#### Draw Lucide icons from Rust\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Features\n\n#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.\n\n#### Draw Lucide icons from Rust\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ."
+    },
+    {
+      "owner_id": "skribble_font_noto",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_font_noto_lively",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto_lively/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_font_noto_lively` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_font_noto_lively` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_font_noto_sketch",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto_sketch/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_font_noto_sketch` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_font_noto_sketch` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_font_recursive",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_recursive/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Apps declare the Recursive faces they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)\n\n`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Breaking changes\n\n#### Apps declare the Recursive faces they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)\n\n`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.\n\nAn app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:\n\n```bash\ndart run skribble_font_recursive:pubspec_fonts --font casual --level playful\n```\n\n```yaml\nflutter:\n  fonts:\n    - family: SkribblePlayful\n      fonts:\n        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf\n          weight: 400\n        # ...Medium 500, SemiBold 600, Bold 700\n```\n\nThe families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:\n\n```dart\n// Before\nTextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')\n// After\nTextStyle(fontFamily: 'SkribbleMonoPlayful')\n```\n\nA `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.\n\n`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart."
+    },
+    {
+      "owner_id": "skribble_font_roughen",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_roughen/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_icons",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_icons` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_icons` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_icons_bxs",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_bxs/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Features\n\n#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+    },
+    {
+      "owner_id": "skribble_icons_cib",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_cib/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Features\n\n#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+    },
+    {
+      "owner_id": "skribble_icons_lucide",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_lucide/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Features\n\n#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+    },
+    {
+      "owner_id": "skribble_icons_material",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_material/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_icons_material` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_icons_material` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_icons_simple",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_simple/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Features\n\n#### Name every icon as a constant so builds ship only the icons they use\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)\n\nEach Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.\n\nMembers are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon."
+    },
+    {
+      "owner_id": "skribble_jaspr",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_jaspr/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Brighter, more colourful skribble in light and dark\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.",
+              "- **Draw multi-colour scenes with `WiredSketch.layers`.** Sites built with `skribble_jaspr` drew each doodle as its own `WiredSketch`, one shape and one ink colour per `<svg>`, so a small illustration meant stacking positioned sketches or hand-writing SVG paths. `WiredSketch.layers` draws several `SketchLayer` shapes (rectangle, ellipse, line, polygon, curve) in one `<svg>`, bottom first. Each layer is a `<g class=\"skribble-sketch-layer\">` with its own `color`, `fill`, `fillStyle`, `seed`, `roughness`, and `classes`, so `skribble-wash-1` to `skribble-wash-6` colour-code it from the stylesheet.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #299](https://github.com/openbudgetfun/skribble/pull/299)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Features\n\n#### Brighter, more colourful skribble in light and dark\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.\n\n- **Draw multi-colour scenes with `WiredSketch.layers`.** Sites built with `skribble_jaspr` drew each doodle as its own `WiredSketch`, one shape and one ink colour per `<svg>`, so a small illustration meant stacking positioned sketches or hand-writing SVG paths. `WiredSketch.layers` draws several `SketchLayer` shapes (rectangle, ellipse, line, polygon, curve) in one `<svg>`, bottom first. Each layer is a `<g class=\"skribble-sketch-layer\">` with its own `color`, `fill`, `fillStyle`, `seed`, `roughness`, and `classes`, so `skribble-wash-1` to `skribble-wash-6` colour-code it from the stylesheet.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #299](https://github.com/openbudgetfun/skribble/pull/299)"
+    },
+    {
+      "owner_id": "skribble_lints",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_lints/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_lints` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_lints` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "skribble_maps",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_maps/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "skribble_maps [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_maps` was updated to 0.5.0."
+            ]
+          }
+        ]
+      },
+      "rendered": "## skribble_maps [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_maps` was updated to 0.5.0."
+    },
+    {
+      "owner_id": "dart:skribble_rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_rough` was updated to 0.5.0 as part of group `main`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_rough` was updated to 0.5.0 as part of group `main`."
+    },
+    {
+      "owner_id": "rust",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)",
+        "summary": [
+          "Grouped release for `rust`."
+        ],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Brighter, more colourful skribble in light and dark\n\n_Packages:_ 🟠 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.",
+              "#### Draw Lucide icons from Rust\n\n_Packages:_ 🟠 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ."
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)\n\nGrouped release for `rust`.\n\n### Features\n\n#### Brighter, more colourful skribble in light and dark\n\n_Packages:_ 🟠 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.\n\n#### Draw Lucide icons from Rust\n\n_Packages:_ 🟠 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ."
+    },
+    {
+      "owner_id": "skribble_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/core/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Brighter, more colourful skribble in light and dark\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.",
+              "#### Draw Lucide icons from Rust\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ."
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)\n\n### Features\n\n#### Brighter, more colourful skribble in light and dark\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)\n\nskribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.\n\n- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.\n- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.\n- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.\n- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.\n\n`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.\n\n`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.\n\nApps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.\n\n#### Draw Lucide icons from Rust\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)\n\n`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.\n\nThe module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ."
+    },
+    {
+      "owner_id": "rust:skribble_rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_rough` was updated to 0.2.0 as part of group `rust`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-05)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_rough` was updated to 0.2.0 as part of group `rust`."
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "openbudgetfun",
+    "repo": "skribble",
+    "host": null
+  }
+}

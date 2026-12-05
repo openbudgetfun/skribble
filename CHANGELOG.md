@@ -4,6 +4,104 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)
+
+Grouped release for `main`.
+
+### Breaking changes
+
+#### Apps declare the Recursive faces they use
+
+_Packages:_ 🔴 _skribble_, 🔴 _skribble_font_recursive_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)
+
+`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.
+
+An app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:
+
+```bash
+dart run skribble_font_recursive:pubspec_fonts --font casual --level playful
+```
+
+```yaml
+flutter:
+  fonts:
+    - family: SkribblePlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf
+          weight: 400
+        # ...Medium 500, SemiBold 600, Bold 700
+```
+
+The families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:
+
+```dart
+// Before
+TextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')
+// After
+TextStyle(fontFamily: 'SkribbleMonoPlayful')
+```
+
+A `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.
+
+`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart.
+
+### Features
+
+#### Brighter, more colourful skribble in light and dark
+
+_Packages:_ 🟠 _skribble_, 🟠 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)
+
+skribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.
+
+- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.
+- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.
+- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.
+- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.
+
+`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.
+
+`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.
+
+Apps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.
+
+#### Give small controls a 48 pixel tap target
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #297](https://github.com/openbudgetfun/skribble/pull/297)
+
+`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.
+
+Pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.
+
+- **Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls.** `WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page. _Packages:_ 🟠 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #304](https://github.com/openbudgetfun/skribble/pull/304)
+
+#### Name every icon as a constant so builds ship only the icons they use
+
+_Packages:_ 🟠 _skribble_icons_simple_, 🟠 _skribble_icons_lucide_, 🟠 _skribble_icons_bxs_, 🟠 _skribble_icons_cib_, 🟠 _skribble_emoji_gen_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #296](https://github.com/openbudgetfun/skribble/pull/296)
+
+Each Iconify set now has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Draw `WiredSvgIcon(data: LucideIcons.house)` and a release build keeps only the icons the app names, because the compiler drops every constant nothing references. Before, the only way in was a lookup by string, which kept the whole set: a web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`, and 2.33 MB when it looks the same icon up by string. Apps that copied the icons they use into their own constants with a script can name them here instead.
+
+Members are the icon's name in lowerCamelCase (`a-arrow-down` is `aArrowDown`). A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, and `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`). The `k…Icons` maps and the `lookup…ByIdentifier` functions are unchanged; the maps now point at the named constants. `skribble_emoji_gen` gains `iconMemberName` and `iconMemberNames`, which fail on a name clash rather than drop an icon.
+
+#### Draw Lucide icons from Rust
+
+_Packages:_ 🟠 _skribble_emoji_gen_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #298](https://github.com/openbudgetfun/skribble/pull/298)
+
+`skribble_core` gains an `icons` module and an `icons-lucide` feature with the 2,056 Lucide outline icons as hand-drawn path data, the same geometry as the Flutter `skribble_icons_lucide` package. Each icon is a constant (`icons::lucide::HOUSE`), so the linker keeps only the icons an app names, and `Icon::drawing(tone)` turns one into an `InkDrawing` any renderer can paint. `lucide::by_name` and `lucide::NAMES` cover names chosen at runtime. Rust apps no longer need to parse the Dart catalog to vendor icon paths.
+
+The module is generated from the Dart catalog by the new `generate_rust_icon_set.dart` in `skribble_emoji_gen`, and `scripts/generate_iconify_sets.sh --check` fails when the two differ.
+
+- **Draw multi-colour scenes with `WiredSketch.layers`.** Sites built with `skribble_jaspr` drew each doodle as its own `WiredSketch`, one shape and one ink colour per `<svg>`, so a small illustration meant stacking positioned sketches or hand-writing SVG paths. `WiredSketch.layers` draws several `SketchLayer` shapes (rectangle, ellipse, line, polygon, curve) in one `<svg>`, bottom first. Each layer is a `<g class="skribble-sketch-layer">` with its own `color`, `fill`, `fillStyle`, `seed`, `roughness`, and `classes`, so `skribble-wash-1` to `skribble-wash-6` colour-code it from the stylesheet. _Packages:_ 🟠 _skribble_jaspr_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #299](https://github.com/openbudgetfun/skribble/pull/299)
+
 ## [0.4.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.4.1) (2026-11-25)
 
 Grouped release for `main`.

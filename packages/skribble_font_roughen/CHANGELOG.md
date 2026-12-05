@@ -2,6 +2,12 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-05)
+
+### Changed
+
+#### No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.0 as part of group `main`.
+
 ## [0.4.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.4.1) (2026-11-25)
 
 ### Changed

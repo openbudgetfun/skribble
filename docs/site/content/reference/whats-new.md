@@ -7,6 +7,12 @@ description: What changed on skribble.dev, release by release.
 
 What changed on skribble.dev, newest first. These notes come from the website's user-facing changesets and are added when the website is released. The packages keep their own changelogs: see the [releases on GitHub](https://github.com/openbudgetfun/skribble/releases).
 
+## [2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-05)
+
+### Features
+
+- **A brighter skribble.dev in light and dark.** skribble.dev now sits on clean paper by day and a deep indigo night in dark mode, with skribble's vivid colours pushed into the wider Display P3 gamut on screens that can show it. Highlights no longer fade on the dark page. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)
+
 ## [1.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v1.1.0) (2026-11-25)
 
 ### Features
