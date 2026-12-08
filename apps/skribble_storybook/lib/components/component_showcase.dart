@@ -130,21 +130,21 @@ bool isNightTheme(WiredThemeData theme) =>
 /// The storybook's one recipe for a tinted surface (a section panel, a
 /// demo pane, a scene's floor) coloured by wash [index].
 ///
-/// On day paper it is `theme.tintAt(index)`. On night paper, a tint of a
-/// warm wash turns olive or brown and a cool one turns slate, so every
-/// surface is the same deep indigo, lifted a touch with grape, and the
-/// wash belongs in the surface's outline instead.
+/// On day paper it is `theme.tintAt(index)`. On night paper it is
+/// [WiredPalette.nightTint], which glows faintly in the wash's hue instead
+/// of greying (or, for warm washes, turning olive), and the full wash goes
+/// in the surface's outline.
 Color showcaseTint(WiredThemeData theme, int index, {double amount = 0.22}) =>
     isNightTheme(theme)
-    ? WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.07)
+    ? WiredPalette.nightTint(theme.accentAt(index), theme.fillColor)
     : theme.tintAt(index, amount: amount);
 
 /// Groups multiple showcases under a section heading, on a panel coloured
 /// with one of the theme's washes so every page carries colour.
 ///
 /// On day paper the panel is a soft tint of the wash. On night paper the
-/// panel is deep indigo ([showcaseTint]) and the wash glows in its outline
-/// instead. The heading is
+/// panel is a night tint of it ([showcaseTint]) and the full wash glows in
+/// its outline. The heading is
 /// marked with the full wash and shrinks to fit a narrow screen rather than
 /// breaking a class name mid-word.
 class ShowcaseSection extends HookWidget {

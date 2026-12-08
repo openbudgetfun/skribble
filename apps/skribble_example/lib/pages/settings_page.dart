@@ -42,7 +42,7 @@ class SettingsPage extends HookWidget {
                 value: current.night,
                 onChanged: (value) =>
                     settings.value = current.copyWith(night: value),
-                title: const Text('Dark Mode'),
+                title: const Text('Dark mode'),
                 subtitle: Text(
                   current.night
                       ? 'Paper ink on a deep indigo night'
@@ -93,21 +93,26 @@ class SettingsPage extends HookWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Text Size',
+                      'Text size',
                       style: TextStyle(color: theme.textColor, fontSize: 16),
                     ),
                     const SizedBox(height: 8),
-                    WiredSegmentedButton<NoteTextSize>(
-                      segments: [
-                        for (final size in NoteTextSize.values)
-                          WiredButtonSegment(
-                            value: size,
-                            label: Text(size.label),
-                          ),
-                      ],
-                      selected: {current.textSize},
-                      onSelectionChanged: (selection) => settings.value =
-                          current.copyWith(textSize: selection.single),
+                    // Scrolls sideways rather than clipping the sizes when
+                    // the system text is very large.
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: WiredSegmentedButton<NoteTextSize>(
+                        segments: [
+                          for (final size in NoteTextSize.values)
+                            WiredButtonSegment(
+                              value: size,
+                              label: Text(size.label),
+                            ),
+                        ],
+                        selected: {current.textSize},
+                        onSelectionChanged: (selection) => settings.value =
+                            current.copyWith(textSize: selection.single),
+                      ),
                     ),
                   ],
                 ),
@@ -170,12 +175,14 @@ class _Section extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    // On night paper a dark tint of a warm wash turns brown, so the panel
-    // stays deep indigo and the wash glows in its outline instead.
+    // On night paper the panel takes a night tint, which glows in the
+    // wash's hue instead of greying, and the full wash goes in its outline.
     final night = theme.fillColor.computeLuminance() < 0.2;
     final card = WiredCard(
       height: 0,
-      color: theme.tintAt(wash, amount: night ? 0.1 : 0.22),
+      color: night
+          ? WiredPalette.nightTint(theme.accentAt(wash), theme.fillColor)
+          : theme.tintAt(wash, amount: 0.22),
       seed: wash + 1,
       padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
       child: WiredTheme(
@@ -186,6 +193,8 @@ class _Section extends HookWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Semantics(
+                // Its own node, so the heading is not merged into the card.
+                container: true,
                 header: true,
                 child: WiredHighlight(
                   color: theme.accentAt(wash),

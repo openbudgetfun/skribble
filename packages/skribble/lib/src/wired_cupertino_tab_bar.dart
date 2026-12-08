@@ -39,7 +39,8 @@ class WiredCupertinoTabBar extends HookWidget {
   /// Background color of the tab bar.
   final Color? backgroundColor;
 
-  /// The least height of the tab bar, above the bottom safe area. The bar
+  /// The least height of the tab bar, above the bottom safe area: 64 by
+  /// default, room for the selected tab's marker pill and its label. The bar
   /// grows past it when larger text needs the room.
   final double height;
 
@@ -56,7 +57,7 @@ class WiredCupertinoTabBar extends HookWidget {
     this.inactiveColor,
     this.indicatorColor,
     this.backgroundColor,
-    this.height = 50,
+    this.height = 64,
     this.iconSize = 26,
   });
 
@@ -71,7 +72,7 @@ class WiredCupertinoTabBar extends HookWidget {
     Color? inactiveColor,
     Color? indicatorColor,
     Color? backgroundColor,
-    double height = 50,
+    double height = 64,
     double iconSize = 26,
   }) => WiredCupertinoTabBar(
     key: key,
@@ -175,7 +176,7 @@ class WiredCupertinoTabBar extends HookWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(height: 6),
+        const SizedBox(height: 5),
         WiredNavigationIndicator(
           visible: selected,
           color: wash,
@@ -202,7 +203,7 @@ class WiredCupertinoTabBar extends HookWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 5),
       ],
     );
   }

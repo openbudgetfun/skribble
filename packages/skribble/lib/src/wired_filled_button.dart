@@ -73,7 +73,8 @@ class WiredFilledButton extends WiredButtonBase {
       ),
       textStyle: TextButton.styleFrom(
         foregroundColor: fg,
-        disabledForegroundColor: theme.disabledTextColor,
+        // The label is picked for the pale disabled fill, then softened.
+        disabledForegroundColor: fg.withValues(alpha: 0.75),
       ),
       // The one loud action's label is set a step heavier, so it keeps its
       // contrast on the accent wash at small sizes.

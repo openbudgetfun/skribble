@@ -476,7 +476,7 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('a selected input chip writes on ink in the paper colour', (
+    testWidgets('a selected input chip writes on the marker in its own ink', (
       tester,
     ) async {
       final theme = WiredThemeData();
@@ -487,7 +487,7 @@ void main() {
       );
 
       final paragraph = tester.renderObject<RenderParagraph>(find.text('Tag'));
-      expect(paragraph.text.style?.color, theme.fillColor);
+      expect(paragraph.text.style?.color, theme.onMarkerColor);
       final border =
           tester
                   .widget<WiredCanvas>(
@@ -498,7 +498,7 @@ void main() {
                   )
                   .painter
               as WiredRoundedRectangleBase;
-      expect(border.fillColor, theme.borderColor);
+      expect(border.fillColor, theme.markerColor);
     });
 
     testWidgets('chips keep the button padding around their label', (
@@ -767,7 +767,7 @@ void main() {
         ),
       );
 
-      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 50);
+      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 64);
     });
   });
 

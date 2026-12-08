@@ -214,7 +214,10 @@ class NavigationPage extends HookWidget {
                     children: [
                       WiredNavigationRail(
                         extended: railExtended.value,
-                        minExtendedWidth: 220,
+                        // Narrower on a phone, so the pane keeps room.
+                        minExtendedWidth: MediaQuery.sizeOf(context).width < 600
+                            ? 150
+                            : 220,
                         selectedIndex: railIndex.value,
                         onDestinationSelected: (i) => railIndex.value = i,
                         leading: WiredIconButton(
@@ -640,8 +643,8 @@ class NavigationPage extends HookWidget {
   }
 }
 
-/// The pane beside a rail, or nothing when the row is too narrow for it:
-/// a phone shows the rail alone rather than squeezing the pane to a sliver.
+/// The pane beside a rail. It takes the room the rail leaves, and only
+/// disappears when that is too narrow to read a line in.
 class _RailPaneSlot extends StatelessWidget {
   const _RailPaneSlot({required this.index});
 
@@ -649,10 +652,13 @@ class _RailPaneSlot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wide = MediaQuery.sizeOf(context).width >= 600;
-    return wide
-        ? Expanded(child: _RailPane(index: index))
-        : const SizedBox.shrink();
+    return Expanded(
+      child: LayoutBuilder(
+        builder: (context, box) => box.maxWidth < 110
+            ? const SizedBox.shrink()
+            : _RailPane(index: index),
+      ),
+    );
   }
 }
 

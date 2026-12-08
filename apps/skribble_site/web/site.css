@@ -5,6 +5,12 @@
    Display P3 screens below. */
 
 :root {
+  /* How much wash a tinted surface mixes into the paper, and how much its
+     chroma is lifted: on night paper a plain mix greys out (and warm
+     washes go olive), so dark surfaces mix less and lift the chroma, as
+     Flutter's WiredPalette.nightTint does. */
+  --tint: 20%;
+  --tint-lift: 1;
   --paper: #fffafe;
   --paper-2: #fef0fc;
   --paper-3: #ffddef;
@@ -55,6 +61,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --tint: 14%;
+    --tint-lift: 1.8;
     --paper: #181232;
     --paper-2: #211a41;
     --paper-3: #342556;
@@ -76,6 +84,8 @@
 }
 
 :root[data-theme="dark"] {
+  --tint: 14%;
+  --tint-lift: 1.8;
   --paper: #181232;
   --paper-2: #211a41;
   --paper-3: #342556;
@@ -545,7 +555,7 @@ svg {
 /* A few sections sit on a full-width tinted band, so the long page
    alternates paper and colour instead of one stretch of bare paper. */
 .section--band {
-  --band-tint: color-mix(in oklab, var(--band) 16%, var(--paper));
+  --band-tint: color-mix(in oklab, var(--band) var(--tint), var(--paper));
   margin-top: clamp(64px, 10vw, 128px);
   padding-bottom: clamp(56px, 8vw, 104px);
   background: var(--band-tint);
@@ -553,18 +563,14 @@ svg {
   clip-path: inset(0 -100vmax);
 }
 
-.section--band-lilac { --band: var(--lilac); }
-.section--band-sky { --band: var(--sky); }
-
-:root[data-theme="dark"] .section--band {
-  --band-tint: color-mix(in oklab, var(--band) 9%, var(--paper));
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .section--band {
-    --band-tint: color-mix(in oklab, var(--band) 9%, var(--paper));
+@supports (color: oklch(from red l c h)) {
+  .section--band {
+    --band-tint: oklch(from color-mix(in oklab, var(--band) calc(var(--tint) * 0.8), var(--paper)) l calc(c * var(--tint-lift)) h);
   }
 }
+
+.section--band-lilac { --band: var(--lilac); }
+.section--band-sky { --band: var(--sky); }
 
 .section-head {
   max-width: 760px;
@@ -1176,8 +1182,11 @@ svg {
 }
 
 /* The radio's dot is night-coloured on the sky in both themes. */
-.radio-dot path {
+.radio-dot .ink-solid {
   fill: var(--on-coral);
+}
+
+.radio-dot .ink-line {
   stroke: var(--on-coral);
 }
 
@@ -2193,45 +2202,39 @@ svg {
 /* Each widget card is colour-coded with its sticker's wash: a soft tint
    on day paper. On night paper a tint of a warm wash turns brown, so the
    card stays indigo and the wash glows in its outline instead. */
-.play-card { --wash: var(--sun); background: color-mix(in oklab, var(--wash) 20%, var(--paper)); }
+.play-card { --wash: var(--sun); }
 .play-card:nth-child(6n + 2) { --wash: var(--sky); }
 .play-card:nth-child(6n + 3) { --wash: var(--pink); }
 .play-card:nth-child(6n + 4) { --wash: var(--mint); }
 .play-card:nth-child(6n + 5) { --wash: var(--lilac); }
 .play-card:nth-child(6n) { --wash: var(--tangerine); }
 
-:root[data-theme="dark"] .play-card {
-  background: color-mix(in oklab, var(--wash) 8%, var(--paper));
+/* Each pen card takes the wash of its wavy underline. The ink frames are
+   rounded, so the tint follows their corners. */
+.pen-card { --wash: var(--mint); border-radius: 22px; }
+.pen-card:nth-child(2) { --wash: var(--sun); }
+.pen-card:nth-child(3) { --wash: var(--pink); }
+.play-card { border-radius: 18px; }
+
+/* One tint recipe for every tinted surface, light and dark. */
+:is(.play-card, .pen-card) {
+  background: color-mix(in oklab, var(--wash) var(--tint), var(--paper));
 }
 
+@supports (color: oklch(from red l c h)) {
+  :is(.play-card, .pen-card) {
+    background: oklch(from color-mix(in oklab, var(--wash) var(--tint), var(--paper)) l calc(c * var(--tint-lift)) h);
+  }
+}
+
+/* On night paper the full wash glows in a widget card's outline. */
 :root[data-theme="dark"] .play-card > .skribble-ink {
   --skribble-ink: var(--wash);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .play-card {
-    background: color-mix(in oklab, var(--wash) 8%, var(--paper));
-  }
-
   :root:not([data-theme="light"]) .play-card > .skribble-ink {
     --skribble-ink: var(--wash);
-  }
-}
-
-/* Each pen card takes the wash of its wavy underline. The ink frames are
-   rounded, so the tint follows their corners. */
-.pen-card { --wash: var(--mint); border-radius: 22px; background: color-mix(in oklab, var(--wash) 20%, var(--paper)); }
-.pen-card:nth-child(2) { --wash: var(--sun); }
-.pen-card:nth-child(3) { --wash: var(--pink); }
-.play-card { border-radius: 18px; }
-
-:root[data-theme="dark"] .pen-card {
-  background: color-mix(in oklab, var(--wash) 8%, var(--paper));
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pen-card {
-    background: color-mix(in oklab, var(--wash) 8%, var(--paper));
   }
 }
 

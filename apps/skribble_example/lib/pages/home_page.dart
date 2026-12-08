@@ -73,7 +73,7 @@ class HomePage extends HookWidget {
                 ..insert(index.clamp(0, notes.value.length), note);
               messenger.hideCurrentSnackBar();
             },
-            child: const Text('UNDO'),
+            child: const Text('Undo'),
           ),
           child: const Text('Note deleted'),
         ),
@@ -179,7 +179,11 @@ class HomePage extends HookWidget {
                   child: page.maxWidth >= 720
                       ? WiredFloatingActionButton.extended(
                           icon: Icons.add,
-                          label: const Text('New note'),
+                          // The button reads as its semantic label alone,
+                          // not the label twice over.
+                          label: const ExcludeSemantics(
+                            child: Text('New note'),
+                          ),
                           semanticLabel: 'Create new note',
                           onPressed: createNote,
                         )
@@ -262,59 +266,64 @@ class _SwipeHint extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    // A soft sky tint on day paper. A dark tint of sky turns slate on night
-    // paper, so there the card is the full sky wash with night labels.
+    // A soft sky tint on day paper; on night paper a night tint that still
+    // glows sky blue, with the full wash in its outline.
     final night = theme.fillColor.computeLuminance() < 0.2;
-    final wash = night ? theme.accentAt(1) : theme.tintAt(1);
+    final wash = night
+        ? WiredPalette.nightTint(theme.accentAt(1), theme.fillColor)
+        : theme.tintAt(1);
     final ink = theme.inkOn(wash);
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 16),
-      child: WiredCard(
-        height: 0,
-        color: wash,
-        child: WiredThemeScope(
-          data: ink,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              children: [
-                WiredDoodle(
-                  kind: WiredDoodleKind.sun,
-                  size: 40,
-                  seed: 2,
-                  color: ink.borderColor,
-                  fillColor: theme.markerColor,
-                ),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Tips',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        'Tap a note to edit it, or swipe it left to delete '
-                        'it. Pick a colour for each new note.',
-                        style: TextStyle(fontSize: 14),
-                      ),
-                    ],
+      child: WiredTheme(
+        data: night ? theme.copyWith(borderColor: theme.accentAt(1)) : theme,
+        child: WiredCard(
+          height: 0,
+          color: wash,
+          child: WiredThemeScope(
+            data: ink,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  WiredDoodle(
+                    kind: WiredDoodleKind.sun,
+                    size: 40,
+                    seed: 2,
+                    color: ink.borderColor,
+                    fillColor: theme.markerColor,
                   ),
-                ),
-                const SizedBox(width: 12),
-                WiredDoodle(
-                  kind: WiredDoodleKind.sparkle,
-                  size: 28,
-                  seed: 3,
-                  color: ink.borderColor,
-                  fillColor: theme.accentAt(0),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Tips',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Tap a note to edit it, or swipe it left to delete '
+                          'it. Pick a colour for each new note.',
+                          style: TextStyle(fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  WiredDoodle(
+                    kind: WiredDoodleKind.sparkle,
+                    size: 28,
+                    seed: 3,
+                    color: ink.borderColor,
+                    fillColor: theme.accentAt(0),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

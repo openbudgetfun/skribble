@@ -17,8 +17,8 @@ Future<void> _pumpUnderSkribbleApp(
       notifier: ValueNotifier(const SketchSettings()),
       child: SkribbleApp(
         title: 'Sketch Notes',
-        wiredTheme: dayParchment(roughness: 1.2),
-        darkWiredTheme: nightParchment(roughness: 1.2),
+        wiredTheme: dayPaper(roughness: 1.2),
+        darkWiredTheme: nightPaper(roughness: 1.2),
         themeMode: SkribbleThemeMode.light,
         builder: (context, child) => WiredMaterialTheme(child: child!),
         initialRoute: initialRoute,
@@ -44,7 +44,7 @@ void main() {
       await _pumpUnderSkribbleApp(tester, initialRoute: '/settings');
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Dark Mode'), findsOneWidget);
+      expect(find.text('Dark mode'), findsOneWidget);
       expect(find.byType(WiredSlider), findsOneWidget);
     });
 
@@ -70,14 +70,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('All Notes'), findsOneWidget);
+      expect(find.text('All notes'), findsOneWidget);
     });
 
     testWidgets('the edit page renders', (tester) async {
       await _pumpUnderSkribbleApp(tester, initialRoute: '/edit');
 
       expect(tester.takeException(), isNull);
-      expect(find.text('New Note'), findsOneWidget);
+      expect(find.text('New note'), findsOneWidget);
     });
 
     testWidgets('a new note can be written and saved', (tester) async {
@@ -85,7 +85,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Create new note'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText).first, 'Buy ink');
-      await tester.tap(find.text('Create Note'));
+      await tester.tap(find.text('Create note'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);

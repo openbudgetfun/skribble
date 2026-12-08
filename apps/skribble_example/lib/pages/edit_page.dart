@@ -66,7 +66,7 @@ class EditPage extends HookWidget {
           onPressed: () => Navigator.pop(context),
           semanticLabel: 'Go back',
         ),
-        title: Text(isNew ? 'New Note' : 'Edit Note'),
+        title: Text(isNew ? 'New note' : 'Edit note'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -165,7 +165,7 @@ class EditPage extends HookWidget {
                 const SizedBox(height: 24),
                 WiredFilledButton(
                   onPressed: save,
-                  child: Text(isNew ? 'Create Note' : 'Save Changes'),
+                  child: Text(isNew ? 'Create note' : 'Save changes'),
                 ),
               ],
             ),
