@@ -141,6 +141,7 @@ class FillGallery extends StatelessComponent {
   Component build(BuildContext context) {
     return pageSection(
       id: 'ink',
+      classes: 'section--band section--band-lilac',
       eyebrow: 'The rough engine',
       title: [
         t('Every line is '),

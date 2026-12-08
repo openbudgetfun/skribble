@@ -49,7 +49,8 @@ class DataDisplayPage extends HookWidget {
               ComponentShowcase(
                 title: 'Calendar Date Picker',
                 description:
-                    'Flutter CalendarDatePicker with hand-drawn border.',
+                    'A month to pick from, in a hand-drawn frame; the picked '
+                    'day is marked with the highlighter.',
                 child: SizedBox(
                   height: 360,
                   // A month reads best at a phone's width, even on a wide

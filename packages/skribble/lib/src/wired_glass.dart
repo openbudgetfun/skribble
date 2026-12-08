@@ -300,12 +300,19 @@ class WiredGlass extends HookWidget {
         : theme;
     Widget content = Padding(padding: padding, child: child);
     if (style.labelHalo && variant != WiredGlassVariant.prominent) {
-      final halo = paper.withValues(alpha: 0.85);
+      // Clear glass barely frosts what is behind it, so its labels get a
+      // denser halo to keep them readable over bright colour.
+      final clear = variant == WiredGlassVariant.clear && !frosted;
+      final halo = paper.withValues(alpha: clear ? 1 : 0.85);
       content = DefaultTextStyle.merge(
         style: TextStyle(
           shadows: [
             Shadow(color: halo, blurRadius: 5),
             Shadow(color: halo, blurRadius: 1.5),
+            if (clear) ...[
+              Shadow(color: halo, blurRadius: 3),
+              Shadow(color: halo, blurRadius: 8),
+            ],
           ],
         ),
         child: content,

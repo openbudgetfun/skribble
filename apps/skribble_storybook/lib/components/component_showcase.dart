@@ -25,6 +25,9 @@ class ComponentShowcase extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // Captions step up a size on tablets and desktops, where 14 pixels
+    // reads as timid beside the demos.
+    final wide = MediaQuery.sizeOf(context).width >= 768;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       child: Column(
@@ -32,13 +35,19 @@ class ComponentShowcase extends HookWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: wide ? 17 : 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           if (description != null) ...[
             const SizedBox(height: 4),
             Text(
               description!,
-              style: TextStyle(fontSize: 14, color: theme.disabledTextColor),
+              style: TextStyle(
+                fontSize: wide ? 15 : 14,
+                color: theme.disabledTextColor,
+              ),
             ),
           ],
           const SizedBox(height: 12),

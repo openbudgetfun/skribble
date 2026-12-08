@@ -91,7 +91,7 @@ HookBuilder(
 
 ## WiredInputChip
 
-A chip representing a piece of user input (e.g., a tag or email address). Supports avatar, delete, and tap actions. Its selected state uses the same solid ink fill as choice and filter chips, with the label and close icon in the theme's paper colour so they read in light and dark themes. Pass `deleteButtonSemanticLabel` to change the close button's spoken label.
+A chip representing a piece of user input (e.g., a tag or email address). Supports avatar, delete, and tap actions. Its selected state uses the same `markerColor` wash as choice and filter chips, with the label and close icon in `theme.onMarkerColor` so they keep their contrast in light and dark themes. Pass `deleteButtonSemanticLabel` to change the close button's spoken label.
 
 ```dart
 // Live example: input-chip

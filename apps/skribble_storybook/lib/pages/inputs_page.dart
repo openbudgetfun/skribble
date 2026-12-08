@@ -23,7 +23,7 @@ class InputsPage extends HookWidget {
     final autocompleteValue = useState<String>('None');
     final switchValue = useState(true);
 
-    final cupertinoSwitchValue = useState(false);
+    final cupertinoSwitchValue = useState(true);
     final cupertinoSliderValue = useState(0.5);
     final formKey = useMemoized(GlobalKey<FormState>.new);
     final formStatus = useState('Form not validated yet');
@@ -230,7 +230,8 @@ class InputsPage extends HookWidget {
               ComponentShowcase(
                 title: 'Cupertino Switch',
                 description:
-                    'iOS-style hand-drawn switch with green active track.',
+                    'iOS-style hand-drawn switch; switched on, its track '
+                    'fills with the sky active colour.',
                 child: WiredCupertinoSwitch(
                   value: cupertinoSwitchValue.value,
                   onChanged: (v) => cupertinoSwitchValue.value = v,
@@ -241,8 +242,8 @@ class InputsPage extends HookWidget {
                 child: WiredCupertinoSwitch(
                   value: true,
                   onChanged: (_) {},
-                  activeTrackColor: Colors.purple,
-                  thumbColor: Colors.yellow,
+                  activeTrackColor: WiredTheme.of(context).accentAt(0),
+                  thumbColor: WiredTheme.of(context).fillColor,
                 ),
               ),
               ComponentShowcase(

@@ -80,6 +80,73 @@ class HomePage extends HookWidget {
       );
     }
 
+    Widget notesColumn() => Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          child: WiredSearchBar(
+            controller: searchController,
+            hintText: 'Search notes...',
+            onChanged: (value) => searchQuery.value = value,
+          ),
+        ),
+        Expanded(
+          child: filteredNotes.isEmpty
+              ? _EmptyNotes(searching: searchQuery.value.isNotEmpty)
+              : LayoutBuilder(
+                  builder: (context, box) {
+                    final columns = box.maxWidth >= 720 ? 2 : 1;
+                    Widget card(int index) {
+                      final note = filteredNotes[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: WiredEntrance.staggered(
+                          index: index,
+                          child: WiredDismissible(
+                            dismissKey: ValueKey(note.id),
+                            direction: DismissDirection.endToStart,
+                            onDismissed: (_) => deleteNote(note),
+                            child: NoteCard(
+                              note: note,
+                              onTap: () => editNote(note),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    return ListView(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
+                      children: [
+                        _NotesHeading(count: filteredNotes.length),
+                        const SizedBox(height: 12),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final (c, indexes) in _balance(
+                              filteredNotes,
+                              columns,
+                            ).indexed) ...[
+                              if (c > 0) const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    for (final i in indexes) card(i),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const _SwipeHint(),
+                      ],
+                    );
+                  },
+                ),
+        ),
+      ],
+    );
+
     return WiredScaffold(
       appBar: WiredAppBar(
         // The Builder's context sits below the scaffold, which
@@ -95,88 +162,58 @@ class HomePage extends HookWidget {
         title: const Text('Sketch Notes'),
       ),
       drawer: const DrawerMenu(),
-      floatingActionButton: WiredFloatingActionButton(
-        icon: Icons.add,
-        semanticLabel: 'Create new note',
-        onPressed: createNote,
-      ),
       // On a phone the notes stack in one column; on a wide screen they
       // sit in two, like sticky notes on a board, within a readable width.
+      // The new-note button sits at the corner of that column, not the
+      // window, and spells out its label when there is room.
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1040),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                child: WiredSearchBar(
-                  controller: searchController,
-                  hintText: 'Search notes...',
-                  onChanged: (value) => searchQuery.value = value,
+          child: LayoutBuilder(
+            builder: (context, page) => Stack(
+              children: [
+                Positioned.fill(child: notesColumn()),
+                PositionedDirectional(
+                  end: 16,
+                  bottom: 16,
+                  child: page.maxWidth >= 720
+                      ? WiredFloatingActionButton.extended(
+                          icon: Icons.add,
+                          label: const Text('New note'),
+                          semanticLabel: 'Create new note',
+                          onPressed: createNote,
+                        )
+                      : WiredFloatingActionButton(
+                          icon: Icons.add,
+                          semanticLabel: 'Create new note',
+                          onPressed: createNote,
+                        ),
                 ),
-              ),
-              Expanded(
-                child: filteredNotes.isEmpty
-                    ? _EmptyNotes(searching: searchQuery.value.isNotEmpty)
-                    : LayoutBuilder(
-                        builder: (context, box) {
-                          final columns = box.maxWidth >= 720 ? 2 : 1;
-                          Widget card(int index) {
-                            final note = filteredNotes[index];
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: WiredEntrance.staggered(
-                                index: index,
-                                child: WiredDismissible(
-                                  dismissKey: ValueKey(note.id),
-                                  direction: DismissDirection.endToStart,
-                                  onDismissed: (_) => deleteNote(note),
-                                  child: NoteCard(
-                                    note: note,
-                                    onTap: () => editNote(note),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }
-
-                          return ListView(
-                            padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-                            children: [
-                              _NotesHeading(count: filteredNotes.length),
-                              const SizedBox(height: 12),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  for (var c = 0; c < columns; c++) ...[
-                                    if (c > 0) const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Column(
-                                        children: [
-                                          for (
-                                            var i = c;
-                                            i < filteredNotes.length;
-                                            i += columns
-                                          )
-                                            card(i),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                              const _SwipeHint(),
-                            ],
-                          );
-                        },
-                      ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Deals [notes] into [columns] columns, each note going to the column
+/// that is shortest so far, so a board of sticky notes ends level instead
+/// of leaving a hole under one column. Heights are estimated from the
+/// length of each note's text.
+List<List<int>> _balance(List<Note> notes, int columns) {
+  final result = [for (var c = 0; c < columns; c++) <int>[]];
+  final heights = List<double>.filled(columns, 0);
+  for (var i = 0; i < notes.length; i++) {
+    var shortest = 0;
+    for (var c = 1; c < columns; c++) {
+      if (heights[c] < heights[shortest]) shortest = c;
+    }
+    result[shortest].add(i);
+    heights[shortest] += 3 + (notes[i].content.length / 56).ceil().clamp(1, 3);
+  }
+  return result;
 }
 
 /// "Your notes", marked with the highlighter, and how many there are.
@@ -191,13 +228,18 @@ class _NotesHeading extends HookWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
+        // The highlighter bleeds past the words, so the heading steps in
+        // until the marker's edge lines up with the cards below.
         Semantics(
           header: true,
-          child: WiredHighlight(
-            color: theme.markerColor,
-            child: const Text(
-              'Your notes',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 8),
+            child: WiredHighlight(
+              color: theme.markerColor,
+              child: const Text(
+                'Your notes',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
             ),
           ),
         ),
@@ -211,34 +253,67 @@ class _NotesHeading extends HookWidget {
   }
 }
 
-/// A sparkle and a tip under the last note, so the page below the list
-/// carries a little ink instead of bare paper.
+/// A sky-tinted tip card under the last note, with a few doodles, so the
+/// board ends on a little colour and ink instead of bare paper.
 class _SwipeHint extends HookWidget {
   const _SwipeHint();
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final wash = theme.tintAt(1);
+    final ink = theme.inkOn(wash);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          WiredDoodle(
-            kind: WiredDoodleKind.sparkle,
-            size: 28,
-            seed: 3,
-            color: theme.borderColor,
-            fillColor: theme.markerColor,
-          ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              'Swipe a note left to delete it.',
-              style: TextStyle(color: theme.disabledTextColor, fontSize: 14),
+      padding: const EdgeInsets.only(top: 8, bottom: 16),
+      child: WiredCard(
+        height: 0,
+        color: wash,
+        child: WiredThemeScope(
+          data: ink,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                WiredDoodle(
+                  kind: WiredDoodleKind.sun,
+                  size: 40,
+                  seed: 2,
+                  color: theme.borderColor,
+                  fillColor: theme.markerColor,
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Tips',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'Tap a note to edit it, or swipe it left to delete '
+                        'it. Pick a colour for each new note.',
+                        style: TextStyle(fontSize: 14),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                WiredDoodle(
+                  kind: WiredDoodleKind.sparkle,
+                  size: 28,
+                  seed: 3,
+                  color: theme.borderColor,
+                  fillColor: theme.accentAt(0),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

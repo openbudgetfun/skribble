@@ -484,8 +484,30 @@ svg {
     display: none;
   }
 
+  /* Small enough that the command and its Copy button share one line. */
+  .install {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
+  }
+
   .install-code {
-    font-size: 0.95rem;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .install-copy {
+    flex: none;
+    padding: 4px 10px;
+  }
+
+  /* The hero's sticker keeps to one line on a phone. */
+  .hero .eyebrow {
+    max-width: calc(100% - 12px);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    padding-inline: 10px;
+    text-wrap: balance;
   }
 }
 
@@ -516,6 +538,30 @@ svg {
 
 .section {
   padding-block: clamp(64px, 10vw, 128px) 0;
+}
+
+/* A few sections sit on a full-width tinted band, so the long page
+   alternates paper and colour instead of one stretch of bare paper. */
+.section--band {
+  --band-tint: color-mix(in oklab, var(--band) 16%, var(--paper));
+  margin-top: clamp(64px, 10vw, 128px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+  background: var(--band-tint);
+  box-shadow: 0 0 0 100vmax var(--band-tint);
+  clip-path: inset(0 -100vmax);
+}
+
+.section--band-lilac { --band: var(--lilac); }
+.section--band-sky { --band: var(--sky); }
+
+:root[data-theme="dark"] .section--band {
+  --band-tint: color-mix(in oklab, var(--band) 9%, var(--paper));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .section--band {
+    --band-tint: color-mix(in oklab, var(--band) 9%, var(--paper));
+  }
 }
 
 .section-head {
@@ -607,14 +653,16 @@ svg {
 }
 
 .hero-marker.ink--stretch {
-  inset: 0.08em -0.1em -0.02em;
+  /* Tall enough to hold the ascenders and descenders: the lettering on it
+     is night-coloured in dark mode, so ink past the band would vanish. */
+  inset: 0.02em -0.1em auto;
   width: calc(100% + 0.2em);
-  height: 0.94em;
+  height: 1.16em;
 }
 
 .hero-underline.ink--stretch {
-  /* Below the descenders, so the line never crosses a "y". */
-  inset: auto 0 -0.38em;
+  /* Below the marker and the descenders, so the line never crosses a "y". */
+  inset: auto 0 -0.46em;
   height: 0.28em;
   z-index: 1;
 }
@@ -778,6 +826,8 @@ svg {
 }
 
 .phone-title {
+  position: relative;
+  color: var(--skribble-on-marker, #2a1a40);
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 800;
@@ -807,7 +857,7 @@ svg {
 
 .pen-name {
   justify-self: end;
-  color: var(--coral-text);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -1834,6 +1884,10 @@ svg {
   grid-template-rows: auto 1fr;
   min-height: 300px;
   padding: 0;
+  border-radius: 18px;
+  /* The app's own paper, warmed with the same sky tint a scaffold body
+     takes, so the preview reads as a running app rather than a blank box. */
+  background: color-mix(in oklab, var(--sky) 14%, var(--paper));
 }
 
 .app-preview-bar {
@@ -2048,17 +2102,19 @@ svg {
 @media (max-width: 700px) {
   .confetti { scale: 0.7; }
 
+  /* A phone keeps two doodles, inside the screen's edge and clear of the
+     sticker, the headline, and the header. */
+  .hero .confetti--1,
   .hero .confetti--3,
   .hero .confetti--4,
   .hero .confetti--5,
+  .hero .confetti--6,
   .hero .confetti--8 {
     display: none;
   }
 
-  .hero .confetti--1 { top: -1%; left: auto; right: 14%; }
-  .hero .confetti--2 { top: 27%; right: -2%; }
-  .hero .confetti--6 { top: -1%; left: -2%; }
-  .hero .confetti--7 { top: 55%; right: -3%; bottom: auto; }
+  .hero .confetti--2 { top: 27%; right: 2%; }
+  .hero .confetti--7 { top: 55%; right: 2%; bottom: auto; }
 
   .eyebrow {
     font-size: 0.78rem;
@@ -2147,6 +2203,23 @@ svg {
 
   :root:not([data-theme="light"]) .play-card > .skribble-ink {
     --skribble-ink: var(--wash);
+  }
+}
+
+/* Each pen card takes the wash of its wavy underline. The ink frames are
+   rounded, so the tint follows their corners. */
+.pen-card { --wash: var(--mint); border-radius: 22px; background: color-mix(in oklab, var(--wash) 20%, var(--paper)); }
+.pen-card:nth-child(2) { --wash: var(--sun); }
+.pen-card:nth-child(3) { --wash: var(--pink); }
+.play-card { border-radius: 18px; }
+
+:root[data-theme="dark"] .pen-card {
+  background: color-mix(in oklab, var(--wash) 8%, var(--paper));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pen-card {
+    background: color-mix(in oklab, var(--wash) 8%, var(--paper));
   }
 }
 

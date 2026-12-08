@@ -8,6 +8,11 @@ enum InkShape {
 
   /// A rough ellipse touching the middle of each side.
   ellipse,
+
+  /// A rough rectangle with rounded corners, matching the corners of
+  /// skribble's Flutter buttons and cards. The radius is
+  /// [InkCanvas.radius], in nominal canvas units.
+  roundedRectangle,
 }
 
 /// A coordinate system for ink that is later stretched to its element.
@@ -18,7 +23,13 @@ enum InkShape {
 /// usual proportions keeps the wobble from looking squashed.
 final class InkCanvas {
   /// Creates a nominal canvas.
-  const InkCanvas(this.width, this.height, {this.inset = 3, this.gap = 8});
+  const InkCanvas(
+    this.width,
+    this.height, {
+    this.inset = 3,
+    this.gap = 8,
+    this.radius = 0,
+  });
 
   /// Nominal width, in SVG user units.
   final double width;
@@ -32,6 +43,11 @@ final class InkCanvas {
 
   /// Distance between sketched fill lines.
   final double gap;
+
+  /// Corner radius of [InkShape.roundedRectangle], in nominal units. It
+  /// stretches with the canvas, so a wide element gets slightly wider
+  /// corners, as a hand-drawn box would.
+  final double radius;
 
   /// The `viewBox` attribute for this canvas.
   String get viewBox => '0 0 ${_number(width)} ${_number(height)}';
@@ -77,6 +93,16 @@ RoughSvg drawInkShape(
   final height = canvas.height - inset * 2;
   final drawable = switch (shape) {
     InkShape.rectangle => generator.rectangle(inset, inset, width, height),
+    InkShape.roundedRectangle => generator.roundedRectangle(
+      inset,
+      inset,
+      width,
+      height,
+      canvas.radius,
+      canvas.radius,
+      canvas.radius,
+      canvas.radius,
+    ),
     InkShape.ellipse => generator.ellipse(
       canvas.width / 2,
       canvas.height / 2,

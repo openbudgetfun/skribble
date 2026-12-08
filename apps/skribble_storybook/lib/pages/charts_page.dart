@@ -161,24 +161,12 @@ class ChartsPage extends HookWidget {
               ),
             ),
             const SizedBox(height: 12),
+            // Choices (interval, live data) are chips; actions are buttons,
+            // each on its own row so every row shares one height.
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                WiredButton(
-                  onPressed: () => controller.zoom(1.4),
-                  semanticLabel: 'Zoom chart in',
-                  child: const Text('Zoom in'),
-                ),
-                WiredButton(
-                  onPressed: () => controller.zoom(1 / 1.4),
-                  semanticLabel: 'Zoom chart out',
-                  child: const Text('Zoom out'),
-                ),
-                WiredButton(
-                  onPressed: controller.scrollToLatest,
-                  child: const Text('Latest'),
-                ),
                 for (final minutes in [1, 5, 15])
                   _ChartChoice(
                     label: '${minutes}m',
@@ -198,17 +186,38 @@ class ChartsPage extends HookWidget {
                       controller.scrollToLatest();
                     },
                   ),
+                _ChartChoice(
+                  label: 'Stream demo',
+                  selected: live.value,
+                  onPressed: () => live.value = !live.value,
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                WiredButton(
+                  onPressed: () => controller.zoom(1.4),
+                  semanticLabel: 'Zoom chart in',
+                  child: const Text('Zoom in'),
+                ),
+                WiredButton(
+                  onPressed: () => controller.zoom(1 / 1.4),
+                  semanticLabel: 'Zoom chart out',
+                  child: const Text('Zoom out'),
+                ),
+                WiredButton(
+                  onPressed: controller.scrollToLatest,
+                  child: const Text('Latest'),
+                ),
                 WiredButton(
                   onPressed: () {
                     count.value += 1;
                     refresh();
                   },
                   child: const Text('Add candle'),
-                ),
-                _ChartChoice(
-                  label: 'Stream demo',
-                  selected: live.value,
-                  onPressed: () => live.value = !live.value,
                 ),
               ],
             ),

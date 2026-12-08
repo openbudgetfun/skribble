@@ -98,7 +98,7 @@ Closed shapes accept a `RoughFillStyle`: `none`, `hachure`, `crossHatch`, `zigza
 
 ### Room around the content
 
-Content keeps at least 8px above and below and 12px at the sides from the drawn line, the same rule the Flutter widgets follow with `kWiredInkPadding`. `WiredBox` pads `0.75rem 1.25rem` through a zero-specificity `:where(.skribble-box)` rule, so any class of yours replaces it. `WiredCard` pads `1.25rem 1.5rem`, `WiredCircle` `1em 1.25em`, and `WiredButton` `0.7em 1.3em` with a `2.75rem` minimum height that grows with the label and text scaling.
+Content keeps at least 8px above and below and 12px at the sides from the drawn line, the same rule the Flutter widgets follow with `kWiredInkPadding`. `WiredBox` pads `0.8rem 1.25rem` through a zero-specificity `:where(.skribble-box)` rule, so any class of yours replaces it. `WiredCard` pads `1.25rem 1.5rem`, `WiredCircle` `1em 1.25em`, and `WiredButton` `0.7em 1.3em` with a `2.75rem` minimum height that grows with the label and text scaling.
 
 ### Doodles
 

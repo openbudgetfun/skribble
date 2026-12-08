@@ -15,7 +15,7 @@ class LayoutPage extends HookWidget {
     final checkboxTileValue = useState(false);
     final radioTileValue = useState<String>('a');
     final switchTileValue = useState(false);
-    final reorderItems = useState(['🍎 Apple', '🍌 Banana', '🍒 Cherry']);
+    final reorderItems = useState(['Apple', 'Banana', 'Cherry']);
 
     return WiredScaffold(
       appBar: WiredAppBar(
@@ -409,7 +409,7 @@ class LayoutPage extends HookWidget {
                 description: 'Swipe items left or right to dismiss with sketchy background.',
                 child: Column(
                   children: [
-                    for (final item in ['🍎 Apple', '🍌 Banana', '🍒 Cherry'])
+                    for (final item in ['Apple', 'Banana', 'Cherry'])
                       WiredDismissible(
                         dismissKey: ValueKey(item),
                         onDismissed: (_) {},

@@ -211,8 +211,9 @@ class Phone extends StatelessComponent {
               stretch: true,
               marks: (pen) => [
                 Mark(
+                  // A solid wash, so no hatch line ever crosses the title.
                   roughBox(
-                    pen.generator(8, fill: RoughFillStyle.hachure, gap: 7),
+                    pen.generator(8, fill: RoughFillStyle.solid),
                     284,
                     60,
                   ),
@@ -289,11 +290,14 @@ class Phone extends StatelessComponent {
                   stretch: true,
                   marks: (pen) => [
                     Mark(
+                      // Progress is an "on" state: the sky active colour,
+                      // as in WiredProgress, never the action's tomato.
                       roughBox(
-                        pen.generator(71, fill: RoughFillStyle.hachure, gap: 5),
+                        pen.generator(71, fill: RoughFillStyle.solid),
                         170,
                         22,
                       ),
+                      fill: Tone.sky,
                       classes: 'streak-fill',
                     ),
                     Mark(roughBox(pen.generator(72), 248, 22)),

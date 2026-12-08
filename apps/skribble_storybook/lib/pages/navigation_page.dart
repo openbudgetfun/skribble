@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
@@ -178,22 +177,28 @@ class NavigationPage extends HookWidget {
                 description: 'Vertical navigation.',
                 child: SizedBox(
                   height: 240,
-                  child: WiredNavigationRail(
-                    selectedIndex: railIndex.value,
-                    onDestinationSelected: (i) => railIndex.value = i,
-                    destinations: const [
-                      WiredNavigationRailDestination(
-                        icon: Icons.inbox,
-                        label: 'Inbox',
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      WiredNavigationRail(
+                        selectedIndex: railIndex.value,
+                        onDestinationSelected: (i) => railIndex.value = i,
+                        destinations: const [
+                          WiredNavigationRailDestination(
+                            icon: Icons.inbox,
+                            label: 'Inbox',
+                          ),
+                          WiredNavigationRailDestination(
+                            icon: Icons.send,
+                            label: 'Sent',
+                          ),
+                          WiredNavigationRailDestination(
+                            icon: Icons.drafts,
+                            label: 'Drafts',
+                          ),
+                        ],
                       ),
-                      WiredNavigationRailDestination(
-                        icon: Icons.send,
-                        label: 'Sent',
-                      ),
-                      WiredNavigationRailDestination(
-                        icon: Icons.drafts,
-                        label: 'Drafts',
-                      ),
+                      Expanded(child: _RailPane(index: railIndex.value)),
                     ],
                   ),
                 ),
@@ -210,7 +215,6 @@ class NavigationPage extends HookWidget {
                       WiredNavigationRail(
                         extended: railExtended.value,
                         minExtendedWidth: 220,
-                        colorCoded: true,
                         selectedIndex: railIndex.value,
                         onDestinationSelected: (i) => railIndex.value = i,
                         leading: WiredIconButton(
@@ -240,6 +244,7 @@ class NavigationPage extends HookWidget {
                           ),
                         ],
                       ),
+                      Expanded(child: _RailPane(index: railIndex.value)),
                     ],
                   ),
                 ),
@@ -308,22 +313,21 @@ class NavigationPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Cupertino Tab Bar',
-                description:
-                    'iOS-style bottom tab bar with sketchy top border.',
+                description: 'iOS-style bottom tab bar: a sketchy top border, with the selected tab on a marker wash.',
                 child: WiredCupertinoTabBar(
                   currentIndex: cupertinoTabIndex.value,
                   onTap: (i) => cupertinoTabIndex.value = i,
                   items: const [
                     BottomNavigationBarItem(
-                      icon: WiredIcon(icon: CupertinoIcons.home),
+                      icon: WiredIcon(icon: Icons.home),
                       label: 'Home',
                     ),
                     BottomNavigationBarItem(
-                      icon: WiredIcon(icon: CupertinoIcons.search),
+                      icon: WiredIcon(icon: Icons.search),
                       label: 'Search',
                     ),
                     BottomNavigationBarItem(
-                      icon: WiredIcon(icon: CupertinoIcons.settings),
+                      icon: WiredIcon(icon: Icons.settings),
                       label: 'Settings',
                     ),
                   ],
@@ -628,6 +632,66 @@ class NavigationPage extends HookWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A sample mailbox pane beside the rail demos, so the rail sits in a
+/// layout instead of an empty card.
+class _RailPane extends StatelessWidget {
+  const _RailPane({required this.index});
+
+  final int index;
+
+  static const _boxes = ['Inbox', 'Sent', 'Drafts'];
+  // Bubblegum, sky and grape: tints that stay clear on night paper.
+  static const _tints = [0, 1, 4];
+  static const _lines = [
+    ['Lunch on Friday?', 'Sketch review notes', 'Your parcel is on its way'],
+    ['Re: colour roles', 'Storybook screenshots'],
+    ['Release notes (half written)'],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final box = index.clamp(0, _boxes.length - 1);
+    final wash = theme.tintAt(_tints[box]);
+
+    return Padding(
+      padding: const EdgeInsets.only(left: 12),
+      child: WiredCard(
+        height: 0,
+        color: wash,
+        child: WiredThemeScope(
+          data: theme.inkOn(wash),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _boxes[box],
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final line in _lines[box])
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Text(
+                      line,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

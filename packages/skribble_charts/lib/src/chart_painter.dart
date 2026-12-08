@@ -746,7 +746,10 @@ final class ChartPainter extends CustomPainter {
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.35,
+        // A hand-drawn chart inks its indicators at pen weight.
+        ..strokeWidth = scene.style.handDrawn ? 2.2 : 1.35
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
     );
   }
 
@@ -924,12 +927,27 @@ final class ChartPainter extends CustomPainter {
       final x = scene.xForIndex(candle.centerIndex);
 
       final y = rect.bottom - candle.peakVolume.ratio(maximum) * rect.height;
-      canvas.drawRect(
-        Rect.fromLTRB(x - width / 2, y, x + width / 2, rect.bottom),
-        Paint()
-          ..color = (candle.isBullish ? scene.style.rise : scene.style.fall)
-              .withValues(alpha: 0.8),
+      final bar = Rect.fromLTRB(x - width / 2, y, x + width / 2, rect.bottom);
+      final color = candle.isBullish ? scene.style.rise : scene.style.fall;
+      if (!scene.style.handDrawn || width < 4 || bar.height < 3) {
+        canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.8));
+        continue;
+      }
+      // Drawn like a candle body: a light wash, pen hatching, and sides
+      // that wander a little, so the bars read as inked, not ruled.
+      final seed = _seed(
+        scene.instrument.id,
+        scene.candles[candle.start].time.microsecondsSinceEpoch,
       );
+      canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.35));
+      _hatch(canvas, bar, color, seed);
+      final ink = Paint()
+        ..color = color
+        ..strokeWidth = 1
+        ..style = PaintingStyle.stroke;
+      canvas.drawLine(bar.topLeft, bar.topRight, ink);
+      _side(canvas, bar.topLeft, bar.bottomLeft, ink, seed);
+      _side(canvas, bar.topRight, bar.bottomRight, ink, seed + 1);
     }
 
     return maximum;

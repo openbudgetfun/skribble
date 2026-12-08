@@ -12,6 +12,7 @@ class ButtonsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     final segmentSelected = useState<Set<String>>({'day'});
     final toggleSelected = useState([true, false, false]);
     final bookmarked = useState(false);
@@ -153,24 +154,28 @@ class ButtonsPage extends HookWidget {
                         icon: Icons.search,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(0),
                         semanticLabel: 'Search',
                       ),
                       WiredIcon(
                         icon: Icons.favorite,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(1),
                         semanticLabel: 'Favourite',
                       ),
                       WiredIcon(
                         icon: Icons.share,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(2),
                         semanticLabel: 'Share',
                       ),
                       WiredIcon(
                         icon: Icons.delete,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(3),
                         semanticLabel: 'Delete',
                       ),
                     ],
@@ -195,11 +200,13 @@ class ButtonsPage extends HookWidget {
                           spacing: 24,
                           runSpacing: 16,
                           children: [
-                            for (final brand in WiredBrandIcon.values)
+                            for (final (i, brand)
+                                in WiredBrandIcon.values.indexed)
                               WiredSvgIcon(
                                 data: brand.data,
                                 size: 40,
                                 fillStyle: fill,
+                                markerColor: theme.accentAt(i),
                                 semanticLabel: brand.name,
                               ),
                           ],

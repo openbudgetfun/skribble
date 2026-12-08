@@ -155,7 +155,7 @@ const String skribbleCss = '''
    circles, and buttons set their own padding; :where() lets any rule of
    yours override this one. */
 :where(.skribble-box) {
-  padding: 0.75rem 1.25rem;
+  padding: 0.8rem 1.25rem;
 }
 
 /* An absolutely positioned <svg> is a replaced element: it ignores
@@ -374,7 +374,9 @@ const String skribbleCss = '''
 }
 
 .skribble-highlight--circle {
-  margin-inline: 0.3em;
+  /* The loop reaches 0.55em past the word, so neighbouring words keep
+     clear of it. */
+  margin-inline: 0.45em;
 }
 
 .skribble-highlight--circle > .skribble-ink {

@@ -27,8 +27,8 @@ class WiredInputChip extends HookWidget {
   /// A widget shown before the label, such as an avatar.
   final Widget? avatar;
 
-  /// Whether the chip is selected. A selected chip is filled with ink and
-  /// writes its label in the paper colour.
+  /// Whether the chip is selected. A selected chip is filled with the
+  /// theme's `markerColor` and writes its label in the contrasting ink.
   final bool selected;
 
   /// Whether the chip responds to input. A disabled chip is drawn at half
@@ -76,9 +76,9 @@ class WiredInputChip extends HookWidget {
             onSelected?.call(!selected);
           }
         : null;
-    // Selected chips use the same solid ink as choice and filter chips, with
-    // the label in the paper colour so it reads in light and dark themes.
-    final foreground = selected ? theme.fillColor : theme.textColor;
+    // Selected chips use the same marker wash as choice and filter chips,
+    // with a label that keeps its contrast in light and dark themes.
+    final foreground = selected ? theme.onMarkerColor : theme.textColor;
 
     return Semantics(
       label: semanticLabel,
@@ -102,7 +102,7 @@ class WiredInputChip extends HookWidget {
                           strokeWidth: theme.strokeWidth,
                           borderRadius: BorderRadius.circular(16),
                           fillColor: selected
-                              ? theme.borderColor
+                              ? theme.markerColor
                               : theme.fillColor,
                           borderColor: theme.borderColor,
                         ),
@@ -124,7 +124,7 @@ class WiredInputChip extends HookWidget {
                             child: WiredFitText.wrap(
                               style: TextStyle(
                                 color: foreground,
-                                fontSize: 13,
+                                fontSize: 14,
                               ),
                               // A semantic label replaces the label's own text, not joins it.
                               child: semanticLabel == null
@@ -232,7 +232,7 @@ class WiredActionChip extends HookWidget {
                           child: WiredFitText.wrap(
                             style: TextStyle(
                               color: theme.textColor,
-                              fontSize: 13,
+                              fontSize: 14,
                             ),
                             // A semantic label replaces the label's own text, not joins it.
                             child: semanticLabel == null

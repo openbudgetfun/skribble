@@ -43,7 +43,12 @@ class WiredButton extends StatelessComponent {
   });
 
   /// The nominal canvas a button is drawn on before it stretches.
-  static const InkCanvas buttonCanvas = InkCanvas(160, 48, inset: 2.5);
+  static const InkCanvas buttonCanvas = InkCanvas(
+    160,
+    48,
+    inset: 2.5,
+    radius: 10,
+  );
 
   /// The button's label.
   final Component child;
@@ -81,7 +86,7 @@ class WiredButton extends StatelessComponent {
       for (final frameSeed in [seed, seed + 1])
         inkSvg(
           drawInkShape(
-            InkShape.rectangle,
+            InkShape.roundedRectangle,
             buttonCanvas,
             seed: frameSeed,
             fillStyle: fillStyle,

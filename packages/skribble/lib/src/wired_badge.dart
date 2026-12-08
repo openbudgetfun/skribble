@@ -52,57 +52,64 @@ class WiredBadge extends HookWidget {
         child,
         if (isVisible)
           Positioned(
-            right: -6,
-            top: -6,
-            child: label == null
-                ? SizedBox.square(
-                    dimension: 16,
-                    child: WiredCanvas(
-                      painter: WiredCircleBase(
-                        strokeWidth: theme.strokeWidth,
-                        fillColor: fill,
-                        diameterRatio: 0.9,
-                        borderColor: theme.borderColor,
+            right: label == null ? -6 : 0,
+            top: label == null ? -6 : 0,
+            // A label pill hangs off the corner, most of it past the child,
+            // so it marks the child without covering it.
+            child: FractionalTranslation(
+              translation: label == null
+                  ? Offset.zero
+                  : const Offset(0.6, -0.5),
+              child: label == null
+                  ? SizedBox.square(
+                      dimension: 16,
+                      child: WiredCanvas(
+                        painter: WiredCircleBase(
+                          strokeWidth: theme.strokeWidth,
+                          fillColor: fill,
+                          diameterRatio: 0.9,
+                          borderColor: theme.borderColor,
+                        ),
+                        seed: seed,
+                        fillerType: RoughFilter.solidFiller,
                       ),
-                      seed: seed,
-                      fillerType: RoughFilter.solidFiller,
-                    ),
-                  )
-                // A label sits in a pill that grows with it, so the text
-                // never spills past the ink.
-                : Stack(
-                    children: [
-                      Positioned.fill(
-                        child: WiredCanvas(
-                          painter: WiredRoundedRectangleBase(
-                            strokeWidth: theme.strokeWidth,
-                            fillColor: fill,
-                            borderColor: theme.borderColor,
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(9),
+                    )
+                  // A label sits in a pill that grows with it, so the text
+                  // never spills past the ink.
+                  : Stack(
+                      children: [
+                        Positioned.fill(
+                          child: WiredCanvas(
+                            painter: WiredRoundedRectangleBase(
+                              strokeWidth: theme.strokeWidth,
+                              fillColor: fill,
+                              borderColor: theme.borderColor,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(9),
+                              ),
+                            ),
+                            seed: seed,
+                            fillerType: RoughFilter.solidFiller,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          child: Text(
+                            label!,
+                            style: TextStyle(
+                              color: theme.onColor(fill),
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              height: 1.2,
                             ),
                           ),
-                          seed: seed,
-                          fillerType: RoughFilter.solidFiller,
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
-                        ),
-                        child: Text(
-                          label!,
-                          style: TextStyle(
-                            color: theme.onColor(fill),
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            height: 1.2,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+            ),
           ),
       ],
     );

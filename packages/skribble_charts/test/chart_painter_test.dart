@@ -573,9 +573,11 @@ void main() {
         expect(count(price, style.indicatorColor(1)), greaterThan(150));
         expect(count(volume, style.indicatorColor(0)), 0);
 
-        // Volume bars use translucent direction washes inside their pane.
-        expect(count(volume, wash(style.rise, 0.8)), greaterThan(400));
-        expect(count(volume, wash(style.fall, 0.8)), greaterThan(400));
+        // Volume bars use translucent direction washes inside their pane,
+        // hatched over when the chart is hand-drawn.
+        final volumeWash = style.handDrawn ? 0.35 : 0.8;
+        expect(count(volume, wash(style.rise, volumeWash)), greaterThan(200));
+        expect(count(volume, wash(style.fall, volumeWash)), greaterThan(200));
 
         // The RSI line has its own scale in the lowest pane.
         expect(count(rsi, style.indicatorColor(0)), greaterThan(150));

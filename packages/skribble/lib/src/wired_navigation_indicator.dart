@@ -147,9 +147,10 @@ class WiredNavigationIcon extends HookWidget {
       children: [
         glyph,
         PositionedDirectional(
-          // A dot overlaps the corner; a pill starts two thirds across.
-          start: dot ? size - 10 : size * 2 / 3,
-          top: dot ? -4 : -8,
+          // A dot overlaps the corner; a pill starts four fifths across, so
+          // it hangs past the glyph instead of covering it.
+          start: dot ? size - 10 : size * 0.8,
+          top: dot ? -4 : -10,
           child: _NavigationBadge(label: dot ? null : badge),
         ),
       ],

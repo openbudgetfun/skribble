@@ -273,6 +273,7 @@ class CodeSample extends StatelessComponent {
   Component build(BuildContext context) {
     return pageSection(
       id: 'code',
+      classes: 'section--band section--band-sky',
       eyebrow: 'Start in minutes',
       title: [t('A whole app in a handful of lines')],
       children: [

@@ -75,6 +75,9 @@ class WiredFilledButton extends WiredButtonBase {
         foregroundColor: fg,
         disabledForegroundColor: theme.disabledTextColor,
       ),
+      // The one loud action's label is set a step heavier, so it keeps its
+      // contrast on the accent wash at small sizes.
+      labelWeight: FontWeight.w600,
     );
   }
 }

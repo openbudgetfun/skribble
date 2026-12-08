@@ -104,12 +104,15 @@ void main() {
         tester,
         WiredGlass(
           variant: WiredGlassVariant.tinted,
-          tint: theme.accentAt(2),
+          tint: theme.accentAt(1),
           child: const Text('Tinted'),
         ),
         theme: theme,
       );
-      expect(_ink(tester).washColor, theme.accentAt(2));
+      // The tint is an even wash in the glass itself: no hachure strokes
+      // cross the label.
+      expect(_ink(tester).washColor, isNull);
+      final skyGlass = _surface(tester);
 
       await pumpWired(
         tester,
@@ -119,7 +122,8 @@ void main() {
         ),
         theme: theme,
       );
-      expect(_ink(tester).washColor, theme.markerColor);
+      // Without a tint the glass takes the marker wash instead.
+      expect(_surface(tester), isNot(skyGlass));
 
       await pumpWired(
         tester,
@@ -247,3 +251,10 @@ void main() {
     });
   });
 }
+
+/// The glass surface colour of the only pane.
+Color _surface(WidgetTester tester) => tester
+    .widget<ColoredBox>(
+      find.descendant(of: _glass, matching: find.byType(ColoredBox)).first,
+    )
+    .color;

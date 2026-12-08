@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show Icons;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
@@ -13,10 +14,12 @@ class StorybookBackButton extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WiredButton(
+    // The same circled arrow as the example app's back button.
+    return WiredIconButton(
+      icon: Icons.arrow_back,
+      size: 40,
       semanticLabel: 'Back',
       onPressed: () => Navigator.maybePop(context),
-      child: const SkribbleIcon(data: SkribbleGlyphs.arrowLeft, size: 20),
     );
   }
 }

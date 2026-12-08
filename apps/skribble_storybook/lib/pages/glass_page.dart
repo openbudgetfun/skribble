@@ -97,7 +97,9 @@ class _GlassWindow extends HookWidget {
             height: height,
             child: Stack(
               children: [
-                Positioned.fill(child: ColoredBox(color: theme.fillColor)),
+                // A meadow tint below the hero, so the sidebar's glass has
+                // colour behind it all the way down, not bare paper.
+                Positioned.fill(child: ColoredBox(color: theme.tintAt(3))),
                 // The hero runs under the sidebar and the toolbar, so the
                 // glass has colour to show through.
                 Positioned(
@@ -365,7 +367,10 @@ class _ActionBar extends HookWidget {
   }
 }
 
-/// Each variant over the same colourful stripes.
+/// Each variant over a small sketched scene: a sky, a sun and a meadow.
+///
+/// Wide colour fields rather than thin stripes, so the blur shows one or
+/// two colours through the glass instead of averaging six into mud.
 class _Variants extends HookWidget {
   const _Variants();
 
@@ -378,43 +383,61 @@ class _Variants extends HookWidget {
       (WiredGlassVariant.tinted, 'Tinted', theme.accentAt(2)),
       (WiredGlassVariant.prominent, 'Prominent', null),
     ];
-    return Wrap(
-      spacing: 16,
-      runSpacing: 16,
-      children: [
-        for (final (i, (variant, label, tint)) in variants.indexed)
-          SizedBox(
-            width: 220,
-            height: 120,
-            child: ClipRRect(
-              borderRadius: const BorderRadius.all(Radius.circular(18)),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var s = 0; s < 6; s++)
-                          Expanded(
-                            child: ColoredBox(color: theme.accentAt(s + i)),
-                          ),
-                      ],
-                    ),
+    // Sky, bubblegum, grape and sky again behind each pane; mint meadows.
+    const skies = [1, 0, 4, 1];
+    return LayoutBuilder(
+      builder: (context, box) {
+        final columns = box.maxWidth >= 900 ? 4 : 2;
+        final width = (box.maxWidth - (columns - 1) * 16) / columns;
+        return Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            for (final (i, (variant, label, tint)) in variants.indexed)
+              SizedBox(
+                width: width,
+                height: 132,
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(18)),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: ColoredBox(color: theme.accentAt(skies[i])),
+                      ),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 40,
+                        child: ColoredBox(color: theme.accentAt(3)),
+                      ),
+                      Positioned(
+                        right: 10,
+                        top: 8,
+                        child: WiredDoodle(
+                          kind: WiredDoodleKind.sun,
+                          size: 48,
+                          seed: i + 1,
+                          color: theme.borderColor,
+                          fillColor: theme.accentAt(i == 1 ? 5 : 2),
+                        ),
+                      ),
+                      Center(
+                        child: WiredGlass(
+                          variant: variant,
+                          tint: tint,
+                          seed: i + 1,
+                          padding: kWiredButtonPadding,
+                          child: Text(label),
+                        ),
+                      ),
+                    ],
                   ),
-                  Center(
-                    child: WiredGlass(
-                      variant: variant,
-                      tint: tint,
-                      seed: i + 1,
-                      padding: kWiredButtonPadding,
-                      child: Text(label),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 }

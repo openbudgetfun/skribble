@@ -5,6 +5,7 @@ import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_bottom_nav.dart';
+import 'wired_navigation_indicator.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn tab bar corresponding to Flutter's [CupertinoTabBar].
@@ -22,11 +23,18 @@ class WiredCupertinoTabBar extends HookWidget {
   /// Space. Null disables the tabs.
   final ValueChanged<int>? onTap;
 
-  /// The active icon/label color.
-  final Color activeColor;
+  /// The selected tab's label colour. Null uses the theme's ink.
+  ///
+  /// The selected icon sits on a marker wash (`markerColor`), like every
+  /// skribble navigation control, and takes its contrasting ink.
+  final Color? activeColor;
 
-  /// The inactive icon/label color.
-  final Color inactiveColor;
+  /// The colour of unselected icons and labels. Null uses the theme's
+  /// `disabledTextColor`, a softer ink.
+  final Color? inactiveColor;
+
+  /// The wash behind the selected icon. Null uses the theme's `markerColor`.
+  final Color? indicatorColor;
 
   /// Background color of the tab bar.
   final Color? backgroundColor;
@@ -44,8 +52,9 @@ class WiredCupertinoTabBar extends HookWidget {
     required this.items,
     this.currentIndex = 0,
     this.onTap,
-    this.activeColor = CupertinoColors.activeBlue,
-    this.inactiveColor = CupertinoColors.inactiveGray,
+    this.activeColor,
+    this.inactiveColor,
+    this.indicatorColor,
     this.backgroundColor,
     this.height = 50,
     this.iconSize = 26,
@@ -58,8 +67,9 @@ class WiredCupertinoTabBar extends HookWidget {
     required List<WiredBottomNavItem> items,
     int currentIndex = 0,
     ValueChanged<int>? onTap,
-    Color activeColor = CupertinoColors.activeBlue,
-    Color inactiveColor = CupertinoColors.inactiveGray,
+    Color? activeColor,
+    Color? inactiveColor,
+    Color? indicatorColor,
     Color? backgroundColor,
     double height = 50,
     double iconSize = 26,
@@ -73,6 +83,7 @@ class WiredCupertinoTabBar extends HookWidget {
     onTap: onTap,
     activeColor: activeColor,
     inactiveColor: inactiveColor,
+    indicatorColor: indicatorColor,
     backgroundColor: backgroundColor,
     height: height,
     iconSize: iconSize,
@@ -81,7 +92,7 @@ class WiredCupertinoTabBar extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final bgColor = backgroundColor ?? theme.fillColor;
+    final bgColor = backgroundColor ?? theme.paperBackgroundColor;
 
     return buildWiredElement(
       // The background reaches down through the bottom safe area.
@@ -133,7 +144,7 @@ class WiredCupertinoTabBar extends HookWidget {
                                   : () => onTap!(i),
                               child: GestureDetector(
                                 behavior: HitTestBehavior.opaque,
-                                child: _buildTabItem(i),
+                                child: _buildTabItem(i, theme),
                               ),
                             ),
                           ),
@@ -149,31 +160,49 @@ class WiredCupertinoTabBar extends HookWidget {
     );
   }
 
-  Widget _buildTabItem(int index) {
+  Widget _buildTabItem(int index, WiredThemeData theme) {
     final selected = index == currentIndex;
-    final color = selected ? activeColor : inactiveColor;
+    final wash = indicatorColor ?? theme.markerColor;
+    final labelColor = selected
+        ? (activeColor ?? theme.textColor)
+        : (inactiveColor ?? theme.disabledTextColor);
+    final iconColor = selected
+        ? theme.onColor(wash)
+        : (inactiveColor ?? theme.disabledTextColor);
     final item = items[index];
     final icon = selected ? item.activeIcon : item.icon;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(height: 4),
-        IconTheme(
-          data: IconThemeData(color: color, size: iconSize),
-          child: icon,
+        const SizedBox(height: 6),
+        WiredNavigationIndicator(
+          visible: selected,
+          color: wash,
+          width: iconSize + 30,
+          height: iconSize + 6,
+          radius: (iconSize + 6) / 2,
+          seed: index + 1,
+          child: IconTheme(
+            data: IconThemeData(color: iconColor, size: iconSize),
+            child: icon,
+          ),
         ),
         if (item.label != null)
           Padding(
-            padding: const EdgeInsets.only(top: 2),
+            padding: const EdgeInsets.only(top: 4),
             child: Text(
               item.label!,
-              style: TextStyle(fontSize: 10, color: color),
+              style: TextStyle(
+                fontSize: 12,
+                color: labelColor,
+                fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
       ],
     );
   }

@@ -63,7 +63,7 @@ void main() {
           (widget) =>
               widget is Text &&
               widget.data != null &&
-              widget.data!.endsWith(' icons'),
+              RegExp(r'^\d+ icons$').hasMatch(widget.data!),
         ),
         findsOneWidget,
       );
@@ -102,7 +102,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('No icons match "zzzznope"'), findsOneWidget);
-      expect(find.byType(WiredIcon), findsNothing);
+      // Only the app bar's back arrow is left; the grid draws no icons.
+      expect(
+        find.descendant(
+          of: find.byType(GridView),
+          matching: find.byType(WiredIcon),
+        ),
+        findsNothing,
+      );
     });
 
     testWidgets('opens a preview popup when an icon is tapped', (tester) async {
