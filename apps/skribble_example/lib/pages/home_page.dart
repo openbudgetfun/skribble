@@ -226,7 +226,8 @@ class _NotesHeading extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
       children: [
         // The highlighter bleeds past the words, so the heading steps in
         // until the marker's edge lines up with the cards below.
@@ -261,7 +262,10 @@ class _SwipeHint extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final wash = theme.tintAt(1);
+    // A soft sky tint on day paper. A dark tint of sky turns slate on night
+    // paper, so there the card is the full sky wash with night labels.
+    final night = theme.fillColor.computeLuminance() < 0.2;
+    final wash = night ? theme.accentAt(1) : theme.tintAt(1);
     final ink = theme.inkOn(wash);
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 16),
@@ -278,7 +282,7 @@ class _SwipeHint extends HookWidget {
                   kind: WiredDoodleKind.sun,
                   size: 40,
                   seed: 2,
-                  color: theme.borderColor,
+                  color: ink.borderColor,
                   fillColor: theme.markerColor,
                 ),
                 const SizedBox(width: 12),
@@ -307,7 +311,7 @@ class _SwipeHint extends HookWidget {
                   kind: WiredDoodleKind.sparkle,
                   size: 28,
                   seed: 3,
-                  color: theme.borderColor,
+                  color: ink.borderColor,
                   fillColor: theme.accentAt(0),
                 ),
               ],

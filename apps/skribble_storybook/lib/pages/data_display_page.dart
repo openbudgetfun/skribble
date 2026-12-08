@@ -54,14 +54,16 @@ class DataDisplayPage extends HookWidget {
                 child: SizedBox(
                   height: 360,
                   // A month reads best at a phone's width, even on a wide
-                  // screen.
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 360),
-                    child: WiredCalendarDatePicker(
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(2020),
-                      lastDate: DateTime(2030),
-                      onDateChanged: (_) {},
+                  // screen, centred in the card.
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: WiredCalendarDatePicker(
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2020),
+                        lastDate: DateTime(2030),
+                        onDateChanged: (_) {},
+                      ),
                     ),
                   ),
                 ),
@@ -100,10 +102,12 @@ class DataDisplayPage extends HookWidget {
               ComponentShowcase(
                 title: 'Time Picker',
                 description: 'Clock face with hour/minute hands.',
-                child: const SizedBox(
-                  height: 340,
-                  width: 280,
-                  child: WiredTimePicker(),
+                child: const Center(
+                  child: SizedBox(
+                    height: 340,
+                    width: 280,
+                    child: WiredTimePicker(),
+                  ),
                 ),
               ),
             ],

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -89,7 +90,10 @@ class ChartsPage extends HookWidget {
       ),
       body: SingleChildScrollView(
         key: ChartDemoKeys.scroll,
-        padding: const EdgeInsets.all(16),
+        // The same gutter as the other storybook pages.
+        padding: EdgeInsets.all(
+          MediaQuery.sizeOf(context).width >= kShowcaseTwoColumnWidth ? 28 : 16,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

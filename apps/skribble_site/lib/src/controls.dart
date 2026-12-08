@@ -158,15 +158,28 @@ Component sketchRadio(
         width: 28,
         height: 28,
         classes: 'check-tick',
+        // As WiredRadio draws it: the ring filled with the sky active
+        // colour, and an ink dot in the middle.
         marks: [
           Mark(
             roughOval(
               Pen.playful.generator(seed + 1, fill: RoughFillStyle.solid),
               28,
               28,
-              inset: 8,
+              inset: 2.5,
             ),
             fill: Tone.sky,
+          ),
+          Mark(
+            roughOval(
+              Pen.playful.generator(seed + 2, fill: RoughFillStyle.solid),
+              28,
+              28,
+              inset: 9,
+            ),
+            fill: Tone.ink,
+            width: 1,
+            classes: 'radio-dot',
           ),
         ],
       ),

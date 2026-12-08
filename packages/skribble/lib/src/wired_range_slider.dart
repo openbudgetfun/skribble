@@ -180,7 +180,10 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
     final right = startThumbCenter.dx < endThumbCenter.dx
         ? endThumbCenter.dx
         : startThumbCenter.dx;
-    final size = Size((right - left).roundToDouble(), track.height);
+    // The preferred rect can come back zero tall (Material's newer track
+    // geometry), so the wash takes the theme's track height itself.
+    final height = sliderTheme.trackHeight ?? 18;
+    final size = Size((right - left).roundToDouble(), height);
     if (size.width < 1) return;
     if (_drawing == null || _drawingSize != size) {
       _drawingSize = size;
@@ -198,7 +201,7 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
     }
     final canvas = context.canvas;
     canvas.save();
-    canvas.translate(left, track.top);
+    canvas.translate(left, track.center.dy - height / 2);
     _drawing!.paint(canvas);
     canvas.restore();
   }

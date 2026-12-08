@@ -123,12 +123,28 @@ class ShowcaseList extends HookWidget {
   }
 }
 
+/// Whether [theme] draws on night paper.
+bool isNightTheme(WiredThemeData theme) =>
+    theme.fillColor.computeLuminance() < 0.2;
+
+/// The storybook's one recipe for a tinted surface (a section panel, a
+/// demo pane, a scene's floor) coloured by wash [index].
+///
+/// On day paper it is `theme.tintAt(index)`. On night paper, a tint of a
+/// warm wash turns olive or brown and a cool one turns slate, so every
+/// surface is the same deep indigo, lifted a touch with grape, and the
+/// wash belongs in the surface's outline instead.
+Color showcaseTint(WiredThemeData theme, int index, {double amount = 0.22}) =>
+    isNightTheme(theme)
+    ? WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.07)
+    : theme.tintAt(index, amount: amount);
+
 /// Groups multiple showcases under a section heading, on a panel coloured
 /// with one of the theme's washes so every page carries colour.
 ///
-/// On day paper the panel is a soft tint of the wash. On night paper a
-/// dark tint of a warm wash turns brown, so the panel stays deep indigo,
-/// barely tinted, and the wash glows in its outline instead. The heading is
+/// On day paper the panel is a soft tint of the wash. On night paper the
+/// panel is deep indigo ([showcaseTint]) and the wash glows in its outline
+/// instead. The heading is
 /// marked with the full wash and shrinks to fit a narrow screen rather than
 /// breaking a class name mid-word.
 class ShowcaseSection extends HookWidget {
@@ -153,11 +169,9 @@ class ShowcaseSection extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final night = theme.fillColor.computeLuminance() < 0.2;
+    final night = isNightTheme(theme);
     final wash = theme.accentAt(index);
-    final panel = night
-        ? theme.tintAt(index, amount: 0.1)
-        : theme.tintAt(index, amount: 0.22);
+    final panel = showcaseTint(theme, index);
     final card = WiredCard(
       height: 0,
       color: panel,

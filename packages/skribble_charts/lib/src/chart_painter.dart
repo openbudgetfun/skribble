@@ -599,7 +599,12 @@ final class ChartPainter extends CustomPainter {
       scene.candles[candle.start].time.microsecondsSinceEpoch,
     );
 
-    if (scene.style.handDrawn && width >= 4 && body.height >= 3) {
+    // Direction never rests on hue alone: a falling body is filled in
+    // solid, the way a trader's pen does, and a rising one stays open,
+    // shaded with hatching.
+    if (!candle.isBullish) {
+      canvas.drawRect(body, Paint()..color = color.withValues(alpha: 0.85));
+    } else if (scene.style.handDrawn && width >= 4 && body.height >= 3) {
       _hatch(canvas, body, color, seed);
     }
 
@@ -939,8 +944,13 @@ final class ChartPainter extends CustomPainter {
         scene.instrument.id,
         scene.candles[candle.start].time.microsecondsSinceEpoch,
       );
-      canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.35));
-      _hatch(canvas, bar, color, seed);
+      // Filled when falling and hatched when rising, like the candles.
+      if (candle.isBullish) {
+        canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.35));
+        _hatch(canvas, bar, color, seed);
+      } else {
+        canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.85));
+      }
       final ink = Paint()
         ..color = color
         ..strokeWidth = 1

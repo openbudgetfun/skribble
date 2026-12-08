@@ -459,11 +459,8 @@ class Playground extends StatelessComponent {
                   marks: [
                     Mark(
                       roughBox(
-                        Pen.playful.generator(
-                          270,
-                          fill: RoughFillStyle.hachure,
-                          gap: 6,
-                        ),
+                        // A solid sky fill, as WiredProgress draws it.
+                        Pen.playful.generator(270, fill: RoughFillStyle.solid),
                         260,
                         26,
                       ),

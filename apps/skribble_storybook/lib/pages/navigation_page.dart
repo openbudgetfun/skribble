@@ -198,7 +198,7 @@ class NavigationPage extends HookWidget {
                           ),
                         ],
                       ),
-                      Expanded(child: _RailPane(index: railIndex.value)),
+                      _RailPaneSlot(index: railIndex.value),
                     ],
                   ),
                 ),
@@ -244,7 +244,7 @@ class NavigationPage extends HookWidget {
                           ),
                         ],
                       ),
-                      Expanded(child: _RailPane(index: railIndex.value)),
+                      _RailPaneSlot(index: railIndex.value),
                     ],
                   ),
                 ),
@@ -315,6 +315,9 @@ class NavigationPage extends HookWidget {
                 title: 'Cupertino Tab Bar',
                 description: 'iOS-style bottom tab bar: a sketchy top border, with the selected tab on a marker wash.',
                 child: WiredCupertinoTabBar(
+                  // Clear, so the bar sits on the section's tint like the
+                  // other bars here; an app's bar keeps its paper.
+                  backgroundColor: const Color(0x00000000),
                   currentIndex: cupertinoTabIndex.value,
                   onTap: (i) => cupertinoTabIndex.value = i,
                   items: const [
@@ -637,6 +640,22 @@ class NavigationPage extends HookWidget {
   }
 }
 
+/// The pane beside a rail, or nothing when the row is too narrow for it:
+/// a phone shows the rail alone rather than squeezing the pane to a sliver.
+class _RailPaneSlot extends StatelessWidget {
+  const _RailPaneSlot({required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    return wide
+        ? Expanded(child: _RailPane(index: index))
+        : const SizedBox.shrink();
+  }
+}
+
 /// A sample mailbox pane beside the rail demos, so the rail sits in a
 /// layout instead of an empty card.
 class _RailPane extends StatelessWidget {
@@ -657,42 +676,48 @@ class _RailPane extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final box = index.clamp(0, _boxes.length - 1);
-    final wash = theme.tintAt(_tints[box]);
+    final wash = showcaseTint(theme, _tints[box]);
 
-    return Padding(
-      padding: const EdgeInsets.only(left: 12),
-      child: WiredCard(
-        height: 0,
-        color: wash,
-        child: WiredThemeScope(
-          data: theme.inkOn(wash),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _boxes[box],
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+    final card = WiredCard(
+      height: 0,
+      color: wash,
+      child: WiredThemeScope(
+        data: theme.inkOn(wash),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _boxes[box],
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final line in _lines[box])
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(
+                    line,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(height: 8),
-                for (final line in _lines[box])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Text(
-                      line,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-              ],
-            ),
+            ],
           ),
         ),
       ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(left: 12),
+      child: isNightTheme(theme)
+          ? WiredTheme(
+              data: theme.copyWith(borderColor: theme.accentAt(_tints[box])),
+              child: card,
+            )
+          : card,
     );
   }
 }

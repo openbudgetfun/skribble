@@ -117,15 +117,26 @@ class EditPage extends HookWidget {
                           label: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Container(
-                                width: 14,
-                                height: 14,
-                                decoration: BoxDecoration(
-                                  color: theme.accentAt(index),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(color: theme.borderColor),
+                              // On its own wash the swatch would vanish, so
+                              // the picked colour shows a tick instead.
+                              if (selectedWash.value == index)
+                                WiredIcon(
+                                  icon: Icons.check,
+                                  size: 16,
+                                  color: theme.onColor(theme.accentAt(index)),
+                                )
+                              else
+                                Container(
+                                  width: 14,
+                                  height: 14,
+                                  decoration: BoxDecoration(
+                                    color: theme.accentAt(index),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: theme.borderColor,
+                                    ),
+                                  ),
                                 ),
-                              ),
                               const SizedBox(width: 6),
                               Text(name),
                             ],

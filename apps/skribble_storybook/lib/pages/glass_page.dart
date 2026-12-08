@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Hand-drawn glass: a floating sidebar, toolbar, and action bar over a
@@ -28,7 +29,15 @@ class GlassPage extends HookWidget {
               TextSpan(
                 children: [
                   TextSpan(text: 'Glass floats '),
-                  WidgetSpan(child: WiredHighlight(child: Text('over'))),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    // The marker bleeds past the word, so it keeps a little
+                    // room from its neighbours.
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 4),
+                      child: WiredHighlight(child: Text('over')),
+                    ),
+                  ),
                   TextSpan(
                     text:
                         ' the page: bars, sidebars, and floating controls. '
@@ -99,7 +108,9 @@ class _GlassWindow extends HookWidget {
               children: [
                 // A meadow tint below the hero, so the sidebar's glass has
                 // colour behind it all the way down, not bare paper.
-                Positioned.fill(child: ColoredBox(color: theme.tintAt(3))),
+                Positioned.fill(
+                  child: ColoredBox(color: showcaseTint(theme, 3)),
+                ),
                 // The hero runs under the sidebar and the toolbar, so the
                 // glass has colour to show through.
                 Positioned(
