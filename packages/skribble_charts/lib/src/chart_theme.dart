@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
-import 'package:skribble/skribble.dart' show WiredThemeData;
+import 'package:skribble/skribble.dart' show WiredPalette, WiredThemeData;
 import 'package:skribble_charts/src/chart_indicators.dart';
 
 /// The price representation used by a financial chart.
@@ -51,7 +51,8 @@ final class WiredChartStyle {
   ///
   /// Paper and ink come from the theme's fill and text colors, and the grid
   /// blends the two. On a dark theme, rising, falling, and indicator inks
-  /// switch to lighter tones that keep their contrast against night paper.
+  /// glow in skribble's vivid washes, and on day paper they take deeper tones
+  /// of the same hues, keeping at least 3:1 against the paper either way.
   factory WiredChartStyle.fromTheme(
     WiredThemeData theme, {
     bool handDrawn = true,
@@ -63,20 +64,23 @@ final class WiredChartStyle {
       background: theme.fillColor,
       foreground: theme.textColor,
       grid: Color.lerp(theme.fillColor, theme.textColor, 0.16)!,
-      rise: dark ? const Color(0xFF85C7A0) : const Color(0xFF267755),
-      fall: dark ? const Color(0xFFE39A87) : const Color(0xFFBA4945),
+      // Vivid inks from skribble's palette: on night paper the washes
+      // themselves glow; on day paper deeper tones of the same hues keep at
+      // least 3:1 against the paper.
+      rise: dark ? WiredPalette.mint : const Color(0xFF0E9F6E),
+      fall: dark ? WiredPalette.cherryGlow : const Color(0xFFE5383B),
       indicatorColors: dark
           ? const [
-              Color(0xFF9FBEEB),
-              Color(0xFFDEC18C),
-              Color(0xFFD1A9E8),
-              Color(0xFF84CBD1),
+              WiredPalette.sky,
+              WiredPalette.sunshine,
+              WiredPalette.grape,
+              WiredPalette.tangerine,
             ]
           : const [
-              Color(0xFF4864A4),
-              Color(0xFFB47627),
-              Color(0xFF845596),
-              Color(0xFF31818A),
+              Color(0xFF2F7DE1),
+              Color(0xFFD9731A),
+              Color(0xFF8B5CF6),
+              Color(0xFFCF1748),
             ],
       handDrawn: handDrawn,
       roughness: roughness,

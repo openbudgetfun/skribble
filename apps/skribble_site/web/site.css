@@ -1258,6 +1258,20 @@ svg {
 
 .fill-card {
   margin: 0;
+  /* Grid items default to their content's width; a long fill name must
+     wrap inside its own column instead of running into the next. */
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .fill-enum {
+    display: none;
+  }
+
+  .fill-card figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
 }
 
 .fill-art {

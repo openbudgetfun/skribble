@@ -24,8 +24,9 @@ enum WiredGlassVariant {
   /// Put a dim layer behind its labels when what shows through is bright.
   clear,
 
-  /// Regular glass with a hachure wash of [WiredGlass.tint], like a
-  /// highlighter on the glass. Use `theme.accentAt(i)` to colour-code panes.
+  /// Regular glass washed with [WiredGlass.tint], like a highlighter on the
+  /// glass. The wash is even, so no stroke crosses the label. Use
+  /// `theme.accentAt(i)` to colour-code panes.
   tinted,
 
   /// The one loud action: glass filled with [WiredGlass.tint], or the
@@ -252,7 +253,7 @@ class WiredGlass extends HookWidget {
     final dark = theme.fillColor.computeLuminance() < 0.2;
     final frosted = style.reduceTransparency;
 
-    final frost = frosted ? 0.94 : style.frost ?? (dark ? 0.42 : 0.26);
+    final frost = frosted ? 0.94 : style.frost ?? (dark ? 0.55 : 0.26);
     final paper = theme.fillColor;
     final Color surface;
     Color? wash;
@@ -265,8 +266,8 @@ class WiredGlass extends HookWidget {
         wash = tint ?? theme.markerColor;
         surface = Color.lerp(
           paper.withValues(alpha: frost),
-          wash.withValues(alpha: math.max(frost, 0.3)),
-          0.28,
+          wash.withValues(alpha: math.max(frost, 0.45)),
+          0.5,
         )!;
       case WiredGlassVariant.prominent:
         surface = (tint ?? theme.accentColor).withValues(
@@ -348,7 +349,9 @@ class WiredGlass extends HookWidget {
                     strokeWidth: highContrast
                         ? theme.strokeWidth * 1.5
                         : theme.strokeWidth,
-                    washColor: wash,
+                    // The tint is in the surface: strokes would cross the
+                    // label.
+                    washColor: null,
                     glint: style.glint && !frosted,
                   ),
                   fillerType: RoughFilter.noFiller,

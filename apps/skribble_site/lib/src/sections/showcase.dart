@@ -163,7 +163,11 @@ class FillGallery extends StatelessComponent {
                     _art(index, 0),
                   ], 'fill-art'),
                   el('figcaption', [
-                    el('code', [t('RoughFillStyle.$name')]),
+                    // A narrow screen shows only the value, `.hachure`.
+                    el('code', [
+                      el('span', [t('RoughFillStyle')], 'fill-enum'),
+                      t('.$name'),
+                    ]),
                     el('span', [
                       for (final (seedIndex, seed) in _seeds.indexed)
                         el('span', [
@@ -289,14 +293,25 @@ class PenComparison extends StatelessComponent {
                       width: 26,
                       height: 26,
                       marks: [
-                        Mark(roughBox(pen.generator(160 + index), 26, 26)),
+                        // Checked: the box fills with the active colour and
+                        // an ink tick, as skribble's checkboxes draw it.
+                        Mark(
+                          roughBox(
+                            pen.generator(
+                              160 + index,
+                              fill: RoughFillStyle.solid,
+                            ),
+                            26,
+                            26,
+                          ),
+                          fill: Tone.sky,
+                        ),
                         Mark(
                           roughCurve(pen.generator(170 + index), [
                             (5, 14),
                             (11, 21),
                             (23, 4),
                           ]),
-                          stroke: Tone.coral,
                           width: 3,
                         ),
                       ],

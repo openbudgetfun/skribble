@@ -37,14 +37,14 @@ class LayoutPage extends HookWidget {
                     const SizedBox(width: 12),
                     WiredAvatar(
                       radius: 24,
-                      backgroundColor: Colors.indigo,
-                      foregroundColor: Colors.white,
+                      backgroundColor: WiredTheme.of(context).accentAt(1),
                       child: const Text('JD'),
                     ),
                     const SizedBox(width: 12),
-                    const WiredAvatar(
+                    WiredAvatar(
                       radius: 24,
-                      child: WiredIcon(icon: Icons.person),
+                      backgroundColor: WiredTheme.of(context).accentAt(0),
+                      child: const WiredIcon(icon: Icons.person),
                     ),
                   ],
                 ),
@@ -53,8 +53,7 @@ class LayoutPage extends HookWidget {
                 title: 'Large Avatar',
                 child: WiredAvatar(
                   radius: 40,
-                  backgroundColor: Colors.teal,
-                  foregroundColor: Colors.white,
+                  backgroundColor: WiredTheme.of(context).accentAt(3),
                   child: const Text('SK'),
                 ),
               ),
@@ -74,13 +73,35 @@ class LayoutPage extends HookWidget {
                 ),
               ),
               ComponentShowcase(
-                title: 'Filled Card',
-                child: WiredCard(
-                  fill: true,
-                  child: const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('Filled card with hachure'),
-                  ),
+                title: 'Colour-coded cards',
+                description:
+                    'Each card takes its own wash with theme.accentAt(i); '
+                    'labels take the ink that reads on it.',
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final (i, label) in const [
+                      'Ideas',
+                      'To do',
+                      'Done',
+                    ].indexed)
+                      SizedBox(
+                        width: 140,
+                        child: WiredCard(
+                          color: WiredTheme.of(context).accentAt(i),
+                          height: 88,
+                          seed: i + 1,
+                          child: Text(
+                            label,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],

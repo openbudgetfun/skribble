@@ -13,9 +13,9 @@ class SelectionPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filterSelected = useState(false);
-    final choiceSelected = useState(false);
-    final inputChipSelected = useState(false);
+    final filters = useState(<String>{'Vegetarian'});
+    final choice = useState('Medium');
+    final inputChipSelected = useState(true);
     final pickerIndex = useState(0);
     final segmentedValue = useState(0);
     final slidingValue = useState('a');
@@ -58,10 +58,23 @@ class SelectionPage extends HookWidget {
               ComponentShowcase(
                 title: 'Filter Chip',
                 description: 'Chip with checkmark for filtering.',
-                child: WiredFilterChip(
-                  label: const Text('Vegetarian'),
-                  selected: filterSelected.value,
-                  onSelected: (v) => filterSelected.value = v,
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final diet in const [
+                      'Vegetarian',
+                      'Vegan',
+                      'Gluten free',
+                    ])
+                      WiredFilterChip(
+                        label: Text(diet),
+                        selected: filters.value.contains(diet),
+                        onSelected: (on) => filters.value = on
+                            ? {...filters.value, diet}
+                            : ({...filters.value}..remove(diet)),
+                      ),
+                  ],
                 ),
               ),
             ],
@@ -71,11 +84,18 @@ class SelectionPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Choice Chip',
-                description: 'Chip with selection fill.',
-                child: WiredChoiceChip(
-                  label: const Text('Selected'),
-                  selected: choiceSelected.value,
-                  onSelected: (v) => choiceSelected.value = v,
+                description: 'Exactly one is marked with the highlighter.',
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final size in const ['Small', 'Medium', 'Large'])
+                      WiredChoiceChip(
+                        label: Text(size),
+                        selected: choice.value == size,
+                        onSelected: (_) => choice.value = size,
+                      ),
+                  ],
                 ),
               ),
             ],
@@ -224,7 +244,7 @@ class SelectionPage extends HookWidget {
                   },
                   groupValue: 1,
                   onValueChanged: (_) {},
-                  selectedColor: Colors.deepOrange,
+                  selectedColor: WiredTheme.of(context).accentColor,
                 ),
               ),
             ],

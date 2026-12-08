@@ -40,10 +40,22 @@ Component sketchCheckbox(
         height: 28,
         pens: pens,
         classes: 'check-tick',
+        // Checked, the box fills with the active colour, as skribble's
+        // checkboxes do, and an ink tick is drawn over it.
         marks: (pen) => [
           Mark(
+            roughBox(
+              pen.generator(seed + 41, fill: RoughFillStyle.solid),
+              28,
+              28,
+              inset: 3.5,
+            ),
+            stroke: Tone.ink,
+            fill: Tone.sky,
+            width: 0.01,
+          ),
+          Mark(
             roughCurve(pen.generator(seed + 40), [(5, 15), (11, 22), (25, 3)]),
-            stroke: Tone.coral,
             width: 3,
           ),
         ],
@@ -92,7 +104,8 @@ Component sketchSwitch(
             pen
                 .generator(seed, fill: RoughFillStyle.hachure, gap: 5)
                 .roundedRectangle(3, 3, 52, 26, 13, 13, 13, 13),
-            fill: Tone.mint,
+            // Switched on, the track fills with the active colour.
+            fill: Tone.sky,
           ),
         ],
       ),
@@ -151,7 +164,7 @@ Component sketchRadio(
               28,
               inset: 8,
             ),
-            stroke: Tone.coral,
+            fill: Tone.sky,
           ),
         ],
       ),

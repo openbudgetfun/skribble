@@ -6,6 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
+import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// A complete chart workspace using deterministic illustrative market data.
 class ChartsPage extends HookWidget {
@@ -70,28 +71,20 @@ class ChartsPage extends HookWidget {
       return timer.cancel;
     }, [live.value, interval.value]);
 
-    final style = night.value
-        ? WiredChartStyle(
-            handDrawn: handDrawn.value,
-            background: const Color(0xFF20292C),
-            foreground: const Color(0xFFF7EFDB),
-            grid: const Color(0xFF3B494B),
-            rise: const Color(0xFF85C7A0),
-            fall: const Color(0xFFE39A87),
-            indicatorColors: const [
-              Color(0xFF9FBEEB),
-              Color(0xFFDEC18C),
-              Color(0xFFD1A9E8),
-            ],
-          )
-        : WiredChartStyle(handDrawn: handDrawn.value);
+    // The chart takes the page's own paper and inks, and "Night" draws it
+    // on night paper whatever the page is on.
+    final pageTheme = WiredTheme.of(context);
+    final chartTheme = night.value
+        ? WiredThemeData.cuddly(brightness: Brightness.dark)
+        : pageTheme;
+    final style = WiredChartStyle.fromTheme(
+      chartTheme,
+      handDrawn: handDrawn.value,
+    );
 
     return WiredScaffold(
       appBar: WiredAppBar(
-        leading: WiredButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Back'),
-        ),
+        leading: const StorybookBackButton(),
         title: const Text('Financial charts'),
       ),
       body: SingleChildScrollView(
@@ -436,13 +429,11 @@ class _ChartChoice extends HookWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) => WiredChoiceChip(
+    key: ChartDemoKeys.choice(label),
     selected: selected,
-    child: WiredButton(
-      key: ChartDemoKeys.choice(label),
-      onPressed: onPressed,
-      child: Text(selected ? '✓ $label' : label),
-    ),
+    onSelected: (_) => onPressed(),
+    label: Text(label),
   );
 }
 

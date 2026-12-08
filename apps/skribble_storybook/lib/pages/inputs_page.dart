@@ -14,14 +14,14 @@ class InputsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final checkboxValue = useState<bool?>(false);
+    final checkboxValue = useState<bool?>(true);
     final radioValue = useState<String>('a');
-    final toggleValue = useState(false);
+    final toggleValue = useState(true);
     final searchQuery = useState('');
     final sliderValue = useState(0.5);
     final comboValue = useState<String?>(null);
     final autocompleteValue = useState<String>('None');
-    final switchValue = useState(false);
+    final switchValue = useState(true);
 
     final cupertinoSwitchValue = useState(false);
     final cupertinoSliderValue = useState(0.5);

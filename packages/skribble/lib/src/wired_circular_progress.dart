@@ -7,7 +7,8 @@ import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
-/// A circular progress indicator with a hand-drawn arc.
+/// A circular progress indicator: a broad arc in the theme's `activeColor`
+/// around a hand-drawn ring.
 ///
 /// Give [value] from 0 to 1 to show how far along something is; leave it
 /// null while the amount is unknown and the arc spins instead. The spin
@@ -30,7 +31,7 @@ class WiredCircularProgress extends HookWidget {
     super.key,
     this.value,
     this.size = 48.0,
-    this.strokeWidth = 3,
+    this.strokeWidth = 6,
     this.semanticLabel,
   });
 
@@ -68,7 +69,7 @@ class WiredCircularProgress extends HookWidget {
             WiredCanvas(
               painter: WiredCircleBase(
                 diameterRatio: 0.9,
-                strokeWidth: strokeWidth * 0.5,
+                strokeWidth: theme.strokeWidth,
                 borderColor: theme.borderColor,
               ),
               fillerType: RoughFilter.noFiller,
@@ -80,7 +81,9 @@ class WiredCircularProgress extends HookWidget {
                 progress: isIndeterminate ? 0.7 : value!.clamp(0, 1),
                 rotation: isIndeterminate ? rotation : 0,
                 strokeWidth: strokeWidth,
-                borderColor: theme.borderColor,
+                // Progress is drawn in the theme's active colour, like a
+                // marker stroke around the inked ring.
+                borderColor: theme.activeColor,
               ),
             ),
           ],

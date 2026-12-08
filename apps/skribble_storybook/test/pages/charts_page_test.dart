@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
 import 'package:skribble_charts/src/chart_painter.dart';
 import 'package:skribble_storybook/app.dart';
@@ -95,7 +96,7 @@ void main() {
       expect(chart.series, WiredPriceSeries.candlesticks);
       expect(chart.style.handDrawn, isTrue);
       expect(chart.panes.single, isA<WiredVolumePane>());
-      await tester.tap(find.text('Back'));
+      await tester.tap(find.bySemanticsLabel('Back'));
       await tester.pumpAndSettle();
       expect(find.text('Skribble Storybook'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -113,7 +114,14 @@ void main() {
       'Candles': WiredPriceSeries.candlesticks,
     }.entries) {
       await _tap(tester, entry.key, up: true);
-      expect(find.text('✓ ${entry.key}'), findsOneWidget);
+      expect(
+        tester
+            .widget<WiredChoiceChip>(
+              find.byKey(ValueKey('chart-choice-${entry.key}')),
+            )
+            .selected,
+        isTrue,
+      );
       expect((await _chart(tester)).series, entry.value);
     }
 
@@ -121,7 +129,7 @@ void main() {
     expect((await _chart(tester)).style.handDrawn, isFalse);
     await _tap(tester, 'Night', up: true);
     final night = await _chart(tester);
-    expect(night.style.background, const Color(0xff20292c));
+    expect(night.style.background, WiredPalette.night);
     expect(night.style.handDrawn, isFalse);
     await _tap(tester, 'Ink', up: true);
     expect((await _chart(tester)).style.handDrawn, isTrue);
@@ -315,7 +323,7 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
       expect(controller.candles, hasLength(362));
       await _tap(tester, 'Stream demo');
-      await tester.tap(find.text('Back'));
+      await tester.tap(find.bySemanticsLabel('Back'));
       await tester.pumpAndSettle();
       await tester.pump(const Duration(seconds: 6));
       expect(find.text('Skribble Storybook'), findsOneWidget);

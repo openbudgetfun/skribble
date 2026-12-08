@@ -13,7 +13,7 @@ class DataDisplayPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final stepperIndex = useState(0);
-    final calendarSelected = useState<String?>(null);
+    final calendarSelected = useState<String?>(_today());
     final selectedRange = useState<DateTimeRange<DateTime>?>(null);
     final tableSource = useMemoized(_NotebookRows.new);
     useEffect(() => tableSource.dispose, [tableSource]);
@@ -33,7 +33,7 @@ class DataDisplayPage extends HookWidget {
                 title: 'Calendar',
                 description: 'Month calendar with hand-drawn day cells.',
                 child: SizedBox(
-                  height: 380,
+                  height: 420,
                   child: WiredCalendar(
                     selected: calendarSelected.value,
                     onSelected: (s) => calendarSelected.value = s,
@@ -365,4 +365,12 @@ class _NotebookRows extends DataTableSource {
 
   @override
   int get selectedRowCount => 0;
+}
+
+/// Today as the calendar's `YYYYMMDD` value, so the demo opens with a day
+/// marked.
+String _today() {
+  final now = DateTime.now();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${now.year}${two(now.month)}${two(now.day)}';
 }

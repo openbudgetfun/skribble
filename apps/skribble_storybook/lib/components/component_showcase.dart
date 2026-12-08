@@ -38,7 +38,7 @@ class ComponentShowcase extends HookWidget {
             const SizedBox(height: 4),
             Text(
               description!,
-              style: TextStyle(fontSize: 13, color: theme.disabledTextColor),
+              style: TextStyle(fontSize: 14, color: theme.disabledTextColor),
             ),
           ],
           const SizedBox(height: 12),
@@ -49,8 +49,15 @@ class ComponentShowcase extends HookWidget {
   }
 }
 
-/// Groups multiple showcases under a section heading, marked with a
-/// highlighter in one of the theme's washes so every page carries colour.
+/// The widest a [ShowcaseSection] grows, so demos stay grouped on a wide
+/// screen instead of stretching from edge to edge.
+const double kShowcaseMaxWidth = 960;
+
+/// Groups multiple showcases under a section heading, on a panel tinted
+/// with one of the theme's washes so every page carries colour.
+///
+/// The heading is marked with the full wash and shrinks to fit a narrow
+/// screen rather than breaking a class name mid-word.
 class ShowcaseSection extends HookWidget {
   /// Section heading, usually the widget's class name.
   final String title;
@@ -71,26 +78,40 @@ class ShowcaseSection extends HookWidget {
     // The same title always takes the same wash, and neighbouring sections
     // usually differ.
     final index = title.codeUnits.fold(0, (sum, unit) => sum + unit);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-          child: WiredHighlight(
-            color: theme.accentAt(index),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: kShowcaseMaxWidth),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: WiredCard(
+            height: 0,
+            color: theme.tintAt(index, amount: 0.22),
             seed: index,
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+            padding: const EdgeInsets.fromLTRB(4, 16, 4, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: WiredHighlight(
+                    color: theme.accentAt(index),
+                    seed: index,
+                    child: WiredFitText(
+                      title,
+                      minScale: 0.6,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                ...children,
+              ],
             ),
           ),
         ),
-        const WiredDivider(),
-        ...children,
-      ],
+      ),
     );
   }
 }

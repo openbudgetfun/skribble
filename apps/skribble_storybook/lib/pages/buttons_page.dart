@@ -26,6 +26,53 @@ class ButtonsPage extends HookWidget {
         padding: const EdgeInsets.all(16),
         children: [
           ShowcaseSection(
+            title: 'WiredFilledButton',
+            children: [
+              ComponentShowcase(
+                title: 'The one loud action',
+                description:
+                    'Filled with the accent wash. Give each screen one.',
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    WiredFilledButton(
+                      onPressed: () {},
+                      inkInteraction: WiredInkInteraction.redraw,
+                      child: const Text('Ship it'),
+                    ),
+                    WiredOutlinedButton(
+                      onPressed: () {},
+                      child: const Text('Save draft'),
+                    ),
+                    const WiredFilledButton(child: Text('Disabled')),
+                  ],
+                ),
+              ),
+              ComponentShowcase(
+                title: 'Colour-coded',
+                description: 'Pass a wash from the theme for another colour.',
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final (wash, label) in const [
+                      (1, 'Sky'),
+                      (3, 'Mint'),
+                      (4, 'Grape'),
+                    ])
+                      WiredFilledButton(
+                        onPressed: () {},
+                        seed: wash,
+                        fillColor: WiredTheme.of(context).accentAt(wash),
+                        child: Text(label),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          ShowcaseSection(
             title: 'WiredButton',
             children: [
               ComponentShowcase(
@@ -43,7 +90,7 @@ class ButtonsPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Elevated',
-                description: 'Filled with hachure and offset shadow.',
+                description: 'A paper face over a pencilled offset shadow.',
                 child: WiredElevatedButton(
                   onPressed: () {},
                   child: const Text('Elevated'),
@@ -51,6 +98,7 @@ class ButtonsPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Disabled',
+                description: 'Lies flat, with a faded outline and label.',
                 child: const WiredElevatedButton(child: Text('Disabled')),
               ),
             ],
@@ -270,27 +318,6 @@ class ButtonsPage extends HookWidget {
                   label: const Text('Compose'),
                   isExtended: fabExtended.value,
                   onPressed: () => fabExtended.value = !fabExtended.value,
-                ),
-              ),
-            ],
-          ),
-          ShowcaseSection(
-            title: 'WiredFilledButton',
-            children: [
-              ComponentShowcase(
-                title: 'Filled',
-                description: 'Solid hachure-filled button.',
-                child: WiredFilledButton(
-                  onPressed: () {},
-                  child: const Text('Filled Button'),
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Custom Color',
-                child: WiredFilledButton(
-                  onPressed: () {},
-                  fillColor: Colors.indigo,
-                  child: const Text('Indigo Fill'),
                 ),
               ),
             ],

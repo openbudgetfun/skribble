@@ -45,14 +45,17 @@ class FeedbackPage extends HookWidget {
                 title: 'Banner',
                 description: 'Persistent top-of-screen message.',
                 child: WiredMaterialBanner(
-                  leading: const WiredIcon(
-                    icon: Icons.warning_amber,
-                    color: Colors.orange,
-                  ),
+                  leading: const WiredIcon(icon: Icons.warning_amber),
                   content: const Text('Your account is about to expire.'),
                   actions: [
-                    TextButton(onPressed: () {}, child: const Text('DISMISS')),
-                    TextButton(onPressed: () {}, child: const Text('RENEW')),
+                    WiredTextButton(
+                      onPressed: () {},
+                      child: const Text('Dismiss'),
+                    ),
+                    WiredFilledButton(
+                      onPressed: () {},
+                      child: const Text('Renew'),
+                    ),
                   ],
                 ),
               ),
@@ -63,9 +66,9 @@ class FeedbackPage extends HookWidget {
                   leading: const WiredIcon(icon: Icons.info_outline),
                   content: const Text('A new update is available.'),
                   actions: [
-                    TextButton(
+                    WiredOutlinedButton(
                       onPressed: () {},
-                      child: const Text('UPDATE NOW'),
+                      child: const Text('Update now'),
                     ),
                   ],
                 ),

@@ -6,9 +6,10 @@ import 'package:skribble_example/models/note.dart';
 
 /// A reusable card widget for displaying a note preview in the list.
 ///
-/// Shows the note title in bold, a content preview (first 50 characters),
-/// and the date, on a card coloured in with the note's pastel. Displays a
-/// [WiredBadge] if the note was updated today.
+/// Shows the note title in bold, the first lines of its content, and the
+/// date, on a card washed with the note's colour from the theme, like a
+/// sticky note. Labels take the ink that reads on that wash in day and
+/// night themes. A note updated today wears a small "new" sticker.
 class NoteCard extends HookWidget {
   /// Creates a card for [note].
   const NoteCard({
@@ -31,60 +32,63 @@ class NoteCard extends HookWidget {
         note.updatedAt.month == now.month &&
         note.updatedAt.day == now.day;
 
-    final contentPreview = note.content.length > 50
-        ? '${note.content.substring(0, 50)}...'
-        : note.content;
-
     final dateString =
         '${note.updatedAt.month}/${note.updatedAt.day}/${note.updatedAt.year}';
 
     final theme = WiredTheme.of(context);
-    // Each note is coloured in with its own pastel, like a sticky note.
-    final card = WiredTheme(
-      data: theme.copyWith(fillColor: note.color),
-      child: WiredCard(
-        fill: true,
-        height: null,
-        child: WiredListTile(
-          onTap: onTap,
-          showDivider: false,
-          leading: Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(
-              color: note.color,
-              shape: BoxShape.circle,
-              border: Border.all(color: theme.borderColor),
+    return WiredCard(
+      // A solid wash, never pencil strokes, so no line crosses the text.
+      color: theme.accentAt(note.wash),
+      height: null,
+      seed: note.wash + 1,
+      padding: EdgeInsets.zero,
+      child: Builder(
+        // The card inks its content for the wash; read that ink here.
+        builder: (context) {
+          final ink = WiredTheme.of(context);
+          return WiredListTile(
+            onTap: onTap,
+            showDivider: false,
+            title: Text(
+              note.title.isEmpty ? 'Untitled' : note.title,
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-          ),
-          title: Text(
-            note.title.isEmpty ? 'Untitled' : note.title,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (contentPreview.isNotEmpty)
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (note.content.isNotEmpty)
+                  Text(
+                    note.content,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: ink.textColor),
+                  ),
+                const SizedBox(height: 4),
                 Text(
-                  contentPreview,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  dateString,
+                  style: TextStyle(fontSize: 13, color: ink.textColor),
                 ),
-              const SizedBox(height: 4),
-              Text(
-                dateString,
-                style: const TextStyle(fontSize: 12),
-              ),
-            ],
-          ),
-        ),
+              ],
+            ),
+            trailing: isUpdatedToday
+                ? WiredCard(
+                    color: ink.fillColor,
+                    height: null,
+                    seed: 7,
+                    borderRadius: const BorderRadius.all(Radius.circular(12)),
+                    child: Text(
+                      'new',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: ink.textColor,
+                      ),
+                    ),
+                  )
+                : null,
+          );
+        },
       ),
     );
-
-    if (isUpdatedToday) {
-      return WiredBadge(label: 'new', child: card);
-    }
-
-    return card;
   }
 }

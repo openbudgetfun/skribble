@@ -6,7 +6,8 @@ import 'rough/skribble_rough.dart';
 import 'wired_button_base.dart';
 import 'wired_theme.dart';
 
-/// An elevated button: a paper face over a lightly pencilled offset shadow.
+/// An elevated button: a paper face over a pencilled offset shadow. A disabled
+/// one lies flat, with no shadow and a faded outline.
 class WiredElevatedButton extends WiredButtonBase {
   /// <!-- {=dartRoughBorderRadius|trim|linePrefix:"  /// "} -->
   /// Corner radii drawn with the theme's roughness. Use [BorderRadius.zero]
@@ -31,7 +32,10 @@ class WiredElevatedButton extends WiredButtonBase {
     final theme = WiredTheme.of(context);
 
     return buildWiredButton(
-      backgroundBuilder: (context) => Positioned(
+      // A disabled button lies flat on the page: no shadow under it.
+      backgroundBuilder: onPressed == null
+          ? null
+          : (context) => Positioned(
         left: 2,
         top: 2,
         right: -2,
@@ -48,10 +52,10 @@ class WiredElevatedButton extends WiredButtonBase {
             borderRadius: borderRadius,
             borderStyle: RoughDrawingStyle(
               width: 0.5,
-              color: theme.borderColor.withValues(alpha: 0.4),
+              color: theme.borderColor.withValues(alpha: 0.7),
             ),
             fillStyle: RoughDrawingStyle(
-              color: theme.borderColor.withValues(alpha: 0.4),
+              color: theme.borderColor.withValues(alpha: 0.7),
             ),
             filler: HachureFiller(FillerConfig.build(hachureGap: 3)),
           ),
@@ -68,7 +72,9 @@ class WiredElevatedButton extends WiredButtonBase {
         borderRadius: borderRadius,
         borderStyle: RoughDrawingStyle(
           width: theme.strokeWidth,
-          color: theme.borderColor,
+          color: onPressed == null
+              ? theme.disabledTextColor
+              : theme.borderColor,
         ),
         fillStyle: RoughDrawingStyle(color: theme.fillColor),
         filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),

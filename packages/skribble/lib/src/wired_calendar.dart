@@ -226,8 +226,14 @@ Widget _buildWeekdaysUI({
   required void Function(CalendarCell) onSelect,
   required WiredThemeData theme,
 }) {
-  return GridView.count(
-    crossAxisCount: 7,
+  // Rows keep a day's height however wide the month is, so a wide calendar
+  // spreads its days across rather than stretching each week into a tall
+  // square band.
+  return GridView(
+    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: 7,
+      mainAxisExtent: 52,
+    ),
     children: [
       for (final week in weeks)
         Semantics(
@@ -242,7 +248,7 @@ Widget _buildWeekdaysUI({
             child: _buildCell(
               week.text,
               selected: week.selected,
-              color: week.color,
+              color: week.selected ? theme.onMarkerColor : week.color,
               theme: theme,
             ),
           ),
@@ -285,8 +291,10 @@ Widget _buildCell(
             diameterRatio: .8,
             strokeWidth: theme.strokeWidth,
             borderColor: theme.borderColor,
+            // The selected day is marked with the highlighter.
+            fillColor: theme.markerColor,
           ),
-          fillerType: RoughFilter.noFiller,
+          fillerType: RoughFilter.solidFiller,
         ),
       ),
       label,

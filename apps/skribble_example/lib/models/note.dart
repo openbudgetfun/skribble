@@ -11,7 +11,7 @@ class Note {
     required this.id,
     required this.title,
     required this.content,
-    required this.color,
+    required this.wash,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -20,7 +20,7 @@ class Note {
   factory Note.create({
     String title = '',
     String content = '',
-    Color color = const Color(0xFFF5ECD7),
+    int wash = 0,
   }) {
     final now = DateTime.now();
     final id = '${now.millisecondsSinceEpoch}-${now.microsecond}';
@@ -28,7 +28,7 @@ class Note {
       id: id,
       title: title,
       content: content,
-      color: color,
+      wash: wash,
       createdAt: now,
       updatedAt: now,
     );
@@ -43,8 +43,10 @@ class Note {
   /// The body text.
   final String content;
 
-  /// The pastel the note's card is coloured in with.
-  final Color color;
+  /// Which of the theme's washes the note's card is coloured in with: an
+  /// index for `WiredThemeData.accentAt`, so the same note glows on night
+  /// paper and day paper alike.
+  final int wash;
 
   /// When the note was first written.
   final DateTime createdAt;
@@ -57,14 +59,14 @@ class Note {
   Note copyWith({
     String? title,
     String? content,
-    Color? color,
+    int? wash,
     DateTime? updatedAt,
   }) {
     return Note(
       id: id,
       title: title ?? this.title,
       content: content ?? this.content,
-      color: color ?? this.color,
+      wash: wash ?? this.wash,
       createdAt: createdAt,
       updatedAt: updatedAt ?? DateTime.now(),
     );

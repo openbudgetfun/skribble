@@ -125,14 +125,17 @@ class WiredBottomNavigationBar extends HookWidget {
                             strokeWidth: theme.strokeWidth,
                             diameterRatio: 0.95,
                             borderColor: theme.borderColor,
+                            // The selected item is marked with the
+                            // highlighter, as every selection is.
+                            fillColor: theme.markerColor,
                           ),
-                          fillerType: RoughFilter.noFiller,
+                          fillerType: RoughFilter.solidFiller,
                         ),
                       ),
                     WiredIcon(
                       icon: item.icon,
                       color: selected
-                          ? theme.borderColor
+                          ? theme.onMarkerColor
                           : theme.disabledTextColor,
                       size: 24,
                     ),
@@ -142,7 +145,8 @@ class WiredBottomNavigationBar extends HookWidget {
                 WiredFitText(
                   item.label,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
+                    fontWeight: selected ? FontWeight.bold : null,
                     color: selected ? theme.textColor : theme.disabledTextColor,
                   ),
                 ),
