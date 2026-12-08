@@ -153,6 +153,7 @@ WiredGlassTheme(
 
 - **Reduce transparency.** Flutter's `MediaQuery` has no reduce-transparency setting yet, so pass it yourself: read macOS's [`accessibilityDisplayShouldReduceTransparency`](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldreducetransparency) or the web's [`prefers-reduced-transparency`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency), and install `WiredGlassStyle(reduceTransparency: true)`.
 - **High contrast.** When `MediaQuery.highContrastOf(context)` is true, the rim is drawn solid and wider, and the frost doubles its blur.
+- **Label contrast.** Each variant picks its label ink for what shows through it: `prominent` reads against its solid surface, `tinted` against the wash half-mixed into the paper, and `clear` against the lighter of ink and paper, with a denser paper halo because a busy backdrop shows through. The halo is always the opposite of the label ink.
 - **Semantics.** The rim and glint are excluded from semantics and ignore pointers; the child's semantics and taps pass straight through.
 
 ## Rendering and native Liquid Glass

@@ -100,6 +100,8 @@ Closed shapes accept a `RoughFillStyle`: `none`, `hachure`, `crossHatch`, `zigza
 
 Content keeps at least 8px above and below and 12px at the sides from the drawn line, the same rule the Flutter widgets follow with `kWiredInkPadding`. `WiredBox` pads `0.8rem 1.25rem` through a zero-specificity `:where(.skribble-box)` rule, so any class of yours replaces it. `WiredCard` pads `1.25rem 1.5rem`, `WiredCircle` `1em 1.25em`, and `WiredButton` `0.7em 1.3em` with a `2.75rem` minimum height that grows with the label and text scaling.
 
+`WiredButton`, `WiredBox`, and `WiredCard` draw rounded rectangles (radii 10, 12, and 14), like the Flutter widgets. In your own `InkCanvas`, pass `shape: InkShape.roundedRectangle` with a `radius`.
+
 ### Doodles
 
 `WiredSketch` draws standalone annotations. Points are `(x, y)` records in the sketch's own coordinates:

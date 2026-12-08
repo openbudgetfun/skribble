@@ -170,11 +170,12 @@ WiredCircularProgress(value: .6)
 | --------------- | --------- | ------- | -------------------------------------------------------- |
 | `value`         | `double?` | `null`  | Progress from 0.0 to 1.0. `null` for indeterminate mode. |
 | `size`          | `double`  | `48.0`  | Diameter of the indicator.                               |
-| `strokeWidth`   | `double`  | `3`     | Width of the progress arc.                               |
+| `strokeWidth`   | `double`  | `6`     | Width of the progress arc.                               |
 | `semanticLabel` | `String?` | `null`  | Accessible description, such as "Uploading photos".      |
 
 ### Notes
 
+- The arc is a broad 6-pixel stroke in the theme's `activeColor` (sky blue in sunny) around the hand-drawn ring, so progress reads as a switched-on colour rather than a thin pencil line.
 - In indeterminate mode, the arc rotates continuously with a 2-second cycle. It stops as soon as `value` is set, so a finished indicator no longer schedules frames.
 - Screen readers hear `semanticLabel` and, when determinate, the percentage, like `WiredProgress`. `WiredCircularProgressIndicator` takes the same `semanticLabel` and also stops its sweep once it has a value.
 - The background circle uses `WiredCircleBase` with 0.9 diameter ratio.
@@ -227,6 +228,7 @@ WiredBadge(
 
 ### Notes
 
+- A badge with a label is a pill pinned to the child's top-end corner and nudged out past it, so the count sits on the corner instead of covering the icon. A dot badge stays where it was.
 - The badge is positioned at `right: -6, top: -6`.
 - Dot badges are a 16px circle; labeled badges are a rounded pill that grows with the label, so the text never spills past the ink.
 - Both are washed solid with the background colour, and labels use bold 10px text in `theme.textColor`.
@@ -437,6 +439,8 @@ HookBuilder(
   },
 )
 ```
+
+By default the banner sits on a soft tint of the theme's `markerColor`. On night paper the tint comes from `WiredPalette.nightTint`, so it glows in the marker's hue instead of turning olive, and the marker itself draws the outline.
 
 ---
 

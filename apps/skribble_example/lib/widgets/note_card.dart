@@ -41,7 +41,9 @@ class NoteCard extends HookWidget {
       color: theme.accentAt(note.wash),
       height: null,
       seed: note.wash + 1,
-      padding: EdgeInsets.zero,
+      // A little more room at the sides, so a clipped line's ellipsis keeps
+      // its distance from the ink.
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Builder(
         // The card inks its content for the wash; read that ink here.
         builder: (context) {

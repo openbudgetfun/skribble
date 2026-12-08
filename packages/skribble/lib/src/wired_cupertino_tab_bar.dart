@@ -39,7 +39,7 @@ class WiredCupertinoTabBar extends HookWidget {
   /// Background color of the tab bar.
   final Color? backgroundColor;
 
-  /// The least height of the tab bar, above the bottom safe area: 64 by
+  /// The least height of the tab bar, above the bottom safe area: 70 by
   /// default, room for the selected tab's marker pill and its label. The bar
   /// grows past it when larger text needs the room.
   final double height;
@@ -57,7 +57,7 @@ class WiredCupertinoTabBar extends HookWidget {
     this.inactiveColor,
     this.indicatorColor,
     this.backgroundColor,
-    this.height = 64,
+    this.height = 70,
     this.iconSize = 26,
   });
 
@@ -72,7 +72,7 @@ class WiredCupertinoTabBar extends HookWidget {
     Color? inactiveColor,
     Color? indicatorColor,
     Color? backgroundColor,
-    double height = 64,
+    double height = 70,
     double iconSize = 26,
   }) => WiredCupertinoTabBar(
     key: key,
@@ -176,13 +176,14 @@ class WiredCupertinoTabBar extends HookWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(height: 5),
+        const SizedBox(height: 4),
+        // The pill keeps the ink padding around the icon: 8 above and below.
         WiredNavigationIndicator(
           visible: selected,
           color: wash,
           width: iconSize + 30,
-          height: iconSize + 6,
-          radius: (iconSize + 6) / 2,
+          height: iconSize + 2 * kWiredInkPadding.top,
+          radius: (iconSize + 2 * kWiredInkPadding.top) / 2,
           seed: index + 1,
           child: IconTheme(
             data: IconThemeData(color: iconColor, size: iconSize),
@@ -191,7 +192,7 @@ class WiredCupertinoTabBar extends HookWidget {
         ),
         if (item.label != null)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: 2),
             child: Text(
               item.label!,
               style: TextStyle(
@@ -203,7 +204,7 @@ class WiredCupertinoTabBar extends HookWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 4),
       ],
     );
   }

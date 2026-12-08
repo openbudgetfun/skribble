@@ -237,6 +237,8 @@ WiredFinancialChart(
 )
 ```
 
+When the chart is hand-drawn, rising candle bodies are hatched and falling ones are solid, so up and down differ by more than colour. Volume bars follow the same rule: a rising bar is a light wash with hatching and a falling bar is solid, both with rough sides. Indicator lines are drawn 2.2 pixels wide with round caps.
+
 Styles with the same settings compare equal, so building one in `build` does not force the chart to lay out again. The selected-candle details strip beneath the plot uses the chart's own paper and ink, so a night chart in a light app stays readable.
 
 ## Labels and text size

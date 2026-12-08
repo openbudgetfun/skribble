@@ -189,6 +189,10 @@ Builder(
 
 The full list of washes is on the [theme system](/core/theme-system#colourways) page. To brand a colourway, start from it and replace what you need: `WiredThemeData.colorway(WiredColorway.ocean).copyWith(accentColor: brand)`. Pick a brand colour that reads with plum ink, or `onAccentColor` switches the label to paper.
 
+### Tints on night paper
+
+A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 14% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`.
+
 ## Make it move
 
 The [Ink motion](/core/motion) page covers every motion tool. In short:

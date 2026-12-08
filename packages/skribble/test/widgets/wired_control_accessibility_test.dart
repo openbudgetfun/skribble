@@ -767,7 +767,7 @@ void main() {
         ),
       );
 
-      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 64);
+      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 70);
     });
   });
 
