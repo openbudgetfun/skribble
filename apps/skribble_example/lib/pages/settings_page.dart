@@ -170,41 +170,53 @@ class _Section extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // On night paper a dark tint of a warm wash turns brown, so the panel
+    // stays deep indigo and the wash glows in its outline instead.
+    final night = theme.fillColor.computeLuminance() < 0.2;
+    final card = WiredCard(
+      height: 0,
+      color: theme.tintAt(wash, amount: night ? 0.1 : 0.22),
+      seed: wash + 1,
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+      child: WiredTheme(
+        data: theme,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Semantics(
+                header: true,
+                child: WiredHighlight(
+                  color: theme.accentAt(wash),
+                  seed: wash,
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            ...children,
+          ],
+        ),
+      ),
+    );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: WiredCard(
-            height: 0,
-            color: theme.tintAt(wash, amount: 0.22),
-            seed: wash + 1,
-            padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Semantics(
-                    header: true,
-                    child: WiredHighlight(
-                      color: theme.accentAt(wash),
-                      seed: wash,
-                      child: Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                ...children,
-              ],
-            ),
-          ),
+          child: night
+              ? WiredTheme(
+                  data: theme.copyWith(borderColor: theme.accentAt(wash)),
+                  child: card,
+                )
+              : card,
         ),
       ),
     );

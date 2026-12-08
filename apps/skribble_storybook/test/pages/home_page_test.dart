@@ -53,22 +53,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Layout'), findsOneWidget);
 
-      await tester.scrollUntilVisible(find.text('Data Display'), 200);
+      await tester.scrollUntilVisible(find.text('Data display'), 200);
       await tester.pumpAndSettle();
-      expect(find.text('Data Display'), findsOneWidget);
+      expect(find.text('Data display'), findsOneWidget);
 
       await tester.scrollUntilVisible(find.text('Maps'), 200);
       await tester.pumpAndSettle();
       expect(find.text('Maps'), findsOneWidget);
 
-      await tester.scrollUntilVisible(find.text('Rough Icons'), 200);
+      await tester.scrollUntilVisible(find.text('Rough icons'), 200);
       await tester.pumpAndSettle();
-      expect(find.text('Rough Icons'), findsOneWidget);
+      expect(find.text('Rough icons'), findsOneWidget);
 
       // Scroll down to find the new categories.
-      await tester.scrollUntilVisible(find.text('Skribble Icons'), 200);
+      await tester.scrollUntilVisible(find.text('skribble icons'), 200);
       await tester.pumpAndSettle();
-      expect(find.text('Skribble Icons'), findsOneWidget);
+      expect(find.text('skribble icons'), findsOneWidget);
 
       await tester.scrollUntilVisible(find.text('Emoji'), 200);
       await tester.pumpAndSettle();
@@ -106,10 +106,10 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Rough Icons'), 200);
+      await tester.scrollUntilVisible(find.text('Rough icons'), 200);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Rough Icons'));
+      await tester.tap(find.text('Rough icons'));
       await tester.pumpAndSettle();
 
       expect(

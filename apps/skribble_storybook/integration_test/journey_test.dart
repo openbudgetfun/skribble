@@ -20,11 +20,11 @@ void main() {
       'Selection',
       'Feedback',
       'Layout',
-      'Data Display',
-      'Rough Icons',
-      'Skribble Icons',
+      'Data display',
+      'Rough icons',
+      'skribble icons',
       'Emoji',
-      'Font Specimen',
+      'Font specimen',
     ];
     for (final category in categories) {
       await $.scrollUntilVisible(finder: $(category));
@@ -35,8 +35,8 @@ void main() {
   patrolTest("skribble icons page opens on skribble's own glyphs", ($) async {
     await $.pumpWidget(const SkribbleStorybookApp());
 
-    await $.scrollUntilVisible(finder: $('Skribble Icons'));
-    await $('Skribble Icons').tap();
+    await $.scrollUntilVisible(finder: $('skribble icons'));
+    await $('skribble icons').tap();
 
     expect($('Glyphs hand-drawn icons'), findsOneWidget);
     expect($(WiredSvgIcon), findsWidgets);
@@ -55,8 +55,8 @@ void main() {
   patrolTest('font specimen page shows glyph tables', ($) async {
     await $.pumpWidget(const SkribbleStorybookApp());
 
-    await $.scrollUntilVisible(finder: $('Font Specimen'));
-    await $('Font Specimen').tap();
+    await $.scrollUntilVisible(finder: $('Font specimen'));
+    await $('Font specimen').tap();
 
     // Block headings from the specimen page.
     expect($('Uppercase'), findsOneWidget);
@@ -68,8 +68,8 @@ void main() {
   patrolTest('data display page shows picker helpers', ($) async {
     await $.pumpWidget(const SkribbleStorybookApp());
 
-    await $.scrollUntilVisible(finder: $('Data Display'));
-    await $('Data Display').tap();
+    await $.scrollUntilVisible(finder: $('Data display'));
+    await $('Data display').tap();
 
     // Long-tail widgets added in the parity batches.
     await $.scrollUntilVisible(finder: $('WiredMergeableMaterial'));

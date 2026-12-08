@@ -33,10 +33,10 @@ class NavigationPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Navigation'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredAppBar',
             children: [
               ComponentShowcase(
@@ -58,6 +58,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredBottomNavigationBar',
             children: [
               ComponentShowcase(
@@ -76,6 +77,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredTabBar',
             children: [
               ComponentShowcase(
@@ -101,11 +103,13 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredNavigationBar',
             children: [
               ComponentShowcase(
-                title: 'Navigation Bar (M3)',
-                description: 'Material 3 style with rounded rect indicators.',
+                title: 'Navigation Bar',
+                description:
+                    'Destinations with a marker pill under the selected one.',
                 child: WiredNavigationBar(
                   selectedIndex: navBarIndex.value,
                   onDestinationSelected: (i) => navBarIndex.value = i,
@@ -166,6 +170,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredNavigationRail',
             children: [
               ComponentShowcase(
@@ -242,6 +247,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredPopupMenuButton',
             children: [
               ComponentShowcase(
@@ -275,6 +281,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredCupertinoNavigationBar',
             children: [
               ComponentShowcase(
@@ -296,6 +303,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredCupertinoTabBar',
             children: [
               ComponentShowcase(
@@ -324,11 +332,12 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredBottomAppBar',
             children: [
               ComponentShowcase(
                 title: 'Bottom App Bar',
-                description: 'M3 bottom bar with sketchy top border.',
+                description: 'A bottom bar with a sketchy top border.',
                 child: WiredBottomAppBar(
                   child: Row(
                     children: [
@@ -352,6 +361,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredMenuBar',
             children: [
               ComponentShowcase(
@@ -411,6 +421,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredCheckboxMenuButton / WiredRadioMenuButton',
             children: [
               ComponentShowcase(
@@ -462,11 +473,12 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 11,
             title: 'WiredDropdownMenu',
             children: [
               ComponentShowcase(
                 title: 'Dropdown Menu',
-                description: 'M3-style dropdown with hand-drawn border.',
+                description: 'A dropdown menu with a hand-drawn border.',
                 child: WiredDropdownMenu<String>(
                   width: 280,
                   hintText: 'Choose a color',
@@ -481,6 +493,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredDrawerHeader',
             children: [
               ComponentShowcase(
@@ -513,6 +526,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 13,
             title: 'WiredDrawer',
             children: [
               ComponentShowcase(
@@ -556,11 +570,12 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 14,
             title: 'WiredNavigationDrawer',
             children: [
               ComponentShowcase(
-                title: 'Navigation Drawer (M3)',
-                description: 'M3-style drawer with selectable destinations.',
+                title: 'Navigation Drawer',
+                description: 'A drawer with selectable destinations.',
                 child: WiredButton(
                   onPressed: () {
                     unawaited(

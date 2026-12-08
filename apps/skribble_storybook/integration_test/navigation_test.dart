@@ -24,10 +24,10 @@ void main() {
       expect(find.text('Navigation'), findsOneWidget);
 
       // Scroll to reveal remaining categories.
-      await tester.scrollUntilVisible(find.text('Data Display'), 200);
+      await tester.scrollUntilVisible(find.text('Data display'), 200);
       await tester.pumpAndSettle();
 
-      expect(find.text('Data Display'), findsOneWidget);
+      expect(find.text('Data display'), findsOneWidget);
     });
 
     testWidgets('navigates to Buttons page and back', (tester) async {
@@ -95,7 +95,7 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      await scrollToAndTap(tester, 'Data Display');
+      await scrollToAndTap(tester, 'Data display');
 
       expect(find.text('WiredCalendar'), findsOneWidget);
     });

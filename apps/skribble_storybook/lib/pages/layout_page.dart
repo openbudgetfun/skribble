@@ -22,10 +22,10 @@ class LayoutPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Layout'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredAvatar',
             children: [
               ComponentShowcase(
@@ -60,6 +60,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredCard',
             children: [
               ComponentShowcase(
@@ -68,7 +69,20 @@ class LayoutPage extends HookWidget {
                 child: WiredCard(
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Card content goes here'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Sunday sketch walk',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text('Meet at the park gates at ten. Bring a pencil.'),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -81,10 +95,10 @@ class LayoutPage extends HookWidget {
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    for (final (i, label) in const [
-                      'Ideas',
-                      'To do',
-                      'Done',
+                    for (final (i, (label, count)) in const [
+                      ('Ideas', '4 notes'),
+                      ('To do', '2 notes'),
+                      ('Done', '9 notes'),
                     ].indexed)
                       SizedBox(
                         width: 140,
@@ -92,12 +106,19 @@ class LayoutPage extends HookWidget {
                           color: WiredTheme.of(context).accentAt(i),
                           height: 88,
                           seed: i + 1,
-                          child: Text(
-                            label,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                label,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(count),
+                            ],
                           ),
                         ),
                       ),
@@ -107,6 +128,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredDivider',
             children: [
               ComponentShowcase(
@@ -119,6 +141,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredListTile',
             children: [
               ComponentShowcase(
@@ -150,6 +173,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredCheckboxListTile',
             children: [
               ComponentShowcase(
@@ -163,6 +187,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredRadioListTile',
             children: [
               ComponentShowcase(
@@ -193,6 +218,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredSwitchListTile',
             children: [
               ComponentShowcase(
@@ -206,6 +232,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredReorderableListView',
             children: [
               ComponentShowcase(
@@ -240,6 +267,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredExpansionTile',
             children: [
               ComponentShowcase(
@@ -258,6 +286,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredScaffold',
             children: [
               ComponentShowcase(
@@ -290,6 +319,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredPageScaffold',
             children: [
               ComponentShowcase(
@@ -308,6 +338,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 11,
             title: 'WiredTabScaffold',
             children: [
               ComponentShowcase(
@@ -335,6 +366,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredSliverAppBar',
             children: [
               ComponentShowcase(
@@ -369,6 +401,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 13,
             title: 'WiredDismissible',
             children: [
               ComponentShowcase(
@@ -388,6 +421,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 14,
             title: 'WiredCarouselView',
             children: [
               ComponentShowcase(
@@ -420,6 +454,7 @@ class LayoutPage extends HookWidget {
           ),
           _MergeableShowcase(),
           ShowcaseSection(
+            index: 15,
             title: 'WiredExpansionPanelList',
             children: [
               WiredExpansionPanelList(
@@ -476,6 +511,7 @@ class _MergeableShowcase extends HookWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ShowcaseSection(
+          index: 16,
           title: 'WiredMergeableMaterial',
           children: [
             ComponentShowcase(

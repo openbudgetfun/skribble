@@ -21,12 +21,12 @@ class DataDisplayPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Data Display'),
+        title: const Text('Data display'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredCalendar',
             children: [
               ComponentShowcase(
@@ -43,26 +43,32 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredCalendarDatePicker',
             children: [
               ComponentShowcase(
-                title: 'Calendar Date Picker (M3)',
+                title: 'Calendar Date Picker',
                 description:
                     'Flutter CalendarDatePicker with hand-drawn border.',
                 child: SizedBox(
-                  width: 340,
                   height: 360,
-                  child: WiredCalendarDatePicker(
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2030),
-                    onDateChanged: (_) {},
+                  // A month reads best at a phone's width, even on a wide
+                  // screen.
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 360),
+                    child: WiredCalendarDatePicker(
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime(2020),
+                      lastDate: DateTime(2030),
+                      onDateChanged: (_) {},
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredDatePicker',
             children: [
               ComponentShowcase(
@@ -87,6 +93,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredTimePicker',
             children: [
               ComponentShowcase(
@@ -101,6 +108,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredStepper',
             children: [
               ComponentShowcase(
@@ -131,6 +139,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredDataTable',
             children: [
               ComponentShowcase(
@@ -158,6 +167,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredRangeSlider',
             children: [
               ComponentShowcase(
@@ -171,6 +181,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredSelectableText',
             children: [
               ComponentShowcase(
@@ -195,6 +206,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredDateRangePickerDialog',
             children: [
               ComponentShowcase(
@@ -229,6 +241,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 9,
             title: 'WiredGridTile',
             children: [
               ComponentShowcase(
@@ -265,6 +278,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 10,
             title: 'WiredAboutListTile',
             children: [
               ComponentShowcase(
@@ -281,6 +295,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 11,
             title: 'WiredCupertinoListSection',
             children: [
               ComponentShowcase(
@@ -321,6 +336,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredPaginatedDataTable',
             children: [
               SingleChildScrollView(

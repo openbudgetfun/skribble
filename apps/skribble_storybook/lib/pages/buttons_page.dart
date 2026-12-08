@@ -22,10 +22,10 @@ class ButtonsPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Buttons'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredFilledButton',
             children: [
               ComponentShowcase(
@@ -73,6 +73,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredButton',
             children: [
               ComponentShowcase(
@@ -86,6 +87,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredElevatedButton',
             children: [
               ComponentShowcase(
@@ -104,6 +106,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredOutlinedButton',
             children: [
               ComponentShowcase(
@@ -117,6 +120,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredTextButton',
             children: [
               ComponentShowcase(
@@ -130,6 +134,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredIcon',
             children: [
               for (final (fill, label) in [
@@ -206,6 +211,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredIconButton',
             children: [
               ComponentShowcase(
@@ -272,6 +278,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredFloatingActionButton',
             children: [
               ComponentShowcase(
@@ -323,6 +330,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredToggleButtons',
             children: [
               ComponentShowcase(
@@ -345,6 +353,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredCupertinoButton',
             children: [
               ComponentShowcase(
@@ -372,6 +381,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredSegmentedButton',
             children: [
               ComponentShowcase(

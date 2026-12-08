@@ -46,7 +46,7 @@ class FontSpecimenPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Font Specimen'),
+        title: const Text('Font specimen'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

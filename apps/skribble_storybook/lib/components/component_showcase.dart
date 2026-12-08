@@ -53,14 +53,82 @@ class ComponentShowcase extends HookWidget {
 /// screen instead of stretching from edge to edge.
 const double kShowcaseMaxWidth = 960;
 
-/// Groups multiple showcases under a section heading, on a panel tinted
+/// The width at which a [ShowcaseList] sets its sections in two columns.
+const double kShowcaseTwoColumnWidth = 1000;
+
+/// A page of [ShowcaseSection]s: one column on a phone or tablet, two
+/// balanced columns on a wide screen so no panel is mostly empty paper.
+class ShowcaseList extends HookWidget {
+  /// The sections, in reading order.
+  final List<Widget> children;
+
+  /// Creates a page of sections.
+  const ShowcaseList({required this.children, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < kShowcaseTwoColumnWidth) {
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: children,
+          );
+        }
+        // Each section goes to the shorter column, measured by how many
+        // demos it holds, so the columns end near the same place.
+        final columns = [<Widget>[], <Widget>[]];
+        final weights = [0, 0];
+        for (final child in children) {
+          final weight = child is ShowcaseSection
+              ? child.children.length + 1
+              : 1;
+          final column = weights[0] <= weights[1] ? 0 : 1;
+          columns[column].add(child);
+          weights[column] += weight;
+        }
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1240),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final (i, column) in columns.indexed) ...[
+                    if (i > 0) const SizedBox(width: 24),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: column,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Groups multiple showcases under a section heading, on a panel coloured
 /// with one of the theme's washes so every page carries colour.
 ///
-/// The heading is marked with the full wash and shrinks to fit a narrow
-/// screen rather than breaking a class name mid-word.
+/// On day paper the panel is a soft tint of the wash. On night paper a
+/// dark tint of a warm wash turns brown, so the panel stays deep indigo,
+/// barely tinted, and the wash glows in its outline instead. The heading is
+/// marked with the full wash and shrinks to fit a narrow screen rather than
+/// breaking a class name mid-word.
 class ShowcaseSection extends HookWidget {
   /// Section heading, usually the widget's class name.
   final String title;
+
+  /// Which of the theme's washes colours the section. Neighbouring sections
+  /// on a page take consecutive indexes so their colours differ.
+  final int index;
 
   /// The showcases in this section.
   final List<Widget> children;
@@ -69,47 +137,60 @@ class ShowcaseSection extends HookWidget {
   const ShowcaseSection({
     required this.title,
     required this.children,
+    required this.index,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    // The same title always takes the same wash, and neighbouring sections
-    // usually differ.
-    final index = title.codeUnits.fold(0, (sum, unit) => sum + unit);
+    final night = theme.fillColor.computeLuminance() < 0.2;
+    final wash = theme.accentAt(index);
+    final panel = night
+        ? theme.tintAt(index, amount: 0.1)
+        : theme.tintAt(index, amount: 0.22);
+    final card = WiredCard(
+      height: 0,
+      color: panel,
+      seed: index + 1,
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 12),
+      // The demos inside keep the page's own ink.
+      child: WiredTheme(
+        data: theme,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: WiredHighlight(
+                color: wash,
+                seed: index,
+                child: WiredFitText(
+                  title,
+                  minScale: 0.6,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            ...children,
+          ],
+        ),
+      ),
+    );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: kShowcaseMaxWidth),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
-          child: WiredCard(
-            height: 0,
-            color: theme.tintAt(index, amount: 0.22),
-            seed: index,
-            padding: const EdgeInsets.fromLTRB(4, 16, 4, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: WiredHighlight(
-                    color: theme.accentAt(index),
-                    seed: index,
-                    child: WiredFitText(
-                      title,
-                      minScale: 0.6,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-                ...children,
-              ],
-            ),
-          ),
+          child: night
+              ? WiredTheme(
+                  data: theme.copyWith(borderColor: wash),
+                  child: card,
+                )
+              : card,
         ),
       ),
     );

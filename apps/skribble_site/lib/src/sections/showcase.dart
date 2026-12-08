@@ -545,7 +545,6 @@ class _Tabs extends StatelessComponent {
                       (40, 5),
                       (77, 7),
                     ]),
-                    stroke: Tone.coral,
                     width: 3,
                   ),
                 ],

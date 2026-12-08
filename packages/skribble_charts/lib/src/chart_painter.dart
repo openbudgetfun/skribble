@@ -841,7 +841,7 @@ final class ChartPainter extends CustomPainter {
               ),
               Paint()
                 ..color = (value >= 0 ? scene.style.rise : scene.style.fall)
-                    .withValues(alpha: 0.40),
+                    .withValues(alpha: 0.8),
             );
           }
         }
@@ -928,7 +928,7 @@ final class ChartPainter extends CustomPainter {
         Rect.fromLTRB(x - width / 2, y, x + width / 2, rect.bottom),
         Paint()
           ..color = (candle.isBullish ? scene.style.rise : scene.style.fall)
-              .withValues(alpha: 0.40),
+              .withValues(alpha: 0.8),
       );
     }
 

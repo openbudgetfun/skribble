@@ -93,9 +93,15 @@ class ChartsPage extends HookWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Markets, in ink.',
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: WiredHighlight(
+                color: WiredTheme.of(context).accentAt(3),
+                child: const Text(
+                  'Markets, in ink.',
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+                ),
+              ),
             ),
             const SizedBox(height: 4),
             const Text('SOL / USDC · generated example data · UTC'),
@@ -123,10 +129,14 @@ class ChartsPage extends HookWidget {
               ],
             ),
             const SizedBox(height: 12),
-            ColoredBox(
+            // The chart sits on its own sheet of paper, inked round like
+            // every other skribble surface.
+            WiredCard(
               color: style.background,
+              height: null,
+              padding: EdgeInsets.zero,
               child: Padding(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(12),
                 child: SizedBox(
                   height: 380 + panes.value.length * 110,
                   child: WiredFinancialChart(

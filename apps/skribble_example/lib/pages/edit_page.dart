@@ -102,27 +102,34 @@ class EditPage extends HookWidget {
                   runSpacing: 8,
                   children: [
                     for (final (index, name) in _washNames.indexed)
-                      WiredChoiceChip(
-                        // Neighbouring chips of the same size get their own
-                        // seeds, so their wobbles don't read as copies.
-                        seed: index + 1,
-                        selected: selectedWash.value == index,
-                        onSelected: (_) => selectedWash.value = index,
-                        label: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 14,
-                              height: 14,
-                              decoration: BoxDecoration(
-                                color: theme.accentAt(index),
-                                shape: BoxShape.circle,
-                                border: Border.all(color: theme.borderColor),
+                      // A colour is picked with its own wash, so the
+                      // selected chip shows the colour it names.
+                      WiredTheme(
+                        data: theme.copyWith(
+                          markerColor: theme.accentAt(index),
+                        ),
+                        child: WiredChoiceChip(
+                          // Neighbouring chips of the same size get their
+                          // own seeds, so their wobbles don't read as copies.
+                          seed: index + 1,
+                          selected: selectedWash.value == index,
+                          onSelected: (_) => selectedWash.value = index,
+                          label: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 14,
+                                height: 14,
+                                decoration: BoxDecoration(
+                                  color: theme.accentAt(index),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: theme.borderColor),
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 6),
-                            Text(name),
-                          ],
+                              const SizedBox(width: 6),
+                              Text(name),
+                            ],
+                          ),
                         ),
                       ),
                   ],

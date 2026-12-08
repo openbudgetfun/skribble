@@ -36,31 +36,31 @@ class WiredElevatedButton extends WiredButtonBase {
       backgroundBuilder: onPressed == null
           ? null
           : (context) => Positioned(
-        left: 2,
-        top: 2,
-        right: -2,
-        bottom: -2,
-        child: Container(
-          decoration: RoughBoxDecoration(
-            seed: seed ?? 1,
-            progress: WiredDrawTransition.progressOf(context),
-            pressure: WiredInkResponse.pressureOf(context),
-            drawConfig: theme.drawConfig,
-            shape: borderRadius == BorderRadius.zero
-                ? RoughBoxShape.rectangle
-                : RoughBoxShape.roundedRectangle,
-            borderRadius: borderRadius,
-            borderStyle: RoughDrawingStyle(
-              width: 0.5,
-              color: theme.borderColor.withValues(alpha: 0.7),
+              left: 2,
+              top: 2,
+              right: -2,
+              bottom: -2,
+              child: Container(
+                decoration: RoughBoxDecoration(
+                  seed: seed ?? 1,
+                  progress: WiredDrawTransition.progressOf(context),
+                  pressure: WiredInkResponse.pressureOf(context),
+                  drawConfig: theme.drawConfig,
+                  shape: borderRadius == BorderRadius.zero
+                      ? RoughBoxShape.rectangle
+                      : RoughBoxShape.roundedRectangle,
+                  borderRadius: borderRadius,
+                  borderStyle: RoughDrawingStyle(
+                    width: 0.5,
+                    color: theme.borderColor.withValues(alpha: 0.7),
+                  ),
+                  fillStyle: RoughDrawingStyle(
+                    color: theme.borderColor.withValues(alpha: 0.7),
+                  ),
+                  filler: HachureFiller(FillerConfig.build(hachureGap: 3)),
+                ),
+              ),
             ),
-            fillStyle: RoughDrawingStyle(
-              color: theme.borderColor.withValues(alpha: 0.7),
-            ),
-            filler: HachureFiller(FillerConfig.build(hachureGap: 3)),
-          ),
-        ),
-      ),
       decorationBuilder: (context) => RoughBoxDecoration(
         seed: seed ?? 1,
         progress: WiredDrawTransition.progressOf(context),

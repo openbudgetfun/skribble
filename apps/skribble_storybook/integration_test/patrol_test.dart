@@ -16,7 +16,7 @@ void main() {
       'Buttons',
       'Inputs',
       'Navigation',
-      'Data Display',
+      'Data display',
     ]) {
       await $.scrollUntilVisible(finder: $(category));
       expect($(category), findsOneWidget);
@@ -101,7 +101,7 @@ void main() {
   patrolTest('navigates to Data Display page', ($) async {
     await $.pumpWidget(const SkribbleStorybookApp());
 
-    await _open($, 'Data Display');
+    await _open($, 'Data display');
 
     expect($('WiredCalendar'), findsOneWidget);
   });

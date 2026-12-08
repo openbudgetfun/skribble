@@ -11,10 +11,10 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Rough Icons'), 200);
+      await tester.scrollUntilVisible(find.text('Rough icons'), 200);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Rough Icons'));
+      await tester.tap(find.text('Rough icons'));
       await tester.pumpAndSettle();
     }
 
@@ -27,7 +27,7 @@ void main() {
     testWidgets('shows title and subtitle text', (tester) async {
       await navigateToRoughIcons(tester);
 
-      expect(find.text('Rough Icons'), findsOneWidget);
+      expect(find.text('Rough icons'), findsOneWidget);
       expect(
         find.text('Generated rough Material icon catalog'),
         findsOneWidget,

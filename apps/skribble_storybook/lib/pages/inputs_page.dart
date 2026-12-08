@@ -33,10 +33,10 @@ class InputsPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Inputs'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredInput',
             children: [
               ComponentShowcase(
@@ -63,6 +63,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredTextArea',
             children: [
               ComponentShowcase(
@@ -76,6 +77,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredForm',
             children: [
               ComponentShowcase(
@@ -148,6 +150,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredCheckbox',
             children: [
               ComponentShowcase(
@@ -166,6 +169,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredRadio',
             children: [
               ComponentShowcase(
@@ -192,6 +196,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredToggle',
             children: [
               ComponentShowcase(
@@ -205,6 +210,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredSwitch',
             children: [
               ComponentShowcase(
@@ -218,6 +224,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredCupertinoSwitch',
             children: [
               ComponentShowcase(
@@ -248,6 +255,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredSlider',
             children: [
               ComponentShowcase(
@@ -264,6 +272,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredCombo',
             children: [
               ComponentShowcase(
@@ -285,6 +294,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredAutocomplete',
             children: [
               ComponentShowcase(
@@ -314,6 +324,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 11,
             title: 'WiredCupertinoTextField',
             children: [
               ComponentShowcase(
@@ -353,6 +364,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredCupertinoSlider',
             children: [
               ComponentShowcase(
@@ -380,6 +392,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 13,
             title: 'WiredSearchBar',
             children: [
               ComponentShowcase(
@@ -390,6 +403,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 14,
             title: 'WiredSearchAnchor',
             children: [
               ComponentShowcase(
@@ -423,6 +437,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 15,
             title: 'WiredCupertinoSearchTextField',
             children: [
               ComponentShowcase(
@@ -448,6 +463,7 @@ class InputsPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 16,
             title: 'WiredCupertinoFormSection',
             children: [
               ComponentShowcase(

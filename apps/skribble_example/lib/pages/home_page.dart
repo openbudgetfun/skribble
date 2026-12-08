@@ -100,15 +100,15 @@ class HomePage extends HookWidget {
         semanticLabel: 'Create new note',
         onPressed: createNote,
       ),
-      // Notes keep a readable measure on a wide screen instead of running
-      // from edge to edge.
+      // On a phone the notes stack in one column; on a wide screen they
+      // sit in two, like sticky notes on a board, within a readable width.
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
+          constraints: const BoxConstraints(maxWidth: 1040),
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
                 child: WiredSearchBar(
                   controller: searchController,
                   hintText: 'Search notes...',
@@ -118,26 +118,55 @@ class HomePage extends HookWidget {
               Expanded(
                 child: filteredNotes.isEmpty
                     ? _EmptyNotes(searching: searchQuery.value.isNotEmpty)
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(12, 4, 12, 96),
-                        itemCount: filteredNotes.length + 1,
-                        separatorBuilder: (_, _) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          if (index == filteredNotes.length) {
-                            return const _SwipeHint();
-                          }
-                          final note = filteredNotes[index];
-                          return WiredEntrance.staggered(
-                            index: index,
-                            child: WiredDismissible(
-                              dismissKey: ValueKey(note.id),
-                              direction: DismissDirection.endToStart,
-                              onDismissed: (_) => deleteNote(note),
-                              child: NoteCard(
-                                note: note,
-                                onTap: () => editNote(note),
+                    : LayoutBuilder(
+                        builder: (context, box) {
+                          final columns = box.maxWidth >= 720 ? 2 : 1;
+                          Widget card(int index) {
+                            final note = filteredNotes[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: WiredEntrance.staggered(
+                                index: index,
+                                child: WiredDismissible(
+                                  dismissKey: ValueKey(note.id),
+                                  direction: DismissDirection.endToStart,
+                                  onDismissed: (_) => deleteNote(note),
+                                  child: NoteCard(
+                                    note: note,
+                                    onTap: () => editNote(note),
+                                  ),
+                                ),
                               ),
-                            ),
+                            );
+                          }
+
+                          return ListView(
+                            padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
+                            children: [
+                              _NotesHeading(count: filteredNotes.length),
+                              const SizedBox(height: 12),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  for (var c = 0; c < columns; c++) ...[
+                                    if (c > 0) const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        children: [
+                                          for (
+                                            var i = c;
+                                            i < filteredNotes.length;
+                                            i += columns
+                                          )
+                                            card(i),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                              const _SwipeHint(),
+                            ],
                           );
                         },
                       ),
@@ -146,6 +175,38 @@ class HomePage extends HookWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Your notes", marked with the highlighter, and how many there are.
+class _NotesHeading extends HookWidget {
+  const _NotesHeading({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Semantics(
+          header: true,
+          child: WiredHighlight(
+            color: theme.markerColor,
+            child: const Text(
+              'Your notes',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ),
+        const Spacer(),
+        Text(
+          count == 1 ? '1 note' : '$count notes',
+          style: TextStyle(color: theme.disabledTextColor, fontSize: 14),
+        ),
+      ],
     );
   }
 }
@@ -231,7 +292,7 @@ List<Note> _sampleNotes() {
       id: 'sample-1',
       title: 'Welcome to Sketch Notes',
       content:
-          'This is a hand-drawn notes app built with the Skribble design '
+          'This is a hand-drawn notes app built with the skribble design '
           'system. Every element you see has a sketchy, hand-drawn feel!',
       wash: 0,
       createdAt: now.subtract(const Duration(days: 2)),
@@ -250,7 +311,7 @@ List<Note> _sampleNotes() {
       title: 'Project Ideas',
       content:
           'Build a weather app with hand-drawn clouds and sunshine '
-          'animations. Use the Skribble canvas for custom drawings.',
+          'animations. Use the skribble canvas for custom drawings.',
       wash: 1,
       createdAt: now.subtract(const Duration(hours: 3)),
       updatedAt: now,

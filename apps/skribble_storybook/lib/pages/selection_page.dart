@@ -27,10 +27,10 @@ class SelectionPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Selection'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredChip',
             children: [
               ComponentShowcase(
@@ -53,6 +53,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredFilterChip',
             children: [
               ComponentShowcase(
@@ -80,6 +81,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredChoiceChip',
             children: [
               ComponentShowcase(
@@ -101,6 +103,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredInputChip',
             children: [
               ComponentShowcase(
@@ -129,6 +132,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredActionChip',
             children: [
               ComponentShowcase(
@@ -153,6 +157,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredCupertinoPicker',
             children: [
               ComponentShowcase(
@@ -166,24 +171,18 @@ class SelectionPage extends HookWidget {
                       child: WiredCupertinoPicker(
                         height: 160,
                         onSelectedItemChanged: (i) => pickerIndex.value = i,
-                        children: const [
-                          Text('January'),
-                          Text('February'),
-                          Text('March'),
-                          Text('April'),
-                          Text('May'),
-                          Text('June'),
-                        ],
+                        children: [for (final month in _months) Text(month)],
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text('Selected index: ${pickerIndex.value}'),
+                    Text('Picked: ${_months[pickerIndex.value]}'),
                   ],
                 ),
               ),
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredCupertinoDatePicker',
             children: [
               ComponentShowcase(
@@ -218,6 +217,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredCupertinoSegmentedControl',
             children: [
               ComponentShowcase(
@@ -250,6 +250,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredSlidingSegmentedControl',
             children: [
               ComponentShowcase(
@@ -268,6 +269,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredColorPicker',
             children: [
               ComponentShowcase(
@@ -303,6 +305,7 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredCupertinoTimerPicker',
             children: [
               ComponentShowcase(
@@ -345,3 +348,5 @@ class SelectionPage extends HookWidget {
     );
   }
 }
+
+const _months = ['January', 'February', 'March', 'April', 'May', 'June'];

@@ -574,8 +574,8 @@ void main() {
         expect(count(volume, style.indicatorColor(0)), 0);
 
         // Volume bars use translucent direction washes inside their pane.
-        expect(count(volume, wash(style.rise, 0.4)), greaterThan(400));
-        expect(count(volume, wash(style.fall, 0.4)), greaterThan(400));
+        expect(count(volume, wash(style.rise, 0.8)), greaterThan(400));
+        expect(count(volume, wash(style.fall, 0.8)), greaterThan(400));
 
         // The RSI line has its own scale in the lowest pane.
         expect(count(rsi, style.indicatorColor(0)), greaterThan(150));

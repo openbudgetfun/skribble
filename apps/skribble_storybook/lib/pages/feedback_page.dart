@@ -25,10 +25,10 @@ class FeedbackPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Feedback'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredAnimatedIcon',
             children: [
               ComponentShowcase(
@@ -39,6 +39,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredMaterialBanner',
             children: [
               ComponentShowcase(
@@ -48,7 +49,7 @@ class FeedbackPage extends HookWidget {
                   leading: const WiredIcon(icon: Icons.warning_amber),
                   content: const Text('Your account is about to expire.'),
                   actions: [
-                    WiredTextButton(
+                    WiredOutlinedButton(
                       onPressed: () {},
                       child: const Text('Dismiss'),
                     ),
@@ -76,6 +77,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredProgress',
             children: [
               ComponentShowcase(
@@ -113,6 +115,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredCircularProgress',
             children: [
               ComponentShowcase(
@@ -131,6 +134,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredCupertinoActivityIndicator',
             children: [
               ComponentShowcase(
@@ -187,6 +191,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredDialog',
             children: [
               ComponentShowcase(
@@ -227,6 +232,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredSnackBar',
             children: [
               ComponentShowcase(
@@ -245,6 +251,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredBottomSheet',
             children: [
               ComponentShowcase(
@@ -286,6 +293,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredTooltip',
             children: [
               ComponentShowcase(
@@ -299,6 +307,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredBadge',
             children: [
               ComponentShowcase(
@@ -320,6 +329,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredCupertinoAlertDialog',
             children: [
               ComponentShowcase(
@@ -352,6 +362,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 11,
             title: 'WiredCupertinoActionSheet',
             children: [
               ComponentShowcase(
@@ -393,6 +404,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredContextMenu',
             children: [
               ComponentShowcase(
@@ -419,6 +431,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 13,
             title: 'WiredScrollbar',
             children: [
               ComponentShowcase(
@@ -446,6 +459,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 14,
             title: 'WiredAboutDialog',
             children: [
               ComponentShowcase(
@@ -469,6 +483,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 15,
             title: 'WiredLicensePage',
             children: [
               ComponentShowcase(
@@ -491,6 +506,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 16,
             title: 'WiredLoadingScreen',
             children: [
               ComponentShowcase(

@@ -50,7 +50,6 @@ Component sketchCheckbox(
               28,
               inset: 3.5,
             ),
-            stroke: Tone.ink,
             fill: Tone.sky,
             width: 0.01,
           ),
@@ -102,7 +101,7 @@ Component sketchSwitch(
         marks: (pen) => [
           Mark(
             pen
-                .generator(seed, fill: RoughFillStyle.hachure, gap: 5)
+                .generator(seed, fill: RoughFillStyle.solid)
                 .roundedRectangle(3, 3, 52, 26, 13, 13, 13, 13),
             // Switched on, the track fills with the active colour.
             fill: Tone.sky,
@@ -122,6 +121,9 @@ Component sketchSwitch(
               24,
               inset: 2,
             ),
+            // A paper knob, as in skribble's Flutter switch; the track
+            // carries the active colour.
+            fill: Tone.paper,
           ),
         ],
       ),
@@ -173,7 +175,8 @@ Component sketchRadio(
   ], 'task');
 }
 
-/// A filter chip that fills with hatching when selected.
+/// A filter chip that fills with a solid marker wash when selected, so no
+/// stroke crosses its label.
 Component sketchChip(String label, {required int seed, bool checked = false}) {
   return el('label', [
     el('input', const [], 'control', {
@@ -188,7 +191,7 @@ Component sketchChip(String label, {required int seed, bool checked = false}) {
       marks: [
         Mark(
           roughBox(
-            Pen.playful.generator(seed, fill: RoughFillStyle.hachure, gap: 6),
+            Pen.playful.generator(seed, fill: RoughFillStyle.solid),
             120,
             40,
           ),
@@ -298,7 +301,8 @@ String sliderThumbDataUri() {
   );
   final svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">',
-    '<path d="${ink.solid}" fill="#fb6a50"/>',
+    // The knob takes the active colour, as skribble's sliders do.
+    '<path d="${ink.solid}" fill="#60ccfc"/>',
     '<path d="${ink.outline}" fill="none" stroke="#2a1a40" ',
     'stroke-width="2" stroke-linecap="round"/></svg>',
   ].join();
