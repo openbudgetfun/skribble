@@ -79,8 +79,8 @@ class WiredCalendarDatePicker extends HookWidget {
                   // full ink, like WiredCalendar's header.
                   subHeaderForegroundColor: theme.textColor,
                   toggleButtonTextStyle: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
                     letterSpacing: 0,
                   ),
                   weekdayStyle: TextStyle(
@@ -142,14 +142,27 @@ class _MarkerSwipeBorder extends OutlinedBorder {
   EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
 
   Path _swipe(Rect rect) {
-    final w = rect.width;
-    final h = rect.height;
-    return Path()
-      ..moveTo(rect.left + w * 0.04, rect.top + h * 0.26)
-      ..lineTo(rect.left + w * 0.98, rect.top + h * 0.16)
-      ..lineTo(rect.left + w * 0.96, rect.top + h * 0.8)
-      ..lineTo(rect.left + w * 0.02, rect.top + h * 0.88)
-      ..close();
+    // A rounded band two thirds as tall as the cell, tipped a few degrees
+    // like a quick pass of a chisel marker.
+    final band = Rect.fromCenter(
+      center: rect.center,
+      width: rect.width * 0.96,
+      height: rect.height * 0.68,
+    );
+    final tilt = Matrix4.identity()
+      ..translateByDouble(rect.center.dx, rect.center.dy, 0, 1)
+      ..rotateZ(-0.06)
+      ..translateByDouble(-rect.center.dx, -rect.center.dy, 0, 1);
+    return (Path()..addRRect(
+          RRect.fromRectAndCorners(
+            band,
+            topLeft: Radius.circular(band.height * 0.5),
+            bottomLeft: Radius.circular(band.height * 0.3),
+            topRight: Radius.circular(band.height * 0.3),
+            bottomRight: Radius.circular(band.height * 0.5),
+          ),
+        ))
+        .transform(tilt.storage);
   }
 
   @override
