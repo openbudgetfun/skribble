@@ -243,7 +243,7 @@ void main() {
       expect(find.text('January 2025'), findsOneWidget);
 
       // Navigate to next month.
-      await tester.tap(find.text('>>'));
+      await tester.tap(find.bySemanticsLabel('Next month'));
       await tester.pumpAndSettle();
 
       expect(find.text('February 2025'), findsOneWidget);

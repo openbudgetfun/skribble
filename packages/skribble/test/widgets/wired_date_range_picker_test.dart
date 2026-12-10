@@ -208,11 +208,11 @@ void main() {
 
       expect(find.text('January 2026'), findsOneWidget);
 
-      await tester.tap(find.text('>>'));
+      await tester.tap(_nav('Next month'));
       await tester.pump();
       expect(find.text('February 2026'), findsOneWidget);
 
-      await tester.tap(find.text('<<'));
+      await tester.tap(_nav('Previous month'));
       await tester.pump();
       expect(find.text('January 2026'), findsOneWidget);
     });
@@ -227,9 +227,9 @@ void main() {
 
       // Only January 2026 is within [first, last]; both nav buttons must be
       // disabled so the displayed month cannot leave the range.
-      await tester.tap(find.text('>>'));
+      await tester.tap(_nav('Next month'));
       await tester.pump();
-      await tester.tap(find.text('<<'));
+      await tester.tap(_nav('Previous month'));
       await tester.pump();
 
       expect(find.text('January 2026'), findsOneWidget);
@@ -372,3 +372,8 @@ void main() {
     });
   });
 }
+
+/// The month arrow labelled [label].
+Finder _nav(String label) => find.byWidgetPredicate(
+  (widget) => widget is Semantics && widget.properties.label == label,
+);

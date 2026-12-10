@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -90,7 +89,7 @@ void main() {
       final currentMonthYear = '${months[now.month - 1]} ${now.year}';
       expect(find.text(currentMonthYear), findsOneWidget);
 
-      await tester.tap(find.text('<<'));
+      await tester.tap(find.bySemanticsLabel('Previous month'));
       await tester.pumpAndSettle();
 
       final prevMonth = now.month == 1 ? 12 : now.month - 1;
@@ -110,7 +109,7 @@ void main() {
       final currentMonthYear = '${months[now.month - 1]} ${now.year}';
       expect(find.text(currentMonthYear), findsOneWidget);
 
-      await tester.tap(find.text('>>'));
+      await tester.tap(find.bySemanticsLabel('Next month'));
       await tester.pumpAndSettle();
 
       final nextMonth = now.month == 12 ? 1 : now.month + 1;
@@ -135,7 +134,7 @@ void main() {
       expect(selectedDate!.length, 8); // Format: YYYYMMDD
     });
 
-    testWidgets('shows selected date with circle indicator', (tester) async {
+    testWidgets('marks the selected date with the highlighter', (tester) async {
       useLargeViewport(tester);
 
       final now = DateTime.now();
@@ -145,16 +144,16 @@ void main() {
       await pumpSubject(tester, selected: selectedStr);
       await tester.pumpAndSettle();
 
-      final canvasWidgets = find.descendant(
-        of: find.byType(WiredCalendar),
-        matching: findWiredCanvas,
+      expect(
+        find.descendant(
+          of: find.byType(WiredCalendar),
+          matching: find.byType(WiredHighlight),
+        ),
+        findsOneWidget,
       );
-      expect(canvasWidgets, findsAtLeast(1));
     });
 
-    Finder selectionCircles() => find.byWidgetPredicate(
-      (widget) => widget is WiredCanvas && widget.painter is WiredCircleBase,
-    );
+    Finder selectionCircles() => find.byType(WiredHighlight);
 
     // Run with TZ=America/New_York (or any zone with daylight saving) to
     // exercise the clock changes; the expectations hold in every zone.
@@ -172,7 +171,7 @@ void main() {
       expect(find.text('2'), findsNWidgets(2));
     });
 
-    testWidgets('circles a selection after the March clock change', (
+    testWidgets('marks a selection after the March clock change', (
       tester,
     ) async {
       useLargeViewport(tester);
@@ -227,7 +226,7 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('inks its text and circle with the theme', (tester) async {
+    testWidgets('inks its text and marker with the theme', (tester) async {
       useLargeViewport(tester);
       final dark = WiredThemeData.cuddly(brightness: Brightness.dark);
       await tester.pumpWidget(
@@ -254,10 +253,10 @@ void main() {
         tester.widget<Text>(find.text('Mon')).style?.color,
         dark.textColor,
       );
-      final circle =
-          tester.widget<WiredCanvas>(selectionCircles()).painter
-              as WiredCircleBase;
-      expect(circle.borderColor, dark.borderColor);
+      expect(
+        tester.widget<WiredHighlight>(selectionCircles()).color,
+        dark.markerColor,
+      );
     });
   });
 }

@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
-import 'wired_base.dart';
+import 'wired_chevron.dart';
+import 'wired_highlight.dart';
 import 'wired_theme.dart';
 
 /// A full month calendar with hand-drawn cell borders.
 ///
-/// The currently [selected] date is circled. Changing
-/// [selected] from the parent moves the circle, and the calendar shows that
+/// The currently [selected] date is marked with a highlighter swipe. Changing
+/// [selected] from the parent moves the mark, and the calendar shows that
 /// date's month. Tapping a day selects it and calls [onSelected] with the
 /// new value.
 ///
@@ -144,7 +144,7 @@ Widget _buildWeekdaysNav({
   required VoidCallback onPre,
   required VoidCallback onNext,
 }) {
-  Widget navButton(String glyph, String label, VoidCallback onTap) {
+  Widget navButton(bool next, String label, VoidCallback onTap) {
     return Semantics(
       button: true,
       label: label,
@@ -153,11 +153,12 @@ Widget _buildWeekdaysNav({
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: _wiredText(
-          glyph,
-          fontWeight: FontWeight.bold,
-          fontSize: 24.0,
-          color: color,
+        // A pen-drawn chevron in a full 48-pixel tap target.
+        child: SizedBox.square(
+          dimension: 48,
+          child: CustomPaint(
+            painter: WiredChevronPainter(next: next, color: color),
+          ),
         ),
       ),
     );
@@ -168,7 +169,7 @@ Widget _buildWeekdaysNav({
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        navButton('<<', 'Previous month', onPre),
+        navButton(false, 'Previous month', onPre),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -190,7 +191,7 @@ Widget _buildWeekdaysNav({
             ),
           ),
         ),
-        navButton('>>', 'Next month', onNext),
+        navButton(true, 'Next month', onNext),
       ],
     ),
   );
@@ -282,23 +283,25 @@ Widget _buildCell(
     ),
   );
   if (!selected) return label;
-  return Stack(
-    fit: StackFit.expand,
-    children: [
-      Positioned.fill(
-        child: WiredCanvas(
-          painter: WiredCircleBase(
-            diameterRatio: .8,
-            strokeWidth: theme.strokeWidth,
-            borderColor: theme.borderColor,
-            // The selected day is marked with the highlighter.
-            fillColor: theme.markerColor,
-          ),
-          fillerType: RoughFilter.solidFiller,
+  // The selected day is marked with the highlighter, a swipe behind its
+  // number like every skribble selection. Unlike a circle it hugs the
+  // number, so a two-digit day still fits a phone-width cell.
+  return SizedBox(
+    width: width,
+    height: height,
+    child: Center(
+      child: WiredHighlight(
+        color: theme.markerColor,
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+        seed: text.hashCode,
+        child: _wiredText(
+          text,
+          fontWeight: FontWeight.w700,
+          fontSize: fontSize,
+          color: color,
         ),
       ),
-      label,
-    ],
+    ),
   );
 }
 

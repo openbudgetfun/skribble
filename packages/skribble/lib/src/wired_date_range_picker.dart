@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_button.dart';
+import 'wired_chevron.dart';
 import 'wired_theme.dart';
 
 /// Default header shown above the month grid of a
@@ -305,11 +306,6 @@ class WiredDateRangePickerDialog extends HookWidget {
     final monthYear =
         '${_months[displayedMonth.month - 1]} ${displayedMonth.year}';
 
-    const navTextStyle = TextStyle(
-      fontWeight: FontWeight.bold,
-      fontSize: 22,
-    );
-
     Widget navButton(String glyph, bool enabled, VoidCallback onTap) {
       return GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -317,11 +313,13 @@ class WiredDateRangePickerDialog extends HookWidget {
         child: Semantics(
           button: enabled,
           label: glyph == '<<' ? 'Previous month' : 'Next month',
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(
-              glyph,
-              style: navTextStyle.copyWith(
+          excludeSemantics: true,
+          // A pen-drawn chevron in a full 48-pixel tap target.
+          child: SizedBox.square(
+            dimension: 48,
+            child: CustomPaint(
+              painter: WiredChevronPainter(
+                next: glyph != '<<',
                 color: enabled ? theme.textColor : theme.disabledTextColor,
               ),
             ),
