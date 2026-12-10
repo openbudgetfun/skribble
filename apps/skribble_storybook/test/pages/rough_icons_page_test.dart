@@ -11,10 +11,10 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Rough Icons'), 200);
+      await tester.scrollUntilVisible(find.text('Rough icons'), 200);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Rough Icons'));
+      await tester.tap(find.text('Rough icons'));
       await tester.pumpAndSettle();
     }
 
@@ -27,7 +27,7 @@ void main() {
     testWidgets('shows title and subtitle text', (tester) async {
       await navigateToRoughIcons(tester);
 
-      expect(find.text('Rough Icons'), findsOneWidget);
+      expect(find.text('Rough icons'), findsOneWidget);
       expect(
         find.text('Generated rough Material icon catalog'),
         findsOneWidget,
@@ -63,7 +63,7 @@ void main() {
           (widget) =>
               widget is Text &&
               widget.data != null &&
-              widget.data!.endsWith(' icons'),
+              RegExp(r'^\d+ icons$').hasMatch(widget.data!),
         ),
         findsOneWidget,
       );
@@ -102,7 +102,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('No icons match "zzzznope"'), findsOneWidget);
-      expect(find.byType(WiredIcon), findsNothing);
+      // Only the app bar's back arrow is left; the grid draws no icons.
+      expect(
+        find.descendant(
+          of: find.byType(GridView),
+          matching: find.byType(WiredIcon),
+        ),
+        findsNothing,
+      );
     });
 
     testWidgets('opens a preview popup when an icon is tapped', (tester) async {

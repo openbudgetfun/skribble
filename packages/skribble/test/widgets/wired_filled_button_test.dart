@@ -190,9 +190,14 @@ void main() {
         final iconColor = IconTheme.of(
           tester.element(findWired<WiredIcon>()),
         ).color!;
-        final effective = Color.alphaBlend(textColor, fill);
+        // A disabled button paints a pale trace of its wash.
+        final paper = WiredTheme.of(
+          tester.element(findWired<WiredFilledButton>()),
+        ).fillColor;
+        final surface = WiredPalette.mix(fill, paper, 0.3);
+        final effective = Color.alphaBlend(textColor, surface);
         final light = effective.computeLuminance();
-        final background = fill.computeLuminance();
+        final background = surface.computeLuminance();
         final contrast = light > background
             ? (light + .05) / (background + .05)
             : (background + .05) / (light + .05);

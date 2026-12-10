@@ -202,4 +202,43 @@ void main() {
   test('the sunny washes do not start with the marker', () {
     expect(WiredColorway.sunny.accents.first, isNot(WiredPalette.sunshine));
   });
+
+  group('nightTint', () {
+    const night = WiredPalette.night;
+
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      final hi = la > lb ? la : lb;
+      final lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    test('returns the night itself at amount 0', () {
+      final tint = WiredPalette.nightTint(WiredPalette.sky, night, amount: 0);
+      expect(tint.computeLuminance(), closeTo(night.computeLuminance(), 0.01));
+    });
+
+    test('keeps the wash hue, more saturated than a plain mix', () {
+      for (final wash in WiredColorway.sunny.accents) {
+        final plain = WiredPalette.mix(wash, night, 0.14);
+        final tint = WiredPalette.nightTint(wash, night);
+        final plainHsv = HSVColor.fromColor(plain);
+        final tintHsv = HSVColor.fromColor(tint);
+        expect(tintHsv.saturation, greaterThan(plainHsv.saturation));
+      }
+    });
+
+    test('stays dark enough for paper ink to read on it', () {
+      for (final wash in WiredColorway.sunny.accents) {
+        final tint = WiredPalette.nightTint(wash, night);
+        expect(contrast(tint, WiredPalette.paper), greaterThan(7));
+      }
+    });
+
+    test('keeps the night alpha', () {
+      final tint = WiredPalette.nightTint(WiredPalette.mint, night);
+      expect(tint.a, night.a);
+    });
+  });
 }

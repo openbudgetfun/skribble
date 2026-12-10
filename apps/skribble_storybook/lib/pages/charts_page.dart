@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
+import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// A complete chart workspace using deterministic illustrative market data.
 class ChartsPage extends HookWidget {
@@ -70,39 +72,40 @@ class ChartsPage extends HookWidget {
       return timer.cancel;
     }, [live.value, interval.value]);
 
-    final style = night.value
-        ? WiredChartStyle(
-            handDrawn: handDrawn.value,
-            background: const Color(0xFF20292C),
-            foreground: const Color(0xFFF7EFDB),
-            grid: const Color(0xFF3B494B),
-            rise: const Color(0xFF85C7A0),
-            fall: const Color(0xFFE39A87),
-            indicatorColors: const [
-              Color(0xFF9FBEEB),
-              Color(0xFFDEC18C),
-              Color(0xFFD1A9E8),
-            ],
-          )
-        : WiredChartStyle(handDrawn: handDrawn.value);
+    // The chart takes the page's own paper and inks, and "Night" draws it
+    // on night paper whatever the page is on.
+    final pageTheme = WiredTheme.of(context);
+    final chartTheme = night.value
+        ? WiredThemeData.cuddly(brightness: Brightness.dark)
+        : pageTheme;
+    final style = WiredChartStyle.fromTheme(
+      chartTheme,
+      handDrawn: handDrawn.value,
+    );
 
     return WiredScaffold(
       appBar: WiredAppBar(
-        leading: WiredButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Back'),
-        ),
+        leading: const StorybookBackButton(),
         title: const Text('Financial charts'),
       ),
       body: SingleChildScrollView(
         key: ChartDemoKeys.scroll,
-        padding: const EdgeInsets.all(16),
+        // The same gutter as the other storybook pages.
+        padding: EdgeInsets.all(
+          MediaQuery.sizeOf(context).width >= kShowcaseTwoColumnWidth ? 28 : 16,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Markets, in ink.',
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: WiredHighlight(
+                color: WiredTheme.of(context).accentAt(3),
+                child: const Text(
+                  'Markets, in ink.',
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+                ),
+              ),
             ),
             const SizedBox(height: 4),
             const Text('SOL / USDC · generated example data · UTC'),
@@ -130,10 +133,14 @@ class ChartsPage extends HookWidget {
               ],
             ),
             const SizedBox(height: 12),
-            ColoredBox(
+            // The chart sits on its own sheet of paper, inked round like
+            // every other skribble surface.
+            WiredCard(
               color: style.background,
+              height: null,
+              padding: EdgeInsets.zero,
               child: Padding(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(12),
                 child: SizedBox(
                   height: 380 + panes.value.length * 110,
                   child: WiredFinancialChart(
@@ -158,24 +165,12 @@ class ChartsPage extends HookWidget {
               ),
             ),
             const SizedBox(height: 12),
+            // Choices (interval, live data) are chips; actions are buttons,
+            // each on its own row so every row shares one height.
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                WiredButton(
-                  onPressed: () => controller.zoom(1.4),
-                  semanticLabel: 'Zoom chart in',
-                  child: const Text('Zoom in'),
-                ),
-                WiredButton(
-                  onPressed: () => controller.zoom(1 / 1.4),
-                  semanticLabel: 'Zoom chart out',
-                  child: const Text('Zoom out'),
-                ),
-                WiredButton(
-                  onPressed: controller.scrollToLatest,
-                  child: const Text('Latest'),
-                ),
                 for (final minutes in [1, 5, 15])
                   _ChartChoice(
                     label: '${minutes}m',
@@ -195,17 +190,38 @@ class ChartsPage extends HookWidget {
                       controller.scrollToLatest();
                     },
                   ),
+                _ChartChoice(
+                  label: 'Stream demo',
+                  selected: live.value,
+                  onPressed: () => live.value = !live.value,
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                WiredButton(
+                  onPressed: () => controller.zoom(1.4),
+                  semanticLabel: 'Zoom chart in',
+                  child: const Text('Zoom in'),
+                ),
+                WiredButton(
+                  onPressed: () => controller.zoom(1 / 1.4),
+                  semanticLabel: 'Zoom chart out',
+                  child: const Text('Zoom out'),
+                ),
+                WiredButton(
+                  onPressed: controller.scrollToLatest,
+                  child: const Text('Latest'),
+                ),
                 WiredButton(
                   onPressed: () {
                     count.value += 1;
                     refresh();
                   },
                   child: const Text('Add candle'),
-                ),
-                _ChartChoice(
-                  label: 'Stream demo',
-                  selected: live.value,
-                  onPressed: () => live.value = !live.value,
                 ),
               ],
             ),
@@ -436,13 +452,11 @@ class _ChartChoice extends HookWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) => WiredChoiceChip(
+    key: ChartDemoKeys.choice(label),
     selected: selected,
-    child: WiredButton(
-      key: ChartDemoKeys.choice(label),
-      onPressed: onPressed,
-      child: Text(selected ? '✓ $label' : label),
-    ),
+    onSelected: (_) => onPressed(),
+    label: Text(label),
   );
 }
 

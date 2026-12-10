@@ -113,7 +113,8 @@ class WiredRangeSlider extends HookWidget {
           ),
           SliderTheme(
             data: SliderThemeData(
-              rangeTrackShape: RoundedRectRangeSliderTrackShape(),
+              trackHeight: 18,
+              rangeTrackShape: _WiredRangeTrackShape(theme),
               activeTrackColor: Colors.transparent,
               inactiveTrackColor: Colors.transparent,
               thumbColor: Colors.transparent,
@@ -139,6 +140,70 @@ class WiredRangeSlider extends HookWidget {
         ],
       ),
     );
+  }
+}
+
+/// Washes the chosen part of the track in the theme's `activeColor`, like
+/// `WiredSlider`, between the two thumbs.
+class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
+  _WiredRangeTrackShape(this.theme);
+
+  final WiredThemeData theme;
+
+  RoughDrawing? _drawing;
+  Size? _drawingSize;
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset offset, {
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required Animation<double> enableAnimation,
+    required Offset startThumbCenter,
+    required Offset endThumbCenter,
+    bool isEnabled = false,
+    bool isDiscrete = false,
+    required TextDirection textDirection,
+    double additionalActiveTrackHeight = 2,
+  }) {
+    final track = getPreferredRect(
+      parentBox: parentBox,
+      offset: offset,
+      sliderTheme: sliderTheme,
+      isEnabled: isEnabled,
+      isDiscrete: isDiscrete,
+    );
+    final left = startThumbCenter.dx < endThumbCenter.dx
+        ? startThumbCenter.dx
+        : endThumbCenter.dx;
+    final right = startThumbCenter.dx < endThumbCenter.dx
+        ? endThumbCenter.dx
+        : startThumbCenter.dx;
+    // The preferred rect can come back zero tall (Material's newer track
+    // geometry), so the wash takes the theme's track height itself.
+    final height = sliderTheme.trackHeight ?? 18;
+    final size = Size((right - left).roundToDouble(), height);
+    if (size.width < 1) return;
+    if (_drawing == null || _drawingSize != size) {
+      _drawingSize = size;
+      _drawing =
+          WiredRoundedRectangleBase(
+            strokeWidth: theme.strokeWidth,
+            borderRadius: BorderRadius.circular(size.height / 2),
+            fillColor: theme.activeColor,
+            borderColor: theme.activeColor,
+          ).prepare(
+            size,
+            theme.drawConfig,
+            SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
+          );
+    }
+    final canvas = context.canvas;
+    canvas.save();
+    canvas.translate(left, track.center.dy - height / 2);
+    _drawing!.paint(canvas);
+    canvas.restore();
   }
 }
 

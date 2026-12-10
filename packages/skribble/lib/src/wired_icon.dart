@@ -64,6 +64,7 @@ typedef _IconPainterKey = (
   bool flip,
   Color color,
   WiredIconFillStyle fillStyle,
+  Color? markerColor,
   double weight,
   DrawConfig drawConfig,
   double hachureGap,
@@ -88,6 +89,7 @@ WiredSvgIconPainter _iconPainter(_IconPainterKey key) {
     flip,
     color,
     fillStyle,
+    markerColor,
     weight,
     drawConfig,
     hachureGap,
@@ -97,6 +99,7 @@ WiredSvgIconPainter _iconPainter(_IconPainterKey key) {
     primitives: prepareIconPrimitives(data, size, flip: flip),
     color: color,
     fillStyle: fillStyle,
+    markerColor: markerColor,
     weight: weight,
     drawConfig: drawConfig,
     hachureGap: hachureGap,
@@ -133,6 +136,7 @@ class WiredSvgIcon extends HookWidget {
     this.weight,
     this.semanticLabel,
     this.fillStyle = WiredIconFillStyle.marker,
+    this.markerColor,
     this.drawConfig,
     this.flipHorizontally = false,
     this.hachureGap = 2.25,
@@ -159,6 +163,14 @@ class WiredSvgIcon extends HookWidget {
 
   /// How ambient silhouettes are filled. Stroke artwork ignores it.
   final WiredIconFillStyle fillStyle;
+
+  /// The colour [WiredIconFillStyle.marker] colours the silhouette in with,
+  /// such as the theme's `markerColor` or `theme.accentAt(i)`. The outline
+  /// stays in the icon's ink.
+  ///
+  /// Null colours in with a translucent stroke of the icon's own ink. Other
+  /// fill styles ignore it.
+  final Color? markerColor;
 
   /// Overrides theme-driven wavering and pen. Zero roughness paints the
   /// source geometry with only the pen's taper.
@@ -200,6 +212,7 @@ class WiredSvgIcon extends HookWidget {
         flipHorizontally,
         effectiveColor,
         fillStyle,
+        markerColor,
         effectiveWeight,
         effectiveDrawConfig,
         hachureGap,
@@ -276,6 +289,7 @@ class WiredIcon extends StatelessWidget {
     this.weight,
     this.semanticLabel,
     this.fillStyle = WiredIconFillStyle.marker,
+    this.markerColor,
     this.drawConfig,
     this.hachureGap = 2.25,
     this.hachureAngle = 320,
@@ -299,6 +313,14 @@ class WiredIcon extends StatelessWidget {
 
   /// How ambient silhouettes are filled. Stroke artwork ignores it.
   final WiredIconFillStyle fillStyle;
+
+  /// The colour [WiredIconFillStyle.marker] colours the silhouette in with,
+  /// such as the theme's `markerColor` or `theme.accentAt(i)`. The outline
+  /// stays in the icon's ink.
+  ///
+  /// Null colours in with a translucent stroke of the icon's own ink. Other
+  /// fill styles ignore it.
+  final Color? markerColor;
 
   /// Overrides theme-driven wavering and pen.
   final DrawConfig? drawConfig;
@@ -337,6 +359,7 @@ class WiredIcon extends StatelessWidget {
       weight: weight,
       semanticLabel: semanticLabel,
       fillStyle: fillStyle,
+      markerColor: markerColor,
       drawConfig: drawConfig,
       flipHorizontally:
           icon.matchTextDirection &&

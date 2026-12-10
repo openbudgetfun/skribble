@@ -208,7 +208,7 @@ void main() {
       );
       expect(
         single(calm, '.skribble-ink-outline').attributes['d'],
-        startsWith('M3 3'),
+        startsWith('M15 3'),
       );
     });
   });

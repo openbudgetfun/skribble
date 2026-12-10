@@ -114,7 +114,7 @@ void main() {
 
     test('pads boxes with a rule any page style overrides', () {
       expect(ruleFor(skribbleCss, ':where(.skribble-box)'), {
-        'padding': '0.75rem 1.25rem',
+        'padding': '0.8rem 1.25rem',
       });
     });
 

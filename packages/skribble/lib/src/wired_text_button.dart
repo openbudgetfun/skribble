@@ -27,40 +27,46 @@ class WiredTextButton extends WiredButtonBase {
         enabled: onPressed != null,
         labelChild: child,
         control: (label) => buildWiredElement(
-          child: IntrinsicWidth(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextButton(
-                  statesController: states,
-                  style: TextButton.styleFrom(
-                    foregroundColor: theme.textColor,
-                    disabledForegroundColor: theme.disabledTextColor,
-                    // The same room around the label on every platform and
-                    // at every text scale, so the underline never touches
-                    // it. (Material shrinks its own padding to nothing at
-                    // large text scales and on desktop densities.)
-                    padding: kWiredInkPadding,
-                    visualDensity: VisualDensity.standard,
-                  ),
-                  onPressed: onPressed,
-                  child: label,
-                ),
-                SizedBox(
-                  height: theme.inkExtent,
-                  child: WiredCanvas(
-                    painter: WiredLineBase(
-                      strokeWidth: theme.strokeWidth,
-                      x1: 0,
-                      y1: 0,
-                      x2: double.infinity,
-                      y2: 0,
-                      borderColor: theme.borderColor,
+          child: TextButton(
+            statesController: states,
+            style: TextButton.styleFrom(
+              foregroundColor: theme.textColor,
+              disabledForegroundColor: theme.disabledTextColor,
+              // The same room around the label on every platform and at
+              // every text scale. (Material shrinks its own padding to
+              // nothing at large text scales and on desktop densities.)
+              padding: kWiredInkPadding,
+              visualDensity: VisualDensity.standard,
+            ),
+            onPressed: onPressed,
+            // The underline sits a fixed gap under the label, inside the
+            // tap target, so it stays close to the words at every text
+            // scale without touching them.
+            child: IntrinsicWidth(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  label,
+                  const SizedBox(height: 5),
+                  SizedBox(
+                    height: theme.inkExtent,
+                    child: IgnorePointer(
+                      child: WiredCanvas(
+                        painter: WiredLineBase(
+                          strokeWidth: theme.strokeWidth,
+                          x1: 0,
+                          y1: 0,
+                          x2: double.infinity,
+                          y2: 0,
+                          borderColor: theme.borderColor,
+                        ),
+                        fillerType: RoughFilter.noFiller,
+                      ),
                     ),
-                    fillerType: RoughFilter.noFiller,
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -64,7 +64,7 @@ void main() {
       expect(progress.value, isNull);
     });
 
-    testWidgets('strokeWidth defaults to 3', (tester) async {
+    testWidgets('strokeWidth defaults to 6', (tester) async {
       await tester.pumpWidget(
         MaterialApp(home: Scaffold(body: WiredCircularProgress(value: 0.5))),
       );
@@ -72,7 +72,7 @@ void main() {
       final progress = tester.widget<WiredCircularProgress>(
         find.byType(WiredCircularProgress),
       );
-      expect(progress.strokeWidth, 3.0);
+      expect(progress.strokeWidth, 6.0);
     });
 
     testWidgets('accepts custom strokeWidth', (tester) async {

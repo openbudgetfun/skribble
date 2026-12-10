@@ -89,7 +89,7 @@ class WiredChip extends HookWidget {
                         child: WiredFitText.wrap(
                           style: TextStyle(
                             color: theme.textColor,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                           // A semantic label replaces the label's own text, not joins it.
                           child: semanticLabel == null

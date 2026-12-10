@@ -62,14 +62,29 @@ class WiredCalendarDatePicker extends HookWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(12),
-            child: CalendarDatePicker(
-              initialDate: initialDate,
-              firstDate: firstDate,
-              lastDate: lastDate,
-              onDateChanged: onDateChanged,
-              onDisplayedMonthChanged: onDisplayedMonthChanged,
-              initialCalendarMode: initialCalendarMode,
-              selectableDayPredicate: selectableDayPredicate,
+            // The selected day and year are marked with the highlighter,
+            // as every selection in skribble is.
+            child: Theme(
+              data: Theme.of(context).copyWith(
+                datePickerTheme: DatePickerThemeData(
+                  dayBackgroundColor: _marked(theme.markerColor),
+                  dayForegroundColor: _markedInk(theme),
+                  yearBackgroundColor: _marked(theme.markerColor),
+                  yearForegroundColor: _markedInk(theme),
+                  todayBackgroundColor: _marked(theme.markerColor),
+                  todayForegroundColor: _markedInk(theme),
+                  todayBorder: BorderSide(color: theme.borderColor),
+                ),
+              ),
+              child: CalendarDatePicker(
+                initialDate: initialDate,
+                firstDate: firstDate,
+                lastDate: lastDate,
+                onDateChanged: onDateChanged,
+                onDisplayedMonthChanged: onDisplayedMonthChanged,
+                initialCalendarMode: initialCalendarMode,
+                selectableDayPredicate: selectableDayPredicate,
+              ),
             ),
           ),
         ],
@@ -77,3 +92,18 @@ class WiredCalendarDatePicker extends HookWidget {
     );
   }
 }
+
+/// [marker] behind selected days and years, nothing behind the rest.
+WidgetStateProperty<Color?> _marked(Color marker) =>
+    WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected) ? marker : null,
+    );
+
+/// The ink on the marker for selected days and years, the theme's ink for
+/// the rest, and the faded ink for days that cannot be picked.
+WidgetStateProperty<Color?> _markedInk(WiredThemeData theme) =>
+    WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) return theme.onMarkerColor;
+      if (states.contains(WidgetState.disabled)) return theme.disabledTextColor;
+      return theme.textColor;
+    });

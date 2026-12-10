@@ -418,6 +418,8 @@ HookBuilder(
 )
 ```
 
+The chosen range between the two thumbs is washed in the theme's `activeColor`, as `WiredSlider` washes its value, on an 18-pixel hand-drawn track.
+
 ---
 
 ## WiredToggle

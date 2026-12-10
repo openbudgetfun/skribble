@@ -36,7 +36,7 @@ class WiredBox extends StatelessComponent {
   });
 
   /// The nominal canvas a box is drawn on before it stretches.
-  static const InkCanvas boxCanvas = InkCanvas(240, 120);
+  static const InkCanvas boxCanvas = InkCanvas(240, 120, radius: 12);
 
   /// The content drawn over the ink.
   final Component child;
@@ -75,7 +75,7 @@ class WiredBox extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return _inkBox(
-      shape: InkShape.rectangle,
+      shape: InkShape.roundedRectangle,
       canvas: boxCanvas,
       baseClass: 'skribble-box',
       seed: seed,
@@ -106,7 +106,12 @@ class WiredCard extends StatelessComponent {
   });
 
   /// The nominal canvas a card is drawn on before it stretches.
-  static const InkCanvas cardCanvas = InkCanvas(320, 200, gap: 10);
+  static const InkCanvas cardCanvas = InkCanvas(
+    320,
+    200,
+    gap: 10,
+    radius: 14,
+  );
 
   /// The card's content.
   final Component child;
@@ -126,7 +131,7 @@ class WiredCard extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return _inkBox(
-      shape: InkShape.rectangle,
+      shape: InkShape.roundedRectangle,
       canvas: cardCanvas,
       baseClass: 'skribble-box skribble-card',
       seed: seed,

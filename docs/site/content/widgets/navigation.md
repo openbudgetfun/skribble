@@ -82,6 +82,7 @@ HookBuilder(
 
 ### Notes
 
+- Icons sit in a row of one fixed height, so every label shares a baseline whether or not its item is selected or has a badge.
 - At least 60px tall plus the top border line, and taller when large text needs it.
 - Pads itself above the home indicator and other bottom insets of notched phones.
 - Selected items show a 32px `WiredCircleBase` behind the icon.
@@ -549,6 +550,8 @@ HookBuilder(
   },
 )
 ```
+
+The selected tab's icon sits on a marker pill (`indicatorColor`, the theme's `markerColor` by default) in its contrasting ink, the same selection mark as the other navigation controls, and its label is set in bold. `activeColor` and `inactiveColor` default to the theme's ink and `disabledTextColor`, and the bar sits on `paperBackgroundColor`. Its least `height` is 70 pixels, room for the pill (8 pixels of paper above and below the icon) and a label, and it still grows with larger text.
 
 ---
 

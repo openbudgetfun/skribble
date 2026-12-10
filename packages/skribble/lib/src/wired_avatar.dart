@@ -3,7 +3,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
 import 'wired_theme.dart';
@@ -18,10 +17,13 @@ class WiredAvatar extends HookWidget {
   /// A foreground image to display on top.
   final ImageProvider? foregroundImage;
 
-  /// Background color when no image is provided.
+  /// The solid wash behind initials or an icon when no image is provided.
+  /// Defaults to the theme's `markerColor`; colour-code a list of people
+  /// with `theme.accentAt(index)`.
   final Color? backgroundColor;
 
-  /// Foreground color for text/icon.
+  /// Colour for the initials or icon. Defaults to whichever of the theme's
+  /// ink and paper reads better on [backgroundColor].
   final Color? foregroundColor;
 
   /// The radius of the avatar. Defaults to 20.
@@ -59,9 +61,9 @@ class WiredAvatar extends HookWidget {
     final resolvedMaxRadius = maxRadius ?? double.infinity;
     final effectiveRadius = radius.clamp(resolvedMinRadius, resolvedMaxRadius);
     final size = effectiveRadius * 2;
-    final bgColor =
-        backgroundColor ?? theme.borderColor.withValues(alpha: 0.15);
-    final fgColor = foregroundColor ?? theme.textColor;
+    // A solid wash, never pencil strokes, so no line crosses the initials.
+    final bgColor = backgroundColor ?? theme.markerColor;
+    final fgColor = foregroundColor ?? theme.onColor(bgColor);
 
     return buildWiredElement(
       child: SizedBox(
@@ -80,8 +82,7 @@ class WiredAvatar extends HookWidget {
                 ),
                 fillerType: backgroundImage != null
                     ? RoughFilter.noFiller
-                    : RoughFilter.hachureFiller,
-                fillerConfig: FillerConfig.build(hachureGap: 2.5),
+                    : RoughFilter.solidFiller,
               ),
             ),
             // Background image

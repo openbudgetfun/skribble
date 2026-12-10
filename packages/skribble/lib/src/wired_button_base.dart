@@ -91,12 +91,14 @@ abstract class WiredButtonBase extends HookWidget {
   /// Both builders run inside the ink response so their decorations can read
   /// the control's draw progress and pen pressure from the nearest ancestors.
   /// [backgroundBuilder] paints behind the decorated surface; elevated
-  /// buttons use it for the offset shadow.
+  /// buttons use it for the offset shadow. A [labelWeight] sets the
+  /// label's font weight, for labels drawn on a saturated wash.
   Widget buildWiredButton({
     required RoughBoxDecoration Function(BuildContext context)
     decorationBuilder,
     required ButtonStyle textStyle,
     Widget Function(BuildContext context)? backgroundBuilder,
+    FontWeight? labelWeight,
   }) {
     return WiredInkResponse(
       interaction: inkInteraction,
@@ -117,7 +119,12 @@ abstract class WiredButtonBase extends HookWidget {
                 statesController: states,
                 style: textStyle.merge(_layout),
                 onPressed: onPressed,
-                child: label,
+                child: labelWeight == null
+                    ? label
+                    : DefaultTextStyle.merge(
+                        style: TextStyle(fontWeight: labelWeight),
+                        child: label,
+                      ),
               ),
             );
 

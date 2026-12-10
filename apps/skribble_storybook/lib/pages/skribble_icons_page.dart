@@ -47,7 +47,7 @@ class SkribbleIconsPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Skribble Icons'),
+        title: const Text('skribble icons'),
       ),
       // Icons below read their weight from IconTheme, as Flutter's do.
       body: IconTheme.merge(

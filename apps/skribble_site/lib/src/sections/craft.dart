@@ -58,10 +58,11 @@ class Lettering extends StatelessComponent {
                         marks: [
                           Mark(
                             roughBox(
+                              // A solid marker wash: strokes would cross the
+                              // font's name.
                               Pen.playful.generator(
                                 300 + index,
-                                fill: RoughFillStyle.hachure,
-                                gap: 6,
+                                fill: RoughFillStyle.solid,
                               ),
                               120,
                               44,
@@ -249,7 +250,7 @@ class CodeSample extends StatelessComponent {
       ('p', ': '),
       ('t', 'Center'),
       ('p', '(child: '),
-      ('t', 'WiredButton'),
+      ('t', 'WiredFilledButton'),
       ('p', '('),
     ],
     [('a', '          onPressed'), ('p', ': () {},')],
@@ -272,6 +273,7 @@ class CodeSample extends StatelessComponent {
   Component build(BuildContext context) {
     return pageSection(
       id: 'code',
+      classes: 'section--band section--band-sky',
       eyebrow: 'Start in minutes',
       title: [t('A whole app in a handful of lines')],
       children: [

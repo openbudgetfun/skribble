@@ -141,6 +141,7 @@ class FillGallery extends StatelessComponent {
   Component build(BuildContext context) {
     return pageSection(
       id: 'ink',
+      classes: 'section--band section--band-lilac',
       eyebrow: 'The rough engine',
       title: [
         t('Every line is '),
@@ -163,7 +164,11 @@ class FillGallery extends StatelessComponent {
                     _art(index, 0),
                   ], 'fill-art'),
                   el('figcaption', [
-                    el('code', [t('RoughFillStyle.$name')]),
+                    // A narrow screen shows only the value, `.hachure`.
+                    el('code', [
+                      el('span', [t('RoughFillStyle')], 'fill-enum'),
+                      t('.$name'),
+                    ]),
                     el('span', [
                       for (final (seedIndex, seed) in _seeds.indexed)
                         el('span', [
@@ -289,14 +294,25 @@ class PenComparison extends StatelessComponent {
                       width: 26,
                       height: 26,
                       marks: [
-                        Mark(roughBox(pen.generator(160 + index), 26, 26)),
+                        // Checked: the box fills with the active colour and
+                        // an ink tick, as skribble's checkboxes draw it.
+                        Mark(
+                          roughBox(
+                            pen.generator(
+                              160 + index,
+                              fill: RoughFillStyle.solid,
+                            ),
+                            26,
+                            26,
+                          ),
+                          fill: Tone.sky,
+                        ),
                         Mark(
                           roughCurve(pen.generator(170 + index), [
                             (5, 14),
                             (11, 21),
                             (23, 4),
                           ]),
-                          stroke: Tone.coral,
                           width: 3,
                         ),
                       ],
@@ -443,11 +459,8 @@ class Playground extends StatelessComponent {
                   marks: [
                     Mark(
                       roughBox(
-                        Pen.playful.generator(
-                          270,
-                          fill: RoughFillStyle.hachure,
-                          gap: 6,
-                        ),
+                        // A solid sky fill, as WiredProgress draws it.
+                        Pen.playful.generator(270, fill: RoughFillStyle.solid),
                         260,
                         26,
                       ),
@@ -530,7 +543,6 @@ class _Tabs extends StatelessComponent {
                       (40, 5),
                       (77, 7),
                     ]),
-                    stroke: Tone.coral,
                     width: 3,
                   ),
                 ],

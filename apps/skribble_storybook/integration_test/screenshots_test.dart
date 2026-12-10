@@ -459,7 +459,7 @@ void main() {
     testWidgets('capture data display page and widgets', (tester) async {
       await capturePageAndWidgets(
         tester,
-        category: 'Data Display',
+        category: 'Data display',
         pageShot: 'data-display/data-display',
         widgetShots: const [
           WidgetShot(
@@ -509,7 +509,7 @@ void main() {
 
       await pumpStorybook(tester);
 
-      await openCategory(tester, 'Rough Icons');
+      await openCategory(tester, 'Rough icons');
       await takeScreenshot(tester, 'rough-icons/rough-icons');
     });
   });

@@ -3,7 +3,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
+import 'wired_theme_scope.dart';
 
 /// A hand-drawn banner corresponding to Flutter's [MaterialBanner].
 ///
@@ -19,7 +21,8 @@ class WiredMaterialBanner extends HookWidget {
   /// Action buttons at the end of the banner.
   final List<Widget> actions;
 
-  /// Background color of the banner.
+  /// The banner's wash. Defaults to a soft tint of the theme's
+  /// `markerColor`; its content is inked to read on it.
   final Color? backgroundColor;
 
   /// Content text style.
@@ -60,45 +63,40 @@ class WiredMaterialBanner extends HookWidget {
       return null;
     }, const []);
 
-    final bgColor = backgroundColor ?? theme.fillColor;
+    // A soft highlighter tint, so the banner reads as a note pinned to the
+    // page rather than more paper. On night paper it takes a night tint of
+    // the marker, and the full marker glows in its outline.
+    final night = theme.fillColor.computeLuminance() < 0.2;
+    final bgColor =
+        backgroundColor ??
+        (night
+            ? WiredPalette.nightTint(theme.markerColor, theme.fillColor)
+            : WiredPalette.mix(theme.markerColor, theme.fillColor, 0.3));
+    final outline = night && backgroundColor == null
+        ? theme.markerColor
+        : theme.borderColor;
 
     return buildWiredElement(
       child: Stack(
         children: [
-          // Sketchy border
           Positioned.fill(
             child: WiredCanvas(
-              painter: WiredRectangleBase(
+              painter: WiredRoundedRectangleBase(
                 strokeWidth: theme.strokeWidth,
+                borderRadius: BorderRadius.circular(12),
                 fillColor: bgColor,
-                borderColor: theme.borderColor,
+                borderColor: outline,
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
-          Container(
-            color: bgColor.withValues(alpha: 0.95),
+          Padding(
             padding:
                 padding ??
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: _buildLayout(theme),
-          ),
-          // Bottom border line
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: theme.inkExtent,
-            child: WiredCanvas(
-              painter: WiredLineBase(
-                strokeWidth: theme.strokeWidth,
-                x1: 0,
-                y1: 1,
-                x2: double.maxFinite,
-                y2: 1,
-                borderColor: theme.borderColor,
-              ),
-              fillerType: RoughFilter.noFiller,
+            child: WiredThemeScope(
+              data: theme.inkOn(bgColor),
+              child: _buildLayout(theme.inkOn(bgColor)),
             ),
           ),
         ],

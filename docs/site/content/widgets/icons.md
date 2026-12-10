@@ -96,6 +96,7 @@ Filled shapes have no pen stroke to carry the hand, so their edges waver more th
 
 ### Notes
 
+- With `fillStyle: WiredIconFillStyle.marker`, pass `markerColor` to colour the silhouette in with a wash such as the theme's `markerColor` or `theme.accentAt(i)`; the outline stays in the icon's ink. Without it the marker strokes use the icon's own ink at 72% opacity. `WiredSvgIcon` takes the same `markerColor`.
 - RTL text direction is handled automatically: icons with `matchTextDirection` are flipped horizontally, including built-in glyph fallbacks.
 - The `drawConfig` parameter overrides the theme's wavering and pen. `DrawConfig.build(roughness: 0)` keeps the source geometry and still inks it with the pen.
 - The pen ends every stroke its own way, so authored square and butt caps are drawn round. Dash patterns are preserved.

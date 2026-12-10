@@ -7,7 +7,7 @@ import 'package:skribble_example/widgets/sketch_notes_about.dart';
 /// The drawer menu for the Sketch Notes app.
 ///
 /// Shows a hand-drawn header with the app title and avatar, followed by
-/// navigation items for "All Notes", "Settings", and "About".
+/// navigation items for "All notes", "Settings", and "About".
 class DrawerMenu extends HookWidget {
   /// Creates the navigation drawer.
   const DrawerMenu({super.key});
@@ -47,7 +47,7 @@ class DrawerMenu extends HookWidget {
           ),
           WiredListTile(
             leading: const WiredIcon(icon: Icons.notes, size: 22),
-            title: const Text('All Notes'),
+            title: const Text('All notes'),
             // The drawer opens over the notes list, so closing it is enough.
             // Replacing the route would build a fresh list and lose the notes.
             onTap: () => Navigator.pop(context),

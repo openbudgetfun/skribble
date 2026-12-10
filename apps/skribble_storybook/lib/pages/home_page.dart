@@ -161,67 +161,80 @@ class _Playground extends HookWidget {
     );
 
     // A soft tint carries colour across the whole card while the controls
-    // inside show the theme's marker, accent, and active colours.
-    return WiredCard(
+    // inside show the theme's marker, accent, and active colours. On night
+    // paper the tint would go plum, so the card stays indigo and the wash
+    // glows in its outline.
+    final theme = WiredTheme.of(context);
+    final night = theme.fillColor.computeLuminance() < 0.2;
+    final card = WiredCard(
       height: null,
-      color: WiredTheme.of(context).tintAt(0),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('Have a go', style: _sectionTitle),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 24,
-              runSpacing: 16,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                WiredFilledButton(
-                  onPressed: () => shipped.value++,
-                  inkInteraction: WiredInkInteraction.redraw,
-                  child: const WiredEmojiText('Ship it 🚀'),
-                ),
-                labelled(
-                  WiredSwitch(
-                    value: notify.value,
-                    onChanged: (value) => notify.value = value,
-                    semanticLabel: 'Notifications',
+      color: theme.tintAt(0, amount: night ? 0.1 : 0.3),
+      child: WiredTheme(
+        data: theme,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Have a go', style: _sectionTitle),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 24,
+                runSpacing: 16,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  WiredFilledButton(
+                    onPressed: () => shipped.value++,
+                    inkInteraction: WiredInkInteraction.redraw,
+                    child: const WiredEmojiText('Ship it 🚀'),
                   ),
-                  'Notifications',
-                ),
-                labelled(
-                  WiredCheckbox(
-                    value: remember.value,
-                    onChanged: (value) => remember.value = value ?? false,
-                    semanticLabel: 'Remember me',
+                  labelled(
+                    WiredSwitch(
+                      value: notify.value,
+                      onChanged: (value) => notify.value = value,
+                      semanticLabel: 'Notifications',
+                    ),
+                    'Notifications',
                   ),
-                  'Remember me',
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            WiredEmojiText(
-              shipped.value == 0
-                  ? 'Nothing shipped yet 🌱'
-                  : 'Shipped ${shipped.value} '
-                        '${shipped.value == 1 ? 'time' : 'times'} 🎉',
-            ),
-            const SizedBox(height: 20),
-            WiredSlider(
-              value: amount.value,
-              semanticLabel: 'Progress',
-              onChanged: (value) {
-                amount.value = value;
-                return true;
-              },
-            ),
-            const SizedBox(height: 12),
-            WiredProgress(value: amount.value, semanticLabel: 'Progress'),
-          ],
+                  labelled(
+                    WiredCheckbox(
+                      value: remember.value,
+                      onChanged: (value) => remember.value = value ?? false,
+                      semanticLabel: 'Remember me',
+                    ),
+                    'Remember me',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              WiredEmojiText(
+                shipped.value == 0
+                    ? 'Nothing shipped yet 🌱'
+                    : 'Shipped ${shipped.value} '
+                          '${shipped.value == 1 ? 'time' : 'times'} 🎉',
+              ),
+              const SizedBox(height: 20),
+              WiredSlider(
+                value: amount.value,
+                semanticLabel: 'Progress',
+                onChanged: (value) {
+                  amount.value = value;
+                  return true;
+                },
+              ),
+              const SizedBox(height: 12),
+              WiredProgress(value: amount.value, semanticLabel: 'Progress'),
+            ],
+          ),
         ),
       ),
     );
+    return night
+        ? WiredTheme(
+            data: theme.copyWith(borderColor: theme.accentAt(0)),
+            child: card,
+          )
+        : card;
   }
 }
 
@@ -392,7 +405,7 @@ const _categories = [
     emoji: '🫧',
   ),
   _Category(
-    title: 'Data Display',
+    title: 'Data display',
     description: 'Calendars, date and time pickers, steppers, and tables.',
     route: '/data-display',
     emoji: '📅',
@@ -416,13 +429,13 @@ const _categories = [
     emoji: '😀',
   ),
   _Category(
-    title: 'Skribble Icons',
+    title: 'skribble icons',
     description: 'Glyphs, Material, Lucide, Simple Icons, and more, inked.',
     route: '/skribble-icons',
     emoji: '⭐',
   ),
   _Category(
-    title: 'Rough Icons',
+    title: 'Rough icons',
     description: 'Every generated Material icon in one gallery.',
     route: '/rough-icons',
     emoji: '✏️',
@@ -446,7 +459,7 @@ const _categories = [
     emoji: '🖍️',
   ),
   _Category(
-    title: 'Font Specimen',
+    title: 'Font specimen',
     description: 'Every glyph of the bundled hand-drawn typeface.',
     route: '/font-specimen',
     emoji: '🔤',

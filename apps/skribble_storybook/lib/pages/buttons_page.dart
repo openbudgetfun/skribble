@@ -12,6 +12,7 @@ class ButtonsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     final segmentSelected = useState<Set<String>>({'day'});
     final toggleSelected = useState([true, false, false]);
     final bookmarked = useState(false);
@@ -22,10 +23,58 @@ class ButtonsPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Buttons'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
+            title: 'WiredFilledButton',
+            children: [
+              ComponentShowcase(
+                title: 'The one loud action',
+                description:
+                    'Filled with the accent wash. Give each screen one.',
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    WiredFilledButton(
+                      onPressed: () {},
+                      inkInteraction: WiredInkInteraction.redraw,
+                      child: const Text('Ship it'),
+                    ),
+                    WiredOutlinedButton(
+                      onPressed: () {},
+                      child: const Text('Save draft'),
+                    ),
+                    const WiredFilledButton(child: Text('Disabled')),
+                  ],
+                ),
+              ),
+              ComponentShowcase(
+                title: 'Colour-coded',
+                description: 'Pass a wash from the theme for another colour.',
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final (wash, label) in const [
+                      (1, 'Sky'),
+                      (3, 'Mint'),
+                      (4, 'Grape'),
+                    ])
+                      WiredFilledButton(
+                        onPressed: () {},
+                        seed: wash,
+                        fillColor: WiredTheme.of(context).accentAt(wash),
+                        child: Text(label),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          ShowcaseSection(
+            index: 1,
             title: 'WiredButton',
             children: [
               ComponentShowcase(
@@ -39,11 +88,12 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredElevatedButton',
             children: [
               ComponentShowcase(
                 title: 'Elevated',
-                description: 'Filled with hachure and offset shadow.',
+                description: 'A paper face over a pencilled offset shadow.',
                 child: WiredElevatedButton(
                   onPressed: () {},
                   child: const Text('Elevated'),
@@ -51,11 +101,13 @@ class ButtonsPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Disabled',
+                description: 'Lies flat, with a faded outline and label.',
                 child: const WiredElevatedButton(child: Text('Disabled')),
               ),
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredOutlinedButton',
             children: [
               ComponentShowcase(
@@ -69,6 +121,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredTextButton',
             children: [
               ComponentShowcase(
@@ -82,6 +135,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredIcon',
             children: [
               for (final (fill, label) in [
@@ -100,24 +154,28 @@ class ButtonsPage extends HookWidget {
                         icon: Icons.search,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(0),
                         semanticLabel: 'Search',
                       ),
                       WiredIcon(
                         icon: Icons.favorite,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(1),
                         semanticLabel: 'Favourite',
                       ),
                       WiredIcon(
                         icon: Icons.share,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(2),
                         semanticLabel: 'Share',
                       ),
                       WiredIcon(
                         icon: Icons.delete,
                         size: 28,
                         fillStyle: fill,
+                        markerColor: theme.accentAt(3),
                         semanticLabel: 'Delete',
                       ),
                     ],
@@ -142,11 +200,13 @@ class ButtonsPage extends HookWidget {
                           spacing: 24,
                           runSpacing: 16,
                           children: [
-                            for (final brand in WiredBrandIcon.values)
+                            for (final (i, brand)
+                                in WiredBrandIcon.values.indexed)
                               WiredSvgIcon(
                                 data: brand.data,
                                 size: 40,
                                 fillStyle: fill,
+                                markerColor: theme.accentAt(i),
                                 semanticLabel: brand.name,
                               ),
                           ],
@@ -158,6 +218,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredIconButton',
             children: [
               ComponentShowcase(
@@ -224,6 +285,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredFloatingActionButton',
             children: [
               ComponentShowcase(
@@ -275,27 +337,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            title: 'WiredFilledButton',
-            children: [
-              ComponentShowcase(
-                title: 'Filled',
-                description: 'Solid hachure-filled button.',
-                child: WiredFilledButton(
-                  onPressed: () {},
-                  child: const Text('Filled Button'),
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Custom Color',
-                child: WiredFilledButton(
-                  onPressed: () {},
-                  fillColor: Colors.indigo,
-                  child: const Text('Indigo Fill'),
-                ),
-              ),
-            ],
-          ),
-          ShowcaseSection(
+            index: 8,
             title: 'WiredToggleButtons',
             children: [
               ComponentShowcase(
@@ -318,6 +360,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredCupertinoButton',
             children: [
               ComponentShowcase(
@@ -345,6 +388,7 @@ class ButtonsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredSegmentedButton',
             children: [
               ComponentShowcase(

@@ -10,10 +10,10 @@ import 'package:skribble_example/pages/edit_page.dart';
 import 'package:skribble_example/widgets/drawer_menu.dart';
 import 'package:skribble_example/widgets/note_card.dart';
 
-/// Wraps [child] in a [WiredMaterialApp] on day parchment.
+/// Wraps [child] in a [WiredMaterialApp] on day paper.
 Widget _wrapInApp(Widget child) {
   return WiredMaterialApp(
-    wiredTheme: dayParchment(roughness: 1.2),
+    wiredTheme: dayPaper(roughness: 1.2),
     home: child,
   );
 }
@@ -23,7 +23,7 @@ Note _sampleNote({
   String id = 'test-1',
   String title = 'Test Title',
   String content = 'Test content for the note.',
-  Color color = const Color(0xFFF5ECD7),
+  int wash = 0,
   DateTime? updatedAt,
 }) {
   final now = DateTime.now();
@@ -31,7 +31,7 @@ Note _sampleNote({
     id: id,
     title: title,
     content: content,
-    color: color,
+    wash: wash,
     createdAt: now,
     updatedAt: updatedAt ?? now,
   );
@@ -54,7 +54,9 @@ Future<void> _writeNote(WidgetTester tester, String title) async {
   await tester.tap(find.bySemanticsLabel('Create new note'));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField).first, title);
-  await tester.tap(find.text('Create Note'));
+  await tester.ensureVisible(find.text('Create note'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Create note'));
   await tester.pumpAndSettle();
 }
 
@@ -82,8 +84,8 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Create new note'));
       await tester.pumpAndSettle();
 
-      expect(find.text('New Note'), findsOneWidget);
-      expect(find.text('Create Note'), findsOneWidget);
+      expect(find.text('New note'), findsOneWidget);
+      expect(find.text('Create note'), findsOneWidget);
     });
 
     testWidgets('a new note joins the list', (tester) async {
@@ -92,7 +94,7 @@ void main() {
       await _writeNote(tester, 'Buy ink');
 
       expect(find.text('Buy ink'), findsOneWidget);
-      expect(find.text('New Note'), findsNothing);
+      expect(find.text('Create note'), findsNothing);
     });
 
     testWidgets('tapping a note edits it in place', (tester) async {
@@ -100,10 +102,15 @@ void main() {
 
       await tester.tap(find.text('Shopping List'));
       await tester.pumpAndSettle();
-      expect(find.text('Edit Note'), findsOneWidget);
+      expect(find.text('Edit note'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField).first, 'Groceries');
-      await tester.tap(find.text('Save Changes'));
+      // Put the keyboard away so the caret no longer pins the scroll.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Save changes'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save changes'));
       await tester.pumpAndSettle();
 
       expect(find.text('Groceries'), findsOneWidget);
@@ -113,6 +120,10 @@ void main() {
     testWidgets('swiping a note away deletes it, and undo restores it', (
       tester,
     ) async {
+      // A phone, so the notes stack in one column.
+      tester.view.physicalSize = const Size(400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await _pumpAppAt(tester, '/');
 
       await tester.drag(find.text('Shopping List'), const Offset(-600, 0));
@@ -120,7 +131,7 @@ void main() {
       expect(find.text('Shopping List'), findsNothing);
       expect(find.text('Note deleted'), findsOneWidget);
 
-      await tester.tap(find.text('UNDO'));
+      await tester.tap(find.text('Undo'));
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping List'), findsOneWidget);
@@ -140,10 +151,10 @@ void main() {
       expect(note1.id, isNot(equals(note2.id)));
     });
 
-    test('Note.create defaults to parchment and stamps both times', () {
+    test('Note.create defaults to the first wash and stamps both times', () {
       final before = DateTime.now();
       final note = Note.create(title: 'Defaults');
-      expect(note.color, const Color(0xFFF5ECD7));
+      expect(note.wash, 0);
       expect(note.content, isEmpty);
       expect(note.createdAt.isBefore(before), isFalse);
       expect(note.updatedAt, note.createdAt);
@@ -153,20 +164,20 @@ void main() {
       final note = Note.create(
         title: 'Title',
         content: 'Content',
-        color: const Color(0xFFE8F5E9),
+        wash: 3,
       );
       final updated = note.copyWith(content: 'New content');
       expect(updated.title, 'Title');
       expect(updated.content, 'New content');
-      expect(updated.color, const Color(0xFFE8F5E9));
+      expect(updated.wash, 3);
       expect(updated.id, note.id);
       expect(updated.createdAt, note.createdAt);
     });
 
-    test('copyWith with color changes only the color', () {
+    test('copyWith with wash changes only the wash', () {
       final note = Note.create(title: 'A', content: 'B');
-      final updated = note.copyWith(color: const Color(0xFFE3F2FD));
-      expect(updated.color, const Color(0xFFE3F2FD));
+      final updated = note.copyWith(wash: 1);
+      expect(updated.wash, 1);
       expect(updated.title, 'A');
       expect(updated.content, 'B');
     });
@@ -224,7 +235,10 @@ void main() {
       await _pumpAppAt(tester, '/');
 
       await tester.enterText(find.byType(TextField).first, 'xyznonexistent');
-      await tester.pumpAndSettle();
+      // The empty-state doodle boils forever, so pump past the transition
+      // instead of waiting for it to settle.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('No notes match your search.'), findsOneWidget);
     });
@@ -235,11 +249,11 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Open menu'));
       await tester.pumpAndSettle();
 
-      expect(find.text('All Notes'), findsOneWidget);
+      expect(find.text('All notes'), findsOneWidget);
       expect(find.text('Settings'), findsOneWidget);
     });
 
-    testWidgets('"All Notes" closes the drawer and keeps new notes', (
+    testWidgets('"All notes" closes the drawer and keeps new notes', (
       tester,
     ) async {
       await _pumpAppAt(tester, '/');
@@ -247,10 +261,10 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('Open menu'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('All Notes'));
+      await tester.tap(find.text('All notes'));
       await tester.pumpAndSettle();
 
-      expect(find.text('All Notes'), findsNothing);
+      expect(find.text('All notes'), findsNothing);
       expect(find.text('Keep me'), findsOneWidget);
     });
 
@@ -263,7 +277,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
-      expect(find.text('Dark Mode'), findsOneWidget);
+      expect(find.text('Dark mode'), findsOneWidget);
 
       navigator.pop();
       await tester.pumpAndSettle();
@@ -287,10 +301,10 @@ void main() {
       await tester.pumpWidget(_wrapInApp(const EditPage()));
       await tester.pumpAndSettle();
 
-      expect(find.text('New Note'), findsOneWidget);
+      expect(find.text('New note'), findsOneWidget);
       expect(find.text('Note title...'), findsOneWidget);
       expect(find.text('Write your thoughts...'), findsOneWidget);
-      expect(find.text('Create Note'), findsOneWidget);
+      expect(find.text('Create note'), findsOneWidget);
       expect(find.bySemanticsLabel('Go back'), findsOneWidget);
     });
 
@@ -298,8 +312,15 @@ void main() {
       await tester.pumpWidget(_wrapInApp(const EditPage()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Label color'), findsOneWidget);
-      for (final name in ['Parchment', 'Green', 'Blue', 'Orange', 'Purple']) {
+      expect(find.text('Colour'), findsOneWidget);
+      for (final name in [
+        'Bubblegum',
+        'Sky',
+        'Sunshine',
+        'Mint',
+        'Grape',
+        'Tangerine',
+      ]) {
         expect(find.text(name), findsOneWidget);
       }
     });
@@ -318,21 +339,24 @@ void main() {
           matching: find.byType(WiredChoiceChip),
         ),
       );
-      expect(chip('Parchment'), isSemantics(isSelected: true));
+      expect(chip('Bubblegum'), isSemantics(isSelected: true));
 
-      await tester.tap(find.text('Blue'));
+      await tester.tap(find.text('Sky'));
       await tester.pump();
-      expect(chip('Blue'), isSemantics(isSelected: true));
-      expect(chip('Parchment'), isSemantics(isSelected: false));
+      expect(chip('Sky'), isSemantics(isSelected: true));
+      expect(chip('Bubblegum'), isSemantics(isSelected: false));
 
-      await tester.enterText(find.byType(TextField).first, 'Sky');
-      await tester.tap(find.text('Create Note'));
+      await tester.enterText(find.byType(TextField).first, 'Blue sky');
+      await tester.tap(find.text('Create note'));
       await tester.pumpAndSettle();
 
       final card = tester.widget<NoteCard>(
-        find.ancestor(of: find.text('Sky'), matching: find.byType(NoteCard)),
+        find.ancestor(
+          of: find.text('Blue sky'),
+          matching: find.byType(NoteCard),
+        ),
       );
-      expect(card.note.color, const Color(0xFFD9E7F5));
+      expect(card.note.wash, 1);
       semantics.dispose();
     });
 
@@ -346,7 +370,7 @@ void main() {
 
         await tester.pumpWidget(
           WiredMaterialApp(
-            wiredTheme: dayParchment(roughness: 1.2),
+            wiredTheme: dayPaper(roughness: 1.2),
             onGenerateRoute: (settings) => MaterialPageRoute(
               settings: RouteSettings(arguments: existingNote),
               builder: (_) => const EditPage(),
@@ -355,8 +379,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Edit Note'), findsOneWidget);
-        expect(find.text('Save Changes'), findsOneWidget);
+        expect(find.text('Edit note'), findsOneWidget);
+        expect(find.text('Save changes'), findsOneWidget);
         final texts = tester
             .widgetList<EditableText>(find.byType(EditableText))
             .map((e) => e.controller.text);
@@ -372,15 +396,15 @@ void main() {
 
       expect(find.text('Appearance'), findsOneWidget);
       expect(find.text('Information'), findsOneWidget);
-      expect(find.text('Dark Mode'), findsOneWidget);
-      expect(find.text('Warm parchment'), findsOneWidget);
+      expect(find.text('Dark mode'), findsOneWidget);
+      expect(find.text('Indigo ink on clean paper'), findsOneWidget);
       expect(find.text('Roughness: 1.2'), findsOneWidget);
       expect(
         find.text('Adjust the sketchiness of drawn elements'),
         findsOneWidget,
       );
       expect(find.byType(WiredSlider), findsOneWidget);
-      expect(find.text('Text Size'), findsOneWidget);
+      expect(find.text('Text size'), findsOneWidget);
       expect(find.text('Version 1.0.0'), findsOneWidget);
     });
 
@@ -397,21 +421,21 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('dark mode redraws the whole app on night parchment', (
+    testWidgets('dark mode redraws the whole app on night paper', (
       tester,
     ) async {
       final navigator = await _pumpAppAt(tester, '/settings');
-      final day = WiredTheme.of(tester.element(find.text('Dark Mode')));
+      final day = WiredTheme.of(tester.element(find.text('Dark mode')));
 
       await tester.tap(find.byType(WiredSwitch));
       await tester.pumpAndSettle();
 
-      final night = WiredTheme.of(tester.element(find.text('Dark Mode')));
+      final night = WiredTheme.of(tester.element(find.text('Dark mode')));
       expect(night.fillColor, isNot(day.fillColor));
-      expect(night.textColor, const Color(0xFFF5ECD7));
-      expect(find.text('Night parchment'), findsOneWidget);
+      expect(night.fillColor, nightPaper(roughness: 1.2).fillColor);
+      expect(find.text('Paper ink on a deep indigo night'), findsOneWidget);
 
-      // The home page underneath is on night parchment too.
+      // The home page underneath is on night paper too.
       navigator.pop();
       await tester.pumpAndSettle();
       expect(
@@ -426,7 +450,7 @@ void main() {
       await tester.tapAt(Offset(slider.right - 14, slider.center.dy));
       await tester.pumpAndSettle();
 
-      final theme = WiredTheme.of(tester.element(find.text('Dark Mode')));
+      final theme = WiredTheme.of(tester.element(find.text('Dark mode')));
       expect(theme.roughness, greaterThan(2));
       expect(find.text('Roughness: 1.2'), findsNothing);
     });
@@ -434,7 +458,7 @@ void main() {
     testWidgets('text size scales the text across the app', (tester) async {
       await _pumpAppAt(tester, '/settings');
       double scale() => MediaQuery.textScalerOf(
-        tester.element(find.text('Dark Mode')),
+        tester.element(find.text('Dark mode')),
       ).scale(14);
       expect(scale(), 14);
 
@@ -457,7 +481,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final scaler = MediaQuery.textScalerOf(
-        tester.element(find.text('Dark Mode')),
+        tester.element(find.text('Dark mode')),
       );
       expect(scaler.scale(14), closeTo(14 * 2 * 1.3, 0.01));
     });
@@ -495,30 +519,26 @@ void main() {
       expect(find.text('Short content.'), findsOneWidget);
     });
 
-    testWidgets('truncates long content with ellipsis indicator', (
+    testWidgets('clips long content to two lines with an ellipsis', (
       tester,
     ) async {
-      final note = _sampleNote(content: 'A' * 80);
+      final note = _sampleNote(content: 'A' * 400);
       await tester.pumpWidget(_wrapInApp(NoteCard(note: note)));
       await tester.pumpAndSettle();
 
-      expect(find.text('${'A' * 50}...'), findsOneWidget);
+      final preview = tester.widget<Text>(find.text('A' * 400));
+      expect(preview.maxLines, 2);
+      expect(preview.overflow, TextOverflow.ellipsis);
     });
 
-    testWidgets('shows color indicator circle', (tester) async {
-      final note = _sampleNote(color: const Color(0xFFE8F5E9));
+    testWidgets("washes the card in the note's colour", (tester) async {
+      final note = _sampleNote(wash: 3);
       await tester.pumpWidget(_wrapInApp(NoteCard(note: note)));
       await tester.pumpAndSettle();
 
-      final dots = tester.widgetList<Container>(find.byType(Container)).where((
-        c,
-      ) {
-        final decoration = c.decoration;
-        return decoration is BoxDecoration &&
-            decoration.color == const Color(0xFFE8F5E9) &&
-            decoration.shape == BoxShape.circle;
-      });
-      expect(dots, isNotEmpty);
+      final theme = dayPaper(roughness: 1.2);
+      final card = tester.widget<WiredCard>(find.byType(WiredCard).first);
+      expect(card.color, theme.accentAt(3));
     });
 
     testWidgets('shows "Untitled" when title is empty', (tester) async {
@@ -534,7 +554,7 @@ void main() {
       await tester.pumpWidget(_wrapInApp(NoteCard(note: note)));
       await tester.pumpAndSettle();
 
-      expect(find.byType(WiredBadge), findsOneWidget);
+      expect(find.text('new'), findsOneWidget);
     });
 
     testWidgets('does not show badge when updated in the past', (tester) async {
@@ -542,7 +562,7 @@ void main() {
       await tester.pumpWidget(_wrapInApp(NoteCard(note: note)));
       await tester.pumpAndSettle();
 
-      expect(find.byType(WiredBadge), findsNothing);
+      expect(find.text('new'), findsNothing);
     });
 
     testWidgets('displays formatted date', (tester) async {
@@ -594,7 +614,7 @@ void main() {
 
       expect(find.text('Sketch Notes'), findsOneWidget);
       expect(find.byType(WiredAvatar), findsOneWidget);
-      expect(find.text('All Notes'), findsOneWidget);
+      expect(find.text('All notes'), findsOneWidget);
       expect(find.text('Settings'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
     });

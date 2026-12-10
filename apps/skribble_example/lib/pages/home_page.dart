@@ -73,12 +73,79 @@ class HomePage extends HookWidget {
                 ..insert(index.clamp(0, notes.value.length), note);
               messenger.hideCurrentSnackBar();
             },
-            child: const Text('UNDO'),
+            child: const Text('Undo'),
           ),
           child: const Text('Note deleted'),
         ),
       );
     }
+
+    Widget notesColumn() => Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          child: WiredSearchBar(
+            controller: searchController,
+            hintText: 'Search notes...',
+            onChanged: (value) => searchQuery.value = value,
+          ),
+        ),
+        Expanded(
+          child: filteredNotes.isEmpty
+              ? _EmptyNotes(searching: searchQuery.value.isNotEmpty)
+              : LayoutBuilder(
+                  builder: (context, box) {
+                    final columns = box.maxWidth >= 720 ? 2 : 1;
+                    Widget card(int index) {
+                      final note = filteredNotes[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: WiredEntrance.staggered(
+                          index: index,
+                          child: WiredDismissible(
+                            dismissKey: ValueKey(note.id),
+                            direction: DismissDirection.endToStart,
+                            onDismissed: (_) => deleteNote(note),
+                            child: NoteCard(
+                              note: note,
+                              onTap: () => editNote(note),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    return ListView(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
+                      children: [
+                        _NotesHeading(count: filteredNotes.length),
+                        const SizedBox(height: 12),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final (c, indexes) in _balance(
+                              filteredNotes,
+                              columns,
+                            ).indexed) ...[
+                              if (c > 0) const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    for (final i in indexes) card(i),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const _SwipeHint(),
+                      ],
+                    );
+                  },
+                ),
+        ),
+      ],
+    );
 
     return WiredScaffold(
       appBar: WiredAppBar(
@@ -95,60 +162,211 @@ class HomePage extends HookWidget {
         title: const Text('Sketch Notes'),
       ),
       drawer: const DrawerMenu(),
-      floatingActionButton: WiredFloatingActionButton(
-        icon: Icons.add,
-        semanticLabel: 'Create new note',
-        onPressed: createNote,
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: WiredSearchBar(
-              controller: searchController,
-              hintText: 'Search notes...',
-              onChanged: (value) => searchQuery.value = value,
+      // On a phone the notes stack in one column; on a wide screen they
+      // sit in two, like sticky notes on a board, within a readable width.
+      // The new-note button sits at the corner of that column, not the
+      // window, and spells out its label when there is room.
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1040),
+          child: LayoutBuilder(
+            builder: (context, page) => Stack(
+              children: [
+                Positioned.fill(child: notesColumn()),
+                PositionedDirectional(
+                  end: 16,
+                  bottom: 16,
+                  child: page.maxWidth >= 720
+                      ? WiredFloatingActionButton.extended(
+                          icon: Icons.add,
+                          // The button reads as its semantic label alone,
+                          // not the label twice over.
+                          label: const ExcludeSemantics(
+                            child: Text('New note'),
+                          ),
+                          semanticLabel: 'Create new note',
+                          onPressed: createNote,
+                        )
+                      : WiredFloatingActionButton(
+                          icon: Icons.add,
+                          semanticLabel: 'Create new note',
+                          onPressed: createNote,
+                        ),
+                ),
+              ],
             ),
           ),
-          Expanded(
-            child: filteredNotes.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Text(
-                        searchQuery.value.isEmpty
-                            ? 'No notes yet. Tap + to create one!'
-                            : 'No notes match your search.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: WiredTheme.of(context).disabledTextColor,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 4,
-                    ),
-                    itemCount: filteredNotes.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 8),
-                    itemBuilder: (context, index) {
-                      final note = filteredNotes[index];
-                      return WiredDismissible(
-                        dismissKey: ValueKey(note.id),
-                        direction: DismissDirection.endToStart,
-                        onDismissed: (_) => deleteNote(note),
-                        child: NoteCard(
-                          note: note,
-                          onTap: () => editNote(note),
-                        ),
-                      );
-                    },
-                  ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Deals [notes] into [columns] columns, each note going to the column
+/// that is shortest so far, so a board of sticky notes ends level instead
+/// of leaving a hole under one column. Heights are estimated from the
+/// length of each note's text.
+List<List<int>> _balance(List<Note> notes, int columns) {
+  final result = [for (var c = 0; c < columns; c++) <int>[]];
+  final heights = List<double>.filled(columns, 0);
+  for (var i = 0; i < notes.length; i++) {
+    var shortest = 0;
+    for (var c = 1; c < columns; c++) {
+      if (heights[c] < heights[shortest]) shortest = c;
+    }
+    result[shortest].add(i);
+    heights[shortest] += 3 + (notes[i].content.length / 56).ceil().clamp(1, 3);
+  }
+  return result;
+}
+
+/// "Your notes", marked with the highlighter, and how many there are.
+class _NotesHeading extends HookWidget {
+  const _NotesHeading({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        // The highlighter bleeds past the words, so the heading steps in
+        // until the marker's edge lines up with the cards below.
+        Semantics(
+          header: true,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 8),
+            child: WiredHighlight(
+              color: theme.markerColor,
+              child: const Text(
+                'Your notes',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+            ),
           ),
-        ],
+        ),
+        const Spacer(),
+        Text(
+          count == 1 ? '1 note' : '$count notes',
+          style: TextStyle(color: theme.disabledTextColor, fontSize: 14),
+        ),
+      ],
+    );
+  }
+}
+
+/// A sky-tinted tip card under the last note, with a few doodles, so the
+/// board ends on a little colour and ink instead of bare paper.
+class _SwipeHint extends HookWidget {
+  const _SwipeHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    // A soft sky tint on day paper; on night paper a night tint that still
+    // glows sky blue, with the full wash in its outline.
+    final night = theme.fillColor.computeLuminance() < 0.2;
+    final wash = night
+        ? WiredPalette.nightTint(theme.accentAt(1), theme.fillColor)
+        : theme.tintAt(1);
+    final ink = theme.inkOn(wash);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 16),
+      child: WiredTheme(
+        data: night ? theme.copyWith(borderColor: theme.accentAt(1)) : theme,
+        child: WiredCard(
+          height: 0,
+          color: wash,
+          child: WiredThemeScope(
+            data: ink,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  WiredDoodle(
+                    kind: WiredDoodleKind.sun,
+                    size: 40,
+                    seed: 2,
+                    color: ink.borderColor,
+                    fillColor: theme.markerColor,
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Tips',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Tap a note to edit it, or swipe it left to delete '
+                          'it. Pick a colour for each new note.',
+                          style: TextStyle(fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  WiredDoodle(
+                    kind: WiredDoodleKind.sparkle,
+                    size: 28,
+                    seed: 3,
+                    color: ink.borderColor,
+                    fillColor: theme.accentAt(0),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A boiling doodle and a line of text where the list would be.
+class _EmptyNotes extends HookWidget {
+  const _EmptyNotes({required this.searching});
+
+  final bool searching;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            WiredBoil(
+              child: WiredDoodle(
+                kind: searching
+                    ? WiredDoodleKind.scribble
+                    : WiredDoodleKind.sparkle,
+                size: 72,
+                color: theme.borderColor,
+                fillColor: theme.markerColor,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              searching
+                  ? 'No notes match your search.'
+                  : 'No notes yet. Tap + to create one!',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: theme.textColor, fontSize: 16),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -162,9 +380,9 @@ List<Note> _sampleNotes() {
       id: 'sample-1',
       title: 'Welcome to Sketch Notes',
       content:
-          'This is a hand-drawn notes app built with the Skribble design '
+          'This is a hand-drawn notes app built with the skribble design '
           'system. Every element you see has a sketchy, hand-drawn feel!',
-      color: const Color(0xFFF5ECD7),
+      wash: 0,
       createdAt: now.subtract(const Duration(days: 2)),
       updatedAt: now.subtract(const Duration(days: 2)),
     ),
@@ -172,7 +390,7 @@ List<Note> _sampleNotes() {
       id: 'sample-2',
       title: 'Shopping List',
       content: 'Milk, eggs, bread, butter, coffee beans, sketchbook',
-      color: const Color(0xFFDCEBD5),
+      wash: 3,
       createdAt: now.subtract(const Duration(days: 1)),
       updatedAt: now.subtract(const Duration(days: 1)),
     ),
@@ -181,10 +399,27 @@ List<Note> _sampleNotes() {
       title: 'Project Ideas',
       content:
           'Build a weather app with hand-drawn clouds and sunshine '
-          'animations. Use the Skribble canvas for custom drawings.',
-      color: const Color(0xFFD9E7F5),
+          'animations. Use the skribble canvas for custom drawings.',
+      wash: 1,
       createdAt: now.subtract(const Duration(hours: 3)),
       updatedAt: now,
+    ),
+    Note(
+      id: 'sample-4',
+      title: 'Reading List',
+      content:
+          'Drawing on the Right Side of the Brain, The Sketchnote Handbook',
+      wash: 4,
+      createdAt: now.subtract(const Duration(days: 4)),
+      updatedAt: now.subtract(const Duration(days: 4)),
+    ),
+    Note(
+      id: 'sample-5',
+      title: 'Weekend Plans',
+      content: 'Picnic in the park, fill a page of doodles, call Grandma',
+      wash: 5,
+      createdAt: now.subtract(const Duration(days: 5)),
+      updatedAt: now.subtract(const Duration(days: 5)),
     ),
   ];
 }

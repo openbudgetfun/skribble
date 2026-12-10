@@ -14,16 +14,16 @@ class InputsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final checkboxValue = useState<bool?>(false);
+    final checkboxValue = useState<bool?>(true);
     final radioValue = useState<String>('a');
-    final toggleValue = useState(false);
+    final toggleValue = useState(true);
     final searchQuery = useState('');
     final sliderValue = useState(0.5);
     final comboValue = useState<String?>(null);
     final autocompleteValue = useState<String>('None');
-    final switchValue = useState(false);
+    final switchValue = useState(true);
 
-    final cupertinoSwitchValue = useState(false);
+    final cupertinoSwitchValue = useState(true);
     final cupertinoSliderValue = useState(0.5);
     final formKey = useMemoized(GlobalKey<FormState>.new);
     final formStatus = useState('Form not validated yet');
@@ -33,10 +33,10 @@ class InputsPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Inputs'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredInput',
             children: [
               ComponentShowcase(
@@ -63,6 +63,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredTextArea',
             children: [
               ComponentShowcase(
@@ -76,6 +77,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredForm',
             children: [
               ComponentShowcase(
@@ -148,6 +150,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredCheckbox',
             children: [
               ComponentShowcase(
@@ -166,6 +169,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredRadio',
             children: [
               ComponentShowcase(
@@ -192,6 +196,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredToggle',
             children: [
               ComponentShowcase(
@@ -205,6 +210,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredSwitch',
             children: [
               ComponentShowcase(
@@ -218,12 +224,14 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredCupertinoSwitch',
             children: [
               ComponentShowcase(
                 title: 'Cupertino Switch',
                 description:
-                    'iOS-style hand-drawn switch with green active track.',
+                    'iOS-style hand-drawn switch; switched on, its track '
+                    'fills with the sky active colour.',
                 child: WiredCupertinoSwitch(
                   value: cupertinoSwitchValue.value,
                   onChanged: (v) => cupertinoSwitchValue.value = v,
@@ -234,8 +242,8 @@ class InputsPage extends HookWidget {
                 child: WiredCupertinoSwitch(
                   value: true,
                   onChanged: (_) {},
-                  activeTrackColor: Colors.purple,
-                  thumbColor: Colors.yellow,
+                  activeTrackColor: WiredTheme.of(context).accentAt(0),
+                  thumbColor: WiredTheme.of(context).fillColor,
                 ),
               ),
               ComponentShowcase(
@@ -248,6 +256,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredSlider',
             children: [
               ComponentShowcase(
@@ -264,6 +273,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredCombo',
             children: [
               ComponentShowcase(
@@ -285,6 +295,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredAutocomplete',
             children: [
               ComponentShowcase(
@@ -314,6 +325,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 11,
             title: 'WiredCupertinoTextField',
             children: [
               ComponentShowcase(
@@ -353,6 +365,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredCupertinoSlider',
             children: [
               ComponentShowcase(
@@ -380,6 +393,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 13,
             title: 'WiredSearchBar',
             children: [
               ComponentShowcase(
@@ -390,6 +404,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 14,
             title: 'WiredSearchAnchor',
             children: [
               ComponentShowcase(
@@ -423,6 +438,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 15,
             title: 'WiredCupertinoSearchTextField',
             children: [
               ComponentShowcase(
@@ -448,6 +464,7 @@ class InputsPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 16,
             title: 'WiredCupertinoFormSection',
             children: [
               ComponentShowcase(

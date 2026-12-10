@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
@@ -33,10 +32,10 @@ class NavigationPage extends HookWidget {
         leading: const StorybookBackButton(),
         title: const Text('Navigation'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredAppBar',
             children: [
               ComponentShowcase(
@@ -58,6 +57,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredBottomNavigationBar',
             children: [
               ComponentShowcase(
@@ -76,6 +76,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredTabBar',
             children: [
               ComponentShowcase(
@@ -101,11 +102,13 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredNavigationBar',
             children: [
               ComponentShowcase(
-                title: 'Navigation Bar (M3)',
-                description: 'Material 3 style with rounded rect indicators.',
+                title: 'Navigation Bar',
+                description:
+                    'Destinations with a marker pill under the selected one.',
                 child: WiredNavigationBar(
                   selectedIndex: navBarIndex.value,
                   onDestinationSelected: (i) => navBarIndex.value = i,
@@ -166,6 +169,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredNavigationRail',
             children: [
               ComponentShowcase(
@@ -173,22 +177,28 @@ class NavigationPage extends HookWidget {
                 description: 'Vertical navigation.',
                 child: SizedBox(
                   height: 240,
-                  child: WiredNavigationRail(
-                    selectedIndex: railIndex.value,
-                    onDestinationSelected: (i) => railIndex.value = i,
-                    destinations: const [
-                      WiredNavigationRailDestination(
-                        icon: Icons.inbox,
-                        label: 'Inbox',
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      WiredNavigationRail(
+                        selectedIndex: railIndex.value,
+                        onDestinationSelected: (i) => railIndex.value = i,
+                        destinations: const [
+                          WiredNavigationRailDestination(
+                            icon: Icons.inbox,
+                            label: 'Inbox',
+                          ),
+                          WiredNavigationRailDestination(
+                            icon: Icons.send,
+                            label: 'Sent',
+                          ),
+                          WiredNavigationRailDestination(
+                            icon: Icons.drafts,
+                            label: 'Drafts',
+                          ),
+                        ],
                       ),
-                      WiredNavigationRailDestination(
-                        icon: Icons.send,
-                        label: 'Sent',
-                      ),
-                      WiredNavigationRailDestination(
-                        icon: Icons.drafts,
-                        label: 'Drafts',
-                      ),
+                      _RailPaneSlot(index: railIndex.value),
                     ],
                   ),
                 ),
@@ -204,8 +214,10 @@ class NavigationPage extends HookWidget {
                     children: [
                       WiredNavigationRail(
                         extended: railExtended.value,
-                        minExtendedWidth: 220,
-                        colorCoded: true,
+                        // Narrower on a phone, so the pane keeps room.
+                        minExtendedWidth: MediaQuery.sizeOf(context).width < 600
+                            ? 150
+                            : 220,
                         selectedIndex: railIndex.value,
                         onDestinationSelected: (i) => railIndex.value = i,
                         leading: WiredIconButton(
@@ -235,6 +247,7 @@ class NavigationPage extends HookWidget {
                           ),
                         ],
                       ),
+                      _RailPaneSlot(index: railIndex.value),
                     ],
                   ),
                 ),
@@ -242,6 +255,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredPopupMenuButton',
             children: [
               ComponentShowcase(
@@ -275,6 +289,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredCupertinoNavigationBar',
             children: [
               ComponentShowcase(
@@ -296,26 +311,29 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredCupertinoTabBar',
             children: [
               ComponentShowcase(
                 title: 'Cupertino Tab Bar',
-                description:
-                    'iOS-style bottom tab bar with sketchy top border.',
+                description: 'iOS-style bottom tab bar: a sketchy top border, with the selected tab on a marker wash.',
                 child: WiredCupertinoTabBar(
+                  // Clear, so the bar sits on the section's tint like the
+                  // other bars here; an app's bar keeps its paper.
+                  backgroundColor: const Color(0x00000000),
                   currentIndex: cupertinoTabIndex.value,
                   onTap: (i) => cupertinoTabIndex.value = i,
                   items: const [
                     BottomNavigationBarItem(
-                      icon: WiredIcon(icon: CupertinoIcons.home),
+                      icon: WiredIcon(icon: Icons.home),
                       label: 'Home',
                     ),
                     BottomNavigationBarItem(
-                      icon: WiredIcon(icon: CupertinoIcons.search),
+                      icon: WiredIcon(icon: Icons.search),
                       label: 'Search',
                     ),
                     BottomNavigationBarItem(
-                      icon: WiredIcon(icon: CupertinoIcons.settings),
+                      icon: WiredIcon(icon: Icons.settings),
                       label: 'Settings',
                     ),
                   ],
@@ -324,11 +342,12 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredBottomAppBar',
             children: [
               ComponentShowcase(
                 title: 'Bottom App Bar',
-                description: 'M3 bottom bar with sketchy top border.',
+                description: 'A bottom bar with a sketchy top border.',
                 child: WiredBottomAppBar(
                   child: Row(
                     children: [
@@ -352,6 +371,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 9,
             title: 'WiredMenuBar',
             children: [
               ComponentShowcase(
@@ -411,6 +431,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 10,
             title: 'WiredCheckboxMenuButton / WiredRadioMenuButton',
             children: [
               ComponentShowcase(
@@ -462,11 +483,12 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 11,
             title: 'WiredDropdownMenu',
             children: [
               ComponentShowcase(
                 title: 'Dropdown Menu',
-                description: 'M3-style dropdown with hand-drawn border.',
+                description: 'A dropdown menu with a hand-drawn border.',
                 child: WiredDropdownMenu<String>(
                   width: 280,
                   hintText: 'Choose a color',
@@ -481,6 +503,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredDrawerHeader',
             children: [
               ComponentShowcase(
@@ -513,6 +536,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 13,
             title: 'WiredDrawer',
             children: [
               ComponentShowcase(
@@ -556,11 +580,12 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 14,
             title: 'WiredNavigationDrawer',
             children: [
               ComponentShowcase(
-                title: 'Navigation Drawer (M3)',
-                description: 'M3-style drawer with selectable destinations.',
+                title: 'Navigation Drawer',
+                description: 'A drawer with selectable destinations.',
                 child: WiredButton(
                   onPressed: () {
                     unawaited(
@@ -614,6 +639,91 @@ class NavigationPage extends HookWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The pane beside a rail. It takes the room the rail leaves, and only
+/// disappears when that is too narrow to read a line in.
+class _RailPaneSlot extends StatelessWidget {
+  const _RailPaneSlot({required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: LayoutBuilder(
+        builder: (context, box) => box.maxWidth < 110
+            ? const SizedBox.shrink()
+            : _RailPane(index: index),
+      ),
+    );
+  }
+}
+
+/// A sample mailbox pane beside the rail demos, so the rail sits in a
+/// layout instead of an empty card.
+class _RailPane extends StatelessWidget {
+  const _RailPane({required this.index});
+
+  final int index;
+
+  static const _boxes = ['Inbox', 'Sent', 'Drafts'];
+  // Bubblegum, sky and grape: tints that stay clear on night paper.
+  static const _tints = [0, 1, 4];
+  static const _lines = [
+    ['Lunch on Friday?', 'Sketch review notes', 'Your parcel is on its way'],
+    ['Re: colour roles', 'Storybook screenshots'],
+    ['Release notes (half written)'],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final box = index.clamp(0, _boxes.length - 1);
+    final wash = showcaseTint(theme, _tints[box]);
+
+    final card = WiredCard(
+      height: 0,
+      color: wash,
+      child: WiredThemeScope(
+        data: theme.inkOn(wash),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _boxes[box],
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final line in _lines[box])
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(
+                    line,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(left: 12),
+      child: isNightTheme(theme)
+          ? WiredTheme(
+              data: theme.copyWith(borderColor: theme.accentAt(_tints[box])),
+              child: card,
+            )
+          : card,
     );
   }
 }

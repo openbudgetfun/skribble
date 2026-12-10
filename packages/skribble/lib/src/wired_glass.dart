@@ -24,8 +24,9 @@ enum WiredGlassVariant {
   /// Put a dim layer behind its labels when what shows through is bright.
   clear,
 
-  /// Regular glass with a hachure wash of [WiredGlass.tint], like a
-  /// highlighter on the glass. Use `theme.accentAt(i)` to colour-code panes.
+  /// Regular glass washed with [WiredGlass.tint], like a highlighter on the
+  /// glass. The wash is even, so no stroke crosses the label. Use
+  /// `theme.accentAt(i)` to colour-code panes.
   tinted,
 
   /// The one loud action: glass filled with [WiredGlass.tint], or the
@@ -252,7 +253,7 @@ class WiredGlass extends HookWidget {
     final dark = theme.fillColor.computeLuminance() < 0.2;
     final frosted = style.reduceTransparency;
 
-    final frost = frosted ? 0.94 : style.frost ?? (dark ? 0.42 : 0.26);
+    final frost = frosted ? 0.94 : style.frost ?? (dark ? 0.55 : 0.26);
     final paper = theme.fillColor;
     final Color surface;
     Color? wash;
@@ -265,8 +266,8 @@ class WiredGlass extends HookWidget {
         wash = tint ?? theme.markerColor;
         surface = Color.lerp(
           paper.withValues(alpha: frost),
-          wash.withValues(alpha: math.max(frost, 0.3)),
-          0.28,
+          wash.withValues(alpha: math.max(frost, 0.45)),
+          0.5,
         )!;
       case WiredGlassVariant.prominent:
         surface = (tint ?? theme.accentColor).withValues(
@@ -292,19 +293,40 @@ class WiredGlass extends HookWidget {
       ),
     );
 
-    // The label is inked for what it sits on: the prominent fill, or the
-    // paper that frosts the glass.
-    final ink = variant == WiredGlassVariant.prominent
-        ? theme.inkOn(surface.withValues(alpha: 1))
-        : theme;
+    // The label is inked for what it sits on: the prominent fill, the tint
+    // the glass shows, or the paper that frosts it. Clear glass shows the
+    // vivid colour behind it, so its label takes the darker ink of the
+    // theme, which reads on bright washes, inside a light halo.
+    final clear = variant == WiredGlassVariant.clear && !frosted;
+    final lighter =
+        theme.textColor.computeLuminance() > paper.computeLuminance()
+        ? theme.textColor
+        : paper;
+    final ink = switch (variant) {
+      WiredGlassVariant.prominent => theme.inkOn(surface.withValues(alpha: 1)),
+      WiredGlassVariant.tinted when !frosted => theme.inkOn(
+        Color.lerp(paper, wash, 0.5)!,
+      ),
+      _ when clear => theme.inkOn(lighter),
+      _ => theme,
+    };
     Widget content = Padding(padding: padding, child: child);
     if (style.labelHalo && variant != WiredGlassVariant.prominent) {
-      final halo = paper.withValues(alpha: 0.85);
+      // The halo is whichever of ink and paper the label is not. Clear glass
+      // barely frosts what is behind it, so its halo is denser.
+      final haloBase = ink.textColor == theme.textColor
+          ? paper
+          : theme.textColor;
+      final halo = haloBase.withValues(alpha: clear ? 1 : 0.85);
       content = DefaultTextStyle.merge(
         style: TextStyle(
           shadows: [
             Shadow(color: halo, blurRadius: 5),
             Shadow(color: halo, blurRadius: 1.5),
+            if (clear) ...[
+              Shadow(color: halo, blurRadius: 3),
+              Shadow(color: halo, blurRadius: 8),
+            ],
           ],
         ),
         child: content,
@@ -348,7 +370,9 @@ class WiredGlass extends HookWidget {
                     strokeWidth: highContrast
                         ? theme.strokeWidth * 1.5
                         : theme.strokeWidth,
-                    washColor: wash,
+                    // The tint is in the surface: strokes would cross the
+                    // label.
+                    washColor: null,
                     glint: style.glint && !frosted,
                   ),
                   fillerType: RoughFilter.noFiller,

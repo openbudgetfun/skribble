@@ -47,7 +47,7 @@ class RoughIconsPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Rough Icons'),
+        title: const Text('Rough icons'),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

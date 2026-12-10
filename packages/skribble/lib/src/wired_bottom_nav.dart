@@ -111,38 +111,47 @@ class WiredBottomNavigationBar extends HookWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    if (selected)
-                      // Wide enough that the ring keeps clear of the
-                      // 24-pixel icon's corners, not just its sides.
-                      SizedBox(
-                        width: 36,
-                        height: 36,
-                        child: WiredCanvas(
-                          painter: WiredCircleBase(
-                            strokeWidth: theme.strokeWidth,
-                            diameterRatio: 0.95,
-                            borderColor: theme.borderColor,
+                // Every item reserves the ring's height, so the labels of
+                // selected and unselected items share one baseline.
+                SizedBox(
+                  height: 36,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      if (selected)
+                        // Wide enough that the ring keeps clear of the
+                        // 24-pixel icon's corners, not just its sides.
+                        SizedBox(
+                          width: 36,
+                          height: 36,
+                          child: WiredCanvas(
+                            painter: WiredCircleBase(
+                              strokeWidth: theme.strokeWidth,
+                              diameterRatio: 0.95,
+                              borderColor: theme.borderColor,
+                              // The selected item is marked with the
+                              // highlighter, as every selection is.
+                              fillColor: theme.markerColor,
+                            ),
+                            fillerType: RoughFilter.solidFiller,
                           ),
-                          fillerType: RoughFilter.noFiller,
                         ),
+                      WiredIcon(
+                        icon: item.icon,
+                        color: selected
+                            ? theme.onMarkerColor
+                            : theme.disabledTextColor,
+                        size: 24,
                       ),
-                    WiredIcon(
-                      icon: item.icon,
-                      color: selected
-                          ? theme.borderColor
-                          : theme.disabledTextColor,
-                      size: 24,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 2),
                 WiredFitText(
                   item.label,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
+                    fontWeight: selected ? FontWeight.bold : null,
                     color: selected ? theme.textColor : theme.disabledTextColor,
                   ),
                 ),

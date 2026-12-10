@@ -106,6 +106,7 @@ WiredFilledButton(
 
 ### Notes
 
+- The label is set at weight 600 so it keeps its contrast on the accent wash at small sizes. A disabled filled button keeps a pale trace of its wash (30% mixed into the paper) with a faded outline, and its label is picked for that pale fill and softened, so it reads as the same button switched off.
 - The solid fill keeps the label readable and retains a small, uneven overlap along the outline.
 - When `fillColor` is not provided the button uses `theme.accentColor`. Earlier versions washed it with `theme.markerColor`; pass `fillColor: theme.markerColor` to keep that softer look.
 - Give each screen one filled button, and use `WiredOutlinedButton` or `WiredTextButton` for the rest. See [Vivid and alive](/guides/vivid-design).
@@ -353,6 +354,7 @@ WiredTextButton(
 
 ### Notes
 
+- A hand-drawn underline in the theme's ink runs 5 pixels under the label and as wide as it, inside the tap target, so it stays with the words at every text scale without touching them. It ignores pointer events, so taps go to the button.
 - The underline is drawn with `WiredLineBase` spanning the intrinsic width of the child.
 - Good for inline-style links within paragraphs of text.
 - There is deliberately no `borderRadius`: the text button draws a line, not a box.

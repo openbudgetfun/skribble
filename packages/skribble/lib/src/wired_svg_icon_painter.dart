@@ -171,6 +171,7 @@ final class WiredSvgIconPainter extends CustomPainter {
     required this.drawConfig,
     required this.hachureGap,
     required this.hachureAngle,
+    this.markerColor,
   });
 
   /// Geometry from [prepareIconPrimitives].
@@ -181,6 +182,10 @@ final class WiredSvgIconPainter extends CustomPainter {
 
   /// How ambient silhouettes are filled.
   final WiredIconFillStyle fillStyle;
+
+  /// The colour of [WiredIconFillStyle.marker] strokes. Null uses [color]
+  /// at 72% opacity.
+  final Color? markerColor;
 
   /// Pen multiplier from [wiredIconWeightFactor] and the theme's ink weight.
   final double weight;
@@ -223,6 +228,7 @@ final class WiredSvgIconPainter extends CustomPainter {
       oldDelegate.primitives != primitives ||
       oldDelegate.color != color ||
       oldDelegate.fillStyle != fillStyle ||
+      oldDelegate.markerColor != markerColor ||
       oldDelegate.weight != weight ||
       oldDelegate.drawConfig != drawConfig ||
       oldDelegate.hachureGap != hachureGap ||
@@ -283,7 +289,9 @@ final class _PrimitiveInk {
   Path get _markerEven => _marker.$1;
   Path get _markerOdd => _marker.$2;
   late final Paint _markerPaint = Paint()
-    ..color = painter.color.withValues(alpha: painter.color.a * 0.72)
+    ..color =
+        painter.markerColor ??
+        painter.color.withValues(alpha: painter.color.a * 0.72)
     ..style = PaintingStyle.stroke
     ..strokeWidth = _markerWidth
     ..strokeCap = StrokeCap.round

@@ -5,6 +5,12 @@
    Display P3 screens below. */
 
 :root {
+  /* How much wash a tinted surface mixes into the paper, and how much its
+     chroma is lifted: on night paper a plain mix greys out (and warm
+     washes go olive), so dark surfaces mix less and lift the chroma, as
+     Flutter's WiredPalette.nightTint does. */
+  --tint: 20%;
+  --tint-lift: 1;
   --paper: #fffafe;
   --paper-2: #fef0fc;
   --paper-3: #ffddef;
@@ -55,6 +61,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --tint: 14%;
+    --tint-lift: 1.8;
     --paper: #181232;
     --paper-2: #211a41;
     --paper-3: #342556;
@@ -76,6 +84,8 @@
 }
 
 :root[data-theme="dark"] {
+  --tint: 14%;
+  --tint-lift: 1.8;
   --paper: #181232;
   --paper-2: #211a41;
   --paper-3: #342556;
@@ -266,26 +276,26 @@ svg {
 }
 
 /* Draw-on: every stroked path has pathLength="1", so one dash covers it. */
-.js :is(.draw, .reveal) .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus) :is(.ink-line, .ink-hatch) {
+.js :is(.draw, .reveal) .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus, .switch-track, .font-pick-ink) :is(.ink-line, .ink-hatch) {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
 }
 
-.js :is(.draw, .reveal) .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus) .ink-solid {
+.js :is(.draw, .reveal) .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus, .switch-track, .font-pick-ink) .ink-solid {
   opacity: 0;
 }
 
-.js :is(.draw, .reveal).is-in .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus) .ink-line {
+.js :is(.draw, .reveal).is-in .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus, .switch-track, .font-pick-ink) .ink-line {
   animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
   animation-delay: calc(var(--i, 0) * var(--ink-step, 90ms) + var(--d, 0) * 110ms);
 }
 
-.js :is(.draw, .reveal).is-in .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus) .ink-hatch {
+.js :is(.draw, .reveal).is-in .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus, .switch-track, .font-pick-ink) .ink-hatch {
   animation: draw 1.3s ease-out forwards;
   animation-delay: calc(var(--i, 0) * var(--ink-step, 90ms) + var(--d, 0) * 110ms + 320ms);
 }
 
-.js :is(.draw, .reveal).is-in .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus) .ink-solid {
+.js :is(.draw, .reveal).is-in .ink:not(.check-tick, .task-strike, .chip-fill, .tab-underline, .field-focus, .switch-track, .font-pick-ink) .ink-solid {
   animation: ink-in 0.6s ease-out forwards;
   animation-delay: calc(var(--i, 0) * var(--ink-step, 90ms) + var(--d, 0) * 110ms + 240ms);
 }
@@ -484,8 +494,32 @@ svg {
     display: none;
   }
 
-  .install-code {
-    font-size: 0.95rem;
+  /* Small enough that the command and its Copy button share one line.
+     (.hero-copy raises the specificity over the base .install rule below.) */
+  .hero-copy .install,
+  .closing .install {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
+  }
+
+  .install .install-code {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .install .install-copy {
+    flex: none;
+    padding: 4px 10px;
+  }
+
+  /* The hero's sticker stays clear of the screen edge on a phone. */
+  .hero .eyebrow {
+    max-width: calc(100% - 12px);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    padding-inline: 10px;
+    text-wrap: balance;
   }
 }
 
@@ -517,6 +551,26 @@ svg {
 .section {
   padding-block: clamp(64px, 10vw, 128px) 0;
 }
+
+/* A few sections sit on a full-width tinted band, so the long page
+   alternates paper and colour instead of one stretch of bare paper. */
+.section--band {
+  --band-tint: color-mix(in oklab, var(--band) var(--tint), var(--paper));
+  margin-top: clamp(64px, 10vw, 128px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+  background: var(--band-tint);
+  box-shadow: 0 0 0 100vmax var(--band-tint);
+  clip-path: inset(0 -100vmax);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .section--band {
+    --band-tint: oklch(from color-mix(in oklab, var(--band) calc(var(--tint) * 0.8), var(--paper)) l calc(c * var(--tint-lift)) h);
+  }
+}
+
+.section--band-lilac { --band: var(--lilac); }
+.section--band-sky { --band: var(--sky); }
 
 .section-head {
   max-width: 760px;
@@ -607,13 +661,18 @@ svg {
 }
 
 .hero-marker.ink--stretch {
-  inset: 0.08em -0.1em -0.02em;
+  /* Tall enough to hold the ascenders and descenders: the lettering on it
+     is night-coloured in dark mode, so ink past the band would vanish. */
+  /* The drawn band fills 16-91% of the svg's height, so this puts it from
+     the top of the ascenders (0em) to below the descenders (1.1em). */
+  inset: -0.23em -0.1em auto;
   width: calc(100% + 0.2em);
-  height: 0.94em;
+  height: 1.46em;
 }
 
 .hero-underline.ink--stretch {
-  inset: auto 0 -0.2em;
+  /* Below the marker and the descenders, so the line never crosses a "y". */
+  inset: auto 0 -0.5em;
   height: 0.28em;
   z-index: 1;
 }
@@ -631,7 +690,9 @@ svg {
 
 .hero-lede {
   max-width: 600px;
-  margin-top: 26px;
+  /* Clear of the tomato underline that hangs half an em below the
+     headline, with the ink's breathing room to spare. */
+  margin-top: clamp(40px, 4.6vw, 60px);
   color: var(--quiet);
   font-size: clamp(1.15rem, 2.4vw, 1.35rem);
 }
@@ -777,6 +838,8 @@ svg {
 }
 
 .phone-title {
+  position: relative;
+  color: var(--skribble-on-marker, #2a1a40);
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 800;
@@ -806,7 +869,7 @@ svg {
 
 .pen-name {
   justify-self: end;
-  color: var(--coral-text);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -948,7 +1011,7 @@ svg {
   inset: 0;
 }
 
-.switch-track .ink-hatch {
+.switch-track :is(.ink-hatch, .ink-solid) {
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -964,7 +1027,7 @@ svg {
   transform: translateX(26px) rotate(180deg);
 }
 
-.control:checked ~ .switch .switch-track .ink-hatch {
+.control:checked ~ .switch .switch-track :is(.ink-hatch, .ink-solid) {
   opacity: 1;
 }
 
@@ -1033,7 +1096,7 @@ svg {
 }
 
 .slider-value {
-  color: var(--coral-text);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
 }
@@ -1051,6 +1114,10 @@ svg {
   padding: 8px 18px;
   cursor: pointer;
   user-select: none;
+}
+
+.control:checked ~ .chip-label {
+  color: var(--skribble-on-marker);
 }
 
 .chip-fill {
@@ -1112,6 +1179,15 @@ svg {
 .progress {
   height: 26px;
   margin-bottom: 10px;
+}
+
+/* The radio's dot is night-coloured on the sky in both themes. */
+.radio-dot .ink-solid {
+  fill: var(--on-coral);
+}
+
+.radio-dot .ink-line {
+  stroke: var(--on-coral);
 }
 
 .progress .progress-fill {
@@ -1258,6 +1334,20 @@ svg {
 
 .fill-card {
   margin: 0;
+  /* Grid items default to their content's width; a long fill name must
+     wrap inside its own column instead of running into the next. */
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .fill-enum {
+    display: none;
+  }
+
+  .fill-card figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
 }
 
 .fill-art {
@@ -1574,13 +1664,17 @@ svg {
   font-family: var(--font-body);
 }
 
-.font-pick-ink .ink-hatch {
+.font-pick-ink :is(.ink-hatch, .ink-solid) {
   opacity: 0;
   transition: opacity 0.25s;
 }
 
-.font-pick .control:checked ~ .font-pick-ink .ink-hatch {
+.font-pick .control:checked ~ .font-pick-ink :is(.ink-hatch, .ink-solid) {
   opacity: 1;
+}
+
+.font-pick .control:checked ~ .font-pick-label {
+  color: var(--skribble-on-marker);
 }
 
 .font-weight {
@@ -1595,7 +1689,7 @@ svg {
 }
 
 .font-weight input[type="range"] {
-  accent-color: var(--coral);
+  accent-color: var(--sky);
 }
 
 .specimen {
@@ -1647,9 +1741,10 @@ svg {
   font-synthesis: none;
 }
 
+/* The Noto faces have one weight, so the slider leaves rather than
+   sitting there faded. */
 .font-lab:has(.control[data-package^="skribble_font_noto"]:checked) .font-weight {
-  opacity: 0.4;
-  pointer-events: none;
+  visibility: hidden;
 }
 
 .specimen-glyphs {
@@ -1810,6 +1905,10 @@ svg {
   grid-template-rows: auto 1fr;
   min-height: 300px;
   padding: 0;
+  border-radius: 18px;
+  /* The app's own paper, warmed with the same sky tint a scaffold body
+     takes, so the preview reads as a running app rather than a blank box. */
+  background: color-mix(in oklab, var(--sky) 14%, var(--paper));
 }
 
 .app-preview-bar {
@@ -2006,7 +2105,7 @@ svg {
 .confetti--1 { top: -2%; left: 44%; }
 .confetti--2 { top: 4%; right: -1%; }
 .confetti--3 { bottom: 4%; left: 30%; }
-.confetti--4 { top: 80%; left: -2%; }
+.confetti--4 { top: 94%; left: 4%; }
 .confetti--5 { bottom: 14%; right: 36%; }
 .confetti--6 { top: 0; left: 4%; }
 .confetti--7 { bottom: 30%; right: -2%; }
@@ -2024,17 +2123,19 @@ svg {
 @media (max-width: 700px) {
   .confetti { scale: 0.7; }
 
+  /* A phone keeps two doodles, inside the screen's edge and clear of the
+     sticker, the headline, and the header. */
+  .hero .confetti--1,
   .hero .confetti--3,
   .hero .confetti--4,
   .hero .confetti--5,
+  .hero .confetti--6,
   .hero .confetti--8 {
     display: none;
   }
 
-  .hero .confetti--1 { top: -1%; left: auto; right: 14%; }
-  .hero .confetti--2 { top: 27%; right: -2%; }
-  .hero .confetti--6 { top: -1%; left: -2%; }
-  .hero .confetti--7 { top: 55%; right: -3%; bottom: auto; }
+  .hero .confetti--2 { top: 27%; right: 2%; }
+  .hero .confetti--7 { top: 55%; right: 2%; bottom: auto; }
 
   .eyebrow {
     font-size: 0.78rem;
@@ -2097,6 +2198,45 @@ svg {
 .play-card:nth-child(6n + 4) .play-head h3 { --sticker: var(--mint); transform: rotate(1.5deg); }
 .play-card:nth-child(6n + 5) .play-head h3 { --sticker: var(--lilac); }
 .play-card:nth-child(6n) .play-head h3 { --sticker: var(--tangerine); transform: rotate(-1deg); }
+
+/* Each widget card is colour-coded with its sticker's wash: a soft tint
+   on day paper. On night paper a tint of a warm wash turns brown, so the
+   card stays indigo and the wash glows in its outline instead. */
+.play-card { --wash: var(--sun); }
+.play-card:nth-child(6n + 2) { --wash: var(--sky); }
+.play-card:nth-child(6n + 3) { --wash: var(--pink); }
+.play-card:nth-child(6n + 4) { --wash: var(--mint); }
+.play-card:nth-child(6n + 5) { --wash: var(--lilac); }
+.play-card:nth-child(6n) { --wash: var(--tangerine); }
+
+/* Each pen card takes the wash of its wavy underline. The ink frames are
+   rounded, so the tint follows their corners. */
+.pen-card { --wash: var(--mint); border-radius: 22px; }
+.pen-card:nth-child(2) { --wash: var(--sun); }
+.pen-card:nth-child(3) { --wash: var(--pink); }
+.play-card { border-radius: 18px; }
+
+/* One tint recipe for every tinted surface, light and dark. */
+:is(.play-card, .pen-card) {
+  background: color-mix(in oklab, var(--wash) var(--tint), var(--paper));
+}
+
+@supports (color: oklch(from red l c h)) {
+  :is(.play-card, .pen-card) {
+    background: oklch(from color-mix(in oklab, var(--wash) var(--tint), var(--paper)) l calc(c * var(--tint-lift)) h);
+  }
+}
+
+/* On night paper the full wash glows in a widget card's outline. */
+:root[data-theme="dark"] .play-card > .skribble-ink {
+  --skribble-ink: var(--wash);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .play-card > .skribble-ink {
+    --skribble-ink: var(--wash);
+  }
+}
 
 .pen-card:nth-child(1) h3 { text-decoration: underline wavy var(--mint) 3px; text-underline-offset: 8px; }
 .pen-card:nth-child(2) h3 { text-decoration: underline wavy var(--sun) 3px; text-underline-offset: 8px; }

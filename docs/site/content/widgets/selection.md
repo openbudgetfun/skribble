@@ -91,7 +91,7 @@ HookBuilder(
 
 ## WiredInputChip
 
-A chip representing a piece of user input (e.g., a tag or email address). Supports avatar, delete, and tap actions. Its selected state uses the same solid ink fill as choice and filter chips, with the label and close icon in the theme's paper colour so they read in light and dark themes. Pass `deleteButtonSemanticLabel` to change the close button's spoken label.
+A chip representing a piece of user input (e.g., a tag or email address). Supports avatar, delete, and tap actions. Its selected state uses the same `markerColor` wash as choice and filter chips, with the label and close icon in `theme.onMarkerColor` so they keep their contrast in light and dark themes. Pass `deleteButtonSemanticLabel` to change the close button's spoken label.
 
 ```dart
 // Live example: input-chip
@@ -110,6 +110,8 @@ HookBuilder(
   },
 )
 ```
+
+Chip labels across `WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, and `WiredInputChip` are 14 pixels; a selected choice or filter chip sets its label a step heavier.
 
 ---
 
@@ -263,6 +265,7 @@ Builder(
 
 ### Notes
 
+- The clock face is a soft sky tint (`theme.tintAt(1)`) with pen ticks at the hours and numerals at 12, 3, 6, and 9. The hour hand is ink, and the minute hand is the theme's `accentColor`, so the two read apart at a glance.
 - `showWiredTimePicker` opens a dialog containing `WiredTimePicker` plus hand-drawn Cancel/OK buttons; it returns the selected `TimeOfDay`, or `null` when cancelled or dismissed.
 - Hours wrap modulo 24 (23 → 00) and minutes modulo 60 (00 → 59) when dragged.
 - Each field can also be focused with Tab and changed with the up and down arrow keys; a focused field draws a heavier pen.

@@ -255,13 +255,24 @@ Component penDoodle({
   ]);
 }
 
-/// A rough rectangle inset by [inset] inside a [width] by [height] canvas.
+/// A rough rounded rectangle inset by [inset] inside a [width] by [height]
+/// canvas.
+///
+/// The corners match skribble's Flutter controls: [radius] defaults to a
+/// little under a quarter of the short side, at most 12 units, so a
+/// checkbox gets soft corners and a card the same curve as `WiredCard`.
 Drawable roughBox(
   Generator g,
   double width,
   double height, {
   double inset = 3,
-}) => g.rectangle(inset, inset, width - inset * 2, height - inset * 2);
+  double? radius,
+}) {
+  final w = width - inset * 2;
+  final h = height - inset * 2;
+  final r = radius ?? math.min(12, math.min(w, h) * 0.22);
+  return g.roundedRectangle(inset, inset, w, h, r, r, r, r);
+}
 
 /// A rough ellipse inset by [inset] inside a [width] by [height] canvas.
 Drawable roughOval(

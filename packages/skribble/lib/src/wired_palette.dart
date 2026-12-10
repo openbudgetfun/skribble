@@ -115,6 +115,28 @@ abstract final class WiredPalette {
       base.a + (color.a - base.a) * t,
     );
   }
+
+  /// A tint of [wash] for a big surface on dark paper ([night]): [amount] of
+  /// the wash mixed into the night in OKLab, as [mix] does, with the
+  /// result's colourfulness (OKLab chroma) lifted 1.8 times.
+  ///
+  /// A plain mix greys out on night paper, and warm washes turn olive or
+  /// brown. The lift keeps the tint glowing faintly in the wash's own hue,
+  /// leaning to the night's indigo, while staying dark enough for paper
+  /// ink. Use it for panels, banners, and sections in a dark theme, with the
+  /// full wash in the surface's outline or heading.
+  static Color nightTint(Color wash, Color night, {double amount = 0.14}) {
+    final t = amount.clamp(0.0, 1.0);
+    final a = _toOklab(wash);
+    final b = _toOklab(night);
+    const lift = 1.8;
+    return _fromOklab(
+      b.$1 + (a.$1 - b.$1) * t,
+      (b.$2 + (a.$2 - b.$2) * t) * lift,
+      (b.$3 + (a.$3 - b.$3) * t) * lift,
+      night.a,
+    );
+  }
 }
 
 double _toLinear(double c) =>

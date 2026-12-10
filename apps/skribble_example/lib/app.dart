@@ -17,34 +17,28 @@ final Map<String, WidgetBuilder> sketchNotesRoutes = {
   '/settings': (context) => const SettingsPage(),
 };
 
-/// Warm day parchment: brown ink on cream paper.
+/// Day paper: indigo ink on clean paper, in skribble's sunny colourway.
 ///
 /// A [WiredThemeData] is the whole look of a skribble app: the ink, the
-/// paper, the marker behind selections, and how rough every line is.
-WiredThemeData dayParchment({required double roughness}) => WiredThemeData(
-  borderColor: const Color(0xFF5C3D2E),
-  textColor: const Color(0xFF2E2E2E),
-  disabledTextColor: const Color(0xFFA89888),
-  fillColor: const Color(0xFFF5ECD7),
-  markerColor: const Color(0xFFE8D3AE),
-  roughness: roughness,
-);
+/// paper, the marker behind selections, the accent on the one loud action,
+/// the washes that colour-code notes, and how rough every line is.
+WiredThemeData dayPaper({required double roughness}) => WiredThemeData.colorway(
+  WiredColorway.sunny,
+).copyWith(roughness: roughness);
 
-/// Night parchment: cream ink on dark brown paper.
-WiredThemeData nightParchment({required double roughness}) => WiredThemeData(
-  borderColor: const Color(0xFFEBDDC4),
-  textColor: const Color(0xFFF5ECD7),
-  disabledTextColor: const Color(0xFFA89888),
-  fillColor: const Color(0xFF2A221C),
-  markerColor: const Color(0xFF5C4636),
-  roughness: roughness,
-);
+/// Night paper: paper ink on a deep indigo night, with the same washes
+/// glowing on it.
+WiredThemeData nightPaper({required double roughness}) =>
+    WiredThemeData.colorway(
+      WiredColorway.sunny,
+      brightness: Brightness.dark,
+    ).copyWith(roughness: roughness);
 
 /// The root widget for the Sketch Notes app.
 ///
 /// Holds the [SketchSettings] in a notifier that the settings page writes
 /// through [SketchSettingsScope], and redraws the whole app when they
-/// change: day or night parchment, the roughness of the ink, and the text
+/// change: day or night paper, the roughness of the ink, and the text
 /// size.
 class SketchNotesApp extends HookWidget {
   /// Creates the Sketch Notes app.
@@ -63,8 +57,8 @@ class SketchNotesApp extends HookWidget {
       // gives them the theme, localizations, and ancestors they need.
       child: SkribbleApp(
         title: 'Sketch Notes',
-        wiredTheme: dayParchment(roughness: current.roughness),
-        darkWiredTheme: nightParchment(roughness: current.roughness),
+        wiredTheme: dayPaper(roughness: current.roughness),
+        darkWiredTheme: nightPaper(roughness: current.roughness),
         // The app's own switch decides, rather than the system brightness.
         themeMode: current.night
             ? SkribbleThemeMode.dark

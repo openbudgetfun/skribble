@@ -98,7 +98,8 @@ class WiredFilterChip extends HookWidget {
                               color: selected
                                   ? theme.onMarkerColor
                                   : theme.textColor,
-                              fontSize: 13,
+                              fontSize: 14,
+                              fontWeight: selected ? FontWeight.w600 : null,
                             ),
                             // A semantic label replaces the label's own text, not joins it.
                             child: semanticLabel == null

@@ -11,9 +11,9 @@ void main() {
     Future<void> navigateToDataDisplay(WidgetTester tester) async {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Data Display'), 200);
+      await tester.scrollUntilVisible(find.text('Data display'), 200);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Data Display'));
+      await tester.tap(find.text('Data display'));
       await tester.pumpAndSettle();
     }
 

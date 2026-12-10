@@ -6,6 +6,7 @@ import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_button_base.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn filled button, corresponding to Flutter's [FilledButton].
@@ -45,7 +46,11 @@ class WiredFilledButton extends WiredButtonBase {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final fill = fillColor ?? theme.accentColor;
+    final enabled = onPressed != null;
+    final wash = fillColor ?? theme.accentColor;
+    // A disabled button keeps a pale trace of its wash, so it reads as the
+    // same button switched off rather than as the loud action.
+    final fill = enabled ? wash : WiredPalette.mix(wash, theme.fillColor, 0.3);
     final fg =
         foregroundColor ?? _contrasting(fill, theme.textColor, theme.fillColor);
 
@@ -61,15 +66,19 @@ class WiredFilledButton extends WiredButtonBase {
         borderRadius: borderRadius,
         borderStyle: RoughDrawingStyle(
           width: theme.strokeWidth,
-          color: theme.borderColor,
+          color: enabled ? theme.borderColor : theme.disabledTextColor,
         ),
         fillStyle: RoughDrawingStyle(color: fill),
         filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       ),
       textStyle: TextButton.styleFrom(
         foregroundColor: fg,
+        // The label is picked for the pale disabled fill, then softened.
         disabledForegroundColor: fg.withValues(alpha: 0.75),
       ),
+      // The one loud action's label is set a step heavier, so it keeps its
+      // contrast on the accent wash at small sizes.
+      labelWeight: FontWeight.w600,
     );
   }
 }

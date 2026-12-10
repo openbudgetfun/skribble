@@ -220,20 +220,55 @@ class _ClockFace extends HookWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = min(constraints.maxWidth, constraints.maxHeight);
+        final face = theme.tintAt(1, amount: 0.22);
         return SizedBox(
           width: size,
           height: size,
           child: Stack(
             alignment: Alignment.center,
             children: [
+              // A sky-tinted face, so the clock reads as a drawn object
+              // rather than an empty ring.
               WiredCanvas(
                 painter: WiredCircleBase(
                   strokeWidth: theme.strokeWidth,
                   diameterRatio: 0.95,
+                  fillColor: face,
                   borderColor: theme.borderColor,
                 ),
-                fillerType: RoughFilter.noFiller,
+                fillerType: RoughFilter.solidFiller,
               ),
+              // Hour ticks.
+              CustomPaint(
+                size: Size(size, size),
+                painter: _TickPainter(
+                  color: theme.inkOn(face).textColor,
+                  strokeWidth: theme.strokeWidth,
+                ),
+              ),
+              // 12, 3, 6 and 9.
+              for (final (hour, label) in const [
+                (0, '12'),
+                (3, '3'),
+                (6, '6'),
+                (9, '9'),
+              ])
+                Align(
+                  alignment: Alignment(
+                    sin(hour * pi / 6) * 0.7,
+                    -cos(hour * pi / 6) * 0.7,
+                  ),
+                  child: ExcludeSemantics(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: (size * 0.09).clamp(12.0, 20.0),
+                        fontWeight: FontWeight.bold,
+                        color: theme.inkOn(face).textColor,
+                      ),
+                    ),
+                  ),
+                ),
               // Hour hand
               CustomPaint(
                 size: Size(size, size),
@@ -250,14 +285,14 @@ class _ClockFace extends HookWidget {
                 painter: _HandPainter(
                   angle: time.minute * 6 * pi / 180,
                   length: size * 0.35,
-                  strokeWidth: 2,
-                  color: theme.borderColor,
+                  strokeWidth: 2.5,
+                  color: theme.accentColor,
                 ),
               ),
               // Center dot
               SizedBox(
-                width: 8,
-                height: 8,
+                width: 10,
+                height: 10,
                 child: WiredCanvas(
                   painter: WiredCircleBase(
                     strokeWidth: theme.strokeWidth,
@@ -275,6 +310,37 @@ class _ClockFace extends HookWidget {
       },
     );
   }
+}
+
+/// Short pen ticks at every hour except the four with numerals.
+class _TickPainter extends CustomPainter {
+  _TickPainter({required this.color, required this.strokeWidth});
+
+  final Color color;
+  final double strokeWidth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+    for (var hour = 0; hour < 12; hour++) {
+      if (hour % 3 == 0) continue;
+      final direction = Offset(sin(hour * pi / 6), -cos(hour * pi / 6));
+      canvas.drawLine(
+        center + direction * radius * 0.78,
+        center + direction * radius * 0.86,
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TickPainter oldDelegate) =>
+      color != oldDelegate.color || strokeWidth != oldDelegate.strokeWidth;
 }
 
 class _HandPainter extends CustomPainter {
@@ -310,7 +376,9 @@ class _HandPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HandPainter oldDelegate) =>
-      angle != oldDelegate.angle || length != oldDelegate.length;
+      angle != oldDelegate.angle ||
+      length != oldDelegate.length ||
+      color != oldDelegate.color;
 }
 
 /// A hand-drawn time picker dialog with Cancel/Confirm actions.

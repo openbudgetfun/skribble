@@ -21,11 +21,11 @@ enum NoteTextSize {
   final double scale;
 }
 
-/// How Sketch Notes looks: day or night parchment, how rough the ink is, and
+/// How Sketch Notes looks: day or night paper, how rough the ink is, and
 /// how large the text is.
 @immutable
 class SketchSettings {
-  /// Creates settings; the defaults are day parchment, gentle wobble, and the
+  /// Creates settings; the defaults are day paper, gentle wobble, and the
   /// system text size.
   const SketchSettings({
     this.night = false,
@@ -33,7 +33,7 @@ class SketchSettings {
     this.textSize = NoteTextSize.medium,
   });
 
-  /// Whether the app is drawn on night parchment.
+  /// Whether the app is drawn on night paper.
   final bool night;
 
   /// How far lines waver from true, from 0.5 (tidy) to 2.5 (scribbly).

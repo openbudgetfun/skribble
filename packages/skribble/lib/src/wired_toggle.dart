@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_tap_target.dart';
@@ -91,8 +90,10 @@ class WiredToggle extends HookWidget {
     // toggle or regenerating any rough geometry.
     final thumbTravel = useMemoized(
       () => Tween<double>(
-        begin: -thumbRadius,
-        end: thumbRadius * 1.5,
+        // The drawn circle is 0.7 of the thumb's box, so these ends put
+        // its edge on the ends of the track instead of past them.
+        begin: -thumbRadius * 0.3,
+        end: thumbRadius * 0.8,
       ).chain(CurveTween(curve: Curves.easeIn)),
       [thumbRadius],
     );
@@ -110,6 +111,21 @@ class WiredToggle extends HookWidget {
 
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final enabled = onChanged != null || _legacyOnChange != null;
+    final track = SizedBox(
+      width: thumbRadius * 2.5,
+      height: thumbRadius,
+      child: WiredCanvas(
+        painter: WiredRoundedRectangleBase(
+          strokeWidth: theme.strokeWidth,
+          borderRadius: BorderRadius.circular(thumbRadius / 2),
+          // Switched on, the track fills with the active colour.
+          fillColor: value ? theme.activeColor : theme.fillColor,
+          borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
+        ),
+        seed: seed,
+        fillerType: RoughFilter.solidFiller,
+      ),
+    );
     final thumb = SizedBox(
       height: thumbRadius * 2,
       width: thumbRadius * 2,
@@ -117,12 +133,11 @@ class WiredToggle extends HookWidget {
         painter: WiredCircleBase(
           strokeWidth: theme.strokeWidth,
           diameterRatio: .7,
-          fillColor: theme.textColor,
-          borderColor: theme.borderColor,
+          fillColor: theme.fillColor,
+          borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
         ),
         seed: seed,
-        fillerType: RoughFilter.hachureFiller,
-        fillerConfig: FillerConfig.build(hachureGap: 1.0),
+        fillerType: RoughFilter.solidFiller,
       ),
     );
 
@@ -155,6 +170,7 @@ class WiredToggle extends HookWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
+                track,
                 AnimatedBuilder(
                   animation: controller,
                   child: thumb,
@@ -165,20 +181,6 @@ class WiredToggle extends HookWidget {
                         : thumbTravel.evaluate(controller),
                     top: -thumbRadius / 2,
                     child: child!,
-                  ),
-                ),
-                SizedBox(
-                  width: thumbRadius * 2.5,
-                  height: thumbRadius,
-                  child: WiredCanvas(
-                    painter: WiredRectangleBase(
-                      strokeWidth: theme.strokeWidth,
-                      fillColor: theme.fillColor,
-                      borderColor: theme.borderColor,
-                    ),
-                    seed: seed,
-                    fillerType: RoughFilter.noFiller,
-                    fillerConfig: FillerConfig.build(fillWeight: 3.0),
                   ),
                 ),
               ],

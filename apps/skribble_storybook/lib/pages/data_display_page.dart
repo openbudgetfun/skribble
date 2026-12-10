@@ -13,7 +13,7 @@ class DataDisplayPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final stepperIndex = useState(0);
-    final calendarSelected = useState<String?>(null);
+    final calendarSelected = useState<String?>(_today());
     final selectedRange = useState<DateTimeRange<DateTime>?>(null);
     final tableSource = useMemoized(_NotebookRows.new);
     useEffect(() => tableSource.dispose, [tableSource]);
@@ -21,19 +21,19 @@ class DataDisplayPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Data Display'),
+        title: const Text('Data display'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: ShowcaseList(
         children: [
           ShowcaseSection(
+            index: 0,
             title: 'WiredCalendar',
             children: [
               ComponentShowcase(
                 title: 'Calendar',
                 description: 'Month calendar with hand-drawn day cells.',
                 child: SizedBox(
-                  height: 380,
+                  height: 420,
                   child: WiredCalendar(
                     selected: calendarSelected.value,
                     onSelected: (s) => calendarSelected.value = s,
@@ -43,26 +43,35 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 1,
             title: 'WiredCalendarDatePicker',
             children: [
               ComponentShowcase(
-                title: 'Calendar Date Picker (M3)',
+                title: 'Calendar Date Picker',
                 description:
-                    'Flutter CalendarDatePicker with hand-drawn border.',
+                    'A month to pick from, in a hand-drawn frame; the picked '
+                    'day is marked with the highlighter.',
                 child: SizedBox(
-                  width: 340,
                   height: 360,
-                  child: WiredCalendarDatePicker(
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2030),
-                    onDateChanged: (_) {},
+                  // A month reads best at a phone's width, even on a wide
+                  // screen, centred in the card.
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: WiredCalendarDatePicker(
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2020),
+                        lastDate: DateTime(2030),
+                        onDateChanged: (_) {},
+                      ),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
+            index: 2,
             title: 'WiredDatePicker',
             children: [
               ComponentShowcase(
@@ -87,20 +96,24 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 3,
             title: 'WiredTimePicker',
             children: [
               ComponentShowcase(
                 title: 'Time Picker',
                 description: 'Clock face with hour/minute hands.',
-                child: const SizedBox(
-                  height: 340,
-                  width: 280,
-                  child: WiredTimePicker(),
+                child: const Center(
+                  child: SizedBox(
+                    height: 340,
+                    width: 280,
+                    child: WiredTimePicker(),
+                  ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
+            index: 4,
             title: 'WiredStepper',
             children: [
               ComponentShowcase(
@@ -131,6 +144,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 5,
             title: 'WiredDataTable',
             children: [
               ComponentShowcase(
@@ -158,6 +172,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 6,
             title: 'WiredRangeSlider',
             children: [
               ComponentShowcase(
@@ -171,6 +186,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 7,
             title: 'WiredSelectableText',
             children: [
               ComponentShowcase(
@@ -195,6 +211,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 8,
             title: 'WiredDateRangePickerDialog',
             children: [
               ComponentShowcase(
@@ -229,6 +246,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 9,
             title: 'WiredGridTile',
             children: [
               ComponentShowcase(
@@ -265,6 +283,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 10,
             title: 'WiredAboutListTile',
             children: [
               ComponentShowcase(
@@ -281,6 +300,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
+            index: 11,
             title: 'WiredCupertinoListSection',
             children: [
               ComponentShowcase(
@@ -321,6 +341,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 12,
             title: 'WiredPaginatedDataTable',
             children: [
               SingleChildScrollView(
@@ -365,4 +386,12 @@ class _NotebookRows extends DataTableSource {
 
   @override
   int get selectedRowCount => 0;
+}
+
+/// Today as the calendar's `YYYYMMDD` value, so the demo opens with a day
+/// marked.
+String _today() {
+  final now = DateTime.now();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${now.year}${two(now.month)}${two(now.day)}';
 }

@@ -415,6 +415,7 @@ class WiredThemeData {
       onTertiaryContainer: onAccentColor,
       surface: fillColor,
       onSurface: textColor,
+      onSurfaceVariant: disabledTextColor,
       error: errorColor,
       onError: _bestContrastingColor(errorColor),
       outline: borderColor.withValues(alpha: 0.7),
@@ -487,6 +488,11 @@ class WiredThemeData {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: fillColor,
+        // Labels and hints in the theme's secondary ink, which keeps 4.5:1
+        // on the paper in light and dark themes.
+        labelStyle: TextStyle(color: disabledTextColor),
+        hintStyle: TextStyle(color: disabledTextColor),
+        floatingLabelStyle: TextStyle(color: textColor),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(color: borderColor, width: strokeWidth),
