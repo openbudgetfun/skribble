@@ -379,8 +379,15 @@ class Playground extends StatelessComponent {
         classes: ['play-card reveal', ?classes].join(' '),
         child: Component.fragment([
           el('div', [
+            // The widget's name wears a highlighter swipe in the card's
+            // wash, as each section title does in the storybook.
             el('h3', [
-              el('code', [t(widget)]),
+              WiredHighlight(
+                kind: WiredHighlightKind.marker,
+                seed: seed,
+                color: 'var(--wash)',
+                child: el('code', [t(widget)]),
+              ),
             ]),
             anchor(
               href,

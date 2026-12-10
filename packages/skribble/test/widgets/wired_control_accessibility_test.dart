@@ -337,8 +337,15 @@ void main() {
       final painter =
           tester.widget<WiredCanvas>(ring).painter as WiredRoundedRectangleBase;
       expect(painter.borderColor, ink);
-      // The ring surrounds the chip rather than tracing its outline.
-      final chip = tester.getRect(findWired<WiredChoiceChip>());
+      // The ring surrounds the drawn chip rather than tracing its outline.
+      final chip = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(WiredTapTarget),
+              matching: find.byType(RepaintBoundary),
+            )
+            .first,
+      );
       final ringRect = tester.getRect(ring);
       expect(ringRect.left, lessThan(chip.left));
       expect(ringRect.bottom, greaterThan(chip.bottom));

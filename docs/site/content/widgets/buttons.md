@@ -40,6 +40,7 @@ WiredButton(
 ### Notes
 
 - Rectangular buttons are at least `kWiredButtonHeight` (42) tall and grow with their label, keeping `kWiredButtonPadding` (16 at the sides, 8 above and below) between the ink and the text at any font size or text scale. The padding is the same on every platform: Material's compact desktop density no longer takes 8 pixels off it on macOS, Windows, and Linux.
+- Labels are 16 pixels at medium weight (`labelWeight` overrides the weight), so a button's words read at a glance on a phone. A label's own `TextStyle` still wins.
 - Every button is one semantics node: a button with its enabled state, tap and focus actions, and a label. `semanticLabel` replaces the label text rather than being read alongside it.
 - `WiredElevatedButton` and `WiredFilledButton` take the same `seed`, as `WiredOutlinedButton` already did.
 - The border is drawn with a `RoughBoxDecoration` using the theme's `borderColor`.
@@ -296,6 +297,7 @@ HookBuilder(
 ### Notes
 
 - The inner icon renders at `iconSize`, which defaults to 50% of `size`.
+- A button drawn smaller than 48 pixels still takes taps across 48x48 (`kWiredMinTapTarget`), with the circle centred in a `WiredTapTarget`. Toolbars in the storybook and example app draw it at 48.
 - The standard and outlined circles use `RoughFilter.noFiller` so only the hand-drawn border is visible.
 - With `onPressed: null` and no explicit `color` or `iconColor`, the glyph uses `theme.disabledTextColor`, and a filled or tonal wash fades to 35%.
 - Built on `package:flutter/widgets.dart` alone: no Material `IconButton` underneath, so it works in a `SkribbleApp` without a Material ancestor.

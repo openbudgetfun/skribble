@@ -54,6 +54,9 @@ Future<void> _writeNote(WidgetTester tester, String title) async {
   await tester.tap(find.bySemanticsLabel('Create new note'));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField).first, title);
+  // Let the focused field scroll itself into view first, so it doesn't pull
+  // the page back up after the save button is brought on screen.
+  await tester.pumpAndSettle();
   await tester.ensureVisible(find.text('Create note'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Create note'));

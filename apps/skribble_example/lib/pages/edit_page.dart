@@ -62,7 +62,6 @@ class EditPage extends HookWidget {
       appBar: WiredAppBar(
         leading: WiredIconButton(
           icon: Icons.arrow_back,
-          size: 40,
           onPressed: () => Navigator.pop(context),
           semanticLabel: 'Go back',
         ),

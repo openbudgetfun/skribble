@@ -72,8 +72,14 @@ class ChartsAndMaps extends StatelessComponent {
       classes: 'companion-card reveal',
       child: Component.fragment([
         el('div', [
+          // The same highlighter swipe as the widget cards' names.
           el('h3', [
-            el('code', [t(widget)]),
+            WiredHighlight(
+              kind: WiredHighlightKind.marker,
+              seed: seed,
+              color: 'var(--wash)',
+              child: el('code', [t(widget)]),
+            ),
           ]),
           anchor(
             href,

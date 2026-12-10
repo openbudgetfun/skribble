@@ -1490,7 +1490,7 @@ svg {
 }
 
 .play-head code {
-  font-size: 1rem;
+  font-size: 1.15rem;
 }
 
 .section h2 .skribble-highlight--circle {
@@ -1517,6 +1517,7 @@ svg {
 
 .companion-card {
   --d: 0;
+  --wash: var(--sky);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1525,6 +1526,7 @@ svg {
 
 .companion-card:nth-child(2) {
   --d: 1;
+  --wash: var(--pink);
 }
 
 .companion-art {
@@ -2200,22 +2202,21 @@ svg {
   }
 }
 
-/* Each widget card wears its name on a colourful sticker. */
-.play-head h3 {
-  padding: 2px 10px;
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  background: var(--sticker, var(--sun));
+/* Each widget card wears its name in a highlighter swipe of the card's
+   wash (set on the highlight in showcase.dart), as each section title does
+   in the storybook: the same lettering, ink on the wash in light and
+   dark. */
+.play-head h3 .skribble-highlight--marker {
+  padding: 3px 10px;
+  line-height: 1.5;
   color: var(--on-coral);
-  transform: rotate(-1.5deg);
 }
 
-.play-card:nth-child(6n + 2) .play-head h3 { --sticker: var(--sky); transform: rotate(1deg); }
-.play-card:nth-child(6n + 3) .play-head h3 { --sticker: var(--pink); }
-.play-card:nth-child(6n + 4) .play-head h3 { --sticker: var(--mint); transform: rotate(1.5deg); }
-.play-card:nth-child(6n + 5) .play-head h3 { --sticker: var(--lilac); }
-.play-card:nth-child(6n) .play-head h3 { --sticker: var(--tangerine); transform: rotate(-1deg); }
+.play-head h3 code {
+  font-family: inherit;
+}
 
-/* Each widget card is colour-coded with its sticker's wash: a soft tint
+/* Each widget card is colour-coded with its highlight's wash: a soft tint
    on day paper, a glowing night tint on night paper (warm washes take the
    deep berry in --wash-night), with the full wash in its outline. */
 .play-card { --wash: var(--sun); --wash-night: var(--sun-night); }

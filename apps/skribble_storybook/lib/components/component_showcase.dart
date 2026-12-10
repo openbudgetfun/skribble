@@ -36,8 +36,9 @@ class ComponentShowcase extends HookWidget {
           Text(
             title,
             style: TextStyle(
-              fontSize: wide ? 17 : 16,
+              fontSize: wide ? 19 : 17,
               fontWeight: FontWeight.bold,
+              letterSpacing: 0,
             ),
           ),
           if (description != null) ...[
@@ -45,7 +46,8 @@ class ComponentShowcase extends HookWidget {
             Text(
               description!,
               style: TextStyle(
-                fontSize: wide ? 15 : 14,
+                fontSize: wide ? 16 : 15,
+                letterSpacing: 0,
                 color: theme.disabledTextColor,
               ),
             ),

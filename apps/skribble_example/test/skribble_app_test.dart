@@ -85,6 +85,10 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Create new note'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText).first, 'Buy ink');
+      await tester.pumpAndSettle();
+      // Bring the save button on screen before tapping it.
+      await tester.ensureVisible(find.text('Create note'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Create note'));
       await tester.pumpAndSettle();
 

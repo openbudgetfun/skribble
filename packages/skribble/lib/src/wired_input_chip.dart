@@ -6,6 +6,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_chip_delete_button.dart';
 import 'wired_fit_text.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn input chip, corresponding to Flutter's [InputChip].
@@ -85,71 +86,76 @@ class WiredInputChip extends HookWidget {
       selected: selected,
       button: canActivate,
       enabled: canActivate,
-      child: buildWiredElement(
-        child: WiredActivatable(
-          onActivate: onActivate,
-          child: Opacity(
-            opacity: enabled ? 1.0 : 0.5,
-            child: IntrinsicWidth(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: kWiredChipHeight),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Positioned.fill(
-                      child: WiredCanvas(
-                        painter: WiredRoundedRectangleBase(
-                          strokeWidth: theme.strokeWidth,
-                          borderRadius: BorderRadius.circular(16),
-                          fillColor: selected
-                              ? theme.markerColor
-                              : theme.fillColor,
-                          borderColor: theme.borderColor,
-                        ),
-                        fillerType: selected
-                            ? RoughFilter.solidFiller
-                            : RoughFilter.noFiller,
-                      ),
-                    ),
-                    Padding(
-                      padding: kWiredButtonPadding,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (avatar != null) ...[
-                            avatar!,
-                            const SizedBox(width: 6),
-                          ],
-                          Flexible(
-                            child: WiredFitText.wrap(
-                              style: TextStyle(
-                                color: foreground,
-                                fontSize: 14,
-                              ),
-                              // A semantic label replaces the label's own text, not joins it.
-                              child: semanticLabel == null
-                                  ? label
-                                  : ExcludeSemantics(child: label),
-                            ),
+      // At least 48 pixels to tap, around the drawn chip.
+      child: WiredTapTarget(
+        child: buildWiredElement(
+          child: WiredActivatable(
+            onActivate: onActivate,
+            child: Opacity(
+              opacity: enabled ? 1.0 : 0.5,
+              child: IntrinsicWidth(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: kWiredChipHeight,
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Positioned.fill(
+                        child: WiredCanvas(
+                          painter: WiredRoundedRectangleBase(
+                            strokeWidth: theme.strokeWidth,
+                            borderRadius: BorderRadius.circular(16),
+                            fillColor: selected
+                                ? theme.markerColor
+                                : theme.fillColor,
+                            borderColor: theme.borderColor,
                           ),
-                          if (onDeleted != null) ...[
-                            const SizedBox(width: 4),
-                            IgnorePointer(
-                              ignoring: !enabled,
-                              child: ExcludeFocus(
-                                excluding: !enabled,
-                                child: WiredChipDeleteButton(
-                                  onDeleted: onDeleted!,
+                          fillerType: selected
+                              ? RoughFilter.solidFiller
+                              : RoughFilter.noFiller,
+                        ),
+                      ),
+                      Padding(
+                        padding: kWiredButtonPadding,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (avatar != null) ...[
+                              avatar!,
+                              const SizedBox(width: 6),
+                            ],
+                            Flexible(
+                              child: WiredFitText.wrap(
+                                style: TextStyle(
                                   color: foreground,
-                                  semanticLabel: deleteButtonSemanticLabel,
+                                  fontSize: 14,
+                                ),
+                                // A semantic label replaces the label's own text, not joins it.
+                                child: semanticLabel == null
+                                    ? label
+                                    : ExcludeSemantics(child: label),
+                              ),
+                            ),
+                            if (onDeleted != null) ...[
+                              const SizedBox(width: 4),
+                              IgnorePointer(
+                                ignoring: !enabled,
+                                child: ExcludeFocus(
+                                  excluding: !enabled,
+                                  child: WiredChipDeleteButton(
+                                    onDeleted: onDeleted!,
+                                    color: foreground,
+                                    semanticLabel: deleteButtonSemanticLabel,
+                                  ),
                                 ),
                               ),
-                            ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -200,50 +206,53 @@ class WiredActionChip extends HookWidget {
       label: semanticLabel,
       button: true,
       enabled: onPressed != null,
-      child: buildWiredElement(
-        child: WiredActivatable(
-          onActivate: onPressed,
-          child: IntrinsicWidth(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: kWiredChipHeight),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Positioned.fill(
-                    child: WiredCanvas(
-                      painter: WiredRoundedRectangleBase(
-                        strokeWidth: theme.strokeWidth,
-                        borderRadius: BorderRadius.circular(16),
-                        borderColor: theme.borderColor,
-                      ),
-                      fillerType: RoughFilter.noFiller,
-                    ),
-                  ),
-                  Padding(
-                    padding: kWiredButtonPadding,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (avatar != null) ...[
-                          avatar!,
-                          const SizedBox(width: 6),
-                        ],
-                        Flexible(
-                          child: WiredFitText.wrap(
-                            style: TextStyle(
-                              color: theme.textColor,
-                              fontSize: 14,
-                            ),
-                            // A semantic label replaces the label's own text, not joins it.
-                            child: semanticLabel == null
-                                ? label
-                                : ExcludeSemantics(child: label),
-                          ),
+      // At least 48 pixels to tap, around the drawn chip.
+      child: WiredTapTarget(
+        child: buildWiredElement(
+          child: WiredActivatable(
+            onActivate: onPressed,
+            child: IntrinsicWidth(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: kWiredChipHeight),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned.fill(
+                      child: WiredCanvas(
+                        painter: WiredRoundedRectangleBase(
+                          strokeWidth: theme.strokeWidth,
+                          borderRadius: BorderRadius.circular(16),
+                          borderColor: theme.borderColor,
                         ),
-                      ],
+                        fillerType: RoughFilter.noFiller,
+                      ),
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: kWiredButtonPadding,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (avatar != null) ...[
+                            avatar!,
+                            const SizedBox(width: 6),
+                          ],
+                          Flexible(
+                            child: WiredFitText.wrap(
+                              style: TextStyle(
+                                color: theme.textColor,
+                                fontSize: 14,
+                              ),
+                              // A semantic label replaces the label's own text, not joins it.
+                              child: semanticLabel == null
+                                  ? label
+                                  : ExcludeSemantics(child: label),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

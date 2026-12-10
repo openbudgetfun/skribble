@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
 import 'wired_icon.dart';
+import 'wired_tap_target.dart';
 
 /// The hand-drawn close mark at the end of a deletable chip.
 ///
@@ -35,13 +36,18 @@ class WiredChipDeleteButton extends StatelessWidget {
       button: true,
       enabled: true,
       label: semanticLabel ?? 'Delete',
-      child: WiredActivatable(
-        onActivate: onDeleted,
-        child: WiredSvgIcon(
-          data: SkribbleGlyphs.close,
-          size: 16,
-          color: color,
-          weight: 300,
+      // Its own 32-pixel target inside the chip, so the small mark is easy
+      // to hit without growing the chip past its height.
+      child: WiredTapTarget(
+        minSize: const Size.square(32),
+        child: WiredActivatable(
+          onActivate: onDeleted,
+          child: WiredSvgIcon(
+            data: SkribbleGlyphs.close,
+            size: 18,
+            color: color,
+            weight: 400,
+          ),
         ),
       ),
     );

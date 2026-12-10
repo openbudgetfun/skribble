@@ -563,7 +563,7 @@ HookBuilder(
 
 ## Tap targets
 
-`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` draw small, but each takes taps across at least 48x48 logical pixels (`kWiredMinTapTarget`), the minimum in [Material's accessibility guidance](https://m3.material.io/foundations/designing/structure) and above [Apple's 44 pt](https://developer.apple.com/design/human-interface-guidelines/accessibility). The drawing keeps its size and sits in the middle of that area, and a tap in the padding counts as a tap on the control. Pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` where something larger, such as a list tile, already takes the tap.
+`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, `WiredCupertinoSwitch`, every chip, and `WiredIconButton` draw small, but each takes taps across at least 48x48 logical pixels (`kWiredMinTapTarget`), the minimum in [Material's accessibility guidance](https://m3.material.io/foundations/designing/structure) and above [Apple's 44 pt](https://developer.apple.com/design/human-interface-guidelines/accessibility). The drawing keeps its size and sits in the middle of that area, and a tap in the padding counts as a tap on the control. On the switches, checkbox, and toggle, pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` where something larger, such as a list tile, already takes the tap.
 
 Wrap a small control of your own in `WiredTapTarget` for the same behaviour:
 
