@@ -101,7 +101,8 @@ class WiredBadge extends HookWidget {
                             label!,
                             style: TextStyle(
                               color: theme.onColor(fill),
-                              fontSize: 10,
+                              // Readable numerals: 11 pixels, bold.
+                              fontSize: 11,
                               fontWeight: FontWeight.bold,
                               height: 1.2,
                             ),

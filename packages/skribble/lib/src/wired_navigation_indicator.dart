@@ -198,13 +198,14 @@ class _NavigationBadge extends HookWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
           child: Text(
             label,
             maxLines: 1,
             style: TextStyle(
               color: theme.onColor(fill),
-              fontSize: 10,
+              // Readable numerals: 11 pixels, bold.
+              fontSize: 11,
               fontWeight: FontWeight.bold,
               height: 1.2,
             ),

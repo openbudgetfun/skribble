@@ -7,12 +7,14 @@ import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
+import 'wired_navigation_indicator.dart';
 import 'wired_theme.dart';
 
-/// A tab bar with hand-drawn underline indicators.
+/// A tab bar over a hand-drawn underline: the selected tab sits on a marker
+/// pill in the theme's `markerColor`, with its label in `onMarkerColor`.
 ///
 /// Each label stays on one line, with an ellipsis when it does not fit, and
-/// the selected tab's underline sits below it, clear of its letters. The
+/// the underline sits below the labels, clear of their letters. The
 /// bar is at least [height] tall and grows with large text, keeping the
 /// ink padding between each label and its underline; inside a slot with a
 /// fixed height, such as an app bar's `bottom`, it is exactly that tall. Tabs
@@ -122,51 +124,38 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
               Expanded(
                 child: Center(
                   child: Padding(
-                    // The ink padding above the selected tab's underline;
-                    // nothing is drawn above the label, so less room
-                    // there keeps a one-line bar at its usual height.
-                    padding: EdgeInsets.fromLTRB(
-                      8,
-                      4,
-                      8,
-                      kWiredInkPadding.bottom,
-                    ),
+                    // The marker pill keeps the ink padding around the
+                    // label itself, so only a little room is left above and
+                    // below it, keeping a one-line bar at its usual height.
+                    padding: const EdgeInsets.fromLTRB(4, 2, 4, 3),
                     // The tab's label above already says this, with the
                     // tab's position.
+                    // The selected tab sits on a marker pill, the same
+                    // selection mark as chips, segments, and navigation.
                     child: ExcludeSemantics(
-                      child: WiredFitText(
-                        label,
-                        style: TextStyle(
-                          color: selected
-                              ? theme.textColor
-                              : theme.disabledTextColor,
-                          fontWeight: selected
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          fontSize: 14,
+                      child: WiredNavigationIndicator(
+                        visible: selected,
+                        color: theme.markerColor,
+                        radius: 14,
+                        seed: index + 1,
+                        padding: kWiredInkPadding,
+                        child: WiredFitText(
+                          label,
+                          style: TextStyle(
+                            color: selected
+                                ? theme.onMarkerColor
+                                : theme.disabledTextColor,
+                            fontWeight: selected
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            fontSize: 14,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-              if (selected)
-                SizedBox(
-                  height: theme.inkExtent,
-                  child: WiredCanvas(
-                    painter: WiredLineBase(
-                      x1: 0,
-                      y1: 0,
-                      x2: double.infinity,
-                      y2: 0,
-                      strokeWidth: 3,
-                      borderColor: theme.borderColor,
-                    ),
-                    fillerType: RoughFilter.noFiller,
-                  ),
-                )
-              else
-                SizedBox(height: theme.inkExtent),
             ],
           ),
         ),

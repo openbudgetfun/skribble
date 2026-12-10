@@ -357,7 +357,7 @@ HookBuilder(
 
 ## WiredTabBar
 
-A tab bar with hand-drawn underline indicators. Each tab label gets a sketchy line beneath it when selected.
+A tab bar over a hand-drawn underline. The selected tab sits on a marker pill in the theme's `markerColor`, with its label in `onMarkerColor`, the same selection mark as chips, segments, and the navigation bars. The pill keeps the ink padding around the label, and the bar still fits a 48-pixel app bar slot.
 
 ```dart
 // Live example: tab-bar

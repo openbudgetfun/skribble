@@ -68,18 +68,20 @@ final class WiredChartStyle {
       // themselves glow; on day paper deeper tones of the same hues keep at
       // least 3:1 against the paper.
       rise: dark ? WiredPalette.mint : const Color(0xFF0E9F6E),
-      fall: dark ? WiredPalette.cherryGlow : const Color(0xFFE5383B),
+      // A berry rather than a stock-ticker red, so falling candles sit in
+      // skribble's palette next to the tomato accent instead of fighting it.
+      fall: dark ? WiredPalette.cherryGlow : const Color(0xFFD81B60),
       indicatorColors: dark
           ? const [
+              WiredPalette.grape,
               WiredPalette.sky,
               WiredPalette.sunshine,
-              WiredPalette.grape,
               WiredPalette.tangerine,
             ]
           : const [
-              Color(0xFF2F7DE1),
+              Color(0xFF7C4DDB),
+              Color(0xFF1C7ED6),
               Color(0xFFD9731A),
-              Color(0xFF8B5CF6),
               Color(0xFFCF1748),
             ],
       handDrawn: handDrawn,

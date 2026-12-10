@@ -168,12 +168,17 @@ void main() {
       );
 
       final label = tester.getRect(find.text('Reviews'));
+      // The first hand-drawn line, not the selected tab's marker pill.
       final underline = tester
           .getRect(
             find
                 .descendant(
                   of: find.byType(WiredTabBar),
-                  matching: find.byType(WiredCanvas),
+                  matching: find.byWidgetPredicate(
+                    (widget) =>
+                        widget is WiredCanvas &&
+                        widget.painter is WiredLineBase,
+                  ),
                 )
                 .first,
           )

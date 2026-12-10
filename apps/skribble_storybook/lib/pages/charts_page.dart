@@ -72,6 +72,20 @@ class ChartsPage extends HookWidget {
       return timer.cancel;
     }, [live.value, interval.value]);
 
+    // About seven pixels a candle: a phone shows a readable stretch of the
+    // day instead of squeezing every candle into a striped smear.
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final gutter = screenWidth >= kShowcaseTwoColumnWidth ? 28.0 : 16.0;
+    final fit = ((screenWidth - 2 * gutter - 24) / 7).clamp(24, 90).round();
+    useEffect(() {
+      final total = controller.candles.length.toDouble();
+      controller.setViewport(
+        (total - fit).clamp(0, total).toDouble(),
+        fit.toDouble(),
+      );
+      return null;
+    }, [fit]);
+
     // The chart takes the page's own paper and inks, and "Night" draws it
     // on night paper whatever the page is on.
     final pageTheme = WiredTheme.of(context);
@@ -91,9 +105,7 @@ class ChartsPage extends HookWidget {
       body: SingleChildScrollView(
         key: ChartDemoKeys.scroll,
         // The same gutter as the other storybook pages.
-        padding: EdgeInsets.all(
-          MediaQuery.sizeOf(context).width >= kShowcaseTwoColumnWidth ? 28 : 16,
-        ),
+        padding: EdgeInsets.all(gutter),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

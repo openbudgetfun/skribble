@@ -227,7 +227,7 @@ Removing or replacing a drawing, selecting another drawing, or replacing its ann
 
 ## Palette and dark themes
 
-`WiredChartStyle` is explicit: the default is a light paper palette whatever the app theme. To match the app, build the style from the theme. On a dark theme, rising, falling, and indicator inks switch to lighter tones that keep at least 3:1 contrast against the night paper.
+`WiredChartStyle` is explicit: the default is a light paper palette whatever the app theme. To match the app, build the style from the theme. On a dark theme, rising, falling, and indicator inks switch to lighter tones that keep at least 3:1 contrast against the night paper. Falling candles are a berry rather than a ticker red, so they sit in skribble's palette beside the tomato accent, and the first indicator line is grape, then sky. On a phone, start the chart zoomed to about one candle per seven pixels with `controller.setViewport`, as the storybook does, so the candles stay readable.
 
 ```dart
 // Static example: configuration

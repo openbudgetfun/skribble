@@ -219,7 +219,7 @@ void main() {
       expect(tint.computeLuminance(), closeTo(night.computeLuminance(), 0.01));
     });
 
-    test('keeps the wash hue, more saturated than a plain mix', () {
+    test('glows more than a plain mix, never greying out', () {
       for (final wash in WiredColorway.sunny.accents) {
         final plain = WiredPalette.mix(wash, night, 0.14);
         final tint = WiredPalette.nightTint(wash, night);
@@ -233,6 +233,15 @@ void main() {
       for (final wash in WiredColorway.sunny.accents) {
         final tint = WiredPalette.nightTint(wash, night);
         expect(contrast(tint, WiredPalette.paper), greaterThan(7));
+      }
+    });
+
+    test('turns warm washes into deep berries, not olive or brown', () {
+      for (final wash in [WiredPalette.sunshine, WiredPalette.tangerine]) {
+        final tint = WiredPalette.nightTint(wash, night);
+        // Red and blue lead green: a berry, not a yellow-brown.
+        expect(tint.r, greaterThan(tint.g));
+        expect(tint.b, greaterThan(tint.g));
       }
     });
 

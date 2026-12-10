@@ -654,7 +654,7 @@ class _RailPaneSlot extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: LayoutBuilder(
-        builder: (context, box) => box.maxWidth < 110
+        builder: (context, box) => box.maxWidth < 180
             ? const SizedBox.shrink()
             : _RailPane(index: index),
       ),

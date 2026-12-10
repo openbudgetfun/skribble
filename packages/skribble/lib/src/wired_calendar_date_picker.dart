@@ -61,11 +61,19 @@ class WiredCalendarDatePicker extends HookWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(12),
+            // Narrow at the sides, so the month name has room on a phone.
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
             // The selected day and year are marked with the highlighter,
-            // as every selection in skribble is.
+            // as every selection in skribble is. The month name is set in
+            // full ink, tightly, so it reads and fits on a phone.
             child: Theme(
               data: Theme.of(context).copyWith(
+                textTheme: Theme.of(context).textTheme.copyWith(
+                  titleSmall: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    color: theme.textColor,
+                    letterSpacing: 0,
+                  ),
+                ),
                 datePickerTheme: DatePickerThemeData(
                   dayBackgroundColor: _marked(theme.markerColor),
                   dayForegroundColor: _markedInk(theme),

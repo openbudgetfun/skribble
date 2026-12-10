@@ -228,7 +228,7 @@ WiredBadge(
 
 ### Notes
 
-- A badge with a label is a pill pinned to the child's top-end corner and nudged out past it, so the count sits on the corner instead of covering the icon. A dot badge stays where it was.
+- A badge's label is 11 pixels and bold. A badge with a label is a pill pinned to the child's top-end corner and nudged out past it, so the count sits on the corner instead of covering the icon. A dot badge stays where it was.
 - The badge is positioned at `right: -6, top: -6`.
 - Dot badges are a 16px circle; labeled badges are a rounded pill that grows with the label, so the text never spills past the ink.
 - Both are washed solid with the background colour, and labels use bold 10px text in `theme.textColor`.

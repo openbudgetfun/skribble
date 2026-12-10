@@ -191,7 +191,7 @@ The full list of washes is on the [theme system](/core/theme-system#colourways) 
 
 ### Tints on night paper
 
-A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 14% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`.
+A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 14% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Warm washes would come out grey-mauve or brown, so sunshine takes a raspberry plum and tangerine a wine instead. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`, and gives its sunshine and tangerine cards the same berries (`--sun-night`, `--tangerine-night`).
 
 ## Make it move
 
