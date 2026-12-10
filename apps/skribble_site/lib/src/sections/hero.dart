@@ -53,7 +53,9 @@ class Hero extends StatelessComponent {
                     ),
                   ],
                 ),
-                t('drawn by hand'),
+                // The full stop sits inside the highlight, so it never
+                // drifts away from the words or wraps alone.
+                t('drawn by hand.'),
                 doodle(
                   width: 420,
                   height: 24,
@@ -73,7 +75,6 @@ class Hero extends StatelessComponent {
                   ],
                 ),
               ], 'hero-highlight'),
-              t('.'),
             ],
             'hero-title pop',
             {'id': 'hero-title', 'style': '--i:1'},

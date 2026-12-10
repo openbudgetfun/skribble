@@ -83,7 +83,7 @@ class FeedbackPage extends HookWidget {
               ComponentShowcase(
                 title: 'Linear Progress',
                 description:
-                    'A marker fill that glides to each new value. Without a '
+                    'A sky-blue fill that glides to each new value. Without a '
                     'value it sweeps, for work of unknown length.',
                 child: Column(
                   children: [

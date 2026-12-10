@@ -11,6 +11,8 @@
      Flutter's WiredPalette.nightTint does. */
   --tint: 20%;
   --tint-lift: 1;
+  --sun-night: #4f1d4c;
+  --tangerine-night: #551433;
   --paper: #fffafe;
   --paper-2: #fef0fc;
   --paper-3: #ffddef;
@@ -73,7 +75,7 @@
     --rise: #4ad496;
     --fall: #f7857d;
     --on-coral: #181232;
-    --logo-face: #413362;
+    --logo-face: #7b52d6;
     --tok-k: #f0a6e4;
     --tok-s: #8ae6b4;
     --tok-t: #8fd0ff;
@@ -96,7 +98,7 @@
   --rise: #4ad496;
   --fall: #f7857d;
   --on-coral: #181232;
-  --logo-face: #413362;
+  --logo-face: #7b52d6;
   --tok-k: #f0a6e4;
   --tok-s: #8ae6b4;
   --tok-t: #8fd0ff;
@@ -644,7 +646,7 @@ svg {
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-size: clamp(2.2rem, 7vw, 5rem);
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.04;
@@ -734,7 +736,7 @@ svg {
 .install-copy {
   min-height: 40px;
   padding: 4px 14px;
-  border: 1.5px dashed var(--rule);
+  border: 2px solid var(--ink);
   border-radius: 10px;
   background: var(--paper);
   color: var(--ink);
@@ -1756,9 +1758,11 @@ svg {
 
 /* ---------- Art ---------- */
 
+/* Column counts divide the sets (21 emoji, 16 icons), so every row is
+   full rather than ending in a ragged orphan row. */
 .emoji-wall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin: 0;
   padding: 0;
@@ -1809,11 +1813,21 @@ svg {
 
 .icon-wall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin: 40px 0 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 760px) {
+  .emoji-wall {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .icon-wall {
+    grid-template-columns: repeat(8, 1fr);
+  }
 }
 
 .icon {
@@ -1824,6 +1838,8 @@ svg {
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .icon svg {
@@ -2200,19 +2216,19 @@ svg {
 .play-card:nth-child(6n) .play-head h3 { --sticker: var(--tangerine); transform: rotate(-1deg); }
 
 /* Each widget card is colour-coded with its sticker's wash: a soft tint
-   on day paper. On night paper a tint of a warm wash turns brown, so the
-   card stays indigo and the wash glows in its outline instead. */
-.play-card { --wash: var(--sun); }
-.play-card:nth-child(6n + 2) { --wash: var(--sky); }
-.play-card:nth-child(6n + 3) { --wash: var(--pink); }
-.play-card:nth-child(6n + 4) { --wash: var(--mint); }
-.play-card:nth-child(6n + 5) { --wash: var(--lilac); }
-.play-card:nth-child(6n) { --wash: var(--tangerine); }
+   on day paper, a glowing night tint on night paper (warm washes take the
+   deep berry in --wash-night), with the full wash in its outline. */
+.play-card { --wash: var(--sun); --wash-night: var(--sun-night); }
+.play-card:nth-child(6n + 2) { --wash: var(--sky); --wash-night: initial; }
+.play-card:nth-child(6n + 3) { --wash: var(--pink); --wash-night: initial; }
+.play-card:nth-child(6n + 4) { --wash: var(--mint); --wash-night: initial; }
+.play-card:nth-child(6n + 5) { --wash: var(--lilac); --wash-night: initial; }
+.play-card:nth-child(6n) { --wash: var(--tangerine); --wash-night: var(--tangerine-night); }
 
 /* Each pen card takes the wash of its wavy underline. The ink frames are
    rounded, so the tint follows their corners. */
 .pen-card { --wash: var(--mint); border-radius: 22px; }
-.pen-card:nth-child(2) { --wash: var(--sun); }
+.pen-card:nth-child(2) { --wash: var(--sun); --wash-night: var(--sun-night); }
 .pen-card:nth-child(3) { --wash: var(--pink); }
 .play-card { border-radius: 18px; }
 
@@ -2224,6 +2240,20 @@ svg {
 @supports (color: oklch(from red l c h)) {
   :is(.play-card, .pen-card) {
     background: oklch(from color-mix(in oklab, var(--wash) var(--tint), var(--paper)) l calc(c * var(--tint-lift)) h);
+  }
+}
+
+/* On night paper a warm wash cancels the night's blue and its tint goes
+   grey-mauve or brown, so sunshine and tangerine cards take a deep berry
+   instead (raspberry plum and wine), the same as Flutter's
+   WiredPalette.nightTint. */
+:root[data-theme="dark"] :is(.play-card, .pen-card) {
+  background: var(--wash-night, oklch(from color-mix(in oklab, var(--wash) var(--tint), var(--paper)) l calc(c * var(--tint-lift)) h));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.play-card, .pen-card) {
+    background: var(--wash-night, oklch(from color-mix(in oklab, var(--wash) var(--tint), var(--paper)) l calc(c * var(--tint-lift)) h));
   }
 }
 

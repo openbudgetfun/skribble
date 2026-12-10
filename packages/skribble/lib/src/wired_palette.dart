@@ -120,18 +120,44 @@ abstract final class WiredPalette {
   /// the wash mixed into the night in OKLab, as [mix] does, with the
   /// result's colourfulness (OKLab chroma) lifted 1.8 times.
   ///
-  /// A plain mix greys out on night paper, and warm washes turn olive or
-  /// brown. The lift keeps the tint glowing faintly in the wash's own hue,
-  /// leaning to the night's indigo, while staying dark enough for paper
-  /// ink. Use it for panels, banners, and sections in a dark theme, with the
-  /// full wash in the surface's outline or heading.
+  /// A plain mix greys out on night paper. The lift keeps the tint glowing
+  /// faintly in the wash's own hue, leaning to the night's indigo, while
+  /// staying dark enough for paper ink.
+  ///
+  /// Warm washes (yellows and oranges, OKLCH hue 20° to 140°) cancel the
+  /// night's blue and come out grey-mauve, and a dark yellow or orange is
+  /// olive or brown. They take a deep berry instead: sunshine a raspberry
+  /// plum, tangerine a wine, each in its own hue and as colourful as the
+  /// cool tints, so a yellow panel glows on the night rather than going
+  /// muddy.
+  ///
+  /// Use it for panels, banners, and sections in a dark theme, with the full
+  /// wash in the surface's outline or heading.
   static Color nightTint(Color wash, Color night, {double amount = 0.14}) {
     final t = amount.clamp(0.0, 1.0);
+    if (t == 0) return night;
     final a = _toOklab(wash);
     final b = _toOklab(night);
     const lift = 1.8;
+    final lightness = b.$1 + (a.$1 - b.$1) * t;
+    final washChroma = math.sqrt(a.$2 * a.$2 + a.$3 * a.$3);
+    final washHue = (math.atan2(a.$3, a.$2) * 180 / math.pi) % 360;
+    if (washHue >= 20 && washHue <= 140 && washChroma > 0.02) {
+      // Tangerine (about 58°) lands on wine (355°), sunshine (about 98°)
+      // on raspberry plum (330°); the strength follows the wash's own
+      // colourfulness and the amount, so a pastel stays gentle.
+      final hue = (355 - (washHue - 58) * 0.625) * math.pi / 180;
+      final strength = math.min(1, washChroma / 0.12) * math.min(1, t / 0.14);
+      final chroma = 0.10 * strength;
+      return _fromOklab(
+        lightness + 0.02 * strength,
+        chroma * math.cos(hue),
+        chroma * math.sin(hue),
+        night.a,
+      );
+    }
     return _fromOklab(
-      b.$1 + (a.$1 - b.$1) * t,
+      lightness,
       (b.$2 + (a.$2 - b.$2) * t) * lift,
       (b.$3 + (a.$3 - b.$3) * t) * lift,
       night.a,
