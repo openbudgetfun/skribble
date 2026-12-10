@@ -24,6 +24,11 @@ void main() {
 
     testWidgets('shows WiredCard section', (tester) async {
       await navigateToLayout(tester);
+      await tester.scrollUntilVisible(
+        find.text('WiredCard'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
       expect(find.text('WiredCard'), findsOneWidget);
     });
 

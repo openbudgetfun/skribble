@@ -17,7 +17,6 @@ class StorybookBackButton extends HookWidget {
     // The same circled arrow as the example app's back button.
     return WiredIconButton(
       icon: Icons.arrow_back,
-      size: 40,
       semanticLabel: 'Back',
       onPressed: () => Navigator.maybePop(context),
     );

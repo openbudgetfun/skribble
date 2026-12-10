@@ -7,6 +7,7 @@ import 'motion/wired_ink_response.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_tooltip.dart';
 
@@ -214,39 +215,42 @@ class WiredIconButton extends HookWidget {
           child: _withTooltip(
             tooltip,
             buildWiredElement(
-              child: WiredActivatable(
-                onActivate: onPressed,
-                states: states,
-                autofocus: autofocus,
-                focusNode: focusNode,
-                child: SizedBox(
-                  width: size,
-                  height: size,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Positioned.fill(
-                        child: WiredCanvas(
-                          painter: WiredCircleBase(
-                            strokeWidth: theme.strokeWidth,
-                            diameterRatio: 0.85,
-                            fillColor: paintedWash ?? const Color(0x00000000),
-                            borderColor: theme.borderColor,
+              // A smaller drawn button still takes taps across 48 pixels.
+              child: WiredTapTarget(
+                child: WiredActivatable(
+                  onActivate: onPressed,
+                  states: states,
+                  autofocus: autofocus,
+                  focusNode: focusNode,
+                  child: SizedBox(
+                    width: size,
+                    height: size,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned.fill(
+                          child: WiredCanvas(
+                            painter: WiredCircleBase(
+                              strokeWidth: theme.strokeWidth,
+                              diameterRatio: 0.85,
+                              fillColor: paintedWash ?? const Color(0x00000000),
+                              borderColor: theme.borderColor,
+                            ),
+                            fillerType: paintedWash == null
+                                ? RoughFilter.noFiller
+                                : RoughFilter.solidFiller,
                           ),
-                          fillerType: paintedWash == null
-                              ? RoughFilter.noFiller
-                              : RoughFilter.solidFiller,
                         ),
-                      ),
-                      ExcludeSemantics(
-                        excluding: semanticLabel != null,
-                        child: WiredIcon(
-                          icon: selected ? (selectedIcon ?? icon) : icon,
-                          color: effectiveIconColor,
-                          size: effectiveIconSize,
+                        ExcludeSemantics(
+                          excluding: semanticLabel != null,
+                          child: WiredIcon(
+                            icon: selected ? (selectedIcon ?? icon) : icon,
+                            color: effectiveIconColor,
+                            size: effectiveIconSize,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

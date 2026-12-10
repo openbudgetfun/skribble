@@ -8,6 +8,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
 import 'wired_icon.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
 /// A filter chip with a hand-drawn border and optional checkmark.
@@ -53,64 +54,67 @@ class WiredFilterChip extends HookWidget {
       selected: selected,
       button: true,
       enabled: onActivate != null,
-      child: buildWiredElement(
-        child: WiredActivatable(
-          onActivate: onActivate,
-          child: IntrinsicWidth(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: kWiredChipHeight),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Positioned.fill(
-                    child: WiredCanvas(
-                      painter: WiredRoundedRectangleBase(
-                        strokeWidth: theme.strokeWidth,
-                        borderRadius: BorderRadius.circular(16),
-                        fillColor: selected
-                            ? theme.markerColor
-                            : theme.fillColor,
-                        borderColor: theme.borderColor,
-                      ),
-                      fillerType: selected
-                          ? RoughFilter.solidFiller
-                          : RoughFilter.noFiller,
-                      fillerConfig: FillerConfig.build(hachureGap: 3.0),
-                    ),
-                  ),
-                  Padding(
-                    padding: kWiredButtonPadding,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (selected) ...[
-                          WiredSvgIcon(
-                            data: SkribbleGlyphs.check,
-                            size: 16,
-                            color: theme.onMarkerColor,
-                            weight: 300,
-                          ),
-                          const SizedBox(width: 4),
-                        ],
-                        Flexible(
-                          child: WiredFitText.wrap(
-                            style: TextStyle(
-                              color: selected
-                                  ? theme.onMarkerColor
-                                  : theme.textColor,
-                              fontSize: 14,
-                              fontWeight: selected ? FontWeight.w600 : null,
-                            ),
-                            // A semantic label replaces the label's own text, not joins it.
-                            child: semanticLabel == null
-                                ? label
-                                : ExcludeSemantics(child: label),
-                          ),
+      // At least 48 pixels to tap, around the drawn chip.
+      child: WiredTapTarget(
+        child: buildWiredElement(
+          child: WiredActivatable(
+            onActivate: onActivate,
+            child: IntrinsicWidth(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: kWiredChipHeight),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned.fill(
+                      child: WiredCanvas(
+                        painter: WiredRoundedRectangleBase(
+                          strokeWidth: theme.strokeWidth,
+                          borderRadius: BorderRadius.circular(16),
+                          fillColor: selected
+                              ? theme.markerColor
+                              : theme.fillColor,
+                          borderColor: theme.borderColor,
                         ),
-                      ],
+                        fillerType: selected
+                            ? RoughFilter.solidFiller
+                            : RoughFilter.noFiller,
+                        fillerConfig: FillerConfig.build(hachureGap: 3.0),
+                      ),
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: kWiredButtonPadding,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (selected) ...[
+                            WiredSvgIcon(
+                              data: SkribbleGlyphs.check,
+                              size: 16,
+                              color: theme.onMarkerColor,
+                              weight: 300,
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                          Flexible(
+                            child: WiredFitText.wrap(
+                              style: TextStyle(
+                                color: selected
+                                    ? theme.onMarkerColor
+                                    : theme.textColor,
+                                fontSize: 14,
+                                fontWeight: selected ? FontWeight.w600 : null,
+                              ),
+                              // A semantic label replaces the label's own text, not joins it.
+                              child: semanticLabel == null
+                                  ? label
+                                  : ExcludeSemantics(child: label),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

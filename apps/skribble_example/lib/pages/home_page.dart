@@ -154,7 +154,6 @@ class HomePage extends HookWidget {
         leading: Builder(
           builder: (context) => WiredIconButton(
             icon: Icons.menu,
-            size: 40,
             onPressed: () => Scaffold.of(context).openDrawer(),
             semanticLabel: 'Open menu',
           ),

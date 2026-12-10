@@ -122,7 +122,8 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      expect(find.byType(WiredCard), findsWidgets);
+      // The playground card sits just below the fold at 800x600.
+      expect(find.byType(WiredCard, skipOffstage: false), findsWidgets);
     });
   });
 }

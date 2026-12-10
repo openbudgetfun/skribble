@@ -40,7 +40,11 @@ WiredChip(label: Text('Make something lovely'))
 
 ### Keyboard and semantics for every chip
 
-`WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, and `WiredActionChip` join focus traversal while they can be activated, toggle or fire with a tap, Enter, or Space, and draw a sketchy focus outline in the theme's `borderColor` just outside their own ink. Each reports a button with its selected and enabled state. A chip without a callback (`onSelected: null`, `onPressed: null`, or `enabled: false` on an input chip) is disabled: it ignores taps and keys, leaves focus traversal, and offers no tap action to assistive technology.
+`WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, and `WiredActionChip` join focus traversal while they can be activated, toggle or fire with a tap, Enter, or Space, and draw a sketchy focus outline in the theme's `borderColor` just outside their own ink. Each reports a button with its selected and enabled state.
+
+A chip without a callback (`onSelected: null`, `onPressed: null`, or `enabled: false` on an input chip) is disabled: it ignores taps and keys, leaves focus traversal, and offers no tap action to assistive technology.
+
+Every chip draws at least `kWiredChipHeight` (36) tall but lays out at least 48 pixels tall (`kWiredMinTapTarget`), inside a `WiredTapTarget`, so a tap a little above or below the ink still lands; its semantics cover the whole target. The close button on an input chip draws an 18-pixel cross and takes taps across 32x32 beside the label.
 
 ---
 
@@ -276,7 +280,7 @@ Builder(
 
 ## WiredCalendarDatePicker
 
-An inline calendar date picker widget (not a dialog) with hand-drawn day cells and month navigation arrows.
+An inline calendar date picker widget (not a dialog) with hand-drawn day cells and month navigation arrows. It matches `WiredCalendar`: the picked day and year get the same highlighter swipe in the theme's `markerColor` (not a circle), the month name, arrows, and weekday initials are in full ink, and days are 16 pixels. Today is not ringed, as in `WiredCalendar`; screen readers still announce it.
 
 ```dart
 // Live example: calendar-date-picker

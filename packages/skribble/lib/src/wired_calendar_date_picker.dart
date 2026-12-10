@@ -75,13 +75,30 @@ class WiredCalendarDatePicker extends HookWidget {
                   ),
                 ),
                 datePickerTheme: DatePickerThemeData(
+                  // The month, its arrows, and the weekday initials are in
+                  // full ink, like WiredCalendar's header.
+                  subHeaderForegroundColor: theme.textColor,
+                  toggleButtonTextStyle: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0,
+                  ),
+                  weekdayStyle: TextStyle(
+                    color: theme.textColor,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  dayStyle: const TextStyle(fontSize: 16),
+                  // The selected day gets the same highlighter swipe as
+                  // WiredCalendar, not a circle, and today is not ringed.
+                  dayShape: const WidgetStatePropertyAll(_MarkerSwipeBorder()),
+                  todayBorder: BorderSide.none,
                   dayBackgroundColor: _marked(theme.markerColor),
                   dayForegroundColor: _markedInk(theme),
                   yearBackgroundColor: _marked(theme.markerColor),
                   yearForegroundColor: _markedInk(theme),
                   todayBackgroundColor: _marked(theme.markerColor),
                   todayForegroundColor: _markedInk(theme),
-                  todayBorder: BorderSide(color: theme.borderColor),
                 ),
               ),
               child: CalendarDatePicker(
@@ -115,3 +132,42 @@ WidgetStateProperty<Color?> _markedInk(WiredThemeData theme) =>
       if (states.contains(WidgetState.disabled)) return theme.disabledTextColor;
       return theme.textColor;
     });
+
+/// A highlighter swipe across a day cell: a broad, slightly tilted band
+/// with chiselled ends, the shape `WiredHighlight` leaves behind a number.
+class _MarkerSwipeBorder extends OutlinedBorder {
+  const _MarkerSwipeBorder({super.side});
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+
+  Path _swipe(Rect rect) {
+    final w = rect.width;
+    final h = rect.height;
+    return Path()
+      ..moveTo(rect.left + w * 0.04, rect.top + h * 0.26)
+      ..lineTo(rect.left + w * 0.98, rect.top + h * 0.16)
+      ..lineTo(rect.left + w * 0.96, rect.top + h * 0.8)
+      ..lineTo(rect.left + w * 0.02, rect.top + h * 0.88)
+      ..close();
+  }
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _swipe(rect);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _swipe(rect);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (side.style == BorderStyle.none || side.width == 0) return;
+    canvas.drawPath(_swipe(rect), side.toPaint());
+  }
+
+  @override
+  ShapeBorder scale(double t) => _MarkerSwipeBorder(side: side.scale(t));
+
+  @override
+  _MarkerSwipeBorder copyWith({BorderSide? side}) =>
+      _MarkerSwipeBorder(side: side ?? this.side);
+}

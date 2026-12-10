@@ -131,6 +131,30 @@ void main() {
       expectRenders(tester, findWired<WiredIconButton>());
     });
 
+    testWidgets('a small button still takes taps across 48 pixels', (
+      tester,
+    ) async {
+      var taps = 0;
+      await pumpWired(
+        tester,
+        WiredIconButton(
+          icon: roughIconFor('add'),
+          size: 32,
+          onPressed: () => taps++,
+        ),
+      );
+      // The circle draws 32 wide, centred in a 48-pixel tap target.
+      expect(
+        tester.getSize(findWired<WiredIconButton>()),
+        const Size(48, 48),
+      );
+      final target = tester.getRect(findWired<WiredIconButton>());
+      // A tap in the padding, outside the drawn circle, still counts.
+      await tester.tapAt(target.topLeft + const Offset(3, 3));
+      await tester.pumpAndSettle();
+      expect(taps, 1);
+    });
+
     testWidgets('passes a custom icon color through to the icon', (
       tester,
     ) async {

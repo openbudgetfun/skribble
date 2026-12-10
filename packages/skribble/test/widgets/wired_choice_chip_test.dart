@@ -91,9 +91,18 @@ void main() {
 
     testWidgets('is at least kWiredChipHeight tall', (tester) async {
       await pumpApp(tester, WiredChoiceChip(label: const Text('Choice')));
+      // The drawn chip is kWiredChipHeight tall, inside a 48-pixel tap
+      // target.
+      final drawn = find
+          .descendant(
+            of: find.byType(WiredTapTarget),
+            matching: find.byType(RepaintBoundary),
+          )
+          .first;
+      expect(tester.getSize(drawn).height, kWiredChipHeight);
       expect(
         tester.getSize(find.byType(WiredChoiceChip)).height,
-        kWiredChipHeight,
+        kWiredMinTapTarget,
       );
     });
 

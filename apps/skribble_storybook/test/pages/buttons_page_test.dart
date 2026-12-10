@@ -25,6 +25,11 @@ void main() {
 
     testWidgets('shows WiredButton section', (tester) async {
       await navigateToButtons(tester);
+      await tester.scrollUntilVisible(
+        find.text('WiredButton'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
       expect(find.text('WiredButton'), findsOneWidget);
     });
 
