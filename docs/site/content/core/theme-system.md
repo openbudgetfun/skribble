@@ -96,7 +96,7 @@ final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
 
 `WiredPalette.mix` blends in the OKLab colour space, the same as CSS `color-mix(in oklab, grape 15%, paper)`, so a tint keeps its hue instead of greying out the way an sRGB blend does. Indigo ink reads on every tint in light and dark themes.
 
-On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 14% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it:
+On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 14% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a deep berry instead: sunshine a raspberry plum and tangerine a wine.
 
 ```dart
 // Static example: configuration
