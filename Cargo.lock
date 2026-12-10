@@ -76,14 +76,14 @@ dependencies = [
 
 [[package]]
 name = "skribble_core"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "skribble_rough",
 ]
 
 [[package]]
 name = "skribble_rough"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "serde_json",
 ]

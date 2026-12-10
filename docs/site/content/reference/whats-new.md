@@ -7,6 +7,15 @@ description: What changed on skribble.dev, release by release.
 
 What changed on skribble.dev, newest first. These notes come from the website's user-facing changesets and are added when the website is released. The packages keep their own changelogs: see the [releases on GitHub](https://github.com/openbudgetfun/skribble/releases).
 
+## [2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-10)
+
+### Features
+
+- **A brighter skribble.dev in light and dark.** skribble.dev now sits on clean paper by day and a deep indigo night in dark mode, with skribble's vivid colours pushed into the wider Display P3 gamut on screens that can show it. Highlights no longer fade on the dark page. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)
+- **A more polished skribble.dev.** skribble.dev's cards and buttons have rounded hand-drawn corners, sections alternate soft colour bands, dark-mode cards glow in their own colours instead of going grey, and the hero headline, install line, and phone preview fit cleanly on small screens. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #306](https://github.com/openbudgetfun/skribble/pull/306)
+- **Warmer dark mode and tidier details on skribble.dev.** In dark mode, the sunshine and tangerine cards now glow as deep berries instead of going brown, and the logo is visible on night paper. The hero's full stop stays inside its highlight, the Copy button has a solid outline, and the emoji and icon grids fill every row. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #308](https://github.com/openbudgetfun/skribble/pull/308)
+- **Widget names wear a highlighter swipe on skribble.dev.** Each widget card on skribble.dev now marks its name with a highlighter swipe in the card's own colour, the way the storybook marks every section title, in place of a tilted sticker. The charts and maps cards match. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #309](https://github.com/openbudgetfun/skribble/pull/309)
+
 ## [1.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v1.1.0) (2026-11-25)
 
 ### Features

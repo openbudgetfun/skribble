@@ -1,5 +1,39 @@
 # Changelog
 
+## skribble_charts [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.0) (2026-12-10)
+
+### Features
+
+#### A design pass: clearer selection, readable controls, and glowing night panels
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #306](https://github.com/openbudgetfun/skribble/pull/306)
+
+A council of five design reviewers (visual, accessibility, typography, system, and craft) scored skribble's storybook, example app, and landing page from screenshots over several rounds. These are the widget changes that came out of it.
+
+- **Night tints.** `WiredPalette.nightTint(wash, night)` mixes a wash into night paper in OKLab and lifts its colourfulness, so dark panels glow in the wash's own hue instead of turning grey, olive, or brown. `WiredMaterialBanner` uses it on night paper, with the marker drawing the outline.
+- **One selection mark.** `WiredCupertinoTabBar` puts the selected icon on a marker pill, like the other navigation controls. It gains `indicatorColor`, `activeColor` and `inactiveColor` now default to the theme, and its least `height` is 70 (was 50) so the pill keeps the ink padding around the icon. A selected `WiredInputChip` fills with the `markerColor` and writes in `onMarkerColor`, like choice and filter chips.
+- **Switched-on colour.** `WiredRangeSlider` washes the chosen range in the `activeColor`, and `WiredCircularProgress` draws a broad arc in it (`strokeWidth` now defaults to 6).
+- **Readable labels.** Chip labels are 14 pixels. `WiredFilledButton` sets its label at weight 600, and a disabled one keeps a pale trace of its wash. `WiredTextButton` draws a hand-drawn underline. Label badges sit on the child's corner instead of covering the icon, and `WiredBottomNavigationBar` labels share a baseline.
+- **Icons.** `WiredIcon` and `WiredSvgIcon` take a `markerColor` for the `marker` fill style.
+- **Time picker.** The clock face is a soft sky tint with hour ticks, and the minute hand is the accent colour.
+- **Glass labels.** Each `WiredGlass` variant picks its label ink and halo for what shows through it, so tinted and clear panes keep their contrast.
+
+`skribble_charts`: when hand-drawn, falling candles are solid and rising ones hatched, volume bars follow the same rule with rough sides, and indicator lines are 2.2 pixels wide with round caps.
+
+`skribble_jaspr`: `WiredButton`, `WiredBox`, and `WiredCard` draw rounded rectangles like the Flutter widgets (`InkShape.roundedRectangle` with `InkCanvas.radius`), and `WiredBox` pads `0.8rem 1.25rem` so content keeps 8 pixels from the ink.
+
+#### Glowing warm panels at night, a marker tab bar, and readable badges
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #308](https://github.com/openbudgetfun/skribble/pull/308)
+
+Round 6 of the design council.
+
+- **Warm night tints.** `WiredPalette.nightTint` turns sunshine and tangerine into a raspberry plum and a wine on night paper, instead of a grey-mauve or brown, so every dark panel glows.
+- **One selection mark.** `WiredTabBar`'s selected tab sits on a marker pill with its label in `onMarkerColor`, in place of a heavier underline stroke.
+- **Badges.** Badge labels on `WiredBadge` and the navigation icons are 11 pixels, with a little more room inside the pill.
+- **Date picker.** `WiredCalendarDatePicker` sets its month name in full ink, tighter, and with narrower side padding, so "December 2026" fits on a phone.
+- **Charts.** `WiredChartStyle.fromTheme` uses a berry for falling candles in place of a ticker red, and grape as the first indicator colour.
+
 ## skribble_charts [0.4.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.4.1) (2026-11-25)
 
 ### Changed
