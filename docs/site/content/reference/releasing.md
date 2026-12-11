@@ -3,7 +3,7 @@ title: Releasing
 description: How Monochange prepares, validates, and publishes skribble packages.
 ---
 
-The development shell pins monochange 0.21.0 through `devenv.lock`. Run `devenv shell monochange --version` to verify the CLI before preparing a release.
+The development shell pins monochange 0.26.0 through `devenv.lock`. Run `devenv shell monochange --version` to verify the CLI before preparing a release.
 
 skribble publishes packages to pub.dev as one synchronized `main` release group:
 
@@ -208,7 +208,7 @@ That attaches `SkribbleNoto-Kit-<tag>.zip`, `SkribbleNotoSketch-Kit-<tag>.zip`, 
 
 ### Rust crates
 
-`rust:skribble_rough` (`rust/rough`) and `skribble_core` (`rust/core`) share the workspace version in `Cargo.toml` and release together as the `rust` group under `rust/v<version>` tags. Both crates already use crates.io trusted publishing (`openbudgetfun/skribble`, `publish.yml`, environment `publisher`). Because monochange 0.21.0 does not perform the crates.io OIDC exchange itself, `publish.yml` runs `rust-lang/crates-io-auth-action` whenever the tag owns Cargo packages and passes its temporary token to `publish_owned_packages.sh` as `CARGO_REGISTRY_TOKEN`; the action's post step revokes the token when the job ends. `skribble_rough` publishes before `skribble_core` in dependency order; if a `crates_io` publish fails (for example when crates.io's index lags past cargo's own wait window), `publish_owned_packages.sh` waits 60 seconds and retries that crate once before recording a failure. Verification queries `crates.io/api/v1/crates/skribble_rough` and `crates.io/api/v1/crates/skribble_core` using the crate names from their `Cargo.toml` manifests.
+`rust:skribble_rough` (`rust/rough`) and `skribble_core` (`rust/core`) share the workspace version in `Cargo.toml` and release together as the `rust` group under `rust/v<version>` tags. Both crates already use crates.io trusted publishing (`openbudgetfun/skribble`, `publish.yml`, environment `publisher`). Because monochange does not perform the crates.io OIDC exchange itself, `publish.yml` runs `rust-lang/crates-io-auth-action` whenever the tag owns Cargo packages and passes its temporary token to `publish_owned_packages.sh` as `CARGO_REGISTRY_TOKEN`; the action's post step revokes the token when the job ends. `skribble_rough` publishes before `skribble_core` in dependency order; if a `crates_io` publish fails (for example when crates.io's index lags past cargo's own wait window), `publish_owned_packages.sh` waits 60 seconds and retries that crate once before recording a failure. Verification queries `crates.io/api/v1/crates/skribble_rough` and `crates.io/api/v1/crates/skribble_core` using the crate names from their `Cargo.toml` manifests.
 
 ### npm packages
 
