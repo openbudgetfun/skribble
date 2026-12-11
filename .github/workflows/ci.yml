@@ -17,10 +17,10 @@ jobs:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
-      - uses: ifiokjr/monostyle@ab5d8d2f6af6ea12d5655a11ab61b92c2365ddfe # v0.3.27
+      - uses: ifiokjr/monostyle@4a49eb85183756cf540c2167dacfc2193bad1dda # v0.3.29
         if: always()
         with:
-          version: 0.3.27
+          version: 0.3.29
       - name: Keep Figma exports in release assets
         shell: bash
         run: |
