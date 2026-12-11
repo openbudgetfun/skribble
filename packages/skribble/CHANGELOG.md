@@ -2,6 +2,118 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-10)
+
+### Breaking changes
+
+#### Apps declare the Recursive faces they use
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #302](https://github.com/openbudgetfun/skribble/pull/302)
+
+`skribble_font_recursive` no longer registers its 129 faces. Before, every app that depended on `skribble` bundled all of them, about 57 MiB, even with the default Skribble Noto Sketch lettering, because `skribble` depends on the package. The faces now live in `lib/fonts/`, and an app lists the ones it uses in its own pubspec, so it bundles only those.
+
+An app that selects `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` adds the faces for its typeface and level. The new `pubspec_fonts` command prints the entries. By default it prints the four weights skribble's widgets use, upright, about 1.4 MiB:
+
+```bash
+dart run skribble_font_recursive:pubspec_fonts --font casual --level playful
+```
+
+```yaml
+flutter:
+  fonts:
+    - family: SkribblePlayful
+      fonts:
+        - asset: packages/skribble_font_recursive/fonts/SkribblePlayful-Regular.ttf
+          weight: 400
+        # ...Medium 500, SemiBold 600, Bold 700
+```
+
+The families register under their plain names, so `WiredThemeData.fontPackage` and `WiredFont.package` are now null for them, and `qualifiedFontFamily` is the plain family name, such as `SkribblePlayful`. A `TextStyle` of your own drops `package: 'skribble_font_recursive'`:
+
+```dart
+// Before
+TextStyle(fontFamily: 'SkribbleMonoPlayful', package: 'skribble_font_recursive')
+// After
+TextStyle(fontFamily: 'SkribbleMonoPlayful')
+```
+
+A `DefaultTextStyle` of your own that sets `package: theme.fontPackage` makes Flutter prefix a child's plain family with that package, so set it with `fontFamily: theme.qualifiedFontFamily` and no `package`, as `WiredTheme` does.
+
+`WiredFont.package` is now `String?`. `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` still name `skribble_font_recursive` as the package that ships the files. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` for building the entries from Dart.
+
+### Features
+
+#### Brighter, more colourful skribble in light and dark
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #303](https://github.com/openbudgetfun/skribble/pull/303)
+
+skribble looked faded: everything sat on cream paper, every selected or switched-on control was the same sunshine yellow, and dark mode was a grey plum. The palette and how the widgets use it are revamped so a screen is bright and multi-coloured by default.
+
+- **Clean paper and a deep night.** `WiredPalette.paper` is clean white with a whisper of pink (`#fffafe`) instead of cream, `ink` is a deeper indigo (`#2a1a40`), and `night` is a deep indigo (`#181232`) instead of grey plum. `paperBackgroundColor` no longer lifts dark paper toward white, which greyed it out.
+- **Vivid colours at the edge of the gamut.** Every vivid swatch is defined in OKLCH and sits at the edge of sRGB for its lightness. `WiredPalette.magenta` is new. Each still reads with indigo or night lettering at 4.5:1 or better.
+- **Each role has its own colour.** `WiredThemeData.activeColor` (sky blue in sunny) fills switched-on switches, checked checkboxes, selected radios, slider and progress fills, and completed steps; `markerColor` stays the highlighter for selection, and `accentColor` the primary action. Every `WiredColorway` gains `active` and `activeFor`, and `onActiveColor` gives the ink for marks on it. The sunny washes now start with bubblegum, so the first card is no longer yellow.
+- **Tints.** `theme.tintAt(index)` mixes a wash into the paper for big surfaces, and `WiredPalette.mix` blends any two colours in OKLab, the same as CSS `color-mix(in oklab, …)`.
+
+`skribble_jaspr`'s stylesheet uses modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, `light-dark()` pairs that follow `color-scheme` (so `color-scheme: dark` pins a subtree to night paper), `--skribble-active` and `--skribble-on-wash`, text on solid washes that stays readable in dark mode, and `skribble-tint-1` to `skribble-tint-6` classes mixed with `color-mix(in oklab, …)`. Highlights draw at full strength instead of 90% opacity, which turned muddy on night paper.
+
+`skribble_core` follows the same values. `Colorway::active`, `Theme::active`, and `Theme::on_active` are new, and switches and progress bars fill with the active colour. `Palette` gains a public `active` field, so code that builds a `Palette` with a struct literal must set it.
+
+Apps that relied on the old values can pin them: pass `fillColor`, `textColor`, `borderColor`, and `activeColor: theme.markerColor` to `WiredThemeData`, or pick `WiredColorway.quiet` for the calm look.
+
+#### A design pass: clearer selection, readable controls, and glowing night panels
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #306](https://github.com/openbudgetfun/skribble/pull/306)
+
+A council of five design reviewers (visual, accessibility, typography, system, and craft) scored skribble's storybook, example app, and landing page from screenshots over several rounds. These are the widget changes that came out of it.
+
+- **Night tints.** `WiredPalette.nightTint(wash, night)` mixes a wash into night paper in OKLab and lifts its colourfulness, so dark panels glow in the wash's own hue instead of turning grey, olive, or brown. `WiredMaterialBanner` uses it on night paper, with the marker drawing the outline.
+- **One selection mark.** `WiredCupertinoTabBar` puts the selected icon on a marker pill, like the other navigation controls. It gains `indicatorColor`, `activeColor` and `inactiveColor` now default to the theme, and its least `height` is 70 (was 50) so the pill keeps the ink padding around the icon. A selected `WiredInputChip` fills with the `markerColor` and writes in `onMarkerColor`, like choice and filter chips.
+- **Switched-on colour.** `WiredRangeSlider` washes the chosen range in the `activeColor`, and `WiredCircularProgress` draws a broad arc in it (`strokeWidth` now defaults to 6).
+- **Readable labels.** Chip labels are 14 pixels. `WiredFilledButton` sets its label at weight 600, and a disabled one keeps a pale trace of its wash. `WiredTextButton` draws a hand-drawn underline. Label badges sit on the child's corner instead of covering the icon, and `WiredBottomNavigationBar` labels share a baseline.
+- **Icons.** `WiredIcon` and `WiredSvgIcon` take a `markerColor` for the `marker` fill style.
+- **Time picker.** The clock face is a soft sky tint with hour ticks, and the minute hand is the accent colour.
+- **Glass labels.** Each `WiredGlass` variant picks its label ink and halo for what shows through it, so tinted and clear panes keep their contrast.
+
+`skribble_charts`: when hand-drawn, falling candles are solid and rising ones hatched, volume bars follow the same rule with rough sides, and indicator lines are 2.2 pixels wide with round caps.
+
+`skribble_jaspr`: `WiredButton`, `WiredBox`, and `WiredCard` draw rounded rectangles like the Flutter widgets (`InkShape.roundedRectangle` with `InkCanvas.radius`), and `WiredBox` pads `0.8rem 1.25rem` so content keeps 8 pixels from the ink.
+
+#### Glowing warm panels at night, a marker tab bar, and readable badges
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #308](https://github.com/openbudgetfun/skribble/pull/308)
+
+Round 6 of the design council.
+
+- **Warm night tints.** `WiredPalette.nightTint` turns sunshine and tangerine into a raspberry plum and a wine on night paper, instead of a grey-mauve or brown, so every dark panel glows.
+- **One selection mark.** `WiredTabBar`'s selected tab sits on a marker pill with its label in `onMarkerColor`, in place of a heavier underline stroke.
+- **Badges.** Badge labels on `WiredBadge` and the navigation icons are 11 pixels, with a little more room inside the pill.
+- **Date picker.** `WiredCalendarDatePicker` sets its month name in full ink, tighter, and with narrower side padding, so "December 2026" fits on a phone.
+- **Charts.** `WiredChartStyle.fromTheme` uses a berry for falling candles in place of a ticker red, and grape as the first indicator colour.
+
+#### Bigger tap targets, larger button labels, and one calendar look
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #309](https://github.com/openbudgetfun/skribble/pull/309)
+
+Round 7 of the design council.
+
+- **48 pixel tap targets.** `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, `WiredActionChip`, and `WiredIconButton` take taps across at least 48x48 (`kWiredMinTapTarget`) through `WiredTapTarget`, with the drawing unchanged and centred. Chips therefore lay out 48 pixels tall while drawing 36, and their semantics cover the whole target. The input chip's close button draws an 18-pixel cross in a 32x32 target.
+- **Button labels.** Rectangular buttons set their label at 16 pixels, medium weight, where they inherited 14. A label's own `TextStyle` still wins, and `labelWeight` still sets the weight.
+- **One calendar look.** `WiredCalendarDatePicker` marks the picked day and year with the same highlighter swipe as `WiredCalendar`, in place of a filled circle, sets the month, arrows, and weekday initials in full ink, and no longer rings today.
+
+#### Give small controls a 48 pixel tap target
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #297](https://github.com/openbudgetfun/skribble/pull/297)
+
+`WiredSwitch`, `WiredCheckbox`, `WiredToggle`, and `WiredCupertinoSwitch` drew small and took taps only on their ink: the checkbox on 27x27 logical pixels, the switch on 60x24. That is under the 48 dp minimum touch target in Material's accessibility guidance and Apple's 44 pt. Each now takes taps across at least 48x48, with the drawing unchanged and centred, and a tap in the padding counts as a tap on the control. The checkbox therefore lays out 48x48, the switch 60x48, and the Cupertino switch 52x48.
+
+Pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` to claim only the drawing, for example where a list tile already takes the tap. `WiredTapTarget` gives a small control of your own the same padded target, and `kWiredMinTapTarget` is the 48 pixel minimum.
+
+- **Add WiredGlass, hand-drawn glass for bars, sidebars, and floating controls.** `WiredGlass` draws a pane of frosted glass with skribble's ink: it blurs and brightens whatever scrolls behind it, edges it with a rough rim, and catches the light with two brush-stroke glints, in the spirit of Apple's Liquid Glass. Pick a `WiredGlassVariant` (`regular`, `clear`, `tinted`, or `prominent` for the one loud action), group neighbouring panes in a `WiredGlassGroup` so they share one backdrop read, and tune every pane below a `WiredGlassTheme` with a `WiredGlassStyle`. `reduceTransparency` swaps the blur for an almost-opaque frosted fill, and high-contrast mode draws a solid, heavier rim. Keep glass on the navigation layer (toolbars, sidebars, tab bars, floating buttons) and never stack glass on glass. The storybook has a Glass page and the docs a Glass widget page. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #304](https://github.com/openbudgetfun/skribble/pull/304)
+
+### Fixes
+
+- **WiredCalendar marks the selected day with the highlighter.** `WiredCalendar` marked the selected day with a circle that left too little room around a two-digit day in a phone-width cell, so from the 10th of any month its ink crowded the number. The selected day now sits on a highlighter swipe in the theme's `markerColor` that hugs the number, like every skribble selection. The month arrows in `WiredCalendar` and `WiredDateRangePickerDialog` are pen-drawn chevrons in 48-pixel tap targets instead of `<<` and `>>` text. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #307](https://github.com/openbudgetfun/skribble/pull/307)
+
 ## [0.4.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.4.1) (2026-11-25)
 
 ### Features
