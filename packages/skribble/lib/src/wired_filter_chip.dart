@@ -73,7 +73,11 @@ class WiredFilterChip extends HookWidget {
                           fillColor: selected
                               ? theme.markerColor
                               : theme.fillColor,
-                          borderColor: theme.borderColor,
+                          borderColor: selected
+                              ? theme.borderColor
+                              : onActivate == null
+                              ? theme.disabledBorderColor
+                              : theme.controlBorderColor,
                         ),
                         fillerType: selected
                             ? RoughFilter.solidFiller

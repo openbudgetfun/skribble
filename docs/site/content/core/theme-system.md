@@ -15,7 +15,8 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 
 | Field                 | Type             | Default                                | Description                                                                     |
 | --------------------- | ---------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
-| `borderColor`         | `Color`          | `WiredPalette.ink`                     | Border stroke color for all shapes                                              |
+| `borderColor`         | `Color`          | `WiredPalette.ink`                     | Full-strength ink for focus rings and selection                                 |
+| `softenBorders`       | `bool`           | `true` for built-in themes             | Soften surface, idle and disabled outlines                                      |
 | `textColor`           | `Color`          | `WiredPalette.ink`                     | Primary text color                                                              |
 | `disabledTextColor`   | `Color`          | `WiredPalette.mutedInk`                | Text color for disabled states                                                  |
 | `fillColor`           | `Color`          | `WiredPalette.paper`                   | Interior fill color for shapes                                                  |
@@ -33,6 +34,17 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 | `qualifiedFontFamily` | `String`         | `packages/<fontPackage>/<fontFamily>`  | Full asset name the theme applies, with no `package:` on its text styles        |
 | `fontFamilyFallback`  | `List<String>?`  | `null`                                 | App font families tried after the main family, used as written                  |
 | `drawConfig`          | `DrawConfig`     | Derived from the level and amplitude   | Resolved drawing configuration; an explicit constructor config takes precedence |
+
+### Outline colours
+
+Built-in themes use four strengths of ink on light and dark paper.
+
+- Use `theme.surfaceBorderColor()` for dividers and app bar lines. Pass a card's wash to `theme.surfaceBorderColor(wash)` so the outline picks up its colour.
+- Use `theme.controlBorderColor` for basic buttons, chips and text fields. For disabled outlines, `theme.disabledBorderColor` uses the same quiet ink as dividers.
+- Use `theme.outlinedButtonBorderColor` for enabled outlined buttons. Its 85% ink mix stands out against the 70% used for ordinary controls.
+- Use `theme.borderColor` for focus rings, focused fields and selected chips.
+
+To restore uniform outlines, pass `softenBorders: false` to `WiredThemeData` or call `theme.copyWith(softenBorders: false)`. All four strengths then use `borderColor`. Setting `borderColor` explicitly also turns softening off by default. Pass `softenBorders: true` alongside it to soften custom ink.
 
 ### Creating a Theme
 

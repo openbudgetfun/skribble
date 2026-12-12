@@ -206,7 +206,7 @@ class _WiredSearchView extends HookWidget {
                   strokeWidth: theme.strokeWidth,
                   borderRadius: const BorderRadius.all(Radius.circular(16)),
                   fillColor: theme.fillColor,
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),

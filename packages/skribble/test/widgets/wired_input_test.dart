@@ -6,7 +6,39 @@ import 'package:skribble/skribble.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
+  Color outline(WidgetTester tester) {
+    final canvas = tester.widget<WiredCanvas>(find.byType(WiredCanvas));
+    return (canvas.painter as WiredRoundedRectangleBase).borderColor;
+  }
+
+  for (final field in const [WiredInput(), WiredSearchBar(), WiredTextArea()]) {
+    testWidgets('${field.runtimeType} uses full ink only while focused', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await pumpWired(tester, field, theme: theme);
+      expect(outline(tester), theme.controlBorderColor);
+      await tester.tap(find.byWidget(field));
+      await tester.pumpAndSettle();
+      expect(outline(tester), theme.borderColor);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      expect(outline(tester), theme.controlBorderColor);
+    });
+  }
+
   group('WiredInput', () {
+    testWidgets(
+      'disabled outlines use ink distinct from labels and idle fields',
+      (tester) async {
+        final theme = WiredThemeData();
+        await pumpWired(tester, const WiredInput(enabled: false), theme: theme);
+        expect(outline(tester), theme.disabledBorderColor);
+        expect(outline(tester), isNot(theme.controlBorderColor));
+        expect(outline(tester), isNot(theme.disabledTextColor));
+      },
+    );
+
     testWidgets('renders TextField', (tester) async {
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: WiredInput())));
 

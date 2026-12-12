@@ -38,7 +38,7 @@ WiredCard(
 
 ### Notes
 
-- The border uses `WiredRectangleBase` with `theme.fillColor` and `theme.borderColor`.
+- The outline uses `theme.surfaceBorderColor(color)` to pick up the card's wash or the paper colour on a plain card.
 - When `fill` is `true`, the card is coloured in with even hachure strokes 7 px apart, drawn with the theme's hand so they stay inside the outline. Pass `color` to tint them.
 - A card with a solid `color` inks its content with `theme.inkOn(color)`, so text and icons switch to paper when ink would not reach 4.5:1 contrast on the wash.
 - `child` sits `kWiredInkPadding` (8 pixels above and below, 12 at the sides) inside the outline, so plain text never touches the ink. Taller content grows the card past `height` instead of being squeezed; with `height: null`, the card is exactly as tall as its padded content. A card with a `height` spans the width it is given; with `height: null` it wraps its child's width, and in a horizontally scrolling list it always does.
@@ -99,7 +99,7 @@ None. `WiredDivider` has no configurable parameters beyond the inherited `key`.
 
 ### Notes
 
-- The line is drawn with `WiredLineBase` using `theme.borderColor`.
+- The line is drawn with `WiredLineBase` using `theme.surfaceBorderColor()`.
 - The divider takes 16 logical pixels of height, like Material's `Divider`, with the line in the middle, so the space above and below it is even.
 - It needs no Material ancestor.
 
@@ -134,7 +134,7 @@ WiredListTile(
 
 - Horizontal padding is 16px; vertical padding is 12px.
 - Uses `InkWell` for tap feedback.
-- The divider is a 1px `WiredLineBase` drawn at full width.
+- The full-width divider uses `theme.strokeWidth` and `theme.surfaceBorderColor()`.
 
 ---
 

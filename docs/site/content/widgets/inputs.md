@@ -5,6 +5,8 @@ description: Hand-drawn form controls, text fields, toggles, and sliders in the 
 
 # Inputs
 
+`WiredInput`, `WiredTextArea` and `WiredSearchBar` use `theme.controlBorderColor` at rest and `theme.borderColor` on focus. An enabled `WiredInput` with an error keeps `theme.errorColor` even on focus.
+
 Input borders inherit the theme's roughness (1.1 by default) and its 1.6-pixel pen. Long outlines use two gently wandering strokes. Small circular switch and slider thumbs reduce their jitter with their size, preserving a visible paper centre under the stronger theme.
 
 skribble replaces standard form controls with sketchy, hand-drawn equivalents. All input widgets read their palette from `WiredTheme.of(context)` and extend `HookWidget`.
@@ -155,7 +157,7 @@ Also exported: `WiredSearchController` (a `TextEditingController` plus `openView
 
 ### Notes
 
-- The search view renders in place (replacing the collapsed field) with a rough-bordered container, matching the wired card visual language.
+- The search view replaces the collapsed field in place and draws its outer border with `theme.surfaceBorderColor()`.
 - Selection flow: call `controller.closeView(option)` from a suggestion's tap handler; the view closes and the query text is replaced with the selection.
 - When the anchor creates its own controller, it is disposed with the widget; controllers passed via `searchController` are not disposed for you.
 

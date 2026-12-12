@@ -73,8 +73,8 @@ class WiredElevatedButton extends WiredButtonBase {
         borderStyle: RoughDrawingStyle(
           width: theme.strokeWidth,
           color: onPressed == null
-              ? theme.disabledTextColor
-              : theme.borderColor,
+              ? theme.disabledBorderColor
+              : theme.controlBorderColor,
         ),
         fillStyle: RoughDrawingStyle(color: theme.fillColor),
         filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),

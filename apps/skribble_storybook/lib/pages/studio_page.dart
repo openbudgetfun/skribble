@@ -7,7 +7,12 @@ import 'package:skribble_storybook/testing/quality_keys.dart';
 /// A working notebook for checking typography, controls, and artwork together.
 class WiredStudioPage extends HookWidget {
   /// Creates the page.
-  const WiredStudioPage({super.key});
+  const WiredStudioPage({super.key}) : _storybook = false;
+
+  /// Uses the storybook toolbar for ink, typeface and paper.
+  const WiredStudioPage.storybook({super.key}) : _storybook = true;
+
+  final bool _storybook;
 
   @override
   Widget build(BuildContext context) {
@@ -18,17 +23,23 @@ class WiredStudioPage extends HookWidget {
     final note = useState('');
     final saved = useState('Pick something small. Make it yours.');
     final controller = useTextEditingController();
-    final theme = WiredThemeData(
-      roughnessLevel: WiredTheme.of(context).roughnessLevel,
-      borderColor: dark.value
-          ? const Color(0xffdfc4ff)
-          : const Color(0xff624079),
-      textColor: dark.value ? const Color(0xfffff7e5) : const Color(0xff382d40),
-      fillColor: dark.value ? const Color(0xff29232f) : const Color(0xfffffbef),
-      disabledTextColor: dark.value
-          ? const Color(0xffbdb0c8)
-          : const Color(0xff716579),
-    );
+    final theme = _storybook
+        ? WiredTheme.of(context)
+        : WiredThemeData(
+            roughnessLevel: WiredTheme.of(context).roughnessLevel,
+            borderColor: dark.value
+                ? const Color(0xffdfc4ff)
+                : const Color(0xff624079),
+            textColor: dark.value
+                ? const Color(0xfffff7e5)
+                : const Color(0xff382d40),
+            fillColor: dark.value
+                ? const Color(0xff29232f)
+                : const Color(0xfffffbef),
+            disabledTextColor: dark.value
+                ? const Color(0xffbdb0c8)
+                : const Color(0xff716579),
+          );
 
     return WiredMaterialApp(
       initialRoute: '/',
@@ -75,13 +86,14 @@ class WiredStudioPage extends HookWidget {
                                 color: theme.disabledTextColor,
                               ),
                             ),
-                            WiredOutlinedButton(
-                              key: QualityKeys.dark,
-                              onPressed: () => dark.value = !dark.value,
-                              child: Text(
-                                dark.value ? 'Morning paper' : 'Evening ink',
+                            if (!_storybook)
+                              WiredOutlinedButton(
+                                key: QualityKeys.dark,
+                                onPressed: () => dark.value = !dark.value,
+                                child: Text(
+                                  dark.value ? 'Morning paper' : 'Evening ink',
+                                ),
                               ),
-                            ),
                           ],
                         ),
                         const SizedBox(height: 28),

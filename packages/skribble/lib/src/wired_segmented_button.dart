@@ -60,6 +60,9 @@ class WiredSegmentedButton<T> extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final outline = onSelectionChanged == null
+        ? theme.disabledBorderColor
+        : theme.controlBorderColor;
     return buildWiredElement(
       // At least a button's height, and taller when the labels are.
       child: ConstrainedBox(
@@ -72,7 +75,7 @@ class WiredSegmentedButton<T> extends HookWidget {
                   painter: WiredRoundedRectangleBase(
                     strokeWidth: theme.strokeWidth,
                     borderRadius: BorderRadius.circular(8),
-                    borderColor: theme.borderColor,
+                    borderColor: outline,
                   ),
                   fillerType: RoughFilter.noFiller,
                 ),
@@ -94,7 +97,7 @@ class WiredSegmentedButton<T> extends HookWidget {
                             y1: 0,
                             x2: 0,
                             y2: double.infinity,
-                            borderColor: theme.borderColor,
+                            borderColor: outline,
                           ),
                           fillerType: RoughFilter.noFiller,
                         ),

@@ -70,7 +70,7 @@ class WiredChip extends HookWidget {
                     painter: WiredRoundedRectangleBase(
                       strokeWidth: theme.strokeWidth,
                       borderRadius: BorderRadius.circular(16),
-                      borderColor: theme.borderColor,
+                      borderColor: theme.controlBorderColor,
                     ),
                     seed: seed,
                     fillerType: RoughFilter.noFiller,

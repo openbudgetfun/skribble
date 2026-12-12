@@ -11,6 +11,8 @@ The complete skribble storybook runs as a web build on this site. Every widget c
 
 **[▶ Open the interactive storybook](../../storybook/)**
 
+Make a sticker on the opening screen. Pick **Next design** to swap the drawing, slide **Size** and switch **Sparkles** on or off. Press **Stamp it!** to keep a print. The last four stay side by side for comparison, newest first.
+
 The storybook is organized into categories:
 
 | Section                     | Link                                               |

@@ -110,7 +110,7 @@ class WiredListTile extends HookWidget {
                   y1: 0,
                   x2: double.infinity,
                   y2: 0,
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),

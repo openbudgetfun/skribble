@@ -35,98 +35,199 @@ class WiredRoughnessPicker extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wrapKey = useMemoized(GlobalKey.new);
-    // Start capped, so the first frame can never push the page off screen.
-    final overflowing = useState(true);
-    final maxHeight = MediaQuery.sizeOf(context).height / 2;
-    const padding = EdgeInsets.symmetric(horizontal: 16, vertical: 12);
+    final expanded = useState(false);
+    final theme = WiredTheme.of(context);
+    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final ink = [
+      for (final level in WiredRoughness.values)
+        WiredChoiceChip(
+          key: ValueKey('roughness-${level.name}'),
+          selected: level == value,
+          semanticLabel: _label(level),
+          onSelected: (_) => onChanged(level),
+          label: Text(_label(level)),
+        ),
+    ];
+    final type = [
+      if (onFontChanged case final change?)
+        for (final family in WiredFont.values)
+          WiredChoiceChip(
+            key: ValueKey('font-${family.name}'),
+            label: Text(_fontLabel(family)),
+            selected: family == font,
+            onSelected: (_) => change(family),
+          ),
+    ];
+    final paper = [
+      if (onNightChanged case final change?)
+        for (final (dark, label) in const [(false, 'Day'), (true, 'Night')])
+          WiredChoiceChip(
+            key: ValueKey('paper-$label'),
+            label: Text(label),
+            selected: dark == night,
+            onSelected: (_) => change(dark),
+          ),
+    ];
 
-    // A narrow screen with large text wraps the chips onto many rows. Once
-    // they would take more than half the height, the toolbar stops there and
-    // scrolls, so the page keeps at least half the screen. It measures after
-    // each layout, so ordinary screens keep a single scrollable: the page.
-    useEffect(() {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final box = wrapKey.currentContext?.findRenderObject() as RenderBox?;
-        if (box == null || !box.hasSize) return;
-        final tall = box.size.height + padding.vertical > maxHeight;
-        if (tall != overflowing.value) overflowing.value = tall;
-      });
-      return null;
-    });
-
-    final chips = KeyedSubtree(
-      key: wrapKey,
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        runSpacing: 8,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          const Text('Ink style', style: TextStyle(fontSize: 14)),
-          for (final level in WiredRoughness.values)
-            WiredChoiceChip(
-              key: ValueKey('roughness-${level.name}'),
-              selected: level == value,
-              semanticLabel: _label(level),
-              onSelected: (_) => onChanged(level),
-              label: ExcludeSemantics(child: Text(_label(level))),
+    Widget disclosure({required bool showSummary}) {
+      final summary = [
+        _label(value),
+        if (type.isNotEmpty) _fontLabel(font),
+      ].join(' · ');
+      return MergeSemantics(
+        key: const ValueKey('appearance-toggle'),
+        child: Semantics(
+          expanded: expanded.value,
+          value: summary,
+          child: WiredTextButton(
+            semanticLabel: type.isEmpty ? 'Ink style' : 'Ink and typeface',
+            onPressed: () => expanded.value = !expanded.value,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      WiredFitText(
+                        type.isEmpty ? 'Ink' : 'Ink & type',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      if (showSummary)
+                        WiredFitText(
+                          summary,
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                WiredSvgIcon(
+                  data: expanded.value
+                      ? SkribbleGlyphs.chevronUp
+                      : SkribbleGlyphs.chevronDown,
+                  color: theme.textColor,
+                  size: 20,
+                ),
+              ],
             ),
-          if (onFontChanged != null) ...[
-            const Text('Typeface', style: TextStyle(fontSize: 14)),
-            for (final family in WiredFont.values)
-              WiredChoiceChip(
-                label: Text(switch (family) {
-                  WiredFont.casual => 'Casual',
-                  WiredFont.linear => 'Linear',
-                  WiredFont.mono => 'Mono',
-                  WiredFont.noto => 'Noto',
-                  WiredFont.notoSketch => 'Sketch',
-                  WiredFont.notoLively => 'Lively',
-                }),
+          ),
+        ),
+      );
+    }
 
-                selected: family == font,
-                onSelected: (_) => onFontChanged!(family),
-              ),
+    Widget buildBar(BuildContext context, BoxConstraints constraints) {
+      final width = constraints.maxWidth / scale;
+      final standalone = type.isEmpty && paper.isEmpty;
+      if (standalone || width >= 1120) {
+        return Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 28,
+          children: [
+            _group('Ink style', ink, stacked: width < 480),
+            if (type.isNotEmpty) _group('Typeface', type),
+            if (paper.isNotEmpty) _group('Paper', paper),
           ],
-          if (onNightChanged != null) ...[
-            const Text('Paper', style: TextStyle(fontSize: 14)),
-            for (final (value, label) in const [
-              (false, 'Day'),
-              (true, 'Night'),
-            ])
-              WiredChoiceChip(
-                key: ValueKey('paper-$label'),
-                label: Text(label),
-                selected: value == night,
-                onSelected: (_) => onNightChanged!(value),
+        );
+      }
+
+      final stacked = width < 280;
+      final papers = Wrap(spacing: 6, children: paper);
+      // Keep the disclosure and paper switches in place while the
+      // choices below them wrap or scroll within the height cap.
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (stacked) ...[
+            disclosure(showSummary: false),
+            papers,
+          ] else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(child: disclosure(showSummary: true)),
+                papers,
+              ],
+            ),
+          if (expanded.value)
+            Flexible(
+              child: SingleChildScrollView(
+                primary: false,
+                padding: const EdgeInsets.all(4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _group('Ink style', ink, stacked: true),
+                    if (type.isNotEmpty)
+                      _group('Typeface', type, stacked: true),
+                  ],
+                ),
               ),
-          ],
+            ),
         ],
-      ),
-    );
+      );
+    }
 
     return ColoredBox(
-      color: WiredTheme.of(context).fillColor,
-      child: SafeArea(
-        bottom: false,
-        child: overflowing.value
-            ? ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: maxHeight),
-                child: SingleChildScrollView(
-                  primary: false,
-                  padding: padding,
-                  child: chips,
-                ),
-              )
-            : Padding(padding: padding, child: chips),
+      color: theme.fillColor,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height / 2,
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: LayoutBuilder(builder: buildBar),
+          ),
+        ),
       ),
     );
   }
+}
+
+Widget _group(String label, List<Widget> choices, {bool stacked = false}) {
+  final heading = Semantics(
+    header: true,
+    child: Text(
+      label,
+      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+    ),
+  );
+  final chips = Wrap(spacing: 6, children: choices);
+  if (stacked) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [heading, chips],
+    );
+  }
+  return Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      heading,
+      const SizedBox(width: 8),
+      Flexible(child: chips),
+    ],
+  );
 }
 
 String _label(WiredRoughness level) => switch (level) {
   WiredRoughness.gentle => 'Gentle',
   WiredRoughness.playful => 'Playful',
   WiredRoughness.expressive => 'Expressive',
+};
+
+String _fontLabel(WiredFont family) => switch (family) {
+  WiredFont.casual => 'Casual',
+  WiredFont.linear => 'Linear',
+  WiredFont.mono => 'Mono',
+  WiredFont.noto => 'Noto',
+  WiredFont.notoSketch => 'Sketch',
+  WiredFont.notoLively => 'Lively',
 };

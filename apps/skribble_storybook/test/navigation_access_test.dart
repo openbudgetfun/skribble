@@ -82,20 +82,38 @@ void main() {
     expect(toolbar.height, lessThanOrEqualTo(640 / 2));
     expect(tester.takeException(), isNull);
 
-    // The chips that no longer fit scroll into reach.
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('paper-Night')),
-      40,
-      scrollable: find
-          .descendant(
-            of: find.byType(WiredRoughnessPicker),
-            matching: find.byType(Scrollable),
-          )
-          .first,
+    final scrollable = find.descendant(
+      of: find.byType(WiredRoughnessPicker),
+      matching: find.byType(Scrollable),
     );
-    await tester.tap(find.byKey(const ValueKey('paper-Night')));
+    expect(scrollable, findsNothing);
+    final night = find.byKey(const ValueKey('paper-Night'));
+    await tester.tap(night);
     await tester.pump();
     expect(paper(), isNot(day));
+
+    final toggle = find.byKey(const ValueKey('appearance-toggle'));
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSize(find.byType(WiredRoughnessPicker)).height,
+      lessThanOrEqualTo(640 / 2),
+    );
+    // The last typeface scrolls into reach without displacing the controls.
+    final lively = find.byKey(const ValueKey('font-notoLively'));
+    await tester.scrollUntilVisible(
+      lively,
+      40,
+      scrollable: scrollable,
+    );
+    await tester.tap(lively);
+    await tester.pumpAndSettle();
+    expect(tester.widget<WiredChoiceChip>(lively).selected, isTrue);
+    expect(night.hitTestable(), findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(scrollable, findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a category card shows when the keyboard focuses it', (
@@ -112,7 +130,7 @@ void main() {
     );
     expect(card('The reel').fill, isFalse);
 
-    // Ship it, the switch, the checkbox, and the slider come first.
+    // Size, Sparkles, Next design and Stamp it! come before the gallery.
     for (var i = 0; i < 5; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump(const Duration(milliseconds: 100));

@@ -43,7 +43,7 @@ WiredButton(
 - Labels are 16 pixels at medium weight (`labelWeight` overrides the weight), so a button's words read at a glance on a phone. A label's own `TextStyle` still wins.
 - Every button is one semantics node: a button with its enabled state, tap and focus actions, and a label. `semanticLabel` replaces the label text rather than being read alongside it.
 - `WiredElevatedButton` and `WiredFilledButton` take the same `seed`, as `WiredOutlinedButton` already did.
-- The border is drawn with a `RoughBoxDecoration` using the theme's `borderColor`.
+- `WiredButton` uses `theme.controlBorderColor` at rest and `theme.disabledBorderColor` when disabled.
 - Text color inherits from `theme.textColor`.
 - Pass `onPressed: null` to disable the button. Taps are ignored and the label renders with `theme.disabledTextColor`, matching `WiredFilledButton` and the other rectangular button variants.
 
@@ -306,7 +306,7 @@ HookBuilder(
 
 ## WiredOutlinedButton
 
-A button with a thick hand-drawn border (2px stroke width) and no fill. The heavier outline provides strong visual emphasis without a background.
+A button with a hand-drawn outline and no fill.
 
 ```dart
 // Live example: outlined-button
@@ -329,7 +329,7 @@ WiredOutlinedButton(
 
 ### Notes
 
-- Doubles the border stroke width compared to `WiredButton` for extra emphasis.
+- Enabled buttons use `theme.outlinedButtonBorderColor` (85% ink with softened borders, compared with 70% for `WiredButton`). Both use `theme.strokeWidth` and switch to `theme.disabledBorderColor` when disabled.
 
 ---
 
@@ -451,7 +451,7 @@ HookBuilder(
 ### Notes
 
 - The outer container uses `WiredRoundedRectangleBase` with 8px border radius.
-- Vertical divider lines between segments are drawn with `WiredLineBase`.
+- The outer border and vertical dividers use `theme.controlBorderColor` when enabled.
 - Selected segments are washed with the theme's `markerColor` via `RoughBoxDecoration`. (They used a hachure fill, whose lines ran through the label.)
 - Segment labels use `theme.textColor`.
 - Each segment is focusable, activates with Enter or Space, and reports a button with its selected state. `onSelectionChanged: null` disables every segment.
@@ -519,6 +519,8 @@ Row(
 ```
 
 ## Keyboard and focus
+
+Icon buttons and toggles use `theme.controlBorderColor` at rest and the full `theme.borderColor` around their wash when selected.
 
 Every button, chip, segment, and Cupertino control on this page can be reached with Tab and activated with Enter or Space. A focused control draws a sketchy outline a few pixels outside its own ink, in the theme's `borderColor`, so it shows on dark paper as well as light. The Material-backed buttons (`WiredButton`, `WiredElevatedButton`, `WiredFilledButton`, `WiredOutlinedButton`, `WiredTextButton`) mark focus by thickening their own ink instead. A disabled control leaves focus traversal and reports itself disabled.
 

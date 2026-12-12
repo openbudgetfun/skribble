@@ -90,7 +90,7 @@ Colors, roughness, and the widgets-based application root.
 
 Key types:
 
-- `WiredThemeData` — borderColor, textColor, fillColor, strokeWidth, roughness, drawConfig
+- `WiredThemeData` — [outline colours](../core/theme-system#outline-colours) (`borderColor`, `surfaceBorderColor([wash])`, `controlBorderColor`, `disabledBorderColor`, `softenBorders`), textColor, fillColor, strokeWidth, roughness, drawConfig
 - `WiredTheme` — inherited theme and typography scope, accessed via `WiredTheme.of(context)`; also syncs Material text styles
 - `WiredThemeScope` — the Material-free half of `WiredTheme`; what `SkribbleApp` installs
 - `SkribbleApp` — widgets-based app shell (home/routes, router, theme, localization, shortcuts); see [App shell](../core/app-shell)

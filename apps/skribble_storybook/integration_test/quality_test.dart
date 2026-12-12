@@ -77,6 +77,8 @@ void main() {
         await $(QualityKeys.input).scrollTo();
         await $(QualityKeys.input).enterText('Keep my café sketch');
         await $(QualityKeys.add).tap();
+        const appearance = ValueKey('appearance-toggle');
+        if (width == 390) await $(appearance).tap();
         for (final level in [
           WiredRoughness.gentle,
           WiredRoughness.playful,
@@ -98,6 +100,7 @@ void main() {
           }
         }
         await $(ValueKey('roughness-gentle')).tap();
+        if (width == 390) await $(appearance).tap();
         await $('All components').scrollTo();
         await $('All components').tap();
         await $('Buttons').scrollTo();

@@ -87,7 +87,7 @@ class WiredCard extends HookWidget {
               borderRadius: borderRadius,
               strokeWidth: theme.strokeWidth,
               fillColor: wash ?? theme.fillColor,
-              borderColor: theme.borderColor,
+              borderColor: theme.surfaceBorderColor(wash),
             ),
             fillerType: fill
                 ? RoughFilter.hachureFiller

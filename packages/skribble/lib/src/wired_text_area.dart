@@ -53,6 +53,8 @@ class WiredTextArea extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final focus = useFocusNode();
+    useListenable(focus);
     return Semantics(
       label: semanticLabel,
       textField: true,
@@ -65,12 +67,15 @@ class WiredTextArea extends HookWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
                 strokeWidth: theme.strokeWidth,
                 fillColor: theme.fillColor,
-                borderColor: theme.borderColor,
+                borderColor: focus.hasFocus
+                    ? theme.borderColor
+                    : theme.controlBorderColor,
               ),
               fillerType: RoughFilter.noFiller,
             ),
           ),
           TextField(
+            focusNode: focus,
             controller: controller,
             // The theme's ink, so the value stays readable on dark paper.
             style: TextStyle(color: theme.textColor).merge(style),
