@@ -6,9 +6,21 @@ import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of the button family, from [WiredButton] to [WiredSegmentedButton].
+///
+/// Momentary buttons name the pressed example in a live snack bar. Each
+/// press replaces the previous message, and leaving the gallery dismisses it.
+/// Toggles and selectors demonstrate their own state changes instead.
 class ButtonsPage extends HookWidget {
   /// Creates the page.
   const ButtonsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const ScaffoldMessenger(child: _ButtonsGallery());
+}
+
+class _ButtonsGallery extends HookWidget {
+  const _ButtonsGallery();
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +29,20 @@ class ButtonsPage extends HookWidget {
     final toggleSelected = useState([true, false, false]);
     final bookmarked = useState(false);
     final fabExtended = useState(true);
+
+    VoidCallback demo(String label) => () {
+      ScaffoldMessenger.of(context).removeCurrentSnackBar();
+      showWiredSnackBar(
+        context,
+        content: WiredSnackBarContent(
+          child: Text(
+            'You pressed “$label”',
+            style: TextStyle(fontFamily: theme.qualifiedFontFamily),
+          ),
+        ),
+        duration: const Duration(seconds: 2),
+      );
+    };
 
     return WiredScaffold(
       appBar: WiredAppBar(
@@ -38,12 +64,12 @@ class ButtonsPage extends HookWidget {
                   runSpacing: 12,
                   children: [
                     WiredFilledButton(
-                      onPressed: () {},
+                      onPressed: demo('Ship it'),
                       inkInteraction: WiredInkInteraction.redraw,
                       child: const Text('Ship it'),
                     ),
                     WiredOutlinedButton(
-                      onPressed: () {},
+                      onPressed: demo('Save draft'),
                       child: const Text('Save draft'),
                     ),
                     const WiredFilledButton(child: Text('Disabled')),
@@ -63,7 +89,7 @@ class ButtonsPage extends HookWidget {
                       (4, 'Grape'),
                     ])
                       WiredFilledButton(
-                        onPressed: () {},
+                        onPressed: demo(label),
                         seed: wash,
                         fillColor: WiredTheme.of(context).accentAt(wash),
                         child: Text(label),
@@ -81,7 +107,7 @@ class ButtonsPage extends HookWidget {
                 title: 'Basic',
                 description: 'A standard hand-drawn button.',
                 child: WiredButton(
-                  onPressed: () {},
+                  onPressed: demo('Click Me'),
                   child: const Text('Click Me'),
                 ),
               ),
@@ -95,7 +121,7 @@ class ButtonsPage extends HookWidget {
                 title: 'Elevated',
                 description: 'A paper face over a pencilled offset shadow.',
                 child: WiredElevatedButton(
-                  onPressed: () {},
+                  onPressed: demo('Elevated'),
                   child: const Text('Elevated'),
                 ),
               ),
@@ -114,7 +140,7 @@ class ButtonsPage extends HookWidget {
                 title: 'Outlined',
                 description: 'Thick hand-drawn border, no fill.',
                 child: WiredOutlinedButton(
-                  onPressed: () {},
+                  onPressed: demo('Outlined'),
                   child: const Text('Outlined'),
                 ),
               ),
@@ -128,7 +154,7 @@ class ButtonsPage extends HookWidget {
                 title: 'Text',
                 description: 'No border, hand-drawn underline.',
                 child: WiredTextButton(
-                  onPressed: () {},
+                  onPressed: demo('Text Button'),
                   child: const Text('Text Button'),
                 ),
               ),
@@ -226,11 +252,23 @@ class ButtonsPage extends HookWidget {
                 description: 'Icon in a hand-drawn circle.',
                 child: Row(
                   children: [
-                    WiredIconButton(icon: Icons.favorite, onPressed: () {}),
+                    WiredIconButton(
+                      icon: Icons.favorite,
+                      tooltip: 'Favourite',
+                      onPressed: demo('Favourite'),
+                    ),
                     const SizedBox(width: 16),
-                    WiredIconButton(icon: Icons.share, onPressed: () {}),
+                    WiredIconButton(
+                      icon: Icons.share,
+                      tooltip: 'Share',
+                      onPressed: demo('Share'),
+                    ),
                     const SizedBox(width: 16),
-                    WiredIconButton(icon: Icons.delete, onPressed: () {}),
+                    WiredIconButton(
+                      icon: Icons.delete,
+                      tooltip: 'Delete',
+                      onPressed: demo('Delete'),
+                    ),
                   ],
                 ),
               ),
@@ -246,23 +284,23 @@ class ButtonsPage extends HookWidget {
                     WiredIconButton.filled(
                       icon: Icons.send,
                       tooltip: 'Send',
-                      onPressed: () {},
+                      onPressed: demo('Send'),
                     ),
                     WiredIconButton.filledTonal(
                       icon: Icons.share,
                       tooltip: 'Share',
-                      onPressed: () {},
+                      onPressed: demo('Share'),
                     ),
                     WiredIconButton.outlined(
                       icon: Icons.edit,
                       tooltip: 'Edit',
-                      onPressed: () {},
+                      onPressed: demo('Edit'),
                     ),
                     WiredIconButton.filled(
                       icon: Icons.palette,
                       fillColor: WiredTheme.of(context).accentAt(3),
                       tooltip: 'Colour',
-                      onPressed: () {},
+                      onPressed: demo('Colour'),
                     ),
                     const WiredIconButton.filled(
                       icon: Icons.delete,
@@ -293,7 +331,8 @@ class ButtonsPage extends HookWidget {
                 description: 'Circle with icon, filled with hachure.',
                 child: WiredFloatingActionButton(
                   icon: Icons.add,
-                  onPressed: () {},
+                  tooltip: 'Add',
+                  onPressed: demo('Add'),
                 ),
               ),
               ComponentShowcase(
@@ -307,17 +346,17 @@ class ButtonsPage extends HookWidget {
                     WiredFloatingActionButton.small(
                       icon: Icons.add,
                       tooltip: 'Add',
-                      onPressed: () {},
+                      onPressed: demo('Add'),
                     ),
                     WiredFloatingActionButton(
                       icon: Icons.add,
                       tooltip: 'Add',
-                      onPressed: () {},
+                      onPressed: demo('Add'),
                     ),
                     WiredFloatingActionButton.large(
                       icon: Icons.add,
                       tooltip: 'Add',
-                      onPressed: () {},
+                      onPressed: demo('Add'),
                     ),
                   ],
                 ),
@@ -367,14 +406,14 @@ class ButtonsPage extends HookWidget {
                 title: 'Cupertino Button',
                 description: 'iOS-style hand-drawn button with press opacity.',
                 child: WiredCupertinoButton(
-                  onPressed: () {},
+                  onPressed: demo('Cupertino'),
                   child: const Text('Cupertino'),
                 ),
               ),
               ComponentShowcase(
                 title: 'Filled Variant',
                 child: WiredCupertinoButton.filled(
-                  onPressed: () {},
+                  onPressed: demo('Filled'),
                   child: const Text('Filled'),
                 ),
               ),

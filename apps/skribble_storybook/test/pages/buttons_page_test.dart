@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/app.dart';
@@ -23,6 +24,50 @@ void main() {
       expect(find.byType(ButtonsPage), findsOneWidget);
     });
 
+    testWidgets('rapid presses replace the live message without a queue', (
+      tester,
+    ) async {
+      await navigateToButtons(tester);
+      final ship = find.text('Ship it');
+      final position = tester.getCenter(ship);
+      await tester.tap(ship);
+      await tester.pumpAndSettle();
+      final message = find.text('You pressed “Ship it”');
+      expect(tester.getSemantics(message).flagsCollection.isLiveRegion, isTrue);
+
+      await tester.tap(ship);
+      await tester.pump();
+      await tester.tap(find.text('Save draft'));
+      await tester.pumpAndSettle();
+      expect(message, findsNothing);
+      expect(find.text('You pressed “Save draft”'), findsOneWidget);
+      expect(tester.getCenter(ship), position);
+
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.byType(WiredSnackBarContent), findsNothing);
+    });
+
+    testWidgets('Enter activates the focused button and keeps focus', (
+      tester,
+    ) async {
+      await navigateToButtons(tester);
+      final focus = Focus.of(tester.element(find.text('Ship it')));
+      focus.requestFocus();
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text('You pressed “Ship it”'), findsOneWidget);
+      expect(focus.hasPrimaryFocus, isTrue);
+    });
+
+    testWidgets('the disabled example gives no feedback', (tester) async {
+      await navigateToButtons(tester);
+      await tester.tap(find.widgetWithText(WiredFilledButton, 'Disabled'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WiredSnackBarContent), findsNothing);
+    });
+
     testWidgets('shows WiredButton section', (tester) async {
       await navigateToButtons(tester);
       await tester.scrollUntilVisible(
@@ -40,9 +85,13 @@ void main() {
 
     testWidgets('navigates back to home', (tester) async {
       await navigateToButtons(tester);
+      await tester.tap(find.text('Ship it'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WiredSnackBarContent), findsOneWidget);
       await tester.tap(find.byType(StorybookBackButton));
       await tester.pumpAndSettle();
       expect(find.text('Skribble Storybook'), findsOneWidget);
+      expect(find.byType(WiredSnackBarContent), findsNothing);
     });
 
     testWidgets('renders WiredAppBar with Buttons title', (tester) async {
