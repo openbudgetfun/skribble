@@ -83,7 +83,7 @@ class SkribbleStorybookApp extends HookWidget {
         '/drawing': (context) => const WiredDrawingPage(),
         '/loading': (context) => const WiredLoadingPage(),
         '/variable-fonts': (context) => const WiredVariableFontsPage(),
-        '/studio': (context) => const WiredStudioPage(),
+        '/studio': (context) => const WiredStudioPage.storybook(),
         '/buttons': (context) => const ButtonsPage(),
         '/inputs': (context) => const InputsPage(),
         '/navigation': (context) => const NavigationPage(),

@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_storybook/app.dart';
 import 'package:skribble_storybook/pages/studio_page.dart';
 import 'package:skribble_storybook/testing/quality_keys.dart';
+import 'package:skribble_storybook/widgets/roughness_picker.dart';
 
 void main() {
   for (final size in [
@@ -79,5 +81,50 @@ void main() {
       'Pick something small. Make it yours.',
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('studio follows toolbar and keeps drafts', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1600, 1300));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const SkribbleStorybookApp());
+    WiredRoughnessPicker picker() =>
+        tester.widget<WiredRoughnessPicker>(find.byType(WiredRoughnessPicker));
+    picker().onNightChanged!(true);
+    await tester.pump();
+    tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .pushNamed<void>('/studio');
+    await tester.pump();
+    void check() {
+      final context = tester.element(
+        find.byKey(QualityKeys.title, skipOffstage: false),
+      );
+      final theme = WiredTheme.of(
+        tester.element(find.byType(WiredRoughnessPicker)),
+      );
+      expect(WiredTheme.of(context), theme);
+      expect(
+        DefaultTextStyle.of(context).style.fontFamily,
+        theme.qualifiedFontFamily,
+      );
+      expect(find.byKey(QualityKeys.dark, skipOffstage: false), findsNothing);
+    }
+
+    check();
+    await tester.pumpAndSettle();
+    final field = find.byType(EditableText);
+    await tester.enterText(field, 'Saved');
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(QualityKeys.add));
+    await tester.tap(find.byKey(QualityKeys.add));
+    await tester.pump();
+    await tester.enterText(field, 'Draft');
+    picker().onChanged(WiredRoughness.gentle);
+    picker().onFontChanged!(WiredFont.mono);
+    picker().onNightChanged!(false);
+    await tester.pumpAndSettle();
+    check();
+    expect(find.text('Saved'), findsOneWidget);
+    expect(tester.widget<EditableText>(field).controller.text, 'Draft');
   });
 }
