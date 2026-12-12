@@ -6,7 +6,7 @@ import 'rough/skribble_rough.dart';
 import 'wired_button_base.dart';
 import 'wired_theme.dart';
 
-/// An outlined button with a thick hand-drawn border and no fill.
+/// An outlined button with a hand-drawn border and no fill.
 class WiredOutlinedButton extends WiredButtonBase {
   /// <!-- {=dartRoughBorderRadius|trim|linePrefix:"  /// "} -->
   /// Corner radii drawn with the theme's roughness. Use [BorderRadius.zero]
@@ -44,7 +44,7 @@ class WiredOutlinedButton extends WiredButtonBase {
           width: theme.strokeWidth,
           color: onPressed == null
               ? theme.disabledBorderColor
-              : theme.controlBorderColor,
+              : theme.outlinedButtonBorderColor,
         ),
       ),
       textStyle: TextButton.styleFrom(

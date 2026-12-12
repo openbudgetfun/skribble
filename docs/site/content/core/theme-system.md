@@ -37,13 +37,14 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 
 ### Outline colours
 
-Built-in themes use three strengths of ink on light and dark paper.
+Built-in themes use four strengths of ink on light and dark paper.
 
 - Use `theme.surfaceBorderColor()` for dividers and app bar lines. Pass a card's wash to `theme.surfaceBorderColor(wash)` so the outline picks up its colour.
-- Use `theme.controlBorderColor` for idle buttons, chips and text fields. For disabled outlines, `theme.disabledBorderColor` uses the same quiet ink as dividers.
+- Use `theme.controlBorderColor` for basic buttons, chips and text fields. For disabled outlines, `theme.disabledBorderColor` uses the same quiet ink as dividers.
+- Use `theme.outlinedButtonBorderColor` for enabled outlined buttons. Its 85% ink mix stands out against the 70% used for ordinary controls.
 - Use `theme.borderColor` for focus rings, focused fields and selected chips.
 
-To restore uniform outlines, pass `softenBorders: false` to `WiredThemeData` or call `theme.copyWith(softenBorders: false)`. All three strengths then use `borderColor`. Setting `borderColor` explicitly also turns softening off by default. Pass `softenBorders: true` alongside it to soften custom ink.
+To restore uniform outlines, pass `softenBorders: false` to `WiredThemeData` or call `theme.copyWith(softenBorders: false)`. All four strengths then use `borderColor`. Setting `borderColor` explicitly also turns softening off by default. Pass `softenBorders: true` alongside it to soften custom ink.
 
 ### Creating a Theme
 

@@ -43,7 +43,7 @@ WiredButton(
 - Labels are 16 pixels at medium weight (`labelWeight` overrides the weight), so a button's words read at a glance on a phone. A label's own `TextStyle` still wins.
 - Every button is one semantics node: a button with its enabled state, tap and focus actions, and a label. `semanticLabel` replaces the label text rather than being read alongside it.
 - `WiredElevatedButton` and `WiredFilledButton` take the same `seed`, as `WiredOutlinedButton` already did.
-- Rectangular buttons use `theme.controlBorderColor` at rest and `theme.disabledBorderColor` when disabled.
+- `WiredButton` uses `theme.controlBorderColor` at rest and `theme.disabledBorderColor` when disabled.
 - Text color inherits from `theme.textColor`.
 - Pass `onPressed: null` to disable the button. Taps are ignored and the label renders with `theme.disabledTextColor`, matching `WiredFilledButton` and the other rectangular button variants.
 
@@ -329,7 +329,7 @@ WiredOutlinedButton(
 
 ### Notes
 
-- Like `WiredButton`, it uses `theme.strokeWidth` and `theme.controlBorderColor` at rest.
+- Enabled buttons use `theme.outlinedButtonBorderColor` (85% ink with softened borders, compared with 70% for `WiredButton`). Both use `theme.strokeWidth` and switch to `theme.disabledBorderColor` when disabled.
 
 ---
 

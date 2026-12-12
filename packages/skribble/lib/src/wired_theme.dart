@@ -382,6 +382,12 @@ class WiredThemeData {
       ? WiredPalette.mix(borderColor, fillColor, 0.7)
       : borderColor;
 
+  /// Opaque softened ink for enabled outlined buttons, between [controlBorderColor]
+  /// and the full [borderColor] used for focus.
+  late final Color outlinedButtonBorderColor = softenBorders
+      ? WiredPalette.mix(borderColor, fillColor, 0.85).withValues(alpha: 1)
+      : borderColor;
+
   /// Disabled outlines recede to surface ink without dimming the label.
   late final Color disabledBorderColor = surfaceBorderColor();
 
