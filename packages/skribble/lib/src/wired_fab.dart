@@ -182,6 +182,9 @@ class WiredFloatingActionButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final enabled = onPressed != null;
+    final outline = enabled
+        ? theme.controlBorderColor
+        : theme.disabledBorderColor;
     final wash = backgroundColor ?? theme.accentColor;
     final foreground = foregroundColor ?? theme.onColor(wash);
     final glyphColor = iconColor ?? foreground;
@@ -202,7 +205,7 @@ class WiredFloatingActionButton extends HookWidget {
                     strokeWidth: theme.strokeWidth,
                     diameterRatio: 0.9,
                     fillColor: wash,
-                    borderColor: theme.borderColor,
+                    borderColor: outline,
                   ),
                   fillerType: RoughFilter.solidFiller,
                 ),
@@ -216,6 +219,7 @@ class WiredFloatingActionButton extends HookWidget {
           );
         } else {
           face = _ExtendedFace(
+            outline: outline,
             icon: icon,
             label: label!,
             isExtended: isExtended,
@@ -263,6 +267,7 @@ Widget _withTooltip(String? message, Widget child) =>
 /// The pill face of an extended floating action button.
 class _ExtendedFace extends HookWidget {
   const _ExtendedFace({
+    required this.outline,
     required this.icon,
     required this.label,
     required this.isExtended,
@@ -279,6 +284,7 @@ class _ExtendedFace extends HookWidget {
   final Widget label;
   final bool isExtended;
   final Color wash;
+  final Color outline;
   final Color foreground;
   final Color iconColor;
   final double iconSize;
@@ -314,7 +320,7 @@ class _ExtendedFace extends HookWidget {
         borderRadius: BorderRadius.circular(minHeight / 2),
         borderStyle: RoughDrawingStyle(
           width: theme.strokeWidth,
-          color: theme.borderColor,
+          color: outline,
         ),
         fillStyle: RoughDrawingStyle(color: wash),
         filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),

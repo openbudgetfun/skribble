@@ -6,6 +6,58 @@ import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredOutlinedButton', () {
+    testWidgets('only enabled outlined buttons get stronger ink', (
+      tester,
+    ) async {
+      for (final theme in [
+        WiredThemeData(),
+        WiredThemeData.colorway(
+          WiredColorway.sunny,
+          brightness: Brightness.dark,
+        ),
+        WiredThemeData(borderColor: WiredPalette.cobalt.withValues(alpha: 0.5)),
+        WiredThemeData(
+          borderColor: WiredPalette.cobalt.withValues(alpha: 0.5),
+          softenBorders: true,
+        ),
+      ]) {
+        final outlined = theme.softenBorders
+            ? WiredPalette.mix(
+                theme.borderColor,
+                theme.fillColor,
+                0.85,
+              ).withValues(alpha: 1)
+            : theme.borderColor;
+        for (final enabled in [true, false]) {
+          final onPressed = enabled ? () {} : null;
+          for (final (button, ink) in [
+            (
+              WiredButton(onPressed: onPressed, child: const Text('Basic')),
+              theme.controlBorderColor,
+            ),
+            (
+              WiredOutlinedButton(
+                onPressed: onPressed,
+                child: const Text('Outlined'),
+              ),
+              outlined,
+            ),
+          ]) {
+            await pumpWired(tester, button, theme: theme);
+            final decoration = tester
+                .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+                .map((box) => box.decoration)
+                .whereType<RoughBoxDecoration>()
+                .single;
+            expect(
+              decoration.borderStyle?.color,
+              enabled ? ink : theme.disabledBorderColor,
+            );
+          }
+        }
+      }
+    });
+
     testWidgets('renders its child label', (tester) async {
       await pumpWired(
         tester,

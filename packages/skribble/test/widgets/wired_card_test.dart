@@ -38,6 +38,26 @@ void main() {
   );
 
   group('WiredCard', () {
+    testWidgets('the outline follows each wash on day and night paper', (
+      tester,
+    ) async {
+      for (final brightness in Brightness.values) {
+        final theme = WiredThemeData.cuddly(brightness: brightness);
+        for (final wash in [WiredPalette.sky, WiredPalette.bubblegum]) {
+          await pumpWired(tester, WiredCard(color: wash), theme: theme);
+          final canvas = tester.widget<WiredCanvas>(findWiredCanvas);
+          final painter = canvas.painter as WiredRoundedRectangleBase;
+          expect(painter.fillColor, wash);
+          expect(painter.borderColor, theme.surfaceBorderColor(wash));
+          expect(painter.borderColor, isNot(theme.surfaceBorderColor()));
+          expect(
+            painter.borderColor.computeLuminance(),
+            lessThan(wash.computeLuminance()),
+          );
+        }
+      }
+    });
+
     testWidgets('spans a bounded width and wraps an unbounded one', (
       tester,
     ) async {

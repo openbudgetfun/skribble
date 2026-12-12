@@ -9,7 +9,7 @@ import 'wired_theme.dart';
 /// `Divider`.
 ///
 /// Takes 16 pixels of height, like Material's divider, and draws a sketchy
-/// `WiredLineBase` across the middle of them in the border color of the
+/// `WiredLineBase` across the middle in the surface ink of the
 /// nearest `WiredTheme`, so the space above and below the line is even.
 class WiredDivider extends HookWidget {
   /// Creates a hand-drawn horizontal divider.
@@ -35,7 +35,7 @@ class WiredDivider extends HookWidget {
               y1: 0,
               x2: double.infinity,
               y2: 0,
-              borderColor: theme.borderColor,
+              borderColor: theme.surfaceBorderColor(),
             ),
             fillerType: RoughFilter.noFiller,
           ),

@@ -109,7 +109,9 @@ class WiredInputChip extends HookWidget {
                             fillColor: selected
                                 ? theme.markerColor
                                 : theme.fillColor,
-                            borderColor: theme.borderColor,
+                            borderColor: selected
+                                ? theme.borderColor
+                                : theme.controlBorderColor,
                           ),
                           fillerType: selected
                               ? RoughFilter.solidFiller
@@ -222,7 +224,9 @@ class WiredActionChip extends HookWidget {
                         painter: WiredRoundedRectangleBase(
                           strokeWidth: theme.strokeWidth,
                           borderRadius: BorderRadius.circular(16),
-                          borderColor: theme.borderColor,
+                          borderColor: onPressed == null
+                              ? theme.disabledBorderColor
+                              : theme.controlBorderColor,
                         ),
                         fillerType: RoughFilter.noFiller,
                       ),

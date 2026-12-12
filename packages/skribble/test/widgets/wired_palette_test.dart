@@ -27,6 +27,110 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
+  test('only an explicit border opts out of softening by default', () {
+    final theme = WiredThemeData();
+    expect(theme.softenBorders, isTrue);
+    final relabelled = theme.copyWith(textColor: WiredPalette.cobalt);
+    expect(relabelled.controlBorderColor, theme.controlBorderColor);
+    expect(relabelled.surfaceBorderColor(), theme.surfaceBorderColor());
+    expect(relabelled.disabledBorderColor, theme.disabledBorderColor);
+    final tinted = theme.copyWith(fillColor: WiredPalette.butter);
+    expect(tinted.controlBorderColor, isNot(tinted.borderColor));
+
+    final full = WiredThemeData(borderColor: WiredPalette.ink);
+    expect(full.softenBorders, isFalse);
+    expect(full.controlBorderColor, theme.borderColor);
+    expect(full.disabledBorderColor, theme.borderColor);
+    expect(full.surfaceBorderColor(WiredPalette.sky), theme.borderColor);
+    expect(full, theme.copyWith(borderColor: theme.borderColor));
+    expect(full, theme.copyWith(softenBorders: false));
+    expect(full.copyWith(), full);
+    expect(full, isNot(theme));
+    expect(full.hashCode, isNot(theme.hashCode));
+    expect(full.copyWith(softenBorders: true), theme);
+    expect(
+      theme.copyWith(borderColor: theme.borderColor, softenBorders: true),
+      theme,
+    );
+  });
+
+  test(
+    'softened custom borders use the ink that contrasts with the surface',
+    () {
+      const border = WiredPalette.cobalt;
+      final theme = WiredThemeData(borderColor: border, softenBorders: true);
+      final softened = WiredPalette.mix(border, theme.fillColor, 0.4);
+      expect(theme.surfaceBorderColor(), softened);
+      expect(theme.disabledBorderColor, softened);
+      expect(
+        theme.surfaceBorderColor(border),
+        WiredPalette.mix(theme.fillColor, border, 0.4),
+      );
+    },
+  );
+
+  test('swapping ink and paper on a bright wash keeps the border policy', () {
+    final night = WiredThemeData.cuddly(brightness: Brightness.dark);
+    final swapped = night.inkOn(WiredPalette.sky);
+    expect(swapped.borderColor, WiredPalette.night);
+    expect(swapped.controlBorderColor, isNot(swapped.borderColor));
+    final full = night.copyWith(softenBorders: false).inkOn(WiredPalette.sky);
+    expect(full.controlBorderColor, full.borderColor);
+  });
+
+  test('idle outlines stay legible on tinted panels', () {
+    for (final brightness in Brightness.values) {
+      for (final colorway in WiredColorway.values) {
+        final theme = WiredThemeData.colorway(colorway, brightness: brightness);
+        for (var i = 0; i < theme.accents.length; i++) {
+          final panels = [
+            theme.tintAt(i),
+            if (brightness == Brightness.dark)
+              WiredPalette.nightTint(theme.accentAt(i), theme.fillColor),
+          ];
+          for (final panel in panels) {
+            expect(
+              _contrast(theme.controlBorderColor, panel),
+              greaterThanOrEqualTo(3),
+              reason: '$colorway $brightness tint $i',
+            );
+          }
+        }
+      }
+    }
+  });
+
+  test('surface, control and full ink step up in contrast on both papers', () {
+    for (final brightness in Brightness.values) {
+      final theme = WiredThemeData.cuddly(brightness: brightness);
+      final page = theme.paperBackgroundColor;
+      final surface = _contrast(theme.surfaceBorderColor(), page);
+      final control = _contrast(theme.controlBorderColor, page);
+      expect(theme.softenBorders, isTrue);
+      expect(theme.disabledBorderColor, theme.surfaceBorderColor());
+      expect(surface, lessThan(_contrast(theme.disabledTextColor, page)));
+      expect(
+        _contrast(theme.disabledTextColor, page),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(surface, greaterThan(1));
+      expect(surface, lessThan(control));
+      expect(control, greaterThanOrEqualTo(3));
+      expect(control, lessThan(_contrast(theme.borderColor, page)));
+    }
+  });
+
+  test(
+    'custom border ink survives both roles, even when also used for text',
+    () {
+      const ink = WiredPalette.cobalt;
+      final theme = WiredThemeData().copyWith(borderColor: ink, textColor: ink);
+      expect(theme.surfaceBorderColor(), ink);
+      expect(theme.surfaceBorderColor(WiredPalette.sky), ink);
+      expect(theme.controlBorderColor, ink);
+    },
+  );
+
   test('every colour is opaque and distinct', () {
     for (final MapEntry(key: name, value: colour) in _palette.entries) {
       expect(colour.a, 1, reason: name);

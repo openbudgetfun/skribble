@@ -50,6 +50,8 @@ class WiredSearchBar extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final focus = useFocusNode();
+    useListenable(focus);
     // A pill at least 48 pixels tall that grows with its text, with room
     // for the curve at each end.
     return ConstrainedBox(
@@ -62,7 +64,9 @@ class WiredSearchBar extends HookWidget {
               painter: WiredRoundedRectangleBase(
                 strokeWidth: theme.strokeWidth,
                 borderRadius: BorderRadius.circular(24),
-                borderColor: theme.borderColor,
+                borderColor: focus.hasFocus
+                    ? theme.borderColor
+                    : theme.controlBorderColor,
               ),
               fillerType: RoughFilter.noFiller,
             ),
@@ -80,6 +84,7 @@ class WiredSearchBar extends HookWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
+                    focusNode: focus,
                     controller: controller,
                     // Every border and the fill are spelled out: the Material
                     // bridge theme supplies outlined, filled defaults that

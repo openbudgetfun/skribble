@@ -30,7 +30,7 @@ WiredAppBar(title: Text('Make something lovely'))
 
 ### Notes
 
-- The bottom border is a 2px `WiredLineBase` spanning full width.
+- The full-width bottom line uses `theme.strokeWidth` and `theme.surfaceBorderColor()`. `WiredBottomAppBar` and `WiredSliverAppBar` use the same quiet ink.
 - Title text uses `theme.textColor` at 20px bold, stays on one line, and ends with an ellipsis when it does not fit.
 - Like Material's `AppBar`, the title follows the platform's text scaling up to 1.34 times, so a large setting cannot push it out of the bar's fixed height. `leading` and `actions` share the limit, so a text button there keeps its ink padding.
 - Screen readers hear the title as a header.
