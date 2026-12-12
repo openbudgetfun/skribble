@@ -55,6 +55,8 @@ void main() {
         );
       }
 
+      await tester.tap(find.byKey(const ValueKey('appearance-toggle')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Mono'));
       await tester.pumpAndSettle();
       expect(

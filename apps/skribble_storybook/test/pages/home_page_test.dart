@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/app.dart';
@@ -12,14 +13,90 @@ void main() {
       expect(find.text('Skribble Storybook'), findsOneWidget);
     });
 
-    testWidgets('renders subtitle', (tester) async {
+    testWidgets('renders the brand and highlights Flutter', (tester) async {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      expect(
-        find.byKey(HomePage.titleKey),
-        findsOneWidget,
+      expect(find.byKey(HomePage.titleKey), findsOneWidget);
+      expect(find.text('Flutter'), findsOneWidget);
+    });
+
+    testWidgets('the sheet keeps the original design, size and sparkles', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(1280, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const SkribbleStorybookApp());
+      await tester.pumpAndSettle();
+      final original = find.bySemanticsLabel('Rocket, size 3, with sparkles');
+      expect(original, findsOneWidget);
+      await tester.tap(find.text('Stamp it!'));
+      await tester.pumpAndSettle();
+      expect(original, findsNWidgets(2));
+
+      await tester.tap(find.text('Next design'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(WiredSwitch));
+      final slider = tester.getRect(find.byType(WiredSlider));
+      await tester.tapAt(slider.centerLeft + const Offset(13, 0));
+      await tester.pumpAndSettle();
+      expect(original, findsOneWidget);
+      expect(find.bySemanticsLabel('Rainbow, size 1'), findsOneWidget);
+      await tester.tap(find.text('Stamp it!'));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Rainbow, size 1'), findsNWidgets(2));
+      expect(original, findsOneWidget);
+    });
+
+    testWidgets('rapid stamps announce the count and keep only four prints', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(1280, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
+      await tester.pumpWidget(const SkribbleStorybookApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Stamp it!'));
+      await tester.pump();
+      await tester.tap(find.text('Next design'));
+      await tester.pump();
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.text('Stamp it!'));
+        await tester.pump();
+      }
+      expect(find.bySemanticsLabel('Stamped 5. Newest first.'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Rocket, size')), findsNothing);
+      // Four stamps and the current preview.
+      expect(find.bySemanticsLabel(RegExp('Rainbow, size')), findsNWidgets(5));
+    });
+
+    testWidgets('controls reflow with large text on a narrow phone', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(280, 700)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(const SkribbleStorybookApp());
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Stamp it!'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Stamp it!'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byType(WiredAvatar).last);
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Stamped 1. Newest first.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('renders chart, map, and component category cards', (
@@ -122,8 +199,13 @@ void main() {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      // The playground card sits just below the fold at 800x600.
-      expect(find.byType(WiredCard, skipOffstage: false), findsWidgets);
+      expect(
+        find.ancestor(
+          of: find.text('Buttons'),
+          matching: find.byType(WiredCard),
+        ),
+        findsOneWidget,
+      );
     });
   });
 }
