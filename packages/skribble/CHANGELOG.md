@@ -2,6 +2,18 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)
+
+### Features
+
+#### Soften outlines so focus and selection stand out
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #315](https://github.com/openbudgetfun/skribble/pull/315)
+
+Card outlines pick up the colour of their wash. Dividers, app bar lines and disabled outlines use quiet ink. Idle controls use a stronger outline, and focus rings and selected chips keep full ink.
+
+Use `theme.copyWith(softenBorders: false)` to restore uniform outlines. Setting `borderColor` also turns softening off unless you pass `softenBorders: true`.
+
 ## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-10)
 
 ### Breaking changes

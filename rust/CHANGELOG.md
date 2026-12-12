@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)
+
+Grouped release for `rust`.
+
+### Changed
+
+- **No package-specific changes were recorded; group `rust` was updated to 0.2.1.**
+
 ## rust [0.2.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.0) (2026-12-10)
 
 Grouped release for `rust`.
