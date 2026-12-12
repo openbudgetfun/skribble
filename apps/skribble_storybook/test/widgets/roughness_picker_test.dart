@@ -1,16 +1,137 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/app.dart';
 import 'package:skribble_storybook/widgets/roughness_picker.dart';
 
+import '../support/skribble_fonts.dart';
+
 void main() {
+  setUpAll(loadSkribbleFonts);
+  final toggle = find.byKey(const ValueKey('appearance-toggle'));
+  final picker = find.byType(WiredRoughnessPicker);
+
+  testWidgets('the phone bar keeps paper one tap away and remembers choices', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(360, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const SkribbleStorybookApp());
+    await tester.pumpAndSettle();
+    final night = find.byKey(const ValueKey('paper-Night'));
+    final day = find.byKey(const ValueKey('paper-Day'));
+    expect(tester.getSize(picker).height, lessThanOrEqualTo(80));
+    expect(
+      find.descendant(of: picker, matching: find.byType(Scrollable)),
+      findsNothing,
+    );
+    expect(find.text('Ink style'), findsNothing);
+    for (final control in [toggle, day, night]) {
+      expect(control.hitTestable(), findsOneWidget);
+      final size = tester.getSize(control);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+    }
+    expect(
+      tester.getSemantics(toggle),
+      isSemantics(
+        label: 'Ink and typeface',
+        value: 'Playful · Sketch',
+        isButton: true,
+        hasTapAction: true,
+        hasExpandedState: true,
+        isExpanded: false,
+      ),
+    );
+    await tester.tap(night);
+    await tester.pumpAndSettle();
+    expect(tester.widget<WiredChoiceChip>(night).selected, isTrue);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.getSemantics(toggle), isSemantics(isExpanded: true));
+    for (final family in WiredFont.values) {
+      expect(
+        find.byKey(ValueKey('font-${family.name}')).hitTestable(),
+        findsOneWidget,
+      );
+    }
+    await tester.tap(find.text('Gentle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mono'));
+    await tester.pumpAndSettle();
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(find.text('Gentle · Mono'), findsOneWidget);
+    await tester.tap(day);
+    await tester.pumpAndSettle();
+    expect(tester.widget<WiredChoiceChip>(day).selected, isTrue);
+    expect(
+      tester.widget<WiredRoughnessPicker>(picker).value,
+      WiredRoughness.gentle,
+    );
+    expect(tester.widget<WiredRoughnessPicker>(picker).font, WiredFont.mono);
+  });
+
+  testWidgets('wide screens expose all groups without a disclosure', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const SkribbleStorybookApp());
+    await tester.pumpAndSettle();
+    expect(toggle, findsNothing);
+    for (final label in ['Ink style', 'Typeface', 'Paper']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(
+      find
+          .descendant(of: picker, matching: find.byType(WiredChoiceChip))
+          .hitTestable(),
+      findsNWidgets(11),
+    );
+  });
+
+  testWidgets('keyboard activation toggles the disclosure in RTL', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      WiredMaterialApp(
+        wiredTheme: WiredThemeData(),
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Center(
+            child: WiredRoughnessPicker(
+              value: WiredRoughness.playful,
+              onChanged: (_) {},
+              onFontChanged: (_) {},
+              onNightChanged: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Typeface'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pumpAndSettle();
+    expect(find.text('Typeface'), findsNothing);
+  });
+
   testWidgets('app toolbar stays named and themed alongside route semantics', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
     try {
       await tester.pumpWidget(const SkribbleStorybookApp());
+      await tester.pumpAndSettle();
+      await tester.tap(toggle);
       await tester.pumpAndSettle();
       expect(
         tester.getSemantics(find.byKey(const ValueKey('roughness-playful'))),
