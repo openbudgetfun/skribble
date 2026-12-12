@@ -48,6 +48,27 @@ void main() {
       expect(find.byType(WiredSnackBarContent), findsNothing);
     });
 
+    for (final width in [360.0, 1280.0]) {
+      testWidgets('feedback floats clear of the trigger at width $width', (
+        tester,
+      ) async {
+        await tester.binding.setSurfaceSize(Size(width, 800));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await navigateToButtons(tester);
+        final ship = find.widgetWithText(WiredFilledButton, 'Ship it');
+        final before = tester.getRect(ship);
+        await tester.tap(ship);
+        await tester.pumpAndSettle();
+
+        final note = tester.getRect(find.byType(WiredSnackBarContent));
+        expect(note.width, lessThanOrEqualTo(256));
+        expect(note.center.dx, closeTo(width / 2, 1));
+        expect(note.bottom, lessThan(800));
+        expect(note.overlaps(before), isFalse);
+        expect(tester.getRect(ship), before);
+      });
+    }
+
     testWidgets('Enter activates the focused button and keeps focus', (
       tester,
     ) async {
