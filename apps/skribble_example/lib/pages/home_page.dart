@@ -11,7 +11,8 @@ import 'package:skribble_example/widgets/note_card.dart';
 /// Displays all notes as [WiredCard] items in a scrollable list with a
 /// [WiredSearchBar] for filtering, a [WiredFloatingActionButton] for
 /// creating new notes, and a [WiredDrawer] accessible via the app bar.
-/// Swiping a note away deletes it, and the snack bar offers to undo.
+/// Swipe or press a note's delete button to remove it. The snack bar
+/// offers to undo either action.
 ///
 /// The notes live in this page's state, so they last as long as the app
 /// runs. A real app would load and save them through a repository.
@@ -66,9 +67,13 @@ class HomePage extends HookWidget {
       final messenger = ScaffoldMessenger.of(context);
       showWiredSnackBar(
         context,
+        // Leave time to reach Undo by keyboard or screen reader.
+        duration: const Duration(seconds: 10),
         content: WiredSnackBarContent(
           action: WiredTextButton(
             onPressed: () {
+              // Ignore a second activation while the snack bar fades.
+              if (notes.value.any((n) => n.id == note.id)) return;
               notes.value = [...notes.value]
                 ..insert(index.clamp(0, notes.value.length), note);
               messenger.hideCurrentSnackBar();
@@ -84,10 +89,27 @@ class HomePage extends HookWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-          child: WiredSearchBar(
-            controller: searchController,
-            hintText: 'Search notes...',
-            onChanged: (value) => searchQuery.value = value,
+          child: LayoutBuilder(
+            builder: (context, box) => Row(
+              children: [
+                Expanded(
+                  child: WiredSearchBar(
+                    controller: searchController,
+                    hintText: 'Search notes...',
+                    onChanged: (value) => searchQuery.value = value,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                WiredFloatingActionButton.extended(
+                  icon: Icons.add,
+                  isExtended: box.maxWidth >= 480,
+                  label: const ExcludeSemantics(child: Text('New note')),
+                  semanticLabel: 'Create new note',
+                  inkInteraction: WiredInkInteraction.redraw,
+                  onPressed: createNote,
+                ),
+              ],
+            ),
           ),
         ),
         Expanded(
@@ -109,6 +131,7 @@ class HomePage extends HookWidget {
                             child: NoteCard(
                               note: note,
                               onTap: () => editNote(note),
+                              onDelete: () => deleteNote(note),
                             ),
                           ),
                         ),
@@ -116,7 +139,7 @@ class HomePage extends HookWidget {
                     }
 
                     return ListView(
-                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                       children: [
                         _NotesHeading(count: filteredNotes.length),
                         const SizedBox(height: 12),
@@ -163,38 +186,11 @@ class HomePage extends HookWidget {
       drawer: const DrawerMenu(),
       // On a phone the notes stack in one column; on a wide screen they
       // sit in two, like sticky notes on a board, within a readable width.
-      // The new-note button sits at the corner of that column, not the
-      // window, and spells out its label when there is room.
+      // Search and create stay together above the scrolling board.
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1040),
-          child: LayoutBuilder(
-            builder: (context, page) => Stack(
-              children: [
-                Positioned.fill(child: notesColumn()),
-                PositionedDirectional(
-                  end: 16,
-                  bottom: 16,
-                  child: page.maxWidth >= 720
-                      ? WiredFloatingActionButton.extended(
-                          icon: Icons.add,
-                          // The button reads as its semantic label alone,
-                          // not the label twice over.
-                          label: const ExcludeSemantics(
-                            child: Text('New note'),
-                          ),
-                          semanticLabel: 'Create new note',
-                          onPressed: createNote,
-                        )
-                      : WiredFloatingActionButton(
-                          icon: Icons.add,
-                          semanticLabel: 'Create new note',
-                          onPressed: createNote,
-                        ),
-                ),
-              ],
-            ),
-          ),
+          child: notesColumn(),
         ),
       ),
     );
@@ -228,9 +224,11 @@ class _NotesHeading extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 16,
+      runSpacing: 8,
       children: [
         // The highlighter bleeds past the words, so the heading steps in
         // until the marker's edge lines up with the cards below.
@@ -247,10 +245,12 @@ class _NotesHeading extends HookWidget {
             ),
           ),
         ),
-        const Spacer(),
-        Text(
-          count == 1 ? '1 note' : '$count notes',
-          style: TextStyle(color: theme.disabledTextColor, fontSize: 14),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(
+            count == 1 ? '1 note' : '$count notes',
+            style: TextStyle(color: theme.disabledTextColor, fontSize: 14),
+          ),
         ),
       ],
     );
@@ -306,8 +306,8 @@ class _SwipeHint extends HookWidget {
                         ),
                         SizedBox(height: 4),
                         Text(
-                          'Tap a note to edit it, or swipe it left to delete '
-                          'it. Pick a colour for each new note.',
+                          'Tap a note to edit it. Swipe left or use the bin '
+                          'to delete it. Tap Undo to bring it back.',
                           style: TextStyle(fontSize: 14),
                         ),
                       ],
