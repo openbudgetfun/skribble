@@ -40,8 +40,13 @@ class WiredThemeData {
   /// Default decorative feedback for buttons in this theme.
   final WiredInkInteraction inkInteraction;
 
-  /// Ink for outlines: the hand-drawn border of every control and surface.
+  /// Full-strength outline ink for focus and selection. Surfaces and idle
+  /// controls use [surfaceBorderColor] and [controlBorderColor].
   final Color borderColor;
+
+  /// Softens surface, idle and disabled outlines. Supplying [borderColor]
+  /// defaults this to false, even when it matches the built-in ink.
+  final bool softenBorders;
 
   /// Ink for text and, through [WiredThemeScope], for icons without a colour
   /// of their own.
@@ -144,7 +149,8 @@ class WiredThemeData {
   WiredThemeData({
     this.motionEnabled = true,
     this.inkInteraction = WiredInkInteraction.pressure,
-    this.borderColor = WiredPalette.ink,
+    Color? borderColor,
+    bool? softenBorders,
     this.textColor = WiredPalette.ink,
     this.disabledTextColor = WiredPalette.mutedInk,
     this.errorColor = WiredPalette.cherry,
@@ -161,7 +167,9 @@ class WiredThemeData {
     this._fontFamily,
     this._drawConfig,
     this._pen,
-  }) : accents = accents == null || accents.isEmpty
+  }) : borderColor = borderColor ?? WiredPalette.ink,
+       softenBorders = softenBorders ?? (borderColor == null),
+       accents = accents == null || accents.isEmpty
            ? WiredColorway.sunny.accents
            : List.unmodifiable(accents);
 
@@ -201,6 +209,7 @@ class WiredThemeData {
     final dark = brightness == Brightness.dark;
     return WiredThemeData(
       borderColor: dark ? WiredPalette.paper : WiredPalette.ink,
+      softenBorders: true,
       textColor: dark ? WiredPalette.paper : WiredPalette.ink,
       disabledTextColor: dark ? WiredPalette.mutedPaper : WiredPalette.mutedInk,
       errorColor: dark ? WiredPalette.cherryGlow : WiredPalette.cherry,
@@ -237,6 +246,7 @@ class WiredThemeData {
           motionEnabled == other.motionEnabled &&
           inkInteraction == other.inkInteraction &&
           borderColor == other.borderColor &&
+          softenBorders == other.softenBorders &&
           textColor == other.textColor &&
           disabledTextColor == other.disabledTextColor &&
           errorColor == other.errorColor &&
@@ -259,6 +269,7 @@ class WiredThemeData {
     motionEnabled,
     inkInteraction,
     borderColor,
+    softenBorders,
     textColor,
     disabledTextColor,
     errorColor,
@@ -282,10 +293,13 @@ class WiredThemeData {
   /// Explicit `roughness`, `fontFamily`, `drawConfig`, and `pen` overrides
   /// carry over, including when [roughnessLevel] changes. A null argument
   /// keeps the current value, so a copy cannot clear an override.
+  /// Supplying [borderColor] turns off softening unless [softenBorders]
+  /// is also set to true.
   WiredThemeData copyWith({
     bool? motionEnabled,
     WiredInkInteraction? inkInteraction,
     Color? borderColor,
+    bool? softenBorders,
     Color? textColor,
     Color? disabledTextColor,
     Color? errorColor,
@@ -307,6 +321,8 @@ class WiredThemeData {
       motionEnabled: motionEnabled ?? this.motionEnabled,
       inkInteraction: inkInteraction ?? this.inkInteraction,
       borderColor: borderColor ?? this.borderColor,
+      softenBorders:
+          softenBorders ?? (borderColor == null && this.softenBorders),
       textColor: textColor ?? this.textColor,
       disabledTextColor: disabledTextColor ?? this.disabledTextColor,
       errorColor: errorColor ?? this.errorColor,
@@ -342,6 +358,33 @@ class WiredThemeData {
   Color tintAt(int index, {double amount = 0.3}) =>
       WiredPalette.mix(accentAt(index), fillColor, amount);
 
+  /// Quiet ink for rules and cards. The line picks up the card's [wash],
+  /// or the paper colour when bare. Softened outlines use whichever of
+  /// [borderColor] and [fillColor] contrasts more with that surface.
+  Color surfaceBorderColor([Color? wash]) {
+    if (!softenBorders) return borderColor;
+    final base = wash == null
+        ? fillColor
+        : Color.alphaBlend(
+            wash.withValues(colorSpace: fillColor.colorSpace),
+            fillColor,
+          );
+    final ink =
+        _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
+        ? borderColor
+        : fillColor;
+    return WiredPalette.mix(ink, base, 0.4);
+  }
+
+  /// A stronger outline for idle controls. Focus and selection keep the
+  /// full [borderColor].
+  late final Color controlBorderColor = softenBorders
+      ? WiredPalette.mix(borderColor, fillColor, 0.7)
+      : borderColor;
+
+  /// Disabled outlines recede to surface ink without dimming the label.
+  late final Color disabledBorderColor = surfaceBorderColor();
+
   /// Whichever of [textColor] and [fillColor] reads better on [background]:
   /// the colour for a label, icon, or number drawn on a wash.
   Color onColor(Color background) =>
@@ -362,6 +405,7 @@ class WiredThemeData {
     if (onColor(wash) == textColor) return this;
     return copyWith(
       borderColor: fillColor,
+      softenBorders: softenBorders,
       textColor: fillColor,
       fillColor: textColor,
       disabledTextColor: fillColor.withValues(alpha: 0.7),

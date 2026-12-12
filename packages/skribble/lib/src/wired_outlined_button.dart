@@ -42,10 +42,9 @@ class WiredOutlinedButton extends WiredButtonBase {
         borderRadius: borderRadius,
         borderStyle: RoughDrawingStyle(
           width: theme.strokeWidth,
-          // A disabled button's outline fades with its label.
           color: onPressed == null
-              ? theme.disabledTextColor
-              : theme.borderColor,
+              ? theme.disabledBorderColor
+              : theme.controlBorderColor,
         ),
       ),
       textStyle: TextButton.styleFrom(

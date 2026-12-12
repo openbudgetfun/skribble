@@ -40,6 +40,8 @@ WiredChip(label: Text('Make something lovely'))
 
 ### Keyboard and semantics for every chip
 
+Chips use `theme.controlBorderColor` at rest. Selected choice, filter and input chips draw the full `theme.borderColor` around their marker wash.
+
 `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, and `WiredActionChip` join focus traversal while they can be activated, toggle or fire with a tap, Enter, or Space, and draw a sketchy focus outline in the theme's `borderColor` just outside their own ink. Each reports a button with its selected and enabled state.
 
 A chip without a callback (`onSelected: null`, `onPressed: null`, or `enabled: false` on an input chip) is disabled: it ignores taps and keys, leaves focus traversal, and offers no tap action to assistive technology.

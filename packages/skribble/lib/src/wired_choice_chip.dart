@@ -80,7 +80,11 @@ class WiredChoiceChip extends HookWidget {
                           fillColor: selected
                               ? theme.markerColor
                               : theme.fillColor,
-                          borderColor: theme.borderColor,
+                          borderColor: selected
+                              ? theme.borderColor
+                              : onActivate == null
+                              ? theme.disabledBorderColor
+                              : theme.controlBorderColor,
                         ),
                         seed: seed,
                         fillerType: selected

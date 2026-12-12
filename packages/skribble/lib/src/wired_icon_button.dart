@@ -234,7 +234,11 @@ class WiredIconButton extends HookWidget {
                               strokeWidth: theme.strokeWidth,
                               diameterRatio: 0.85,
                               fillColor: paintedWash ?? const Color(0x00000000),
-                              borderColor: theme.borderColor,
+                              borderColor: selected
+                                  ? theme.borderColor
+                                  : enabled
+                                  ? theme.controlBorderColor
+                                  : theme.disabledBorderColor,
                             ),
                             fillerType: paintedWash == null
                                 ? RoughFilter.noFiller

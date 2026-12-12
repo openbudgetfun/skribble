@@ -59,7 +59,9 @@ class WiredTextButton extends WiredButtonBase {
                           y1: 0,
                           x2: double.infinity,
                           y2: 0,
-                          borderColor: theme.borderColor,
+                          borderColor: onPressed == null
+                              ? theme.disabledBorderColor
+                              : theme.controlBorderColor,
                         ),
                         fillerType: RoughFilter.noFiller,
                       ),

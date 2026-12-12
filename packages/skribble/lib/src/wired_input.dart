@@ -140,10 +140,12 @@ class WiredInput extends HookWidget {
     final effectiveController = controller ?? ownedController;
     final hasError = errorText != null;
     final inkColor = !enabled
-        ? theme.disabledTextColor
+        ? theme.disabledBorderColor
         : hasError
         ? theme.errorColor
-        : theme.borderColor;
+        : focus.hasFocus
+        ? theme.borderColor
+        : theme.controlBorderColor;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

@@ -7,6 +7,31 @@ import '../helpers/pump_app.dart';
 
 void main() {
   group('WiredChoiceChip', () {
+    testWidgets('disabled outlines fade and selection keeps full ink', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      for (final (selected, enabled, expected) in [
+        (false, true, theme.controlBorderColor),
+        (false, false, theme.disabledBorderColor),
+        (true, true, theme.borderColor),
+        (true, false, theme.borderColor),
+      ]) {
+        await pumpWired(
+          tester,
+          WiredChoiceChip(
+            label: const Text('Day'),
+            selected: selected,
+            onSelected: enabled ? (_) {} : null,
+          ),
+          theme: theme,
+        );
+        final canvas = tester.widget<WiredCanvas>(findWiredCanvas);
+        final painter = canvas.painter as WiredRoundedRectangleBase;
+        expect(painter.borderColor, expected);
+      }
+    });
+
     testWidgets('renders without error', (tester) async {
       await pumpApp(tester, WiredChoiceChip(label: const Text('Choice')));
 
