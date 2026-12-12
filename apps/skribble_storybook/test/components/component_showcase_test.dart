@@ -87,6 +87,18 @@ void main() {
     expect(WiredTheme.of(tester.element(card)).borderColor, day.borderColor);
   });
 
+  for (final (paper, theme) in [('day', day), ('night', night)]) {
+    testWidgets('enlarged heading uses page ink on $paper paper', (
+      tester,
+    ) async {
+      await pumpSection(tester, width: 320, scale: 2, theme: theme);
+      expect(find.byType(WiredHighlight), findsNothing);
+      final paragraph = tester.renderObject<RenderParagraph>(heading);
+      expect(paragraph.text.style?.color, theme.textColor);
+      expect(find.bySemanticsLabel(_title), findsOneWidget);
+    });
+  }
+
   for (final width in [320.0, 360.0]) {
     testWidgets('wraps whole words at $width pixels and 200% text', (
       tester,
@@ -115,6 +127,10 @@ void main() {
 
   testWidgets('wide heading fits on one line', (tester) async {
     await pumpSection(tester, width: 768);
+    expect(
+      find.ancestor(of: heading, matching: find.byType(WiredHighlight)),
+      findsOneWidget,
+    );
     final paragraph = tester.renderObject<RenderParagraph>(heading);
     final boxes = paragraph.getBoxesForSelection(
       TextSelection(

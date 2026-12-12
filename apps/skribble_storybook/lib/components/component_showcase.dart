@@ -143,9 +143,10 @@ Color showcaseTint(WiredThemeData theme, int index, {double amount = 0.22}) =>
 /// Groups multiple showcases under a section heading, on a panel coloured
 /// with one of the theme's washes so every page carries colour.
 ///
-/// The heading keeps the full wash and can wrap between words in a class
-/// name. On night paper the outline mixes 40% of the wash into the panel
-/// tint so it recedes behind the heading and controls.
+/// The heading can wrap between words in a class name. Enlarged text uses
+/// page ink directly on the panel because a tilted marker swipe can miss
+/// letters on the first and last lines. On night paper the outline mixes
+/// 40% of the wash into the panel tint.
 class ShowcaseSection extends HookWidget {
   static final _wordBoundary = RegExp('([a-z0-9])([A-Z])');
 
@@ -173,6 +174,23 @@ class ShowcaseSection extends HookWidget {
     final night = isNightTheme(theme);
     final wash = theme.accentAt(index);
     final panel = showcaseTint(theme, index);
+    const headingSize = 20.0;
+    final enlarged =
+        MediaQuery.textScalerOf(context).scale(headingSize) > headingSize;
+    final heading = Text.rich(
+      TextSpan(
+        // Offer breaks without changing the spoken class name.
+        text: title.replaceAllMapped(
+          _wordBoundary,
+          (match) => '${match[1]}\u200B${match[2]}',
+        ),
+        semanticsLabel: title,
+      ),
+      style: const TextStyle(
+        fontSize: headingSize,
+        fontWeight: FontWeight.bold,
+      ),
+    );
     final card = WiredCard(
       height: 0,
       color: panel,
@@ -186,24 +204,15 @@ class ShowcaseSection extends HookWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: WiredHighlight(
-                color: wash,
-                seed: index,
-                child: Text.rich(
-                  TextSpan(
-                    // Offer breaks without changing the spoken class name.
-                    text: title.replaceAllMapped(
-                      _wordBoundary,
-                      (match) => '${match[1]}\u200B${match[2]}',
-                    ),
-                    semanticsLabel: title,
-                  ),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+              child: enlarged
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 1,
+                      ),
+                      child: heading,
+                    )
+                  : WiredHighlight(color: wash, seed: index, child: heading),
             ),
             ...children,
           ],
