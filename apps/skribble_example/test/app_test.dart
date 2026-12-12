@@ -571,6 +571,42 @@ void main() {
       expect(find.text('Short content.'), findsOneWidget);
     });
 
+    testWidgets('preview below delete uses the full width and opens the note', (
+      tester,
+    ) async {
+      final note = _sampleNote(title: 'List', content: 'Shopping ' * 20);
+      var edits = 0;
+      var deletes = 0;
+      await tester.pumpWidget(
+        _wrapInApp(
+          Center(
+            child: SizedBox(
+              width: 320,
+              child: NoteCard(
+                note: note,
+                onTap: () => edits++,
+                onDelete: () => deletes++,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final delete = tester.getRect(find.bySemanticsLabel('Delete List'));
+      final preview = tester.getRect(find.text(note.content));
+      expect(delete.size, const Size.square(48));
+      expect(tester.getCenter(find.byType(WiredSvgIcon)), delete.center);
+      expect(preview.top, greaterThanOrEqualTo(delete.bottom));
+      expect(preview.right, greaterThan(delete.center.dx));
+      await tester.tapAt(Offset(delete.center.dx, preview.center.dy));
+      expect(edits, 1);
+      expect(deletes, 0);
+      await tester.tapAt(delete.topLeft + const Offset(4, 4));
+      expect(deletes, 1);
+      expect(edits, 1);
+    });
+
     testWidgets('clips long content to two lines with an ellipsis', (
       tester,
     ) async {
