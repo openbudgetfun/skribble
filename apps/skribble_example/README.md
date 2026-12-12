@@ -8,7 +8,8 @@ It shows how to:
 - share app-wide settings through an `InheritedNotifier` and redraw every page when they change (`lib/models/sketch_settings.dart`);
 - scale text on top of the system text size, so every control grows with it (`NoteTextSizeScope` in `lib/app.dart`);
 - pass a note to a page as a route argument and get the edited note back when the page pops (`lib/pages/edit_page.dart`);
-- search, swipe to delete, and undo from a snack bar (`lib/pages/home_page.dart`);
+- keep search and the bright **+** button above the scrolling board, with a heading and count that wrap at larger text sizes (`lib/pages/home_page.dart`);
+- tap a note to edit it, swipe left or use its separate 48-pixel bin button to delete it, and choose **Undo** to restore it. Each bin has a note-specific screen reader label and accepts Enter or Space (`lib/widgets/note_card.dart`);
 - draw Material `Icons.*` with the pen by calling `registerSkribbleIcons()` before `runApp` (`lib/main.dart`).
 
 ## Run it
@@ -44,7 +45,7 @@ flutter test
 ```
 
 - `test/app_test.dart` drives every page: writing, editing, searching, deleting and undoing, and each setting.
-- `test/breathing_room_test.dart` checks every page with `crampedText` (including lines through text and crowded icons) and `squeezedText` from `package:skribble/testing.dart` at 360, 768, and 1280 pixels and at 1.3× text.
+- `test/breathing_room_test.dart` checks every page with `crampedText` (including lines through text and crowded icons) and `squeezedText` from `package:skribble/testing.dart` at 360, 768, and 1280 pixels and at 1.3× text. It also checks the board at 320 pixels with 2× text.
 - `test/skribble_app_test.dart` runs each screen in the app's real shell, `SkribbleApp`, with its `WiredMaterialTheme` bridge.
 
 ## Why `SkribbleApp` and `WiredMaterialTheme`?

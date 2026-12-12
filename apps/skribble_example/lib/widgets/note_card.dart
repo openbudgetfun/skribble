@@ -16,6 +16,7 @@ class NoteCard extends HookWidget {
     required this.note,
     super.key,
     this.onTap,
+    this.onDelete,
   });
 
   /// The note to show.
@@ -23,6 +24,9 @@ class NoteCard extends HookWidget {
 
   /// Called when the card is tapped.
   final VoidCallback? onTap;
+
+  /// Called by the separate delete button. Omit to hide it.
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -32,64 +36,80 @@ class NoteCard extends HookWidget {
         note.updatedAt.month == now.month &&
         note.updatedAt.day == now.day;
 
-    final dateString =
-        '${note.updatedAt.month}/${note.updatedAt.day}/${note.updatedAt.year}';
-
+    final title = note.title.isEmpty ? 'Untitled' : note.title;
+    final date = MaterialLocalizations.of(context)
+        .formatShortDate(note.updatedAt);
     final theme = WiredTheme.of(context);
+    final wash = theme.accentAt(note.wash);
+    final ink = theme.onColor(wash);
+
     return WiredCard(
-      // A solid wash, never pencil strokes, so no line crosses the text.
-      color: theme.accentAt(note.wash),
+      color: wash,
       height: null,
       seed: note.wash + 1,
-      // A little more room at the sides, so a clipped line's ellipsis keeps
-      // its distance from the ink.
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Builder(
-        // The card inks its content for the wash; read that ink here.
-        builder: (context) {
-          final ink = WiredTheme.of(context);
-          return WiredListTile(
-            onTap: onTap,
-            showDivider: false,
-            title: Text(
-              note.title.isEmpty ? 'Untitled' : note.title,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (note.content.isNotEmpty)
-                  Text(
-                    note.content,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: ink.textColor),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 4),
+      // Keep delete beside the edit target so they never share a tap.
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: MergeSemantics(
+              child: WiredListTile(
+                onTap: onTap,
+                showDivider: false,
+                title: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
                   ),
-                const SizedBox(height: 4),
-                Text(
-                  dateString,
-                  style: TextStyle(fontSize: 13, color: ink.textColor),
                 ),
-              ],
-            ),
-            trailing: isUpdatedToday
-                ? WiredCard(
-                    color: ink.fillColor,
-                    height: null,
-                    seed: 7,
-                    borderRadius: const BorderRadius.all(Radius.circular(12)),
-                    child: Text(
-                      'new',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: ink.textColor,
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (note.content.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        note.content,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: ink, fontSize: 15),
                       ),
+                    ],
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(date, style: TextStyle(fontSize: 13, color: ink)),
+                        if (isUpdatedToday)
+                          WiredHighlight(
+                            color: theme.markerColor,
+                            child: Text(
+                              'new',
+                              style: TextStyle(
+                                color: theme.onMarkerColor,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                  )
-                : null,
-          );
-        },
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (onDelete != null)
+            WiredIconButton(
+              icon: Icons.delete_outline,
+              size: 36,
+              semanticLabel: 'Delete $title',
+              onPressed: onDelete,
+            ),
+        ],
       ),
     );
   }

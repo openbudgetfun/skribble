@@ -16,6 +16,32 @@ const List<({double width, double textScale})> _screens = [
 void main() {
   setUpAll(loadSkribbleFonts);
 
+  testWidgets('the narrow board wraps the count and keeps create above notes', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(320, 800)
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(const SketchNotesApp());
+    await tester.pumpAndSettle();
+
+    final title = tester.getRect(find.text('Your notes'));
+    final count = tester.getRect(find.text('5 notes'));
+    expect(count.top, greaterThan(title.bottom));
+    final create = find.bySemanticsLabel('Create new note');
+    final headerButton = tester.getRect(create);
+    expect(headerButton.bottom, lessThan(title.top));
+
+    await tester.ensureVisible(find.text('Weekend Plans'));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(create), headerButton);
+    expect(find.text('Weekend Plans').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final screen in _screens) {
     for (final route in const ['/', '/edit', '/settings']) {
       testWidgets(

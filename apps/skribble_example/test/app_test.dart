@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
@@ -81,7 +82,7 @@ void main() {
       expect(find.bySemanticsLabel('Create new note'), findsOneWidget);
     });
 
-    testWidgets('the FAB opens a blank edit page', (tester) async {
+    testWidgets('the create button opens a blank edit page', (tester) async {
       await _pumpAppAt(tester, '/');
 
       await tester.tap(find.bySemanticsLabel('Create new note'));
@@ -118,6 +119,54 @@ void main() {
 
       expect(find.text('Groceries'), findsOneWidget);
       expect(find.text('Shopping List'), findsNothing);
+    });
+
+    testWidgets('delete and undo are independent screen reader actions', (
+      tester,
+    ) async {
+      await _pumpAppAt(tester, '/');
+      final delete = find.bySemanticsLabel('Delete Shopping List');
+      expect(tester.getSize(delete), const Size.square(48));
+      expect(tester.getSemantics(delete), isSemantics(isButton: true));
+      final edit = tester.getSemantics(find.text('Shopping List'));
+      expect(edit, isSemantics(isButton: true));
+      expect(edit.label, isNot(contains('Delete')));
+
+      tester.semantics.tap(find.semantics.byLabel('Delete Shopping List'));
+      await tester.pumpAndSettle();
+      expect(find.text('Shopping List'), findsNothing);
+      expect(find.text('Edit note'), findsNothing);
+
+      tester.semantics.tap(find.semantics.byLabel('Undo'));
+      await tester.pumpAndSettle();
+      expect(find.text('Shopping List'), findsOneWidget);
+    });
+
+    testWidgets('Tab from a note reaches delete and Enter removes it', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(400, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _pumpAppAt(tester, '/');
+      Focus.of(tester.element(find.text('Shopping List'))).requestFocus();
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Delete Shopping List')),
+        isSemantics(isFocused: true),
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text('Shopping List'), findsNothing);
+
+      await tester.tap(find.text('Undo'));
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+      expect(find.text('Shopping List'), findsOneWidget);
+      expect(find.text('5 notes'), findsOneWidget);
     });
 
     testWidgets('swiping a note away deletes it, and undo restores it', (
@@ -573,7 +622,7 @@ void main() {
       await tester.pumpWidget(_wrapInApp(NoteCard(note: note)));
       await tester.pumpAndSettle();
 
-      expect(find.text('3/15/2025'), findsOneWidget);
+      expect(find.text('Mar 15, 2025'), findsOneWidget);
     });
 
     testWidgets('onTap callback fires when tapped', (tester) async {
