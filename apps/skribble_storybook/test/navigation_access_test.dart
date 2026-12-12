@@ -130,7 +130,7 @@ void main() {
     );
     expect(card('The reel').fill, isFalse);
 
-    // Ship it, the switch, the checkbox, and the slider come first.
+    // Size, Sparkles, Next design and Stamp it! come before the gallery.
     for (var i = 0; i < 5; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump(const Duration(milliseconds: 100));

@@ -16,7 +16,6 @@ class HomePage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     return WiredScaffold(
-      appBar: WiredAppBar(title: const Text('Skribble Storybook')),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
@@ -88,11 +87,18 @@ class _Hero extends HookWidget {
                 const SizedBox(width: 12),
                 WiredHighlight(
                   padding: const EdgeInsets.symmetric(horizontal: 14),
-                  child: Text(
-                    'skribble',
-                    style: TextStyle(
-                      fontSize: wide ? 64 : 36,
-                      fontWeight: FontWeight.bold,
+                  child: Semantics(
+                    container: true,
+                    header: true,
+                    child: Text.rich(
+                      const TextSpan(
+                        text: 'skribble',
+                        semanticsLabel: 'Skribble Storybook',
+                      ),
+                      style: TextStyle(
+                        fontSize: wide ? 64 : 36,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
@@ -370,12 +376,14 @@ class _CategoryCard extends HookWidget {
     final theme = WiredTheme.of(context);
     final hovered = useState(false);
     final focused = useState(false);
-    // Every card takes the next wash, so the grid reads as a sticker sheet.
-    // A keyboard user needs to see which card Tab reached, so the focused
-    // card swaps its solid wash for pencil strokes of the same colour.
+    // Leave more night paper in the wash so light ink stays readable.
+    // Keyboard focus brings back the full colour in pencil strokes.
+    final night = theme.fillColor.computeLuminance() < .2;
     return WiredCard(
       height: null,
-      color: theme.accentAt(index),
+      color: focused.value
+          ? theme.accentAt(index)
+          : theme.tintAt(index, amount: night ? .4 : .6),
       fill: focused.value,
       seed: index + 1,
       child: InkWell(
@@ -414,7 +422,7 @@ class _CategoryCard extends HookWidget {
                     const SizedBox(height: 4),
                     Text(
                       category.description,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 16),
                     ),
                   ],
                 ),

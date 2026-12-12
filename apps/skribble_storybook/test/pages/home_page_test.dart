@@ -6,11 +6,19 @@ import 'package:skribble_storybook/pages/home_page.dart';
 
 void main() {
   group('HomePage', () {
-    testWidgets('renders app title', (tester) async {
+    testWidgets('the wordmark is the only storybook heading', (tester) async {
       await tester.pumpWidget(const SkribbleStorybookApp());
       await tester.pumpAndSettle();
 
-      expect(find.text('Skribble Storybook'), findsOneWidget);
+      const title = 'Skribble Storybook';
+      final heading = find.bySemanticsLabel(title);
+      expect(heading, findsOneWidget);
+      expect(tester.getSemantics(heading), isSemantics(isHeader: true));
+      final wordmark = tester.widget<Text>(find.text(title));
+      expect(
+        wordmark.textSpan?.toPlainText(includeSemanticsLabels: false),
+        'skribble',
+      );
     });
 
     testWidgets('renders the brand and highlights Flutter', (tester) async {
@@ -152,12 +160,26 @@ void main() {
       expect(find.text('Emoji'), findsOneWidget);
     });
 
-    testWidgets('uses WiredAppBar', (tester) async {
-      await tester.pumpWidget(const SkribbleStorybookApp());
-      await tester.pumpAndSettle();
+    testWidgets(
+      'the wordmark leads straight into the sticker maker on phones',
+      (tester) async {
+        tester.view
+          ..physicalSize = const Size(360, 800)
+          ..devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(const SkribbleStorybookApp());
+        await tester.pumpAndSettle();
 
-      expect(find.byType(WiredAppBar), findsOneWidget);
-    });
+        expect(find.byType(WiredAppBar), findsNothing);
+        final brand = tester.getRect(find.byKey(HomePage.titleKey));
+        final maker = tester.getRect(find.text('Make a sticker'));
+        expect(brand.bottom, lessThan(maker.top));
+        expect(
+          maker.bottom,
+          lessThan(tester.getTopLeft(find.text('Explore')).dy),
+        );
+      },
+    );
 
     testWidgets('contains HomePage widget', (tester) async {
       await tester.pumpWidget(const SkribbleStorybookApp());
