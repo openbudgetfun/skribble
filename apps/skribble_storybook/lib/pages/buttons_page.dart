@@ -7,7 +7,7 @@ import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of the button family, from [WiredButton] to [WiredSegmentedButton].
 ///
-/// Momentary buttons name the pressed example in a live snack bar. Each
+/// Momentary buttons name the pressed example in a floating marker note. Each
 /// press replaces the previous message, and leaving the gallery dismisses it.
 /// Toggles and selectors demonstrate their own state changes instead.
 class ButtonsPage extends HookWidget {
@@ -31,17 +31,30 @@ class _ButtonsGallery extends HookWidget {
     final fabExtended = useState(true);
 
     VoidCallback demo(String label) => () {
-      ScaffoldMessenger.of(context).removeCurrentSnackBar();
-      showWiredSnackBar(
-        context,
-        content: WiredSnackBarContent(
-          child: Text(
-            'You pressed “$label”',
-            style: TextStyle(fontFamily: theme.qualifiedFontFamily),
+      final wash = theme.markerColor;
+      ScaffoldMessenger.of(context)
+        ..removeCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+            duration: const Duration(seconds: 2),
+            // Bound the floating surface itself so the gallery on either
+            // side stays visible and tappable.
+            width: 256,
+            content: WiredTheme(
+              data: theme.inkOn(wash).copyWith(fillColor: wash),
+              child: WiredSnackBarContent(
+                child: Text(
+                  'You pressed “$label”',
+                  style: TextStyle(fontFamily: theme.qualifiedFontFamily),
+                ),
+              ),
+            ),
           ),
-        ),
-        duration: const Duration(seconds: 2),
-      );
+        );
     };
 
     return WiredScaffold(
