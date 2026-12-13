@@ -1,0 +1,1900 @@
+{
+  "schema_version": "0.12",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-12-12T22:58:32Z",
+  "command": "release",
+  "version": null,
+  "versions": {
+    "main": "0.5.1",
+    "rust": "0.2.1",
+    "skribble_charts": "0.5.1",
+    "skribble_maps": "0.5.1",
+    "skribble_site": "2.1.0"
+  },
+  "release_targets": [
+    {
+      "id": "main",
+      "kind": "group",
+      "version": "0.5.1",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.5.1",
+      "rendered_title": "v0.5.1 (2026-12-12)",
+      "rendered_changelog_title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+      "members": [
+        "skribble",
+        "skribble_icons",
+        "skribble_icons_simple",
+        "skribble_icons_material",
+        "skribble_icons_lucide",
+        "skribble_icons_bxs",
+        "skribble_icons_cib",
+        "skribble_emoji",
+        "skribble_emoji_gen",
+        "skribble_font_noto",
+        "skribble_font_noto_sketch",
+        "skribble_font_noto_lively",
+        "skribble_font_recursive",
+        "skribble_font_roughen",
+        "skribble_lints",
+        "dart:skribble_rough",
+        "skribble_jaspr"
+      ]
+    },
+    {
+      "id": "rust",
+      "kind": "group",
+      "version": "0.2.1",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "rust/v0.2.1",
+      "rendered_title": "rust v0.2.1 (2026-12-12)",
+      "rendered_changelog_title": "rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)",
+      "members": [
+        "rust:skribble_rough",
+        "skribble_core"
+      ]
+    },
+    {
+      "id": "skribble_charts",
+      "kind": "package",
+      "version": "0.5.1",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_charts/v0.5.1",
+      "rendered_title": "skribble_charts v0.5.1 (2026-12-12)",
+      "rendered_changelog_title": "skribble_charts [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.1) (2026-12-12)",
+      "members": [
+        "skribble_charts"
+      ]
+    },
+    {
+      "id": "skribble_maps",
+      "kind": "package",
+      "version": "0.5.1",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_maps/v0.5.1",
+      "rendered_title": "skribble_maps v0.5.1 (2026-12-12)",
+      "rendered_changelog_title": "skribble_maps [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.1) (2026-12-12)",
+      "members": [
+        "skribble_maps"
+      ]
+    },
+    {
+      "id": "skribble_site",
+      "kind": "package",
+      "version": "2.1.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_site/v2.1.0",
+      "rendered_title": "skribble.dev v2.1.0 (2026-12-12)",
+      "rendered_changelog_title": "[2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)",
+      "members": [
+        "skribble_site"
+      ]
+    }
+  ],
+  "released_packages": [
+    "skribble",
+    "skribble_charts",
+    "skribble_core",
+    "skribble_emoji",
+    "skribble_emoji_gen",
+    "skribble_font_noto",
+    "skribble_font_noto_lively",
+    "skribble_font_noto_sketch",
+    "skribble_font_recursive",
+    "skribble_font_roughen",
+    "skribble_icons",
+    "skribble_icons_bxs",
+    "skribble_icons_cib",
+    "skribble_icons_lucide",
+    "skribble_icons_material",
+    "skribble_icons_simple",
+    "skribble_jaspr",
+    "skribble_lints",
+    "skribble_maps",
+    "skribble_rough",
+    "skribble_site"
+  ],
+  "changed_files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "apps/skribble_benchmark/pubspec.yaml",
+    "apps/skribble_example/pubspec.yaml",
+    "apps/skribble_site/CHANGELOG.md",
+    "apps/skribble_site/pubspec.yaml",
+    "apps/skribble_storybook/pubspec.yaml",
+    "docs/site/content/reference/whats-new.md",
+    "docs/site/pubspec.yaml",
+    "packages/skribble/CHANGELOG.md",
+    "packages/skribble/pubspec.yaml",
+    "packages/skribble_charts/CHANGELOG.md",
+    "packages/skribble_charts/pubspec.yaml",
+    "packages/skribble_emoji/CHANGELOG.md",
+    "packages/skribble_emoji/pubspec.yaml",
+    "packages/skribble_emoji_gen/CHANGELOG.md",
+    "packages/skribble_emoji_gen/pubspec.yaml",
+    "packages/skribble_font_noto/CHANGELOG.md",
+    "packages/skribble_font_noto/pubspec.yaml",
+    "packages/skribble_font_noto_lively/CHANGELOG.md",
+    "packages/skribble_font_noto_lively/pubspec.yaml",
+    "packages/skribble_font_noto_sketch/CHANGELOG.md",
+    "packages/skribble_font_noto_sketch/pubspec.yaml",
+    "packages/skribble_font_recursive/CHANGELOG.md",
+    "packages/skribble_font_recursive/pubspec.yaml",
+    "packages/skribble_font_roughen/CHANGELOG.md",
+    "packages/skribble_font_roughen/pubspec.yaml",
+    "packages/skribble_icons/CHANGELOG.md",
+    "packages/skribble_icons/pubspec.yaml",
+    "packages/skribble_icons_bxs/CHANGELOG.md",
+    "packages/skribble_icons_bxs/pubspec.yaml",
+    "packages/skribble_icons_cib/CHANGELOG.md",
+    "packages/skribble_icons_cib/pubspec.yaml",
+    "packages/skribble_icons_lucide/CHANGELOG.md",
+    "packages/skribble_icons_lucide/pubspec.yaml",
+    "packages/skribble_icons_material/CHANGELOG.md",
+    "packages/skribble_icons_material/pubspec.yaml",
+    "packages/skribble_icons_simple/CHANGELOG.md",
+    "packages/skribble_icons_simple/pubspec.yaml",
+    "packages/skribble_jaspr/CHANGELOG.md",
+    "packages/skribble_jaspr/pubspec.yaml",
+    "packages/skribble_lints/CHANGELOG.md",
+    "packages/skribble_lints/pubspec.yaml",
+    "packages/skribble_maps/CHANGELOG.md",
+    "packages/skribble_maps/pubspec.yaml",
+    "packages/skribble_rough/CHANGELOG.md",
+    "packages/skribble_rough/pubspec.yaml",
+    "pubspec.yaml",
+    "rust/CHANGELOG.md",
+    "rust/core/CHANGELOG.md",
+    "rust/core/Cargo.toml",
+    "rust/rough/CHANGELOG.md",
+    "rust/rough/Cargo.toml"
+  ],
+  "package_publications": [
+    {
+      "package": "dart:skribble_rough",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "rust:skribble_rough",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.2.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "skribble",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_charts",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_core",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.2.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "skribble_emoji",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_emoji_gen",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto_lively",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto_sketch",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_recursive",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_roughen",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_bxs",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_cib",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_lucide",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_material",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_simple",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_jaspr",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_lints",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_maps",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "CHANGELOG.md",
+    "apps/skribble_site/CHANGELOG.md",
+    "docs/site/content/reference/whats-new.md",
+    "packages/skribble/CHANGELOG.md",
+    "packages/skribble_charts/CHANGELOG.md",
+    "packages/skribble_emoji/CHANGELOG.md",
+    "packages/skribble_emoji_gen/CHANGELOG.md",
+    "packages/skribble_font_noto/CHANGELOG.md",
+    "packages/skribble_font_noto_lively/CHANGELOG.md",
+    "packages/skribble_font_noto_sketch/CHANGELOG.md",
+    "packages/skribble_font_recursive/CHANGELOG.md",
+    "packages/skribble_font_roughen/CHANGELOG.md",
+    "packages/skribble_icons/CHANGELOG.md",
+    "packages/skribble_icons_bxs/CHANGELOG.md",
+    "packages/skribble_icons_cib/CHANGELOG.md",
+    "packages/skribble_icons_lucide/CHANGELOG.md",
+    "packages/skribble_icons_material/CHANGELOG.md",
+    "packages/skribble_icons_simple/CHANGELOG.md",
+    "packages/skribble_jaspr/CHANGELOG.md",
+    "packages/skribble_lints/CHANGELOG.md",
+    "packages/skribble_maps/CHANGELOG.md",
+    "packages/skribble_rough/CHANGELOG.md",
+    "rust/CHANGELOG.md",
+    "rust/core/CHANGELOG.md",
+    "rust/rough/CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/gallery-feedback.md",
+    ".changeset/gallery-floating-feedback.md",
+    ".changeset/gallery-panels.md",
+    ".changeset/sketchbook-paper.md",
+    ".changeset/soft-border-ink.md",
+    ".changeset/storybook-appearance.md",
+    ".changeset/storybook-playground.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/gallery-feedback.md",
+      "summary": "Try the buttons in the storybook",
+      "details": "The Buttons gallery now shows and announces which example you pressed. The latest press replaces the previous message, even when you tap quickly. The demos leave your data alone, disabled buttons stay quiet, and toggles still show their own state.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_feat"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8f499d6fed7b22db1467323e5e82376e46e3fd78",
+            "short_sha": "8f499d6",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8f499d6fed7b22db1467323e5e82376e46e3fd78",
+            "authored_at": "2026-12-12T22:26:50Z",
+            "committed_at": "2026-12-12T22:26:50Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#312",
+            "title": "fix(storybook): give gallery buttons visible and spoken feedback",
+            "url": "https://github.com/openbudgetfun/skribble/pull/312",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8f499d6fed7b22db1467323e5e82376e46e3fd78",
+            "short_sha": "8f499d6",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8f499d6fed7b22db1467323e5e82376e46e3fd78",
+            "authored_at": "2026-12-12T22:26:50Z",
+            "committed_at": "2026-12-12T22:26:50Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#312",
+            "title": "fix(storybook): give gallery buttons visible and spoken feedback",
+            "url": "https://github.com/openbudgetfun/skribble/pull/312",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/gallery-floating-feedback.md",
+      "summary": "Keep button feedback compact in the storybook",
+      "details": "The Buttons gallery now confirms each press on a small hand-drawn note in the theme’s marker colour. It leaves more of the gallery visible and keeps the examples in place.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_fix"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "59ab5004ebe0e7c37cc999890eabc70908638f73",
+            "short_sha": "59ab500",
+            "url": "https://github.com/openbudgetfun/skribble/commit/59ab5004ebe0e7c37cc999890eabc70908638f73",
+            "authored_at": "2026-12-12T22:55:01Z",
+            "committed_at": "2026-12-12T22:55:01Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#318",
+            "title": "fix(storybook): fit button confirmations on a floating marker note",
+            "url": "https://github.com/openbudgetfun/skribble/pull/318",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "59ab5004ebe0e7c37cc999890eabc70908638f73",
+            "short_sha": "59ab500",
+            "url": "https://github.com/openbudgetfun/skribble/commit/59ab5004ebe0e7c37cc999890eabc70908638f73",
+            "authored_at": "2026-12-12T22:55:01Z",
+            "committed_at": "2026-12-12T22:55:01Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#318",
+            "title": "fix(storybook): fit button confirmations on a floating marker note",
+            "url": "https://github.com/openbudgetfun/skribble/pull/318",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/gallery-panels.md",
+      "summary": "Storybook headings wrap on narrow screens",
+      "details": "Long class names such as `WiredFloatingActionButton` wrap between words at large text sizes. Screen readers still announce the full name. In night mode, softer section outlines keep the bright heading and demo controls in focus.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_fix"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "7f4b869e5379e52ddbd77cc1d864397aa53fd5e7",
+            "short_sha": "7f4b869",
+            "url": "https://github.com/openbudgetfun/skribble/commit/7f4b869e5379e52ddbd77cc1d864397aa53fd5e7",
+            "authored_at": "2026-12-12T22:37:59Z",
+            "committed_at": "2026-12-12T22:37:59Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#314",
+            "title": "fix(storybook): wrap class names and soften night panel outlines",
+            "url": "https://github.com/openbudgetfun/skribble/pull/314",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "7f4b869e5379e52ddbd77cc1d864397aa53fd5e7",
+            "short_sha": "7f4b869",
+            "url": "https://github.com/openbudgetfun/skribble/commit/7f4b869e5379e52ddbd77cc1d864397aa53fd5e7",
+            "authored_at": "2026-12-12T22:37:59Z",
+            "committed_at": "2026-12-12T22:37:59Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#314",
+            "title": "fix(storybook): wrap class names and soften night panel outlines",
+            "url": "https://github.com/openbudgetfun/skribble/pull/314",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/sketchbook-paper.md",
+      "summary": "Keep the sketchbook in sync with the storybook toolbar",
+      "details": "The sketchbook opens with the selected paper, typeface and pen. Changing them keeps both the saved idea and the current draft intact.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_fix"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "771257449d6bb6461d71fe8d440be4952aaea66b",
+            "short_sha": "7712574",
+            "url": "https://github.com/openbudgetfun/skribble/commit/771257449d6bb6461d71fe8d440be4952aaea66b",
+            "authored_at": "2026-12-12T22:37:54Z",
+            "committed_at": "2026-12-12T22:37:54Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#316",
+            "title": "fix(storybook): carry the selected ink, paper and type into the sketchbook",
+            "url": "https://github.com/openbudgetfun/skribble/pull/316",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "771257449d6bb6461d71fe8d440be4952aaea66b",
+            "short_sha": "7712574",
+            "url": "https://github.com/openbudgetfun/skribble/commit/771257449d6bb6461d71fe8d440be4952aaea66b",
+            "authored_at": "2026-12-12T22:37:54Z",
+            "committed_at": "2026-12-12T22:37:54Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#316",
+            "title": "fix(storybook): carry the selected ink, paper and type into the sketchbook",
+            "url": "https://github.com/openbudgetfun/skribble/pull/316",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/soft-border-ink.md",
+      "summary": "Soften outlines so focus and selection stand out",
+      "details": "Card outlines pick up the colour of their wash. Dividers, app bar lines and disabled outlines use quiet ink. Idle controls use a stronger outline, and focus rings and selected chips keep full ink.\n\nUse `theme.copyWith(softenBorders: false)` to restore uniform outlines. Setting `borderColor` also turns softening off unless you pass `softenBorders: true`.",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "0a1da913b99901bb44740e0597129833e3d651d7",
+            "short_sha": "0a1da91",
+            "url": "https://github.com/openbudgetfun/skribble/commit/0a1da913b99901bb44740e0597129833e3d651d7",
+            "authored_at": "2026-12-12T22:42:45Z",
+            "committed_at": "2026-12-12T22:42:45Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#315",
+            "title": "feat(theme): soften default borders on cards, controls and dividers",
+            "url": "https://github.com/openbudgetfun/skribble/pull/315",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "0a1da913b99901bb44740e0597129833e3d651d7",
+            "short_sha": "0a1da91",
+            "url": "https://github.com/openbudgetfun/skribble/commit/0a1da913b99901bb44740e0597129833e3d651d7",
+            "authored_at": "2026-12-12T22:42:45Z",
+            "committed_at": "2026-12-12T22:42:45Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#315",
+            "title": "feat(theme): soften default borders on cards, controls and dividers",
+            "url": "https://github.com/openbudgetfun/skribble/pull/315",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/storybook-appearance.md",
+      "summary": "Keep more of the storybook in view on phones",
+      "details": "Switch between Day and Night in one tap. Open Ink & type to change the ink style or typeface on any page. Wide screens show all three groups together.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_feat"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "a25f185c2b72713de05b4db964f737fb76d392d5",
+            "short_sha": "a25f185",
+            "url": "https://github.com/openbudgetfun/skribble/commit/a25f185c2b72713de05b4db964f737fb76d392d5",
+            "authored_at": "2026-12-12T22:39:36Z",
+            "committed_at": "2026-12-12T22:39:36Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#313",
+            "title": "feat(storybook): make and stamp stickers from the first screen",
+            "url": "https://github.com/openbudgetfun/skribble/pull/313",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "a25f185c2b72713de05b4db964f737fb76d392d5",
+            "short_sha": "a25f185",
+            "url": "https://github.com/openbudgetfun/skribble/commit/a25f185c2b72713de05b4db964f737fb76d392d5",
+            "authored_at": "2026-12-12T22:39:36Z",
+            "committed_at": "2026-12-12T22:39:36Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#313",
+            "title": "feat(storybook): make and stamp stickers from the first screen",
+            "url": "https://github.com/openbudgetfun/skribble/pull/313",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/storybook-playground.md",
+      "summary": "Make a sticker in the skribble storybook",
+      "details": "The storybook opens with a live sticker maker beside the introduction on wide screens and below it on phones. Change the design, size and sparkles, then stamp up to four recent designs to compare them above the category gallery.",
+      "targets": [
+        {
+          "id": "skribble_site",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "user_feat"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "a25f185c2b72713de05b4db964f737fb76d392d5",
+            "short_sha": "a25f185",
+            "url": "https://github.com/openbudgetfun/skribble/commit/a25f185c2b72713de05b4db964f737fb76d392d5",
+            "authored_at": "2026-12-12T22:39:36Z",
+            "committed_at": "2026-12-12T22:39:36Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#313",
+            "title": "feat(storybook): make and stamp stickers from the first screen",
+            "url": "https://github.com/openbudgetfun/skribble/pull/313",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "a25f185c2b72713de05b4db964f737fb76d392d5",
+            "short_sha": "a25f185",
+            "url": "https://github.com/openbudgetfun/skribble/commit/a25f185c2b72713de05b4db964f737fb76d392d5",
+            "authored_at": "2026-12-12T22:39:36Z",
+            "committed_at": "2026-12-12T22:39:36Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#313",
+            "title": "feat(storybook): make and stamp stickers from the first screen",
+            "url": "https://github.com/openbudgetfun/skribble/pull/313",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "main",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [
+          "Grouped release for `main`."
+        ],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Soften outlines so focus and selection stand out\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #315](https://github.com/openbudgetfun/skribble/pull/315)\n\nCard outlines pick up the colour of their wash. Dividers, app bar lines and disabled outlines use quiet ink. Idle controls use a stronger outline, and focus rings and selected chips keep full ink.\n\nUse `theme.copyWith(softenBorders: false)` to restore uniform outlines. Setting `borderColor` also turns softening off unless you pass `softenBorders: true`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\nGrouped release for `main`.\n\n### Features\n\n#### Soften outlines so focus and selection stand out\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #315](https://github.com/openbudgetfun/skribble/pull/315)\n\nCard outlines pick up the colour of their wash. Dividers, app bar lines and disabled outlines use quiet ink. Idle controls use a stronger outline, and focus rings and selected chips keep full ink.\n\nUse `theme.copyWith(softenBorders: false)` to restore uniform outlines. Setting `borderColor` also turns softening off unless you pass `softenBorders: true`."
+    },
+    {
+      "owner_id": "skribble_site",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "apps/skribble_site/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_site` was updated to 2.1.0.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_site` was updated to 2.1.0.**"
+    },
+    {
+      "owner_id": "skribble_site",
+      "owner_kind": "package",
+      "output": "user",
+      "stream": "user",
+      "path": "docs/site/content/reference/whats-new.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "- **Try the buttons in the storybook.** The Buttons gallery now shows and announces which example you pressed. The latest press replaces the previous message, even when you tap quickly. The demos leave your data alone, disabled buttons stay quiet, and toggles still show their own state.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #312](https://github.com/openbudgetfun/skribble/pull/312)",
+              "- **Keep more of the storybook in view on phones.** Switch between Day and Night in one tap. Open Ink & type to change the ink style or typeface on any page. Wide screens show all three groups together.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #313](https://github.com/openbudgetfun/skribble/pull/313)",
+              "- **Make a sticker in the skribble storybook.** The storybook opens with a live sticker maker beside the introduction on wide screens and below it on phones. Change the design, size and sparkles, then stamp up to four recent designs to compare them above the category gallery.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #313](https://github.com/openbudgetfun/skribble/pull/313)"
+            ]
+          },
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Keep button feedback compact in the storybook.** The Buttons gallery now confirms each press on a small hand-drawn note in the theme’s marker colour. It leaves more of the gallery visible and keeps the examples in place.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #318](https://github.com/openbudgetfun/skribble/pull/318)",
+              "- **Storybook headings wrap on narrow screens.** Long class names such as `WiredFloatingActionButton` wrap between words at large text sizes. Screen readers still announce the full name. In night mode, softer section outlines keep the bright heading and demo controls in focus.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #314](https://github.com/openbudgetfun/skribble/pull/314)",
+              "- **Keep the sketchbook in sync with the storybook toolbar.** The sketchbook opens with the selected paper, typeface and pen. Changing them keeps both the saved idea and the current draft intact.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #316](https://github.com/openbudgetfun/skribble/pull/316)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)\n\n### Features\n\n- **Try the buttons in the storybook.** The Buttons gallery now shows and announces which example you pressed. The latest press replaces the previous message, even when you tap quickly. The demos leave your data alone, disabled buttons stay quiet, and toggles still show their own state.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #312](https://github.com/openbudgetfun/skribble/pull/312)\n- **Keep more of the storybook in view on phones.** Switch between Day and Night in one tap. Open Ink & type to change the ink style or typeface on any page. Wide screens show all three groups together.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #313](https://github.com/openbudgetfun/skribble/pull/313)\n- **Make a sticker in the skribble storybook.** The storybook opens with a live sticker maker beside the introduction on wide screens and below it on phones. Change the design, size and sparkles, then stamp up to four recent designs to compare them above the category gallery.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #313](https://github.com/openbudgetfun/skribble/pull/313)\n\n### Fixes\n\n- **Keep button feedback compact in the storybook.** The Buttons gallery now confirms each press on a small hand-drawn note in the theme’s marker colour. It leaves more of the gallery visible and keeps the examples in place.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #318](https://github.com/openbudgetfun/skribble/pull/318)\n- **Storybook headings wrap on narrow screens.** Long class names such as `WiredFloatingActionButton` wrap between words at large text sizes. Screen readers still announce the full name. In night mode, softer section outlines keep the bright heading and demo controls in focus.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #314](https://github.com/openbudgetfun/skribble/pull/314)\n- **Keep the sketchbook in sync with the storybook toolbar.** The sketchbook opens with the selected paper, typeface and pen. Changing them keeps both the saved idea and the current draft intact.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #316](https://github.com/openbudgetfun/skribble/pull/316)"
+    },
+    {
+      "owner_id": "skribble",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Soften outlines so focus and selection stand out\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #315](https://github.com/openbudgetfun/skribble/pull/315)\n\nCard outlines pick up the colour of their wash. Dividers, app bar lines and disabled outlines use quiet ink. Idle controls use a stronger outline, and focus rings and selected chips keep full ink.\n\nUse `theme.copyWith(softenBorders: false)` to restore uniform outlines. Setting `borderColor` also turns softening off unless you pass `softenBorders: true`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Features\n\n#### Soften outlines so focus and selection stand out\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #315](https://github.com/openbudgetfun/skribble/pull/315)\n\nCard outlines pick up the colour of their wash. Dividers, app bar lines and disabled outlines use quiet ink. Idle controls use a stronger outline, and focus rings and selected chips keep full ink.\n\nUse `theme.copyWith(softenBorders: false)` to restore uniform outlines. Setting `borderColor` also turns softening off unless you pass `softenBorders: true`."
+    },
+    {
+      "owner_id": "skribble_charts",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_charts/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "skribble_charts [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_charts` was updated to 0.5.1.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## skribble_charts [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_charts` was updated to 0.5.1.**"
+    },
+    {
+      "owner_id": "skribble_emoji",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_emoji/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_emoji` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_emoji` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_emoji_gen",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_emoji_gen/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_emoji_gen` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_emoji_gen` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_noto",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_noto_lively",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto_lively/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_noto_lively` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_noto_lively` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_noto_sketch",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto_sketch/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_noto_sketch` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_noto_sketch` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_recursive",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_recursive/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_recursive` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_recursive` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_roughen",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_roughen/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_bxs",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_bxs/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_bxs` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_bxs` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_cib",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_cib/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_cib` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_cib` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_lucide",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_lucide/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_lucide` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_lucide` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_material",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_material/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_material` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_material` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_simple",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_simple/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_simple` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_simple` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_jaspr",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_jaspr/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_jaspr` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_jaspr` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_lints",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_lints/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_lints` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_lints` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_maps",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_maps/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "skribble_maps [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_maps` was updated to 0.5.1.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## skribble_maps [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_maps` was updated to 0.5.1.**"
+    },
+    {
+      "owner_id": "dart:skribble_rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_rough` was updated to 0.5.1 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_rough` was updated to 0.5.1 as part of group `main`.**"
+    },
+    {
+      "owner_id": "rust",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)",
+        "summary": [
+          "Grouped release for `rust`."
+        ],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; group `rust` was updated to 0.2.1.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)\n\nGrouped release for `rust`.\n\n### Changed\n\n- **No package-specific changes were recorded; group `rust` was updated to 0.2.1.**"
+    },
+    {
+      "owner_id": "skribble_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/core/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_core` was updated to 0.2.1 as part of group `rust`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_core` was updated to 0.2.1 as part of group `rust`.**"
+    },
+    {
+      "owner_id": "rust:skribble_rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_rough` was updated to 0.2.1 as part of group `rust`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.2.1](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.1) (2026-12-12)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_rough` was updated to 0.2.1 as part of group `rust`.**"
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "openbudgetfun",
+    "repo": "skribble",
+    "host": null
+  }
+}

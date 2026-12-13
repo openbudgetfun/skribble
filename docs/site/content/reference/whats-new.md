@@ -7,6 +7,20 @@ description: What changed on skribble.dev, release by release.
 
 What changed on skribble.dev, newest first. These notes come from the website's user-facing changesets and are added when the website is released. The packages keep their own changelogs: see the [releases on GitHub](https://github.com/openbudgetfun/skribble/releases).
 
+## [2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)
+
+### Features
+
+- **Try the buttons in the storybook.** The Buttons gallery now shows and announces which example you pressed. The latest press replaces the previous message, even when you tap quickly. The demos leave your data alone, disabled buttons stay quiet, and toggles still show their own state. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #312](https://github.com/openbudgetfun/skribble/pull/312)
+- **Keep more of the storybook in view on phones.** Switch between Day and Night in one tap. Open Ink & type to change the ink style or typeface on any page. Wide screens show all three groups together. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #313](https://github.com/openbudgetfun/skribble/pull/313)
+- **Make a sticker in the skribble storybook.** The storybook opens with a live sticker maker beside the introduction on wide screens and below it on phones. Change the design, size and sparkles, then stamp up to four recent designs to compare them above the category gallery. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #313](https://github.com/openbudgetfun/skribble/pull/313)
+
+### Fixes
+
+- **Keep button feedback compact in the storybook.** The Buttons gallery now confirms each press on a small hand-drawn note in the theme’s marker colour. It leaves more of the gallery visible and keeps the examples in place. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #318](https://github.com/openbudgetfun/skribble/pull/318)
+- **Storybook headings wrap on narrow screens.** Long class names such as `WiredFloatingActionButton` wrap between words at large text sizes. Screen readers still announce the full name. In night mode, softer section outlines keep the bright heading and demo controls in focus. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #314](https://github.com/openbudgetfun/skribble/pull/314)
+- **Keep the sketchbook in sync with the storybook toolbar.** The sketchbook opens with the selected paper, typeface and pen. Changing them keeps both the saved idea and the current draft intact. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #316](https://github.com/openbudgetfun/skribble/pull/316)
+
 ## [2.0.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.0.0) (2026-12-10)
 
 ### Features

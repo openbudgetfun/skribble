@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)
+
+### Changed
+
+- **No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.1 as part of group `main`.**
+
 ## [0.5.0](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.0) (2026-12-10)
 
 ### Changed
