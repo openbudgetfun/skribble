@@ -151,8 +151,8 @@ void main() {
       WiredRsi(period: 5),
       WiredMacd(fastPeriod: 3, slowPeriod: 6, signalPeriod: 3),
       WiredMacd(fastPeriod: 4, slowPeriod: 4, signalPeriod: 2),
-      WiredBollingerBands(period: 1, deviations: 2),
-      WiredBollingerBands(period: 5, deviations: 2),
+      WiredBollingerBands(period: 1),
+      WiredBollingerBands(period: 5),
     ];
 
     test(
