@@ -60,14 +60,14 @@ Install the package for each typeface you select; every package bundles its own 
 
 ### Recursive faces
 
-The Recursive typefaces are the right choice for code (`WiredFont.mono`) or when you need real bold and italic faces. Their package ships 129 faces (57 MiB) and registers none of them, so your app lists the ones it uses and bundles only those. Add the package, then print the pubspec entries for the typeface and level you use:
+The Recursive typefaces are the right choice for code (`WiredFont.mono`) or when you need real bold and italic faces. Their package ships 129 faces (41 MiB) and registers none of them, so your app lists the ones it uses and bundles only those. Add the package, then print the pubspec entries for the typeface and level you use:
 
 ```bash
 flutter pub add skribble_font_recursive
 dart run skribble_font_recursive:pubspec_fonts --font casual --level playful
 ```
 
-Paste the output under `flutter:` in your `pubspec.yaml`. By default it lists the four weights skribble's widgets draw with (400 to 700), upright, about 1.4 MiB:
+Paste the output under `flutter:` in your `pubspec.yaml`. By default it lists the four weights skribble's widgets draw with (400 to 700), upright, about 1.0 MiB:
 
 ```yaml
 flutter:

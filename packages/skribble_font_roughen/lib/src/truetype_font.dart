@@ -572,19 +572,66 @@ final class _Glyph {
 
     writer.u16(0);
 
-    for (final flag in flags) {
-      writer.u8(flag & 0x41);
-    }
+    final encodedFlags = List<int>.filled(points.length, 0);
+    final xBytes = _Writer();
+    final yBytes = _Writer();
+    var previousX = 0;
+    var previousY = 0;
 
-    for (final axis in [0, 1]) {
-      var previous = 0;
+    for (var i = 0; i < points.length; i++) {
+      var flag = flags[i] & 0x41;
+      final point = points[i];
+      final dx = point.x - previousX;
+      final dy = point.y - previousY;
+      previousX = point.x;
+      previousY = point.y;
 
-      for (final point in points) {
-        final coordinate = axis == 0 ? point.x : point.y;
-        writer.i16(coordinate - previous);
-        previous = coordinate;
+      if (dx == 0) {
+        flag |= 0x10;
+      } else if (dx >= -255 && dx <= 255) {
+        flag |= dx > 0 ? 0x12 : 0x02;
+        xBytes.u8(dx.abs());
+      } else {
+        xBytes.i16(dx);
       }
+
+      if (dy == 0) {
+        flag |= 0x20;
+      } else if (dy >= -255 && dy <= 255) {
+        flag |= dy > 0 ? 0x24 : 0x04;
+        yBytes.u8(dy.abs());
+      } else {
+        yBytes.i16(dy);
+      }
+
+      encodedFlags[i] = flag;
     }
+
+    var i = 0;
+    while (i < encodedFlags.length) {
+      final flag = encodedFlags[i];
+      var run = 1;
+      while (i + run < encodedFlags.length &&
+          encodedFlags[i + run] == flag &&
+          run < 256) {
+        run++;
+      }
+
+      if (run >= 3) {
+        writer
+          ..u8(flag | 0x08)
+          ..u8(run - 1);
+      } else {
+        for (var j = 0; j < run; j++) {
+          writer.u8(flag);
+        }
+      }
+      i += run;
+    }
+
+    writer
+      ..add(xBytes.bytes)
+      ..add(yBytes.bytes);
 
     return writer.bytes;
   }
@@ -664,10 +711,20 @@ final class _Writer {
   Uint8List get bytes => _buffer.toBytes();
   void add(List<int> bytes) => _buffer.add(bytes);
   void u8(int value) => _buffer.addByte(value);
-  void u16(int value) =>
-      add((ByteData(2)..setUint16(0, value)).buffer.asUint8List());
-  void u32(int value) =>
-      add((ByteData(4)..setUint32(0, value)).buffer.asUint8List());
+  void u16(int value) {
+    _buffer
+      ..addByte((value >> 8) & 0xff)
+      ..addByte(value & 0xff);
+  }
+
+  void u32(int value) {
+    _buffer
+      ..addByte((value >> 24) & 0xff)
+      ..addByte((value >> 16) & 0xff)
+      ..addByte((value >> 8) & 0xff)
+      ..addByte(value & 0xff);
+  }
+
   void i16(int value) {
     if (value < -32768 || value > 32767) {
       throw const FormatException(
@@ -675,6 +732,8 @@ final class _Writer {
       );
     }
 
-    add((ByteData(2)..setInt16(0, value)).buffer.asUint8List());
+    _buffer
+      ..addByte((value >> 8) & 0xff)
+      ..addByte(value & 0xff);
   }
 }

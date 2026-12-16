@@ -32,7 +32,7 @@ Generation is deterministic. Each glyph's index sets the phase of smooth coordin
 flutter pub add skribble_font_recursive
 ```
 
-The package registers no fonts. Each app lists the faces it uses in its own `pubspec.yaml`, so it bundles only those instead of all 57 MiB. Print the entries with:
+The package registers no fonts. Each app lists the faces it uses in its own `pubspec.yaml`, so it bundles only those instead of all 41 MiB. Print the entries with:
 
 ```bash
 dart run skribble_font_recursive:pubspec_fonts --font casual --level playful
@@ -55,7 +55,7 @@ flutter:
           weight: 700
 ```
 
-By default the command prints the four weights skribble's widgets draw with (400, 500, 600, and 700), upright only, about 1.4 MiB. Repeat `--font` (`casual`, `linear`, `mono`), `--level` (`gentle`, `playful`, `expressive`), and `--weight` (300 to 900) for more, add `--italic` for the italics and `--variable` for the variable font at each level, or pass `--all` for every face. Declare every level your app switches between: a theme at a level whose faces are missing falls back to the platform font.
+By default the command prints the four weights skribble's widgets draw with (400, 500, 600, and 700), upright only, about 1.0 MiB. Repeat `--font` (`casual`, `linear`, `mono`), `--level` (`gentle`, `playful`, `expressive`), and `--weight` (300 to 900) for more, add `--italic` for the italics and `--variable` for the variable font at each level, or pass `--all` for every face. Declare every level your app switches between: a theme at a level whose faces are missing falls back to the platform font.
 
 Then select the typeface through core's theme:
 

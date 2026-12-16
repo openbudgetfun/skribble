@@ -19,7 +19,7 @@ Usage: dart run skribble_font_recursive:pubspec_fonts [options]
                     widgets use.
   --italic          Add the italic of every chosen weight.
   --variable        Add the variable font for each level.
-  --all             Every face in the package (about 57 MiB).
+  --all             Every face in the package (about 41 MiB).
   -h, --help        Show this help.
 
 Paste the output under `flutter:` in your app's pubspec.yaml.''';

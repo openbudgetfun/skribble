@@ -13,11 +13,11 @@
 # Raise a budget deliberately, in the same commit as the growth, with a note
 # explaining why the package legitimately got bigger.
 skribble 10
-# skribble_font_recursive is the typeface package: 130 font files, 57 MiB
-# uncompressed, ~26 MiB compressed. TTF outlines barely compress, so this budget
-# mostly measures the family itself. `packages/skribble/.pubignore` keeps the
-# 8 MiB of `tool/font` regeneration sources out of the core package.
-skribble_font_recursive 40
+# skribble_font_recursive is the typeface package: 130 font files, 41 MiB
+# uncompressed, ~21 MiB compressed (lossless short-vector + RLE `glyf`
+# encoding). `packages/skribble/.pubignore` keeps the 8 MiB of `tool/font`
+# regeneration sources out of the core package.
+skribble_font_recursive 23
 # The Skribble Noto packages each ship one Latin, Greek and Cyrillic face
 # (about 1 MiB). Every other script is in the release kit, not on pub.dev.
 skribble_font_noto 3
