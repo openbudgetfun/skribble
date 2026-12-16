@@ -1,10 +1,8 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter/widgets.dart' show Matrix4;
-import 'package:path_parsing/path_parsing.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_emoji/src/emoji_art.dart';
@@ -14,12 +12,16 @@ import 'package:skribble_emoji/src/emoji_palette.dart';
 /// The side of the 36-unit square emoji art is drawn in.
 const double kEmojiArtSize = 36;
 
+/// Maximum sub-pixel Ramer–Douglas–Peucker tolerance for emoji pen outlines.
+const double _maxEmojiOutlineTolerance = 0.15;
+
 /// An emoji prepared for painting: wavered fills and pen-inked outlines.
 ///
 /// Preparation parses, wavers, and inks every shape once; [paint] only draws
-/// cached paths, so a drawing can repaint every animation frame cheaply.
-/// Shapes are kept in paint order and remember their part, so [paint] can
-/// move parts as rigid groups.
+/// cached paths with cached [Paint] objects, so a drawing can repaint every
+/// animation frame cheaply with zero per-frame allocations. Shapes are kept in
+/// paint order and remember their part, so [paint] can move parts as rigid
+/// groups.
 final class EmojiDrawing {
   /// Prepares [entry] at [size] logical pixels.
   ///
@@ -70,20 +72,23 @@ final class EmojiDrawing {
     int inking = 0,
   }) => EmojiDrawing._(
     size,
-    _prepare(
-      art,
-      output: const _PathOutput(),
-      size: size,
-      config: config,
-      palette: palette,
-      weight: weight,
-      tone: tone,
-      tone2: tone2,
-      variant: variant,
-      mirrored: mirrored,
-      seed: seed,
-      inking: inking,
-    ),
+    [
+      for (final shape in _prepare(
+        art,
+        output: const _PathOutput(),
+        size: size,
+        config: config,
+        palette: palette,
+        weight: weight,
+        tone: tone,
+        tone2: tone2,
+        variant: variant,
+        mirrored: mirrored,
+        seed: seed,
+        inking: inking,
+      ))
+        _PaintableShape(shape),
+    ],
   );
 
   EmojiDrawing._(this.size, this._shapes);
@@ -91,15 +96,20 @@ final class EmojiDrawing {
   /// The side of the square this drawing fills, in logical pixels.
   final double size;
 
-  final List<_Prepared<Path>> _shapes;
+  final List<_PaintableShape> _shapes;
+  final Paint _fadePaint = Paint();
 
   /// The bounds of [part] in this drawing, or null when it has no such part.
   Rect? boundsOf(String part) => _bounds.putIfAbsent(part, () {
     Rect? bounds;
     for (final shape in _shapes) {
       if (shape.part != part) continue;
-      for (final path in [?shape.fill, ?shape.ink]) {
-        final rect = path.getBounds();
+      if (shape.fill case final fill?) {
+        final rect = fill.getBounds();
+        bounds = bounds == null ? rect : bounds.expandToInclude(rect);
+      }
+      if (shape.ink case final ink?) {
+        final rect = ink.getBounds();
         bounds = bounds == null ? rect : bounds.expandToInclude(rect);
       }
     }
@@ -122,27 +132,65 @@ final class EmojiDrawing {
     Map<String, Matrix4> pose = const {},
     Map<String, double> opacity = const {},
   }) {
+    final hasPose = pose.isNotEmpty;
+    final hasOpacity = opacity.isNotEmpty;
     for (final shape in _shapes) {
       final part = shape.part;
-      final transform = part == null ? null : pose[part];
-      final alpha = part == null ? 1.0 : (opacity[part] ?? 1.0);
+      final transform = (hasPose && part != null) ? pose[part] : null;
+      final alpha = (hasOpacity && part != null) ? (opacity[part] ?? 1.0) : 1.0;
       if (alpha <= 0) continue;
       final clip = shape.clip;
-      if (transform != null || clip != null) canvas.save();
+      final needsSave = transform != null || clip != null;
+      if (needsSave) canvas.save();
       if (transform != null) canvas.transform(transform.storage);
       if (clip != null) canvas.clipPath(clip);
       if (shape.fill case final fill?) {
-        canvas.drawPath(fill, Paint()..color = _faded(shape.fillColor!, alpha));
+        if (alpha >= 1) {
+          canvas.drawPath(fill, shape.fillPaint!);
+        } else {
+          _fadePaint.color = _faded(shape.fillColor!, alpha);
+          canvas.drawPath(fill, _fadePaint);
+        }
       }
       if (shape.ink case final ink?) {
-        canvas.drawPath(ink, Paint()..color = _faded(shape.inkColor!, alpha));
+        if (alpha >= 1) {
+          canvas.drawPath(ink, shape.inkPaint!);
+        } else {
+          _fadePaint.color = _faded(shape.inkColor!, alpha);
+          canvas.drawPath(ink, _fadePaint);
+        }
       }
-      if (transform != null || clip != null) canvas.restore();
+      if (needsSave) canvas.restore();
     }
   }
 
   static Color _faded(Color color, double alpha) =>
       alpha >= 1 ? color : color.withValues(alpha: color.a * alpha);
+}
+
+final class _PaintableShape {
+  _PaintableShape(_Prepared<Path> prepared)
+    : part = prepared.part,
+      fill = prepared.fill,
+      fillColor = prepared.fillColor,
+      fillPaint = prepared.fillColor == null
+          ? null
+          : (Paint()..color = prepared.fillColor!),
+      ink = prepared.ink,
+      inkColor = prepared.inkColor,
+      inkPaint = prepared.inkColor == null
+          ? null
+          : (Paint()..color = prepared.inkColor!),
+      clip = prepared.clip;
+
+  final String? part;
+  final Path? fill;
+  final Color? fillColor;
+  final Paint? fillPaint;
+  final Path? ink;
+  final Color? inkColor;
+  final Paint? inkPaint;
+  final Path? clip;
 }
 
 /// An emoji's prepared geometry as SVG path data, for renderers outside
@@ -402,9 +450,14 @@ final class _SvgOutput implements _Output<String> {
 /// [value] with at most two decimals and no trailing zeros.
 String _number(double value) {
   final fixed = value.toStringAsFixed(2);
-  final trimmed = fixed.contains('.')
-      ? fixed.replaceFirst(RegExp(r'\.?0+$'), '')
-      : fixed;
+  final dot = fixed.indexOf('.');
+  if (dot == -1) return fixed == '-0' ? '0' : fixed;
+  var end = fixed.length;
+  while (end > dot + 1 && fixed.codeUnitAt(end - 1) == 0x30) {
+    end--;
+  }
+  if (end == dot + 1) end = dot;
+  final trimmed = end == fixed.length ? fixed : fixed.substring(0, end);
   return trimmed == '-0' ? '0' : trimmed;
 }
 
@@ -424,12 +477,8 @@ List<_Prepared<P>> _prepare<P>(
   required int inking,
 }) {
   final scale = size / kEmojiArtSize;
-  final matrix = Float64List(16)
-    ..[0] = mirrored ? -scale : scale
-    ..[5] = scale
-    ..[10] = 1
-    ..[12] = mirrored ? size : 0
-    ..[15] = 1;
+  final scaleX = mirrored ? -scale : scale;
+  final dx = mirrored ? size : 0.0;
   final bounds = Offset.zero & Size.square(size);
   final random = math.Random(config.seed * 31 + seed + inking * 7);
   // Marker fills sit a little off the line, all in one direction, like a
@@ -437,18 +486,26 @@ List<_Prepared<P>> _prepare<P>(
   final angle = random.nextDouble() * math.pi * 2;
   final drift = Offset(math.cos(angle), math.sin(angle)) * (0.55 * scale);
 
-  Path parse(String data) {
-    final path = Path();
-    writeSvgPathDataToPath(data, _PathProxy(path));
-    return path.transform(matrix);
-  }
-
   final shapes = <_Prepared<P>>[];
+  final contoursByPath = <String, List<WaveredContour>>{};
+  List<WaveredContour> waverFor(String data) => contoursByPath.putIfAbsent(
+    data,
+    () => waverSvgPath(
+      data,
+      config,
+      scaleX: scaleX,
+      scaleY: scale,
+      dx: dx,
+      bounds: bounds,
+    ),
+  );
   var index = 0;
   for (final shape in art.shapes) {
     if (shape.variant != null && shape.variant != variant) continue;
-    final contours = waverPath(parse(shape.d), config, bounds: bounds);
+    final contours = waverFor(shape.d);
     final shapeIndex = index;
+    final strokeWidth = shape.width * scale * weight;
+    final tolerance = math.min(_maxEmojiOutlineTolerance, strokeWidth * 0.08);
     shapes.add(
       _Prepared(
         part: shape.part,
@@ -460,23 +517,24 @@ List<_Prepared<P>> _prepare<P>(
             ? null
             : output.ink((sink) {
                 for (final (contourIndex, contour) in contours.indexed) {
-                  InkStroke(
-                    contour.toOps(),
-                    width: shape.width * scale * weight,
-                    pen: config.pen,
-                    seed:
-                        config.seed * 7919 +
-                        inking * 104729 +
-                        shapeIndex * 131 +
-                        contourIndex,
-                  ).writeOutline(sink);
+                  contour
+                      .toInkStroke(
+                        width: strokeWidth,
+                        pen: config.pen,
+                        seed:
+                            config.seed * 7919 +
+                            inking * 104729 +
+                            shapeIndex * 131 +
+                            contourIndex,
+                      )
+                      .writeOutline(sink, tolerance: tolerance);
                 }
               }),
         inkColor: shape.stroke?.resolve(palette, tone: tone, tone2: tone2),
         clip: switch (shape.clip) {
           null => null,
           final clip => output.polygons(
-            waverPath(parse(clip), config, bounds: bounds),
+            waverFor(clip),
             evenOdd: false,
           ),
         },
@@ -486,29 +544,4 @@ List<_Prepared<P>> _prepare<P>(
     index++;
   }
   return shapes;
-}
-
-final class _PathProxy extends PathProxy {
-  _PathProxy(this.path);
-
-  final Path path;
-
-  @override
-  void close() => path.close();
-
-  @override
-  void cubicTo(
-    double x1,
-    double y1,
-    double x2,
-    double y2,
-    double x3,
-    double y3,
-  ) => path.cubicTo(x1, y1, x2, y2, x3, y3);
-
-  @override
-  void lineTo(double x, double y) => path.lineTo(x, y);
-
-  @override
-  void moveTo(double x, double y) => path.moveTo(x, y);
 }

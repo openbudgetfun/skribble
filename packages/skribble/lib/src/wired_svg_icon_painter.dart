@@ -49,12 +49,18 @@ const double _silhouettePen = 2;
 /// to wander visibly for the icon to read as drawn.
 const double _silhouetteWaver = 0.2;
 
+/// Maximum sub-pixel Ramer–Douglas–Peucker tolerance for icon pen outlines.
+const double _maxIconOutlineTolerance = 0.15;
+
 /// Icon geometry scaled into a square of the rendered size.
 final class PreparedIconPrimitive {
   PreparedIconPrimitive._({
-    required this.path,
-    required this.strokePath,
-    required this.clips,
+    required this.source,
+    required this.scaleX,
+    required this.scaleY,
+    required this.dx,
+    required this.dy,
+    required this.transform,
     required this.fillColor,
     required this.strokeColor,
     required this.fillIsAmbient,
@@ -63,14 +69,42 @@ final class PreparedIconPrimitive {
     required this.scale,
   });
 
-  /// The closed shape, in rendered coordinates.
-  final Path path;
+  /// Original SVG primitive in source viewBox coordinates.
+  final WiredSvgPrimitive source;
+
+  /// Horizontal scale applied from viewBox to rendered pixels (negative when
+  /// horizontally mirrored).
+  final double scaleX;
+
+  /// Vertical scale applied from viewBox to rendered pixels.
+  final double scaleY;
+
+  /// Horizontal translation in rendered pixels.
+  final double dx;
+
+  /// Vertical translation in rendered pixels.
+  final double dy;
+
+  /// Affine 4×4 matrix matching [scaleX], [scaleY], [dx], [dy].
+  final Float64List transform;
+
+  /// The closed shape, in rendered coordinates. Built lazily so pure-Dart
+  /// SVG wavering avoids unnecessary Skia `Path.transform` FFI calls.
+  late final Path path = source.buildPath().transform(transform);
 
   /// The stroke centreline, with dashes expanded, in rendered coordinates.
-  final Path strokePath;
+  /// Shares [path] when no dash pattern is set instead of transforming twice.
+  late final Path strokePath = source.strokeDashArray.isEmpty
+      ? path
+      : source.buildStrokePath().transform(transform);
 
   /// Clip shapes, in rendered coordinates.
-  final List<Path> clips;
+  late final List<Path> clips = source.clipPaths.isEmpty
+      ? const []
+      : [
+          for (final clip in source.clipPaths)
+            WiredSvgPrimitive.path(clip).buildPath().transform(transform),
+        ];
 
   /// Resolved fill colour, or null when the source specified no plain colour.
   final Color? fillColor;
@@ -89,6 +123,12 @@ final class PreparedIconPrimitive {
 
   /// Rendered pixels per source unit.
   final double scale;
+
+  /// Fill type matching [source]'s fill rule.
+  PathFillType get fillType => switch (source.fillRule) {
+    WiredSvgFillRule.nonZero => PathFillType.nonZero,
+    WiredSvgFillRule.evenOdd => PathFillType.evenOdd,
+  };
 
   /// Whether the source draws a stroke at all.
   bool get strokes => strokeColor != null || strokeIsAmbient;
@@ -109,25 +149,27 @@ List<PreparedIconPrimitive> prepareIconPrimitives(
 }) {
   final scale = math.min(size / data.width, size / data.height);
   final width = data.width * scale;
-  final dx = (size - width) / 2;
-  final dy = (size - data.height * scale) / 2;
+  final padX = (size - width) / 2;
+  final padY = (size - data.height * scale) / 2;
+  final scaleX = flip ? -scale : scale;
+  final tx = flip ? padX + width : padX;
   final transform = Float64List(16)
-    ..[0] = flip ? -scale : scale
+    ..[0] = scaleX
     ..[5] = scale
     ..[10] = 1
-    ..[12] = flip ? dx + width : dx
-    ..[13] = dy
+    ..[12] = tx
+    ..[13] = padY
     ..[15] = 1;
 
   return [
     for (final primitive in data.primitives)
       PreparedIconPrimitive._(
-        path: primitive.buildPath().transform(transform),
-        strokePath: primitive.buildStrokePath().transform(transform),
-        clips: [
-          for (final clip in primitive.clipPaths)
-            WiredSvgPrimitive.path(clip).buildPath().transform(transform),
-        ],
+        source: primitive,
+        scaleX: scaleX,
+        scaleY: scale,
+        dx: tx,
+        dy: padY,
+        transform: transform,
         fillColor: _parseSvgColor(primitive.fillColor),
         strokeColor: _parseSvgColor(primitive.strokeColor),
         fillIsAmbient: primitive.fillColor == 'currentColor',
@@ -157,12 +199,59 @@ Color? _parseSvgColor(String? value) {
   return rgb == null ? null : Color(0xFF000000 | rgb);
 }
 
+/// Colour-independent prepared geometry for one icon configuration.
+///
+/// Shared across [WiredSvgIconPainter] instances that differ only in ambient
+/// `color` or `markerColor`, so colour animations and multi-coloured grids
+/// reuse every wavered contour and pen outline without regenerating geometry.
+final class WiredSvgIconGeometry {
+  /// Prepares geometry for [primitives] with the given layout and pen inputs.
+  WiredSvgIconGeometry({
+    required this.primitives,
+    required this.fillStyle,
+    required this.weight,
+    required this.drawConfig,
+    required this.hachureGap,
+    required this.hachureAngle,
+  });
+
+  /// Scaled primitives from [prepareIconPrimitives].
+  final List<PreparedIconPrimitive> primitives;
+
+  /// How ambient silhouettes are filled.
+  final WiredIconFillStyle fillStyle;
+
+  /// Pen multiplier from [wiredIconWeightFactor] and the theme's ink weight.
+  final double weight;
+
+  /// Wavering amplitude, seed, and pen.
+  final DrawConfig drawConfig;
+
+  /// Distance between hachure strokes, in logical pixels.
+  final double hachureGap;
+
+  /// Angle of hachure strokes, in degrees.
+  final double hachureAngle;
+
+  /// A private copy of [drawConfig]'s random stream for hachure lines so an
+  /// icon's strokes never depend on what else shared the caller's config.
+  late final DrawConfig _hachureConfig = drawConfig.copyWith();
+
+  late final List<_PrimitiveGeometry> _items = [
+    for (final (index, primitive) in primitives.indexed)
+      _PrimitiveGeometry(primitive, this, index),
+  ];
+}
+
 /// Paints prepared icon geometry with a smooth wavering field and the pen.
 ///
-/// Every derived shape is built once per painter and cached: rebuild the
-/// painter (not the canvas) when any input changes.
+/// Every derived shape is built once in [geometry] and shared across painters
+/// that differ only in [color] or [markerColor].
 final class WiredSvgIconPainter extends CustomPainter {
   /// Creates a painter for [primitives] in [color] at pen [weight].
+  ///
+  /// When [geometry] is supplied, it is reused directly instead of preparing
+  /// new contours and pen outlines.
   WiredSvgIconPainter({
     required this.primitives,
     required this.color,
@@ -172,10 +261,23 @@ final class WiredSvgIconPainter extends CustomPainter {
     required this.hachureGap,
     required this.hachureAngle,
     this.markerColor,
-  });
+    WiredSvgIconGeometry? geometry,
+  }) : geometry =
+           geometry ??
+           WiredSvgIconGeometry(
+             primitives: primitives,
+             fillStyle: fillStyle,
+             weight: weight,
+             drawConfig: drawConfig,
+             hachureGap: hachureGap,
+             hachureAngle: hachureAngle,
+           );
 
   /// Geometry from [prepareIconPrimitives].
   final List<PreparedIconPrimitive> primitives;
+
+  /// Shared colour-independent wavered geometry and pen outlines.
+  final WiredSvgIconGeometry geometry;
 
   /// The ambient icon colour.
   final Color color;
@@ -205,207 +307,109 @@ final class WiredSvgIconPainter extends CustomPainter {
   /// <!-- {/dartHachureAngle} -->
   final double hachureAngle;
 
-  /// The random stream this painter's hachure lines are jittered with.
-  ///
-  /// A private copy of [drawConfig]'s, so an icon's strokes never depend on
-  /// how much of a shared config's stream another painter used first.
-  late final DrawConfig _hachureConfig = drawConfig.copyWith();
-
-  late final List<_PrimitiveInk> _ink = [
-    for (final (index, primitive) in primitives.indexed)
-      _PrimitiveInk(primitive, this, index),
+  late final Paint _ambientSolid = _solid(color);
+  late final Paint _layerPaint = Paint();
+  late final List<_PrimitivePaints> _paints = [
+    for (final item in geometry._items) _PrimitivePaints(item, this),
   ];
 
   @override
   void paint(Canvas canvas, Size size) {
-    for (final ink in _ink) {
-      ink.paint(canvas);
+    final items = geometry._items;
+    final paints = _paints;
+    for (var i = 0; i < items.length; i++) {
+      _paintItem(canvas, items[i], paints[i]);
     }
   }
 
-  @override
-  bool shouldRepaint(WiredSvgIconPainter oldDelegate) =>
-      oldDelegate.primitives != primitives ||
-      oldDelegate.color != color ||
-      oldDelegate.fillStyle != fillStyle ||
-      oldDelegate.markerColor != markerColor ||
-      oldDelegate.weight != weight ||
-      oldDelegate.drawConfig != drawConfig ||
-      oldDelegate.hachureGap != hachureGap ||
-      oldDelegate.hachureAngle != hachureAngle;
-}
-
-/// The cached ink for one primitive.
-final class _PrimitiveInk {
-  _PrimitiveInk(this.primitive, this.painter, this.index);
-
-  final PreparedIconPrimitive primitive;
-  final WiredSvgIconPainter painter;
-  final int index;
-
-  DrawConfig get _config => painter.drawConfig;
-
-  /// The pen width a silhouette is drawn as if it had, at this weight.
-  double get _silhouetteWidth =>
-      _silhouettePen * primitive.scale * painter.weight;
-
-  late final List<WaveredContour> _fillContours = waverPath(
-    primitive.path,
-    _config,
-    amplitude: _silhouetteWaver,
-  );
-
-  late final Path _fill = waveredPolygons(
-    _fillContours,
-    fillType: primitive.path.fillType,
-  );
-
-  late final List<WaveredContour> _strokeContours = waverPath(
-    primitive.strokePath,
-    _config,
-    bounds: primitive.path.getBounds(),
-  );
-
-  /// Pen ink along the authored stroke.
-  late final Path _strokeInk = _ink(
-    _strokeContours,
-    primitive.strokeWidth * painter.weight,
-  );
-
-  /// Pen ink along the silhouette's outline.
-  late final Path _outlineInk = _ink(
-    _fillContours,
-    _silhouetteWidth *
-        (painter.fillStyle == WiredIconFillStyle.none ? 0.8 : 0.5),
-  );
-
-  late final Path _hachure = _hachureInk(painter.hachureAngle);
-
-  /// Marker strokes are a little wider than their spacing, so neighbours
-  /// overlap. Alternate strokes go in separate paths: each path paints once
-  /// with a translucent marker, and the overlaps between the two darken.
-  late final double _markerWidth = 2.2 * primitive.scale;
-  late final (Path, Path) _marker = _markerInk(painter.hachureAngle);
-  Path get _markerEven => _marker.$1;
-  Path get _markerOdd => _marker.$2;
-  late final Paint _markerPaint = Paint()
-    ..color =
-        painter.markerColor ??
-        painter.color.withValues(alpha: painter.color.a * 0.72)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = _markerWidth
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..isAntiAlias = true;
-  late final Path _crossHatch = _hachureInk(painter.hachureAngle + 90);
-
-  // Painters are shared and long-lived (see the cache in wired_icon.dart), so
-  // every paint the output depends on is built once instead of per frame.
-  late final Paint _ambientSolid = _solid(painter.color);
-  late final Paint _ownFillSolid = _solid(primitive.fillColor ?? painter.color);
-  late final Paint _ownStrokeSolid = _solid(
-    primitive.strokeColor ?? painter.color,
-  );
-
-  /// How much the weight grows (positive) or shrinks (negative) the
-  /// silhouette, in rendered pixels.
-  late final double _weightChange =
-      _silhouettePen * primitive.scale * (painter.weight - 1);
-
-  late final Paint? _growEdge = _weightChange >= 0.05
-      ? _edge(painter.color, _weightChange)
-      : null;
-
-  late final Paint? _shrinkEdge = _weightChange <= -0.05
-      ? (_edge(const Color(0xff000000), -_weightChange)
-          ..blendMode = BlendMode.dstOut)
-      : null;
-
-  late final Paint _layerPaint = Paint();
-
-  void paint(Canvas canvas) {
-    canvas.save();
-    primitive.clips.forEach(canvas.clipPath);
+  void _paintItem(
+    Canvas canvas,
+    _PrimitiveGeometry item,
+    _PrimitivePaints paints,
+  ) {
+    final primitive = item.primitive;
+    final hasClips = primitive.clips.isNotEmpty;
+    if (hasClips) {
+      canvas.save();
+      primitive.clips.forEach(canvas.clipPath);
+    }
 
     if (primitive.hasOwnPaint) {
-      // Per-primitive colours (from source artwork) override the ambient
-      // colour. `currentColor` means "use whatever colour the caller asked
-      // for", which is how outline sets like Lucide stay themeable.
       if (primitive.fills) {
         if (primitive.fillIsAmbient && !primitive.strokes) {
-          // A `currentColor` silhouette (brand marks, for instance) is the
-          // same as one with no paint at all: drawn in the ambient colour,
-          // in the requested fill style.
-          _paintSilhouette(canvas);
+          _paintSilhouette(canvas, item, paints);
         } else {
-          canvas.drawPath(_fill, _ownFillSolid);
+          canvas.drawPath(item._fill, paints._ownFillSolid);
         }
       }
       if (primitive.strokes) {
-        canvas.drawPath(_strokeInk, _ownStrokeSolid);
+        canvas.drawPath(item._strokeInk, paints._ownStrokeSolid);
       }
-      canvas.restore();
-      return;
+    } else {
+      _paintSilhouette(canvas, item, paints);
     }
 
-    _paintSilhouette(canvas);
-    canvas.restore();
+    if (hasClips) {
+      canvas.restore();
+    }
   }
 
-  /// Draws an ambient silhouette in the painter's fill style.
-  void _paintSilhouette(Canvas canvas) {
-    switch (painter.fillStyle) {
+  void _paintSilhouette(
+    Canvas canvas,
+    _PrimitiveGeometry item,
+    _PrimitivePaints paints,
+  ) {
+    switch (fillStyle) {
       case WiredIconFillStyle.none:
-        canvas.drawPath(_outlineInk, _ambientSolid);
+        canvas.drawPath(item._outlineInk, _ambientSolid);
       case WiredIconFillStyle.solid:
-        _paintWeightedFill(canvas);
+        _paintWeightedFill(canvas, item, paints);
       case WiredIconFillStyle.hachure:
         canvas
           ..save()
-          ..clipPath(_fill)
-          ..drawPath(_hachure, _ambientSolid)
+          ..clipPath(item._fill)
+          ..drawPath(item._hachure, paints._hachureStroke)
           ..restore()
-          ..drawPath(_outlineInk, _ambientSolid);
+          ..drawPath(item._outlineInk, _ambientSolid);
       case WiredIconFillStyle.marker:
         canvas
           ..save()
-          ..clipPath(_fill)
-          ..drawPath(_markerEven, _markerPaint)
-          ..drawPath(_markerOdd, _markerPaint)
+          ..clipPath(item._fill)
+          ..drawPath(item._markerEven, paints._markerPaint)
+          ..drawPath(item._markerOdd, paints._markerPaint)
           ..restore()
-          ..drawPath(_outlineInk, _ambientSolid);
+          ..drawPath(item._outlineInk, _ambientSolid);
       case WiredIconFillStyle.crossHatch:
         canvas
           ..save()
-          ..clipPath(_fill)
-          ..drawPath(_hachure, _ambientSolid)
-          ..drawPath(_crossHatch, _ambientSolid)
+          ..clipPath(item._fill)
+          ..drawPath(item._hachure, paints._hachureStroke)
+          ..drawPath(item._crossHatch, paints._hachureStroke)
           ..restore()
-          ..drawPath(_outlineInk, _ambientSolid);
+          ..drawPath(item._outlineInk, _ambientSolid);
     }
   }
 
-  /// Fills the silhouette, growing or shrinking it to the requested weight.
-  ///
-  /// A stroke along the outline in the same colour grows every edge evenly.
-  /// Shrinking erases the same band from inside a layer, which keeps narrow
-  /// counters open instead of filling them.
-  void _paintWeightedFill(Canvas canvas) {
-    final change = _weightChange;
+  void _paintWeightedFill(
+    Canvas canvas,
+    _PrimitiveGeometry item,
+    _PrimitivePaints paints,
+  ) {
+    final change = item._weightChange;
     if (change.abs() < 0.05) {
-      canvas.drawPath(_fill, _ambientSolid);
+      canvas.drawPath(item._fill, _ambientSolid);
       return;
     }
     if (change > 0) {
       canvas
-        ..drawPath(_fill, _ambientSolid)
-        ..drawPath(_fill, _growEdge!);
+        ..drawPath(item._fill, _ambientSolid)
+        ..drawPath(item._fill, paints._growEdge!);
       return;
     }
     canvas
-      ..saveLayer(_fill.getBounds().inflate(2), _layerPaint)
-      ..drawPath(_fill, _ambientSolid)
-      ..drawPath(_fill, _shrinkEdge!)
+      ..saveLayer(item._fill.getBounds().inflate(2), _layerPaint)
+      ..drawPath(item._fill, _ambientSolid)
+      ..drawPath(item._fill, paints._shrinkEdge!)
       ..restore();
   }
 
@@ -414,6 +418,60 @@ final class _PrimitiveInk {
     ..style = PaintingStyle.fill
     ..isAntiAlias = true;
 
+  @override
+  bool shouldRepaint(WiredSvgIconPainter oldDelegate) =>
+      !identical(oldDelegate.geometry, geometry) &&
+          (oldDelegate.primitives != primitives ||
+              oldDelegate.fillStyle != fillStyle ||
+              oldDelegate.weight != weight ||
+              oldDelegate.drawConfig != drawConfig ||
+              oldDelegate.hachureGap != hachureGap ||
+              oldDelegate.hachureAngle != hachureAngle) ||
+      oldDelegate.color != color ||
+      oldDelegate.markerColor != markerColor;
+}
+
+/// Colour-bound paints cached per primitive on a [WiredSvgIconPainter].
+final class _PrimitivePaints {
+  _PrimitivePaints(this.item, this.painter);
+
+  final _PrimitiveGeometry item;
+  final WiredSvgIconPainter painter;
+
+  late final Paint _ownFillSolid = WiredSvgIconPainter._solid(
+    item.primitive.fillColor ?? painter.color,
+  );
+  late final Paint _ownStrokeSolid = WiredSvgIconPainter._solid(
+    item.primitive.strokeColor ?? painter.color,
+  );
+
+  late final Paint _markerPaint = Paint()
+    ..color =
+        painter.markerColor ??
+        painter.color.withValues(alpha: painter.color.a * 0.72)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = item._markerWidth
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..isAntiAlias = true;
+
+  late final Paint _hachureStroke = Paint()
+    ..color = painter.color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = item._hachureWidth
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..isAntiAlias = true;
+
+  late final Paint? _growEdge = item._weightChange >= 0.05
+      ? _edge(painter.color, item._weightChange)
+      : null;
+
+  late final Paint? _shrinkEdge = item._weightChange <= -0.05
+      ? (_edge(const Color(0xff000000), -item._weightChange)
+          ..blendMode = BlendMode.dstOut)
+      : null;
+
   static Paint _edge(Color color, double width) => Paint()
     ..color = color
     ..style = PaintingStyle.stroke
@@ -421,17 +479,127 @@ final class _PrimitiveInk {
     ..strokeJoin = StrokeJoin.round
     ..strokeCap = StrokeCap.round
     ..isAntiAlias = true;
+}
+
+/// The cached colour-independent geometry for one primitive.
+final class _PrimitiveGeometry {
+  _PrimitiveGeometry(this.primitive, this.owner, this.index);
+
+  final PreparedIconPrimitive primitive;
+  final WiredSvgIconGeometry owner;
+  final int index;
+
+  DrawConfig get _config => owner.drawConfig;
+
+  /// The pen width a silhouette is drawn as if it had, at this weight.
+  double get _silhouetteWidth =>
+      _silhouettePen * primitive.scale * owner.weight;
+
+  /// How much the weight grows (positive) or shrinks (negative) the
+  /// silhouette, in rendered pixels.
+  late final double _weightChange =
+      _silhouettePen * primitive.scale * (owner.weight - 1);
+
+  late final double _markerWidth = 2.2 * primitive.scale;
+  late final double _hachureWidth = math.max(0.6, _silhouetteWidth * 0.4);
+
+  List<WaveredContour> _waverSource({
+    required double amplitude,
+    required bool forStroke,
+  }) {
+    final source = primitive.source;
+    if (forStroke && source.strokeDashArray.isNotEmpty) {
+      return waverPath(
+        primitive.strokePath,
+        _config,
+        bounds: primitive.path.getBounds(),
+        amplitude: amplitude,
+      );
+    }
+    return switch (source) {
+      WiredSvgPathPrimitive(:final data) => waverSvgPath(
+        data,
+        _config,
+        scaleX: primitive.scaleX,
+        scaleY: primitive.scaleY,
+        dx: primitive.dx,
+        dy: primitive.dy,
+        amplitude: amplitude,
+      ),
+      WiredSvgCirclePrimitive(:final cx, :final cy, :final radius) => waverOval(
+        cx * primitive.scaleX + primitive.dx,
+        cy * primitive.scaleY + primitive.dy,
+        radius * primitive.scale,
+        radius * primitive.scale,
+        _config,
+        amplitude: amplitude,
+      ),
+      WiredSvgEllipsePrimitive(
+        :final cx,
+        :final cy,
+        :final radiusX,
+        :final radiusY,
+      ) =>
+        waverOval(
+          cx * primitive.scaleX + primitive.dx,
+          cy * primitive.scaleY + primitive.dy,
+          radiusX * primitive.scale,
+          radiusY * primitive.scale,
+          _config,
+          amplitude: amplitude,
+        ),
+    };
+  }
+
+  late final List<WaveredContour> _fillContours = _waverSource(
+    amplitude: _silhouetteWaver,
+    forStroke: false,
+  );
+
+  late final Path _fill = waveredPolygons(
+    _fillContours,
+    fillType: primitive.fillType,
+  );
+
+  late final List<WaveredContour> _strokeContours = _waverSource(
+    amplitude: 0.12,
+    forStroke: true,
+  );
+
+  /// Pen ink along the authored stroke.
+  late final Path _strokeInk = _ink(
+    _strokeContours,
+    primitive.strokeWidth * owner.weight,
+  );
+
+  /// Pen ink along the silhouette's outline.
+  late final Path _outlineInk = _ink(
+    _fillContours,
+    _silhouetteWidth * (owner.fillStyle == WiredIconFillStyle.none ? 0.8 : 0.5),
+  );
+
+  late final Path _hachure = _hachureCentrelines(owner.hachureAngle);
+  late final Path _crossHatch = _hachureCentrelines(owner.hachureAngle + 90);
+
+  /// Marker strokes are a little wider than their spacing, so neighbours
+  /// overlap. Alternate strokes go in separate paths: each path paints once
+  /// with a translucent marker, and the overlaps between the two darken.
+  late final (Path, Path) _marker = _markerInk(owner.hachureAngle);
+  Path get _markerEven => _marker.$1;
+  Path get _markerOdd => _marker.$2;
 
   Path _ink(List<WaveredContour> contours, double width) {
     final sink = PathInkOutline();
-    for (final (index, contour) in contours.indexed) {
+    final tolerance = math.min(_maxIconOutlineTolerance, width * 0.03);
+    for (final (contourIndex, contour) in contours.indexed) {
       if (contour.points.length < 2) continue;
-      InkStroke(
-        contour.toOps(),
-        width: width,
-        pen: _config.pen,
-        seed: _config.seed * 7919 + this.index * 131 + index,
-      ).writeOutline(sink);
+      contour
+          .toInkStroke(
+            width: width,
+            pen: _config.pen,
+            seed: _config.seed * 7919 + index * 131 + contourIndex,
+          )
+          .writeOutline(sink, tolerance: tolerance);
     }
     return sink.path;
   }
@@ -465,11 +633,13 @@ final class _PrimitiveInk {
     return (even, odd);
   }
 
-  Path _hachureInk(double angleDegrees) {
+  /// Generates rough double-line hachure centrelines directly as a stroked
+  /// `Path`, avoiding building a filled pen polygon for every hatch stroke.
+  Path _hachureCentrelines(double angleDegrees) {
     final bounds = _fill.getBounds();
     if (bounds.isEmpty) return Path();
     // A zero or negative gap would ask for infinitely many strokes.
-    final gap = math.max(painter.hachureGap, 0.5);
+    final gap = math.max(owner.hachureGap, 0.5);
     final radians = angleDegrees * (math.pi / 180);
     final direction = Offset(math.cos(radians), math.sin(radians));
     final normal = Offset(-direction.dy, direction.dx);
@@ -477,26 +647,35 @@ final class _PrimitiveInk {
     final span =
         bounds.width * normal.dx.abs() + bounds.height * normal.dy.abs();
     final count = (span / gap / 2).ceil() + 1;
-    final sink = PathInkOutline();
-    final generator = Generator(painter._hachureConfig, NoFiller());
-    final width = math.max(0.6, _silhouetteWidth * 0.4);
+    final path = Path();
+    final generator = Generator(owner._hachureConfig, NoFiller());
     for (var i = -count; i <= count; i++) {
       final base = bounds.center + normal * (gap * i);
       final start = base - direction * reach;
       final end = base + direction * reach;
-      final ink = DrawableInk(
-        generator.line(start.dx, start.dy, end.dx, end.dy),
-        outlineWidth: width,
-        sketchWidth: 0,
-        inkUniform: true,
-      );
-      for (final set in ink.sets) {
-        for (final stroke in set.strokes ?? const <InkStroke>[]) {
-          stroke.writeOutline(sink);
+      final line = generator.line(start.dx, start.dy, end.dx, end.dy);
+      for (final set in line.sets) {
+        for (final op in set.ops) {
+          final pts = op.data;
+          switch (op.op) {
+            case OpType.move:
+              path.moveTo(pts[0].x, pts[0].y);
+            case OpType.lineTo:
+              path.lineTo(pts[0].x, pts[0].y);
+            case OpType.curveTo:
+              path.cubicTo(
+                pts[0].x,
+                pts[0].y,
+                pts[1].x,
+                pts[1].y,
+                pts[2].x,
+                pts[2].y,
+              );
+          }
         }
       }
     }
     // Painting clips this to the silhouette.
-    return sink.path;
+    return path;
   }
 }

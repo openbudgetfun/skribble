@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:skribble_emoji/src/emoji_art.dart';
 import 'package:skribble_emoji/src/emoji_palette.dart';
 import 'package:skribble_emoji/src/generated/emoji_art.g.dart';
@@ -42,9 +44,42 @@ enum EmojiGroup {
 }
 
 /// One fully-qualified emoji from the Unicode catalog and how to draw it.
-final class EmojiEntry {
-  /// Creates an entry. The generated catalog is the only producer.
-  const EmojiEntry(
+abstract final class EmojiEntry {
+  /// Creates an entry whose [drawing] resolves lazily from the catalog map.
+  /// The generated catalog is the only producer.
+  const factory EmojiEntry(
+    String emoji,
+    String name,
+    EmojiGroup group,
+    String subgroup,
+    String art, {
+    EmojiSkinTone tone,
+    EmojiSkinTone tone2,
+    EmojiVariant? variant,
+    bool mirrored,
+    bool hasTones,
+  }) = _CatalogEmojiEntry;
+
+  /// Creates a self-contained entry carrying its [drawing] directly.
+  ///
+  /// Named constants on `SkribbleEmojis` use this constructor so release
+  /// compilers instantiate only `_DirectEmojiEntry` and tree-shake both
+  /// `kSkribbleEmojiEntries` and `kSkribbleEmojiArt`.
+  const factory EmojiEntry.withDrawing(
+    String emoji,
+    String name,
+    EmojiGroup group,
+    String subgroup,
+    String art, {
+    required EmojiArt drawing,
+    EmojiSkinTone tone,
+    EmojiSkinTone tone2,
+    EmojiVariant? variant,
+    bool mirrored,
+    bool hasTones,
+  }) = _DirectEmojiEntry;
+
+  const EmojiEntry._(
     this.emoji,
     this.name,
     this.group,
@@ -88,17 +123,71 @@ final class EmojiEntry {
   final bool hasTones;
 
   /// The short name in snake case, such as `thumbs_up_medium_skin_tone`.
-  String get identifier => name
-      .toLowerCase()
-      .replaceAll(RegExp("[’'.!]"), '')
-      .replaceAll(RegExp('[^a-z0-9]+'), '_')
-      .replaceAll(RegExp(r'^_+|_+$'), '');
+  String get identifier {
+    final n = name.length;
+    final out = Uint16List(n);
+    var len = 0;
+    var needUnderscore = false;
+    for (var i = 0; i < n; i++) {
+      final c = name.codeUnitAt(i);
+      // Strip straight/curly apostrophes, periods, and exclamation marks.
+      if (c == 0x27 || c == 0x2019 || c == 0x2E || c == 0x21) continue;
+      final lower = (c >= 0x41 && c <= 0x5A) ? c + 32 : c;
+      final isAlnum =
+          (lower >= 0x61 && lower <= 0x7A) || (lower >= 0x30 && lower <= 0x39);
+      if (isAlnum) {
+        if (needUnderscore && len > 0) out[len++] = 0x5F;
+        needUnderscore = false;
+        out[len++] = lower;
+      } else {
+        needUnderscore = true;
+      }
+    }
+    return String.fromCharCodes(out, 0, len);
+  }
 
   /// The drawing for this emoji.
-  EmojiArt get drawing => kSkribbleEmojiArt[art]!;
+  EmojiArt get drawing;
 
   @override
   String toString() => 'EmojiEntry($emoji, $name)';
+}
+
+final class _CatalogEmojiEntry extends EmojiEntry {
+  const _CatalogEmojiEntry(
+    super.emoji,
+    super.name,
+    super.group,
+    super.subgroup,
+    super.art, {
+    super.tone,
+    super.tone2,
+    super.variant,
+    super.mirrored,
+    super.hasTones,
+  }) : super._();
+
+  @override
+  EmojiArt get drawing => kSkribbleEmojiArt[art]!;
+}
+
+final class _DirectEmojiEntry extends EmojiEntry {
+  const _DirectEmojiEntry(
+    super.emoji,
+    super.name,
+    super.group,
+    super.subgroup,
+    super.art, {
+    required this.drawing,
+    super.tone,
+    super.tone2,
+    super.variant,
+    super.mirrored,
+    super.hasTones,
+  }) : super._();
+
+  @override
+  final EmojiArt drawing;
 }
 
 /// Lookups over skribble's emoji catalog.

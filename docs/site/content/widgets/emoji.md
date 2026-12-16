@@ -55,6 +55,20 @@ Variation selectors are optional: `'❤'` and `'❤️'` draw the same heart. Te
 
 `WiredEmoji.named('red_heart')` looks an emoji up by its snake-case Unicode name instead.
 
+### Ship only the emoji you name
+
+`SkribbleEmojis` exposes every untoned emoji as a named constant, and `SkribbleEmojiArt` exposes every underlying drawing. Pass one to `WiredEmoji.entry` (or `WiredEmoji.art` when you only need the artwork) and release compilers drop every unused entry and drawing from the bundle:
+
+```dart
+// Static example: api
+import 'package:skribble_emoji/skribble_emoji.dart';
+
+const party = WiredEmoji.entry(SkribbleEmojis.partyPopper, size: 48);
+const rocket = WiredEmoji.art(SkribbleEmojiArt.rocket, size: 48);
+```
+
+A web release build that draws one emoji via `WiredEmoji.entry(SkribbleEmojis.partyPopper)` compiles to a **1.26 MB** `main.dart.js` (**418 KB** gzipped), compared with **3.67 MB** (**1,036 KB** gzipped) when looking up `WiredEmoji('🎉')` through the full Unicode table.
+
 Screen readers hear the Unicode name, such as "party popper", unless you pass a `semanticLabel`. Pass `semanticLabel: ''` when the emoji only decorates text that already says the same thing; it is then left out of semantics. Text that falls back to plain text keeps a custom label too.
 
 Prepared drawings are cached by emoji, size, theme, palette, and weight, so a chat list that shows the same reaction a hundred times prepares it once.

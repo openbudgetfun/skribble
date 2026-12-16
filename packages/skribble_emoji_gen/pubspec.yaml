@@ -22,6 +22,7 @@ dependencies:
   http: ^1.4.0
   path: ^1.9.1
   path_parsing: ^1.1.0
+  skribble_rough: ^0.5.1
   xml: ^6.6.0
 
 dev_dependencies:
