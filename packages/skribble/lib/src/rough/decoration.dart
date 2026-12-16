@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:math';
 import 'dart:ui' show lerpDouble;
 
@@ -5,6 +6,7 @@ import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
+import '../canvas/rough_generation_counter.dart';
 import 'rough_border.dart';
 import 'rough_drawing.dart';
 
@@ -93,10 +95,12 @@ enum RoughBoxShape {
 ///
 /// Two decorations with the same values are equal, so a parent that rebuilds
 /// with an equal decoration keeps the prepared drawing instead of preparing a
-/// new one. [drawConfig], [filler], [progress], and [pressure] compare by
-/// identity: pass a shared instance, such as the theme's `drawConfig`.
-/// Decorations of the same [shape] interpolate, so an `AnimatedContainer`
-/// can move between two hand-drawn states.
+/// new one. [filler] compares by value; [drawConfig], [progress], and
+/// [pressure] compare by identity, so pass a shared instance such as the
+/// theme's `drawConfig`. Prepared drawings without gradients are also shared
+/// through a bounded cache across equal decorations. Decorations of the same
+/// [shape] interpolate, so an `AnimatedContainer` can move between two
+/// hand-drawn states.
 class RoughBoxDecoration extends Decoration {
   /// Optional pen progress. Resolve ambient motion policy before supplying it.
   /// See WiredDrawTransition.progressOf for context-aware integration.
@@ -239,7 +243,7 @@ class RoughBoxDecoration extends Decoration {
       other.borderStyle == borderStyle &&
       identical(other.drawConfig, drawConfig) &&
       other.fillStyle == fillStyle &&
-      identical(other.filler, filler) &&
+      other.filler == filler &&
       other.borderRadius == borderRadius &&
       other.seed == seed;
 
@@ -255,6 +259,70 @@ class RoughBoxDecoration extends Decoration {
     filler,
     borderRadius,
     seed,
+  );
+}
+
+/// A least-recently-used store of prepared decoration drawings, shared across
+/// equal `RoughBoxDecoration` instances (such as repeated buttons or cards, or
+/// frames cycling inside a `WiredBoil`).
+abstract final class _RoughDecorationCache {
+  static const int _capacity = 256;
+  static final LinkedHashMap<_RoughDecorationCacheKey, RoughDrawing> _drawings =
+      LinkedHashMap<_RoughDecorationCacheKey, RoughDrawing>();
+
+  static RoughDrawing resolve(
+    _RoughDecorationCacheKey key,
+    RoughDrawing Function() prepare,
+  ) {
+    final drawing = _drawings.remove(key) ?? prepare();
+    _drawings[key] = drawing;
+    if (_drawings.length > _capacity) {
+      _drawings.remove(_drawings.keys.first);
+    }
+    return drawing;
+  }
+}
+
+final class _RoughDecorationCacheKey {
+  const _RoughDecorationCacheKey(
+    this.size,
+    this.shape,
+    this.borderRadius,
+    this.drawConfig,
+    this.filler,
+    this.borderStyle,
+    this.fillStyle,
+  );
+
+  final Size size;
+  final RoughBoxShape shape;
+  final BorderRadius? borderRadius;
+  final DrawConfig drawConfig;
+  final Filler filler;
+  final RoughDrawingStyle borderStyle;
+  final RoughDrawingStyle fillStyle;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is _RoughDecorationCacheKey &&
+          other.size == size &&
+          other.shape == shape &&
+          other.borderRadius == borderRadius &&
+          other.drawConfig == drawConfig &&
+          other.filler == filler &&
+          other.borderStyle == borderStyle &&
+          other.fillStyle == fillStyle;
+
+  @override
+  int get hashCode => Object.hash(
+    size,
+    shape,
+    borderRadius,
+    drawConfig,
+    filler,
+    borderStyle,
+    fillStyle,
   );
 }
 
@@ -330,64 +398,87 @@ class RoughDecorationPainter extends BoxPainter {
     final DrawConfig drawConfig =
         roughDecoration.drawConfig ??
         DrawConfig.build(seed: roughDecoration.seed);
-    drawConfig.randomizer.reset();
     final Filler filler = roughDecoration.filler ?? NoFiller();
-    // The filler draws from its own stream. A filler shared between
-    // decorations would otherwise continue where the last shape stopped and
-    // hatch every box, and every resize, differently.
-    filler.config.drawConfig.randomizer.reset();
-    final Generator generator = Generator(drawConfig, filler);
-    final Rect rect = (Offset.zero & size).deflate(
-      min(roughDecoration.inkInset, size.shortestSide / 2),
-    );
+    final RoughDrawingStyle borderStyle =
+        roughDecoration.borderStyle ?? const RoughDrawingStyle();
+    final RoughDrawingStyle fillStyle =
+        roughDecoration.fillStyle ?? borderStyle;
+    final bool hasGradient =
+        borderStyle.gradient != null || fillStyle.gradient != null;
 
-    final Paint borderPaint = _buildDrawPaint(
-      roughDecoration.borderStyle ?? const RoughDrawingStyle(),
-      rect,
-    );
+    RoughDrawing build() {
+      RoughGenerationCounter.record();
+      drawConfig.randomizer.reset();
+      // The filler draws from its own stream. A filler shared between
+      // decorations would otherwise continue where the last shape stopped and
+      // hatch every box, and every resize, differently.
+      filler.config.drawConfig.randomizer.reset();
+      final Generator generator = Generator(drawConfig, filler);
+      final Rect rect = (Offset.zero & size).deflate(
+        min(roughDecoration.inkInset, size.shortestSide / 2),
+      );
 
-    final Paint fillPaint = roughDecoration.fillStyle == null
-        ? borderPaint
-        : _buildDrawPaint(roughDecoration.fillStyle!, rect);
+      final Paint borderPaint = _buildDrawPaint(borderStyle, rect);
+      final Paint fillPaint = roughDecoration.fillStyle == null
+          ? borderPaint
+          : _buildDrawPaint(fillStyle, rect);
 
-    Drawable drawable;
-    switch (roughDecoration.shape) {
-      case RoughBoxShape.rectangle:
-        drawable = generator.rectangle(
-          rect.left,
-          rect.top,
-          rect.width,
-          rect.height,
-        );
-      case RoughBoxShape.roundedRectangle:
-        final br = roughDecoration.borderRadius ?? BorderRadius.zero;
-        drawable = generator.roundedRectangle(
-          rect.left,
-          rect.top,
-          rect.width,
-          rect.height,
-          br.topLeft.x,
-          br.topRight.x,
-          br.bottomRight.x,
-          br.bottomLeft.x,
-        );
-      case RoughBoxShape.circle:
-        final double centerX = rect.center.dx;
-        final double centerY = rect.center.dy;
-        final double diameter = rect.shortestSide;
-        drawable = generator.circle(centerX, centerY, diameter);
-      case RoughBoxShape.ellipse:
-        final double centerX = rect.center.dx;
-        final double centerY = rect.center.dy;
-        drawable = generator.ellipse(
-          centerX,
-          centerY,
-          rect.width,
-          rect.height,
-        );
+      Drawable drawable;
+      switch (roughDecoration.shape) {
+        case RoughBoxShape.rectangle:
+          drawable = generator.rectangle(
+            rect.left,
+            rect.top,
+            rect.width,
+            rect.height,
+          );
+        case RoughBoxShape.roundedRectangle:
+          final br = roughDecoration.borderRadius ?? BorderRadius.zero;
+          drawable = generator.roundedRectangle(
+            rect.left,
+            rect.top,
+            rect.width,
+            rect.height,
+            br.topLeft.x,
+            br.topRight.x,
+            br.bottomRight.x,
+            br.bottomLeft.x,
+          );
+        case RoughBoxShape.circle:
+          final double centerX = rect.center.dx;
+          final double centerY = rect.center.dy;
+          final double diameter = rect.shortestSide;
+          drawable = generator.circle(centerX, centerY, diameter);
+        case RoughBoxShape.ellipse:
+          final double centerX = rect.center.dx;
+          final double centerY = rect.center.dy;
+          drawable = generator.ellipse(
+            centerX,
+            centerY,
+            rect.width,
+            rect.height,
+          );
+      }
+
+      return RoughDrawing(drawable, borderPaint, fillPaint);
     }
 
-    return RoughDrawing(drawable, borderPaint, fillPaint);
+    if (hasGradient) {
+      return build();
+    }
+
+    return _RoughDecorationCache.resolve(
+      _RoughDecorationCacheKey(
+        size,
+        roughDecoration.shape,
+        roughDecoration.borderRadius,
+        drawConfig,
+        filler,
+        borderStyle,
+        fillStyle,
+      ),
+      build,
+    );
   }
 
   Paint _buildDrawPaint(RoughDrawingStyle roughDrawDecoration, Rect rect) {

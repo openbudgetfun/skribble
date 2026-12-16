@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -53,20 +55,19 @@ class WiredCanvas extends HookWidget {
     this.seed,
   });
 
+  /// Per-element painter cache capacity: holds every drawing of a `WiredBoil`
+  /// cycle (typically 3) plus hover/focus state toggles without regenerating
+  /// rough geometry on every frame.
+  static const int _painterCacheCapacity = 8;
+
   @override
   Widget build(BuildContext context) {
     // Rebuilds of an ancestor re-enter build with identical inputs; allocating
     // a fresh Filler/WiredPainter each time would force shouldRepaint true and
-    // discard the painter's cached geometry. Memoize on the identity of the
-    // config inputs so a stable painter keeps its prepared RoughDrawing across
-    // rebuilds.
-    // The theme's DrawConfig is a stable per-theme instance (see
-    // WiredThemeData.drawConfig), so this read is cheap; memoizing the painter
-    // on it (not on context) keeps the same WiredPainter across rebuilds.
+    // discard the painter's cached geometry. Keep a small bounded LRU of
+    // prepared painters per element so both steady rebuilds and WiredBoil
+    // frame cycles reuse their prepared RoughDrawing.
     final themeDrawConfig = drawConfig ?? WiredTheme.of(context).drawConfig;
-    // A seeded copy is built once per (theme config, seed) pair: rebuilding
-    // with the same seed must reuse the prepared geometry, not redraw it.
-    // Inside a WiredBoil, an explicit seed boils along with the theme's.
     final boil = seed == null ? 0 : WiredBoil.seedOffsetOf(context);
     final resolvedDrawConfig = useMemoized(
       () => seed == null
@@ -74,10 +75,6 @@ class WiredCanvas extends HookWidget {
           : themeDrawConfig.copyWith(seed: seed! + boil),
       [themeDrawConfig, seed, boil],
     );
-    // Fill strokes follow the outline's hand unless a config says otherwise,
-    // so hachure is as tidy as the border around it and stays inside it. The
-    // copy owns its random stream, so the fill never depends on how much of
-    // the outline's stream another shape used first.
     final effectiveFillerConfig = useMemoized(
       () =>
           fillerConfig ??
@@ -90,21 +87,70 @@ class WiredCanvas extends HookWidget {
     );
     final progress = WiredDrawTransition.progressOf(context);
     final pressure = WiredInkResponse.pressureOf(context);
-    final wiredPainter = useMemoized(
-      () => WiredPainter(
-        resolvedDrawConfig,
-        filler,
-        painter,
-        progress: progress,
-        pressure: pressure,
-      ),
-      [resolvedDrawConfig, filler, painter, progress, pressure],
+    final cache = useRef<LinkedHashMap<_WiredCanvasKey, WiredPainter>>(
+      LinkedHashMap<_WiredCanvasKey, WiredPainter>(),
+    ).value;
+    final key = _WiredCanvasKey(
+      resolvedDrawConfig,
+      filler,
+      painter,
+      progress,
+      pressure,
     );
+    final cached = cache.remove(key);
+    final wiredPainter =
+        cached ??
+        WiredPainter(
+          resolvedDrawConfig,
+          filler,
+          painter,
+          progress: progress,
+          pressure: pressure,
+        );
+    cache[key] = wiredPainter;
+    if (cache.length > _painterCacheCapacity) {
+      cache.remove(cache.keys.first);
+    }
     return CustomPaint(
       size: size ?? Size.infinite,
       painter: wiredPainter,
     );
   }
+}
+
+final class _WiredCanvasKey {
+  const _WiredCanvasKey(
+    this.drawConfig,
+    this.filler,
+    this.painter,
+    this.progress,
+    this.pressure,
+  );
+
+  final DrawConfig drawConfig;
+  final Filler filler;
+  final WiredPainterBase painter;
+  final Animation<double>? progress;
+  final Animation<double>? pressure;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is _WiredCanvasKey &&
+          other.drawConfig == drawConfig &&
+          other.filler == filler &&
+          other.painter == painter &&
+          identical(other.progress, progress) &&
+          identical(other.pressure, pressure);
+
+  @override
+  int get hashCode => Object.hash(
+    drawConfig,
+    filler,
+    painter,
+    identityHashCode(progress),
+    identityHashCode(pressure),
+  );
 }
 
 final Map<RoughFilter, Filler Function(FillerConfig)> _filters =

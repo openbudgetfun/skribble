@@ -149,6 +149,16 @@ abstract class Filler {
   /// Returns the fill operations for the polygon through [points].
   OpSet fill(List<PointD> points);
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other.runtimeType == runtimeType &&
+          other is Filler &&
+          config == other.config;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, config);
+
   /// Clips parallel lines at [FillerConfig.hachureAngle] to the polygon.
   List<Line> buildFillLines(List<PointD> points, FillerConfig config) {
     final PointD rotationCenter = PointD(0, 0);
@@ -184,60 +194,65 @@ abstract class Filler {
       if (edges.isEmpty) {
         return lines;
       }
-      List<ActiveEdge> activeEdges = [];
+      final List<_ScanEdge> activeEdges = [];
+      int edgeIndex = 0;
+      final int edgeCount = edges.length;
       double y = edges[0].yMin;
-      while (activeEdges.isNotEmpty || edges.isNotEmpty) {
-        if (edges.isNotEmpty) {
-          int ix = -1;
-          for (int i = 0; i < edges.length; i++) {
-            if (edges[i].yMin > y) {
-              break;
-            }
-            ix = i;
-          }
-          final List<Edge> removed = edges.sublist(0, ix + 1);
-          edges.removeRange(0, ix + 1);
-          // ignore: prefer_final_in_for_each
-          for (Edge edge in removed) {
-            // An edge that starts between scanlines joins at this one, so
-            // its intercept moves along the edge to y. Starting it at yMin
-            // pushed lines past short, shallow edges such as rounded corners.
-            activeEdges.add(
-              ActiveEdge(
-                y,
-                edge.copyWith(x: edge.x + (y - edge.yMin) * edge.slope),
-              ),
-            );
+      while (activeEdges.isNotEmpty || edgeIndex < edgeCount) {
+        while (edgeIndex < edgeCount && edges[edgeIndex].yMin <= y) {
+          final Edge edge = edges[edgeIndex++];
+          // An edge that starts between scanlines joins at this one, so
+          // its intercept moves along the edge to y. Starting it at yMin
+          // pushed lines past short, shallow edges such as rounded corners.
+          activeEdges.add(
+            _ScanEdge(
+              edge.yMax,
+              edge.x + (y - edge.yMin) * edge.slope,
+              edge.slope,
+            ),
+          );
+        }
+
+        // Compact active edges in place instead of reallocating per scanline.
+        int write = 0;
+        for (int i = 0; i < activeEdges.length; i++) {
+          final _ScanEdge ae = activeEdges[i];
+          if (ae.yMax > y) {
+            activeEdges[write++] = ae;
           }
         }
-        activeEdges = activeEdges.where((ae) => ae.edge.yMax > y).toList();
-
-        activeEdges.sort((ae1, ae2) => ae1.edge.x.compareTo(ae2.edge.x));
+        activeEdges.length = write;
 
         if (activeEdges.length > 1) {
-          for (int i = 0; i < activeEdges.length; i = i + 2) {
-            final int next = i + 1;
-            if (next >= activeEdges.length) {
-              break;
+          if (activeEdges.length <= 16) {
+            for (int i = 1; i < activeEdges.length; i++) {
+              final _ScanEdge key = activeEdges[i];
+              int j = i - 1;
+              while (j >= 0 && activeEdges[j].x.compareTo(key.x) > 0) {
+                activeEdges[j + 1] = activeEdges[j];
+                j--;
+              }
+              activeEdges[j + 1] = key;
             }
-            final Edge ce = activeEdges[i].edge;
-            final Edge ne = activeEdges[next].edge;
+          } else {
+            activeEdges.sort((ae1, ae2) => ae1.x.compareTo(ae2.x));
+          }
+
+          for (int i = 0; i + 1 < activeEdges.length; i += 2) {
             lines.add(
               Line(
-                PointD(ce.x.roundToDouble(), y),
-                PointD(ne.x.roundToDouble(), y),
+                PointD(activeEdges[i].x.roundToDouble(), y),
+                PointD(activeEdges[i + 1].x.roundToDouble(), y),
               ),
             );
           }
         }
 
         y += gap;
-        activeEdges = activeEdges.map((ae) {
-          return ActiveEdge(
-            ae.s,
-            ae.edge.copyWith(x: ae.edge.x + (gap * ae.edge.slope)),
-          );
-        }).toList();
+        for (int i = 0; i < activeEdges.length; i++) {
+          final _ScanEdge ae = activeEdges[i];
+          ae.x += gap * ae.slope;
+        }
       }
     }
     return lines;
@@ -506,29 +521,31 @@ class DashedFiller extends Filler {
       final double alpha = atan(
         (lineEnd.y - lineStart.y) / (lineEnd.x - lineStart.x),
       );
+      final double cosAlpha = cos(alpha);
+      final double sinAlpha = sin(alpha);
       for (int i = 0; i < count; i++) {
         final double segmentStartOffset = i * (offset + gap);
 
         final double segmentStartX =
             lineStart.x +
-            (segmentStartOffset * cos(alpha)) +
-            (lineOffset * cos(alpha));
+            (segmentStartOffset * cosAlpha) +
+            (lineOffset * cosAlpha);
         final double segmentStartY =
             lineStart.y +
-            segmentStartOffset * sin(alpha) +
-            (lineOffset * sin(alpha));
+            segmentStartOffset * sinAlpha +
+            (lineOffset * sinAlpha);
         final PointD gapStart = PointD(segmentStartX, segmentStartY);
 
         final double segmentEndOffset = segmentStartOffset + offset;
 
         final double segmentEndX =
             lineStart.x +
-            (segmentEndOffset * cos(alpha)) +
-            (lineOffset * cos(alpha));
+            (segmentEndOffset * cosAlpha) +
+            (lineOffset * cosAlpha);
         final double segmentEndY =
             lineStart.y +
-            (segmentEndOffset * sin(alpha)) +
-            (lineOffset * sin(alpha));
+            (segmentEndOffset * sinAlpha) +
+            (lineOffset * sinAlpha);
         final PointD gapEnd = PointD(segmentEndX, segmentEndY);
 
         ops.addAll(
@@ -628,4 +645,14 @@ class SolidFiller extends Filler {
             ],
     );
   }
+}
+
+/// Mutable scanline edge used internally by `Filler._straightenLines` to
+/// advance `x` in place without allocating per scanline.
+final class _ScanEdge {
+  _ScanEdge(this.yMax, this.x, this.slope);
+
+  final double yMax;
+  double x;
+  final double slope;
 }

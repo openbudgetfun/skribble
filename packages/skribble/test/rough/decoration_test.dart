@@ -549,6 +549,35 @@ void main() {
         );
       });
 
+      test('fillers compare by value', () {
+        expect(
+          RoughBoxDecoration(filler: SolidFiller()),
+          RoughBoxDecoration(filler: SolidFiller()),
+        );
+        expect(
+          RoughBoxDecoration(
+            filler: HachureFiller(FillerConfig.build(hachureGap: 4)),
+          ),
+          RoughBoxDecoration(
+            filler: HachureFiller(FillerConfig.build(hachureGap: 4)),
+          ),
+        );
+        expect(
+          RoughBoxDecoration(
+            filler: HachureFiller(FillerConfig.build(hachureGap: 4)),
+          ),
+          isNot(
+            RoughBoxDecoration(
+              filler: HachureFiller(FillerConfig.build(hachureGap: 8)),
+            ),
+          ),
+        );
+        expect(
+          RoughBoxDecoration(filler: SolidFiller()),
+          isNot(RoughBoxDecoration(filler: HachureFiller())),
+        );
+      });
+
       testWidgets('a rebuild with an equal decoration keeps the drawing', (
         tester,
       ) async {

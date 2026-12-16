@@ -227,7 +227,29 @@ class _SearchGlyph extends HookWidget {
 class _RoughMagnifierPainter extends WiredPainterBase {
   final Color borderColor;
 
-  _RoughMagnifierPainter({required this.borderColor});
+  const _RoughMagnifierPainter({required this.borderColor});
+
+  @override
+  RoughDrawing prepare(Size size, DrawConfig drawConfig, Filler filler) {
+    final generator = Generator(drawConfig, filler);
+
+    final lens = generator.circle(
+      size.width * 0.38,
+      size.height * 0.38,
+      size.shortestSide * 0.62,
+    );
+    final handle = generator.line(
+      size.width * 0.62,
+      size.height * 0.62,
+      size.width * 0.92,
+      size.height * 0.92,
+    );
+    return RoughDrawing(
+      Drawable(options: drawConfig, sets: [...lens.sets, ...handle.sets]),
+      WiredBase.pathPainter(1.4, color: borderColor),
+      WiredBase.fillPainter(borderColor),
+    );
+  }
 
   @override
   void paintRough(
@@ -236,29 +258,14 @@ class _RoughMagnifierPainter extends WiredPainterBase {
     DrawConfig drawConfig,
     Filler filler,
   ) {
-    final generator = Generator(drawConfig, filler);
-
-    final lens = generator.circle(
-      size.width * 0.38,
-      size.height * 0.38,
-      size.shortestSide * 0.62,
-    );
-    canvas.drawRough(
-      lens,
-      WiredBase.pathPainter(1.4, color: borderColor),
-      WiredBase.fillPainter(borderColor),
-    );
-
-    final handle = generator.line(
-      size.width * 0.62,
-      size.height * 0.62,
-      size.width * 0.92,
-      size.height * 0.92,
-    );
-    canvas.drawRough(
-      handle,
-      WiredBase.pathPainter(1.4, color: borderColor),
-      WiredBase.fillPainter(borderColor),
-    );
+    prepare(size, drawConfig, filler).paint(canvas);
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is _RoughMagnifierPainter && other.borderColor == borderColor;
+
+  @override
+  int get hashCode => borderColor.hashCode;
 }

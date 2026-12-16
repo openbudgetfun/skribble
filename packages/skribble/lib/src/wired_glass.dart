@@ -483,13 +483,10 @@ class WiredGlassInkBase extends WiredPainterBase {
   final bool glint;
 
   @override
-  void paintRough(
-    Canvas canvas,
-    Size size,
-    DrawConfig drawConfig,
-    Filler filler,
-  ) {
-    if (size.width <= 4 || size.height <= 4) return;
+  RoughDrawing prepare(Size size, DrawConfig drawConfig, Filler filler) {
+    if (size.width <= 4 || size.height <= 4) {
+      return RoughDrawing.layers(const []);
+    }
     final inset = strokeWidth;
     final rect = Rect.fromLTWH(
       inset,
@@ -505,6 +502,8 @@ class WiredGlassInkBase extends WiredPainterBase {
       corner(borderRadius?.bottomRight),
       corner(borderRadius?.bottomLeft),
     ];
+
+    final layers = <RoughDrawing>[];
 
     final wash = washColor;
     if (wash != null) {
@@ -523,11 +522,13 @@ class WiredGlassInkBase extends WiredPainterBase {
         math.max(0, radii[2] - 3),
         math.max(0, radii[3] - 3),
       );
-      RoughDrawing(
-        shape,
-        WiredBase.pathPainter(strokeWidth, color: const Color(0x00000000)),
-        WiredBase.fillPainter(wash)..strokeWidth = 1.4,
-      ).paint(canvas);
+      layers.add(
+        RoughDrawing(
+          shape,
+          WiredBase.pathPainter(strokeWidth, color: const Color(0x00000000)),
+          WiredBase.fillPainter(wash)..strokeWidth = 1.4,
+        ),
+      );
     }
 
     final rim =
@@ -544,46 +545,64 @@ class WiredGlassInkBase extends WiredPainterBase {
           radii[2],
           radii[3],
         );
-    RoughDrawing(
-      rim,
-      WiredBase.pathPainter(strokeWidth, color: rimColor),
-      WiredBase.fillPainter(const Color(0x00000000)),
-    ).paint(canvas);
-
-    if (!glint || size.height < 24 || size.width < 32) return;
-    final w = size.width;
-    final h = size.height;
-    final k = math.min(radii[0], h / 2);
-    final sy = math.min(h * 0.62, k * 1.5 + 14);
-    final top = [
-      PointD(5, sy),
-      PointD(6.2, math.max(math.min(k * 0.55, sy - 4), 8)),
-      PointD(math.max(k * 0.62, 10), 5.2),
-      PointD(math.min(w * 0.42, k + 60), 4),
-    ];
-    final kb = math.min(radii[2], h / 2);
-    final ey = h - math.min(h * 0.4, kb * 1.2 + 8);
-    final bottom = [
-      PointD(w - math.min(w * 0.2, 40), h - 4.6),
-      PointD(w - math.max(math.min(kb * 0.55, 20), 9), h - 6),
-      PointD(w - 5.6, ey),
-    ];
-    final glintConfig = drawConfig.copyWith(
-      pen: RoughPen.brush,
-      roughness: drawConfig.roughness * 0.6,
-      seed: drawConfig.seed + 23,
-    );
-    final glintPaint = WiredBase.pathPainter(
-      strokeWidth * 1.4,
-      color: WiredPalette.paper.withValues(alpha: 0.92),
-    );
-    for (final stroke in [top, bottom]) {
+    layers.add(
       RoughDrawing(
-        Generator(glintConfig.copyWith(), NoFiller()).curvePath(stroke),
-        glintPaint,
+        rim,
+        WiredBase.pathPainter(strokeWidth, color: rimColor),
         WiredBase.fillPainter(const Color(0x00000000)),
-      ).paint(canvas);
+      ),
+    );
+
+    if (glint && size.height >= 24 && size.width >= 32) {
+      final w = size.width;
+      final h = size.height;
+      final k = math.min(radii[0], h / 2);
+      final sy = math.min(h * 0.62, k * 1.5 + 14);
+      final top = [
+        PointD(5, sy),
+        PointD(6.2, math.max(math.min(k * 0.55, sy - 4), 8)),
+        PointD(math.max(k * 0.62, 10), 5.2),
+        PointD(math.min(w * 0.42, k + 60), 4),
+      ];
+      final kb = math.min(radii[2], h / 2);
+      final ey = h - math.min(h * 0.4, kb * 1.2 + 8);
+      final bottom = [
+        PointD(w - math.min(w * 0.2, 40), h - 4.6),
+        PointD(w - math.max(math.min(kb * 0.55, 20), 9), h - 6),
+        PointD(w - 5.6, ey),
+      ];
+      final glintConfig = drawConfig.copyWith(
+        pen: RoughPen.brush,
+        roughness: drawConfig.roughness * 0.6,
+        seed: drawConfig.seed + 23,
+      );
+      final glintPaint = WiredBase.pathPainter(
+        strokeWidth * 1.4,
+        color: WiredPalette.paper.withValues(alpha: 0.92),
+      );
+      final transparentFill = WiredBase.fillPainter(const Color(0x00000000));
+      for (final stroke in [top, bottom]) {
+        layers.add(
+          RoughDrawing(
+            Generator(glintConfig.copyWith(), NoFiller()).curvePath(stroke),
+            glintPaint,
+            transparentFill,
+          ),
+        );
+      }
     }
+
+    return RoughDrawing.layers(layers);
+  }
+
+  @override
+  void paintRough(
+    Canvas canvas,
+    Size size,
+    DrawConfig drawConfig,
+    Filler filler,
+  ) {
+    prepare(size, drawConfig, filler).paint(canvas);
   }
 
   @override

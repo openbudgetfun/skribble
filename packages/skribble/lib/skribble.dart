@@ -55,6 +55,7 @@ export 'src/motion/wired_ink_interaction.dart';
 export 'src/motion/wired_motion.dart';
 export 'src/rough/skribble_rough.dart'
     show
+        CompactSvgInkOutline,
         DashedFiller,
         DotFiller,
         DrawConfig,

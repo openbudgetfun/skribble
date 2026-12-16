@@ -8,29 +8,53 @@ import 'package:skribble_rough/skribble_rough.dart';
 /// this object when the shape, size, seed, pen, or paints change. It never
 /// modifies its inputs.
 ///
-/// Outlines and patterned fills are laid down with the drawable's `RoughPen`
-/// (from [Drawable.options]); a drawable without options uses the classic
-/// constant-width stroke. Use [DrawableInk.svgPaths] on the same drawable to
-/// export exactly this ink.
+/// Outlines are laid down with the drawable's `RoughPen` (from
+/// [Drawable.options]), simplified within a sub-pixel tolerance so curves stay
+/// fast to tessellate; a drawable without options uses the classic
+/// constant-width stroke. Sketched fills (`OpSetType.fillSketch`) stroke their
+/// rough centrelines by default for speed — pass `inkSketch: true` to ink
+/// every fill stroke with the variable-width pen instead. Use
+/// [DrawableInk.svgPaths] on the same drawable to export pen ink as SVG.
 class RoughDrawing {
   /// Copies the generated operations and paints into a stable drawing.
-  RoughDrawing(Drawable drawable, Paint borderPaint, Paint fillPaint)
-    : _borderPaint = Paint.from(borderPaint),
-      _fillPaint = Paint.from(fillPaint),
-      _sets = [
-        for (final set in DrawableInk(
-          drawable,
-          outlineWidth: borderPaint.strokeWidth,
-          sketchWidth: fillPaint.strokeWidth,
-          inkOutline: borderPaint.style == PaintingStyle.stroke,
-          inkSketch: fillPaint.style == PaintingStyle.stroke,
-        ).sets)
-          _InkSet(set),
-      ];
+  ///
+  /// Set [inkSketch] to `true` to also generate variable-width pen outlines
+  /// for every sketched fill stroke (`OpSetType.fillSketch`). Defaults to
+  /// `false`, stroking the rough fill centrelines directly.
+  RoughDrawing(
+    Drawable drawable,
+    Paint borderPaint,
+    Paint fillPaint, {
+    bool inkSketch = false,
+  }) : _borderPaint = Paint.from(borderPaint),
+       _fillPaint = Paint.from(fillPaint),
+       _sets = [
+         for (final set in DrawableInk(
+           drawable,
+           outlineWidth: borderPaint.strokeWidth,
+           sketchWidth: fillPaint.strokeWidth,
+           inkOutline: borderPaint.style == PaintingStyle.stroke,
+           inkSketch: inkSketch && fillPaint.style == PaintingStyle.stroke,
+         ).sets)
+           _InkSet(set),
+       ],
+       _children = null;
+
+  /// Composes several prepared [layers] into one drawing, painted in order.
+  ///
+  /// Multi-layer custom painters can return this from
+  /// `WiredPainterBase.prepare` so `WiredPainter` caches every layer together
+  /// instead of regenerating them on each paint.
+  RoughDrawing.layers(Iterable<RoughDrawing> layers)
+    : _borderPaint = Paint(),
+      _fillPaint = Paint(),
+      _sets = const [],
+      _children = List<RoughDrawing>.unmodifiable(layers);
 
   final Paint _borderPaint;
   final Paint _fillPaint;
   final List<_InkSet> _sets;
+  final List<RoughDrawing>? _children;
 
   /// The sets in paint order (solid fill, patterned fill, outline), grouped
   /// once so painting every frame of an animation filters nothing.
@@ -66,6 +90,17 @@ class RoughDrawing {
     double pressure = 0,
     Color? outlineColor,
   }) {
+    if (_children case final children?) {
+      for (final layer in children) {
+        layer.paint(
+          canvas,
+          progress: progress,
+          pressure: pressure,
+          outlineColor: outlineColor,
+        );
+      }
+      return;
+    }
     if (outlineColor == null || outlineColor == _borderPaint.color) {
       _paint(canvas, progress, pressure);
       return;
@@ -203,6 +238,10 @@ class _InkSet {
 class _PathStroke {
   _PathStroke(this.ink);
 
+  /// Sub-pixel Ramer–Douglas–Peucker tolerance for pen outlines. Invisible at
+  /// screen scale while removing ~90% of redundant collinear quadratic curves.
+  static const double _outlineTolerance = 0.2;
+
   final InkStroke ink;
 
   late final Path outline = _write(double.infinity);
@@ -214,7 +253,7 @@ class _PathStroke {
 
   Path _write(double distance) {
     final sink = PathInkOutline();
-    ink.writeOutline(sink, distance: distance);
+    ink.writeOutline(sink, distance: distance, tolerance: _outlineTolerance);
     return sink.path;
   }
 }
