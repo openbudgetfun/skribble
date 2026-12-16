@@ -54,10 +54,14 @@ void main() {
     ChartPainter(scene).paint(canvas, scene.size);
     expect(canvas.rectangles, lessThan(scene.priceRect.width * 4 + 10));
     expect(canvas.lines, lessThan(scene.priceRect.width * 4 + 10));
-    expect(canvas.rectangles, greaterThan(100));
+    expect(canvas.paths, lessThan(scene.priceRect.width * 4 + 10));
+    expect(canvas.paths, greaterThan(3));
+    expect(canvas.pathSubpaths, greaterThan(100));
     debugPrint(
       'Dense viewport: $count candles, ${scene.visibleBucketCount} envelopes, '
-      '${canvas.rectangles} rectangles, ${canvas.lines} lines; cold ${coldMicroseconds / 1000}ms, warm ${warmMicroseconds / 1000}ms.',
+      '${canvas.rectangles} rectangles, ${canvas.lines} lines, '
+      '${canvas.paths} paths (${canvas.pathSubpaths} contours); '
+      'cold ${coldMicroseconds / 1000}ms, warm ${warmMicroseconds / 1000}ms.',
     );
   });
 
@@ -103,12 +107,20 @@ ChartScene _scene(List<WiredChartCandle> candles, double first, double count) =>
 class _CountingCanvas implements Canvas {
   int rectangles = 0;
   int lines = 0;
+  int paths = 0;
+  int pathSubpaths = 0;
 
   @override
   void drawRect(Rect rect, Paint paint) => rectangles++;
 
   @override
   void drawLine(Offset start, Offset end, Paint paint) => lines++;
+
+  @override
+  void drawPath(Path path, Paint paint) {
+    paths++;
+    pathSubpaths += path.computeMetrics().length;
+  }
 
   @override
   Object? noSuchMethod(Invocation invocation) => null;

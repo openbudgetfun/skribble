@@ -91,6 +91,21 @@ final class WiredChartPriceTransform {
         'Logarithmic bounds are too close for floating point resolution',
       );
     }
+    final minDouble = min.toDouble();
+    final maxDouble = max.toDouble();
+    final spanDouble = maxDouble - minDouble;
+    final maxAbs = math.max(minDouble.abs(), maxDouble.abs());
+    _minDouble = minDouble;
+    _spanDouble = spanDouble;
+    _useFastLinearDouble =
+        scale != WiredChartPriceScale.logarithmic &&
+        !_isFlat &&
+        minDouble.isFinite &&
+        maxDouble.isFinite &&
+        spanDouble.isFinite &&
+        spanDouble > 0 &&
+        spanDouble > maxAbs * 1e-12;
+    _useFastLinearPrice = _useFastLinearDouble && spanDouble >= maxAbs * 1e-4;
   }
 
   /// Smallest visible price.
@@ -113,6 +128,10 @@ final class WiredChartPriceTransform {
   late final bool _isFlat;
   late final double _logMin;
   late final double _logRange;
+  late final double _minDouble;
+  late final double _spanDouble;
+  late final bool _useFastLinearDouble;
+  late final bool _useFastLinearPrice;
 
   static double _log(WiredChartDecimal value) {
     if (value <= WiredChartDecimal.zero) {
@@ -138,11 +157,46 @@ final class WiredChartPriceTransform {
     }
 
     if (_isFlat) return (top + bottom) / 2;
+    if (_useFastLinearPrice) {
+      final value = price.toDouble();
+      if (value.isFinite) {
+        final fraction = (value - _minDouble) / _spanDouble;
+        return bottom - fraction * (bottom - top);
+      }
+    }
     final fraction = scale == WiredChartPriceScale.logarithmic
         ? (_log(price) - _logMin) / _logRange
         : price.fractionBetween(min, max);
 
     return bottom - fraction * (bottom - top);
+  }
+
+  /// Maps a finite floating-point price (such as an overlay indicator value)
+  /// to pixels without round-tripping through [WiredChartDecimal.parse].
+  ///
+  /// Falls back to exact decimal interpolation when the pane bounds exceed
+  /// double precision or range. Throws [ArgumentError] if [value] is non-finite
+  /// or non-positive on a logarithmic scale.
+  double yForDouble(double value) {
+    if (!value.isFinite) {
+      throw ArgumentError.value(value, 'value', 'Must be finite');
+    }
+    if (scale == WiredChartPriceScale.logarithmic) {
+      if (value <= 0) {
+        throw ArgumentError.value(value, 'value', 'Must be positive');
+      }
+      if (_isFlat) return (top + bottom) / 2;
+      final fraction = (math.log(value) - _logMin) / _logRange;
+      return bottom - fraction * (bottom - top);
+    }
+
+    if (_isFlat) return (top + bottom) / 2;
+    if (_useFastLinearDouble) {
+      final fraction = (value - _minDouble) / _spanDouble;
+      return bottom - fraction * (bottom - top);
+    }
+
+    return yForPrice(WiredChartDecimal.parse(value.toString()));
   }
 
   /// Inverts pixels to a decimal approximation; exact endpoints are preserved.

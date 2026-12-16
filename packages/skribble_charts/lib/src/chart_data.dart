@@ -34,7 +34,7 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
     return WiredChartDecimal._(normalizedCoefficient, normalizedScale);
   }
 
-  const WiredChartDecimal._(this.coefficient, this.scale);
+  WiredChartDecimal._(this.coefficient, this.scale);
 
   /// Converts an integer without floating point arithmetic.
   factory WiredChartDecimal.fromInt(int value) =>
@@ -124,6 +124,40 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
   }
 
   static final _ten = BigInt.from(10);
+  static final List<BigInt> _pow10BigInt = List<BigInt>.generate(
+    39,
+    _ten.pow,
+    growable: false,
+  );
+  // Every power of ten up to 10^22 is exact in IEEE 754 binary64 (5^22 < 2^53).
+  static const List<double> _pow10Double = <double>[
+    1,
+    10,
+    100,
+    1000,
+    10000,
+    100000,
+    1000000,
+    10000000,
+    100000000,
+    1000000000,
+    10000000000,
+    100000000000,
+    1000000000000,
+    10000000000000,
+    100000000000000,
+    1000000000000000,
+    10000000000000000,
+    100000000000000000,
+    1000000000000000000,
+    1e19,
+    1e20,
+    1e21,
+    1e22,
+  ];
+  static BigInt _pow10(int exponent) => exponent < _pow10BigInt.length
+      ? _pow10BigInt[exponent]
+      : _ten.pow(exponent);
   static final _pattern = RegExp(
     r'^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$',
   );
@@ -146,7 +180,7 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
   /// Returns the exact absolute value.
   WiredChartDecimal abs() => WiredChartDecimal(coefficient.abs(), scale);
   BigInt _atScale(int target) =>
-      target == scale ? coefficient : coefficient * _ten.pow(target - scale);
+      target == scale ? coefficient : coefficient * _pow10(target - scale);
 
   /// Adds exact values.
   WiredChartDecimal operator +(WiredChartDecimal other) {
@@ -185,7 +219,7 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
     final end = other._atScale(commonScale);
 
     return WiredChartDecimal._rounded(
-      start * _ten.pow(factor.scale) + (end - start) * factor.coefficient,
+      start * _pow10(factor.scale) + (end - start) * factor.coefficient,
       commonScale + factor.scale,
     );
   }
@@ -217,6 +251,9 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
     }
 
     if (numerator == BigInt.zero) return 0;
+    if (numerator.bitLength <= 52 && denominator.bitLength <= 52) {
+      return numerator.toDouble() / denominator.toDouble();
+    }
     final a = numerator.abs().toString();
     final b = denominator.abs().toString();
     final headA = a.substring(0, math.min(16, a.length));
@@ -238,6 +275,24 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
     }
 
     if (isZero) return 0;
+    if (scale == other.scale &&
+        coefficient.bitLength <= 52 &&
+        other.coefficient.bitLength <= 52) {
+      return coefficient.toDouble() / other.coefficient.toDouble();
+    }
+    final scaleDiff = scale - other.scale;
+    if (scaleDiff.abs() <= 22 &&
+        coefficient.bitLength <= 52 &&
+        other.coefficient.bitLength <= 52) {
+      if (scaleDiff > 0 && other.coefficient.bitLength + scaleDiff * 4 <= 52) {
+        return coefficient.toDouble() /
+            (other.coefficient.toDouble() * _pow10Double[scaleDiff]);
+      }
+      if (scaleDiff < 0 && coefficient.bitLength + (-scaleDiff) * 4 <= 52) {
+        return (coefficient.toDouble() * _pow10Double[-scaleDiff]) /
+            other.coefficient.toDouble();
+      }
+    }
     final numerator = coefficient.abs().toString();
     final denominator = other.coefficient.abs().toString();
     final a = math.min(16, numerator.length);
@@ -252,8 +307,20 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
     return double.parse('${sign * mantissa}e$exponent');
   }
 
+  late final double _doubleValue = _computeDouble();
+
+  double _computeDouble() {
+    if (scale == 0 && coefficient.bitLength <= 52) {
+      return coefficient.toDouble();
+    }
+    if (scale <= 22 && coefficient.bitLength <= 52) {
+      return coefficient.toDouble() / _pow10Double[scale];
+    }
+    return double.parse(toString());
+  }
+
   /// Converts to a floating point approximation; extremes may become infinity.
-  double toDouble() => double.parse(toString());
+  double toDouble() => _doubleValue;
 
   /// Formats [fractionDigits] places, rounding halves away from zero.
   String toStringAsFixed(int fractionDigits) {
@@ -264,9 +331,9 @@ final class WiredChartDecimal implements Comparable<WiredChartDecimal> {
     var digits = coefficient;
 
     if (fractionDigits >= scale) {
-      digits *= _ten.pow(fractionDigits - scale);
+      digits *= _pow10(fractionDigits - scale);
     } else {
-      final divisor = _ten.pow(scale - fractionDigits);
+      final divisor = _pow10(scale - fractionDigits);
       final remainder = digits.abs().remainder(divisor);
 
       digits ~/= divisor;
