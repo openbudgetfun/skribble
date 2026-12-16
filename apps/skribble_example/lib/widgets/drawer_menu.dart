@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-import 'package:skribble_icons_material/skribble_icons_material.dart';
-
 import 'package:skribble_example/widgets/sketch_notes_about.dart';
+import 'package:skribble_icons_material/skribble_icons_material.dart';
 
 /// The drawer menu for the Sketch Notes app.
 ///
