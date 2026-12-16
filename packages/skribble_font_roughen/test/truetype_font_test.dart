@@ -75,6 +75,10 @@ void main() {
           reason: 'glyph $id',
         );
       }
+
+      // Short-vector + same-coordinate + RLE flag encoding keeps glyf close to
+      // the upstream font instead of inflating to 300+ KB of 16-bit deltas.
+      expect(saved.tables['glyf']!.length, lessThan(200000));
     });
 
     test(
