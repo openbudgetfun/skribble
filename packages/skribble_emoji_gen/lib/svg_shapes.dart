@@ -68,7 +68,7 @@ List<SvgShape> extractShapes(String svgFile) {
 ///
 /// Icon sources that store SVG inline, such as Iconify's `body` strings, wrap
 /// their markup in an `<svg>` element and pass it here.
-List<SvgShape> extractShapesFromMarkup(String svg) {
+List<SvgShape> extractShapesFromMarkup(String svg, {double minBendLength = 0}) {
   XmlDocument doc;
   try {
     doc = XmlDocument.parse(svg);
@@ -81,7 +81,13 @@ List<SvgShape> extractShapesFromMarkup(String svg) {
     for (final element in doc.findAllElements('clipPath'))
       element.getAttribute('id')!: element,
   };
-  _processElement(doc.rootElement, shapes, _PaintContext(), definitions);
+  _processElement(
+    doc.rootElement,
+    shapes,
+    _PaintContext(),
+    definitions,
+    minBendLength: minBendLength,
+  );
 
   return shapes;
 }
@@ -110,8 +116,9 @@ void _processElement(
   XmlElement element,
   List<SvgShape> shapes,
   _PaintContext parent,
-  Map<String, XmlElement> definitions,
-) {
+  Map<String, XmlElement> definitions, {
+  double minBendLength = 0,
+}) {
   final tag = element.name.local;
 
   if (tag == 'defs' || element.getAttribute('display') == 'none') return;
@@ -202,6 +209,7 @@ void _processElement(
       paths,
       _PaintContext()..transform = transform,
       definitions,
+      minBendLength: minBendLength,
     );
     clips.add(paths.map((shape) => shape.data).join());
   }
@@ -233,7 +241,7 @@ void _processElement(
     final stroke = _withOpacity(resolvedStroke, opacity * strokeOpacity);
 
     if (fill == null && stroke == null) return;
-    final path = transform.path(data);
+    final path = transform.path(data, minBendLength: minBendLength);
     SvgShape shape(String? fill, String? stroke) => SvgShape(
       path,
       fill,
@@ -317,7 +325,13 @@ void _processElement(
   }
 
   for (final child in element.childElements) {
-    _processElement(child, shapes, childCtx, definitions);
+    _processElement(
+      child,
+      shapes,
+      childCtx,
+      definitions,
+      minBendLength: minBendLength,
+    );
   }
 }
 

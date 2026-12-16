@@ -363,20 +363,23 @@ if (data != null) {
 
 ### Ship only the icons you name
 
-Each Iconify set has a class with one constant per icon: `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Name icons through it and a release build keeps only those icons, because the compiler drops every constant nothing references. A lookup by string (`lookupLucideIconByIdentifier`, `lookupSkribbleIcon`, or the `kLucideIcons` map) has to keep every icon in the set, since any name could arrive at runtime.
+Every icon package has a class with one constant per icon: `MaterialRoughIcons`, `LucideIcons`, `BxsIcons`, `CibIcons`, and `SimpleIcons`. Name icons through it and a release build keeps only those icons, because the compiler drops every constant nothing references. A lookup by string or codepoint (`registerSkribbleIcons`, `lookupLucideIconByIdentifier`, `lookupSkribbleIcon`, or the `k*Icons` maps) has to keep every icon in the set, since any name could arrive at runtime.
 
 ```dart
 // Static example: api
 import 'package:skribble/skribble.dart';
 import 'package:skribble_icons_lucide/skribble_icons_lucide.dart';
+import 'package:skribble_icons_material/skribble_icons_material.dart';
+import 'package:skribble_icons_simple/skribble_icons_simple.dart';
 
 const home = WiredSvgIcon(data: LucideIcons.house, size: 32);
+const notes = WiredSvgIcon(data: MaterialRoughIcons.notes, size: 24);
 const brand = WiredSvgIcon(data: SimpleIcons.github);
 ```
 
-A web app that draws one Lucide icon by name builds to a 1.07 MB `main.dart.js`. The same app looking that icon up by string builds to 2.33 MB, because it carries all 2,056 Lucide icons. You no longer need a script that copies the icons an app uses into its own constants.
+A web release build that draws one Material icon via `WiredSvgIcon(data: MaterialRoughIcons.notes)` builds to a **1.26 MB** `main.dart.js` (**420 KB** gzipped), compared with **3.74 MB** (**1,186 KB** gzipped) when calling `registerSkribbleMaterialIcons()` and looking it up through `WiredIcon`. Likewise, one Lucide icon by name builds to 1.07 MB vs 2.33 MB by string lookup. You no longer need a script that copies the icons an app uses into its own constants.
 
-Members are the icon's kebab-case name in lowerCamelCase: `a-arrow-down` is `LucideIcons.aArrowDown`. A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, as in Flutter's `Icons.class_`, and an `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`, `arrow-down-01` is `arrowDown01`). `SkribbleGlyphs` already works this way. The Material catalog is still a map; named Material constants are a follow-up.
+Iconify members are the icon's kebab-case name in lowerCamelCase: `a-arrow-down` is `LucideIcons.aArrowDown`. A name that would start with a digit gets a leading `$` (`SimpleIcons.$1password`), a Dart reserved word gets a trailing `_`, as in Flutter's `Icons.class_`, and an `_` keeps two numbers apart (`arrow-down-0-1` is `arrowDown0_1`, `arrow-down-01` is `arrowDown01`). `MaterialRoughIcons` mirrors Flutter's `Icons` member names directly (`MaterialRoughIcons.notes`, `MaterialRoughIcons.trending_neutral`), including legacy aliases, and `SkribbleGlyphs` already ships named constants in the core package.
 
 ### Unified lookup API
 

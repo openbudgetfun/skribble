@@ -109,8 +109,8 @@ final _iconPattern = RegExp(
 );
 
 final _primitivePattern = RegExp(
-  r'WiredSvgPrimitive\.(\w+)\(\s+'
-  r"'([^']*)',"
+  r'WiredSvgPrimitive\.(\w+)\(\s*'
+  r"'([^']*)'"
   r'([\s\S]*?)'
   r'\),',
 );

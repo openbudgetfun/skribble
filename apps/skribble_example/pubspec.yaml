@@ -17,8 +17,8 @@ dependencies:
     path: ../../packages/skribble
   skribble_font_noto_sketch:
     path: ../../packages/skribble_font_noto_sketch
-  skribble_icons:
-    path: ../../packages/skribble_icons
+  skribble_icons_material:
+    path: ../../packages/skribble_icons_material
 
 dev_dependencies:
   flutter_test:

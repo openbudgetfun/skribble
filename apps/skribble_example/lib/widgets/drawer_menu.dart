@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-
 import 'package:skribble_example/widgets/sketch_notes_about.dart';
+import 'package:skribble_icons_material/skribble_icons_material.dart';
 
 /// The drawer menu for the Sketch Notes app.
 ///
@@ -46,7 +46,10 @@ class DrawerMenu extends HookWidget {
             ),
           ),
           WiredListTile(
-            leading: const WiredIcon(icon: Icons.notes, size: 22),
+            leading: const WiredSvgIcon(
+              data: MaterialRoughIcons.notes,
+              size: 22,
+            ),
             title: const Text('All notes'),
             // The drawer opens over the notes list, so closing it is enough.
             // Replacing the route would build a fresh list and lose the notes.

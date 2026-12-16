@@ -125,5 +125,24 @@ void main() {
         kMaterialRoughIconsByIdentifier['search'],
       );
     });
+
+    test('MaterialRoughIcons exposes tree-shakeable constants and aliases', () {
+      expect(
+        MaterialRoughIcons.search,
+        same(lookupMaterialRoughIcon(Icons.search)),
+      );
+      expect(
+        MaterialRoughIcons.notes,
+        same(lookupMaterialRoughIcon(Icons.notes)),
+      );
+      expect(
+        MaterialRoughIcons.trending_neutral,
+        same(MaterialRoughIcons.trending_flat),
+      );
+      expect(
+        MaterialRoughIcons.radio_button_on,
+        same(MaterialRoughIcons.radio_button_checked),
+      );
+    });
   });
 }

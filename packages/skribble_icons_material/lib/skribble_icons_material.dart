@@ -19,8 +19,6 @@
 /// ```
 library;
 
-import 'package:flutter/cupertino.dart' show IconData;
-import 'package:flutter/material.dart' show IconData;
 import 'package:flutter/widgets.dart' show IconData;
 import 'package:skribble/skribble.dart';
 import 'package:skribble_icons_material/src/generated/material_rough_icon_font.g.dart';
@@ -33,7 +31,7 @@ export 'package:skribble_icons_material/src/generated/material_rough_icon_font.g
         kMaterialRoughIconsFontFamily,
         lookupMaterialRoughIconsIconData;
 export 'package:skribble_icons_material/src/generated/material_rough_icons.g.dart'
-    show kMaterialRoughIcons;
+    show MaterialRoughIcons, kMaterialRoughIcons;
 
 /// Activates the Material catalog for [WiredIcon] and similar core widgets.
 ///
