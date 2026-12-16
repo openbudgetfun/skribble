@@ -28,15 +28,16 @@ Key types:
 
 - `DrawConfig` — roughness, bowing, seed, curve settings, and the pen
 - `RoughPen` — how ink is laid along a line: taper, pressure, lighter partial repeat passes, and loop closure (`uniform`, `fineliner`, `ink`, `brush`)
-- `InkStroke` — pure-Dart variable-width ink sampled from rough operations; writes outlines to an `InkOutlineSink` (`PathInkOutline`, `SvgInkOutline`)
-- `DrawableInk`, `DrawableInkSet`, `InkSvgPath` — a whole drawable's ink, prepared exactly as painted, with SVG export
+- `InkStroke` — pure-Dart variable-width ink sampled from rough operations; writes outlines (with optional Ramer–Douglas–Peucker `tolerance`) to an `InkOutlineSink` (`PathInkOutline`, `SvgInkOutline`, `CompactSvgInkOutline`)
+- `DrawableInk`, `DrawableInkSet`, `InkSvgPath` — a whole drawable's ink, prepared for painting or SVG export
+- `RoughDrawing` — cached Flutter ink snapshot (including `RoughDrawing.layers` for multi-layer painters) with sub-pixel outline simplification and fast centreline sketch fills
 - `Generator` — creates `Drawable` shapes (rectangle, circle, polygon, arc, etc.)
-- `Filler` — abstract fill pattern (HachureFiller, DotFiller, SolidFiller, etc.)
+- `Filler` — abstract fill pattern (`HachureFiller`, `DotFiller`, `SolidFiller`, etc.) with value equality on type and config
 - `FillerConfig` — gap, angle, dash settings for fillers
 - `RoughFilter` — enum mapping to filler types
 - `Drawable` — output of Generator, contains OpSets for rendering
 - `PointD` — 2D point with double precision
-- `RoughBoxDecoration` — drop-in `BoxDecoration` replacement with a level `color` fill, `inkInset`, clipping, value equality, and `lerp`
+- `RoughBoxDecoration` — drop-in `BoxDecoration` replacement with a level `color` fill, `inkInset`, clipping, value equality (including `filler`), a shared bounded drawing cache, and `lerp`
 - `RoughDrawingStyle` — stroke/fill style for decorations, with value equality and `lerp`
 - `RoughBoxShape` — shape enum (rectangle, roundedRectangle, circle, ellipse)
 - `RoughOutlinedBorder` — hand-drawn rounded-rectangle `OutlinedBorder` for `ShapeDecoration` and themed control shapes
@@ -410,12 +411,13 @@ import 'package:skribble_rough/skribble_rough.dart';
 
 The Flutter-free engine: `DrawConfig`, `Generator`, the `Filler` family, `RoughPen`, `InkStroke`, `DrawableInk`, geometry, and the op-set types. It depends only on the Dart SDK.
 
-| Export           | Purpose                                                                                             |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| `opSetToSvgPath` | One `OpSet` as an SVG `d` attribute (solid fills closed with `Z`)                                   |
-| `RoughSvg`       | A `Drawable` split into `outline`, `sketch`, and `solid` path data; `toPathElements()`, `compact()` |
-| `compactSvgPath` | Any SVG path data rewritten in its smallest equivalent form, at a chosen precision                  |
-| `RoughFillStyle` | Named fill patterns; `filler(config)` builds the matching `Filler`                                  |
+| Export                 | Purpose                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------- |
+| `opSetToSvgPath`       | One `OpSet` as an SVG `d` attribute (solid fills closed with `Z`)                                   |
+| `RoughSvg`             | A `Drawable` split into `outline`, `sketch`, and `solid` path data; `toPathElements()`, `compact()` |
+| `compactSvgPath`       | Any SVG path data rewritten in its smallest equivalent form, at a chosen precision                  |
+| `CompactSvgInkOutline` | Writes an `InkStroke` outline as Ramer–Douglas–Peucker-simplified two-decimal SVG path data         |
+| `RoughFillStyle`       | Named fill patterns; `filler(config)` builds the matching `Filler`                                  |
 
 See [Rough engine](/core/rough-engine#scalable-svg-centrelines).
 

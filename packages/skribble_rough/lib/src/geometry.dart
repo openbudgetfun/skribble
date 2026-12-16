@@ -5,11 +5,22 @@ import 'entities.dart';
 
 /// Rotates a list of [points] around [center] by [degrees].
 List<PointD> rotatePoints(List<PointD>? points, PointD center, double degrees) {
-  if (points != null && points.isNotEmpty) {
-    return points.map((p) => rotatePoint(p, center, degrees)).toList();
-  } else {
+  if (points == null || points.isEmpty) {
     return [];
   }
+  final double angle = (pi / 180) * degrees;
+  final double angleCos = cos(angle);
+  final double angleSin = sin(angle);
+  final double cx = center.x;
+  final double cy = center.y;
+
+  return [
+    for (final p in points)
+      PointD(
+        ((p.x - cx) * angleCos) - ((p.y - cy) * angleSin) + cx,
+        ((p.x - cx) * angleSin) + ((p.y - cy) * angleCos) + cy,
+      ),
+  ];
 }
 
 /// Rotates a single [point] around [center] by [degrees].
@@ -29,14 +40,38 @@ PointD rotatePoint(PointD point, PointD center, double degrees) {
 }
 
 /// Rotates a list of [lines] around [center] by [degrees].
-List<Line> rotateLines(List<Line> lines, PointD center, double degrees) => lines
-    .map(
-      (line) => Line(
-        rotatePoint(line.source, center, degrees),
-        rotatePoint(line.target, center, degrees),
+List<Line> rotateLines(List<Line> lines, PointD center, double degrees) {
+  if (lines.isEmpty) {
+    return [];
+  }
+  final double angle = (pi / 180) * degrees;
+  final double angleCos = cos(angle);
+  final double angleSin = sin(angle);
+  final double cx = center.x;
+  final double cy = center.y;
+
+  return [
+    for (final line in lines)
+      Line(
+        PointD(
+          ((line.source.x - cx) * angleCos) -
+              ((line.source.y - cy) * angleSin) +
+              cx,
+          ((line.source.x - cx) * angleSin) +
+              ((line.source.y - cy) * angleCos) +
+              cy,
+        ),
+        PointD(
+          ((line.target.x - cx) * angleCos) -
+              ((line.target.y - cy) * angleSin) +
+              cx,
+          ((line.target.x - cx) * angleSin) +
+              ((line.target.y - cy) * angleCos) +
+              cy,
+        ),
       ),
-    )
-    .toList();
+  ];
+}
 
 /// The orientation of three ordered points — used for intersection tests.
 enum PointsOrientation {

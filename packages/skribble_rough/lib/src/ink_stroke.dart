@@ -24,17 +24,25 @@ abstract interface class InkOutlineSink {
   void close();
 }
 
+/// Formats [value] with at most [decimals] decimals and no trailing zeros.
+String _formatFixed(double value, int decimals) {
+  final fixed = value.toStringAsFixed(decimals);
+  final dot = fixed.indexOf('.');
+  if (dot == -1) return fixed == '-0' ? '0' : fixed;
+  var end = fixed.length;
+  while (end > dot + 1 && fixed.codeUnitAt(end - 1) == 0x30) {
+    end--;
+  }
+  if (end == dot + 1) end = dot;
+  final trimmed = end == fixed.length ? fixed : fixed.substring(0, end);
+  return trimmed == '-0' ? '0' : trimmed;
+}
+
 /// Writes an [InkStroke] outline as SVG path data.
 final class SvgInkOutline implements InkOutlineSink {
   final StringBuffer _data = StringBuffer();
 
-  static String _number(double value) {
-    final fixed = value.toStringAsFixed(3);
-    final trimmed = fixed.contains('.')
-        ? fixed.replaceFirst(RegExp(r'\.?0+$'), '')
-        : fixed;
-    return trimmed == '-0' ? '0' : trimmed;
-  }
+  static String _number(double value) => _formatFixed(value, 3);
 
   @override
   void moveTo(double x, double y) =>
@@ -55,6 +63,170 @@ final class SvgInkOutline implements InkOutlineSink {
   /// The accumulated path data.
   @override
   String toString() => _data.toString();
+}
+
+/// Writes an [InkStroke] outline as compact SVG path data, for drawings
+/// that ship to a browser or over the wire.
+///
+/// The pen samples a stroke every pen width or so, which keeps the taper
+/// smooth but writes far more points than a screen can show. This sink drops
+/// samples that lie within [tolerance] of the line through their neighbours
+/// (Ramer–Douglas–Peucker), draws through the rest with the same midpoint
+/// quadratic curves, and writes [fractionDigits] decimals with no spare space
+/// before a minus sign. [SvgInkOutline] keeps every sample for exact parity.
+final class CompactSvgInkOutline implements InkOutlineSink {
+  /// Creates a compact sink keeping the outline within [tolerance] of the
+  /// pen's samples. A non-positive or non-finite [tolerance] keeps every
+  /// sample.
+  CompactSvgInkOutline({double tolerance = 0.25, this.fractionDigits = 2})
+    : tolerance = tolerance.isFinite && tolerance > 0 ? tolerance : 0;
+
+  /// Maximum perpendicular deviation kept when simplifying smoothed sides.
+  final double tolerance;
+
+  /// Decimal places written for each coordinate.
+  final int fractionDigits;
+
+  final List<_OutlineCommand> _commands = [];
+
+  @override
+  void moveTo(double x, double y) =>
+      _commands.add(_OutlineCommand(_CommandKind.move, x, y));
+
+  @override
+  void lineTo(double x, double y) =>
+      _commands.add(_OutlineCommand(_CommandKind.line, x, y));
+
+  @override
+  void quadraticTo(double cx, double cy, double x, double y) =>
+      _commands.add(_OutlineCommand(_CommandKind.quadratic, cx, cy, x, y));
+
+  @override
+  void close() => _commands.add(const _OutlineCommand(_CommandKind.close));
+
+  void _writeCommand(
+    StringBuffer out,
+    String command,
+    double a, [
+    double? b,
+    double? c,
+    double? d,
+  ]) {
+    out
+      ..write(command)
+      ..write(_formatFixed(a, fractionDigits));
+    if (b != null) {
+      final text = _formatFixed(b, fractionDigits);
+      if (!text.startsWith('-')) out.write(' ');
+      out.write(text);
+    }
+    if (c != null) {
+      final text = _formatFixed(c, fractionDigits);
+      if (!text.startsWith('-')) out.write(' ');
+      out.write(text);
+    }
+    if (d != null) {
+      final text = _formatFixed(d, fractionDigits);
+      if (!text.startsWith('-')) out.write(' ');
+      out.write(text);
+    }
+  }
+
+  /// The compacted SVG path data.
+  @override
+  String toString() {
+    final out = StringBuffer();
+    final commands = _commands;
+    var index = 0;
+    while (index < commands.length) {
+      final current = commands[index];
+      // A smoothed side is a line to its first sample, a curve through each
+      // interior sample with the following midpoint as its end, and a line to
+      // its last sample. Its samples are the line ends and the controls.
+      if (current.kind == _CommandKind.line && tolerance > 0) {
+        var end = index + 1;
+        while (end < commands.length &&
+            commands[end].kind == _CommandKind.quadratic) {
+          end++;
+        }
+        if (end > index + 1 &&
+            end < commands.length &&
+            commands[end].kind == _CommandKind.line) {
+          final count = end - index + 1;
+          final xs = Float64List(count);
+          final ys = Float64List(count);
+          xs[0] = current.x1;
+          ys[0] = current.y1;
+          for (var k = 1; k < count - 1; k++) {
+            final q = commands[index + k];
+            xs[k] = q.x1;
+            ys[k] = q.y1;
+          }
+          final last = commands[end];
+          xs[count - 1] = last.x1;
+          ys[count - 1] = last.y1;
+
+          final kept = _simplifyIndices(xs, ys, count, tolerance);
+          final firstIdx = kept[0];
+          _writeCommand(out, 'L', xs[firstIdx], ys[firstIdx]);
+          for (var i = 1; i < kept.length - 1; i++) {
+            final here = kept[i];
+            final next = kept[i + 1];
+            _writeCommand(
+              out,
+              'Q',
+              xs[here],
+              ys[here],
+              (xs[here] + xs[next]) / 2,
+              (ys[here] + ys[next]) / 2,
+            );
+          }
+          final lastIdx = kept[kept.length - 1];
+          _writeCommand(out, 'L', xs[lastIdx], ys[lastIdx]);
+          index = end + 1;
+          continue;
+        }
+      }
+
+      switch (current.kind) {
+        case _CommandKind.move:
+          _writeCommand(out, 'M', current.x1, current.y1);
+        case _CommandKind.line:
+          _writeCommand(out, 'L', current.x1, current.y1);
+        case _CommandKind.quadratic:
+          _writeCommand(
+            out,
+            'Q',
+            current.x1,
+            current.y1,
+            current.x2,
+            current.y2,
+          );
+        case _CommandKind.close:
+          out.write('Z');
+      }
+      index++;
+    }
+    return out.toString();
+  }
+}
+
+enum _CommandKind { move, line, quadratic, close }
+
+final class _OutlineCommand {
+  const _OutlineCommand(
+    this.kind, [
+    this.x1 = 0,
+    this.y1 = 0,
+    this.x2 = 0,
+    this.y2 = 0,
+  ]);
+
+  final _CommandKind kind;
+  final double x1;
+  final double y1;
+  final double x2;
+  final double y2;
 }
 
 /// One pen stroke along rough centreline geometry, sampled once.
@@ -118,11 +290,23 @@ final class InkStroke {
   ///
   /// Omit [distance] for the whole stroke. A cut end is round and keeps the
   /// width it had at that point, like a pen that is still on the paper.
-  void writeOutline(InkOutlineSink sink, {double distance = double.infinity}) {
+  ///
+  /// Pass a positive [tolerance] (in logical pixels) to simplify each smoothed
+  /// side with Ramer–Douglas–Peucker before emitting curves, dropping collinear
+  /// samples within [tolerance] of the chord between kept neighbours. Zero
+  /// (the default) emits every sample for exact parity across engines.
+  void writeOutline(
+    InkOutlineSink sink, {
+    double distance = double.infinity,
+    double tolerance = 0,
+  }) {
+    final effectiveTolerance = tolerance.isFinite && tolerance > 0
+        ? tolerance
+        : 0.0;
     var remaining = distance;
     for (final contour in _contours) {
       if (remaining <= 0) break;
-      contour.write(sink, remaining);
+      contour.write(sink, remaining, tolerance: effectiveTolerance);
       remaining -= contour.length;
     }
   }
@@ -434,7 +618,7 @@ final class _InkContour {
   }
 
   /// Writes the outline of this contour, cut at [distance] when shorter.
-  void write(InkOutlineSink sink, double distance) {
+  void write(InkOutlineSink sink, double distance, {double tolerance = 0}) {
     var last = xs.length - 1;
     var cut = 1.0;
     if (distance < length) {
@@ -487,7 +671,7 @@ final class _InkContour {
     }
 
     sink.moveTo(leftX.first, leftY.first);
-    _smooth(sink, leftX, leftY, reversed: false);
+    _smooth(sink, leftX, leftY, reversed: false, tolerance: tolerance);
     _cap(
       sink,
       value(xs, last),
@@ -497,7 +681,7 @@ final class _InkContour {
       value(radii, last),
       forward: true,
     );
-    _smooth(sink, rightX, rightY, reversed: true);
+    _smooth(sink, rightX, rightY, reversed: true, tolerance: tolerance);
     _cap(sink, xs[0], ys[0], nxs[0], nys[0], radii[0], forward: false);
     sink.close();
   }
@@ -509,7 +693,26 @@ final class _InkContour {
     List<double> xs,
     List<double> ys, {
     required bool reversed,
+    double tolerance = 0,
   }) {
+    if (tolerance > 0 && xs.length >= 3) {
+      final kept = _simplifyIndices(xs, ys, xs.length, tolerance);
+      final m = kept.length;
+      int at(int i) => kept[reversed ? m - 1 - i : i];
+      sink.lineTo(xs[at(0)], ys[at(0)]);
+      for (var i = 1; i < m - 1; i++) {
+        final here = at(i);
+        final next = at(i + 1);
+        sink.quadraticTo(
+          xs[here],
+          ys[here],
+          (xs[here] + xs[next]) / 2,
+          (ys[here] + ys[next]) / 2,
+        );
+      }
+      sink.lineTo(xs[at(m - 1)], ys[at(m - 1)]);
+      return;
+    }
     final n = xs.length;
     int at(int i) => reversed ? n - 1 - i : i;
     sink.lineTo(xs[at(0)], ys[at(0)]);
@@ -526,6 +729,14 @@ final class _InkContour {
     sink.lineTo(xs[at(n - 1)], ys[at(n - 1)]);
   }
 
+  static const int _capSteps = 6;
+  static final Float64List _capCos = Float64List.fromList([
+    for (var i = 1; i <= _capSteps; i++) math.cos(math.pi * i / _capSteps),
+  ]);
+  static final Float64List _capSin = Float64List.fromList([
+    for (var i = 1; i <= _capSteps; i++) math.sin(math.pi * i / _capSteps),
+  ]);
+
   /// A half circle from one side of the stroke to the other, bulging along
   /// the direction of travel at the end and against it at the start.
   static void _cap(
@@ -541,17 +752,87 @@ final class _InkContour {
     final fy = forward ? ny : -ny;
     final ax = forward ? ny : -ny;
     final ay = forward ? -nx : nx;
-    const steps = 6;
-    for (var i = 1; i <= steps; i++) {
-      final angle = math.pi * i / steps;
-      final c = math.cos(angle);
-      final s = math.sin(angle);
+    for (var i = 0; i < _capSteps; i++) {
+      final c = _capCos[i];
+      final s = _capSin[i];
       sink.lineTo(
         x + (fx * c + ax * s) * radius,
         y + (fy * c + ay * s) * radius,
       );
     }
   }
+}
+
+/// Indices into [xs]/[ys] kept by Ramer–Douglas–Peucker simplification so
+/// every dropped sample stays within [tolerance] of the chord between its
+/// kept neighbours. The first and last indices are always kept.
+List<int> _simplifyIndices(
+  List<double> xs,
+  List<double> ys,
+  int count,
+  double tolerance,
+) {
+  if (count < 3 || tolerance <= 0 || !tolerance.isFinite) {
+    return [for (var i = 0; i < count; i++) i];
+  }
+  final keep = Uint8List(count);
+  keep[0] = 1;
+  keep[count - 1] = 1;
+  final tolSq = tolerance * tolerance;
+  final stack = <int>[0, count - 1];
+  while (stack.isNotEmpty) {
+    final last = stack.removeLast();
+    final first = stack.removeLast();
+    final ax = xs[first];
+    final ay = ys[first];
+    final dx = xs[last] - ax;
+    final dy = ys[last] - ay;
+    final lenSq = dx * dx + dy * dy;
+    var maxMetric = 0.0;
+    var farthest = first;
+    if (lenSq == 0) {
+      for (var i = first + 1; i < last; i++) {
+        final px = xs[i] - ax;
+        final py = ys[i] - ay;
+        final distSq = px * px + py * py;
+        if (distSq > maxMetric) {
+          maxMetric = distSq;
+          farthest = i;
+        }
+      }
+      if (maxMetric > tolSq) {
+        keep[farthest] = 1;
+        stack
+          ..add(first)
+          ..add(farthest)
+          ..add(farthest)
+          ..add(last);
+      }
+    } else {
+      final threshold = tolSq * lenSq;
+      for (var i = first + 1; i < last; i++) {
+        final cross = (xs[i] - ax) * dy - (ys[i] - ay) * dx;
+        final crossSq = cross * cross;
+        if (crossSq > maxMetric) {
+          maxMetric = crossSq;
+          farthest = i;
+        }
+      }
+      if (maxMetric > threshold) {
+        keep[farthest] = 1;
+        stack
+          ..add(first)
+          ..add(farthest)
+          ..add(farthest)
+          ..add(last);
+      }
+    }
+  }
+  final result = <int>[];
+  for (var i = 0; i < count; i++) {
+    if (keep[i] != 0) result.add(i);
+  }
+  return result;
 }
 
 /// The ink a [Drawable] lays down, prepared once.

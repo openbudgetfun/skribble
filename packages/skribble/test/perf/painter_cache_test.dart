@@ -221,4 +221,163 @@ void main() {
       );
     });
   });
+
+  group('RoughBoxDecoration caching', () {
+    testWidgets(
+      'rebuilding buttons and controls with inline fillers generates no new rough shapes',
+      (tester) async {
+        Widget controls() => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            WiredFilledButton(
+              seed: 5101,
+              onPressed: () {},
+              child: const Text('Save'),
+            ),
+            WiredElevatedButton(
+              seed: 5102,
+              onPressed: () {},
+              child: const Text('Elevated'),
+            ),
+            WiredFloatingActionButton(
+              icon: Icons.add,
+              onPressed: () {},
+            ),
+            WiredSegmentedButton<int>(
+              segments: const [
+                WiredButtonSegment(value: 0, label: Text('One')),
+                WiredButtonSegment(value: 1, label: Text('Two')),
+              ],
+              selected: const {0},
+              onSelectionChanged: (_) {},
+            ),
+            const WiredSnackBarContent(child: Text('Saved')),
+          ],
+        );
+
+        await pumpWired(tester, controls());
+        await tester.pumpAndSettle();
+
+        RoughGenerationCounter.reset();
+        await pumpWired(tester, controls());
+        await pumpWired(tester, controls());
+        expect(
+          RoughGenerationCounter.generations,
+          0,
+          reason:
+              'inline SolidFiller/HachureFiller allocations must compare equal '
+              'and reuse prepared decoration drawings across rebuilds',
+        );
+      },
+    );
+
+    testWidgets(
+      'repeated equal decorations share one prepared drawing through the cache',
+      (tester) async {
+        RoughGenerationCounter.reset();
+        await pumpWired(
+          tester,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < 6; i++)
+                SizedBox(
+                  width: 147,
+                  height: 43,
+                  child: WiredFilledButton(
+                    seed: 5201,
+                    onPressed: () {},
+                    child: const Text('Go'),
+                  ),
+                ),
+            ],
+          ),
+        );
+        expect(
+          RoughGenerationCounter.generations,
+          1,
+          reason: 'six identical buttons must share one cached RoughDrawing',
+        );
+      },
+    );
+  });
+
+  group('WiredBoil caching', () {
+    testWidgets('cycling through boil drawings prepares each drawing once', (
+      tester,
+    ) async {
+      RoughGenerationCounter.reset();
+      await pumpWired(
+        tester,
+        const Center(
+          child: WiredBoil(
+            framesPerSecond: 10,
+            drawings: 3,
+            child: SizedBox(
+              width: 180,
+              height: 80,
+              child: WiredCanvas(
+                seed: 5301,
+                painter: WiredRectangleBase(),
+                fillerType: RoughFilter.noFiller,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      // Cycle across 15 boil ticks (5 full loops of the 3 drawings).
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      expect(
+        RoughGenerationCounter.generations,
+        3,
+        reason:
+            'a 3-drawing WiredBoil must prepare 3 drawings total and recycle '
+            'them instead of regenerating every frame',
+      );
+    });
+  });
+
+  group('WiredGlass and search magnifier caching', () {
+    testWidgets(
+      'rebuilding WiredGlass and WiredCupertinoSearchTextField reuses prepared drawings',
+      (tester) async {
+        Widget tree() => const Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 240,
+              height: 60,
+              child: WiredGlass(
+                variant: WiredGlassVariant.tinted,
+                tint: Color(0x337FD4FF),
+                child: Text('Glass'),
+              ),
+            ),
+            SizedBox(
+              width: 240,
+              child: WiredCupertinoSearchTextField(),
+            ),
+          ],
+        );
+
+        await pumpWired(tester, tree());
+        await tester.pumpAndSettle();
+
+        RoughGenerationCounter.reset();
+        await pumpWired(tester, tree());
+        await pumpWired(tester, tree());
+        expect(
+          RoughGenerationCounter.generations,
+          0,
+          reason:
+              'WiredGlassInkBase and _RoughMagnifierPainter implement prepare() '
+              'and must not regenerate on rebuild or repaint',
+        );
+      },
+    );
+  });
 }

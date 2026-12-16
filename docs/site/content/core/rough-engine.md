@@ -188,7 +188,7 @@ Widths are fractions of the stroke width, and lengths are measured in pen widths
 
 ### Ink outside Flutter
 
-The pen is pure Dart. `InkStroke` samples rough operations into variable-width outlines and writes them to any `InkOutlineSink`: `PathInkOutline` builds a Flutter `Path`, and `SvgInkOutline` writes SVG path data. `DrawableInk` prepares a whole `Drawable` exactly as `RoughDrawing` paints it, so design exports receive the same ink as the app:
+The pen is pure Dart. `InkStroke` samples rough operations into variable-width outlines and writes them to any `InkOutlineSink`: `PathInkOutline` builds a Flutter `Path`, `SvgInkOutline` writes exact three-decimal SVG path data for cross-engine parity, and `CompactSvgInkOutline` simplifies collinear outline samples (Ramer–Douglas–Peucker, default tolerance `0.25`) into compact two-decimal SVG path data that is typically over ten times smaller. `InkStroke.writeOutline` also accepts an optional `tolerance` parameter so sinks like `PathInkOutline` can simplify directly while writing. `DrawableInk` prepares a whole `Drawable` for export:
 
 ```dart
 // Static example: api
@@ -567,7 +567,7 @@ It paints the drawable once through a `RoughDrawing`, with the drawable's pen:
 
 - **`OpSetType.path`** -- inks the outline at `pathPaint.strokeWidth`
 - **`OpSetType.fillPath`** -- closes the path and fills it using `fillPaint` with `PaintingStyle.fill`
-- **`OpSetType.fillSketch`** -- inks the sketchy fill pattern at `fillPaint.strokeWidth`
+- **`OpSetType.fillSketch`** -- strokes the sketchy fill pattern's rough centrelines at `fillPaint.strokeWidth` by default (pass `inkSketch: true` to `RoughDrawing` to lay down variable-width pen outlines for each hatch stroke instead)
 
 A paint whose style is `PaintingStyle.fill` keeps its plain centreline instead of being inked. When the same shape paints more than once, keep a `RoughDrawing`: it samples the pen strokes a single time.
 
@@ -696,7 +696,7 @@ Container(
 
 - **`inkInset`** is the distance from the box edge to the centre of the outline: pen width times the pen's reach, plus the jitter band and one pixel for anti-aliasing. The outline, the level fill, and the clip all use it, so content laid out against it lines up with the ink.
 - **`getClipPath`** returns the decoration's shape inset by `inkInset`, so `Container(clipBehavior: ...)` and `ClipPath.shape`-style clipping work with rough decorations.
-- **Equality.** Decorations with the same values are equal. A parent that rebuilds with an equal decoration keeps the prepared drawing instead of generating the outline again. `drawConfig`, `filler`, `progress`, and `pressure` compare by identity, so pass shared instances (for example the theme's `drawConfig`) rather than building new ones in `build`.
+- **Equality.** Decorations with the same values are equal. A parent that rebuilds with an equal decoration keeps the prepared drawing instead of generating the outline again. `filler` compares by value, while `drawConfig`, `progress`, and `pressure` compare by identity, so pass shared instances (for example the theme's `drawConfig`) rather than building new ones in `build`. Prepared drawings without gradients are also shared through a bounded cache across equal decorations.
 - **Interpolation.** Two decorations of the same `shape` interpolate their `color`, pen styles, and `borderRadius`, so `AnimatedContainer` can move between hand-drawn states. The seed, draw config, filler, and animations switch at the midpoint, so the outline re-rolls its wobble at most once. Different shapes cross over at the midpoint.
 
 ### RoughOutlinedBorder

@@ -168,10 +168,22 @@ String _format(int units, int digits) {
   final magnitude = units.abs();
   final scale = _pow10(digits);
   final whole = magnitude ~/ scale;
-  var fraction = digits == 0
-      ? ''
-      : (magnitude % scale).toString().padLeft(digits, '0');
-  fraction = fraction.replaceFirst(RegExp(r'0+$'), '');
+  String fraction;
+  if (digits == 0) {
+    fraction = '';
+  } else {
+    final rem = magnitude % scale;
+    if (rem == 0) {
+      fraction = '';
+    } else {
+      final padded = rem.toString().padLeft(digits, '0');
+      var end = padded.length;
+      while (end > 0 && padded.codeUnitAt(end - 1) == 0x30) {
+        end--;
+      }
+      fraction = end == padded.length ? padded : padded.substring(0, end);
+    }
+  }
   final text = fraction.isEmpty
       ? '$whole'
       : (whole == 0 ? '.$fraction' : '$whole.$fraction');

@@ -27,13 +27,15 @@ String opSetToSvgPath(OpSet set) {
       OpType.lineTo => 'L',
       OpType.curveTo => 'C',
     });
-    data.write(
-      op.data
-          .map((point) => '${_number(point.x)} ${_number(point.y)}')
-          .join(
-            ' ',
-          ),
-    );
+    final points = op.data;
+    for (var i = 0; i < points.length; i++) {
+      if (i > 0) data.write(' ');
+      final point = points[i];
+      data
+        ..write(_number(point.x))
+        ..write(' ')
+        ..write(_number(point.y));
+    }
   }
 
   if (set.type == OpSetType.fillPath) {
@@ -201,10 +203,14 @@ final class RoughSvg {
 /// Formats [value] with at most two decimals and no trailing zeros.
 String _number(double value) {
   final fixed = value.toStringAsFixed(2);
-  final trimmed = fixed.contains('.')
-      ? fixed.replaceFirst(RegExp(r'\.?0+$'), '')
-      : fixed;
-
+  final dot = fixed.indexOf('.');
+  if (dot == -1) return fixed == '-0' ? '0' : fixed;
+  var end = fixed.length;
+  while (end > dot + 1 && fixed.codeUnitAt(end - 1) == 0x30) {
+    end--;
+  }
+  if (end == dot + 1) end = dot;
+  final trimmed = end == fixed.length ? fixed : fixed.substring(0, end);
   return trimmed == '-0' ? '0' : trimmed;
 }
 

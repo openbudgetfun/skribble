@@ -35,3 +35,5 @@ flutter test
 
 - `test/benchmark_app_test.dart` opens every page and checks that it draws both kinds of icon.
 - `test/icon_paint_benchmark_test.dart` repaints the icons in the test environment and prints the average frame time against a 16 ms budget. Use it to compare two versions of the rough engine on the same machine. The numbers are not device frame times.
+- `test/rough_pipeline_benchmark_test.dart` measures steady-state rebuilds, repaints, and `WiredBoil` frame cycling, asserting zero rough geometry regenerations once warmed up.
+- `dart run packages/skribble_rough/benchmark/rough_engine_benchmark.dart` benchmarks pure-Dart outline simplification, hatched fills, and compact SVG export.
