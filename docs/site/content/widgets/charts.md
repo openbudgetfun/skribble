@@ -203,9 +203,11 @@ Warm-up values are absent, not zero. Calculations use double precision and do no
 
 ## Performance and update batching
 
-A single-timestamp correction finds its candle by binary search, then creates a new immutable snapshot. Batch merges and indicator calculations are linear in active history. A scene shares one exact-close conversion across its indicators, and it reuses indicator results while only the viewport or crosshair changes.
+`WiredChartController` stores candles in a persistent chunked snapshot so trailing live-tick corrections reuse the finalized prefix in O(1) time without copying history, and new bar appends copy only a single bounded chunk. Historical prepends and middle corrections rebuild the snapshot as before while preserving timestamps and selection.
 
-Treat 20,000 active candles as the measured operating envelope for the common SMA, EMA, RSI, and MACD combination. It is guidance rather than a controller limit; no candles are silently removed. Page or aggregate older data explicitly, batch rapid transport events into one `mergeCandles` call per UI update, and profile larger histories with the package benchmark. Every accepted data revision recalculates the complete configured indicator history.
+All five indicators (`WiredSma`, `WiredEma`, `WiredRsi`, `WiredMacd`, and `WiredBollingerBands`) cache their finalized prefix state weakly per immutable snapshot prefix and advance by one bar on trailing corrections and bar appends, keeping live ticks O(1) instead of rescanning full history. Extreme-magnitude series that require scaling fall back cleanly to full recalculation. `ChartPainter` maps overlay indicator values directly with `WiredChartPriceTransform.yForDouble`, caches laid-out axis and pane labels, and batches wicks, bodies, outlines, volume bars, histograms, and closed-form hand-drawn hatching into a small bounded set of `Path` draw calls per frame.
+
+Treat 20,000 active candles as the measured operating envelope for the common SMA, EMA, RSI, and MACD combination. It is guidance rather than a controller limit; no candles are silently removed. Page or aggregate older data explicitly, batch rapid transport events into one `mergeCandles` call per UI update, and profile live updates or frame recording with the package benchmarks (`benchmark/chart_live_update_benchmark.dart` and `benchmark/chart_paint_benchmark.dart`).
 
 ## Precision and dense chart views
 

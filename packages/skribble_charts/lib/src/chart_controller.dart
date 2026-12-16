@@ -1,9 +1,9 @@
-import 'dart:collection';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
 import 'package:skribble_charts/src/chart_data.dart';
+import 'package:skribble_charts/src/chart_snapshot.dart';
 
 /// Owns timestamp-keyed data, navigation, and selection for one instrument.
 ///
@@ -28,7 +28,7 @@ class WiredChartController extends ChangeNotifier {
     }
 
     _visibleCount = visibleCount;
-    _candles = UnmodifiableListView(_normalize(candles));
+    _candles = ChartCandleSnapshot.fromList(_normalize(candles));
     _percentageReference = percentageReference;
     _initializePercentageReference();
     _firstVisible = _maximumFirst;
@@ -36,7 +36,7 @@ class WiredChartController extends ChangeNotifier {
 
   /// Instrument whose timestamps and prices this controller represents.
   final WiredChartInstrument instrument;
-  List<WiredChartCandle> _candles = const [];
+  ChartCandleSnapshot _candles = ChartCandleSnapshot.empty();
   double _firstVisible = 0;
   double _visibleCount = 60;
   int? _selectedIndex;
@@ -161,9 +161,29 @@ class WiredChartController extends ChangeNotifier {
   /// supplied value. Replayed identical data does not notify or change revision.
   void mergeCandles(Iterable<WiredChartCandle> updates) {
     _checkAlive();
-    final incoming = _normalize(updates);
+    final iterator = updates.iterator;
+    if (!iterator.moveNext()) return;
+    final first = iterator.current;
+    if (!iterator.moveNext()) {
+      _mergeOne(first);
+      return;
+    }
 
-    if (incoming.isEmpty) return;
+    final byTime = <DateTime, WiredChartCandle>{first.time: first};
+    void accept(WiredChartCandle candle) {
+      final existing = byTime[candle.time];
+      if (existing == null || candle.revision >= existing.revision) {
+        byTime[candle.time] = candle;
+      }
+    }
+
+    accept(iterator.current);
+    while (iterator.moveNext()) {
+      accept(iterator.current);
+    }
+
+    final incoming = byTime.values.toList()
+      ..sort((a, b) => a.time.compareTo(b.time));
 
     if (incoming.length == 1) {
       _mergeOne(incoming.single);
@@ -200,6 +220,25 @@ class WiredChartController extends ChangeNotifier {
   }
 
   void _mergeOne(WiredChartCandle update) {
+    if (_candles.isEmpty) {
+      _applyTailAppend(update);
+      return;
+    }
+
+    final last = _candles.tail!;
+    final lastComparison = update.time.compareTo(last.time);
+    if (lastComparison == 0) {
+      if (update.revision < last.revision || update == last) {
+        return;
+      }
+      _applyTailReplace(update);
+      return;
+    }
+    if (lastComparison > 0) {
+      _applyTailAppend(update);
+      return;
+    }
+
     final index = _lowerBound(_candles, update.time);
 
     if (index < _candles.length && _candles[index].time == update.time) {
@@ -217,6 +256,24 @@ class WiredChartController extends ChangeNotifier {
 
     final changed = _candles.toList()..insert(index, update);
     _applyCandles(changed, knownChanged: true);
+  }
+
+  void _applyTailReplace(WiredChartCandle update) {
+    _candles = _candles.withReplacedTail(update);
+    _initializePercentageReference();
+    _dataRevision++;
+    notifyListeners();
+  }
+
+  void _applyTailAppend(WiredChartCandle update) {
+    final following = isFollowingLatest;
+    _candles = _candles.withAppended(update);
+    _initializePercentageReference();
+    _dataRevision++;
+    if (following) {
+      _firstVisible = _maximumFirst;
+    }
+    notifyListeners();
   }
 
   /// Replaces the full snapshot; selected and visible timestamps are retained
@@ -240,7 +297,7 @@ class WiredChartController extends ChangeNotifier {
         ? _candles[anchorIndex].time
         : null;
     final fraction = _firstVisible - anchorIndex;
-    _candles = UnmodifiableListView(values);
+    _candles = ChartCandleSnapshot.fromList(values);
     _initializePercentageReference();
     _dataRevision++;
     if (following) {

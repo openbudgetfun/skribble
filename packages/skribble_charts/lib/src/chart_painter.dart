@@ -2,8 +2,6 @@ import 'dart:collection';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:skribble/skribble.dart'
-    show FillerConfig, HachureFiller, PointD;
 import 'package:skribble_charts/src/chart_annotations.dart';
 import 'package:skribble_charts/src/chart_data.dart';
 import 'package:skribble_charts/src/chart_geometry.dart';
@@ -86,7 +84,8 @@ final class ChartScene {
     );
     final start = math.max(0, firstVisible.floor());
     final end = math.min(candles.length, (firstVisible + visibleCount).ceil());
-    var buckets = _visibleBuckets(candles, start, end, plotWidth);
+    var span = _bucketSpan(start, end, plotWidth);
+    var buckets = _visibleBuckets(candles, start, end, span);
     final cache = _indicatorCache[candles] ??=
         <WiredChartIndicator, WiredIndicatorResult>{};
     final results = <WiredChartIndicator, WiredIndicatorResult>{};
@@ -117,20 +116,52 @@ final class ChartScene {
       if (bucket.high > maxPrice) maxPrice = bucket.high;
     }
 
+    double? overlayMin;
+    double? overlayMax;
     for (final indicator in overlays) {
       for (final line in results[indicator]!.lines) {
-        for (final index in _valueIndices(line.values, buckets)) {
-          final value = line.values[index];
+        final values = line.values;
+        if (span == 1) {
+          final stop = math.min(end, values.length);
+          for (var index = start; index < stop; index++) {
+            final value = values[index];
+            if (value == null || !value.isFinite) continue;
+            if (scale == WiredChartPriceScale.logarithmic && value <= 0) {
+              continue;
+            }
+            if (overlayMin == null || value < overlayMin) overlayMin = value;
+            if (overlayMax == null || value > overlayMax) overlayMax = value;
+          }
+        } else {
+          for (final index in _valueIndices(values, buckets)) {
+            final value = values[index];
 
-          if (value == null || !value.isFinite) continue;
+            if (value == null || !value.isFinite) continue;
 
-          if (scale == WiredChartPriceScale.logarithmic && value <= 0) continue;
-          final price = WiredChartDecimal.parse(value.toString());
-
-          if (price < minPrice) minPrice = price;
-
-          if (price > maxPrice) maxPrice = price;
+            if (scale == WiredChartPriceScale.logarithmic && value <= 0) {
+              continue;
+            }
+            if (overlayMin == null || value < overlayMin) overlayMin = value;
+            if (overlayMax == null || value > overlayMax) overlayMax = value;
+          }
         }
+      }
+    }
+
+    if (overlayMin != null) {
+      final minDouble = minPrice.toDouble();
+      if (!minDouble.isFinite ||
+          overlayMin <= minDouble + minDouble.abs() * 1e-12) {
+        final price = WiredChartDecimal.parse(overlayMin.toString());
+        if (price < minPrice) minPrice = price;
+      }
+    }
+    if (overlayMax != null) {
+      final maxDouble = maxPrice.toDouble();
+      if (!maxDouble.isFinite ||
+          overlayMax >= maxDouble - maxDouble.abs() * 1e-12) {
+        final price = WiredChartDecimal.parse(overlayMax.toString());
+        if (price > maxPrice) maxPrice = price;
       }
     }
 
@@ -173,7 +204,11 @@ final class ChartScene {
 
       if (measuredWidth != plotWidth) {
         plotWidth = measuredWidth;
-        buckets = _visibleBuckets(candles, start, end, plotWidth);
+        final nextSpan = _bucketSpan(start, end, plotWidth);
+        if (nextSpan != span) {
+          span = nextSpan;
+          buckets = _visibleBuckets(candles, start, end, span);
+        }
         viewport = WiredChartViewport(
           firstVisible: firstVisible,
           visibleCount: visibleCount,
@@ -418,6 +453,10 @@ final class ChartScene {
   /// Converts an exact source price to its chart-relative position.
   double yForPrice(WiredChartDecimal price) => transform.yForPrice(price);
 
+  /// Converts a finite floating-point price (such as an overlay indicator
+  /// value) to its chart-relative vertical position without decimal parsing.
+  double yForDouble(double value) => transform.yForDouble(value);
+
   /// Finds the candle slot under [x], or null outside the available plot data.
   int? indexForX(double x) {
     if (x < priceRect.left || x > priceRect.right) return null;
@@ -461,10 +500,9 @@ final class ChartPainter extends CustomPainter {
     if (scene.candles.isNotEmpty) {
       switch (scene.series) {
         case WiredPriceSeries.candlesticks:
+          _candles(canvas);
         case WiredPriceSeries.bars:
-          for (final bucket in scene._buckets) {
-            _candle(canvas, bucket);
-          }
+          _bars(canvas);
         case WiredPriceSeries.line:
         case WiredPriceSeries.area:
           _priceLine(canvas);
@@ -485,7 +523,7 @@ final class ChartPainter extends CustomPainter {
                   value <= 0) {
                 return null;
               }
-              return scene.yForPrice(WiredChartDecimal.parse(value.toString()));
+              return scene.yForDouble(value);
             },
           );
         }
@@ -518,17 +556,17 @@ final class ChartPainter extends CustomPainter {
   void _grid(Canvas canvas) {
     final paint = Paint()
       ..color = scene.style.grid
-      ..strokeWidth = 0.6;
+      ..strokeWidth = 0.6
+      ..style = PaintingStyle.stroke;
+    final path = Path();
 
     for (var step = 0; step <= 4; step++) {
       final y =
           scene.transform.top +
           (scene.transform.bottom - scene.transform.top) * step / 4;
-      canvas.drawLine(
-        Offset(scene.priceRect.left, y),
-        Offset(scene.priceRect.right, y),
-        paint,
-      );
+      path
+        ..moveTo(scene.priceRect.left, y)
+        ..lineTo(scene.priceRect.right, y);
     }
 
     final bottom = scene.plotBottom;
@@ -536,142 +574,216 @@ final class ChartPainter extends CustomPainter {
 
     for (var step = 0; step <= count; step++) {
       final x = scene.priceRect.left + scene.priceRect.width * step / count;
-      canvas.drawLine(Offset(x, scene.priceRect.top), Offset(x, bottom), paint);
+      path
+        ..moveTo(x, scene.priceRect.top)
+        ..lineTo(x, bottom);
     }
+
+    canvas.drawPath(path, paint);
   }
 
-  void _candle(Canvas canvas, _CandleBucket candle) {
-    final x = scene.xForIndex(candle.centerIndex);
-    final width = math.max(
-      0.8,
-      math.min(
-        22,
-        scene.priceRect.width /
-            scene.viewport.visibleCount *
-            (candle.end - candle.start) *
-            0.68,
-      ),
-    );
-    final open = scene.yForPrice(candle.open);
-    final close = scene.yForPrice(candle.close);
-    final high = scene.yForPrice(candle.high);
-    final low = scene.yForPrice(candle.low);
-    final color = candle.isBullish ? scene.style.rise : scene.style.fall;
+  void _bars(Canvas canvas) {
+    final style = scene.style;
+    final slotWidth = scene.priceRect.width / scene.viewport.visibleCount;
+    final risePath = Path();
+    final fallPath = Path();
+
+    for (final candle in scene._buckets) {
+      final x = scene.xForIndex(candle.centerIndex);
+      final halfWidth =
+          math.max(
+            0.8,
+            math.min(22, slotWidth * (candle.end - candle.start) * 0.68),
+          ) *
+          0.5;
+      final open = scene.yForPrice(candle.open);
+      final close = scene.yForPrice(candle.close);
+      final high = scene.yForPrice(candle.high);
+      final low = scene.yForPrice(candle.low);
+      (candle.isBullish ? risePath : fallPath)
+        ..moveTo(x, high)
+        ..lineTo(x, low)
+        ..moveTo(x - halfWidth, open)
+        ..lineTo(x, open)
+        ..moveTo(x, close)
+        ..lineTo(x + halfWidth, close);
+    }
+
     final ink = Paint()
-      ..color = color
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
-
-    canvas.drawLine(Offset(x, high), Offset(x, low), ink);
-
-    if (scene.series == WiredPriceSeries.bars) {
-      canvas
-        ..drawLine(Offset(x - width / 2, open), Offset(x, open), ink)
-        ..drawLine(Offset(x, close), Offset(x + width / 2, close), ink);
-
-      return;
-    }
-
-    final body = Rect.fromLTRB(
-      x - width / 2,
-      math.min(open, close),
-      x + width / 2,
-      math.max(open, close),
-    );
-
-    if (body.height == 0) {
-      canvas.drawLine(body.topLeft, body.topRight, ink);
-
-      return;
-    }
-
     canvas
-      ..drawRect(body, Paint()..color = scene.style.background)
-      ..drawRect(
-        body,
-        Paint()
-          ..color = color.withValues(
-            alpha: scene.style.handDrawn ? 0.10 : 0.24,
-          ),
-      );
-    final seed = _seed(
-      scene.instrument.id,
-      scene.candles[candle.start].time.microsecondsSinceEpoch,
-    );
-
-    // Direction never rests on hue alone: a falling body is filled in
-    // solid, the way a trader's pen does, and a rising one stays open,
-    // shaded with hatching.
-    if (!candle.isBullish) {
-      canvas.drawRect(body, Paint()..color = color.withValues(alpha: 0.85));
-    } else if (scene.style.handDrawn && width >= 4 && body.height >= 3) {
-      _hatch(canvas, body, color, seed);
-    }
-
-    // Only the side interiors wander. All four corners, price boundaries, and
-    // wick endpoints retain exactly the same coordinates as crisp rendering.
-    canvas
-      ..drawLine(body.topLeft, body.topRight, ink)
-      ..drawLine(body.bottomLeft, body.bottomRight, ink);
-    _side(canvas, body.topLeft, body.bottomLeft, ink, seed);
-    _side(canvas, body.topRight, body.bottomRight, ink, seed + 1);
+      ..drawPath(risePath, ink..color = style.rise)
+      ..drawPath(fallPath, ink..color = style.fall);
   }
 
-  void _side(Canvas canvas, Offset start, Offset end, Paint paint, int seed) {
-    if (!scene.style.handDrawn || (end - start).distance < 3) {
-      canvas.drawLine(start, end, paint);
+  void _candles(Canvas canvas) {
+    final style = scene.style;
+    final handDrawn = style.handDrawn;
+    final slotWidth = scene.priceRect.width / scene.viewport.visibleCount;
+    final instrumentId = scene.instrument.id;
+    final candles = scene.candles;
 
+    final riseWicks = Path();
+    final fallWicks = Path();
+    final bgBodies = Path();
+    final riseWashBodies = Path();
+    final fallWashBodies = Path();
+    final fallSolidBodies = Path();
+    final riseOutlines = Path();
+    final fallOutlines = Path();
+    final riseHatches = Path();
+    var hasHatches = false;
+
+    for (final candle in scene._buckets) {
+      final x = scene.xForIndex(candle.centerIndex);
+      final width = math.max(
+        0.8,
+        math.min(22, slotWidth * (candle.end - candle.start) * 0.68),
+      );
+      final halfWidth = width * 0.5;
+      final open = scene.yForPrice(candle.open);
+      final close = scene.yForPrice(candle.close);
+      final high = scene.yForPrice(candle.high);
+      final low = scene.yForPrice(candle.low);
+      final bullish = candle.isBullish;
+
+      (bullish ? riseWicks : fallWicks)
+        ..moveTo(x, high)
+        ..lineTo(x, low);
+
+      final top = math.min(open, close);
+      final bottom = math.max(open, close);
+      final left = x - halfWidth;
+      final right = x + halfWidth;
+
+      if (bottom == top) {
+        (bullish ? riseOutlines : fallOutlines)
+          ..moveTo(left, top)
+          ..lineTo(right, top);
+        continue;
+      }
+
+      final body = Rect.fromLTRB(left, top, right, bottom);
+      bgBodies.addRect(body);
+      (bullish ? riseWashBodies : fallWashBodies).addRect(body);
+
+      final seed = _seed(
+        instrumentId,
+        candles[candle.start].time.microsecondsSinceEpoch,
+      );
+
+      // Direction never rests on hue alone: a falling body is filled in
+      // solid, the way a trader's pen does, and a rising one stays open,
+      // shaded with hatching.
+      if (!bullish) {
+        fallSolidBodies.addRect(body);
+      } else if (handDrawn && width >= 4 && body.height >= 3) {
+        _addHatch(riseHatches, body, seed);
+        hasHatches = true;
+      }
+
+      // Only the side interiors wander. All four corners, price boundaries, and
+      // wick endpoints retain exactly the same coordinates as crisp rendering.
+      final outline = (bullish ? riseOutlines : fallOutlines)
+        ..moveTo(left, top)
+        ..lineTo(right, top)
+        ..moveTo(left, bottom)
+        ..lineTo(right, bottom);
+      _addSide(outline, left, top, bottom, seed);
+      _addSide(outline, right, top, bottom, seed + 1);
+    }
+
+    final strokePaint = Paint()
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    final fillPaint = Paint()..style = PaintingStyle.fill;
+    final washAlpha = handDrawn ? 0.10 : 0.24;
+
+    canvas
+      ..drawPath(riseWicks, strokePaint..color = style.rise)
+      ..drawPath(fallWicks, strokePaint..color = style.fall)
+      ..drawPath(bgBodies, fillPaint..color = style.background)
+      ..drawPath(
+        riseWashBodies,
+        fillPaint..color = style.rise.withValues(alpha: washAlpha),
+      )
+      ..drawPath(
+        fallWashBodies,
+        fillPaint..color = style.fall.withValues(alpha: washAlpha),
+      )
+      ..drawPath(
+        fallSolidBodies,
+        fillPaint..color = style.fall.withValues(alpha: 0.85),
+      );
+
+    if (hasHatches) {
+      canvas.drawPath(
+        riseHatches,
+        Paint()
+          ..color = style.rise.withValues(alpha: 0.64)
+          ..strokeWidth = 0.65
+          ..style = PaintingStyle.stroke,
+      );
+    }
+
+    canvas
+      ..drawPath(riseOutlines, strokePaint..color = style.rise)
+      ..drawPath(fallOutlines, strokePaint..color = style.fall);
+  }
+
+  void _addSide(Path path, double x, double top, double bottom, int seed) {
+    final height = bottom - top;
+    if (!scene.style.handDrawn || height < 3) {
+      path
+        ..moveTo(x, top)
+        ..lineTo(x, bottom);
       return;
     }
 
     final amount = scene.style.roughness * ((seed % 101) / 50 - 1);
-    final path = Path()
-      ..moveTo(start.dx, start.dy)
+    path
+      ..moveTo(x, top)
       ..cubicTo(
-        start.dx + amount,
-        start.dy + (end.dy - start.dy) / 3,
-        end.dx - amount,
-        start.dy + (end.dy - start.dy) * 2 / 3,
-        end.dx,
-        end.dy,
+        x + amount,
+        top + height / 3,
+        x - amount,
+        top + height * 2 / 3,
+        x,
+        bottom,
       );
-    canvas.drawPath(path, paint);
   }
 
-  void _hatch(Canvas canvas, Rect rect, Color color, int seed) {
-    final config = FillerConfig.build(hachureAngle: -45, hachureGap: 4.5);
-    final lines = HachureFiller(config).buildFillLines([
-      PointD(0, 0),
-      PointD(rect.width, 0),
-      PointD(rect.width, rect.height),
-      PointD(0, rect.height),
-    ], config);
-    final ink = Paint()
-      ..color = color.withValues(alpha: 0.64)
-      ..strokeWidth = 0.65
-      ..style = PaintingStyle.stroke;
-    canvas
-      ..save()
-      ..clipRect(rect)
-      ..translate(rect.left, rect.top);
+  void _addHatch(Path path, Rect rect, int seed) {
+    // Closed-form -45 degree diagonal lines with perpendicular spacing 4.5px
+    // (intercept x + y steps by 4.5 * sqrt(2)). Clamping the quadratic control
+    // point x within [0, width] keeps the entire curve inside the convex hull
+    // of [rect] without per-candle save/clipRect/translate/restore calls.
+    const step = 4.5 * math.sqrt2;
+    final left = rect.left;
+    final top = rect.top;
+    final width = rect.width;
+    final height = rect.height;
+    final maxIntercept = width + height;
+    final roughness = scene.style.roughness;
+    var index = 1;
 
-    for (var index = 0; index < lines.length; index++) {
-      final line = lines[index];
-      final drift =
-          scene.style.roughness * (((seed + index * 29) % 101) / 50 - 1);
-
-      final path = Path()
-        ..moveTo(line.source.x, line.source.y)
+    for (var d = step; d < maxIntercept; d += step, index++) {
+      final x0 = d > height ? d - height : 0.0;
+      final y0 = d - x0;
+      final x1 = d < width ? d : width;
+      final y1 = d - x1;
+      final drift = roughness * (((seed + index * 29) % 101) / 50 - 1);
+      final controlX = ((x0 + x1) * 0.5 + drift).clamp(0.0, width);
+      path
+        ..moveTo(left + x0, top + y0)
         ..quadraticBezierTo(
-          (line.source.x + line.target.x) / 2 + drift,
-          (line.source.y + line.target.y) / 2,
-          line.target.x,
-          line.target.y,
+          left + controlX,
+          top + (y0 + y1) * 0.5,
+          left + x1,
+          top + y1,
         );
-      canvas.drawPath(path, ink);
     }
-
-    canvas.restore();
   }
 
   void _priceLine(Canvas canvas) {
@@ -829,29 +941,42 @@ final class ChartPainter extends CustomPainter {
         }
 
         if (result.histogram case final histogram?) {
-          final width = math.max(
-            0.8,
-            math.min(22, rect.width / scene.viewport.visibleCount * 0.68),
-          );
+          final halfWidth =
+              math.max(
+                0.8,
+                math.min(22, rect.width / scene.viewport.visibleCount * 0.68),
+              ) *
+              0.5;
           final zero = yForValue(0);
+          final riseHist = Path();
+          final fallHist = Path();
 
           for (final i in scene.sampledValueIndices(histogram)) {
             final value = histogram[i];
 
             if (value == null || !value.isFinite) continue;
+            final x = scene.xForIndex(i.toDouble());
             final y = yForValue(value);
-            canvas.drawRect(
+            (value >= 0 ? riseHist : fallHist).addRect(
               Rect.fromLTRB(
-                scene.xForIndex(i.toDouble()) - width / 2,
+                x - halfWidth,
                 math.min(y, zero),
-                scene.xForIndex(i.toDouble()) + width / 2,
+                x + halfWidth,
                 math.max(y, zero),
               ),
-              Paint()
-                ..color = (value >= 0 ? scene.style.rise : scene.style.fall)
-                    .withValues(alpha: 0.8),
             );
           }
+
+          final fillPaint = Paint()..style = PaintingStyle.fill;
+          canvas
+            ..drawPath(
+              riseHist,
+              fillPaint..color = scene.style.rise.withValues(alpha: 0.8),
+            )
+            ..drawPath(
+              fallHist,
+              fillPaint..color = scene.style.fall.withValues(alpha: 0.8),
+            );
         }
 
         for (var line = 0; line < result.lines.length; line++) {
@@ -918,46 +1043,98 @@ final class ChartPainter extends CustomPainter {
 
     if (maximum.isZero) return maximum;
 
+    final style = scene.style;
+    final handDrawn = style.handDrawn;
+    final slotWidth = rect.width / scene.viewport.visibleCount;
+    final instrumentId = scene.instrument.id;
+    final candles = scene.candles;
+
+    final risePlain = Path();
+    final fallPlain = Path();
+    final riseWash = Path();
+    final fallSolid = Path();
+    final riseOutlines = Path();
+    final fallOutlines = Path();
+    final riseHatches = Path();
+    var hasHatches = false;
+
     for (final candle in scene._buckets) {
       final width = math.max<double>(
         0.8,
-        math.min(
-          22,
-          rect.width /
-              scene.viewport.visibleCount *
-              (candle.end - candle.start) *
-              0.68,
-        ),
+        math.min(22, slotWidth * (candle.end - candle.start) * 0.68),
       );
+      final halfWidth = width * 0.5;
       final x = scene.xForIndex(candle.centerIndex);
 
       final y = rect.bottom - candle.peakVolume.ratio(maximum) * rect.height;
-      final bar = Rect.fromLTRB(x - width / 2, y, x + width / 2, rect.bottom);
-      final color = candle.isBullish ? scene.style.rise : scene.style.fall;
-      if (!scene.style.handDrawn || width < 4 || bar.height < 3) {
-        canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.8));
+      final bar = Rect.fromLTRB(
+        x - halfWidth,
+        y,
+        x + halfWidth,
+        rect.bottom,
+      );
+      final bullish = candle.isBullish;
+      if (!handDrawn || width < 4 || bar.height < 3) {
+        (bullish ? risePlain : fallPlain).addRect(bar);
         continue;
       }
       // Drawn like a candle body: a light wash, pen hatching, and sides
       // that wander a little, so the bars read as inked, not ruled.
       final seed = _seed(
-        scene.instrument.id,
-        scene.candles[candle.start].time.microsecondsSinceEpoch,
+        instrumentId,
+        candles[candle.start].time.microsecondsSinceEpoch,
       );
       // Filled when falling and hatched when rising, like the candles.
-      if (candle.isBullish) {
-        canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.35));
-        _hatch(canvas, bar, color, seed);
+      if (bullish) {
+        riseWash.addRect(bar);
+        _addHatch(riseHatches, bar, seed);
+        hasHatches = true;
       } else {
-        canvas.drawRect(bar, Paint()..color = color.withValues(alpha: 0.85));
+        fallSolid.addRect(bar);
       }
-      final ink = Paint()
-        ..color = color
+      final outline = (bullish ? riseOutlines : fallOutlines)
+        ..moveTo(bar.left, bar.top)
+        ..lineTo(bar.right, bar.top);
+      _addSide(outline, bar.left, bar.top, bar.bottom, seed);
+      _addSide(outline, bar.right, bar.top, bar.bottom, seed + 1);
+    }
+
+    final fillPaint = Paint()..style = PaintingStyle.fill;
+    canvas
+      ..drawPath(
+        risePlain,
+        fillPaint..color = style.rise.withValues(alpha: 0.8),
+      )
+      ..drawPath(
+        fallPlain,
+        fillPaint..color = style.fall.withValues(alpha: 0.8),
+      )
+      ..drawPath(
+        riseWash,
+        fillPaint..color = style.rise.withValues(alpha: 0.35),
+      )
+      ..drawPath(
+        fallSolid,
+        fillPaint..color = style.fall.withValues(alpha: 0.85),
+      );
+
+    if (hasHatches) {
+      canvas.drawPath(
+        riseHatches,
+        Paint()
+          ..color = style.rise.withValues(alpha: 0.64)
+          ..strokeWidth = 0.65
+          ..style = PaintingStyle.stroke,
+      );
+    }
+
+    if (handDrawn) {
+      final strokePaint = Paint()
         ..strokeWidth = 1
         ..style = PaintingStyle.stroke;
-      canvas.drawLine(bar.topLeft, bar.topRight, ink);
-      _side(canvas, bar.topLeft, bar.bottomLeft, ink, seed);
-      _side(canvas, bar.topRight, bar.bottomRight, ink, seed + 1);
+      canvas
+        ..drawPath(riseOutlines, strokePaint..color = style.rise)
+        ..drawPath(fallOutlines, strokePaint..color = style.fall);
     }
 
     return maximum;
@@ -1125,22 +1302,12 @@ final class ChartPainter extends CustomPainter {
     double maxWidth = double.infinity,
     Alignment align = Alignment.topLeft,
   }) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: scene.textStyle.copyWith(
-          color: scene.style.foreground,
-          fontSize: fontSize,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-      textScaler: scene.textScaler,
-      maxLines: 1,
-      ellipsis: '…',
-    )..layout(maxWidth: maxWidth);
-    painter
-      ..paint(canvas, position - align.alongSize(painter.size))
-      ..dispose();
+    final style = scene.textStyle.copyWith(
+      color: scene.style.foreground,
+      fontSize: fontSize,
+    );
+    final painter = _cachedTextPainter(text, style, scene.textScaler, maxWidth);
+    painter.paint(canvas, position - align.alongSize(painter.size));
   }
 
   static int _seed(String instrument, int timestamp) {
@@ -1167,8 +1334,52 @@ const double _timeFontSize = 10;
 /// Gap between the plot's right edge and its axis labels.
 const double _labelGap = 7;
 
+const int _textSizeCacheLimit = 256;
+final _textSizeCache = <(String, TextStyle, TextScaler), Size>{};
+
+const int _textPainterCacheLimit = 128;
+final _textPainterCache =
+    <(String, TextStyle, TextScaler, double), TextPainter>{};
+
+TextPainter _cachedTextPainter(
+  String text,
+  TextStyle style,
+  TextScaler textScaler,
+  double maxWidth,
+) {
+  final key = (text, style, textScaler, maxWidth);
+  final cached = _textPainterCache.remove(key);
+  if (cached != null) {
+    _textPainterCache[key] = cached;
+    return cached;
+  }
+
+  final painter = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: TextDirection.ltr,
+    textScaler: textScaler,
+    maxLines: 1,
+    ellipsis: '…',
+  )..layout(maxWidth: maxWidth);
+
+  _textPainterCache[key] = painter;
+  if (_textPainterCache.length > _textPainterCacheLimit) {
+    final oldestKey = _textPainterCache.keys.first;
+    _textPainterCache.remove(oldestKey)?.dispose();
+  }
+
+  return painter;
+}
+
 /// Measures one line of [text] as the painter would lay it out.
 Size _measure(String text, TextStyle style, TextScaler textScaler) {
+  final key = (text, style, textScaler);
+  final cached = _textSizeCache.remove(key);
+  if (cached != null) {
+    _textSizeCache[key] = cached;
+    return cached;
+  }
+
   final painter = TextPainter(
     text: TextSpan(text: text, style: style),
     textDirection: TextDirection.ltr,
@@ -1177,6 +1388,11 @@ Size _measure(String text, TextStyle style, TextScaler textScaler) {
   )..layout();
   final size = painter.size;
   painter.dispose();
+
+  _textSizeCache[key] = size;
+  if (_textSizeCache.length > _textSizeCacheLimit) {
+    _textSizeCache.remove(_textSizeCache.keys.first);
+  }
 
   return size;
 }
@@ -1222,17 +1438,33 @@ const _bucketCacheLimit = 8192;
 final _candleBucketCache = Expando<LinkedHashMap<(int, int), _CandleBucket>>();
 final _valueBucketCache = Expando<LinkedHashMap<(int, int), List<int>>>();
 
+int _bucketSpan(int start, int end, double width) {
+  if (start >= end) return 1;
+  var span = 1;
+  final limit = math.max(1, width);
+  final count = end - start;
+
+  while (count / span > limit) {
+    span *= 2;
+  }
+
+  return span;
+}
+
 List<_CandleBucket> _visibleBuckets(
   List<WiredChartCandle> candles,
   int start,
   int end,
-  double width,
+  int span,
 ) {
   if (start >= end) return const [];
-  var span = 1;
 
-  while ((end - start) / span > math.max(1, width)) {
-    span *= 2;
+  if (span == 1) {
+    return List<_CandleBucket>.generate(
+      end - start,
+      (offset) => _CandleBucket.single(candles[start + offset], start + offset),
+      growable: false,
+    );
   }
 
   final cache = _candleBucketCache[candles] ??= LinkedHashMap();
@@ -1241,15 +1473,11 @@ List<_CandleBucket> _visibleBuckets(
   for (var index = start; index < end;) {
     final next = math.min(end, (index ~/ span + 1) * span);
     final key = (index, next);
-    final bucket = span == 1
-        ? _CandleBucket.read(candles, index, next)
-        : cache.remove(key) ?? _CandleBucket.read(candles, index, next);
+    final bucket =
+        cache.remove(key) ?? _CandleBucket.read(candles, index, next);
 
-    if (span > 1) {
-      cache[key] = bucket;
-
-      if (cache.length > _bucketCacheLimit) cache.remove(cache.keys.first);
-    }
+    cache[key] = bucket;
+    if (cache.length > _bucketCacheLimit) cache.remove(cache.keys.first);
 
     buckets.add(bucket);
     index = next;
@@ -1259,6 +1487,16 @@ List<_CandleBucket> _visibleBuckets(
 }
 
 List<int> _valueIndices(List<double?> values, List<_CandleBucket> buckets) {
+  if (buckets.isEmpty) return const [];
+  if (buckets.first.end - buckets.first.start == 1 &&
+      buckets.last.end - buckets.last.start == 1 &&
+      buckets.length == buckets.last.end - buckets.first.start) {
+    final start = buckets.first.start;
+    final stop = math.min(buckets.last.end, values.length);
+    if (start >= stop) return const [];
+    return List<int>.generate(stop - start, (i) => start + i, growable: false);
+  }
+
   final cache = _valueBucketCache[values] ??= LinkedHashMap();
   final indices = <int>[];
 
@@ -1315,11 +1553,26 @@ final class _CandleBucket {
     this.priceIndices,
   );
 
+  factory _CandleBucket.single(WiredChartCandle candle, int index) =>
+      _CandleBucket(
+        index,
+        index + 1,
+        candle.open,
+        candle.close,
+        candle.high,
+        candle.low,
+        candle.volume,
+        <int>[index],
+      );
+
   factory _CandleBucket.read(
     List<WiredChartCandle> candles,
     int start,
     int end,
   ) {
+    if (end - start == 1) {
+      return _CandleBucket.single(candles[start], start);
+    }
     var high = candles[start].high;
     var low = candles[start].low;
     var volume = candles[start].volume;
