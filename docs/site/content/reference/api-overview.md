@@ -28,7 +28,7 @@ Key types:
 
 - `DrawConfig` — roughness, bowing, seed, curve settings, and the pen
 - `RoughPen` — how ink is laid along a line: taper, pressure, lighter partial repeat passes, and loop closure (`uniform`, `fineliner`, `ink`, `brush`)
-- `InkStroke` — pure-Dart variable-width ink sampled from rough operations; writes outlines (with optional Ramer–Douglas–Peucker `tolerance`) to an `InkOutlineSink` (`PathInkOutline`, `SvgInkOutline`, `CompactSvgInkOutline`)
+- `InkStroke` — pure-Dart variable-width ink sampled from rough operations or direct polyline points (`InkStroke.fromPoints`); writes outlines (with optional Ramer–Douglas–Peucker `tolerance`) to an `InkOutlineSink` (`PathInkOutline`, `SvgInkOutline`, `CompactSvgInkOutline`)
 - `DrawableInk`, `DrawableInkSet`, `InkSvgPath` — a whole drawable's ink, prepared for painting or SVG export
 - `RoughDrawing` — cached Flutter ink snapshot (including `RoughDrawing.layers` for multi-layer painters) with sub-pixel outline simplification and fast centreline sketch fills
 - `Generator` — creates `Drawable` shapes (rectangle, circle, polygon, arc, etc.)
@@ -55,7 +55,7 @@ Key types:
 
 - `WiredPainterBase` — override `paintRough(Canvas, Size, DrawConfig, Filler)`
 - `WiredCanvas` — widget that takes a painter + filler type
-- `waverPath`, `waveredPolygons`, `WaveredContour` — the smooth hand-drawn wavering icons and emoji share: waver any `Path`, then fill the contours or ink them with an `InkStroke`
+- `waverPath`, `waverSvgPath`, `waverOval`, `waveredPolygons`, `WaveredContour` — the smooth hand-drawn wavering icons and emoji share: waver any `Path`, SVG path string, or oval in pure Dart, then fill the contours or ink them with `contour.toInkStroke(...)`
 
 ### 3. Base utilities
 
@@ -345,17 +345,18 @@ import 'package:skribble_icons/skribble_icons.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
 ```
 
-| Export                                 | Type     | Purpose                                                           |
-| -------------------------------------- | -------- | ----------------------------------------------------------------- |
-| `WiredEmoji`                           | widget   | Draws one emoji, inked live with the theme pen                    |
-| `WiredEmojiText`, `emojiSpans()`       | widget   | Text with every emoji in it drawn by `WiredEmoji`                 |
-| `SkribbleEmoji`                        | class    | The catalog: `all`, `lookup`, `named`, `inGroup`, `search`, tones |
-| `EmojiEntry`, `EmojiGroup`             | classes  | One Unicode emoji with its name, group, subgroup, and art         |
-| `EmojiSkinTone`, `EmojiVariant`        | enums    | Fitzpatrick tones and the person, man, and woman variants         |
-| `EmojiPalette`, `EmojiToken`           | classes  | The colour roles art paints with, and what each one looks like    |
-| `EmojiDrawing`, `emojiDrawingFor()`    | class    | A prepared emoji for custom painters, with poseable named parts   |
-| `emojiDrawConfig()`                    | function | The wavering and pen emoji use under a theme at a size            |
-| `EmojiArt`, `EmojiShape`, `EmojiPaint` | classes  | Art data, for drawing your own emoji in skribble's style          |
+| Export                                                      | Type     | Purpose                                                           |
+| ----------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
+| `WiredEmoji` (`WiredEmoji.entry`, `WiredEmoji.art`)         | widget   | Draws one emoji, inked live with the theme pen                    |
+| `WiredEmojiText`, `emojiSpans()`                            | widget   | Text with every emoji in it drawn by `WiredEmoji`                 |
+| `SkribbleEmoji`                                             | class    | The catalog: `all`, `lookup`, `named`, `inGroup`, `search`, tones |
+| `SkribbleEmojis`, `SkribbleEmojiArt`                        | classes  | Named, tree-shakeable constants for every untoned emoji and art   |
+| `EmojiEntry`, `EmojiGroup`                                  | classes  | One Unicode emoji with its name, group, subgroup, and art         |
+| `EmojiSkinTone`, `EmojiVariant`                             | enums    | Fitzpatrick tones and the person, man, and woman variants         |
+| `EmojiPalette`, `EmojiToken`                                | classes  | The colour roles art paints with, and what each one looks like    |
+| `EmojiDrawing`, `emojiDrawingFor()`, `emojiDrawingForArt()` | class    | A prepared emoji for custom painters, with poseable named parts   |
+| `emojiDrawConfig()`                                         | function | The wavering and pen emoji use under a theme at a size            |
+| `EmojiArt`, `EmojiShape`, `EmojiPaint`                      | classes  | Art data, for drawing your own emoji in skribble's style          |
 
 See [Emoji](/widgets/emoji) for live examples.
 

@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -5,7 +6,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'generated/skribble_glyphs.g.dart';
 import 'rough/skribble_rough.dart';
-import 'wired_base.dart';
 import 'wired_icon_registry.dart';
 import 'wired_svg_icon_data.dart';
 import 'wired_svg_icon_painter.dart';
@@ -15,97 +15,135 @@ import 'wired_theme.dart';
 /// pen draws proportionally bolder icons.
 const double _referenceInkWidth = 2.4;
 
-/// How many distinct icon painters to keep prepared for reuse.
-///
-/// Prepared ink is pure geometry derived from immutable inputs, so a painter
-/// prepared for one [WiredSvgIcon] is exactly what another icon with the same
-/// inputs would draw. Scrolling lists rebuild their items constantly, and
-/// re-preparing the wavered contours and pen outlines of an icon drawn moments
-/// earlier is what pushed icon lists past the frame budget; a bounded cache
-/// keeps revisited icons at precomputed-path cost.
-const int _kIconPainterCacheCapacity = 256;
+/// How many distinct icon geometries to keep prepared for reuse.
+const int _kIconGeometryCacheCapacity = 256;
 
-final Map<_IconPainterKey, WiredSvgPainterEntry> _iconPainterCache =
-    <_IconPainterKey, WiredSvgPainterEntry>{};
+/// How many distinct colour-bound icon painters to keep prepared for reuse.
+const int _kIconPainterCacheCapacity = 512;
+
+/// How many derived icon `DrawConfig` instances to cache per `(theme, size)`.
+const int _kIconConfigCacheCapacity = 64;
+
+final LinkedHashMap<_IconGeometryKey, WiredSvgIconGeometry> _iconGeometryCache =
+    LinkedHashMap<_IconGeometryKey, WiredSvgIconGeometry>();
+
+final LinkedHashMap<_IconPainterKey, WiredSvgPainterEntry> _iconPainterCache =
+    LinkedHashMap<_IconPainterKey, WiredSvgPainterEntry>();
+
+final LinkedHashMap<(DrawConfig, double), DrawConfig> _iconConfigCache =
+    LinkedHashMap<(DrawConfig, double), DrawConfig>();
 
 /// One prepared painter plus the generation counter at its creation.
 ///
 /// The counter exists so tests can assert that equal-valued icon data reuses
 /// a cached painter instead of preparing a new one.
 final class WiredSvgPainterEntry {
-  /// Wraps [painter] and stamps it with the next generation number.
-  WiredSvgPainterEntry(this.painter) : generation = _iconPainterGenerations++;
+  /// Wraps [painter] and stamps it with the [generation] number.
+  WiredSvgPainterEntry(this.painter, this.generation);
 
   /// The prepared painter shared by every icon with the same inputs.
   final WiredSvgIconPainter painter;
 
-  /// The value of [debugIconPainterGenerations] when [painter] was prepared.
+  /// The value of [debugIconPainterGenerations] when the underlying geometry
+  /// was prepared.
   final int generation;
 }
 
 int _iconPainterGenerations = 0;
 
-/// How many distinct painters the cache has prepared since the last
+/// How many distinct icon geometries the cache has prepared since the last
 /// [debugResetIconPainterCacheStats], for cache regression tests.
+///
+/// Changing only `color` or `markerColor` reuses cached geometry and does not
+/// increment this counter.
 @visibleForTesting
 int get debugIconPainterGenerations => _iconPainterGenerations;
 
-/// Returns the painter-generation counters to zero. Test-only.
+/// Returns the painter-generation counters and caches to zero. Test-only.
 @visibleForTesting
 void debugResetIconPainterCacheStats() {
+  _iconGeometryCache.clear();
   _iconPainterCache.clear();
+  _iconConfigCache.clear();
   _iconPainterGenerations = 0;
 }
 
-/// The inputs a [WiredSvgIconPainter]'s ink depends on.
-typedef _IconPainterKey = (
+/// Colour-independent inputs an icon's wavered geometry and pen outlines
+/// depend on.
+typedef _IconGeometryKey = (
   WiredSvgIconData data,
   double size,
   bool flip,
-  Color color,
   WiredIconFillStyle fillStyle,
-  Color? markerColor,
   double weight,
   DrawConfig drawConfig,
   double hachureGap,
   double hachureAngle,
 );
 
-/// Returns a painter for the given inputs, reusing a previously prepared one
-/// when the key matches.
-///
-/// Painters are stateless views of their geometry, so one instance can be
-/// shared by every icon drawing the same thing. Eviction drops only the
-/// cache's reference: painters still attached to live widgets keep painting.
-WiredSvgIconPainter _iconPainter(_IconPainterKey key) {
-  final cached = _iconPainterCache.remove(key);
-  if (cached != null) {
-    _iconPainterCache[key] = cached;
-    return cached.painter;
+/// Full inputs a [WiredSvgIconPainter] depends on, including ambient colours.
+typedef _IconPainterKey = (
+  _IconGeometryKey geometryKey,
+  Color color,
+  Color? markerColor,
+);
+
+/// Returns a painter for the given inputs, reusing cached geometry across
+/// colour changes and returning the exact same painter when all inputs match.
+WiredSvgIconPainter _iconPainter(
+  _IconGeometryKey geometryKey,
+  Color color,
+  Color? markerColor,
+) {
+  final painterKey = (geometryKey, color, markerColor);
+  final cachedPainter = _iconPainterCache.remove(painterKey);
+  if (cachedPainter != null) {
+    _iconPainterCache[painterKey] = cachedPainter;
+    return cachedPainter.painter;
   }
-  final (
-    data,
-    size,
-    flip,
-    color,
-    fillStyle,
-    markerColor,
-    weight,
-    drawConfig,
-    hachureGap,
-    hachureAngle,
-  ) = key;
+
+  var geometry = _iconGeometryCache.remove(geometryKey);
+  final int generation;
+  if (geometry == null) {
+    final (
+      data,
+      size,
+      flip,
+      fillStyle,
+      weight,
+      drawConfig,
+      hachureGap,
+      hachureAngle,
+    ) = geometryKey;
+    geometry = WiredSvgIconGeometry(
+      primitives: prepareIconPrimitives(data, size, flip: flip),
+      fillStyle: fillStyle,
+      weight: weight,
+      drawConfig: drawConfig,
+      hachureGap: hachureGap,
+      hachureAngle: hachureAngle,
+    );
+    generation = _iconPainterGenerations++;
+  } else {
+    generation = _iconPainterGenerations;
+  }
+  _iconGeometryCache[geometryKey] = geometry;
+  if (_iconGeometryCache.length > _kIconGeometryCacheCapacity) {
+    _iconGeometryCache.remove(_iconGeometryCache.keys.first);
+  }
+
   final painter = WiredSvgIconPainter(
-    primitives: prepareIconPrimitives(data, size, flip: flip),
+    primitives: geometry.primitives,
+    geometry: geometry,
     color: color,
-    fillStyle: fillStyle,
+    fillStyle: geometry.fillStyle,
     markerColor: markerColor,
-    weight: weight,
-    drawConfig: drawConfig,
-    hachureGap: hachureGap,
-    hachureAngle: hachureAngle,
+    weight: geometry.weight,
+    drawConfig: geometry.drawConfig,
+    hachureGap: geometry.hachureGap,
+    hachureAngle: geometry.hachureAngle,
   );
-  _iconPainterCache[key] = WiredSvgPainterEntry(painter);
+  _iconPainterCache[painterKey] = WiredSvgPainterEntry(painter, generation);
   if (_iconPainterCache.length > _kIconPainterCacheCapacity) {
     _iconPainterCache.remove(_iconPainterCache.keys.first);
   }
@@ -202,36 +240,34 @@ class WiredSvgIcon extends HookWidget {
     final effectiveDrawConfig =
         drawConfig ?? _iconDrawConfig(wiredTheme, effectiveSize);
 
-    // The shared cache hands back a painter that already holds the wavered
-    // contours and pen outlines for these inputs, so a revisited icon paints
-    // at precomputed-path cost.
+    // The shared geometry cache keeps wavered contours and pen outlines across
+    // colour changes and scrolled-away items, and the painter cache returns
+    // the exact same CustomPainter when all inputs match.
     final painter = _iconPainter(
       (
         data,
         effectiveSize,
         flipHorizontally,
-        effectiveColor,
         fillStyle,
-        markerColor,
         effectiveWeight,
         effectiveDrawConfig,
         hachureGap,
         hachureAngle,
       ),
+      effectiveColor,
+      markerColor,
     );
 
-    // Like Flutter's Icon, the drawing is centred in its square, so a parent
-    // that forces a larger box (an input decoration slot, a fixed-size
-    // badge) keeps the icon in the middle rather than in its top-left corner.
-    Widget child = buildWiredElement(
+    // Like Flutter's Icon, the drawing is centred in its square when a parent
+    // forces a larger box, while staying effectiveSize × effectiveSize under
+    // loose constraints — without allocating a separate GPU RepaintBoundary
+    // layer for every small static icon.
+    Widget child = Center(
+      widthFactor: 1,
+      heightFactor: 1,
       child: SizedBox.square(
         dimension: effectiveSize,
-        child: Center(
-          child: SizedBox.square(
-            dimension: effectiveSize,
-            child: CustomPaint(painter: painter),
-          ),
-        ),
+        child: CustomPaint(painter: painter),
       ),
     );
 
@@ -253,7 +289,13 @@ class WiredSvgIcon extends HookWidget {
   // it for Playful and Expressive. An explicit icon config bypasses this.
   static DrawConfig _iconDrawConfig(WiredThemeData theme, double size) {
     final config = theme.drawConfig;
-    return DrawConfig.build(
+    final key = (config, size);
+    final cached = _iconConfigCache.remove(key);
+    if (cached != null) {
+      _iconConfigCache[key] = cached;
+      return cached;
+    }
+    final built = DrawConfig.build(
       maxRandomnessOffset:
           config.maxRandomnessOffset *
           (1 + 1.5 * config.lineWobble) *
@@ -267,6 +309,11 @@ class WiredSvgIcon extends HookWidget {
       seed: config.seed,
       pen: config.pen,
     );
+    _iconConfigCache[key] = built;
+    if (_iconConfigCache.length > _kIconConfigCacheCapacity) {
+      _iconConfigCache.remove(_iconConfigCache.keys.first);
+    }
+    return built;
   }
 }
 

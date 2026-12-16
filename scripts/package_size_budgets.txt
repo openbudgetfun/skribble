@@ -23,7 +23,8 @@ skribble_font_recursive 40
 skribble_font_noto 3
 skribble_font_noto_sketch 3
 skribble_font_noto_lively 3
-skribble_emoji 15
+# skribble_emoji compacts SVG paths and shares repeated path constants (~0.60 MiB).
+skribble_emoji 0.75
 skribble_maps 5
 skribble_charts 5
 skribble_icons 5

@@ -47,8 +47,16 @@ final class WiredSvgIconData {
           listEquals(primitives, other.primitives);
 
   @override
-  int get hashCode => Object.hash(width, height, Object.hashAll(primitives));
+  int get hashCode => _iconDataHash[this] ??= Object.hash(
+    width,
+    height,
+    Object.hashAll(primitives),
+  );
 }
+
+/// Caches structural hashes per [WiredSvgIconData] instance so repeated cache
+/// lookups on rebuilds are O(1) instead of re-hashing every SVG path string.
+final Expando<int> _iconDataHash = Expando<int>('icon data hash');
 
 /// A single drawable SVG primitive.
 ///
@@ -251,6 +259,7 @@ sealed class WiredSvgPrimitive {
 /// or colour, or beyond the painter cache's horizon) skip re-parsing the same
 /// string. The returned paths are shared: treat them as read-only.
 final Expando<Path> _parsedPathData = Expando<Path>('svg path data');
+final Expando<int> _pathPrimitiveHash = Expando<int>('svg primitive hash');
 
 /// A primitive drawn from SVG path data, also used for polygons and
 /// polylines.
@@ -282,7 +291,7 @@ final class WiredSvgPathPrimitive extends WiredSvgPrimitive {
           matchesBase(other);
 
   @override
-  int get hashCode => Object.hash(data, baseHash);
+  int get hashCode => _pathPrimitiveHash[this] ??= Object.hash(data, baseHash);
 
   @override
   Path buildPath() {

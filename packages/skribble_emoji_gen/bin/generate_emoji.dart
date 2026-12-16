@@ -5,8 +5,10 @@ import 'package:args/args.dart';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
+import 'package:skribble_emoji_gen/dart_identifier.dart';
 import 'package:skribble_emoji_gen/emoji_art_compiler.dart';
 import 'package:skribble_emoji_gen/unicode_emoji.dart';
+import 'package:skribble_rough/skribble_rough.dart';
 
 /// The pinned Unicode emoji list.
 const _unicodeVersion = '18.0';
@@ -129,9 +131,14 @@ Future<void> main(List<String> arguments) async {
     return;
   }
 
+  final sortedArtKeys = art.keys.toList()..sort();
+  final artMembers = iconMemberNames(sortedArtKeys);
+  final defaultMembers = _defaultEmojiMembers(drawn);
+
   final outputs = {
     'emoji_catalog.g.dart': _catalog(drawn),
-    'emoji_art.g.dart': _art(art),
+    'emoji_art.g.dart': _art(art, sortedArtKeys, artMembers),
+    'skribble_emojis.g.dart': _emojis(drawn, artMembers, defaultMembers),
   };
   final output = Directory(args['output'] as String);
   if (args['check'] as bool) {
@@ -207,6 +214,121 @@ String _string(String value) {
   return buffer.toString();
 }
 
+const Map<String, String> _accents = {
+  'á': 'a', 'à': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a', //
+  'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', //
+  'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i', //
+  'ó': 'o', 'ò': 'o', 'ô': 'o', 'ö': 'o', 'õ': 'o', //
+  'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u', //
+  'ñ': 'n', 'ç': 'c', 'ō': 'o', 'ş': 's', 'ţ': 't',
+};
+
+String _emojiSlug(String name) {
+  if (name == 'keycap: #') return 'keycap-hash';
+  if (name == 'keycap: *') return 'keycap-asterisk';
+  final lower = name.toLowerCase();
+  final buffer = StringBuffer();
+  for (final rune in lower.runes) {
+    final character = String.fromCharCode(rune);
+    buffer.write(_accents[character] ?? character);
+  }
+  return buffer
+      .toString()
+      .replaceAll(RegExp('[’\'“”".!]'), '')
+      .replaceAll(RegExp('[^a-z0-9]+'), '-')
+      .replaceAll(RegExp(r'^-+|-+$'), '');
+}
+
+Map<String, String> _defaultEmojiMembers(List<EmojiPlan> plans) {
+  final defaults = [
+    for (final plan in plans)
+      if (plan.tone == 0 && plan.emoji.group != 'Component') plan,
+  ];
+  final slugs = [for (final plan in defaults) _emojiSlug(plan.emoji.name)];
+  final bySlug = iconMemberNames(slugs);
+  return {
+    for (var i = 0; i < defaults.length; i++)
+      defaults[i].emoji.emoji: bySlug[slugs[i]]!,
+  };
+}
+
+String _entryLiteral(
+  EmojiPlan plan,
+  Set<String> hasTones, {
+  String? artMember,
+}) {
+  final named = <String>[
+    if (plan.tone != 0) 'tone: EmojiSkinTone.${_tones[plan.tone]}',
+    if (plan.tone2 != 0) 'tone2: EmojiSkinTone.${_tones[plan.tone2]}',
+    if (plan.variant != null) 'variant: EmojiVariant.${plan.variant}',
+    if (plan.mirrored) 'mirrored: true',
+    if (plan.tone == 0 && hasTones.contains(plan.baseName)) 'hasTones: true',
+    if (artMember != null) 'drawing: SkribbleEmojiArt.$artMember',
+  ];
+  final ctor = artMember != null ? 'EmojiEntry.withDrawing' : 'EmojiEntry';
+  return '$ctor(${_string(plan.emoji.emoji)}, ${_string(plan.emoji.name)}, '
+      'EmojiGroup.${_groups[plan.emoji.group]}, ${_string(plan.emoji.subgroup)}, '
+      '${_string(plan.art)}${named.isEmpty ? '' : ', ${named.join(', ')}'})';
+}
+
+Set<String> _tonedBaseNames(List<EmojiPlan> plans) => {
+  for (final plan in plans)
+    if (plan.tone != 0) plan.baseName,
+};
+
+String _emojis(
+  List<EmojiPlan> plans,
+  Map<String, String> artMembers,
+  Map<String, String> defaultMembers,
+) {
+  final hasTones = _tonedBaseNames(plans);
+  final buffer = StringBuffer()
+    ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
+    ..writeln(
+      '// ignore_for_file: lines_longer_than_80_chars, '
+      'non_constant_identifier_names',
+    )
+    ..writeln('//')
+    ..writeln(
+      '// Source: Unicode $_unicodeVersion emoji-test.txt and packages/skribble_emoji/art.',
+    )
+    ..writeln(
+      '// Regenerate with: dart run packages/skribble_emoji_gen/bin/generate_emoji.dart',
+    )
+    ..writeln()
+    ..writeln("import 'package:skribble_emoji/src/emoji_art.dart';")
+    ..writeln("import 'package:skribble_emoji/src/emoji_catalog.dart';")
+    ..writeln("import 'package:skribble_emoji/src/generated/emoji_art.g.dart';")
+    ..writeln()
+    ..writeln(
+      '/// Every untoned skribble emoji as a named, tree-shakeable constant.',
+    )
+    ..writeln('///')
+    ..writeln(
+      '/// Pass a constant to `WiredEmoji.entry(SkribbleEmojis.partyPopper)` '
+      'so the',
+    )
+    ..writeln(
+      '/// compiler keeps only the emoji your app uses instead of bundling '
+      'the full',
+    )
+    ..writeln('/// catalog.')
+    ..writeln('abstract final class SkribbleEmojis {');
+
+  for (final plan in plans) {
+    final member = defaultMembers[plan.emoji.emoji];
+    if (member == null) continue;
+    buffer
+      ..writeln('  /// The `${plan.emoji.name}` emoji.')
+      ..writeln(
+        '  static const EmojiEntry $member = '
+        '${_entryLiteral(plan, hasTones, artMember: artMembers[plan.art]!)};',
+      );
+  }
+  buffer.writeln('}');
+  return buffer.toString();
+}
+
 String _catalog(List<EmojiPlan> plans) {
   final buffer = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
@@ -227,30 +349,16 @@ String _catalog(List<EmojiPlan> plans) {
     ..writeln('const List<EmojiEntry> kSkribbleEmojiEntries = [');
 
   final toned = <String, Map<int, String>>{};
-  final hasTones = <String>{};
+  final hasTones = _tonedBaseNames(plans);
   for (final plan in plans) {
-    if (plan.tone != 0) {
-      hasTones.add(plan.baseName);
-      if (plan.tone == plan.tone2) {
-        (toned[plan.baseName] ??= {})[plan.tone] = plan.emoji.emoji;
-      }
+    if (plan.tone != 0 && plan.tone == plan.tone2) {
+      (toned[plan.baseName] ??= {})[plan.tone] = plan.emoji.emoji;
     }
   }
   final baseEmoji = <String, String>{};
   for (final plan in plans) {
-    final named = <String>[
-      if (plan.tone != 0) 'tone: EmojiSkinTone.${_tones[plan.tone]}',
-      if (plan.tone2 != 0) 'tone2: EmojiSkinTone.${_tones[plan.tone2]}',
-      if (plan.variant != null) 'variant: EmojiVariant.${plan.variant}',
-      if (plan.mirrored) 'mirrored: true',
-      if (plan.tone == 0 && hasTones.contains(plan.baseName)) 'hasTones: true',
-    ];
     if (plan.tone == 0) baseEmoji[plan.baseName] = plan.emoji.emoji;
-    buffer.writeln(
-      '  EmojiEntry(${_string(plan.emoji.emoji)}, ${_string(plan.emoji.name)}, '
-      'EmojiGroup.${_groups[plan.emoji.group]}, ${_string(plan.emoji.subgroup)}, '
-      '${_string(plan.art)}${named.isEmpty ? '' : ', ${named.join(', ')}'}),',
-    );
+    buffer.writeln('  ${_entryLiteral(plan, hasTones)},');
   }
   buffer
     ..writeln('];')
@@ -283,10 +391,45 @@ String _paint(String value) {
   return 'EmojiPaint.$camel';
 }
 
-String _art(Map<String, List<CompiledShape>> art) {
+String _art(
+  Map<String, List<CompiledShape>> art,
+  List<String> keys,
+  Map<String, String> artMembers,
+) {
+  // Compact every SVG path (1 decimal place on the 36x36 art grid = 0.05 art
+  // unit max rounding, well below hand-drawn waver jitter) and hoist repeated
+  // paths into shared top-level constants so duplicates aren't emitted inline
+  // while keeping per-drawing tree-shaking intact.
+  final compacted = <String, List<(CompiledShape, String, String?)>>{};
+  final counts = <String, int>{};
+  for (final key in keys) {
+    final list = <(CompiledShape, String, String?)>[];
+    for (final shape in art[key]!) {
+      final d = compactSvgPath(shape.d);
+      final clip = shape.clip == null ? null : compactSvgPath(shape.clip!);
+      counts[d] = (counts[d] ?? 0) + 1;
+      if (clip != null) counts[clip] = (counts[clip] ?? 0) + 1;
+      list.add((shape, d, clip));
+    }
+    compacted[key] = list;
+  }
+
+  final shared = <String, String>{};
+  var sharedIndex = 0;
+  for (final entry in counts.entries) {
+    if (entry.value >= 2 && entry.key.length >= 24) {
+      shared[entry.key] = '_p${sharedIndex++}';
+    }
+  }
+
+  String pathExpr(String path) => shared[path] ?? "'$path'";
+
   final buffer = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
-    ..writeln('// ignore_for_file: lines_longer_than_80_chars')
+    ..writeln(
+      '// ignore_for_file: lines_longer_than_80_chars, '
+      'non_constant_identifier_names',
+    )
     ..writeln('//')
     ..writeln('// Source: packages/skribble_emoji/art.')
     ..writeln(
@@ -295,13 +438,31 @@ String _art(Map<String, List<CompiledShape>> art) {
     ..writeln()
     ..writeln("import 'package:skribble_emoji/src/emoji_art.dart';")
     ..writeln("import 'package:skribble_emoji/src/emoji_palette.dart';")
-    ..writeln()
-    ..writeln('/// Every compiled drawing, by art key.')
-    ..writeln('const Map<String, EmojiArt> kSkribbleEmojiArt = {');
-  final keys = art.keys.toList()..sort();
+    ..writeln();
+
+  for (final MapEntry(key: path, value: id) in shared.entries) {
+    buffer.writeln("const String $id = '$path';");
+  }
+  if (shared.isNotEmpty) buffer.writeln();
+
+  buffer
+    ..writeln('/// Every compiled emoji drawing as a tree-shakeable constant.')
+    ..writeln('///')
+    ..writeln(
+      '/// Pass a constant to `WiredEmoji.art(SkribbleEmojiArt.partyPopper)` '
+      'when',
+    )
+    ..writeln(
+      '/// you only need specific artwork without pulling in the full '
+      'Unicode table.',
+    )
+    ..writeln('abstract final class SkribbleEmojiArt {');
   for (final key in keys) {
-    buffer.writeln("  '$key': EmojiArt([");
-    for (final shape in art[key]!) {
+    final member = artMembers[key]!;
+    buffer
+      ..writeln('  /// The `$key` emoji drawing.')
+      ..writeln('  static const EmojiArt $member = EmojiArt([');
+    for (final (shape, d, clip) in compacted[key]!) {
       final named = <String>[
         if (shape.fill != null) 'fill: ${_paint(shape.fill!)}',
         if (shape.stroke != null) 'stroke: ${_paint(shape.stroke!)}',
@@ -309,12 +470,20 @@ String _art(Map<String, List<CompiledShape>> art) {
           'width: ${_number(shape.width)}',
         if (shape.part != null) "part: '${shape.part}'",
         if (shape.variant != null) 'variant: EmojiVariant.${shape.variant}',
-        if (shape.clip != null) "clip: '${shape.clip}'",
+        if (clip != null) 'clip: ${pathExpr(clip)}',
         if (shape.evenOdd) 'evenOdd: true',
       ];
-      buffer.writeln("    EmojiShape('${shape.d}', ${named.join(', ')}),");
+      buffer.writeln('    EmojiShape(${pathExpr(d)}, ${named.join(', ')}),');
     }
-    buffer.writeln('  ]),');
+    buffer.writeln('  ]);');
+  }
+  buffer
+    ..writeln('}')
+    ..writeln()
+    ..writeln('/// Every compiled drawing, by art key.')
+    ..writeln('const Map<String, EmojiArt> kSkribbleEmojiArt = {');
+  for (final key in keys) {
+    buffer.writeln("  '$key': SkribbleEmojiArt.${artMembers[key]!},");
   }
   buffer.writeln('};');
   return buffer.toString();

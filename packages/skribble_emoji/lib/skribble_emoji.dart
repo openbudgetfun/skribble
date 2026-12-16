@@ -23,6 +23,9 @@ export 'src/emoji_motion.dart'
 export 'src/emoji_motions.dart' show EmojiMotions;
 export 'src/emoji_palette.dart'
     show EmojiPaint, EmojiPalette, EmojiSkinTone, EmojiToken;
+export 'src/generated/emoji_art.g.dart' show SkribbleEmojiArt;
+export 'src/generated/skribble_emojis.g.dart' show SkribbleEmojis;
 export 'src/wired_animated_emoji.dart' show WiredAnimatedEmoji;
-export 'src/wired_emoji.dart' show WiredEmoji, emojiDrawConfig, emojiDrawingFor;
+export 'src/wired_emoji.dart'
+    show WiredEmoji, emojiDrawConfig, emojiDrawingFor, emojiDrawingForArt;
 export 'src/wired_emoji_text.dart' show WiredEmojiText, emojiSpans;

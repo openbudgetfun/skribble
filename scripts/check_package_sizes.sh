@@ -165,13 +165,15 @@ measure_package() {
 
   local kib
   kib="$(measure_kib "$dir")"
-  if [[ "$kib" == "ERROR" ]]; then
-    printf 'ERROR\t%s\t%s\t0\n' "$name" "$budget" > "$WORKDIR/$slot"
+  if [[ "$kib" == "ERROR" || "$kib" == "VALIDATION_ERROR" ]]; then
+    printf '%s\t%s\t%s\t0\n' "$kib" "$name" "$budget" > "$WORKDIR/$slot"
     return
   fi
 
   local status="OK"
-  if ((kib > budget * 1024)); then status="OVER"; fi
+  if awk -v kib="$kib" -v budget="$budget" 'BEGIN { exit !(kib > budget * 1024) }'; then
+    status="OVER"
+  fi
   printf '%s\t%s\t%s\t%s\n' "$status" "$name" "$budget" "$kib" > "$WORKDIR/$slot"
 }
 
@@ -217,7 +219,7 @@ else
   for row in "${rows[@]}"; do
     IFS=$'\t' read -r status name budget kib <<<"$row"
     human="$(awk -v k="$kib" 'BEGIN { printf "%.2f MiB", k / 1024 }')"
-    [[ "$status" == "ERROR" ]] && human="n/a"
+    [[ "$status" == "ERROR" || "$status" == "VALIDATION_ERROR" ]] && human="n/a"
     printf '%-34s %12s %9s MiB   %s\n' "$name" "$human" "$budget" "$status"
   done
 fi

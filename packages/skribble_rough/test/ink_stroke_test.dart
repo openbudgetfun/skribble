@@ -120,4 +120,38 @@ void main() {
       expect(sink.toString(), 'M0 10L-5.5 12.25Z');
     });
   });
+
+  group('InkStroke.fromPoints', () {
+    test('produces identical outlines to InkStroke(ops) for open and closed polylines', () {
+      const xs = [4.0, 44.0, 44.0, 4.0];
+      const ys = [4.0, 4.0, 28.0, 28.0];
+      for (final closed in [false, true]) {
+        final ops = <Op>[
+          Op.move(PointD(xs.first, ys.first)),
+          for (var i = 1; i < xs.length; i++) Op.lineTo(PointD(xs[i], ys[i])),
+          if (closed) Op.lineTo(PointD(xs.first, ys.first)),
+        ];
+        for (final pen in [RoughPen.ink, RoughPen.brush, RoughPen.uniform]) {
+          final fromOps = InkStroke(ops, width: 2.2, pen: pen, seed: 17);
+          final fromPts = InkStroke.fromPoints(
+            xs,
+            ys,
+            width: 2.2,
+            pen: pen,
+            closed: closed,
+            seed: 17,
+          );
+          final sinkOps = SvgInkOutline();
+          final sinkPts = SvgInkOutline();
+          fromOps.writeOutline(sinkOps, tolerance: 0.1);
+          fromPts.writeOutline(sinkPts, tolerance: 0.1);
+          expect(
+            sinkPts.toString(),
+            sinkOps.toString(),
+            reason: 'closed=$closed pen=$pen',
+          );
+        }
+      }
+    });
+  });
 }

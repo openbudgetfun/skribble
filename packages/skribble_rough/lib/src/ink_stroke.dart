@@ -269,6 +269,55 @@ final class InkStroke {
     return InkStroke._(contours);
   }
 
+  /// Samples a single polyline contour from coordinate lists [xs] and [ys]
+  /// without allocating intermediate [Op] or [PointD] objects.
+  ///
+  /// When [closed] is true, the stroke closes back to the first point before
+  /// sampling, matching `InkStroke` on an equivalent `move`/`lineTo` sequence.
+  factory InkStroke.fromPoints(
+    List<double> xs,
+    List<double> ys, {
+    required double width,
+    required RoughPen pen,
+    bool closed = false,
+    int seed = 1,
+    double weight = 1,
+    double coverage = 1,
+  }) {
+    final count = xs.length;
+    if (count < 2 || ys.length < count) return InkStroke._(const []);
+    final px = <double>[xs[0]];
+    final py = <double>[ys[0]];
+    final pd = <double>[0];
+    for (var i = 1; i < count; i++) {
+      final x = xs[i];
+      final y = ys[i];
+      final step = _distance(px.last, py.last, x, y);
+      if (step < 1e-6) continue;
+      px.add(x);
+      py.add(y);
+      pd.add(pd.last + step);
+    }
+    if (closed) {
+      final step = _distance(px.last, py.last, px.first, py.first);
+      if (step >= 1e-6) {
+        px.add(px.first);
+        py.add(py.first);
+        pd.add(pd.last + step);
+      }
+    }
+    if (px.length < 2 || pd.last <= 0) return InkStroke._(const []);
+    final random = math.Random(seed);
+    final contour = _InkContour.sample(
+      _Polyline(px, py, pd),
+      width * weight,
+      pen,
+      random,
+      coverage.clamp(0.05, 1.0),
+    );
+    return InkStroke._(contour == null ? const [] : [contour]);
+  }
+
   InkStroke._(this._contours);
 
   final List<_InkContour> _contours;
