@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/ifiokjr/monochange).
 
+## skribble_maps [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.2) (2026-12-16)
+
+### Changed
+
+- **No package-specific changes were recorded; `skribble_maps` was updated to 0.5.2.**
+
 ## skribble_maps [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.1) (2026-12-12)
 
 ### Changed

@@ -4,6 +4,46 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
+
+Grouped release for `main`.
+
+### Features
+
+#### Compact Iconify icon catalogs and add tree-shakeable MaterialRoughIcons
+
+_Packages:_ 🟢 _skribble_, 🟢 _skribble_icons_simple_, 🟢 _skribble_icons_lucide_, 🟢 _skribble_icons_bxs_, 🟢 _skribble_icons_cib_, 🟠 _skribble_icons_, 🟠 _skribble_icons_material_, 🟠 _skribble_emoji_gen_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #323](https://github.com/openbudgetfun/skribble/pull/323)
+
+- **Iconify catalog compaction (`skribble_emoji_gen`, `skribble_icons_{simple,cib,lucide,bxs}`, `skribble_core`)**: Added `minBendLength` to `SvgTransform.path` / `extractShapesFromMarkup` so micro-edges shorter than 2 units stay straight lines instead of inflating into 3-decimal cubics, compacted all generated Iconify SVG paths with `compactSvgPath`, and omitted redundant default `fillRule: WiredSvgFillRule.nonZero`. Compressed pub archive sizes dropped by 1.9–3.3× (`skribble_icons_simple` 3.00 → 1.00 MiB, `skribble_icons_cib` 1.00 → 0.30 MiB, `skribble_icons_lucide` 0.33 → 0.17 MiB, `skribble_icons_bxs` 0.18 → 0.08 MiB), and `rust/core/src/icons/lucide.rs` shrank from 1.8 MB to 1.1 MB.
+- **Tree-shakeable `MaterialRoughIcons` (`skribble_icons_material`, `skribble_icons`, `skribble` generator)**: Emitted `abstract final class MaterialRoughIcons` with named `static const WiredSvgIconData` entries (including legacy aliases) mirroring Flutter's `Icons`, backed by `kMaterialRoughIcons`, cutting a single-icon release web build from 3.74 MB (1,186 KB gz) to 1.26 MB (420 KB gz). Removed unused `material.dart`/`cupertino.dart` imports from `skribble_icons_material.dart`.
+- **Example app & size budgets**: Migrated `apps/skribble_example` off `registerSkribbleIcons()` to `SkribbleGlyphs` + `MaterialRoughIcons.notes`, and tightened compressed package-size budgets for all icon catalog packages in `scripts/package_size_budgets.txt`.
+
+#### Speed up icons and emoji, compact emoji art, and add tree-shakeable emoji constants
+
+_Packages:_ 🟠 _skribble_, 🟠 _skribble_emoji_, 🟠 _skribble_emoji_gen_, 🟠 _dart:skribble_rough_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #322](https://github.com/openbudgetfun/skribble/pull/322)
+
+- **`skribble_rough`**: Added `InkStroke.fromPoints` to sample polyline contours directly without intermediate `Op`/`PointD` allocations.
+- **`skribble`**: Added pure-Dart `waverSvgPath`, `waverOval`, and `WaveredContour.toInkStroke`, bypassing Skia `PathMetric` FFI round-trips; hoisted `_WaverField` boundary trig; cached `WiredSvgIconData.hashCode` and `WiredSvgPathPrimitive.hashCode`; split colour-independent `WiredSvgIconGeometry` from `WiredSvgIconPainter` so ink and marker colour changes reuse prepared geometry; and switched icon hachures to fast rough centrelines.
+- **`skribble_emoji` & `skribble_emoji_gen`**: Compacted generated emoji SVG paths with `compactSvgPath`, hoisted repeated path constants, and added tree-shakeable `SkribbleEmojis`, `SkribbleEmojiArt`, `WiredEmoji.entry`, `WiredEmoji.art`, and `emojiDrawingForArt` so apps that name their emoji drop unused catalog entries and artwork in release builds; replaced per-entry `RegExp` calls in `EmojiEntry.identifier` with a single-pass code-unit loop; deduplicated contour wavering and cached per-shape `Paint` objects in `EmojiDrawing`; and tightened the `skribble_emoji` compressed package-size budget.
+
+#### Simplify rough ink outlines and cache decorations, glass, and boil frames
+
+_Packages:_ 🟠 _skribble_, 🟠 _dart:skribble_rough_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #320](https://github.com/openbudgetfun/skribble/pull/320)
+
+Rough pen outlines now simplify collinear points within a sub-pixel tolerance (cutting quadratic curves on a card by over 12x), `CompactSvgInkOutline` adds compact RDP-simplified SVG export to Dart, and number formatting and scanline hatching avoid per-coordinate `RegExp` and per-scanline list allocations.
+
+In Flutter, `RoughDrawing` defaults sketched fills to fast rough centrelines (with `inkSketch: true` available when variable-width hatch strokes are wanted), adds `RoughDrawing.layers` for multi-layer cached painters (`WiredGlassInkBase` and the search magnifier), compares `RoughBoxDecoration.filler` by value with a shared bounded LRU cache, and gives `WiredCanvas` a per-element LRU cache so `WiredBoil` recycles prepared drawings with zero steady-state regenerations.
+
+### Fixes
+
+- **Compact TrueType glyf outlines in Recursive fonts and tree-shake docs icons.** `TrueTypeFont` now encodes simple glyph coordinates losslessly with OpenType short-vector deltas, repeated-coordinate flags, and run-length-encoded flag runs, shrinking static Recursive faces by ~33% (saving 16.6 MB uncompressed and 3 MiB compressed across `skribble_font_recursive` with zero pixel changes). The documentation site also registers only the Material icons its live examples and map demos render, tree-shaking the rest of the 8,600+ icon catalog from its deferred web bundle. _Packages:_ 🟢 _skribble_font_recursive_, 🟢 _skribble_font_roughen_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #325](https://github.com/openbudgetfun/skribble/pull/325)
+
 ## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)
 
 Grouped release for `main`.

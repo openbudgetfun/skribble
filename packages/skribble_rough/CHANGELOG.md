@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
+
+### Features
+
+#### Speed up icons and emoji, compact emoji art, and add tree-shakeable emoji constants
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #322](https://github.com/openbudgetfun/skribble/pull/322)
+
+- **`skribble_rough`**: Added `InkStroke.fromPoints` to sample polyline contours directly without intermediate `Op`/`PointD` allocations.
+- **`skribble`**: Added pure-Dart `waverSvgPath`, `waverOval`, and `WaveredContour.toInkStroke`, bypassing Skia `PathMetric` FFI round-trips; hoisted `_WaverField` boundary trig; cached `WiredSvgIconData.hashCode` and `WiredSvgPathPrimitive.hashCode`; split colour-independent `WiredSvgIconGeometry` from `WiredSvgIconPainter` so ink and marker colour changes reuse prepared geometry; and switched icon hachures to fast rough centrelines.
+- **`skribble_emoji` & `skribble_emoji_gen`**: Compacted generated emoji SVG paths with `compactSvgPath`, hoisted repeated path constants, and added tree-shakeable `SkribbleEmojis`, `SkribbleEmojiArt`, `WiredEmoji.entry`, `WiredEmoji.art`, and `emojiDrawingForArt` so apps that name their emoji drop unused catalog entries and artwork in release builds; replaced per-entry `RegExp` calls in `EmojiEntry.identifier` with a single-pass code-unit loop; deduplicated contour wavering and cached per-shape `Paint` objects in `EmojiDrawing`; and tightened the `skribble_emoji` compressed package-size budget.
+
+#### Simplify rough ink outlines and cache decorations, glass, and boil frames
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #320](https://github.com/openbudgetfun/skribble/pull/320)
+
+Rough pen outlines now simplify collinear points within a sub-pixel tolerance (cutting quadratic curves on a card by over 12x), `CompactSvgInkOutline` adds compact RDP-simplified SVG export to Dart, and number formatting and scanline hatching avoid per-coordinate `RegExp` and per-scanline list allocations.
+
+In Flutter, `RoughDrawing` defaults sketched fills to fast rough centrelines (with `inkSketch: true` available when variable-width hatch strokes are wanted), adds `RoughDrawing.layers` for multi-layer cached painters (`WiredGlassInkBase` and the search magnifier), compares `RoughBoxDecoration.filler` by value with a shared bounded LRU cache, and gives `WiredCanvas` a per-element LRU cache so `WiredBoil` recycles prepared drawings with zero steady-state regenerations.
+
 ## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)
 
 ### Changed

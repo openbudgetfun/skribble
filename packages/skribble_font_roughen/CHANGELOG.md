@@ -2,6 +2,12 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
+
+### Fixes
+
+- **Compact TrueType glyf outlines in Recursive fonts and tree-shake docs icons.** `TrueTypeFont` now encodes simple glyph coordinates losslessly with OpenType short-vector deltas, repeated-coordinate flags, and run-length-encoded flag runs, shrinking static Recursive faces by ~33% (saving 16.6 MB uncompressed and 3 MiB compressed across `skribble_font_recursive` with zero pixel changes). The documentation site also registers only the Material icons its live examples and map demos render, tree-shaking the rest of the 8,600+ icon catalog from its deferred web bundle. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #325](https://github.com/openbudgetfun/skribble/pull/325)
+
 ## [0.5.1](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.1) (2026-12-12)
 
 ### Changed
