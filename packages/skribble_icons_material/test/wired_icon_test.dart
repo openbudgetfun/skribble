@@ -69,11 +69,8 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(
-          of: find.byType(WiredIcon),
-          matching: find.byType(RepaintBoundary),
-        ),
-        findsAtLeastNWidgets(1),
+        tester.getSize(find.byType(WiredSvgIcon)),
+        const Size.square(24),
       );
     });
 
