@@ -191,9 +191,19 @@ Future<void> runGenerateRoughIcons(List<String> args) async {
     final outputFile = File(
       options.outputPath ?? _defaultOutputPathForKit(options.kit),
     );
+    final effectiveClassName =
+        options.className ??
+        (options.kit == _kDefaultKit && options.mapName == _kDefaultMapName
+            ? 'MaterialRoughIcons'
+            : null);
     outputFile.createSync(recursive: true);
     outputFile.writeAsStringSync(
-      _renderGeneratedFile(icons, mapName: options.mapName),
+      _renderGeneratedFile(
+        icons,
+        mapName: options.mapName,
+        className: effectiveClassName,
+        fontGlyphs: fontGlyphs,
+      ),
     );
 
     if (options.formatOutput) await _formatGenerated(outputFile);
@@ -431,6 +441,7 @@ final class _ScriptOptions {
     this.fontOutputDir,
     this.fontDartOutputPath,
     this.mapName = _kDefaultMapName,
+    this.className,
     this.fontName = _kDefaultFontName,
     this.fontGeneratorExecutable = _kDefaultFontGeneratorExecutable,
     this.fontGeneratorPackage = _kDefaultFontGeneratorPackage,
@@ -472,6 +483,7 @@ final class _ScriptOptions {
   final String? fontOutputDir;
   final String? fontDartOutputPath;
   final String mapName;
+  final String? className;
   final String fontName;
   final String fontGeneratorExecutable;
   final String fontGeneratorPackage;
@@ -509,6 +521,7 @@ final class _ScriptOptions {
     String? fontOutputDir;
     String? fontDartOutputPath;
     var mapName = _kDefaultMapName;
+    String? className;
     var fontName = _kDefaultFontName;
     var fontGeneratorExecutable = _kDefaultFontGeneratorExecutable;
     var fontGeneratorPackage = _kDefaultFontGeneratorPackage;
@@ -621,6 +634,8 @@ final class _ScriptOptions {
           fontDartOutputPath = value;
         case '--map-name':
           mapName = value;
+        case '--class-name':
+          className = value;
         case '--font-name':
           fontName = value;
         case '--font-generator-executable':
@@ -706,6 +721,7 @@ final class _ScriptOptions {
       fontOutputDir: fontOutputDir,
       fontDartOutputPath: fontDartOutputPath,
       mapName: mapName,
+      className: className,
       fontName: fontName,
       fontGeneratorExecutable: fontGeneratorExecutable,
       fontGeneratorPackage: fontGeneratorPackage,
@@ -1549,17 +1565,107 @@ _SvgFillRule? _parseFillRule(String? value) {
 String _renderGeneratedFile(
   List<_GeneratedIcon> icons, {
   String mapName = _kDefaultMapName,
+  String? className,
+  List<_FontGlyph> fontGlyphs = const <_FontGlyph>[],
 }) {
   final buffer = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
-    ..writeln('// ignore_for_file: lines_longer_than_80_chars')
+    ..writeln(
+      className == null
+          ? '// ignore_for_file: lines_longer_than_80_chars'
+          : '// ignore_for_file: lines_longer_than_80_chars, '
+                'non_constant_identifier_names, constant_identifier_names',
+    )
     ..writeln()
     ..writeln("import '../wired_svg_icon_data.dart';")
-    ..writeln()
-    ..writeln(
-      'const Map<int, WiredSvgIconData> $mapName = '
-      '<int, WiredSvgIconData>{',
-    );
+    ..writeln();
+
+  if (className != null) {
+    final canonicalByCodePoint = <int, String>{
+      for (final icon in icons) icon.codePoint: icon.identifier,
+    };
+    final emittedNames = <String>{};
+    buffer
+      ..writeln(
+        "/// Every Material icon in skribble's hand-drawn catalog as a "
+        'named,',
+      )
+      ..writeln('/// tree-shakeable constant.')
+      ..writeln('///')
+      ..writeln(
+        '/// Pass a constant to `WiredSvgIcon(data: $className.home)` or',
+      )
+      ..writeln(
+        '/// `SkribbleIcon(data: $className.home)` so release builds keep '
+        'only',
+      )
+      ..writeln(
+        '/// the icons your app names instead of bundling the full map via',
+      )
+      ..writeln('/// `registerSkribbleMaterialIcons()`.')
+      ..writeln('abstract final class $className {');
+
+    for (final icon in icons) {
+      emittedNames.add(icon.identifier);
+      buffer
+        ..writeln('  /// The `${icon.identifier}` Material icon.')
+        ..writeln(
+          '  static const WiredSvgIconData ${icon.identifier} = '
+          'WiredSvgIconData(',
+        )
+        ..writeln('    width: ${_formatDouble(icon.data.width)},')
+        ..writeln('    height: ${_formatDouble(icon.data.height)},')
+        ..writeln('    primitives: <WiredSvgPrimitive>[');
+
+      for (final primitive in icon.data.primitives) {
+        buffer.writeln('      ${primitive.render()},');
+      }
+
+      buffer
+        ..writeln('    ],')
+        ..writeln('  );');
+    }
+
+    final aliases =
+        fontGlyphs
+            .where((glyph) => !emittedNames.contains(glyph.identifier))
+            .toList(growable: false)
+          ..sort((a, b) => a.identifier.compareTo(b.identifier));
+    for (final alias in aliases) {
+      final canonical = canonicalByCodePoint[alias.codePoint];
+      if (canonical == null || !emittedNames.add(alias.identifier)) continue;
+      buffer
+        ..writeln('  /// Alias for [$canonical].')
+        ..writeln(
+          '  static const WiredSvgIconData ${alias.identifier} = $canonical;',
+        );
+    }
+
+    buffer
+      ..writeln('}')
+      ..writeln()
+      ..writeln(
+        'const Map<int, WiredSvgIconData> $mapName = '
+        '<int, WiredSvgIconData>{',
+      );
+    for (final icon in icons) {
+      buffer
+        ..writeln('  // ${icon.identifier}')
+        ..writeln(
+          '  0x${icon.codePoint.toRadixString(16)}: '
+          '$className.${icon.identifier},',
+        );
+    }
+    buffer
+      ..writeln('};')
+      ..writeln();
+    return buffer.toString();
+  }
+
+  buffer.writeln(
+    'const Map<int, WiredSvgIconData> $mapName = '
+    '<int, WiredSvgIconData>{',
+  );
 
   for (final icon in icons) {
     buffer

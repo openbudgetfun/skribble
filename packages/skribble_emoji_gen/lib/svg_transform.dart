@@ -117,8 +117,13 @@ final class SvgTransform {
 
   /// Transforms and gently bends an outline before code generation.
   /// Shared coordinate displacement preserves joins and overlapping fills.
-  String path(String source) {
-    final proxy = _PathWriter(this);
+  ///
+  /// When [minBendLength] is positive, straight segments shorter than
+  /// [minBendLength] are kept as straight `L` commands instead of being
+  /// promoted to cubic Béziers, avoiding invisible micro-bends that inflate
+  /// generated icon catalogs.
+  String path(String source, {double minBendLength = 0}) {
+    final proxy = _PathWriter(this, minBendLength: minBendLength);
     writeSvgPathDataToPath(source, proxy);
 
     return proxy.output.toString();
@@ -129,8 +134,9 @@ final class SvgTransform {
 }
 
 final class _PathWriter extends PathProxy {
-  _PathWriter(this.transform);
+  _PathWriter(this.transform, {this.minBendLength = 0});
   final SvgTransform transform;
+  final double minBendLength;
   final StringBuffer output = StringBuffer();
   math.Point<double> cursor = const math.Point(0, 0);
   math.Point<double> start = const math.Point(0, 0);
@@ -166,6 +172,12 @@ final class _PathWriter extends PathProxy {
 
     if (length == 0) return;
 
+    if (length < minBendLength) {
+      output.write('L${format(end)}');
+      cursor = end;
+      return;
+    }
+
     // Opposing control offsets leave the endpoints and average direction
     // intact. A height-dependent displacement of endpoints made every set
     // lean like italic lettering, especially at a 24-unit viewBox.
@@ -191,7 +203,7 @@ final class _PathWriter extends PathProxy {
     final end = point(x3, y3);
     final delta = end - cursor;
     final length = delta.magnitude;
-    final normal = length == 0
+    final normal = length == 0 || length < minBendLength
         ? const math.Point<double>(0, 0)
         : math.Point(-delta.y / length, delta.x / length) *
               math.min(0.4, length / 12);
@@ -204,7 +216,11 @@ final class _PathWriter extends PathProxy {
 
   @override
   void close() {
-    line(start);
+    if ((start - cursor).magnitude >= minBendLength) {
+      line(start);
+    } else {
+      cursor = start;
+    }
     output.write('Z');
   }
 }

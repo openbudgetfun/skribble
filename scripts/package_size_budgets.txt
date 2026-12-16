@@ -28,8 +28,10 @@ skribble_emoji 0.75
 skribble_maps 5
 skribble_charts 5
 skribble_icons 5
-skribble_icons_material 10
-skribble_icons_lucide 10
-skribble_icons_bxs 5
-skribble_icons_cib 10
+# Icon catalogs compact SVG paths and omit invisible micro-segment bends.
+skribble_icons_simple 1.5
+skribble_icons_material 2
+skribble_icons_lucide 0.3
+skribble_icons_bxs 0.15
+skribble_icons_cib 0.5
 skribble_lints 5

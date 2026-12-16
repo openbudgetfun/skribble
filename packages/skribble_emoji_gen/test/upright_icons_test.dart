@@ -59,4 +59,13 @@ void main() {
     expect(path, endsWith('4.000 4.000Z'));
     expect(path, isNot(contains('NaN')));
   });
+
+  test('minBendLength keeps short micro-edges straight while bending stems', () {
+    final path = SvgTransform.parse('')
+        .path('M0 0L0.5 0L0.5 10Z', minBendLength: 2);
+    // The 0.5-unit micro-edge stays a straight L; the 10-unit stem bends to C.
+    expect(path, contains('L0.500 0.000'));
+    expect(path, contains('C'));
+    expect(path, endsWith('Z'));
+  });
 }

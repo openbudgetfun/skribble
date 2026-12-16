@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:skribble_emoji_gen/dart_identifier.dart';
 import 'package:skribble_emoji_gen/svg_shapes.dart';
+import 'package:skribble_rough/skribble_rough.dart';
 
 /// Filename of the pinned Iconify payload inside the cache directory.
 const _iconsJsonName = 'icons.json';
@@ -267,7 +268,7 @@ Future<String> _resolve(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $width $height">'
       '<g${_viewBoxTransform(width: width, height: height, left: left, top: top, rotate: rotate, hFlip: hFlip, vFlip: vFlip)}>$body</g></svg>';
 
-  final shapes = extractShapesFromMarkup(markup);
+  final shapes = extractShapesFromMarkup(markup, minBendLength: 2);
   if (shapes.isEmpty) {
     throw StateError('Icon "$prefix:$name" produced no drawable shapes.');
   }
@@ -278,11 +279,13 @@ Future<String> _resolve(
     ..writeln('    height: ${_num(height)},')
     ..writeln('    primitives: <WiredSvgPrimitive>[');
   for (final shape in shapes) {
+    final compactData = compactSvgPath(shape.data);
     buffer
       ..write('      WiredSvgPrimitive.path(')
-      ..write("'${_escape(shape.data)}'")
-      ..write(', fillRule: WiredSvgFillRule.')
-      ..write(shape.evenOdd ? 'evenOdd' : 'nonZero');
+      ..write("'${_escape(compactData)}'");
+    if (shape.evenOdd) {
+      buffer.write(', fillRule: WiredSvgFillRule.evenOdd');
+    }
     if (shape.fillColor != null) {
       buffer.write(", fillColor: '${_escape(shape.fillColor!)}'");
     }
