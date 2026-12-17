@@ -69,6 +69,12 @@ void main() {
     await tester.ensureVisible(find.byKey(QualityKeys.dark));
     await tester.tap(find.byKey(QualityKeys.dark));
     await tester.pumpAndSettle();
+    expect(find.text('Morning paper'), findsOneWidget);
+    final evening = WiredTheme.of(
+      tester.element(find.byKey(QualityKeys.title)),
+    );
+    expect(evening.fillColor, WiredPalette.night);
+    expect(evening.textColor, WiredPalette.paper);
     expect(
       tester.widget<Text>(find.byKey(QualityKeys.inputResult)).data,
       contains('café'),

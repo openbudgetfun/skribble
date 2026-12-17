@@ -31,6 +31,8 @@ The entry point registers the rough Material catalog before creating the app. Co
 
 Every page pushed over the home page starts its app bar with `StorybookBackButton`, skribble's own hand-drawn arrow, because `WiredAppBar` adds no back button and a desktop window has no back gesture. A category card on the home page fills with the marker colour while the keyboard focuses it.
 
+The sketchbook's evening journey switches from white paper to `WiredPalette.night` with `WiredPalette.paper` for text. It saves a note and switches off reminders, then checks that the note is still visible. Use the palette tokens when testing a theme change so the check follows the design across apps.
+
 Browser journeys scroll to the actual chart drawing point before tapping it, keeping the drawing interaction reachable with the bundled fonts at phone widths.
 
 ## Test it

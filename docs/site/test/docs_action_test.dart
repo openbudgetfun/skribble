@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +6,56 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_docs_site/src/docs_surface.dart';
 
 void main() {
+  testWidgets(
+    'hover tints a quiet action and keeps the current choice marked',
+    (tester) async {
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer();
+      addTearDown(mouse.removePointer);
+      final theme = WiredThemeData.colorway(WiredColorway.berry);
+      await tester.pumpWidget(
+        WiredMaterialApp(
+          wiredTheme: theme,
+          home: WiredScaffold(
+            body: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DocsAction(onPressed: () {}, child: const Text('Next')),
+                  DocsAction(
+                    selected: true,
+                    onPressed: () {},
+                    child: const Text('Here'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Color? fill(String label) {
+        final box = tester.widget<Container>(
+          find.descendant(
+            of: find.widgetWithText(DocsAction, label),
+            matching: find.byType(Container),
+          ),
+        );
+        return (box.decoration as RoughBoxDecoration?)?.fillStyle?.color;
+      }
+
+      expect(fill('Next'), isNull);
+      await mouse.moveTo(tester.getCenter(find.text('Next')));
+      await tester.pumpAndSettle();
+      expect(fill('Next'), theme.tintAt(1, amount: .16));
+      await mouse.moveTo(tester.getCenter(find.text('Here')));
+      await tester.pumpAndSettle();
+      expect(fill('Next'), isNull);
+      expect(fill('Here'), theme.markerColor);
+    },
+  );
+
   testWidgets('quiet actions support tab, space, enter, and button semantics', (
     tester,
   ) async {

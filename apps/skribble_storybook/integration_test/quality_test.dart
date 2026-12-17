@@ -168,11 +168,7 @@ void main() {
     await $.platform.web.resizeWindow(size: const Size(820, 1100));
     await $.pumpWidget(const WiredStudioPage());
     await $(QualityKeys.dark).tap();
-    await $('Morning paper').waitUntilVisible();
-    final theme = WiredTheme.of($.tester.element($(QualityKeys.title)));
-    if (theme.fillColor != const Color(0xff29232f)) {
-      throw StateError('The evening paper color was not applied.');
-    }
+    final evening = WiredTheme.of($.tester.element($(QualityKeys.title)));
 
     await $(QualityKeys.input).scrollTo();
     await $(QualityKeys.input).enterText('Ideas after sunset');
@@ -187,6 +183,13 @@ void main() {
     await $(QualityKeys.inputResult).waitUntilVisible();
     if ($(QualityKeys.inputResult).text != 'Ideas after sunset') {
       throw StateError('The evening palette lost the saved note.');
+    }
+    if (evening.fillColor != WiredPalette.night ||
+        evening.textColor != WiredPalette.paper) {
+      throw StateError(
+        'Expected white ink on night paper, got '
+        '${evening.textColor} on ${evening.fillColor}.',
+      );
     }
   });
 }

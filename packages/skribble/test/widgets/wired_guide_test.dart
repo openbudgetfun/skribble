@@ -11,6 +11,7 @@ void main() {
     double position, {
     bool motion = true,
     bool reduced = false,
+    Duration duration = const Duration(milliseconds: 560),
     double size = 40,
     double height = 200,
     TextDirection direction = TextDirection.ltr,
@@ -31,7 +32,11 @@ void main() {
               behavior: HitTestBehavior.opaque,
               child: SizedBox(
                 height: height,
-                child: WiredGuide.butterfly(position: position, size: size),
+                child: WiredGuide.butterfly(
+                  position: position,
+                  size: size,
+                  duration: duration,
+                ),
               ),
             ),
           ),
@@ -108,6 +113,19 @@ void main() {
       expect(location(tester).dy, closeTo(20, 0.01));
     },
   );
+
+  testWidgets('setting duration to zero lands an ongoing flight immediately', (
+    tester,
+  ) async {
+    await show(tester, 0);
+    await show(tester, 1);
+    await tester.pump(const Duration(milliseconds: 230));
+    expect(location(tester).dy, inExclusiveRange(20, 180));
+    await show(tester, 1, duration: Duration.zero);
+    expect(location(tester).dy, closeTo(180, .01));
+    await tester.pump();
+    expect(tester.binding.hasScheduledFrame, isFalse);
+  });
 
   testWidgets('RTL mirrors the bend and narrow bounds constrain the drawing', (
     tester,

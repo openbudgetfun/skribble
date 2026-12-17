@@ -41,6 +41,18 @@ void main() {
       expect(wired.strokeWidth, 3.5);
     });
 
+    test('an explicit card outline keeps its uniform width', () {
+      final material = WiredThemeData.cuddly().toThemeData().copyWith(
+        cardTheme: const CardThemeData(
+          shape: RoundedRectangleBorder(side: BorderSide(width: 3)),
+        ),
+      );
+      final restored = WiredThemeInterop.fromThemeData(material);
+      expect(restored.strokeWidth, 3);
+      expect(restored.controlStrokeWidth, 3);
+      expect(restored.surfaceStrokeWidth, 3);
+    });
+
     test('Notebook carries its three widths through the Material bridge', () {
       final original = WiredThemeData.cuddly();
       final material = original.toThemeData();
