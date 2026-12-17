@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [2.3.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.3.0) (2026-12-17)
+
+### Changed
+
+- **No package-specific changes were recorded; `skribble_site` was updated to 2.3.0.**
+
 ## [2.2.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.2.0) (2026-12-16)
 
 ### Changed

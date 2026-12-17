@@ -7,6 +7,12 @@ description: What changed on skribble.dev, release by release.
 
 What changed on skribble.dev, newest first. These notes come from the website's user-facing changesets and are added when the website is released. The packages keep their own changelogs: see the [releases on GitHub](https://github.com/openbudgetfun/skribble/releases).
 
+## [2.3.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.3.0) (2026-12-17)
+
+### Features
+
+- **Follow the butterfly through the sketchbook.** Check a task on the homepage and the butterfly guides you to the next one. Undo a task to send it back, even in mid-flight. The highlighted task and progress count stay visible with reduced motion. The interactive phone is still available in the pen comparison. Checkboxes, chips and fill samples give one short response on hover. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #327](https://github.com/openbudgetfun/skribble/pull/327)
+
 ## [2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)
 
 ### Features
