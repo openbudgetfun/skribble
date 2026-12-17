@@ -137,7 +137,10 @@ class DocArticle extends HookWidget {
       'blockquote' => Container(
         margin: const EdgeInsets.symmetric(vertical: 12),
         padding: const EdgeInsets.all(20),
-        decoration: docsSurface(context, color: const Color(0xffeef1df)),
+        decoration: docsSurface(
+          context,
+          color: WiredTheme.of(context).tintAt(3, amount: .16),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children.map((child) => _block(context, child)).toList(),
@@ -228,7 +231,9 @@ class DocArticle extends HookWidget {
               for (final (index, row) in rows.indexed)
                 TableRow(
                   decoration: index == 0
-                      ? const BoxDecoration(color: Color(0xfff3ebe4))
+                      ? BoxDecoration(
+                          color: WiredTheme.of(context).tintAt(1, amount: .16),
+                        )
                       : null,
                   children: [
                     for (final cell in row.children ?? <md.Node>[])

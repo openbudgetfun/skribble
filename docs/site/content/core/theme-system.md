@@ -25,17 +25,27 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 | `activeColor`         | `Color`          | `WiredPalette.sky`                     | Fill of switched-on controls: switches, checkboxes, radios, sliders, progress   |
 | `accents`             | `List<Color>`    | The `WiredColorway.sunny` washes       | Vivid washes for colour-coding content; read one with `accentAt(index)`         |
 | `errorColor`          | `Color`          | `WiredPalette.cherry`                  | Ink for errors, 5.3:1 on paper                                                  |
-| `strokeWidth`         | `double`         | `1.6` (`kWiredStrokeWidth`)            | Default border stroke width                                                     |
+| `strokeWidth`         | `double`         | `2` (`kWiredStrokeWidth`)              | Default border stroke width                                                     |
 | `roughnessLevel`      | `WiredRoughness` | `playful`                              | Coordinated defaults for borders, icons, pens, and lettering                    |
 | `pen`                 | `RoughPen`       | Level pen (`RoughPen.ink` for playful) | How lines are inked; an explicit constructor value overrides the preset         |
 | `roughness`           | `double`         | Level value (`1.5` for playful)        | Resolved amplitude; an explicit constructor value overrides the preset          |
-| `fontFamily`          | `String`         | `SkribbleNotoSketch` (`font` default)  | Resolved bundled or custom family                                               |
+| `fontFamily`          | `String`         | `SkribbleNoto` (`font` default)        | Resolved bundled or custom family                                               |
 | `fontPackage`         | `String?`        | Font package for bundled families      | Asset package (`WiredFont.packageFor`); null for custom app fonts               |
 | `qualifiedFontFamily` | `String`         | `packages/<fontPackage>/<fontFamily>`  | Full asset name the theme applies, with no `package:` on its text styles        |
 | `fontFamilyFallback`  | `List<String>?`  | `null`                                 | App font families tried after the main family, used as written                  |
 | `drawConfig`          | `DrawConfig`     | Derived from the level and amplitude   | Resolved drawing configuration; an explicit constructor config takes precedence |
 
 ### Outline colours
+
+Notebook is the default across colourways. In light mode, white paper makes a small mark of colour easy to spot. Night mode keeps indigo paper. Use the three pen widths to show what belongs together and where to act.
+
+| Role                                         | Theme value          | Default |
+| -------------------------------------------- | -------------------- | ------- |
+| Card, divider, table rule, app bar           | `surfaceStrokeWidth` | 1px     |
+| Idle field, chip, secondary button           | `controlStrokeWidth` | 1.5px   |
+| Primary action, selected chip, focused field | `strokeWidth`        | 2px     |
+
+The first two are half and three quarters of the full pen. A custom `borderColor` or `softenBorders: false` keeps a uniform width. Set `softenBorders: true` to use the hierarchy with custom ink.
 
 Built-in themes use four strengths of ink on light and dark paper.
 
@@ -614,7 +624,7 @@ WiredMaterialApp(
 
 <!-- {=docsRoughnessLevelTable} -->
 
-Playful is the default. The docs toolbar switches the ink between Gentle, Playful, and Expressive without resetting the current page; the default Noto Sketch lettering stays the same at every level. [Compare the original and roughened Casual, Linear, and Mono fonts](/core/font-comparison).
+Playful is the default. The docs toolbar switches the ink between Gentle, Playful, and Expressive without resetting the current page; the default Noto lettering stays the same at every level. [Compare the original and roughened Casual, Linear, and Mono fonts](/core/font-comparison).
 
 | Level        | Appearance                                   | Border amplitude | Font deformation | Casual family     |
 | ------------ | -------------------------------------------- | ---------------- | ---------------- | ----------------- |
@@ -622,9 +632,9 @@ Playful is the default. The docs toolbar switches the ink between Gentle, Playfu
 | `playful`    | Neat, lightly wavering notebook ink          | 1.1              | 20               | `SkribblePlayful` |
 | `expressive` | Strong lettering and locally wandering edges | 1.8              | 28               | `Skribble`        |
 
-The default typeface is `WiredFont.notoSketch`, Skribble Noto Sketch from the `skribble_font_noto_sketch` package. It is hand-drawn from Google Noto and keeps the same lettering at every roughness level, as do `WiredFont.noto` and `WiredFont.notoLively` (see [Compare the lettering](/core/font-comparison#skribble-noto)). Set `font: WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` on `WiredThemeData` for the Recursive typefaces from `skribble_font_recursive`, which follow the roughness level; the table lists the Casual family names. Declare the Recursive faces you use in your app's pubspec (`dart run skribble_font_recursive:pubspec_fonts`); they register under their plain names, so use `WiredFont.mono.familyFor(level)` with no `package` for code-only typography. An explicit `fontFamily` takes precedence.
+The default typeface is `WiredFont.noto`. Its round pen and subtle wobble keep numbers, short labels and longer paragraphs easy to read. The optional `WiredFont.notoSketch` and `WiredFont.notoLively` add more variation for short notes. See [Compare the lettering](/core/font-comparison#skribble-noto). Reserve Recursive for accents or code. Those faces follow the roughness level and need explicit registration in your app. See [Recursive faces](/getting-started/installation#recursive-faces).
 
-All levels keep the 1.6px pen width (`kWiredStrokeWidth`). Every Recursive face, in all seven weights and their italics, retains the source character coverage, advance widths, and shaping tables, so level changes do not intentionally reflow text. The fonts ship in the packages and work offline. Each of the three Recursive typefaces has 42 static faces: seven weights, upright and italic, at each of the three levels. Font deformation is the roughening strength per 1,000 units per em. Skribble Noto ships one Regular face per level, and Flutter synthesizes bold and italic from it. These are three static font levels, not a continuous variable-font axis; repeated occurrences of a character use the same outline.
+Notebook uses a 2px pen (`kWiredStrokeWidth`) for primary actions and selection, 1.5px for idle controls and 1px for card outlines and dividers. These widths scale with `strokeWidth`. Every Recursive face, in all seven weights and their italics, retains the source character coverage, advance widths, and shaping tables, so level changes do not intentionally reflow text. The fonts ship in the packages and work offline. Each of the three Recursive typefaces has 42 static faces: seven weights, upright and italic, at each of the three levels. Font deformation is the roughening strength per 1,000 units per em. skribble Noto ships one Regular face per level, and Flutter synthesizes bold and italic from it. The three levels are separate font families. Plain Noto keeps letter shapes consistent. Sketch varies repeated Latin letters.
 
 <!-- {/docsRoughnessLevelTable} -->
 
@@ -669,7 +679,7 @@ The [design kit](../reference/design-kit) collects pen width, stable seeds, roug
 
 ## Storybook lettering and borders
 
-The storybook bundles `skribble_font_noto_sketch` and the other Skribble Noto levels, and declares every `skribble_font_recursive` face in its pubspec. Its toolbar starts on Noto Sketch and selects any bundled typeface alongside Gentle, Playful, or Expressive ink. The font specimen covers weights 300 through 900 and italics; the variable-font page lets you change weight, casualness, monospace, slant, and cursive letterforms.
+The storybook bundles `skribble_font_noto` and the other skribble Noto levels, and declares every `skribble_font_recursive` face in its pubspec. Its toolbar starts on Noto and selects any bundled typeface alongside Gentle, Playful, or Expressive ink. The font specimen covers weights 300 through 900 and italics; the variable-font page lets you change weight, casualness, monospace, slant, and cursive letterforms.
 
 Rounded borders retain smooth corner joins while long edges wander locally. Gentle keeps the softer bowed treatment. Playful and Expressive introduce several small changes of direction along wide cards, without increasing their layout size.
 

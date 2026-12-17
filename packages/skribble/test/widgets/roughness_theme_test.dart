@@ -72,14 +72,14 @@ void main() {
     },
   );
 
-  test('the default Noto Sketch lettering stays put at every level', () {
+  test('the default Noto lettering stays put at every level', () {
     for (final level in WiredRoughness.values) {
       final theme = WiredThemeData(roughnessLevel: level);
-      expect(theme.fontFamily, 'SkribbleNotoSketch');
-      expect(theme.fontPackage, 'skribble_font_noto_sketch');
+      expect(theme.fontFamily, 'SkribbleNoto');
+      expect(theme.fontPackage, 'skribble_font_noto');
       expect(
         theme.toThemeData().textTheme.bodyMedium!.fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
     }
   });

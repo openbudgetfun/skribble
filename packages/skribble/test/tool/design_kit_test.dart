@@ -8,6 +8,27 @@ import 'package:xml/xml.dart';
 import '../../tool/design_kit.dart';
 
 void main() {
+  test('editable shapes carry the same role widths as the Flutter theme', () {
+    final shapes = jsonDecode(
+      File('../../docs/design/geometry.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final theme = WiredThemeData();
+    for (final level in WiredRoughness.values) {
+      for (final (name, pen, width) in [
+        ('dialog', 'surface', theme.surfaceStrokeWidth),
+        ('card', 'surface', theme.surfaceStrokeWidth),
+        ('button', 'control', theme.controlStrokeWidth),
+        ('input', 'control', theme.controlStrokeWidth),
+        ('filled-button', 'emphasis', theme.strokeWidth),
+        ('fab', 'emphasis', theme.strokeWidth),
+      ]) {
+        final shape = shapes['$name/${level.name}'] as Map<String, dynamic>;
+        expect(shape['pen'], pen);
+        expect(shape['strokeWidth'], width);
+      }
+    }
+  });
+
   test(
     'export copies every font, notices and portable reduced-motion links',
     () async {
@@ -20,6 +41,37 @@ void main() {
       final manifestFile = File('${destination.path}/manifest.json');
       final firstManifest = await manifestFile.readAsString();
       final manifest = jsonDecode(firstManifest) as Map<String, dynamic>;
+      final theme = WiredThemeData();
+      expect(manifest['theme'], 'Notebook');
+      final figma = manifest['figma'] as Map<String, dynamic>;
+      expect(figma['family'], 'Skribble Noto');
+      expect(figma['style'], 'Regular');
+      expect(figma['font'], 'fonts/SkribbleNoto-Regular.ttf');
+      final plugin = File('${destination.path}/${figma['plugin']}');
+      final config =
+          jsonDecode(await plugin.readAsString()) as Map<String, dynamic>;
+      expect(config['networkAccess'], {
+        'allowedDomains': ['none'],
+      });
+      final script = File('${plugin.parent.path}/${config['main']}');
+      expect(
+        await script.readAsString(),
+        await File('${repository.path}/docs/design/figma-noto/code.js')
+            .readAsString(),
+      );
+      expect(manifest['strokeWidths'], {
+        'surface': theme.surfaceStrokeWidth,
+        'control': theme.controlStrokeWidth,
+        'emphasis': theme.strokeWidth,
+      });
+      expect(manifest['colors'], {
+        'paper': '#FFFFFF',
+        'ink': '#2A1A40',
+        'night': '#181232',
+        'marker': '#FADB2C',
+        'active': '#60CCFC',
+        'accent': '#FB6A50',
+      });
       final fonts = manifest['fonts'] as List<dynamic>;
       expect(fonts, hasLength(39));
       final first = fonts.first as Map<String, dynamic>;
@@ -68,10 +120,31 @@ void main() {
       expect(specimens, hasLength(18));
 
       for (final entry in specimens.cast<Map<String, dynamic>>()) {
+        final (pen, width, ink) = switch (entry['name']) {
+          'card' => (
+            'surface',
+            theme.surfaceStrokeWidth,
+            theme.surfaceBorderColor(),
+          ),
+          'field' => (
+            'control',
+            theme.controlStrokeWidth,
+            theme.controlBorderColor,
+          ),
+          _ => ('emphasis', theme.strokeWidth, theme.borderColor),
+        };
+        expect(entry['pen'], pen);
+        expect(entry['strokeWidth'], width);
         final reduced = File(
           '${destination.path}/${entry['reducedMotionFile']}',
         );
         final svg = XmlDocument.parse(await reduced.readAsString());
+        final layer = svg
+            .findAllElements('g')
+            .singleWhere((group) => group.getAttribute('id') == 'ink');
+        final hex = ink.toARGB32().toRadixString(16).substring(2).toUpperCase();
+        expect(layer.getAttribute('fill'), '#$hex');
+        expect(layer.getAttribute('stroke'), '#$hex');
         expect(svg.findAllElements('animate'), isEmpty);
         expect(svg.findAllElements('image'), isEmpty);
         expect(svg.findAllElements('text'), isEmpty);

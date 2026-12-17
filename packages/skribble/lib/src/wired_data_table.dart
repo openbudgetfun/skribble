@@ -89,9 +89,9 @@ class WiredDataTable extends HookWidget {
             Positioned.fill(
               child: WiredCanvas(
                 painter: WiredRectangleBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.surfaceStrokeWidth,
                   fillColor: theme.fillColor,
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),
@@ -109,8 +109,8 @@ class WiredDataTable extends HookWidget {
                       y1: 0,
                       x2: double.infinity,
                       y2: 0,
-                      strokeWidth: theme.strokeWidth,
-                      borderColor: theme.borderColor,
+                      strokeWidth: theme.surfaceStrokeWidth,
+                      borderColor: theme.surfaceBorderColor(),
                     ),
                     fillerType: RoughFilter.noFiller,
                   ),
@@ -123,12 +123,12 @@ class WiredDataTable extends HookWidget {
                       height: theme.inkExtent,
                       child: WiredCanvas(
                         painter: WiredLineBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: theme.surfaceStrokeWidth,
                           x1: 0,
                           y1: 0,
                           x2: double.infinity,
                           y2: 0,
-                          borderColor: theme.borderColor,
+                          borderColor: theme.surfaceBorderColor(),
                         ),
                         fillerType: RoughFilter.noFiller,
                       ),

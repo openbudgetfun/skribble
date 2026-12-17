@@ -15,24 +15,24 @@ For Rust, `skribble_rough` is a port of the same engine that draws byte-identica
 
 ## Use the bundled fonts
 
-The kit includes the default Skribble Noto Sketch face, the Soft and Lively Noto levels, and the Regular, Bold, Italic, and Bold Italic faces of every Recursive family. For a web page using the default Noto Sketch lettering:
+The kit includes the default skribble Noto face, the Sketch and Lively Noto levels, and the Regular, Bold, Italic, and Bold Italic faces of every Recursive family. For a web page using the default Noto lettering:
 
 ```css
 @font-face {
-  font-family: 'SkribbleNotoSketch';
-  src: url('fonts/SkribbleNotoSketch-Regular.ttf') format('truetype');
+  font-family: 'SkribbleNoto';
+  src: url('fonts/SkribbleNoto-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 
 body {
-  font-family: 'SkribbleNotoSketch', sans-serif;
+  font-family: 'SkribbleNoto', sans-serif;
 }
 ```
 
-Noto Sketch has one Regular face, so leave `font-synthesis` on for bold and italic. It covers Latin, Greek, and Cyrillic; add files from the Skribble Noto Sketch font kit on the [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) for other scripts, such as `SkribbleNotoSketchJP` or `SkribbleNotoSketchArabic`, and list them after it in `font-family`.
+Noto has one Regular face, so leave `font-synthesis` on for bold and italic. It covers Latin, Greek, and Cyrillic; add files from the skribble Noto font kit on the [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) for other scripts, such as `SkribbleNotoJP` or `SkribbleNotoArabic`, and list them after it in `font-family`.
 
-Native platforms can bundle the same TTF files. Use the PostScript names in the kit's `manifest.json` where the platform requires them, such as `SkribbleNotoSketch-Regular` for `UIFont`. For a Recursive family, keep all four faces together, set `font-synthesis: none`, and retain the OFL notice.
+Native platforms can bundle the same TTF files. Use the PostScript names in the kit's `manifest.json` where the platform requires them, such as `SkribbleNoto-Regular` for `UIFont`. For a Recursive family, keep all four faces together, set `font-synthesis: none`, and retain the OFL notice.
 
 ## Generate a derived font
 

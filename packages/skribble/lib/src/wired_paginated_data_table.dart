@@ -86,8 +86,8 @@ class WiredPaginatedDataTable extends HookWidget {
           drawConfig: theme.drawConfig,
           shape: RoughBoxShape.rectangle,
           borderStyle: RoughDrawingStyle(
-            width: theme.strokeWidth,
-            color: theme.borderColor,
+            width: theme.surfaceStrokeWidth,
+            color: theme.surfaceBorderColor(),
           ),
         ),
         child: PaginatedDataTable(

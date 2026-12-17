@@ -147,7 +147,6 @@ Builder(
         painter: WiredRectangleBase(
           fillColor: const Color(0xfff6dfd5),
           borderColor: theme.borderColor,
-          strokeWidth: 2,
           leftIndent: 10,
           rightIndent: 10,
         ),

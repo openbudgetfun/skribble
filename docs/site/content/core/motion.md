@@ -5,6 +5,12 @@ description: Draw borders and hatch fills with standard Flutter animations, casc
 
 # Ink motion
 
+## Follow a changing destination
+
+Use [a butterfly in the margin](/widgets/flourishes#guide-the-next-step) for a short sequence. Keep one `WiredGuide.butterfly` mounted and update its `position`. An interrupted flight turns from the current position. An unchanged step stays still. The guide follows `WiredMotion` and the platform’s reduced-motion setting. It does not change focus or handle taps.
+
+## Draw an entrance
+
 Wrap a group of Wired widgets to draw its ink into place. Text, icons, layout, semantics, and hit targets stay stable throughout the reveal.
 
 ```dart

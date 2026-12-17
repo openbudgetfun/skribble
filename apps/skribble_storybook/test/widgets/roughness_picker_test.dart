@@ -39,7 +39,7 @@ void main() {
       tester.getSemantics(toggle),
       isSemantics(
         label: 'Ink and typeface',
-        value: 'Playful · Sketch',
+        value: 'Playful · Noto',
         isButton: true,
         hasTapAction: true,
         hasExpandedState: true,
@@ -152,7 +152,7 @@ void main() {
         DefaultTextStyle.of(tester.element(find.text('Ink style')))
             .style
             .fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
       await tester.tap(find.text('Expressive'));
       await tester.pumpAndSettle();
@@ -160,8 +160,8 @@ void main() {
         DefaultTextStyle.of(tester.element(find.text('Ink style')))
             .style
             .fontFamily,
-        // Noto Sketch is a fixed level: the ink changes, the lettering stays.
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        // Noto is a fixed level: the ink changes, the lettering stays.
+        'packages/skribble_font_noto/SkribbleNoto',
       );
       expect(tester.takeException(), isNull);
     } finally {

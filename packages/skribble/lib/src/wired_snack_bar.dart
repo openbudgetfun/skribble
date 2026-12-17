@@ -65,8 +65,8 @@ class WiredSnackBarContent extends HookWidget {
           drawConfig: theme.drawConfig,
           shape: RoughBoxShape.rectangle,
           borderStyle: RoughDrawingStyle(
-            width: theme.strokeWidth,
-            color: theme.borderColor,
+            width: theme.surfaceStrokeWidth,
+            color: theme.surfaceBorderColor(),
           ),
           fillStyle: RoughDrawingStyle(color: theme.fillColor),
           filler: SolidFiller(FillerConfig.build()),

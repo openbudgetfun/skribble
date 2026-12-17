@@ -1,9 +1,9 @@
-Material dependency audit — 75 core files and 5 compat files import material/cupertino
+Material dependency audit — 73 core files and 5 compat files import material/cupertino
 
   skin     (wraps a Material/Cupertino widget): 63
-  helpers  (constants/theme only):              12
+  helpers  (constants/theme only):              10
   compat   (sanctioned interop layer):          5
-  core total (target: 0):                       75
+  core total (target: 0):                       73
 
 skin      material         packages/skribble/lib/src/canvas/wired_ink_splash.dart
 compat    material         packages/skribble/lib/src/compat/rough_input_border.dart
@@ -29,15 +29,13 @@ skin      material         packages/skribble/lib/src/wired_checkbox.dart
 skin      material         packages/skribble/lib/src/wired_chip.dart
 skin      material         packages/skribble/lib/src/wired_choice_chip.dart
 skin      material         packages/skribble/lib/src/wired_combo.dart
-helpers   material+cupertino packages/skribble/lib/src/wired_cupertino_action_sheet.dart
-skin      material+cupertino packages/skribble/lib/src/wired_cupertino_alert_dialog.dart
-helpers   cupertino        packages/skribble/lib/src/wired_cupertino_button.dart
+helpers   material         packages/skribble/lib/src/wired_cupertino_action_sheet.dart
+skin      material         packages/skribble/lib/src/wired_cupertino_alert_dialog.dart
 skin      cupertino        packages/skribble/lib/src/wired_cupertino_date_picker.dart
 skin      cupertino        packages/skribble/lib/src/wired_cupertino_navigation_bar.dart
 helpers   cupertino        packages/skribble/lib/src/wired_cupertino_picker.dart
 skin      material         packages/skribble/lib/src/wired_cupertino_scaffold.dart
 helpers   cupertino        packages/skribble/lib/src/wired_cupertino_segmented_control.dart
-helpers   cupertino        packages/skribble/lib/src/wired_cupertino_slider.dart
 helpers   cupertino        packages/skribble/lib/src/wired_cupertino_switch.dart
 skin      cupertino        packages/skribble/lib/src/wired_cupertino_tab_bar.dart
 skin      material+cupertino packages/skribble/lib/src/wired_cupertino_text_field.dart

@@ -75,7 +75,7 @@ class WiredBottomAppBar extends HookWidget {
                   height: theme.inkExtent,
                   child: WiredCanvas(
                     painter: WiredLineBase(
-                      strokeWidth: theme.strokeWidth,
+                      strokeWidth: theme.surfaceStrokeWidth,
                       x1: 0,
                       y1: 1,
                       x2: double.maxFinite,

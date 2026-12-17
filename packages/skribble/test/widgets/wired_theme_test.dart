@@ -6,6 +6,20 @@ import '../helpers/pump_app.dart';
 
 void main() {
   group('WiredThemeData', () {
+    test('Notebook has white paper and three proportional line weights', () {
+      final theme = WiredThemeData();
+      expect(theme.paperBackgroundColor, const Color(0xffffffff));
+      expect(theme.surfaceStrokeWidth, 1);
+      expect(theme.controlStrokeWidth, 1.5);
+      expect(theme.strokeWidth, 2);
+      final heavy = theme.copyWith(strokeWidth: 4);
+      expect(heavy.surfaceStrokeWidth, 2);
+      expect(heavy.controlStrokeWidth, 3);
+      final uniform = heavy.copyWith(softenBorders: false);
+      expect(uniform.controlStrokeWidth, 4);
+      expect(uniform.surfaceStrokeWidth, 4);
+    });
+
     test('has correct default values', () {
       final theme = WiredThemeData();
 
@@ -18,13 +32,13 @@ void main() {
       expect(theme.accents, WiredColorway.sunny.accents);
       expect(theme.errorColor, WiredPalette.cherry);
       expect(theme.strokeWidth, kWiredStrokeWidth);
-      expect(theme.strokeWidth, 1.6);
+      expect(theme.strokeWidth, 2);
       expect(theme.roughness, 1.1);
       expect(theme.fontFamily, skribbleFontFamily);
     });
 
-    test('skribbleFontFamily constant is SkribbleNotoSketch', () {
-      expect(skribbleFontFamily, 'SkribbleNotoSketch');
+    test('skribbleFontFamily constant is SkribbleNoto', () {
+      expect(skribbleFontFamily, 'SkribbleNoto');
     });
 
     test('drawConfig uses the playful geometry when not provided', () {
@@ -150,19 +164,19 @@ void main() {
 
       expect(
         materialTheme.textTheme.bodyLarge?.fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
       expect(
         materialTheme.textTheme.bodyMedium?.fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
       expect(
         materialTheme.textTheme.headlineMedium?.fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
       expect(
         materialTheme.textTheme.titleLarge?.fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
     });
 

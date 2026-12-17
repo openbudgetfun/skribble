@@ -12,7 +12,7 @@ The other levels are [`skribble_font_noto`](https://pub.dev/packages/skribble_fo
 flutter pub add skribble_font_noto_sketch
 ```
 
-This is skribble's default typeface. No code is required: Flutter registers the `SkribbleNotoSketch` family from this package's pubspec, and `WiredThemeData` uses it unless you choose another font. Select it explicitly when a parent theme chose a different one:
+Sketch is an optional face for expressive notes. Flutter registers the `SkribbleNotoSketch` family from this package. Select it explicitly where needed.
 
 ```dart
 import 'package:skribble/skribble.dart';

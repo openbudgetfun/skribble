@@ -5,6 +5,7 @@ import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
+import 'package:skribble_site/src/sections/hero.dart';
 
 /// A slow, endless strip of widget names.
 class Marquee extends StatelessComponent {
@@ -352,6 +353,10 @@ class PenComparison extends StatelessComponent {
         el('div', [
           anchor(SiteLinks.theming, [t('Theme your app')]),
         ], 'section-actions'),
+        el('details', [
+          el('summary', [t('Try the three pens on a phone')]),
+          const Phone(),
+        ], 'pen-phone'),
       ],
     );
   }

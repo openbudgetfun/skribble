@@ -39,8 +39,8 @@ class WiredBottomSheet extends HookWidget {
                 y1: 0,
                 x2: double.infinity,
                 y2: 0,
-                strokeWidth: theme.strokeWidth,
-                borderColor: theme.borderColor,
+                strokeWidth: theme.surfaceStrokeWidth,
+                borderColor: theme.surfaceBorderColor(),
               ),
               fillerType: RoughFilter.noFiller,
             ),
@@ -54,9 +54,9 @@ class WiredBottomSheet extends HookWidget {
                 height: 4,
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     borderRadius: BorderRadius.circular(2),
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.hachureFiller,
                   fillerConfig: FillerConfig.build(hachureGap: 1.0),

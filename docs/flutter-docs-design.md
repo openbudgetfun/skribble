@@ -1,13 +1,13 @@
 # Flutter documentation design
 
-The docs should demonstrate skribble while helping developers read, copy, and use it. Preserve the hand-drawn identity and the existing Markdown corpus. Use warm paper for reading, dark plum ink, and coral, moss, golden yellow, and lilac for meaningful interactive examples. Playful is the default; the other styles stay available.
+Use Notebook to teach skribble through working examples. White paper and deep indigo ink leave room for plain skribble Noto. Use tomato for the main action, sky for active controls and a sunshine swipe behind the current page. Keep instructions readable while the examples move.
 
 ## Grounding
 
 This refines the existing Wired identity under the user's request. No fresh identity roll or replacement concept is needed.
 
 - THESIS: teach the library through working examples made from the library.
-- OWN-WORLD: warm paper, hand-lettered plum text, rough ink, restrained marker overlap, and coloured hatching.
+- Use one fine surface line per group. Give idle controls 1.5 logical pixels and full-strength actions 2. Reserve a little margin for a hand-drawn guide.
 - STORY: try the small note, then read and copy the components that make it work.
 - FIRST VIEWPORT: the hand-lettered introduction and a usable note establish the style on desktop and phone.
 - FORM: generous reading space, persistent desktop navigation, compact mobile navigation, and real Wired controls.

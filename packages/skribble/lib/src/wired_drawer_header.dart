@@ -53,9 +53,9 @@ class WiredDrawerHeader extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     fillColor: theme.borderColor.withValues(alpha: 0.06),
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.hachureFiller,
                   fillerConfig: FillerConfig.build(hachureGap: 4.0),
@@ -82,12 +82,12 @@ class WiredDrawerHeader extends HookWidget {
               height: theme.inkExtent,
               child: WiredCanvas(
                 painter: WiredLineBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.surfaceStrokeWidth,
                   x1: 0,
                   y1: 1,
                   x2: double.maxFinite,
                   y2: 1,
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),
@@ -154,9 +154,9 @@ class WiredUserAccountsDrawerHeader extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     fillColor: theme.borderColor.withValues(alpha: 0.08),
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.hachureFiller,
                   fillerConfig: FillerConfig.build(hachureGap: 4.0),
@@ -216,12 +216,12 @@ class WiredUserAccountsDrawerHeader extends HookWidget {
               height: theme.inkExtent,
               child: WiredCanvas(
                 painter: WiredLineBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.surfaceStrokeWidth,
                   x1: 0,
                   y1: 1,
                   x2: double.maxFinite,
                   y2: 1,
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),

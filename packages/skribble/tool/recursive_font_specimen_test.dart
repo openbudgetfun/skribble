@@ -31,7 +31,7 @@ void main() {
       final noto = FontLoader('SpecimenNoto')
         ..addFont(
           File(
-            '../skribble_font_noto_sketch/assets/fonts/SkribbleNotoSketch-Regular.ttf',
+            '../skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf',
           ).readAsBytes().then(ByteData.sublistView),
         );
       await noto.load();
@@ -90,7 +90,7 @@ void main() {
         final rows = <Widget>[
           text('skribble lettering', size: 28),
           const SizedBox(height: 8),
-          text('Default · Noto Sketch'),
+          text('Default · Noto'),
           const SizedBox(height: 4),
           text('Little plans, lovely days.', size: 24),
           const SizedBox(height: 28),

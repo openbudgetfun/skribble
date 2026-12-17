@@ -7,7 +7,7 @@ import 'package:skribble_emoji/skribble_emoji.dart';
 ///
 /// `tool/share_card_test.dart` renders it to `share-card.png` when the docs
 /// are built, so the image always shows the current lettering and ink. It
-/// draws in the theme's own typeface, Noto Sketch by default.
+/// draws in the theme's own typeface, Noto by default.
 class ShareCard extends StatelessWidget {
   /// Creates the share card.
   const ShareCard({super.key});

@@ -6,6 +6,7 @@ import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_element.dart';
 import 'wired_paint.dart';
+import 'wired_theme.dart';
 
 /// The padding every rectangular skribble button shares. The surface around
 /// the button owns the minimum height, so the ink's own inset is included.
@@ -136,13 +137,50 @@ abstract class WiredButtonBase extends HookWidget {
             );
 
             return buildWiredElement(
-              child: background == null
-                  ? surface
-                  : Stack(children: [background, surface]),
+              child: CustomPaint(
+                foregroundPainter: _FocusRing(
+                  states,
+                  WiredTheme.of(context).borderColor,
+                ),
+                child: background == null
+                    ? surface
+                    : Stack(children: [background, surface]),
+              ),
             );
           },
         );
       },
     );
   }
+}
+
+// The button updates its states during build, so listen only for paint.
+// Keyboard focus stays clear even when decorative ink feedback is off.
+class _FocusRing extends CustomPainter {
+  _FocusRing(this.states, this.ink) : super(repaint: states);
+
+  final WidgetStatesController states;
+  final Color ink;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (!states.value.contains(WidgetState.focused) ||
+        states.value.contains(WidgetState.disabled)) {
+      return;
+    }
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (Offset.zero & size).inflate(4),
+        const Radius.circular(12),
+      ),
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FocusRing oldDelegate) =>
+      oldDelegate.states != states || oldDelegate.ink != ink;
 }

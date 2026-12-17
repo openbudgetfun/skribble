@@ -46,7 +46,7 @@ const double kWiredFitTextMinFontSize = 9;
 /// bar) fit their labels this way already.
 ///
 /// Shrinking scales the laid-out text, so it works with any font, including
-/// the default Noto Sketch, and keeps the reader's text scale: with larger
+/// the default Noto, and keeps the reader's text scale: with larger
 /// text the label starts larger and its floor is larger too. The floors are
 /// measured against the font size of [style] merged over the ambient
 /// [DefaultTextStyle]; a wrapped child with its own, different font size

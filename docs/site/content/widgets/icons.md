@@ -11,6 +11,8 @@ The core package ships 51 of its own drawings, `SkribbleGlyphs`, which Wired wid
 
 ---
 
+In the storybook, open **Rough icons** to compare Regular, Outlined, Rounded and Sharp. The marker colour follows the style as you filter. Enter words such as `access alarm`, the identifier `access_alarm` or a hexadecimal code point. Select a drawing to see its exact identifier and compare it at 24, 48 and 96 logical pixels.
+
 ## WiredIcon
 
 Draws a Flutter `IconData` by hand. It looks the icon up in the registered catalog (see [Activating Material icons](#activating-material-icons)). Without a catalog, about sixty common Material icons — home, search, check, close, the arrows and chevrons, and more — are drawn with the matching `SkribbleGlyphs`. Anything else falls back to Flutter's `Icon`.
@@ -59,7 +61,7 @@ const Wrap(
 
 - **Strokes** (Lucide, `SkribbleGlyphs`) are inked thinner or bolder by the theme pen.
 - **Silhouettes** (Material, Boxicons, brand marks) grow or shrink evenly along their edges. Shrinking keeps narrow counters open; very bold weights fill the smallest gaps, as a bold typeface does.
-- **The theme's ink weight** scales icons too, in proportion to a 2.4 pen: the default 1.6 pen (`kWiredStrokeWidth`) draws them a little lighter, and `strokeWidth: 3.6` draws them half again as bold as 2.4, so one setting controls borders and icons together.
+- **The theme's ink weight** scales icons too, in proportion to a 2.4 pen: the default 2px pen (`kWiredStrokeWidth`) draws them a little lighter, and `strokeWidth: 3.6` draws them half again as bold as 2.4, so one setting controls borders and icons together.
 
 ```dart
 // Live example: glyphs

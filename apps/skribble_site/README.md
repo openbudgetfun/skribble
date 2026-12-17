@@ -23,17 +23,17 @@ dart run apps/skribble_site/bin/build.dart \
 
 The build writes `index.html`, `404.html`, `site.js`, `fills.html` (the fill gallery's extra seeds, which `site.js` fetches as the gallery comes near), the favicon, the fonts, and the featured emoji (from `packages/skribble_emoji/art`, with palette tokens resolved). `web/site.css` is minified and inlined into each page, so the first paint waits on no stylesheet request.
 
-Fonts come from the font packages: the Recursive families from `packages/skribble_font_recursive`, and Skribble Noto at each level from `packages/skribble_font_noto`, `skribble_font_noto_sketch`, and `skribble_font_noto_lively`. A family is left out until its package is in the workspace. Each face is written as four WOFF2 slices (`WebFontSubset` in `lib/src/assets.dart`: ASCII and common punctuation, other symbols, accented Latin-1 letters, and Latin Extended-A), with `pyftsubset` from [fontTools](https://fonttools.readthedocs.io/en/latest/subset/) (in `devenv shell`, or `pip install fonttools brotli`). Each slice has its own `@font-face` with a [`unicode-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range), so English copy downloads only the core slice: 27 KB for Noto Sketch, against 73 KB for the whole range as WOFF. Only the OpenType features browsers apply by default are kept.
+Fonts come from the font packages: the Recursive families from `packages/skribble_font_recursive`, and skribble Noto at each level from `packages/skribble_font_noto`, `skribble_font_noto_sketch`, and `skribble_font_noto_lively`. A family is left out until its package is in the workspace. Each face is written as four WOFF2 slices (`WebFontSubset` in `lib/src/assets.dart`: ASCII and common punctuation, other symbols, accented Latin-1 letters, and Latin Extended-A), with `pyftsubset` from [fontTools](https://fonttools.readthedocs.io/en/latest/subset/) (in `devenv shell`, or `pip install fonttools brotli`). Each slice has its own `@font-face` with a [`unicode-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range), so English copy downloads only the core slice: 27 KB for Noto Sketch, against 73 KB for the whole range as WOFF. Only the OpenType features browsers apply by default are kept.
 
 The page preloads the core slices of the faces it uses above the fold (`criticalFaces` in `lib/src/assets.dart`) and stays hidden until they load, for at most 3 seconds, so it never paints in a fallback font and then reflows. Without JavaScript, nothing is hidden. The font tester's other families load only as the tester comes near.
 
 Sections below the hero use [`content-visibility: auto`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility), so the browser skips their layout, paint, and looping animations until they come near the viewport.
 
-The page is lettered in Skribble Noto Sketch, skribble's default typeface, with Recursive Mono for code. Headings use it too. It has one Regular face, and the stylesheet turns `font-synthesis` off, so headings keep that face rather than a synthesised bold. The other families only appear in the font tester.
+The homepage uses plain skribble Noto for everyday text. A short note and the underlined phrase use Sketch. Recursive Mono is reserved for code. The notebook has three native checkboxes. Each checkbox gives one brief motion cue on hover. A single `WiredGuide.butterfly` follows the first open item, returns to the count when the list is complete and settles immediately with reduced motion. The full phone demo lives in the pen comparison. Undoing a task sends the butterfly back to that row if it becomes the first open item.
 
 ## Link previews
 
-Every page carries Open Graph and Twitter card tags (`summary_large_image`) with its title and description. The image is `docs/share-card.png`, which the docs build renders from `docs/site/lib/src/share_card.dart` in Noto Sketch, so it never goes stale and is never committed. Check a preview after a deploy with a card validator such as [opengraph.xyz](https://www.opengraph.xyz/).
+Every page carries Open Graph and Twitter card tags (`summary_large_image`) with its title and description. The image is `docs/share-card.png`, which the docs build renders from `docs/site/lib/src/share_card.dart` in Noto, so it never goes stale and is never committed. Check a preview after a deploy with a card validator such as [opengraph.xyz](https://www.opengraph.xyz/).
 
 ## How it fits together
 
@@ -57,6 +57,8 @@ The website deploys with releases, not with every push to `main`. This package i
 GitHub Pages serves only the root `404.html`. Before this page existed the documentation lived at the root, so the not-found page first retries a missing path under `docs/`, and sends links from the old skribble.dev font shop (`/monospace`, `/downloads`, and so on) to the lettering section.
 
 ## Tests
+
+Run `node docs/design/ink-study/capture.cjs --notebook` after building to [test flights in Chromium](../../docs/design/ink-study/README.md#rebuild-the-comparison).
 
 ```bash
 cd apps/skribble_site && dart test

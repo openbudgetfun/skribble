@@ -46,13 +46,14 @@ void main() {
       expect(find.byType(WiredAppBar), findsOneWidget);
     });
 
-    testWidgets('renders rough icons with identifier labels', (tester) async {
+    testWidgets('separates icon names from their style', (tester) async {
       await navigateToRoughIcons(tester);
 
       expect(find.byType(WiredIcon), findsWidgets);
-      // The grid lazily renders the first visible rows; the alphabetically
-      // first identifier must be among them.
-      expect(find.text('ac_unit'), findsOneWidget);
+      expect(find.text('Abc'), findsNWidgets(4));
+      expect(find.text('Outlined'), findsWidgets);
+      expect(find.text('Rounded'), findsWidgets);
+      expect(find.text('Sharp'), findsWidgets);
     });
 
     testWidgets('shows icon count text', (tester) async {
@@ -82,17 +83,19 @@ void main() {
       await tester.enterText(find.byType(TextField), 'ac_unit');
       await tester.pumpAndSettle();
 
-      // The matching cell label stays visible. The predicate skips the
-      // search field's own EditableText content — only grid Text labels
-      // match.
-      expect(
-        find.byWidgetPredicate(
-          (widget) => widget is Text && widget.data == 'ac_unit',
-        ),
-        findsOneWidget,
-      );
-      // Non-matching labels are filtered out of the lazy grid.
-      expect(find.text('add'), findsNothing);
+      expect(find.text('Ac unit'), findsNWidgets(4));
+      expect(find.text('Abc'), findsNothing);
+    });
+
+    testWidgets('search accepts the words shown in the gallery', (
+      tester,
+    ) async {
+      await navigateToRoughIcons(tester);
+      await tester.enterText(find.byType(TextField), 'Access alarm rounded');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Access alarm'));
+      await tester.pumpAndSettle();
+      expect(find.text('access_alarm_rounded'), findsOneWidget);
     });
 
     testWidgets('search shows an empty state without matches', (tester) async {
@@ -115,11 +118,11 @@ void main() {
     testWidgets('opens a preview popup when an icon is tapped', (tester) async {
       await navigateToRoughIcons(tester);
 
-      await tester.tap(find.text('ac_unit'));
+      await tester.tap(find.text('Abc').first);
       await tester.pumpAndSettle();
 
       expect(find.byType(Dialog), findsOneWidget);
-      expect(find.text('ac_unit'), findsNWidgets(2));
+      expect(find.text('abc'), findsOneWidget);
       expect(find.text('24px'), findsOneWidget);
       expect(find.text('48px'), findsOneWidget);
       expect(find.text('96px'), findsOneWidget);
@@ -128,7 +131,7 @@ void main() {
     testWidgets('popup dismisses on outside tap', (tester) async {
       await navigateToRoughIcons(tester);
 
-      await tester.tap(find.text('ac_unit'));
+      await tester.tap(find.text('Abc').first);
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsOneWidget);
 

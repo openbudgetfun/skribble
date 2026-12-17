@@ -82,6 +82,55 @@ void main() {
       expect(tapped, isTrue);
     });
 
+    testWidgets('disabled destructive actions use quiet ink in a stack', (
+      tester,
+    ) async {
+      final night = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await pumpWired(
+        tester,
+        WiredCupertinoAlertDialog(
+          title: const Text('Notebook'),
+          actions: [
+            WiredCupertinoDialogAction(
+              onPressed: () {},
+              child: const Text('Save'),
+            ),
+            const WiredCupertinoDialogAction(
+              isDestructiveAction: true,
+              child: Text('Delete'),
+            ),
+            WiredCupertinoDialogAction(
+              onPressed: () {},
+              child: const Text('Cancel'),
+            ),
+          ],
+        ),
+        theme: night,
+      );
+      final remove = find.text('Delete');
+      expect(
+        tester.getCenter(remove).dy,
+        greaterThan(tester.getCenter(find.text('Save')).dy),
+      );
+      expect(
+        tester.getCenter(remove).dy,
+        lessThan(tester.getCenter(find.text('Cancel')).dy),
+      );
+      expect(
+        DefaultTextStyle.of(tester.element(remove)).style.color,
+        night.disabledTextColor,
+      );
+      expect(
+        tester.getSemantics(remove),
+        containsSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: false,
+          hasTapAction: false,
+        ),
+      );
+    });
+
     testWidgets('destructive action renders', (tester) async {
       await pumpSubject(
         tester,

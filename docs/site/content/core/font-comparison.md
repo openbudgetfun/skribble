@@ -1,11 +1,11 @@
 ---
 title: Compare the lettering
-description: Compare original and roughened Recursive Casual, Sans Linear, and Mono at real reading sizes, and meet Skribble Noto.
+description: Compare original and roughened Recursive Casual, Sans Linear, and Mono at real reading sizes, and meet skribble Noto.
 ---
 
 # Three kinds of lettering
 
-Choose `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` in `WiredThemeData` for the Recursive lettering; the default is Skribble Noto Sketch, [below](#skribble-noto). All three Recursive typefaces follow the inherited Gentle, Playful, or Expressive setting. Mono Linear provides equal character advances for code; the docs use it for syntax-highlighted examples.
+Choose `WiredFont.casual`, `WiredFont.linear`, or `WiredFont.mono` in `WiredThemeData` for the Recursive lettering; the default is skribble Noto, [below](#skribble-noto). All three Recursive typefaces follow the inherited Gentle, Playful, or Expressive setting. Mono Linear provides equal character advances for code; the docs use it for syntax-highlighted examples.
 
 ```dart
 // Static example: configuration
@@ -28,7 +28,7 @@ The families come from the `skribble_font_recursive` package, which registers no
 
 Each comparison uses the same generator, strength, weight, style, and size. Gentle uses strength 12, Playful 20, and Expressive 28 per 1,000 font units. These levels keep body text readable while retaining the source's character. Use **Code specimen** to compare aligned text, or type your own sample. On narrow screens the three specimens stack within each roughness level.
 
-The docs site loads the additional original, Linear, and variable specimens when you open this comparison. Normal article reading only downloads Noto Sketch and the Mono faces it uses for code, so the full font catalog does not delay the first page.
+The docs site loads the additional original, Linear, and variable specimens when you open this comparison. Normal article reading only downloads Noto and the Mono faces it uses for code, so the full font catalog does not delay the first page.
 
 ## How the handwriting is made
 
@@ -36,17 +36,17 @@ The Recursive families use the **Gentle lean** treatment. The generator reads th
 
 Character mappings, advance widths, kerning, and shaping tables are retained. The original row loads untouched fonts with their hinting; roughened fonts have new outlines and remove obsolete source hinting. Both changes contribute to the visual difference.
 
-## Skribble Noto
+## skribble Noto
 
-Skribble Noto is a second hand-drawn typeface, redrawn from [Google Noto](https://fonts.google.com/noto) so the lettering can eventually cover every language Noto does. Where the Recursive families warp the original outlines, Skribble Noto redraws each glyph: it finds the stroke's centre line and traces it again with a round pen of one constant width, the soft marker look of [Short Stack](https://fonts.google.com/specimen/Short+Stack) on Noto's proportions. A smooth, seeded wobble then moves the line.
+skribble Noto is the default hand-drawn typeface, redrawn from [Google Noto](https://fonts.google.com/noto) so the lettering can eventually cover every language Noto does. Where the Recursive families warp the original outlines, skribble Noto redraws each glyph: it finds the stroke's centre line and traces it again with a round pen of one constant width, the soft marker look of [Short Stack](https://fonts.google.com/specimen/Short+Stack) on Noto's proportions. A smooth, seeded wobble then moves the line.
 
 It comes at three levels, each in its own package:
 
-| Value                  | Family               | Package                     | Character                                                            |
-| ---------------------- | -------------------- | --------------------------- | -------------------------------------------------------------------- |
-| `WiredFont.noto`       | `SkribbleNoto`       | `skribble_font_noto`        | Soft: round pen, the calmest wobble.                                 |
-| `WiredFont.notoSketch` | `SkribbleNotoSketch` | `skribble_font_noto_sketch` | Sketch, the default: stronger wobble, bounce, three drawings of a–z. |
-| `WiredFont.notoLively` | `SkribbleNotoLively` | `skribble_font_noto_lively` | Lively: wider pen, strongest wobble and bounce, roomier spacing.     |
+| Value                  | Family               | Package                     | Character                                                        |
+| ---------------------- | -------------------- | --------------------------- | ---------------------------------------------------------------- |
+| `WiredFont.noto`       | `SkribbleNoto`       | `skribble_font_noto`        | Default. A round pen with a gentle wobble.                       |
+| `WiredFont.notoSketch` | `SkribbleNotoSketch` | `skribble_font_noto_sketch` | Sketch. Stronger wobble, bounce and three drawings of a–z.       |
+| `WiredFont.notoLively` | `SkribbleNotoLively` | `skribble_font_noto_lively` | Lively: wider pen, strongest wobble and bounce, roomier spacing. |
 
 ```dart
 // Static example: configuration
@@ -62,7 +62,7 @@ In Sketch and Lively, the contextual alternates feature (`calt`) cycles three dr
 
 ### Every other script
 
-The packages bundle Latin, Greek, and Cyrillic. The Skribble Noto font kit on each [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) adds one file per level for each of Noto's other scripts: Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, Ethiopic, Chinese (simplified, traditional, and Hong Kong), Japanese, Korean, and about 150 more. Download the level you use, add the scripts your app needs, and list them in `WiredThemeData.fontFamilyFallback`:
+The packages bundle Latin, Greek, and Cyrillic. The skribble Noto font kit on each [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) adds one file per level for each of Noto's other scripts: Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, Ethiopic, Chinese (simplified, traditional, and Hong Kong), Japanese, Korean, and about 150 more. Download the level you use, add the scripts your app needs, and list them in `WiredThemeData.fontFamilyFallback`:
 
 ```yaml
 flutter:

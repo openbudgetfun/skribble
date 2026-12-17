@@ -73,7 +73,7 @@ class WiredSegmentedButton<T> extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.controlStrokeWidth,
                     borderRadius: BorderRadius.circular(8),
                     borderColor: outline,
                   ),
@@ -92,7 +92,7 @@ class WiredSegmentedButton<T> extends HookWidget {
                         // height the labels give the button.
                         child: WiredCanvas(
                           painter: WiredLineBase(
-                            strokeWidth: theme.strokeWidth,
+                            strokeWidth: theme.controlStrokeWidth,
                             x1: 0,
                             y1: 0,
                             x2: 0,
@@ -154,7 +154,7 @@ class WiredSegmentedButton<T> extends HookWidget {
                   drawConfig: theme.drawConfig,
                   shape: RoughBoxShape.rectangle,
                   borderStyle: RoughDrawingStyle(
-                    width: theme.strokeWidth,
+                    width: theme.controlStrokeWidth,
                     color: theme.borderColor,
                   ),
                   // A marker wash, like a selected toggle button: hachure

@@ -84,12 +84,16 @@ class WiredSwitch extends HookWidget {
                   height: _trackHeight,
                   child: WiredCanvas(
                     painter: WiredRoundedRectangleBase(
-                      strokeWidth: theme.strokeWidth,
+                      strokeWidth: value
+                          ? theme.strokeWidth
+                          : theme.controlStrokeWidth,
                       borderRadius: BorderRadius.circular(12),
                       fillColor: value
                           ? effectiveActiveColor
                           : effectiveInactiveColor,
-                      borderColor: theme.borderColor,
+                      borderColor: value
+                          ? theme.borderColor
+                          : theme.controlBorderColor,
                     ),
                     // The off track stays bare paper unless a colour is given.
                     fillerType: value || inactiveColor != null

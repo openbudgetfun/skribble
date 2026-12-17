@@ -87,12 +87,12 @@ class WiredCupertinoNavigationBar extends HookWidget
               height: theme.inkExtent,
               child: WiredCanvas(
                 painter: WiredLineBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.surfaceStrokeWidth,
                   x1: 0,
                   y1: 1,
                   x2: double.maxFinite,
                   y2: 1,
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),

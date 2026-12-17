@@ -12,10 +12,10 @@ skribble needs Flutter {{ skribble.environment.flutter | replace(">=", "") }} or
 <!-- {@docsQuickInstallSection} -->
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
-`skribble` draws the widgets; `skribble_font_noto_sketch` adds the default hand-drawn lettering. Without the font package, borders still look sketchy but text falls back to the system font. Then import the library:
+The package includes plain skribble Noto, so widgets and text share the Notebook style from the first frame. Import the library in your Dart files.
 
 ```dart
 // Static example: setup
@@ -31,10 +31,10 @@ import 'package:skribble/skribble.dart';
 From your Flutter app's directory, add the library and its default typeface in one step:
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
-`skribble` paints the hand-drawn borders, fills, and icons. `skribble_font_noto_sketch` adds Skribble Noto Sketch, the default lettering: it is the step that makes text _look_ hand-drawn too. There is nothing else to set up: no font registration, no assets to copy, and no Material app.
+The Notebook theme uses white paper, indigo ink and the gentlest hand-drawn Noto face. Flutter registers the single Regular face from `skribble_font_noto` automatically. The font works offline.
 
 Then import the library in your Dart files:
 
@@ -166,18 +166,33 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
+  var pages = 0;
   runApp(
     SkribbleApp(
-      title: 'My sketchy app',
-      // Supplies the Material theme and localizations that some Wired
-      // widgets, such as WiredInput, still need while they wrap Material.
+      title: 'My notebook',
+      darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: Text('My sketchy app')),
+        appBar: WiredAppBar(title: const Text('My notebook')),
         body: Center(
-          child: WiredButton(
-            onPressed: () {},
-            child: Text('Press me'),
+          child: StatefulBuilder(
+            builder: (context, update) => Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                WiredFilledButton(
+                  inkInteraction: WiredInkInteraction.redraw,
+                  onPressed: () => update(() => pages++),
+                  child: Text('Add page ($pages)'),
+                ),
+                WiredTextButton(
+                  onPressed: pages == 0 ? null : () => update(() => pages--),
+                  child: const Text('Undo'),
+                ),
+              ],
+            ),
           ),
         ),
       ),

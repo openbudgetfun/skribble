@@ -41,6 +41,43 @@ void main() {
       expect(wired.strokeWidth, 3.5);
     });
 
+    test('an explicit card outline keeps its uniform width', () {
+      final material = WiredThemeData.cuddly().toThemeData().copyWith(
+        cardTheme: const CardThemeData(
+          shape: RoundedRectangleBorder(side: BorderSide(width: 3)),
+        ),
+      );
+      final restored = WiredThemeInterop.fromThemeData(material);
+      expect(restored.strokeWidth, 3);
+      expect(restored.controlStrokeWidth, 3);
+      expect(restored.surfaceStrokeWidth, 3);
+    });
+
+    test('Notebook carries its three widths through the Material bridge', () {
+      final original = WiredThemeData.cuddly();
+      final material = original.toThemeData();
+      final fields = material.inputDecorationTheme;
+      expect(material.dividerTheme.thickness, original.surfaceStrokeWidth);
+      expect(material.dividerColor, original.surfaceBorderColor());
+      expect(
+        fields.enabledBorder?.borderSide.width,
+        original.controlStrokeWidth,
+      );
+      expect(fields.focusedBorder?.borderSide.width, original.strokeWidth);
+      final restored = WiredThemeInterop.fromThemeData(material);
+      expect(restored.strokeWidth, original.strokeWidth);
+      expect(restored.surfaceStrokeWidth, original.surfaceStrokeWidth);
+      expect(restored.controlStrokeWidth, original.controlStrokeWidth);
+
+      final other = material.copyWith(
+        dividerTheme: const DividerThemeData(thickness: 4),
+      );
+      expect(
+        WiredThemeInterop.fromThemeData(other).strokeWidth,
+        original.controlStrokeWidth,
+      );
+    });
+
     test('derives the font family from the text theme', () {
       final theme = ThemeData(
         textTheme: const TextTheme(

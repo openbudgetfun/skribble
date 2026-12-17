@@ -7,9 +7,9 @@
 | Package                                                                           | What it adds                                                                                 |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [`skribble`](https://pub.dev/packages/skribble)                                   | The Wired widgets, `SkribbleApp`, the theme, and the Flutter painting layer. Start here.     |
-| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | Skribble Noto Sketch, the default hand-drawn lettering                                       |
-| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Skribble Noto Soft, the calmest Noto level                                                   |
-| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | Skribble Noto Lively, the most playful Noto level                                            |
+| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Plain skribble Noto, the default hand-drawn lettering                                        |
+| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | skribble Noto Sketch, with a bounce and alternating letters                                  |
+| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | skribble Noto Lively, the most playful Noto level                                            |
 | [`skribble_font_recursive`](https://pub.dev/packages/skribble_font_recursive)     | Roughened Recursive Casual, Linear, and Mono, which follow the roughness level               |
 | [`skribble_icons`](https://pub.dev/packages/skribble_icons)                       | Every icon set behind one import, with a unified lookup                                      |
 | [`skribble_icons_material`](https://pub.dev/packages/skribble_icons_material)     | Flutter's Material icons as hand-drawable geometry                                           |
@@ -34,11 +34,11 @@
 
 | Typeface                                  | Package                     | Select with                                                  | Follows the roughness level |
 | ----------------------------------------- | --------------------------- | ------------------------------------------------------------ | --------------------------- |
-| Skribble Noto Sketch (default)            | `skribble_font_noto_sketch` | nothing: it is the default, or `WiredFont.notoSketch`        | No                          |
-| Skribble Noto Soft                        | `skribble_font_noto`        | `WiredThemeData(font: WiredFont.noto)`                       | No                          |
-| Skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
+| skribble Noto (default)                   | `skribble_font_noto`        | Included automatically as `WiredFont.noto`                   | No                          |
+| skribble Noto Sketch                      | `skribble_font_noto_sketch` | `WiredThemeData(font: WiredFont.notoSketch)`                 | No                          |
+| skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
 | Recursive Casual, Linear, and Mono (code) | `skribble_font_recursive`   | `WiredThemeData(font: WiredFont.casual)`, `.linear`, `.mono` | Yes                         |
 
-Install the package for each typeface you select; every package bundles its own font files, so it works offline. The Skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
+Install a separate package for each additional typeface. Each package bundles its own font files for offline use. The skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
 
 <!-- {/docsTypefaceTable} -->

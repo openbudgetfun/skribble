@@ -124,7 +124,7 @@ impl From<Rgba> for Tone {
 /// 	},
 /// 	..Theme::SKRIBBLE
 /// };
-/// assert_eq!(MINTY.stroke_width, 1.6);
+/// assert_eq!(MINTY.stroke_width, 2.0);
 /// assert_eq!(Theme::colorway(Colorway::Ocean).accent().light, swatch::COBALT);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]

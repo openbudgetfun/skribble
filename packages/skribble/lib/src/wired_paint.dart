@@ -1,25 +1,26 @@
 import 'package:flutter/widgets.dart';
 
+import 'notebook.dart';
 import 'wired_palette.dart';
 
 /// Default border color when no theme is provided.
 ///
 /// Internal to the library; exposed through [WiredBase]'s defaults rather than
-/// the public barrel. Matches the branded plum ink of [WiredPalette.ink].
+/// the public barrel. Matches the indigo ink of [WiredPalette.ink].
 const Color kWiredDefaultBorderColor = WiredPalette.ink;
 
 /// Default fill color when no theme is provided.
 ///
 /// Internal to the library; exposed through [WiredBase]'s defaults rather than
-/// the public barrel. Matches the warm paper of [WiredPalette.paper].
+/// the public barrel. Matches the white paper of [WiredPalette.paper].
 const Color kWiredDefaultFillColor = WiredPalette.paper;
 
 /// The default pen width of skribble's outlines, in logical pixels.
 ///
-/// A fine, even line, like a gel pen in a tidy notebook. Themes set their own
+/// The full pen for primary actions, focus and selection. Themes set their own
 /// width through `WiredThemeData.strokeWidth`; this is the value they start
 /// from and the width painters use when no theme is involved.
-const double kWiredStrokeWidth = 1.6;
+const double kWiredStrokeWidth = NotebookPen.base;
 
 /// The least height of a skribble button. Buttons grow past it when their
 /// label does, such as with a larger font or the platform's text scaling.

@@ -25,20 +25,10 @@ class WiredStudioPage extends HookWidget {
     final controller = useTextEditingController();
     final theme = _storybook
         ? WiredTheme.of(context)
-        : WiredThemeData(
+        : WiredThemeData.colorway(
+            WiredColorway.sunny,
+            brightness: dark.value ? Brightness.dark : Brightness.light,
             roughnessLevel: WiredTheme.of(context).roughnessLevel,
-            borderColor: dark.value
-                ? const Color(0xffdfc4ff)
-                : const Color(0xff624079),
-            textColor: dark.value
-                ? const Color(0xfffff7e5)
-                : const Color(0xff382d40),
-            fillColor: dark.value
-                ? const Color(0xff29232f)
-                : const Color(0xfffffbef),
-            disabledTextColor: dark.value
-                ? const Color(0xffbdb0c8)
-                : const Color(0xff716579),
           );
 
     return WiredMaterialApp(
@@ -146,51 +136,77 @@ class WiredStudioPage extends HookWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 20),
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                Stack(
+                                  clipBehavior: Clip.none,
                                   children: [
-                                    WiredCheckbox(
-                                      key: QualityKeys.checkbox,
-                                      value: done.value,
-                                      semanticLabel:
-                                          'Make time to make something',
-                                      onChanged: (value) =>
-                                          done.value = value ?? false,
+                                    Padding(
+                                      padding: const EdgeInsetsDirectional.only(
+                                        start: 32,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              WiredCheckbox(
+                                                key: QualityKeys.checkbox,
+                                                value: done.value,
+                                                semanticLabel: 'Make time to make something',
+                                                onChanged: (value) =>
+                                                    done.value = value ?? false,
+                                              ),
+                                              const SizedBox(width: 16),
+                                              Expanded(
+                                                child: Text(
+                                                  'Make time to make something',
+                                                  style: TextStyle(
+                                                    fontSize: 18,
+                                                    height: 1.5,
+                                                    decoration: done.value
+                                                        ? TextDecoration
+                                                              .lineThrough
+                                                        : null,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 16),
+                                          Text(
+                                            key: QualityKeys.status,
+                                            done.value
+                                                ? 'A small win. Nicely done!'
+                                                : 'Small steps count.',
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontStyle: FontStyle.italic,
+                                              color: theme.disabledTextColor,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 24),
+                                          WiredInput(
+                                            key: QualityKeys.input,
+                                            controller: controller,
+                                            hintText: 'An idea worth keeping…',
+                                            semanticLabel: 'Your next idea',
+                                            onChanged: (value) =>
+                                                note.value = value,
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    const SizedBox(width: 16),
-                                    Expanded(
-                                      child: Text(
-                                        'Make time to make something',
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          height: 1.5,
-                                          decoration: done.value
-                                              ? TextDecoration.lineThrough
-                                              : null,
-                                        ),
+                                    PositionedDirectional(
+                                      top: 0,
+                                      bottom: 0,
+                                      start: -14,
+                                      child: WiredGuide.butterfly(
+                                        position: done.value ? 1 : 0,
                                       ),
                                     ),
                                   ],
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  key: QualityKeys.status,
-                                  done.value
-                                      ? 'A small win. Nicely done!'
-                                      : 'Small steps count.',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontStyle: FontStyle.italic,
-                                    color: theme.disabledTextColor,
-                                  ),
-                                ),
-                                const SizedBox(height: 24),
-                                WiredInput(
-                                  key: QualityKeys.input,
-                                  controller: controller,
-                                  hintText: 'An idea worth keeping…',
-                                  semanticLabel: 'Your next idea',
-                                  onChanged: (value) => note.value = value,
                                 ),
                                 const SizedBox(height: 16),
                                 Wrap(

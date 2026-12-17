@@ -75,7 +75,7 @@ class DocsApp extends HookWidget {
     return WiredMaterialApp.router(
       routerConfig: router,
       title: 'skribble — make something delightful',
-      // Noto Sketch has no arrows (the "Next →" links, the find buttons), so
+      // Noto has no arrows (the "Next →" links, the find buttons), so
       // they come from the Mono face that is already loaded for code instead
       // of a 380 KB symbols font downloaded from Google Fonts.
       wiredTheme: WiredThemeData.cuddly(
@@ -84,7 +84,7 @@ class DocsApp extends HookWidget {
       builder: (context, child) => DefaultTextStyle(
         style: TextStyle(
           // The theme's typeface by its full asset name, whichever package
-          // bundles it (Noto Sketch by default).
+          // bundles it (Noto by default).
           fontFamily: WiredTheme.of(context).qualifiedFontFamily,
           fontFamilyFallback: const [_arrowFallback],
           color: _ink,
@@ -97,7 +97,7 @@ class DocsApp extends HookWidget {
   }
 }
 
-/// The loaded font that draws the arrows Noto Sketch lacks.
+/// The loaded font that draws the arrows Noto lacks.
 const _arrowFallback = 'SkribbleMonoPlayful';
 
 class _DocsRoughness extends InheritedWidget {
@@ -929,7 +929,7 @@ class _ContentsEntry extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: active
-            ? docsSurface(context, color: WiredPalette.peach, radius: 6)
+            ? docsSurface(context, color: WiredPalette.sunshine, radius: 6)
             : null,
         child: Text(
           label,

@@ -5,6 +5,12 @@ description: Hand-drawn Cupertino-style widgets in skribble — activity indicat
 
 # Cupertino Parity
 
+`WiredCupertinoButton.filled` uses the theme accent with a solid wash and contrasting text. Destructive dialog actions use the theme error ink.
+
+Action sheets, alert dialogs, form groups and their dividers use surface ink. An idle switch uses the control pen, then takes full ink when switched on.
+
+The search and text fields use the Notebook control width. Thin list rules use the surface width.
+
 skribble ships hand-drawn equivalents for the most common `Cupertino` widgets. All `wired_cupertino_*` widgets keep the "Wired" prefix, are built as `HookWidget`s, and draw their chrome exclusively with the rough engine (`WiredCanvas` + `WiredPainterBase` painters) — nothing is a skin over a Cupertino widget. Every widget reads its palette from `WiredTheme.of(context)`.
 
 This page is the catalog for the full `wired_cupertino_*` family: the widgets added in the parity batch (`WiredCupertinoActivityIndicator`, `WiredCupertinoListSection`, `WiredCupertinoListTile`, `WiredCupertinoSearchTextField`, `WiredCupertinoTimerPicker`, `WiredCupertinoFormSection`) plus the existing cupertino counterparts.
@@ -254,7 +260,7 @@ Every glyph and icon in this catalog is generated:
 
 ## Shared ink and typography
 
-Borders in this category now use the nearest `WiredThemeData.strokeWidth` (1.6 logical pixels by default) and drawing configuration. Rounded pen caps and joins, bleed insets, and sufficient divider space keep the stroke visible. Labels that apply a local text style retain the inherited font family. Theme changes repaint the updated color and width. See [Theme System](../core/theme-system) for configuration and [the quality report](https://github.com/openbudgetfun/skribble/blob/main/docs/hand-drawn-quality.md) for the rendering checks.
+Notebook uses `WiredThemeData.surfaceStrokeWidth` for cards and rules, `controlStrokeWidth` for idle controls and `strokeWidth` for emphasis. At the default pen these are 1, 1.5 and 2 logical pixels. Rounded pen caps, bleed insets and room around labels keep the ink clear. See the [theme system](../core/theme-system#outline-colours) for custom widths and [the quality report](https://github.com/openbudgetfun/skribble/blob/main/docs/hand-drawn-quality.md) for rendering checks.
 
 <!-- {/docsWidgetInkSection} -->
 

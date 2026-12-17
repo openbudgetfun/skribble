@@ -177,9 +177,9 @@ class WiredDateRangePickerDialog extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     fillColor: theme.fillColor,
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.noFiller,
                 ),

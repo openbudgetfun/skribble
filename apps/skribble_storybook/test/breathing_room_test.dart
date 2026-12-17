@@ -22,6 +22,7 @@ const _routes = [
   '/motion',
   '/loading',
   '/skribble-icons',
+  '/rough-icons',
   '/emoji',
   '/charts',
   '/font-specimen',

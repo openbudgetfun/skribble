@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'motion/wired_ink_interaction.dart';
+import 'notebook.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_font.dart';
 import 'wired_paint.dart';
@@ -10,13 +11,13 @@ import 'wired_palette.dart';
 import 'wired_roughness.dart';
 import 'wired_theme_scope.dart';
 
-/// The default hand-drawn font family: Skribble Noto Sketch.
+/// The default hand-drawn font family: skribble Noto.
 ///
-/// Redrawn from Google Noto Sans with a round marker pen, a slight bounce, and
-/// three alternating drawings of every Latin letter. The family is registered
-/// by the `skribble_font_noto_sketch` package; pass that as `TextStyle.package`
+/// Redrawn from Google Noto Sans with a round pen and a light wobble.
+/// The family is registered
+/// by the `skribble_font_noto` package; pass that as `TextStyle.package`
 /// when using this name in a bare `TextStyle`.
-const String skribbleFontFamily = 'SkribbleNotoSketch';
+const String skribbleFontFamily = 'SkribbleNoto';
 
 /// Theme data for Wired widgets: the palette, the pen, the roughness level,
 /// the typeface, and the motion policy.
@@ -92,6 +93,17 @@ class WiredThemeData {
   /// The pen width of outlines, in logical pixels. Icons scale their ink
   /// with it too. Defaults to [kWiredStrokeWidth].
   final double strokeWidth;
+
+  /// Notebook outlines for cards and separators. Custom uniform borders
+  /// retain their full width as well as their colour.
+  double get surfaceStrokeWidth =>
+      softenBorders ? NotebookPen.surface.width(strokeWidth) : strokeWidth;
+
+  /// Notebook outlines for idle controls and secondary actions.
+  /// Selection, focus and primary actions use [strokeWidth].
+  double get controlStrokeWidth =>
+      softenBorders ? NotebookPen.control.width(strokeWidth) : strokeWidth;
+
   final DrawConfig? _drawConfig;
 
   /// Coordinated icon, border, and font settings. Defaults to playful ink.
@@ -100,7 +112,7 @@ class WiredThemeData {
   final String? _fontFamily;
   final RoughPen? _pen;
 
-  /// Bundled typeface. Defaults to [WiredFont.notoSketch], which keeps the
+  /// Bundled typeface. Defaults to [WiredFont.noto], which keeps the
   /// same lettering at every [roughnessLevel]; the Recursive fonts
   /// ([WiredFont.casual], [WiredFont.linear], [WiredFont.mono]) follow it.
   /// An explicit [fontFamily] overrides this choice.
@@ -120,13 +132,13 @@ class WiredThemeData {
 
   /// The package that registers [fontFamily], or null when the app does.
   ///
-  /// Skribble Noto families resolve to their own `skribble_font_noto*`
+  /// skribble Noto families resolve to their own `skribble_font_noto*`
   /// package. Recursive families resolve to null: the app declares the faces
   /// it uses from `skribble_font_recursive` in its own pubspec.
   String? get fontPackage => WiredFont.packageFor(fontFamily);
 
   /// App font families to try for characters [fontFamily] lacks, such as the
-  /// Skribble Noto kit scripts an app registers itself (`SkribbleNotoJP`).
+  /// skribble Noto kit scripts an app registers itself (`SkribbleNotoJP`).
   ///
   /// Names are used as written: they are never prefixed with [fontPackage].
   final List<String>? fontFamilyFallback;
@@ -161,7 +173,7 @@ class WiredThemeData {
     List<Color>? accents,
     this.strokeWidth = kWiredStrokeWidth,
     this.roughnessLevel = WiredRoughness.playful,
-    this.font = WiredFont.notoSketch,
+    this.font = WiredFont.noto,
     this.fontFamilyFallback,
     this._roughness,
     this._fontFamily,
@@ -373,7 +385,7 @@ class WiredThemeData {
         _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
         ? borderColor
         : fillColor;
-    return WiredPalette.mix(ink, base, 0.4);
+    return WiredPalette.mix(ink, base, 0.46);
   }
 
   /// A stronger outline for idle controls. Focus and selection keep the
@@ -404,7 +416,7 @@ class WiredThemeData {
   /// [accentAt].
   ///
   /// Returns this theme when [textColor] already reads better on [wash] than
-  /// [fillColor]: plum ink on any vivid wash in light themes. On night paper,
+  /// [fillColor]: indigo ink on any vivid wash in light themes. On night paper,
   /// where the ink is light, it swaps ink and paper, so text, icons, and
   /// outlines inside a sunshine card turn dark.
   WiredThemeData inkOn(Color wash) {
@@ -499,7 +511,7 @@ class WiredThemeData {
       fontFamilyFallback: fontFamilyFallback,
       scaffoldBackgroundColor: paperBackgroundColor,
       canvasColor: fillColor,
-      dividerColor: borderColor.withValues(alpha: 0.35),
+      dividerColor: surfaceBorderColor(),
       textTheme: themedTextTheme,
       iconTheme: IconThemeData(color: textColor),
       primaryIconTheme: IconThemeData(color: colorScheme.onPrimary),
@@ -527,8 +539,8 @@ class WiredThemeData {
         elevation: 0,
       ),
       dividerTheme: DividerThemeData(
-        color: borderColor.withValues(alpha: 0.35),
-        thickness: 1,
+        color: surfaceBorderColor(),
+        thickness: surfaceStrokeWidth,
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: fillColor,
@@ -545,15 +557,21 @@ class WiredThemeData {
         floatingLabelStyle: TextStyle(color: textColor),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: borderColor, width: strokeWidth),
+          borderSide: BorderSide(
+            color: controlBorderColor,
+            width: controlStrokeWidth,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: borderColor, width: strokeWidth),
+          borderSide: BorderSide(
+            color: controlBorderColor,
+            width: controlStrokeWidth,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: borderColor, width: strokeWidth + 0.5),
+          borderSide: BorderSide(color: borderColor, width: strokeWidth),
         ),
       ),
     );

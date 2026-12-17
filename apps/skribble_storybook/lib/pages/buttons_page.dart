@@ -151,7 +151,7 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Outlined',
-                description: 'Thick hand-drawn border, no fill.',
+                description: 'A secondary action with a lighter outline.',
                 child: WiredOutlinedButton(
                   onPressed: demo('Outlined'),
                   child: const Text('Outlined'),

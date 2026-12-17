@@ -729,7 +729,7 @@ The "double line" technique -- drawing each edge twice with slightly different r
 
 ## UI defaults and determinism
 
-The UI defaults are `roughness: 1.1`, `maxRandomnessOffset: 1.2`, a 1.6-pixel stroke (`kWiredStrokeWidth`), and `RoughPen.ink`; `DrawConfig.defaultValues` uses the same playful geometry. `WiredThemeData.roughness` and `WiredThemeData.pen` feed the default `DrawConfig`; an explicit `drawConfig` takes precedence. `copyWith` always constructs a fresh randomizer for the resulting seed. Equality compares seeds and pens rather than mutable object identity.
+The UI defaults are `roughness: 1.1`, `maxRandomnessOffset: 1.2`, a 2-pixel full stroke (`kWiredStrokeWidth`), and `RoughPen.ink`; `DrawConfig.defaultValues` uses the same playful geometry. `WiredThemeData.roughness` and `WiredThemeData.pen` feed the default `DrawConfig`; an explicit `drawConfig` takes precedence. `copyWith` always constructs a fresh randomizer for the resulting seed. Equality compares seeds and pens rather than mutable object identity.
 
 Bowing grows with a line's length but never exceeds `maxRandomnessOffset`, so a very long edge stays inside the bleed its painter reserves.
 

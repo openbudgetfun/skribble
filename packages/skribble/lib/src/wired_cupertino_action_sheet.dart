@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -7,10 +6,10 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
-/// A hand-drawn action sheet corresponding to [CupertinoActionSheet].
+/// A hand-drawn action sheet corresponding to `CupertinoActionSheet`.
 ///
 /// Provides the same title/message/actions/cancelButton API as
-/// [CupertinoActionSheet] with sketchy hand-drawn rounded rectangle
+/// `CupertinoActionSheet` with sketchy hand-drawn rounded rectangle
 /// borders.
 class WiredCupertinoActionSheet extends HookWidget {
   /// The optional title at the top of the action sheet.
@@ -57,8 +56,8 @@ class WiredCupertinoActionSheet extends HookWidget {
                 children: [
                   ..._paperAndInk(
                     theme.fillColor,
-                    theme.borderColor,
-                    theme.strokeWidth,
+                    theme.surfaceBorderColor(),
+                    theme.surfaceStrokeWidth,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -107,12 +106,12 @@ class WiredCupertinoActionSheet extends HookWidget {
                             height: theme.inkExtent,
                             child: WiredCanvas(
                               painter: WiredLineBase(
-                                strokeWidth: theme.strokeWidth,
+                                strokeWidth: theme.surfaceStrokeWidth,
                                 x1: 0,
                                 y1: 1,
                                 x2: double.maxFinite,
                                 y2: 1,
-                                borderColor: theme.borderColor,
+                                borderColor: theme.surfaceBorderColor(),
                               ),
                               fillerType: RoughFilter.noFiller,
                             ),
@@ -124,12 +123,12 @@ class WiredCupertinoActionSheet extends HookWidget {
                               height: theme.inkExtent,
                               child: WiredCanvas(
                                 painter: WiredLineBase(
-                                  strokeWidth: theme.strokeWidth,
+                                  strokeWidth: theme.surfaceStrokeWidth,
                                   x1: 0,
                                   y1: 1,
                                   x2: double.maxFinite,
                                   y2: 1,
-                                  borderColor: theme.borderColor,
+                                  borderColor: theme.surfaceBorderColor(),
                                 ),
                                 fillerType: RoughFilter.noFiller,
                               ),
@@ -148,8 +147,8 @@ class WiredCupertinoActionSheet extends HookWidget {
                   children: [
                     ..._paperAndInk(
                       theme.fillColor,
-                      theme.borderColor,
-                      theme.strokeWidth,
+                      theme.surfaceBorderColor(),
+                      theme.surfaceStrokeWidth,
                     ),
                     SizedBox(width: double.infinity, child: cancelButton),
                   ],
@@ -187,7 +186,7 @@ class WiredCupertinoActionSheet extends HookWidget {
 }
 
 /// An action button for [WiredCupertinoActionSheet],
-/// corresponding to [CupertinoActionSheetAction].
+/// corresponding to `CupertinoActionSheetAction`.
 class WiredCupertinoActionSheetAction extends HookWidget {
   /// The label of the action.
   final Widget child;
@@ -212,6 +211,7 @@ class WiredCupertinoActionSheetAction extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     return Semantics(
       button: true,
       enabled: true,
@@ -226,8 +226,8 @@ class WiredCupertinoActionSheetAction extends HookWidget {
               child: DefaultTextStyle.merge(
                 style: TextStyle(
                   color: isDestructiveAction
-                      ? Colors.red
-                      : CupertinoColors.activeBlue,
+                      ? theme.errorColor
+                      : theme.textColor,
                   fontSize: 20,
                   fontWeight: isDefaultAction
                       ? FontWeight.w600

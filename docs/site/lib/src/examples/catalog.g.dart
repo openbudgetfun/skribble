@@ -700,7 +700,7 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'lettering-pattern': ExampleDefinition(
     builder: _letteringPattern,
-    source: "Text(\n  settings.label,\n  style: const TextStyle(\n    fontFamily: skribbleFontFamily,\n    package: 'skribble_font_noto_sketch',\n    fontSize: 24,\n  ),\n)",
+    source: "Text(\n  settings.label,\n  style: const TextStyle(\n    fontFamily: skribbleFontFamily,\n    package: 'skribble_font_noto',\n    fontSize: 24,\n  ),\n)",
     edits: [ExampleEdit(8, 22, ExampleParameter.label)],
   ),
   'accessible-inputs': ExampleDefinition(
@@ -810,7 +810,7 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'painter-usage-1': ExampleDefinition(
     builder: _painterUsage1,
-    source: "Builder(\n  builder: (context) {\n    final theme = WiredTheme.of(context);\n    return SizedBox(\n      width: 240,\n      height: 140,\n      child: WiredCanvas(\n        painter: WiredRectangleBase(\n          fillColor: const Color(0xfff6dfd5),\n          borderColor: theme.borderColor,\n          strokeWidth: 2,\n          leftIndent: 10,\n          rightIndent: 10,\n        ),\n        fillerType: RoughFilter.hachureFiller,\n      ),\n    );\n  },\n)",
+    source: "Builder(\n  builder: (context) {\n    final theme = WiredTheme.of(context);\n    return SizedBox(\n      width: 240,\n      height: 140,\n      child: WiredCanvas(\n        painter: WiredRectangleBase(\n          fillColor: const Color(0xfff6dfd5),\n          borderColor: theme.borderColor,\n          leftIndent: 10,\n          rightIndent: 10,\n        ),\n        fillerType: RoughFilter.hachureFiller,\n      ),\n    );\n  },\n)",
     edits: [],
   ),
   'painter-usage-2': ExampleDefinition(

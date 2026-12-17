@@ -13,7 +13,7 @@
   --tint-lift: 1;
   --sun-night: #4f1d4c;
   --tangerine-night: #551433;
-  --paper: #fffafe;
+  --paper: #ffffff;
   --paper-2: #fef0fc;
   --paper-3: #ffddef;
   --ink: #2a1a40;
@@ -38,10 +38,10 @@
   --tok-f: #a83d1c;
   --tok-a: #6c5984;
 
-  /* Skribble Noto Sketch letters everything but code, headings included.
+  /* Plain skribble Noto letters the page. Sketch signs the short notes.
      It has one Regular face, and font-synthesis is off, so bold headings
      and labels keep that face's own hand instead of a smeared faux bold. */
-  --font-body: "SkribbleNotoSketch", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  --font-body: "SkribbleNoto", system-ui, sans-serif;
   --font-display: var(--font-body);
   --font-mono: "SkribbleMonoPlayful", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --page: min(1180px, 100% - 32px);
@@ -68,7 +68,7 @@
     --paper: #181232;
     --paper-2: #211a41;
     --paper-3: #342556;
-    --ink: #fffafe;
+    --ink: #ffffff;
     --quiet: #bcb1d3;
     --coral-text: #ff8c70;
     --rule: #474266;
@@ -91,7 +91,7 @@
   --paper: #181232;
   --paper-2: #211a41;
   --paper-3: #342556;
-  --ink: #fffafe;
+  --ink: #ffffff;
   --quiet: #bcb1d3;
   --coral-text: #ff8c70;
   --rule: #474266;
@@ -156,9 +156,7 @@ body > * {
 body.skribble-page {
   margin: 0;
   overflow-x: hidden;
-  background:
-    radial-gradient(color-mix(in oklab, var(--ink) 13%, transparent) 1px, transparent 1.5px) 0 0 / 24px 24px,
-    var(--paper);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.125rem;
@@ -514,15 +512,6 @@ svg {
     flex: none;
     padding: 4px 10px;
   }
-
-  /* The hero's sticker stays clear of the screen edge on a phone. */
-  .hero .eyebrow {
-    max-width: calc(100% - 12px);
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
-    padding-inline: 10px;
-    text-wrap: balance;
-  }
 }
 
 @media (max-width: 719px) {
@@ -632,148 +621,186 @@ svg {
 
 .hero {
   position: relative;
-  isolation: isolate;
   display: grid;
-  gap: clamp(40px, 6vw, 72px);
   align-items: center;
-  padding-block: clamp(36px, 7vw, 88px) clamp(40px, 6vw, 72px);
+  padding-block: clamp(30px, 6vw, 88px) clamp(36px, 5vw, 72px);
 }
-
-@media (min-width: 960px) {
-  .hero {
-    grid-template-columns: 1.15fr 0.85fr;
-  }
+@media (min-width: 800px) {
+  .hero { grid-template-columns: 53% 47%; }
 }
-
+.hero-kicker {
+  color: var(--quiet);
+  font-size: clamp(.88rem, 1.55vw, 1rem);
+  letter-spacing: .025em;
+}
 .hero-title {
-  font-size: clamp(2.2rem, 7vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  margin: .27em 0 .6em;
+  font-size: clamp(2rem, 6.1vw, 4.7rem);
   line-height: 1.04;
+  letter-spacing: -.045em;
+  -webkit-text-stroke: .045em;
+  text-wrap: wrap;
 }
-
 .hero-highlight {
   position: relative;
-  /* Dark lettering on the marker in both themes. */
-  color: var(--on-coral);
-  isolation: isolate;
   display: inline-block;
-  padding-inline: 0.08em;
+  font: .92em/1.25 "SkribbleNotoSketch", var(--font-body);
+  -webkit-text-stroke: 0;
+  rotate: -3deg;
   white-space: nowrap;
 }
-
-.hero-marker.ink--stretch {
-  /* Tall enough to hold the ascenders and descenders: the lettering on it
-     is night-coloured in dark mode, so ink past the band would vanish. */
-  /* The drawn band fills 16-91% of the svg's height, so this puts it from
-     the top of the ascenders (0em) to below the descenders (1.1em). */
-  inset: -0.23em -0.1em auto;
-  width: calc(100% + 0.2em);
-  height: 1.46em;
+.hero-highlight svg {
+  position: absolute;
+  width: 100%;
+  height: .4em;
+  bottom: -.27em;
+  left: 0;
+  fill: var(--coral);
 }
-
-.hero-underline.ink--stretch {
-  /* Below the marker and the descenders, so the line never crosses a "y". */
-  inset: auto 0 -0.5em;
-  height: 0.28em;
-  z-index: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-highlight svg { animation: wipe .65s ease-out both; }
 }
-
-.js .hero-marker {
-  clip-path: inset(-10% 100% -10% 0);
-  animation: wipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
-}
-
-.js .hero-underline .ink-line {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  animation: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.95s forwards;
-}
-
 .hero-lede {
-  max-width: 600px;
-  /* Clear of the tomato underline that hangs half an em below the
-     headline, with the ink's breathing room to spare. */
-  margin-top: clamp(40px, 4.6vw, 60px);
+  max-width: 35ch;
+  font-size: clamp(1rem, 1.9vw, 1.3rem);
+  line-height: 1.5;
   color: var(--quiet);
-  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
 }
-
 .hero-actions {
+  margin-top: clamp(24px, 3vw, 36px);
   display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 34px;
 }
-
 .hero-actions .skribble-button {
   min-height: 52px;
-  padding: 0.6em 1.5em;
-  font-size: 1.2rem;
-  font-weight: 700;
+  padding: .75em 1.5em;
+  font-size: 1.12rem;
+  -webkit-text-stroke: .02em;
 }
-
+.hero-actions a:not(.skribble-button) {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--quiet);
+}
 .install {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: 4px 10px;
   align-items: center;
   max-width: 100%;
-  margin-top: 30px;
-  padding: 10px 10px 10px 18px;
+  margin-top: 18px;
+  color: var(--quiet);
 }
-
-.install-prompt {
-  color: var(--coral);
-  font-family: var(--font-mono);
-}
-
-.install-code {
-  font-size: 1.05rem;
-  user-select: all;
-}
-
+.install-prompt { color: var(--coral-text); font-family: var(--font-mono); }
+.install-code { font-size: .94rem; user-select: all; }
 .install-copy {
   min-height: 40px;
-  padding: 4px 14px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--ink);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--quiet);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
+.install-copy:hover { background: var(--paper-2); color: var(--ink); }
 
-.install-copy:hover {
-  border-color: var(--coral);
-}
-
-.hero-stage {
+/* The margin beside the checkboxes belongs to the guide, even when a
+   task wraps. Only the next open task gets a marker swipe. */
+.notebook {
   position: relative;
-  display: grid;
-  justify-items: center;
+  padding: 21% 8% 27% 12%;
+  font-size: clamp(1rem, 1.72vw, 1.25rem);
 }
-
-.hero-note {
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 4px;
-  align-items: flex-start;
-  max-width: 320px;
-  margin-top: 6px;
-  color: var(--quiet);
-  font-size: 1rem;
-  transform: rotate(-2deg);
+.note-paper {
+  position: relative;
+  rotate: 3deg;
+  padding: 1.65em 1.3em 1.45em;
+  border-radius: 6% 3% 5% 4% / 5% 6% 4% 4%;
+  background: color-mix(in oklab, var(--sky) 10%, var(--paper));
+  box-shadow: .52em .62em 0 var(--sky);
+  border: solid var(--ink);
+  border-width: 1.35px 2.5px 2px 1.5px;
 }
-
-.hero-note-arrow {
-  flex: none;
-  width: 72px;
-  height: auto;
-  color: var(--quiet);
-  transform: scaleY(-1);
+.note-tape {
+  position: absolute;
+  left: 32%;
+  top: -.85em;
+  width: 36%;
+  height: 1.65em;
+  background: var(--sun);
+  rotate: -9deg;
+  clip-path: polygon(2% 0, 100% 3%, 98% 19%, 100% 35%, 97% 49%, 99% 68%, 96% 82%, 99% 94%, 1% 100%, 3% 81%, 0 60%, 3% 37%, 0 18%);
 }
+.note-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5em; }
+.note-head h2 { font-size: 1.3em; -webkit-text-stroke: .037em; letter-spacing: -.035em; }
+.note-count { font-size: .93em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note-progress {
+  display: block;
+  width: 100%;
+  height: .48em;
+  margin: 1em 0 .65em;
+  appearance: none;
+  border: 0;
+  border-radius: 100px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.note-progress::-webkit-progress-bar { background: var(--rule); }
+.note-progress::-webkit-progress-value { background: var(--sky); border-radius: inherit; }
+.note-progress::-moz-progress-bar { background: var(--sky); }
+.note-tasks { list-style: none; padding: 0; margin: 0; }
+.note-tasks li { position: relative; }
+.note-tasks li + li { border-top: 1px solid color-mix(in oklab, var(--ink) 20%, var(--paper)); }
+.note-tasks .task { min-height: 3.4em; padding-block: .5em; line-height: 1.35; }
+.note-tasks .task-label { isolation: isolate; }
+.note-tasks [aria-current="step"] .task-label { color: var(--on-coral); }
+.note-tasks [aria-current="step"] .task-label::before {
+  content: "";
+  position: absolute;
+  inset: -.05em -.25em;
+  background: var(--sun);
+  z-index: -1;
+  clip-path: polygon(0 10%, 100% 0, 98% 90%, 2% 100%);
+}
+.note-art { position: absolute; stroke: var(--on-coral); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.note-sun { width: 37%; top: -3%; right: -4%; rotate: 13deg; stroke: var(--ink); }
+.note-sun path:nth-child(2), .note-sun path:nth-child(3) { stroke: var(--on-coral); }
+.note-cactus { width: 32%; bottom: 0; right: -6%; rotate: 9deg; }
+.note-rays { width: 15%; left: 3%; top: 2%; stroke: var(--ink); stroke-width: 3; }
+.note-hint { position: absolute; left: 14%; bottom: 5%; display: flex; align-items: end; font: 1em/1.15 "SkribbleNotoSketch", var(--font-body); rotate: -5deg; }
+.note-hint svg { width: 3.1em; margin-right: .25em; }
+.note-paper > .skribble-butterfly, html:not(.js) .notebook :is(.note-count,.note-progress,.note-hint) { display: none; }
+.notebook .skribble-butterfly {
+  position: absolute;
+  left: -4.65em;
+  top: calc(50% - 1.32em);
+  width: 3em;
+  rotate: 30deg;
+  z-index: 2;
+}
+@media (max-width: 799px) {
+  .hero-copy { max-width: 560px; }
+  .hero-title { font-size: clamp(1.75rem, 10.6vw, 3.75rem); }
+  .hero-actions { gap: 18px; font-size: 1rem; }
+  .hero-actions .skribble-button { padding-inline: 1.2em; font-size: 1rem; }
+  .notebook { margin: 8vw auto 0; width: min(100%, 490px); padding: min(16vw, 80px) min(7vw, 34px) min(22vw, 110px) min(14vw, 70px); font-size: clamp(.875rem, 3.8vw, 1.125rem); }
+  .note-sun { width: 33%; right: -1%; top: -3%; }
+  .note-cactus { right: -3%; bottom: -1%; }
+  .note-paper { rotate: 1deg; padding: 1.5em 1em 1.2em; }
+  .notebook .skribble-butterfly { left: -4.1em; }
+}
+@media (forced-colors: active) {
+  .note-tasks [aria-current="step"] .task-label { text-decoration: underline; }
+}
+.pen-phone { margin: 32px auto 0; }
+.pen-phone summary { text-align: center; cursor: pointer; }
+.pen-phone .phone { margin: 28px auto; }
 
 /* ---------- Phone ---------- */
 
@@ -803,14 +830,14 @@ svg {
 
 .phone:has(.phone-dark input:checked) {
   --paper: #181232;
-  --ink: #fffafe;
+  --ink: #ffffff;
   --quiet: #bcb1d3;
   color-scheme: dark;
 }
 
 /* On dark paper the phone's switch flips it to light paper instead. */
 :root[data-theme="dark"] .phone:has(.phone-dark input:checked) {
-  --paper: #fffafe;
+  --paper: #ffffff;
   --ink: #2a1a40;
   --quiet: #6c5984;
   color-scheme: light;
@@ -818,7 +845,7 @@ svg {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .phone:has(.phone-dark input:checked) {
-    --paper: #fffafe;
+    --paper: #ffffff;
     --ink: #2a1a40;
     --quiet: #6c5984;
     color-scheme: light;
@@ -952,7 +979,7 @@ svg {
 }
 
 .task:hover .check-box {
-  animation: boil 0.3s steps(1, end) infinite;
+  animation: boil 0.3s steps(1, end);
 }
 
 .control:focus-visible + .check,
@@ -1132,7 +1159,7 @@ svg {
 }
 
 .chip:hover .chip-line {
-  animation: boil 0.3s steps(1, end) infinite;
+  animation: boil 0.3s steps(1, end);
 }
 
 .field-label {
@@ -1365,7 +1392,7 @@ svg {
 }
 
 .fill-card:hover .fill-art .ink {
-  animation: boil 0.32s steps(1, end) infinite;
+  animation: boil 0.32s steps(1, end);
 }
 
 .fill-card figcaption {
@@ -1701,7 +1728,7 @@ svg {
 }
 
 .specimen-text {
-  font-family: "SkribbleNotoSketch", var(--font-body);
+  font-family: "SkribbleNoto", var(--font-body);
   font-size: clamp(2.2rem, 7vw, 5.2rem);
   font-weight: var(--specimen-weight);
   line-height: 1.08;

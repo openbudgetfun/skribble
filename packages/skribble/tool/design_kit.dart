@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:skribble/src/notebook.dart';
 import 'package:skribble/src/wired_font.dart';
 import 'package:skribble/src/wired_roughness.dart';
 import 'package:skribble_rough/skribble_rough.dart';
@@ -25,6 +26,12 @@ Future<void> exportDesignKit(
 ) async {
   final fonts = Directory('${destination.path}/fonts');
   final specimens = Directory('${destination.path}/specimens');
+  final plugin = Directory('${destination.path}/figma-noto');
+  await plugin.create(recursive: true);
+  for (final file in ['manifest.json', 'code.js']) {
+    await File('${repository.path}/docs/design/figma-noto/$file')
+        .copy('${plugin.path}/$file');
+  }
   final fontRecords = <Map<String, Object>>[];
   final specimenRecords = <Map<String, Object>>[];
   final css = StringBuffer();
@@ -32,12 +39,8 @@ Future<void> exportDesignKit(
   await fonts.create(recursive: true);
   await specimens.create(recursive: true);
 
-  // The default lettering comes first: Noto Sketch, then the other levels.
-  for (final font in [
-    WiredFont.notoSketch,
-    WiredFont.noto,
-    WiredFont.notoLively,
-  ]) {
+  // The default lettering comes first: Noto, then the other levels.
+  for (final font in WiredFont.notoFonts) {
     final family = font.familyFor(WiredRoughness.playful);
     final filename = '$family-Regular.ttf';
     await File(
@@ -50,7 +53,7 @@ Future<void> exportDesignKit(
       'postScriptName': '$family-Regular',
       'weight': 400,
       'italic': false,
-      'default': font == WiredFont.notoSketch,
+      'default': font == WiredFont.noto,
     });
     css.writeln('''
 @font-face { font-family: '$family'; src: url('fonts/$filename');
@@ -126,6 +129,8 @@ Future<void> exportDesignKit(
           specimen.inkWidth,
           specimen.inkHeight,
         ],
+        'pen': specimen.pen.name,
+        'strokeWidth': specimen.pen.width(),
         'pressed': specimen.pressed,
         'reducedMotionFile':
             'specimens/${level.name}-${specimen.pressed ? 'button' : specimen.name}.svg',
@@ -139,8 +144,25 @@ Future<void> exportDesignKit(
     preview.writeln('</div>');
   }
 
+  final colors = {
+    'paper': NotebookColors.hex(NotebookColors.paper),
+    'night': NotebookColors.hex(NotebookColors.night),
+    'ink': NotebookColors.hex(NotebookColors.ink),
+    'accent': NotebookColors.hex(NotebookColors.accent),
+    'marker': NotebookColors.hex(NotebookColors.marker),
+    'active': NotebookColors.hex(NotebookColors.active),
+  };
   await File('${destination.path}/manifest.json').writeAsString(
     '${const JsonEncoder.withIndent('  ').convert({
+      'theme': 'Notebook',
+      'figma': {
+        'family': 'Skribble Noto',
+        'style': 'Regular',
+        'font': 'fonts/SkribbleNoto-Regular.ttf',
+        'plugin': 'figma-noto/manifest.json',
+      },
+      'colors': colors,
+      'strokeWidths': {for (final pen in NotebookPen.values) pen.name: pen.width()},
       'fonts': fontRecords,
       'specimens': specimenRecords,
       'motion': {'pressMs': 120, 'entryRevealMs': 650, 'revealOnce': true},
@@ -149,19 +171,66 @@ Future<void> exportDesignKit(
   await File('${destination.path}/index.html').writeAsString('''
 <!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skribble design kit</title><link rel="icon" href="data:,"><style>
+<title>skribble · Notebook design kit</title><link rel="icon" href="data:,"><style>
 $css
-body { margin: 32px auto; padding: 0 24px; max-width: 1000px;
-  background: #faf7ef; color: #1a2b3c; font-family: sans-serif; font-synthesis: none; }
-h1 { font-size: 36px; } p { font-size: 20px; }
-section { padding: 12px 0; border-bottom: 1px solid #d8d2c5; }
-.specimens { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-figure { margin: 12px 0; } figcaption { margin-top: 8px; font-size: 14px; }
-img { max-width: 100%; } h2 { margin-top: 32px; }
-</style><h1>Skribble design kit</h1>
-<p>Editable ink, real lettering, steady layout.</p>
-<p>Read <a href="README.md">README.md</a> for Figma setup, dimensions, motion and font notices.
-All specimens show completed ink. Reduced motion uses the resting specimen.</p>
+:root { ${colors.entries.map((e) => '--${e.key}:${e.value};').join()} }
+body { margin: 0 auto; padding: 40px clamp(18px,5vw,70px); max-width: 1040px;
+  background: var(--paper); color: var(--ink); font: 17px/1.55 SkribbleNoto, sans-serif; }
+h1 { font-size: clamp(38px,7vw,76px); line-height: 1.1; margin: .35em 0; letter-spacing: -.045em; }
+h2 { margin: 28px 0 6px; overflow-wrap: anywhere; }
+p { margin: .4em 0; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 4px; }
+mark { background: var(--marker); color: inherit; padding: 0 .15em; }
+code { overflow-wrap: anywhere; }
+section { padding: 12px 0 22px; border-bottom: 1px solid #dbd5e6; }
+.specimens, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.chips { margin: 24px 0; }
+.chips span { display: inline-flex; gap: 8px; align-items: center; }
+.chips i { width: 1.2em; height: 1.2em; border-radius: 52% 48% 54% 45%; transform: rotate(-6deg); }
+figure { margin: 12px 0; max-width: 100%; }
+figcaption { margin-top: 8px; font-size: 14px; }
+img { max-width: 100%; }
+.roles { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 24px; margin: 30px 0; }
+.example { display: grid; place-items: center; min-height: 132px; }
+.sample { position: relative; max-width: 100%; }
+.sample img { display: block; position: relative; }
+.sample span { display: grid; align-content: center; justify-items: start; position: absolute; inset: 0 18px; }
+.button span { justify-items: center; font-weight: bold; }
+.button::before, .card::before { content: ""; position: absolute; inset: 5px 2px; border-radius: 9px; background: var(--accent); }
+.card::before { inset: 2px; border-radius: 15px; background: color-mix(in oklab, var(--active) 15%, var(--paper)); }
+.card span { gap: 6px; }
+.field span { color: color-mix(in oklab, var(--ink) 74%, var(--paper)); }
+.roles figure { margin: 0; text-align: center; }
+.roles b { display: block; font-size: 20px; }
+@media (max-width: 630px) { .example { min-height: 0; } }
+</style>
+<header>skribble / Design kit</header>
+<h1>Notebook</h1>
+<p>Plain skribble Noto keeps the words clear. Use a fine line to group, a firmer line for controls and full ink for the <mark>next action</mark>.</p>
+<div class="chips">
+${[('accent', 'Primary'), ('active', 'Switched on'), ('marker', 'Selected'), ('ink', 'Ink'), ('night', 'Night')].map((pair) => '<span><i style="background: var(--${pair.$1})"></i>${pair.$2} · ${colors[pair.$1]}</span>').join()}
+</div>
+<div class="roles">
+${[
+    ('card', '<mark>Today</mark>Water the cactus', 'Card or rule'),
+    ('field', 'Write a note', 'Idle field'),
+    ('button', 'Save note', 'Primary action'),
+  ].map((example) {
+    final (name, content, role) = example;
+    final pen = designSpecimens.firstWhere((s) => s.name == name).pen;
+    final width = pen.width();
+    final digits = width == width.round() ? 0 : 1;
+    return '''
+<figure>
+  <div class="example"><div class="sample $name">
+    <img src="specimens/playful-$name.svg" alt=""><span>$content</span>
+  </div></div>
+  <figcaption><b>${width.toStringAsFixed(digits)} px</b>$role</figcaption>
+</figure>''';
+  }).join()}
+</div>
+<p><a href="README.md">Setup and motion</a> · <a href="manifest.json">Tokens and dimensions</a> · <a href="fonts/SkribbleNoto-Regular.ttf">Download skribble Noto</a></p>
+<p>In Figma desktop, install the font and import <code>figma-noto/manifest.json</code> under Plugins → Development. Choose selected labels or the Notebook library.</p>
 $preview
 </html>
 ''');
@@ -179,8 +248,8 @@ const designSpecimens = [
     radius: 10,
     pressed: true,
   ),
-  DesignSpecimen('field', 280, 56, radius: 12),
-  DesignSpecimen('card', 280, 130, radius: 16),
+  DesignSpecimen('field', 280, 56, radius: 12, pen: NotebookPen.control),
+  DesignSpecimen('card', 280, 130, radius: 16, pen: NotebookPen.surface),
   DesignSpecimen('focus-ring', 168, 56, radius: 8),
   DesignSpecimen(
     'navigation-selected',
@@ -209,6 +278,7 @@ class DesignSpecimen {
     double? inkWidth,
     double? inkHeight,
     this.radius = 0,
+    this.pen = NotebookPen.emphasis,
     this.pressed = false,
     this.hachure = false,
   }) : inkWidth = inkWidth ?? width,
@@ -238,6 +308,9 @@ class DesignSpecimen {
   /// Radius before the generator clamps it to fit the inset rectangle.
   final double radius;
 
+  /// How strongly the resting outline is drawn.
+  final NotebookPen pen;
+
   /// Whether this shows the fully pressed pen at 125 percent width.
   final bool pressed;
 
@@ -250,9 +323,7 @@ class DesignSpecimen {
   /// paints them. The pressed state reinforces those shapes with a thin
   /// stroke, which is how the runtime adds pen pressure.
   String svg(WiredRoughness level) {
-    // The theme's default pen, kWiredStrokeWidth. This tool runs on the plain
-    // Dart VM, so it cannot import that Flutter library.
-    const strokeWidth = 1.6;
+    final strokeWidth = pen.width();
     final config = DrawConfig.build(
       roughness: level.roughness,
       maxRandomnessOffset: level.maxRandomnessOffset,
@@ -280,7 +351,12 @@ class DesignSpecimen {
       radius,
     );
     final ink = StringBuffer();
-    const reinforcement = strokeWidth * 0.25;
+    final inkColor = switch (pen) {
+      NotebookPen.surface => '#958EA3',
+      NotebookPen.control => '#635876',
+      NotebookPen.emphasis => NotebookColors.hex(NotebookColors.ink),
+    };
+    final reinforcement = strokeWidth * 0.25;
 
     for (final path in DrawableInk(
       figure,
@@ -301,7 +377,7 @@ class DesignSpecimen {
 <title>$name, ${level.name}</title>
 <desc>Static completed ink. Layout frame is separate from painted geometry.</desc>
 <g id="layout-bounds" fill="none" stroke="none"><rect width="$width" height="$height"/></g>
-<g id="ink" fill="#1a2b3c" stroke="#1a2b3c" stroke-linecap="round" stroke-linejoin="round">
+<g id="ink" fill="$inkColor" stroke="$inkColor" stroke-linecap="round" stroke-linejoin="round">
 $ink</g>
 </svg>
 ''';

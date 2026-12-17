@@ -147,7 +147,7 @@ class WiredCombo<T> extends HookWidget {
     child: WiredCanvas(
       painter: WiredRoundedRectangleBase(
         borderRadius: const BorderRadius.all(Radius.circular(6)),
-        strokeWidth: theme.strokeWidth,
+        strokeWidth: theme.controlStrokeWidth,
         fillColor: theme.fillColor,
         borderColor: theme.borderColor,
       ),

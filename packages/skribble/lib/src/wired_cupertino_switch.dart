@@ -100,12 +100,16 @@ class WiredCupertinoSwitch extends HookWidget {
                       height: _trackHeight,
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: value
+                              ? theme.strokeWidth
+                              : theme.controlStrokeWidth,
                           borderRadius: BorderRadius.circular(16),
                           fillColor: value
                               ? effectiveActiveColor
                               : effectiveInactiveColor,
-                          borderColor: theme.borderColor,
+                          borderColor: value
+                              ? theme.borderColor
+                              : theme.controlBorderColor,
                         ),
                         fillerType: RoughFilter.solidFiller,
                       ),

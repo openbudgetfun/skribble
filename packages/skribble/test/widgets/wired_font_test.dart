@@ -17,7 +17,7 @@ void main() {
     }
   });
   test('each bundled typeface follows the roughness and copyWith', () {
-    expect(WiredThemeData().font, WiredFont.notoSketch);
+    expect(WiredThemeData().font, WiredFont.noto);
     for (final font in WiredFont.values) {
       for (final level in WiredRoughness.values) {
         final theme = WiredThemeData().copyWith(
@@ -38,20 +38,20 @@ void main() {
     }
   });
 
-  test('Noto Sketch is the default at every roughness and brightness', () {
-    expect(WiredThemeData.defaultTheme.font, WiredFont.notoSketch);
+  test('Noto is the default at every roughness and brightness', () {
+    expect(WiredThemeData.defaultTheme.font, WiredFont.noto);
 
     for (final level in WiredRoughness.values) {
       final direct = WiredThemeData(roughnessLevel: level);
       final rebuilt = WiredThemeData().copyWith(roughnessLevel: level);
 
       for (final theme in [direct, rebuilt]) {
-        expect(theme.font, WiredFont.notoSketch);
-        expect(theme.fontFamily, 'SkribbleNotoSketch');
-        expect(theme.fontPackage, 'skribble_font_noto_sketch');
+        expect(theme.font, WiredFont.noto);
+        expect(theme.fontFamily, 'SkribbleNoto');
+        expect(theme.fontPackage, 'skribble_font_noto');
         expect(
           theme.toThemeData().textTheme.bodyMedium!.fontFamily,
-          'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+          'packages/skribble_font_noto/SkribbleNoto',
         );
       }
 
@@ -61,9 +61,9 @@ void main() {
           roughnessLevel: level,
         );
 
-        expect(cuddly.font, WiredFont.notoSketch);
-        expect(cuddly.fontFamily, 'SkribbleNotoSketch');
-        expect(cuddly.fontPackage, 'skribble_font_noto_sketch');
+        expect(cuddly.font, WiredFont.noto);
+        expect(cuddly.fontFamily, 'SkribbleNoto');
+        expect(cuddly.fontPackage, 'skribble_font_noto');
       }
     }
   });
@@ -263,7 +263,7 @@ void main() {
     );
   });
 
-  testWidgets('a Skribble app starts on Noto Sketch without a theme', (
+  testWidgets('a Skribble app starts on Noto without a theme', (
     tester,
   ) async {
     late WiredThemeData theme;
@@ -280,10 +280,10 @@ void main() {
       ),
     );
 
-    expect(theme.font, WiredFont.notoSketch);
+    expect(theme.font, WiredFont.noto);
     expect(
       textStyle.fontFamily,
-      'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+      'packages/skribble_font_noto/SkribbleNoto',
     );
   });
 }

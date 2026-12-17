@@ -48,6 +48,7 @@ void main() {
           final canvas = tester.widget<WiredCanvas>(findWiredCanvas);
           final painter = canvas.painter as WiredRoundedRectangleBase;
           expect(painter.fillColor, wash);
+          expect(painter.strokeWidth, theme.surfaceStrokeWidth);
           expect(painter.borderColor, theme.surfaceBorderColor(wash));
           expect(painter.borderColor, isNot(theme.surfaceBorderColor()));
           expect(

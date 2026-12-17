@@ -17,10 +17,10 @@ skribble needs Flutter 3.47.0 or later (Dart 3.13.0 or later). Run `flutter --ve
 <!-- {=docsQuickInstallSection|replace:"// Static example: setup\n":""} -->
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
-`skribble` draws the widgets; `skribble_font_noto_sketch` adds the default hand-drawn lettering. Without the font package, borders still look sketchy but text falls back to the system font. Then import the library:
+The package includes plain skribble Noto, so widgets and text share the Notebook style from the first frame. Import the library in your Dart files.
 
 ```dart
 import 'package:skribble/skribble.dart';
@@ -37,18 +37,33 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
+  var pages = 0;
   runApp(
     SkribbleApp(
-      title: 'My sketchy app',
-      // Supplies the Material theme and localizations that some Wired
-      // widgets, such as WiredInput, still need while they wrap Material.
+      title: 'My notebook',
+      darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: Text('My sketchy app')),
+        appBar: WiredAppBar(title: const Text('My notebook')),
         body: Center(
-          child: WiredButton(
-            onPressed: () {},
-            child: Text('Press me'),
+          child: StatefulBuilder(
+            builder: (context, update) => Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                WiredFilledButton(
+                  inkInteraction: WiredInkInteraction.redraw,
+                  onPressed: () => update(() => pages++),
+                  child: Text('Add page ($pages)'),
+                ),
+                WiredTextButton(
+                  onPressed: pages == 0 ? null : () => update(() => pages--),
+                  child: const Text('Undo'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -59,15 +74,26 @@ void main() {
 
 <!-- {/docsMinimalAppSection} -->
 
-Customize the look with a `WiredThemeData`:
+<!-- {=docsNotebookStart} -->
+
+## Design your first screen
+
+Notebook is built in. Start with `SkribbleApp`, keep plain skribble Noto for reading and choose one action that moves the task forward. In a note editor, **Save note** gets a `WiredFilledButton`. Put **Cancel** in a `WiredTextButton` and give **Preview** a `WiredOutlinedButton` if it needs a visible boundary.
+
+Let each widget choose its pen. A 1 px card groups the fields, a 1.5 px outline invites input and a 2 px stroke shows focus. To change the palette, pass the same `WiredColorway` to the light and dark themes. An explicit `borderColor` requests uniform borders. Set `softenBorders: true` alongside it to keep the three widths.
+
+See [Notebook patterns for forms, lists and multi-step tasks](https://openbudgetfun.github.io/skribble/guides/vivid-design#choose-a-pattern) for examples you can use in your app.
+
+<!-- {/docsNotebookStart} -->
+
+For example, use the ocean palette in both modes.
 
 ```dart
 SkribbleApp(
-  wiredTheme: WiredThemeData(
-    borderColor: WiredPalette.ink, // sketchy border color (indigo ink)
-    fillColor: WiredPalette.paper, // clean paper background
-    strokeWidth: 2.4,
-    roughnessLevel: WiredRoughness.gentle,
+  wiredTheme: WiredThemeData.colorway(WiredColorway.ocean),
+  darkWiredTheme: WiredThemeData.colorway(
+    WiredColorway.ocean,
+    brightness: Brightness.dark,
   ),
   builder: (context, child) => WiredMaterialTheme(child: child!),
   home: const MyHomePage(),
@@ -98,12 +124,12 @@ SkribbleApp.router(
 
 | Typeface                                  | Package                     | Select with                                                  | Follows the roughness level |
 | ----------------------------------------- | --------------------------- | ------------------------------------------------------------ | --------------------------- |
-| Skribble Noto Sketch (default)            | `skribble_font_noto_sketch` | nothing: it is the default, or `WiredFont.notoSketch`        | No                          |
-| Skribble Noto Soft                        | `skribble_font_noto`        | `WiredThemeData(font: WiredFont.noto)`                       | No                          |
-| Skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
+| skribble Noto (default)                   | `skribble_font_noto`        | Included automatically as `WiredFont.noto`                   | No                          |
+| skribble Noto Sketch                      | `skribble_font_noto_sketch` | `WiredThemeData(font: WiredFont.notoSketch)`                 | No                          |
+| skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
 | Recursive Casual, Linear, and Mono (code) | `skribble_font_recursive`   | `WiredThemeData(font: WiredFont.casual)`, `.linear`, `.mono` | Yes                         |
 
-Install the package for each typeface you select; every package bundles its own font files, so it works offline. The Skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
+Install a separate package for each additional typeface. Each package bundles its own font files for offline use. The skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
 
 <!-- {/docsTypefaceTable} -->
 
@@ -114,9 +140,9 @@ Install the package for each typeface you select; every package bundles its own 
 | Package                                                                           | What it adds                                                                                 |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [`skribble`](https://pub.dev/packages/skribble)                                   | The Wired widgets, `SkribbleApp`, the theme, and the Flutter painting layer. Start here.     |
-| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | Skribble Noto Sketch, the default hand-drawn lettering                                       |
-| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Skribble Noto Soft, the calmest Noto level                                                   |
-| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | Skribble Noto Lively, the most playful Noto level                                            |
+| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Plain skribble Noto, the default hand-drawn lettering                                        |
+| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | skribble Noto Sketch, with a bounce and alternating letters                                  |
+| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | skribble Noto Lively, the most playful Noto level                                            |
 | [`skribble_font_recursive`](https://pub.dev/packages/skribble_font_recursive)     | Roughened Recursive Casual, Linear, and Mono, which follow the roughness level               |
 | [`skribble_icons`](https://pub.dev/packages/skribble_icons)                       | Every icon set behind one import, with a unified lookup                                      |
 | [`skribble_icons_material`](https://pub.dev/packages/skribble_icons_material)     | Flutter's Material icons as hand-drawable geometry                                           |
@@ -256,7 +282,13 @@ skribble ships bright colourways and lively motion, and looks best when you use 
 
 <!-- {=docsVividDesignRules} -->
 
-skribble is a sticker book, not a pencil sketch on grey paper. Whether you are a person or an agent, build with colour and motion by default, and tone it down only when the brief asks for calm.
+Notebook is the default across skribble. Start with white paper, deep indigo text and plain skribble Noto. The night theme uses white ink on indigo. Keep the handwriting subtle on labels, data and paragraphs. Save Sketch for a short note and Recursive Mono for code.
+
+**Ink**
+
+- Use the theme's surface pen for cards, menus and rules (1 logical pixel), the control pen for idle fields and secondary actions (1.5), and the full pen for selection, focus and primary actions (2). A larger base pen scales all three. Keep the same text padding when a line gets stronger.
+- In a long list, use one boundary between rows. Keep hand-drawn icons legible by giving their labels room. Group related content with a tint or whitespace before adding more ink.
+- Give motion a destination. Keep one `WiredGuide.butterfly` in the margin and change its `position` as the next step moves. Keep a visible step label and let the reader keep keyboard focus.
 
 **Colour**
 

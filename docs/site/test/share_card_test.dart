@@ -34,7 +34,7 @@ void main() {
         DefaultTextStyle.of(tester.element(find.text('skribble')))
             .style
             .fontFamily,
-        'packages/skribble_font_noto_sketch/SkribbleNotoSketch',
+        'packages/skribble_font_noto/SkribbleNoto',
       );
       final root = tester.binding.renderViews.first;
       expect(crampedText(root), isEmpty);

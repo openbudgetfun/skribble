@@ -5,6 +5,8 @@ description: Hand-drawn cards, dividers, list tiles, scaffolds, and other layout
 
 # Layout
 
+Cards, dividers and table rules use the 1px Notebook surface pen by default. A card blends the outline into its own wash. Controls inside keep their stronger pen.
+
 skribble provides layout and structural widgets that form the scaffolding of your app's UI. These replace Material and Cupertino containers with sketchy hand-drawn borders and paper-like backgrounds. All layout widgets read their palette from `WiredTheme.of(context)`.
 
 ---
@@ -180,6 +182,14 @@ const WiredDataTable(
 - A column with `WiredDataColumn.width` keeps that width; the others share the rest, each at least `minColumnWidth` (96 by default).
 - When the columns need more room than the table has, as on a narrow phone, the table scrolls sideways instead of squeezing each column's text into a thin stack of lines.
 - Column labels are announced as headers by screen readers.
+
+---
+
+## WiredPaginatedDataTable
+
+Use a paginated table when readers need to compare a few rows at a time. Its outline uses the same fine surface pen as a card, including on night paper. A custom base width scales the outline. Setting an explicit border colour requests the uniform pen unless you also set `softenBorders: true`.
+
+Set `rowsPerPage` to control page size. The `onPageChanged` callback receives the first row index, so a two-row page advances from 0 to 2. Set `semanticLabel` to describe the data. Page controls stay usable while the outline draws.
 
 ---
 
@@ -433,7 +443,7 @@ WiredFitText.wrap(
 
 ### Notes
 
-- Shrinking scales the laid-out line, glyphs and line height together, so it works with any font, including the default Noto Sketch, and adds no dependency.
+- Shrinking scales the laid-out line, glyphs and line height together, so it works with any font, including the default Noto, and adds no dependency.
 - The reader's text scale is kept: with 2× text a 14 px label starts at 28 px and shrinks to no less than 21 px. A label already at or below `minFontSize` never shrinks; it is only cut short.
 - The box reports its full-size width to `IntrinsicWidth` and its scaled baseline to baseline-aligned rows.
 - The full text stays available to screen readers, even when the ellipsis cuts what is drawn.
@@ -678,7 +688,7 @@ HookBuilder(
 
 ## Shared ink and typography
 
-Borders in this category now use the nearest `WiredThemeData.strokeWidth` (1.6 logical pixels by default) and drawing configuration. Rounded pen caps and joins, bleed insets, and sufficient divider space keep the stroke visible. Labels that apply a local text style retain the inherited font family. Theme changes repaint the updated color and width. See [Theme System](../core/theme-system) for configuration and [the quality report](https://github.com/openbudgetfun/skribble/blob/main/docs/hand-drawn-quality.md) for the rendering checks.
+Notebook uses `WiredThemeData.surfaceStrokeWidth` for cards and rules, `controlStrokeWidth` for idle controls and `strokeWidth` for emphasis. At the default pen these are 1, 1.5 and 2 logical pixels. Rounded pen caps, bleed insets and room around labels keep the ink clear. See the [theme system](../core/theme-system#outline-colours) for custom widths and [the quality report](https://github.com/openbudgetfun/skribble/blob/main/docs/hand-drawn-quality.md) for rendering checks.
 
 <!-- {/docsWidgetInkSection} -->
 

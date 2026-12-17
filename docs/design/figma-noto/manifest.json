@@ -1,0 +1,12 @@
+{
+  "name": "skribble Noto",
+  "api": "1.0.0",
+  "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma"],
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Apply to selected labels", "command": "selection" },
+    { "name": "Apply to the Notebook library", "command": "notebook" }
+  ]
+}

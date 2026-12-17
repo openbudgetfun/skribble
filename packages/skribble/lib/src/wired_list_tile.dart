@@ -105,7 +105,7 @@ class WiredListTile extends HookWidget {
               height: theme.inkExtent,
               child: WiredCanvas(
                 painter: WiredLineBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.surfaceStrokeWidth,
                   x1: 0,
                   y1: 0,
                   x2: double.infinity,

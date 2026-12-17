@@ -133,10 +133,10 @@ class WiredCarouselView extends HookWidget {
         Positioned.fill(
           child: WiredCanvas(
             painter: WiredRoundedRectangleBase(
-              strokeWidth: theme.strokeWidth,
+              strokeWidth: theme.surfaceStrokeWidth,
               borderRadius: borderRadius,
               fillColor: theme.fillColor,
-              borderColor: theme.borderColor,
+              borderColor: theme.surfaceBorderColor(),
             ),
             fillerType: fill ? RoughFilter.hachureFiller : RoughFilter.noFiller,
           ),

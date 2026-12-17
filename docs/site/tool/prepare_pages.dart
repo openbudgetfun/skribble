@@ -87,7 +87,7 @@ String withShareMetadata(
       'Hand-drawn Flutter widgets: guides and a live example for every one.';
   final image = '$docs$shareImage';
   const imageAlt =
-      'skribble: hand-drawn widgets for Flutter, lettered in Noto Sketch.';
+      'skribble: hand-drawn widgets for Flutter, lettered in Noto.';
 
   String escape(String value) => value
       .replaceAll('&', '&amp;')
@@ -155,7 +155,7 @@ void deferComparisonFonts(Directory output) {
       continue;
     }
 
-    // Articles are lettered in Noto Sketch, which loads with the other
+    // Articles are lettered in Noto, which loads with the other
     // startup families. From Recursive they only need upright Mono for code
     // in the default playful pen (about 300 KB); the pen picker loads the
     // gentle and expressive Mono when chosen, and the comparison page loads
@@ -199,9 +199,7 @@ const docsFontUnicodes =
 /// [docsFontUnicodes] and the OpenType features Flutter applies by default,
 /// using `pyftsubset` from fontTools (in `devenv shell`).
 ///
-/// The docs never show other scripts or ask for stylistic sets, so this cuts
-/// Noto Sketch, which letters every article, from 550 KB to 240 KB over the
-/// wire, and the Mono code faces by about half.
+/// The docs keep the scripts used in the articles and code blocks.
 Future<void> subsetFonts(Directory output) async {
   final assets = Directory('${output.path}/assets');
   final fonts = [

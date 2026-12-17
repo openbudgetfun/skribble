@@ -78,10 +78,10 @@ class WiredCupertinoFormSection extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     borderRadius: BorderRadius.circular(10),
                     fillColor: theme.fillColor,
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.noFiller,
                 ),
@@ -124,8 +124,8 @@ class WiredCupertinoFormSection extends HookWidget {
           y1: 0,
           x2: double.infinity,
           y2: 0,
-          borderColor: theme.borderColor,
-          strokeWidth: theme.strokeWidth,
+          borderColor: theme.surfaceBorderColor(),
+          strokeWidth: theme.surfaceStrokeWidth,
         ),
         fillerType: RoughFilter.noFiller,
       ),

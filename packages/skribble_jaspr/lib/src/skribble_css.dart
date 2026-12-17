@@ -28,7 +28,7 @@
 /// | `--skribble-wash-1` … `6` | Vivid washes for colour-coding content     |
 /// | `--skribble-on-wash`      | Text on a solid wash                       |
 /// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in (30%) |
-/// | `--skribble-stroke-width` | Outline width at every size                |
+/// | `--skribble-stroke-width` | Full pen for primary actions and focus                |
 /// | `--skribble-font`         | Button labels and `.skribble-page`         |
 ///
 /// Components also read `--skribble-fill` (set by their `fill` argument)
@@ -62,23 +62,25 @@
 /// | `skribble-pop`      | Springs up into place, small and tilted, like a sticker   |
 /// | `skribble-lift`     | Lifts and tilts on hover with a spring                   |
 ///
+/// Notebook uses fine card and divider
+/// outlines, medium secondary actions and a separate solid focus ring.
+/// `WiredGuide` adds a brief wing beat or a scroll-linked pen stroke.
+///
 /// Stagger `skribble-draw` and `skribble-pop` with an inline `--i` (the
 /// item's index, times 70ms) or `--skribble-delay`. Add the classes when
 /// an element scrolls into view to play them there. Defaults are
 /// declared with `:where(:root)`, so any rule of yours overrides them, and
 /// switch to a dark palette under `prefers-color-scheme: dark`.
 ///
-/// The stylesheet loads no fonts. Self-host `SkribbleNotoSketch-Regular.ttf`
-/// from `skribble_font_noto_sketch` and declare `@font-face` for the
-/// `SkribbleNotoSketch` family to use the default lettering. A locally
-/// installed "Skribble Noto Sketch", then a self-hosted Recursive `Skribble`
-/// family, are used next; otherwise the stack falls back to the system's
-/// casual faces.
+/// The stylesheet loads no fonts. Self-host `SkribbleNoto-Regular.ttf`
+/// from `skribble_font_noto` and declare `@font-face` for the
+/// `SkribbleNoto` family to use the default lettering. A locally
+/// installed "Skribble Noto" and system fonts are fallbacks.
 const String skribbleCss = '''
 :where(:root) {
   color-scheme: light dark;
   --skribble-ink: #2a1a40;
-  --skribble-paper: #fffafe;
+  --skribble-paper: #ffffff;
   --skribble-accent: #fb6a50;
   --skribble-on-accent: #2a1a40;
   --skribble-marker: #fadb2c;
@@ -93,13 +95,13 @@ const String skribbleCss = '''
   --skribble-on-wash: #2a1a40;
   --skribble-tint-amount: 30%;
   --skribble-stroke-width: 2px;
-  --skribble-font: "SkribbleNotoSketch", "Skribble Noto Sketch", "Skribble", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  --skribble-font: "SkribbleNoto", "Skribble Noto", system-ui, sans-serif;
 }
 
 /* Browsers without light-dark() switch on the system appearance. */
 @media (prefers-color-scheme: dark) {
   :where(:root) {
-    --skribble-ink: #fffafe;
+    --skribble-ink: #ffffff;
     --skribble-paper: #181232;
     --skribble-on-accent: #181232;
     --skribble-on-marker: #181232;
@@ -111,8 +113,8 @@ const String skribbleCss = '''
    pins its subtree to night paper whatever the system says. */
 @supports (color: light-dark(#000, #fff)) {
   :where(:root) {
-    --skribble-ink: light-dark(#2a1a40, #fffafe);
-    --skribble-paper: light-dark(#fffafe, #181232);
+    --skribble-ink: light-dark(#2a1a40, #ffffff);
+    --skribble-paper: light-dark(#ffffff, #181232);
     --skribble-on-accent: light-dark(#2a1a40, #181232);
     --skribble-on-marker: light-dark(#2a1a40, #181232);
     --skribble-on-wash: light-dark(#2a1a40, #181232);
@@ -225,15 +227,6 @@ const String skribbleCss = '''
   visibility: hidden;
 }
 
-.skribble-button:focus-visible {
-  outline: 2px dashed var(--skribble-ink);
-  outline-offset: 5px;
-}
-
-.skribble-button:focus-visible .skribble-ink-outline {
-  stroke-width: calc(var(--skribble-stroke-width) * 1.5);
-}
-
 .skribble-button:disabled,
 .skribble-button[aria-disabled="true"] {
   opacity: 0.55;
@@ -264,7 +257,7 @@ const String skribbleCss = '''
   }
 
   .skribble-button:not(:disabled):not([aria-disabled="true"]):hover > .skribble-ink {
-    animation: skribble-boil-a 0.36s steps(1, end) infinite;
+    animation: skribble-boil-a 0.36s steps(1, end);
   }
 
   .skribble-button:not(:disabled):not([aria-disabled="true"]):hover > .skribble-ink + .skribble-ink {
@@ -470,6 +463,103 @@ const String skribbleCss = '''
   .skribble-highlight--marker .skribble-ink-solid {
     fill: Highlight;
     opacity: 1;
+  }
+}
+
+/* Notebook keeps the original pen for primary actions. Only the direct
+   overlay changes, so nested controls never inherit a card's faint ink. */
+.skribble-divider > .skribble-ink > .skribble-ink-outline,
+.skribble-card > .skribble-ink > .skribble-ink-outline {
+  stroke-width: calc(var(--skribble-stroke-width) * 0.5);
+  stroke: color-mix(in oklab, var(--skribble-ink) 46%, var(--skribble-paper));
+}
+
+.skribble-button--secondary > .skribble-ink > .skribble-ink-outline {
+  stroke-width: calc(var(--skribble-stroke-width) * 0.75);
+  stroke: color-mix(in oklab, var(--skribble-ink) 85%, var(--skribble-paper));
+}
+
+.skribble-button:focus-visible {
+  outline: 2px solid var(--skribble-ink);
+  outline-offset: 4px;
+}
+
+.skribble-button[aria-pressed="true"] > .skribble-ink > .skribble-ink-outline,
+.skribble-button:focus-visible > .skribble-ink > .skribble-ink-outline {
+  stroke-width: var(--skribble-stroke-width);
+  stroke: var(--skribble-ink);
+}
+
+.skribble-guide {
+  display: inline-block;
+  vertical-align: middle;
+  pointer-events: none;
+  color: var(--skribble-ink);
+}
+
+.skribble-butterfly {
+  overflow: visible;
+  width: 2.5em;
+  height: auto;
+}
+
+.skribble-trail {
+  display: block;
+  width: 2rem;
+  height: 6rem;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skribble-butterfly:not(.skribble-guided) .skribble-wings {
+    transform-origin: 50% 55%;
+    animation: skribble-flap 0.28s ease-in-out 3;
+  }
+
+  @supports (animation-timeline: view()) and (view-timeline-name: --skribble-entry) and (animation-range: entry 0% cover 45%) {
+    .skribble-trail {
+      view-timeline-name: --skribble-entry;
+    }
+
+    .skribble-trail > path:first-child {
+      stroke-dasharray: 1 1;
+      animation: skribble-trace linear both;
+      animation-timeline: --skribble-entry;
+      animation-range: entry 0% cover 45%;
+    }
+
+    .skribble-trail > path:last-child {
+      animation: skribble-reveal-arrow linear both;
+      animation-timeline: --skribble-entry;
+      animation-range: cover 41% cover 45%;
+    }
+  }
+}
+
+@keyframes skribble-flap {
+  50% { transform: scaleX(0.42); }
+}
+
+@keyframes skribble-reveal-arrow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes skribble-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (forced-colors: active) {
+  .skribble-card > .skribble-ink > .skribble-ink-outline,
+  .skribble-divider > .skribble-ink > .skribble-ink-outline {
+    stroke: CanvasText;
+  }
+
+  .skribble-button--secondary > .skribble-ink > .skribble-ink-outline,
+  .skribble-button[aria-pressed="true"] > .skribble-ink > .skribble-ink-outline,
+  .skribble-button:focus-visible > .skribble-ink > .skribble-ink-outline {
+    stroke: ButtonText;
   }
 }
 ''';

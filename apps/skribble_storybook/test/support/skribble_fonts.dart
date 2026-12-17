@@ -6,10 +6,16 @@ import 'package:flutter/services.dart';
 /// text in tests and rendered frames uses the real typefaces instead of the
 /// test font. Run from a package two levels below the repository root.
 ///
-/// The Skribble Noto packages register their own families, under
+/// The skribble Noto packages register their own families, under
 /// `packages/<package>/<family>`. The Recursive faces are declared in this
 /// app's pubspec from `skribble_font_recursive`, under their plain names.
 Future<void> loadSkribbleFonts() async {
+  // The date picker still uses the app's platform icons for month navigation.
+  // Widget tests otherwise render those arrows as missing-glyph boxes.
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await icons.load();
+
   for (final package in const [
     'skribble_font_noto',
     'skribble_font_noto_sketch',

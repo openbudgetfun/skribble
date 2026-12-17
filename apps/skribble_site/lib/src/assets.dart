@@ -178,12 +178,12 @@ List<LetteringFace> facesFor(String family) => [
 const recursivePackage = 'skribble_font_recursive';
 
 /// The lettering families the page uses and shows off, the default first:
-/// Skribble Noto Sketch, then the other Noto levels and the Recursive
+/// Skribble Noto, then the other Noto levels and the Recursive
 /// families.
 final List<LetteringFamily> fontFamilies = [
   for (final (label, family, package) in const [
-    ('Noto Sketch', 'SkribbleNotoSketch', 'skribble_font_noto_sketch'),
     ('Noto', 'SkribbleNoto', 'skribble_font_noto'),
+    ('Noto Sketch', 'SkribbleNotoSketch', 'skribble_font_noto_sketch'),
     ('Noto Lively', 'SkribbleNotoLively', 'skribble_font_noto_lively'),
   ])
     LetteringFamily(
@@ -207,15 +207,15 @@ final List<LetteringFamily> fontFamilies = [
     ),
 ];
 
-/// The faces every page needs before it shows: Noto Sketch for the text,
+/// The faces every page needs before it shows: Noto for the text,
 /// headings, and labels (its one Regular face, with no synthesised bold),
 /// and Mono for code. The page preloads them and waits for them, so the
 /// first paint is already in skribble's hand.
 ///
 /// Only the [WebFontSubset.core] slice is preloaded and waited for: about
-/// 27 KB for Noto Sketch and 16 KB for Mono.
+/// 14 KB for Noto and 16 KB for Mono.
 const criticalFaces = [
-  ('SkribbleNotoSketch', 'SkribbleNotoSketch-Regular.woff2', 400),
+  ('SkribbleNoto', 'SkribbleNoto-Regular.woff2', 400),
   ('SkribbleMonoPlayful', 'SkribbleMonoPlayful-Regular.woff2', 400),
 ];
 

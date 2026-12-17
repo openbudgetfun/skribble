@@ -118,7 +118,7 @@ class WiredMergeableMaterial extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final dividerColor = this.dividerColor ?? theme.borderColor;
+    final dividerColor = this.dividerColor ?? theme.surfaceBorderColor();
 
     final cards = <Widget>[];
     final run = <WiredMaterialSlice>[];
@@ -194,7 +194,7 @@ class _SliceCard extends HookWidget {
             height: theme.inkExtent,
             child: WiredCanvas(
               painter: WiredLineBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 x1: 8,
                 y1: 0,
                 x2: double.infinity,
@@ -223,10 +223,10 @@ class _SliceCard extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 borderRadius: BorderRadius.circular(radius),
                 fillColor: theme.fillColor,
-                borderColor: theme.borderColor,
+                borderColor: theme.surfaceBorderColor(),
               ),
               fillerType: RoughFilter.noFiller,
             ),

@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'notebook.dart';
+
 /// Clean paper, deep indigo ink, a deep night, and loud marker colours shared
 /// with the Figma kit and the `skribble_jaspr` stylesheet.
 ///
@@ -12,17 +14,19 @@ import 'dart:ui';
 /// or [night] lettering on top at 4.5:1 or better, so labels on a vivid wash
 /// stay legible in light and dark themes alike.
 abstract final class WiredPalette {
-  /// The light background: clean white paper with a whisper of pink,
-  /// `oklch(99% 0.012 330)`.
-  static const paper = Color(0xFFFFFAFE);
+  /// Notebook white paper and the ink on night paper.
+  static const paper = Color(NotebookColors.paper);
 
   /// The dark background: a deep indigo night, `oklch(21% 0.06 288)`, which
   /// the vivid colours glow against.
-  static const night = Color(0xFF181232);
+  static const night = Color(NotebookColors.night);
 
   /// The light foreground and outline: deep indigo ink,
   /// `oklch(26% 0.07 300)`.
-  static const ink = Color(0xFF2A1A40);
+  static const ink = Color(NotebookColors.ink);
+
+  /// Face of the sunny logo on night paper.
+  static const nightFace = Color(NotebookColors.nightFace);
 
   /// A pale purple accent wash: the quiet colourway's marker.
   static const lilac = Color(0xFFE5DDF4);
@@ -53,18 +57,18 @@ abstract final class WiredPalette {
   static const blush = Color(0xFFF59C9C);
 
   /// A loud highlighter yellow: the sunny marker, `oklch(89% 0.175 98)`.
-  static const sunshine = Color(0xFFFADB2C);
+  static const sunshine = Color(NotebookColors.marker);
 
   /// A hot red-orange: the sunny accent for primary actions,
   /// `oklch(70% 0.183 32)`.
-  static const tomato = Color(0xFFFB6A50);
+  static const tomato = Color(NotebookColors.accent);
 
   /// A juicy orange, `oklch(79% 0.138 58)`.
   static const tangerine = Color(0xFFFCA35A);
 
   /// A clear, bright sky blue: the sunny colour for switched-on and filled
   /// controls, `oklch(80% 0.12 230)`.
-  static const sky = Color(0xFF60CCFC);
+  static const sky = Color(NotebookColors.active);
 
   /// An electric aqua, `oklch(87% 0.141 200)`.
   static const aqua = Color(0xFF31EFF8);

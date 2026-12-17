@@ -94,7 +94,9 @@ void main() {
       expect(opacity.opacity, 0.4);
     });
 
-    testWidgets('filled factory renders with active blue', (tester) async {
+    testWidgets('filled factory uses Notebook accent and the full pen', (
+      tester,
+    ) async {
       await pumpApp(
         tester,
         Center(
@@ -105,7 +107,19 @@ void main() {
         ),
       );
       expect(find.byType(WiredCupertinoButton), findsOneWidget);
-      expect(find.text('Filled'), findsOneWidget);
+      final label = find.text('Filled');
+      final theme = WiredTheme.of(tester.element(label));
+      final field = tester
+          .widgetList<WiredCanvas>(find.byType(WiredCanvas))
+          .map((c) => c.painter)
+          .whereType<WiredRoundedRectangleBase>()
+          .single;
+      expect(field.fillColor, theme.accentColor);
+      expect(field.strokeWidth, theme.strokeWidth);
+      expect(
+        DefaultTextStyle.of(tester.element(label)).style.color,
+        theme.onAccentColor,
+      );
     });
   });
 }
