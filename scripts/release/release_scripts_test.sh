@@ -479,6 +479,8 @@ assert_contains "Publish failed keeps skribble_charts/v0.4.1 deferred" "Deferrin
 
 echo "=== 3. publish_owned_packages.sh: registry routing for all 21 PR #284 publications + npm ==="
 
+# Each simulated run supplies its own Actions context, even when tested in CI.
+unset GITHUB_ACTIONS GITHUB_WORKFLOW_REF GITHUB_REF
 PUB_STUB_BIN="$TMP_ROOT/pub-stub-bin"
 mkdir -p "$PUB_STUB_BIN"
 CURL_LOG="$TMP_ROOT/curl.log"
@@ -510,6 +512,15 @@ if [[ "$1" == "publish" && "$2" == "packages" ]]; then
 			shift
 		fi
 	done
+	if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+		# Monochange 0.26.0 returns success without an upload when the Rust
+		# tag is visible in a release with trusted pub.dev packages.
+		if [[ "$GITHUB_REF_NAME" == rust/* && -n "${GITHUB_REF:-}" ]]; then
+			echo '{"status":"skipped_out_of_scope"}'
+			exit 0
+		fi
+		[[ "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF" == "refs/tags/$GITHUB_REF_NAME" ]] || exit 1
+	fi
 	printf '%s\n' "$pkg" >>"$STUB_MC_LOG"
 	if [[ -n "${STUB_FAIL_ONCE_PACKAGE:-}" && "$pkg" == "$STUB_FAIL_ONCE_PACKAGE" && -n "${STUB_FAIL_ONCE_FLAG:-}" && -f "$STUB_FAIL_ONCE_FLAG" ]]; then
 		rm -f "$STUB_FAIL_ONCE_FLAG"
@@ -602,6 +613,7 @@ ALL_CURL_LOG="$TMP_ROOT/all-pr284-curl.log"
 : >"$CURL_LOG"
 : >"$MC_LOG"
 out="$(cd "$ROOT_DIR" && PATH="$PUB_STUB_BIN:$PATH" \
+	GITHUB_ACTIONS=true GITHUB_REF_TYPE=tag GITHUB_REF_NAME=v0.4.1 GITHUB_REF=refs/tags/v0.4.1 \
 	STUB_RECORD_FILE="$PR284_RECORD" STUB_CONFIG_FILE="$PR284_CONFIG" \
 	STUB_READINESS_FILE="$PR284_READINESS" STUB_CURL_LOG="$CURL_LOG" STUB_MC_LOG="$MC_LOG" \
 	"$PUBLISH_OWNED_SCRIPT" v0.4.1 --readiness "$PR284_READINESS")"
@@ -615,12 +627,19 @@ assert_contains "v0.4.1 reports ok on pub.dev" "ok          dart:skribble_rough 
 cat "$CURL_LOG" >>"$ALL_CURL_LOG"
 
 # 3b. rust/v0.1.1 (2 Cargo crates)
+run_rust_tag() (
+	cd "$ROOT_DIR"
+	PATH="$PUB_STUB_BIN:$PATH" GITHUB_ACTIONS=true GITHUB_REF_TYPE=tag \
+		GITHUB_REF_NAME=rust/v0.1.1 GITHUB_REF="${1:-refs/tags/rust/v0.1.1}" GITHUB_SHA="${2:-$PR284_COMMIT}" \
+		STUB_RECORD_FILE="${3:-$PR284_RECORD}" STUB_CONFIG_FILE="$PR284_CONFIG" \
+		STUB_READINESS_FILE="$PR284_READINESS" STUB_CURL_LOG="$CURL_LOG" STUB_MC_LOG="$MC_LOG" \
+		CARGO_RETRY_DELAY_SECONDS=0 PUBLISH_VERIFY_TIMEOUT_SECONDS=0 \
+		"$PUBLISH_OWNED_SCRIPT" rust/v0.1.1 --readiness "$PR284_READINESS"
+)
+
 : >"$CURL_LOG"
 : >"$MC_LOG"
-out="$(cd "$ROOT_DIR" && PATH="$PUB_STUB_BIN:$PATH" \
-	STUB_RECORD_FILE="$PR284_RECORD" STUB_CONFIG_FILE="$PR284_CONFIG" \
-	STUB_READINESS_FILE="$PR284_READINESS" STUB_CURL_LOG="$CURL_LOG" STUB_MC_LOG="$MC_LOG" \
-	"$PUBLISH_OWNED_SCRIPT" rust/v0.1.1 --readiness "$PR284_READINESS")"
+out="$(run_rust_tag)"
 assert_eq "rust/v0.1.1 publishes rust:skribble_rough then skribble_core" \
 	$'rust:skribble_rough\nskribble_core' "$(cat "$MC_LOG")"
 assert_contains "rust:skribble_rough verifies crates.io/api/v1/crates/skribble_rough with User-Agent" \
@@ -631,6 +650,20 @@ assert_not_contains "rust/v0.1.1 never queries pub.dev" "pub.dev" "$(cat "$CURL_
 assert_not_contains "rust/v0.1.1 never queries rust:skribble_rough literally" "rust:skribble_rough" "$(cat "$CURL_LOG")"
 assert_contains "rust/v0.1.1 reports ok on crates.io" "ok          rust:skribble_rough (0.1.1 on crates.io)" "$out"
 cat "$CURL_LOG" >>"$ALL_CURL_LOG"
+
+bad_record="$TMP_ROOT/wrong-registry.json"
+jq '(.record.package_publications[] | select(.package == "skribble_core")).registry = "pub_dev"' \
+	"$PR284_RECORD" >"$bad_record"
+: >"$MC_LOG"
+: >"$CURL_LOG"
+if run_rust_tag refs/tags/v0.4.1 >/dev/null 2>&1 ||
+	run_rust_tag "" 1111111111111111111111111111111111111111 >/dev/null 2>&1 ||
+	run_rust_tag "" "" "$bad_record" >/dev/null 2>&1; then
+	fail "Rust publishing rejects mismatched refs, commits and registries"
+else
+	pass "Rust publishing rejects mismatched refs, commits and registries"
+fi
+assert_eq "Invalid Rust runs attempt no uploads or verification" "" "$(cat "$MC_LOG" "$CURL_LOG")"
 
 # 3c. skribble_charts/v0.4.1 and skribble_maps/v0.4.1
 for companion in skribble_charts skribble_maps; do
@@ -733,12 +766,7 @@ CARGO_RETRY_FLAG="$TMP_ROOT/cargo-retry-once"
 touch "$CARGO_RETRY_FLAG"
 : >"$CURL_LOG"
 : >"$MC_LOG"
-out="$(cd "$ROOT_DIR" && PATH="$PUB_STUB_BIN:$PATH" \
-	STUB_RECORD_FILE="$PR284_RECORD" STUB_CONFIG_FILE="$PR284_CONFIG" \
-	STUB_READINESS_FILE="$PR284_READINESS" STUB_CURL_LOG="$CURL_LOG" STUB_MC_LOG="$MC_LOG" \
-	STUB_FAIL_ONCE_PACKAGE="skribble_core" STUB_FAIL_ONCE_FLAG="$CARGO_RETRY_FLAG" \
-	CARGO_RETRY_DELAY_SECONDS=0 \
-	"$PUBLISH_OWNED_SCRIPT" rust/v0.1.1 --readiness "$PR284_READINESS" 2>&1)"
+out="$(STUB_FAIL_ONCE_PACKAGE=skribble_core STUB_FAIL_ONCE_FLAG="$CARGO_RETRY_FLAG" run_rust_tag 2>&1)"
 assert_eq "Cargo fail-once then succeed retries skribble_core once and passes" \
 	$'rust:skribble_rough\nskribble_core\nskribble_core' "$(cat "$MC_LOG")"
 assert_contains "Cargo fail-once logs retry warning" \
