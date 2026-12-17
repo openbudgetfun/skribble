@@ -105,7 +105,6 @@ const Set<String> _migrationBacklog = <String>{
   'test/widgets/wired_cupertino_date_picker_test.dart', // CupertinoDatePicker
   'test/widgets/wired_cupertino_picker_test.dart', // CupertinoPicker
   'test/widgets/wired_cupertino_text_field_test.dart', // TextField
-  'test/widgets/wired_data_table_test.dart', // InkWell
   'test/widgets/wired_date_picker_test.dart', // Dialog
   'test/widgets/wired_dialog_test.dart', // Dialog
   'test/widgets/wired_drawer_test.dart', // Drawer, Scaffold

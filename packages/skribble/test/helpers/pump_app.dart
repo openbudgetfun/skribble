@@ -171,3 +171,33 @@ Future<void> pumpWiredScaled(
   surfaceSize: surfaceSize,
   alignment: alignment,
 );
+
+/// Mutable fixture for the platform data source required by
+/// [WiredPaginatedDataTable]. Keeps the platform row types out of widget tests.
+class NotebookSource extends DataTableSource {
+  /// One column for the editable note labels.
+  static const columns = [DataColumn(label: Text('Note'))];
+
+  /// Five notes, including a partial final page when two are shown at once.
+  final List<String> notes = List.generate(5, (index) => 'Idea $index');
+
+  /// Changes the visible first row and notifies the table.
+  void renameFirst(String value) {
+    notes[0] = value;
+    notifyListeners();
+  }
+
+  @override
+  DataRow? getRow(int index) => index >= notes.length
+      ? null
+      : DataRow.byIndex(index: index, cells: [DataCell(Text(notes[index]))]);
+
+  @override
+  int get rowCount => notes.length;
+
+  @override
+  bool get isRowCountApproximate => false;
+
+  @override
+  int get selectedRowCount => 0;
+}

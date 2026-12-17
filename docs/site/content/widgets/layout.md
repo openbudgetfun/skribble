@@ -185,6 +185,14 @@ const WiredDataTable(
 
 ---
 
+## WiredPaginatedDataTable
+
+Use a paginated table when readers need to compare a few rows at a time. Its outline uses the same fine surface pen as a card, including on night paper. A custom base width scales the outline. Setting an explicit border colour requests the uniform pen unless you also set `softenBorders: true`.
+
+Set `rowsPerPage` to control page size. The `onPageChanged` callback receives the first row index, so a two-row page advances from 0 to 2. Set `semanticLabel` to describe the data. Page controls stay usable while the outline draws.
+
+---
+
 ## WiredStepper
 
 A step-by-step wizard with hand-drawn circles for step indicators and sketchy connecting lines.
