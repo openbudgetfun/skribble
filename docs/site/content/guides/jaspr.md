@@ -189,6 +189,43 @@ The stylesheet is written in modern CSS colour:
 - Light and dark values are paired with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), which follows `color-scheme`. Set `color-scheme: dark` on any element to pin its subtree to night paper, or `color-scheme: light` to keep a panel on day paper. Browsers without `light-dark()` follow `prefers-color-scheme` instead.
 - The `skribble-tint-1` to `skribble-tint-6` classes give a section or panel a soft tint with [`color-mix(in oklab, …)`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix): 30% of the wash mixed into the paper, or `--skribble-tint-amount`. It is the same mix as Flutter's `theme.tintAt(i)`. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
 
+### Guide the next step
+
+Notebook weights are built in. At the default 2px, a `WiredCard` or `WiredDivider` gets 1px of softened ink, a secondary `WiredButton` gets 1.5px and a primary button keeps 2px. Those weights scale with `--skribble-stroke-width`. A pressed toggle with `aria-pressed="true"` gets full ink. Keyboard focus adds a separate solid 2px ring, offset by 4px. The button's hover redraw runs once. Ordinary `WiredBox` outlines, highlights, hatching and lettering keep their existing styles.
+
+```dart
+// Static example: api
+const Component.element(
+  tag: 'section',
+  children: [
+    WiredCard(child: Component.text('Map downloaded')),
+    WiredGuide.trail(),
+    Component.element(
+      tag: 'div',
+      classes: 'next-stop',
+      children: [
+        WiredGuide.butterfly(),
+        WiredButton(href: '/route', child: Component.text('Next: choose a route')),
+      ],
+    ),
+  ],
+)
+```
+
+```css
+.next-stop {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+```
+
+The butterfly flaps three times on arrival, then rests. Render it beside the first unfinished task when the order matters. If the user picks an order, let them choose the next task. When updating a list, move the guide and keep the focused control mounted. Your app owns that state. A guide never moves focus, scrolls the page or handles input.
+
+To move the butterfly between steps, include `skribbleGuideScript` once in a script element. Give each target `position: relative` and the butterfly an absolute position in its margin. On a change, call `moveSkribbleGuide(svg, nextRow)` with the existing SVG element. The helper follows the new destination from the current screen position, even mid-flight. It draws a temporary dotted path and leaves the input focused. With reduced motion, or a third argument of `false`, it lands immediately. The static guide and the scroll trail work without JavaScript.
+
+The trail is a downward arrow. Give it a clear gutter between related items. Its default size is 2rem by 6rem. Set a different height with a class passed to `WiredGuide.trail(classes: 'route-gap')`. The line draws as it enters the nearest scrollport, then the arrowhead appears. Unsupported browsers get the full arrow. Both guides stay still with reduced motion and are hidden from assistive technology. Keep the next action in text and preserve native links, buttons and labels.
+
 ### Colour and motion classes
 
 Colour-code a set of boxes with `skribble-wash-1` to `skribble-wash-6`, which set `--skribble-fill` to one of the washes. Text inside a box with a solid wash turns to `--skribble-on-wash`, so it stays readable in both appearances. Three motion classes bring a page to life:
@@ -226,17 +263,17 @@ Under `forced-colors: active` (Windows High Contrast, for example) the styleshee
 
 ## 5. The skribble webfont
 
-The stylesheet loads no fonts. The default lettering, Skribble Noto Sketch, is [`packages/skribble_font_noto_sketch/assets/fonts/SkribbleNotoSketch-Regular.ttf`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_font_noto_sketch/assets/fonts) (OFL license). Self-host it and declare the `SkribbleNotoSketch` family, which `--skribble-font` lists first. It has one Regular face; browsers synthesise bold and italic.
+The stylesheet loads no fonts. The default lettering, skribble Noto, is [`packages/skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_font_noto/assets/fonts) (OFL license). Self-host it and declare the `SkribbleNoto` family, which `--skribble-font` lists first. It has one Regular face; browsers synthesise bold and italic.
 
 ```css
 @font-face {
-  font-family: 'SkribbleNotoSketch';
-  src: url('/fonts/SkribbleNotoSketch-Regular.ttf') format('truetype');
+  font-family: 'SkribbleNoto';
+  src: url('/fonts/SkribbleNoto-Regular.ttf') format('truetype');
   font-weight: 400;
 }
 ```
 
-For other scripts, add files from the Skribble Noto Sketch font kit on the [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) and list them after it, for example `--skribble-font: "SkribbleNotoSketch", "SkribbleNotoSketchJP", cursive;`. A self-hosted Recursive `Skribble` family from `skribble_font_recursive` is still picked up next in the default stack.
+For other scripts, add files from the skribble Noto font kit on the [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) and list them after it, for example `--skribble-font: "SkribbleNoto", "SkribbleNotoJP", system-ui, sans-serif;`. The default stack falls back to the system sans serif. Opt into Recursive Mono for code by setting `--skribble-font` on that element only.
 
 ## A complete example
 

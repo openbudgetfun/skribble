@@ -54,7 +54,7 @@ class WiredTextButton extends WiredButtonBase {
                     child: IgnorePointer(
                       child: WiredCanvas(
                         painter: WiredLineBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: theme.controlStrokeWidth,
                           x1: 0,
                           y1: 0,
                           x2: double.infinity,

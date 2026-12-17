@@ -15,7 +15,7 @@ Start from any Flutter app. To make a new one and add skribble with its default 
 ```bash
 flutter create --empty my_sketchy_app
 cd my_sketchy_app
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
 [Installation](/getting-started/installation) covers the requirements, other typefaces, and optional packages.
@@ -32,18 +32,33 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
+  var pages = 0;
   runApp(
     SkribbleApp(
-      title: 'My sketchy app',
-      // Supplies the Material theme and localizations that some Wired
-      // widgets, such as WiredInput, still need while they wrap Material.
+      title: 'My notebook',
+      darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: Text('My sketchy app')),
+        appBar: WiredAppBar(title: const Text('My notebook')),
         body: Center(
-          child: WiredButton(
-            onPressed: () {},
-            child: Text('Press me'),
+          child: StatefulBuilder(
+            builder: (context, update) => Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                WiredFilledButton(
+                  inkInteraction: WiredInkInteraction.redraw,
+                  onPressed: () => update(() => pages++),
+                  child: Text('Add page ($pages)'),
+                ),
+                WiredTextButton(
+                  onPressed: pages == 0 ? null : () => update(() => pages--),
+                  child: const Text('Undo'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -54,7 +69,19 @@ void main() {
 
 <!-- {/docsMinimalAppSection} -->
 
-Run it with `flutter run` and pick a device. You should see a sketchy app bar and a wobbly button, lettered in Skribble Noto Sketch. If the text is in the system font, see [Troubleshooting](/getting-started/installation#troubleshooting).
+<!-- {=docsNotebookStart|replace:"https://openbudgetfun.github.io/skribble/guides/":"/guides/"} -->
+
+## Design your first screen
+
+Notebook is built in. Start with `SkribbleApp`, keep plain skribble Noto for reading and choose one action that moves the task forward. In a note editor, **Save note** gets a `WiredFilledButton`. Put **Cancel** in a `WiredTextButton` and give **Preview** a `WiredOutlinedButton` if it needs a visible boundary.
+
+Let each widget choose its pen. A 1 px card groups the fields, a 1.5 px outline invites input and a 2 px stroke shows focus. To change the palette, pass the same `WiredColorway` to the light and dark themes. An explicit `borderColor` requests uniform borders. Set `softenBorders: true` alongside it to keep the three widths.
+
+See [Notebook patterns for forms, lists and multi-step tasks](/guides/vivid-design#choose-a-pattern) for examples you can use in your app.
+
+<!-- {/docsNotebookStart} -->
+
+Run `flutter run`. Tap **Add page** twice, then **Undo**. The count drops to one. At zero, **Undo** is disabled. The buttons wrap onto separate lines when there is too little room for both.
 
 `SkribbleApp` is the recommended app shell for new apps. Keeping an existing `MaterialApp` is covered [below](#already-using-materialapp).
 
@@ -127,6 +154,7 @@ class SketchyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return SkribbleApp(
       title: 'Sketchy form',
+      darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       // Supplies the Material theme and localizations that some Wired
       // widgets, such as WiredInput, still need while they wrap Material.
       builder: (context, child) => WiredMaterialTheme(child: child!),
@@ -140,85 +168,65 @@ class SketchyHomePage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nameController = useTextEditingController();
-    final isAgreed = useState(false);
+    final name = useTextEditingController();
+    final agreed = useState(false);
+    final message = useState('');
+    final theme = WiredTheme.of(context);
 
     return WiredScaffold(
-      appBar: WiredAppBar(title: Text('Sketchy Form')),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Hand-drawn card wrapping the form
-            WiredCard(
-              height: null, // auto-size to content
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    DefaultTextStyle.merge(
-                      style: TextStyle(fontSize: 24),
-                      child: Text('Sign Up'),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Hand-drawn text input
-                    WiredInput(
-                      controller: nameController,
-                      labelText: 'Name',
-                      hintText: 'Enter your name',
-                      onChanged: (value) {
-                        debugPrint('Name: $value');
-                      },
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Hand-drawn checkbox
-                    Row(
-                      children: [
-                        WiredCheckbox(
-                          value: isAgreed.value,
-                          onChanged: (value) {
-                            isAgreed.value = value ?? false;
-                          },
-                          semanticLabel: 'I agree to the terms',
-                        ),
-                        const SizedBox(width: 8),
-                        const Text('I agree to the terms'),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-
-                    // Hand-drawn button
-                    WiredButton(
-                      onPressed: () {
-                        final name = nameController.text;
-                        debugPrint('Submitted: $name, agreed: ${isAgreed.value}');
-                      },
-                      child: const Text('Submit'),
-                    ),
-                  ],
+      appBar: WiredAppBar(title: const Text('Workshop sign-up')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          WiredCard(
+            height: null,
+            color: theme.tintAt(1),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WiredInput(
+                  controller: name,
+                  labelText: 'Name',
+                  onChanged: (_) => message.value = '',
                 ),
-              ),
+                const SizedBox(height: 12),
+                WiredCheckboxListTile(
+                  value: agreed.value,
+                  onChanged: (value) {
+                    agreed.value = value ?? false;
+                    message.value = '';
+                  },
+                  title: const Text('I agree to the terms'),
+                  showDivider: false,
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: WiredFilledButton(
+              inkInteraction: WiredInkInteraction.redraw,
+              onPressed: () {
+                message.value = name.text.trim().isEmpty
+                    ? 'Enter your name.'
+                    : !agreed.value
+                    ? 'Please agree to the terms.'
+                    : 'Ready to sign up, ${name.text.trim()}!';
+              },
+              child: const Text('Check details'),
+            ),
+          ),
+          if (message.value.isNotEmpty)
+            Semantics(liveRegion: true, child: Text(message.value)),
+        ],
       ),
     );
   }
 }
 ```
 
-This gives you:
-
-- **`WiredCard`** -- a container with hand-drawn rectangle borders. Set `height: null` to let it auto-size, or pass a fixed height. Set `fill: true` to add a hachure fill pattern.
-- **`WiredInput`** -- a text field with a sketchy rectangle border. Supports `labelText`, `hintText`, `onChanged`, `obscureText`, and a `controller`.
-- **`WiredCheckbox`** -- a checkbox drawn with rough rectangle borders and a hand-drawn checkmark. Supports tristate (`null`) values.
-- **`WiredButton`** -- a tappable button with a wobbly rectangle border. Takes a `child` widget for the label and an `onPressed` callback.
-
-All four widgets read their colors from `WiredTheme.of(context)` automatically. Change the theme in one place and every widget updates.
+The card groups related inputs and grows with its content. `WiredCheckboxListTile` lets someone tap the text or the box. The button checks the details locally and announces the result. A real submission would send the data after validation.
 
 ## Test it
 
@@ -229,7 +237,6 @@ Wired widgets work with the standard `flutter_test` finders. Save this as `test/
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_sketchy_app/main.dart';
-import 'package:skribble/skribble.dart';
 
 void main() {
   testWidgets('the sign-up form takes a name and an agreement', (
@@ -238,14 +245,15 @@ void main() {
     await tester.pumpWidget(const SketchyApp());
 
     await tester.enterText(find.byType(EditableText), 'Ada');
-    await tester.tap(find.byType(WiredCheckbox));
+    await tester.tap(find.text('Check details'));
     await tester.pumpAndSettle();
+    expect(find.text('Please agree to the terms.'), findsOneWidget);
 
-    expect(find.text('Ada'), findsOneWidget);
-    expect(
-      tester.widget<WiredCheckbox>(find.byType(WiredCheckbox)).value,
-      isTrue,
-    );
+    await tester.tap(find.text('I agree to the terms'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Check details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ready to sign up, Ada!'), findsOneWidget);
   });
 }
 ```

@@ -111,7 +111,7 @@ class WiredSliverAppBar extends HookWidget {
                     child: buildWiredElement(
                       child: WiredCanvas(
                         painter: WiredLineBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: theme.surfaceStrokeWidth,
                           x1: 0,
                           y1: 1,
                           x2: double.maxFinite,
@@ -138,7 +138,7 @@ class WiredSliverAppBar extends HookWidget {
                     child: buildWiredElement(
                       child: WiredCanvas(
                         painter: WiredLineBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: theme.surfaceStrokeWidth,
                           x1: 0,
                           y1: 1,
                           x2: double.maxFinite,

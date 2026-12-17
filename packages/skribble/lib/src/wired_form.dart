@@ -48,9 +48,9 @@ class WiredForm extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 borderRadius: borderRadius,
-                borderColor: theme.borderColor,
+                borderColor: theme.surfaceBorderColor(),
               ),
               fillerType: RoughFilter.noFiller,
             ),

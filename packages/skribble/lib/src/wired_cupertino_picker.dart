@@ -55,9 +55,9 @@ class WiredCupertinoPicker extends HookWidget {
             Positioned.fill(
               child: WiredCanvas(
                 painter: WiredRoundedRectangleBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.surfaceStrokeWidth,
                   borderRadius: BorderRadius.circular(12),
-                  borderColor: theme.borderColor,
+                  borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,
               ),

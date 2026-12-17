@@ -1,8 +1,12 @@
 # skribble design kit
 
-The [editable Figma file](https://www.figma.com/design/pjRi0rh4NWkGRROPlWLLBo/Skribble-Design-System) pairs the Flutter library with warm paper, plum ink, reusable components, and seeded flourishes.
+The [editable Figma file](https://www.figma.com/design/pjRi0rh4NWkGRROPlWLLBo/Skribble-Design-System) uses Notebook across its active pages. [Foundations](https://www.figma.com/design/pjRi0rh4NWkGRROPlWLLBo/Skribble-Design-System?node-id=1806-3) pairs white paper with indigo ink, shows the night palette and includes an exact lettering specimen from skribble Noto Regular. The archive keeps the older studies.
 
-Download the [editable `.fig` source from the latest release](https://github.com/openbudgetfun/skribble/releases/latest/download/skribble-design-system.fig) and open it in the Figma desktop app. Figma exports are release assets and must never be committed to Git.
+The [released Figma export](https://github.com/openbudgetfun/skribble/releases/latest/download/skribble-design-system.fig) is a snapshot and can lag behind the editable file. For current work use the linked Figma library and generate the local kit. Keep Figma exports out of Git.
+
+## Editable Notebook lettering
+
+[Download the plain font](https://raw.githubusercontent.com/openbudgetfun/skribble/main/packages/skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf) and follow the [desktop and account setup guide](../site/content/reference/design-kit.md#apply-the-font-to-editable-text). The local plugin in [figma-noto](figma-noto) also ships with the generated design kit. It uses the installed font and requires no network access. Run `node --test docs/design/figma-noto/code.test.cjs` to check both commands and the missing-font behaviour.
 
 ## How the file is organized
 
@@ -17,7 +21,7 @@ The `🗂️ Archive · …` pages come last and preserve the older explorations
 
 Long notes use fixed reading widths and height-based text resizing. This keeps guidance visible at normal zoom and prevents copy from sitting on top of examples.
 
-The actual component sets live inside paper-backed guide frames. Auto layout keeps headings, examples, and masters apart as content grows. The Brand page includes the logo masters above its size examples and usage notes. Selected segment labels use contrasting paper-colored text.
+The component sets live inside paper-backed guide frames. Auto layout keeps headings, examples and masters apart. Tomato marks a primary action, sky marks an active control, and sunshine marks a selection. The Brand page contains both logo masters and their size examples.
 
 ## Publishing a Figma export
 
@@ -32,7 +36,7 @@ Verify the uploaded asset size and SHA-256 digest before sharing the download li
 
 ## Brand and flourishes
 
-The logo is the **inked brackets**: Ifiok Jr.'s smile inside square brackets, inked with a fineliner over a marker-filled face with rosy cheeks. The brackets say code, the face says fun. The face is the marker colour of its paper (lilac `#E5DDF4` by day, dusk `#4A3B5E` by night, paper on lilac), offset a little from its outline the way every skribble fill misses the line, and the cheeks are blush `#F59C9C`. Light, dark, lilac, and transparent SVG variants live in `assets/brand`; the docs and storybook favicons and the storybook's web app icons (including a maskable one) are written by the same tool, with a stronger pen for small sizes. `WiredLogo` draws the same paths in Flutter.
+The bracketed smile pairs indigo ink with a sunshine face on white. A violet face keeps the white eyes and smile legible on night paper. The cheeks and seeded curves come from the Flutter drawing. The lilac variant stays available for coloured surfaces.
 
 Nineteen flourishes have three exported seed samples each. Flutter accepts any integer seed. The same pure Dart cubic geometry produces both the widget paths and the SVG artwork. Scribbles vary their angle and loop count with the seed; the other marks keep their silhouette while receiving a smooth, repeatable ink wobble:
 
@@ -40,11 +44,15 @@ Nineteen flourishes have three exported seed samples each. Flutter accepts any i
 devenv shell dart run packages/skribble/tool/export_design_assets.dart
 ```
 
-`geometry.json` contains control outlines exported from the actual rough engine, with gentle, playful, and expressive settings. Figma paths are editable. Figma's text styles in the published file use the original Recursive Sans Casual source face; the Flutter default is now Skribble Noto Sketch. Install `SkribbleNotoSketch-Regular.ttf` from the design kit and switch the text styles to it when preparing final text assets.
+The [editable geometry](geometry.json) records the outline, fill path, pen role and resting width for each shape and roughness. `button` describes the secondary outline, and `filled-button` carries full ink. The same role definitions feed the [portable kit](../site/content/reference/design-kit.md). Generate it with `dart run packages/skribble/tool/design_kit.dart` and open `build/design-kit/index.html`.
+
+The production face is `SkribbleNoto-Regular.ttf`. Figma uses the upstream Noto Sans family for editable styles where the custom font is unavailable. Install plain skribble Noto from the kit and apply it to the five local type styles and any unlinked text before final handoff. Keep code examples in Recursive Mono.
+
+For the web experiments, see [the ink and navigation study](ink-study/README.md). It compares the former homepage with Notebook and two other directions and shows how the butterfly and a scroll-linked line can guide a task.
 
 ## Theme and component feedback
 
-`WiredThemeData.cuddly()` applies the palette used by the kit. `Brightness.dark` selects dark plum paper and pale ink. Accent washes are exposed through `WiredPalette`. Existing default theme values remain compatible.
+The default `WiredThemeData()` and `WiredThemeData.cuddly()` use sunny colours with Notebook ink. Figma's `stroke/surface`, `stroke/control` and `stroke/ink` correspond to 1, 1.5 and 2 logical pixels. Use `Brightness.dark` for night paper.
 
 Inputs, checkboxes, and cards now have rounded ink corners by default, with configurable `borderRadius`. Use `BorderRadius.zero` for square corners. The three roughness settings remain independent of color.
 

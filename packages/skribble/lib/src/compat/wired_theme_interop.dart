@@ -13,6 +13,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../notebook.dart';
 import '../skribble_app.dart';
 import '../wired_theme.dart';
 
@@ -53,6 +54,7 @@ extension WiredThemeInterop on WiredThemeData {
   /// Skribble defaults; pass a `copyWith` to override them.
   static WiredThemeData fromThemeData(ThemeData theme) {
     final colorScheme = theme.colorScheme;
+    final pen = _penOf(theme);
     return WiredThemeData(
       borderColor: colorScheme.primary,
       textColor: colorScheme.onSurface,
@@ -61,7 +63,8 @@ extension WiredThemeInterop on WiredThemeData {
       markerColor: colorScheme.primaryContainer,
       accentColor: colorScheme.tertiary,
       disabledTextColor: theme.disabledColor,
-      strokeWidth: _strokeWidthOf(theme),
+      strokeWidth: pen.width,
+      softenBorders: pen.soften,
       fontFamily: theme.textTheme.bodyMedium?.fontFamily,
     );
   }
@@ -148,8 +151,8 @@ extension WiredThemeModeInterop on SkribbleThemeMode {
   };
 }
 
-/// Finds the border width a Material theme uses for its outlined surfaces.
-double _strokeWidthOf(ThemeData theme) {
+/// Restores the pen and its proportions from a Material theme.
+({double width, bool soften}) _penOf(ThemeData theme) {
   final shapes = <ShapeBorder?>[
     theme.cardTheme.shape,
     theme.dialogTheme.shape,
@@ -159,7 +162,7 @@ double _strokeWidthOf(ThemeData theme) {
 
   for (final shape in shapes) {
     if (shape is OutlinedBorder && shape.side.width > 0) {
-      return shape.side.width;
+      return (width: shape.side.width, soften: false);
     }
   }
 
@@ -168,14 +171,24 @@ double _strokeWidthOf(ThemeData theme) {
       theme.inputDecorationTheme.border;
 
   if (inputBorder is OutlineInputBorder && inputBorder.borderSide.width > 0) {
-    return inputBorder.borderSide.width;
+    // Preserve the full pen on a Notebook round trip. A foreign theme can
+    // use an unrelated focus width, so check all three roles together.
+    final focused = theme.inputDecorationTheme.focusedBorder;
+    if (focused is OutlineInputBorder) {
+      final full = focused.borderSide.width;
+      if (inputBorder.borderSide.width == NotebookPen.control.width(full) &&
+          theme.dividerTheme.thickness == NotebookPen.surface.width(full)) {
+        return (width: full, soften: true);
+      }
+    }
+    return (width: inputBorder.borderSide.width, soften: false);
   }
 
   final dividerThickness = theme.dividerTheme.thickness;
 
   if (dividerThickness != null && dividerThickness > 0) {
-    return dividerThickness;
+    return (width: dividerThickness, soften: false);
   }
 
-  return WiredThemeData.defaultTheme.strokeWidth;
+  return (width: WiredThemeData.defaultTheme.strokeWidth, soften: false);
 }

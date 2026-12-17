@@ -65,7 +65,9 @@ class WiredTextArea extends HookWidget {
               painter: WiredRoundedRectangleBase(
                 // The same soft corners as a single-line WiredInput.
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: focus.hasFocus
+                    ? theme.strokeWidth
+                    : theme.controlStrokeWidth,
                 fillColor: theme.fillColor,
                 borderColor: focus.hasFocus
                     ? theme.borderColor

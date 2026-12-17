@@ -1,0 +1,322 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 }
+#study {
+  max-width: 1150px;
+  margin: auto;
+  font: 14px/1.45 figtree, var(--font-sans, system-ui, sans-serif);
+  color: var(--foreground, CanvasText);
+  --edge: var(--border, color-mix(in oklab, currentColor 20%, transparent));
+  --soft: var(--secondary, color-mix(in oklab, currentColor 7%, transparent));
+}
+p, h1, h2, h3 { margin: 0 }
+button, a { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation }
+button { padding: 0; background: none; border: none }
+a { text-decoration: none }
+a:not(.skribble-button):hover { text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.tools, .choices, .looks, .switches, nav, header, .actions, .notehead,
+#copy, .brand, .planhead, .filters, .planfoot, .weight { display: flex; align-items: center }
+.tools, header, .notehead, .filters, .planhead, .planfoot { justify-content: space-between }
+.tools { margin-bottom: 9px }
+.tools button, .looks button { font-weight: 550; border-radius: 8px; min-height: 36px; font-size: 13px }
+.tools button:hover, .looks button:hover { background: var(--soft) }
+.choices button { padding-inline: 12px }
+.choices [aria-pressed="true"] { box-shadow: inset 0 -2px currentColor; border-radius: 0 }
+.switches button { width: 36px; display: grid; place-content: center }
+.switches [aria-pressed="true"] { background: var(--soft); box-shadow: inset 0 0 0 1px currentColor }
+.switches svg, #copy svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round }
+button:disabled { opacity: .4; cursor: default }
+.looks { gap: 4px; margin-bottom: 12px; flex-wrap: wrap }
+.looks button { flex: 1; border: 1px solid var(--edge) }
+.looks button[aria-pressed="true"] { background: var(--foreground, CanvasText); color: var(--background, Canvas); border-color: transparent }
+.notes { padding-block: 12px; font-size: 14px; line-height: 1.55; text-wrap: pretty }
+.notes strong { font-weight: 680 }
+.guide-choice { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-top: 4px; font-weight: 600; cursor: pointer }
+.guide-choice input { width: 16px; height: 16px; margin: 0; accent-color: currentColor }
+#study.without-guides :is(.skribble-guide,.caption) { display: none }
+.capacity summary { cursor: pointer; font-weight: 650; padding-block: 8px }
+.capacity select { margin: 4px; font: inherit; border: 1px solid var(--edge); border-radius: 6px; padding: 4px; color: inherit; background: var(--background,Canvas) }
+#chart > div { display: grid; grid-template-columns: 6em 1fr; align-items: center; margin-block: 6px }
+#chart b { background: var(--skribble-wash-2); color: var(--skribble-on-wash); text-align: end; border-radius: 3px; padding-right: .65em }
+#chart .selected b { background: var(--skribble-marker) }
+#demo {
+  --ink: var(--skribble-ink);
+  --paper: var(--skribble-paper);
+  --pink: var(--skribble-wash-1);
+  --blue: var(--skribble-active);
+  --sun: var(--skribble-marker);
+  --mint: var(--skribble-wash-4);
+  --purple: var(--skribble-wash-5);
+  --orange: var(--skribble-wash-6);
+  --red: var(--skribble-accent);
+  --pen: var(--skribble-on-wash);
+  --quiet: color-mix(in oklab, var(--ink) 76%, var(--paper));
+  --divider: color-mix(in oklab, var(--ink) 20%, var(--paper));
+  --type: figtree, system-ui, sans-serif;
+  --hand: "SkribbleNotoSketch", cursive;
+  container-type: inline-size;
+  color-scheme: light;
+  font: 15px/1.45 var(--type);
+  border-radius: var(--radius, 16px);
+  isolation: isolate;
+  overflow: clip;
+  background: var(--paper);
+}
+[data-mode="dark"] #demo { color-scheme: dark }
+[data-look="notebook"] #demo { --type: var(--skribble-font) }
+[data-look="notebook"] :is(.brand,.notehead h2) { font-family: var(--type); font-weight: bold }
+[data-look="notebook"] h1 { font-size: 6.4cqw }
+.before :is(.skribble-card,.skribble-button) > .skribble-ink > .skribble-ink-outline,
+[data-look="current"] .after :is(.skribble-card,.skribble-button) > .skribble-ink > .skribble-ink-outline {
+  stroke-width: var(--skribble-stroke-width);
+  stroke: var(--skribble-ink);
+}
+#original { display: none }
+#original img { display: none; max-width: 100%; height: auto; margin: auto }
+@container (width > 660px) {
+  [data-mode="dark"] #original .dark.site-1280,
+  [data-mode="light"] #original .light.site-1280 { display: block }
+}
+#home, #plan, #lines { padding: 0 5cqw 5cqw }
+header { padding-block: 3.6cqw; position: relative; z-index: 1 }
+.brand { font: clamp(21px,3.3cqw,34px)/1 Display, var(--type); letter-spacing: -.055em; gap: .2em }
+.brand svg { width: 1.35em; height: 1.35em }
+nav { gap: 3.5cqw; font-size: clamp(13px,1.9cqw,17px); font-weight: 570 }
+nav a, .actions a:not(.skribble-button) { padding-block: 9px }
+.hero { display: grid; grid-template-columns: 53% 47%; align-items: center; padding: 5.5cqw 0 3cqw }
+.eyebrow { font-size: clamp(11px,1.68cqw,15px); font-weight: 650; color: var(--quiet); letter-spacing: .035em }
+h1 { font: 810 6.9cqw/.98 var(--type); letter-spacing: -.044em; margin: .34em 0 .56em }
+h1 em { position: relative; display: inline-block; font: .93em/1.2 var(--hand); letter-spacing: -.07em; white-space: nowrap; rotate: -3deg }
+h1 em svg { position: absolute; width: 100%; height: .44em; left: 1%; bottom: -.33em; fill: var(--red) }
+.lede { font-size: clamp(15px,2.02cqw,21px); line-height: 1.45; max-width: 32ch; color: var(--quiet); text-wrap: balance }
+.actions { gap: 2cqw; margin: 3.1cqw 0 1.7cqw; font-size: clamp(14px,1.85cqw,17px); flex-wrap: wrap; font-weight: 650 }
+.actions .skribble-button { font: inherit; min-height: 46px; padding: .95em 1.6em }
+.actions a:not(.skribble-button) { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--quiet) }
+#copy { gap: .65em; min-height: 36px; color: var(--quiet); font-size: clamp(12px,1.38cqw,16px); user-select: text }
+#copy svg { width: 1.2em; height: 1.2em }
+#feedback { font-size: .85em; display: block; position: absolute }
+.stage {
+  position: relative;
+  align-self: center;
+  padding: 9cqw 3cqw 12cqw 4.2cqw;
+  --task: clamp(14px, 1.95cqw, 20px);
+}
+.paper { position: relative; background: var(--paper); rotate: 3deg; font-size: var(--task); border-radius: 6% 3% 5% 4% / 5% 6% 4% 4% }
+[data-look="notebook"] .paper {
+  background: color-mix(in oklab, var(--blue) 10%, var(--paper));
+  box-shadow: .52em .62em 0 var(--blue);
+  border: 1.5px solid var(--ink);
+  border-width: 1.35px 2.5px 2px 1.5px;
+}
+#tasks { padding: 1.65em 1.25em 1.45em 1.45em; position: relative }
+.tape { background: var(--sun); width: 36%; height: 1.65em; position: absolute; left: 31%; top: -.85em; rotate: -9deg;
+  clip-path: polygon(2% 0, 100% 3%, 98% 19%, 100% 35%, 97% 49%, 99% 68%, 96% 82%, 99% 94%, 1% 100%, 3% 81%, 0 60%, 3% 37%, 0 18%) }
+.notehead { position: relative; gap: .5em }
+.notehead h2 { font: 1.32em/1.25 Display, sans-serif; letter-spacing: -.034em }
+#count { font-size: .9em; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums }
+progress { display: block; width: 100%; height: .48em; margin: 1em 0 .65em; appearance: none; border: 0; border-radius: 100px; background: var(--divider); overflow: hidden }
+progress::-webkit-progress-bar { background: var(--divider) }
+progress::-webkit-progress-value { background: var(--blue); border-radius: inherit }
+progress::-moz-progress-bar { background: var(--blue) }
+.todo { display: flex; gap: .65em; align-items: center; min-height: 3.2em; cursor: pointer; position: relative; line-height: 1.4; padding: .48em 0; font-weight: 530 }
+.todo + .todo { border-top: 1px solid var(--divider) }
+.todo input, .stop input { margin: 0; width: 1.35em; height: 1.35em; font: inherit; cursor: pointer; accent-color: var(--blue); flex: none }
+.todo input { appearance: none; border: 1.6px solid var(--ink); border-radius: 24% 21% 27% 20%; display: grid; place-items: center }
+.todo input:checked { background: var(--blue) }
+.todo input:checked::after { content: ""; width: .42em; height: .91em; border: solid var(--pen); border-width: 0 .19em .19em 0; rotate: 41deg; translate: .1em -.25em }
+.todo input:checked + span { text-decoration: line-through; color: var(--quiet) }
+.todo.next > span, .stop.next b { position: relative; isolation: isolate; color: var(--pen) }
+.todo.next > span::before, .stop.next b::before {
+  content: ""; position: absolute; inset: -1px -4px; background: var(--sun); z-index: -1;
+  clip-path: polygon(0 10%, 100% 0, 98% 90%, 2% 100%);
+}
+.art { position: absolute; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; pointer-events: none }
+.sun { width: 38%; top: -9%; right: -6%; rotate: 13deg; stroke: var(--ink) }
+.sun path:nth-child(2), .sun path:nth-child(3) { stroke: var(--pen) }
+.cactus { width: 32%; bottom: -1%; right: -8%; rotate: 9deg }
+.rays { width: 15%; left: -2%; top: 1%; stroke: var(--ink); stroke-width: 3 }
+
+.next .skribble-butterfly { position: absolute; left: -4.65em; top: calc(50% - 1.28em); width: 3em; rotate: 30deg; z-index: 2 }
+.caption { position: absolute; display: flex; align-items: end; font: clamp(13px,1.9cqw,20px)/1.1 var(--hand); left: 11%; bottom: 5%; rotate: -5deg }
+.caption svg { width: 3.6em; margin-right: .4em }
+[data-look="current"] #home, [data-look="current"] #plan, .before { font-family: var(--hand) }
+[data-look="current"] h1 { font-family: var(--hand); font-weight: 400 }
+[data-look="current"] h1 em { background: var(--sun); color: var(--pen); rotate: none }
+[data-look="current"] .paper { border: 2px solid var(--ink) }
+[data-look="current"] :is(.art,.tape,.skribble-guide) { display: none }
+[data-look="current"] .todo + .todo { border: none }
+
+/* A second option built from shapes of flat colour. */
+[data-look="cut"] #home, [data-look="cut"] #plan { background: color-mix(in oklab, var(--blue) 32%, var(--paper)) }
+[data-look="cut"] h1 { font: 5.9cqw/1.08 Display, sans-serif; letter-spacing: -.028em }
+[data-look="cut"] h1 em { font: inherit; background: var(--sun); color: var(--pen); rotate: -2deg; padding: .015em .13em .08em; margin-left: -.13em }
+[data-look="cut"] h1 em svg, [data-look="cut"] .actions .skribble-ink, [data-look="cut"]
+[data-look="cut"] .paper { rotate: -4deg; border: 0; border-radius: 4%; box-shadow: .65em .85em 0 var(--purple) }
+[data-look="cut"] .tape { background: var(--pink); rotate: 10deg }
+[data-look="cut"] .sun { right: -3%; top: -10%; rotate: 18deg }
+[data-look="cut"] .cactus { bottom: 0; right: -6%; rotate: -7deg }
+[data-look="cut"] .art path[fill], [data-look="cut"] .art path:first-child { stroke: none }
+[data-look="cut"] .sun path:first-child { stroke: var(--orange) }
+[data-look="cut"] .actions .skribble-button { background: var(--red); border-radius: 100px; box-shadow: 0 4px var(--ink) }
+[data-look="cut"] .todo { border: none }
+[data-look="cut"] .todo input { border-radius: 50% }
+
+/* A typographic option with almost all the drawing in the margin. */
+[data-look="type"] .hero { padding-block: 6cqw }
+[data-look="type"] h1 { font: 500 7.15cqw/.99 fraunces, Georgia, 'Times New Roman', serif; letter-spacing: -.044em }
+[data-look="type"] h1 em { font: italic 1em/1.1 fraunces, Georgia, 'Times New Roman', serif; letter-spacing: -.052em; rotate: none }
+[data-look="type"] h1 em svg { fill: var(--purple); height: .26em; bottom: -.2em }
+[data-look="type"] :is(.art,.tape,.caption,.actions .skribble-ink) { display: none }
+[data-look="type"] .paper { rotate: none; border-radius: 0; border-block: 1px solid var(--ink) }
+[data-look="type"] .notehead h2 { font: 600 1.35em/1.4 var(--type) }
+[data-look="type"] .stage { padding: 0 0 0 5cqw }
+[data-look="type"] #tasks { padding: 1.5em 0 }
+[data-look="type"] .todo { min-height: 3.75em }
+[data-look="type"] .todo input { border-radius: 3px }
+[data-look="type"] .actions .skribble-button { background: var(--red); border-radius: 5px }
+[data-look="type"] .todo .skribble-butterfly { left: -3em; width: 2.25em; top: calc(50% - 1em) }
+
+/* Shared layout across the four versions of the same itinerary. */
+#plan, #lines { padding-block: 4cqw; font-size: clamp(14px,1.9cqw,18px) }
+.planhead { gap: 1em; flex-wrap: wrap }
+#plan h1 { font-size: clamp(26px,5cqw,54px); margin: .18em 0 }
+.tripstats { min-width: 9em }
+.tripstats progress { margin: .5em 0 0 }
+.filters, .planfoot { font-size: .95em; padding-block: .7em; gap: 1em; font-weight: 600 }
+.filters button, .planfoot button { min-height: 44px; padding: .45em .8em; border-radius: 8px; white-space: nowrap }
+.filters button[aria-pressed="true"] { color: var(--pen); background: var(--sun); text-decoration: underline; text-underline-offset: 4px }
+#jump { color: var(--pen); background: var(--red); padding-inline: 1.25em }
+.itinerary { max-height: 21rem; overflow-y: auto; border-block: 1px solid var(--divider); scrollbar-color: var(--quiet) transparent }
+#stops { list-style: none; padding: 0; margin: 0 }
+.stop { display: grid; align-items: start; grid-template-columns: 3em 6em 1fr 5em; gap: .65em; padding: 1.05em 1em 1.05em 3.6em; position: relative; min-height: 5.5em }
+[data-look="notebook"] .stop + .stop::before, [data-look="type"] .stop + .stop::before { content: ""; position: absolute; inset: 0 0 auto 7.25em; border-top: 1px solid var(--divider) }
+.stop label, .stop time, .stop .status, .stop summary { display: flex; align-items: center; min-height: 44px }
+.stop label { justify-content: center; cursor: pointer }
+.stop time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--quiet) }
+.stop details { min-width: 0 }
+.stop summary { cursor: pointer; gap: 1em; list-style: none }
+.stop summary::-webkit-details-marker { display: none }
+.stop summary span { margin-left: auto; color: var(--quiet) }
+.stop summary::after { content: '+'; font-size: 1.35em; flex: none }
+.stop details[open] summary::after { content: '−' }
+.stop details p { max-width: 42ch; padding-block: .5em; color: var(--quiet) }
+.status { justify-content: end; font-size: .95em; color: var(--quiet) }
+.next .status { font-weight: 800; color: var(--ink) }
+.stop.next .skribble-butterfly { left: .1em; top: calc(32px - 1.28em) }
+[data-look="notebook"] .stop { padding-block: 10px; min-height: 0 }
+.stop .skribble-trail { position: absolute; left: calc(5.1em - .8rem); top: 50px; height: calc(100% - 36px); width: 1.6rem; color: var(--quiet); z-index: 1; stroke-width: 1.55 }
+[data-look="current"] .stop, [data-look="cut"] .stop { margin: .65em 0; border-radius: 15px 19px 13px 16px; isolation: isolate }
+[data-look="current"] .stop { padding-inline: 1.5em 2em }
+.stop > .skribble-ink { display: none }
+[data-look="current"] .stop > .skribble-ink { display: block }
+[data-look="cut"] .stop { background: var(--paper); border: none; border-left: .6em solid var(--purple); min-height: 6.5em; padding-top: 1.6em }
+[data-look="cut"] .stop[data-day="2"] { border-color: var(--orange) }
+[data-look="cut"] .stop.next .skribble-butterfly { top: 1.8em }
+[data-look="type"] .stop { min-height: 0; padding-block: .3em }
+[data-look="type"] .stop.next .skribble-butterfly { width: 2em; top: .85em; left: .6em }
+[data-look="cut"] .skribble-trail, [data-look="type"] .skribble-trail { display: none }
+#lines h2 { font-size: 1.35em; letter-spacing: -.04em; margin-bottom: .65em }
+.specimens { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2em; margin: 1.3em 0 }
+.specimens h3 { margin-bottom: .6em; font-size: 1em }
+.specimens .skribble-card { text-align: center; font-family: var(--hand); padding: 1.4em 1.45em }
+.specimens .skribble-divider { margin: 1em 0 }
+.specimens .skribble-card ~ div:last-child { display: flex; flex-wrap: wrap; gap: .7em; justify-content: center }
+.specimens .skribble-button { font-size: clamp(14px,1.7cqw,18px); padding: .95em 1.5em; min-height: 46px }
+.specimens .before { --skribble-stroke-width: 2px }
+[data-look="cut"] .after .skribble-card { background: var(--mint); color: var(--pen); border-radius: 16px }
+[data-look="type"] .after .skribble-card { border-block: 1px solid currentColor; font-family: Georgia,serif }
+:is([data-look="type"],[data-look="cut"]) .after :is(.skribble-card,.skribble-button) .skribble-ink { display: none }
+:is([data-look="type"],[data-look="cut"]) .after .skribble-button--primary { background: var(--red); border-radius: 5px }
+[data-look="cut"] .after .skribble-button--primary { box-shadow: 0 4px var(--ink); border-radius: 100px }
+.weight { gap: 1em; padding-top: 1em; font-weight: 650 }
+.weight input { accent-color: var(--ink); min-width: 0; flex: 1; min-height: 30px }
+.weight output { font-variant-numeric: tabular-nums; text-align: end; min-width: 4em }
+#detail { font-size: .95em; padding-block: .5em 2em; color: var(--quiet) }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9em }
+.swatches button { position: relative; display: grid; place-items: center; font: clamp(13px,2.1cqw,22px)/1 var(--hand) }
+.swatches span { position: absolute; padding: .2em .35em }
+.swatches [aria-pressed="true"] span { color: var(--pen); background: var(--sun); rotate: -2deg }
+.sample-note { font-size: .95em; color: var(--quiet); margin-top: .9em }
+.swatches svg, .zoom svg { display: block; width: 100%; fill: currentColor }
+.zoom { display: grid; grid-template-columns: 48% 1fr; gap: 1.4em; align-items: center; margin-top: 1em }
+.zoom strong { display: block; font-size: 1.1em; margin-bottom: .2em }
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 em svg { animation: brush .55s ease-out both }
+}
+
+@keyframes brush { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+#study.still #demo * { animation: none; transition: none; transform: none }
+@media (forced-colors: active) {
+  .todo input { appearance: auto }
+  .todo input:checked::after { content: none }
+  button { border: 1px solid ButtonText }
+  button[aria-pressed="true"] { outline: 2px solid Highlight }
+}
+@container (max-width: 660px) {
+  .hero { display: block; padding: 5cqw 1cqw }
+  header { padding-block: 5cqw }
+  nav { gap: 4cqw }
+  nav a:nth-child(2) { display: none }
+  h1, [data-look="notebook"] h1, [data-look="cut"] h1, [data-look="type"] h1 { font-size: 11.3cqw }
+  .lede { max-width: 36ch }
+  .actions { margin-top: 6cqw; gap: 2.75cqw }
+  .actions .skribble-button { padding-inline: 1.45em }
+  .stage { margin: 9cqw auto 0; width: min(100%,410px); padding: 15% 8% 21% 14%; --task: clamp(14px,3.8cqw,18px) }
+  .sun { right: -2%; width: 32%; top: -3% }
+  .rays { width: 16%; left: 3%; top: 0 }
+  .cactus { bottom: 0; right: -2% }
+
+  .next .skribble-butterfly { left: -4.3em }
+  .caption { left: 15%; bottom: 5% }
+  .paper { rotate: 1deg }
+  #tasks { padding: 1.5em 1em 1.2em }
+  [data-look="type"] .stage { padding-left: max(11%, 2.8em) }
+  .notehead h2 { font-size: 1.3em }
+  .planhead { gap: .6em; display: block }
+  .tripstats { display: flex; gap: 1em; align-items: center }
+  .tripstats progress { width: 35%; margin: 0 }
+  .filters { gap: .2em; flex-wrap: wrap }
+  .filters button, #jump { padding-inline: .55em; font-size: 13px }
+  .stop { grid-template-columns: 44px 1fr; gap: .25em; padding: .8em 0 .95em 2.85em }
+  [data-look="notebook"] .stop { padding-block: .5em }
+  [data-look="current"] .stop { padding-inline: .7em 1.4em }
+  .stop label { grid-row: 1/3; align-self: start; margin-top: .65em }
+  .stop time, .stop .status { min-height: 0; font-size: 13px }
+  .stop .status { grid-column: 2; grid-row: 1; justify-self: end; padding-right: .3em }
+  .stop time { grid-row: 1; grid-column: 2 }
+  .stop summary { gap: .55em; padding-right: .3em }
+  .stop summary span { font-size: .9em }
+  .stop .skribble-trail { left: .4em; top: 2.6em; height: calc(100% - 1.8em) }
+  .stop.next .skribble-butterfly { width: 2.5em; top: 1.15em }
+  .stop.next .skribble-trail { top: 3.1em; height: calc(100% - 2.3em) }
+  [data-look="type"] .stop.next .skribble-butterfly { left: .5em; top: 1.3em }
+  .swatches { grid-template-columns: 1fr 1fr }
+  .zoom { grid-template-columns: 1fr; gap: .7em }
+  .specimens { gap: .9em }
+  .specimens .skribble-card { padding: 1.2em .95em }
+  .specimens .skribble-button { width: 100% }
+  [data-mode="dark"] #original .dark.site-390, [data-mode="light"] #original .light.site-390 { display: block }
+}
+@container (max-width: 380px) {
+  nav a:first-child { display: none }
+  .caption { left: 7% }
+  .actions { font-size: 12px }
+  .actions .skribble-button { padding-inline: 1.2em }
+  .stage { padding-left: 13%; padding-right: 4% }
+  .todo.next .skribble-butterfly { left: -3.9em; width: 2.5em }
+  .cactus { width: 30%; right: -4% }
+
+}
+@media (max-width: 520px) {
+  .choices button { padding-inline: 7px }
+  .switches button { width: 32px }
+  .tools button, .looks button { font-size: 12px }
+  .looks { gap: 3px }
+}
+@media (max-width: 356px) {
+  .choices button { padding-inline: 4px }
+  .switches button { width: 28px }
+  .tools { flex-wrap: wrap }
+}

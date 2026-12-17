@@ -145,8 +145,8 @@ SiteAssets loadSiteAssets(Directory root) {
 /// Recolours the brand logo's plum ink to `currentColor` and its face to
 /// `--logo-face` so it follows the theme, and drops its fixed size so CSS can set one.
 String inlineLogo(String svg) => svg
-    .replaceAll(RegExp('#34283F', caseSensitive: false), 'currentColor')
-    .replaceAll(RegExp('#E5DDF4', caseSensitive: false), 'var(--logo-face)')
+    .replaceAll(RegExp('#2A1A40', caseSensitive: false), 'currentColor')
+    .replaceAll(RegExp('#FADB2C', caseSensitive: false), 'var(--logo-face)')
     .replaceFirst(RegExp(r'\swidth="\d+"'), '')
     .replaceFirst(RegExp(r'\sheight="\d+"'), '')
     .replaceFirst(
@@ -261,7 +261,7 @@ IconArt _lucideIcon(String source, String name) {
 /// Only the OpenType features browsers turn on by default (kerning,
 /// ligatures, contextual alternates, marks) are kept: the small caps,
 /// fractions, and stylistic sets the page never asks for would double the
-/// file. The core slice of Noto Sketch is about 27 KB, against 73 KB for the
+/// file. The core slice of Noto is about 14 KB, against 73 KB for the
 /// whole Latin range as WOFF.
 Future<void> writeWebFont(
   File source,

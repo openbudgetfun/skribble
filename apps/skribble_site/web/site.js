@@ -48,7 +48,7 @@
   // pointer, and never when the reader asked for less motion.
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  document.querySelectorAll(".hero, .closing").forEach(function (stage) {
+  document.querySelectorAll(".closing").forEach(function (stage) {
     var frame = 0;
     stage.addEventListener("pointermove", function (event) {
       if (still.matches || !fine.matches || frame) return;
@@ -116,6 +116,32 @@
       output.textContent = input.value;
     });
   });
+
+  const notebook = document.querySelector(".notebook");
+  if (notebook) {
+    const tasks = Array.from(notebook.querySelectorAll(".note-tasks li"));
+    const butterfly = notebook.querySelector(".skribble-butterfly");
+    const header = notebook.querySelector(".note-head");
+    function updateNotebook() {
+      const pending = tasks.filter((row) => !row.querySelector("input").checked);
+      const next = pending[0];
+      const done = tasks.length - pending.length;
+      const name = next?.querySelector(".task-label").textContent.trim();
+      const count = notebook.querySelector(".note-count");
+      count.textContent = done + "/" + tasks.length;
+      count.setAttribute("aria-label", count.textContent + (next ? " complete. Next, " + name : " complete!"));
+      notebook.querySelector("progress").value = done;
+      notebook.querySelector(".note-hint span").textContent =
+        !next ? "All done!" : pending.length === 1 ? "One to go!" : "Try a checkbox";
+      for (const row of tasks) {
+        if (row === next) row.setAttribute("aria-current", "step");
+        else row.removeAttribute("aria-current");
+      }
+      moveSkribbleGuide(butterfly, next || header);
+    }
+    notebook.addEventListener("change", updateNotebook);
+    updateNotebook();
+  }
 
   // The phone's pen slider redraws the phone with another pen.
   var pens = ["gentle", "playful", "expressive"];

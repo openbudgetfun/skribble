@@ -163,7 +163,9 @@ class WiredInput extends HookWidget {
                   borderRadius: borderRadius,
                   fillColor: theme.fillColor,
                   borderColor: inkColor,
-                  strokeWidth: theme.strokeWidth + (focus.hasFocus ? 0.6 : 0),
+                  strokeWidth: enabled && (hasError || focus.hasFocus)
+                      ? theme.strokeWidth
+                      : theme.controlStrokeWidth,
                 ),
                 seed: seed,
                 fillerType: RoughFilter.noFiller,

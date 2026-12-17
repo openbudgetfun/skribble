@@ -137,10 +137,10 @@ class _WiredContextMenuOverlay extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     borderRadius: BorderRadius.circular(12),
                     fillColor: theme.fillColor,
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.solidFiller,
                 ),
@@ -164,14 +164,12 @@ class _WiredContextMenuOverlay extends HookWidget {
                             height: theme.inkExtent,
                             child: WiredCanvas(
                               painter: WiredLineBase(
-                                strokeWidth: theme.strokeWidth,
+                                strokeWidth: theme.surfaceStrokeWidth,
                                 x1: 0,
                                 y1: 0,
                                 x2: double.infinity,
                                 y2: 0,
-                                borderColor: theme.borderColor.withValues(
-                                  alpha: 0.4,
-                                ),
+                                borderColor: theme.surfaceBorderColor(),
                               ),
                               fillerType: RoughFilter.noFiller,
                             ),

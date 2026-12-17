@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:jaspr/dom.dart' show RawText;
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
@@ -8,9 +9,9 @@ import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
+import 'package:skribble_site/src/sections/notebook_art.dart';
 
-/// The opening section: the pitch, the install command, and a live phone
-/// drawn entirely from server-rendered ink.
+/// The opening pitch, install command and interactive notebook.
 class Hero extends StatelessComponent {
   /// Creates the hero.
   const Hero({super.key});
@@ -21,116 +22,85 @@ class Hero extends StatelessComponent {
       'section',
       [
         el('div', [
-          el(
-            'p',
-            [t('A hand-drawn design system for Flutter')],
-            'eyebrow pop',
-            {'style': '--i:0'},
-          ),
+          el('p', [t('A hand-drawn design system for Flutter')], 'hero-kicker'),
           el(
             'h1',
             [
-              t('Ship apps that look '),
+              t('Ship apps '),
+              el('br'),
+              t('that look '),
+              el('br'),
               el('span', [
-                doodle(
-                  width: 420,
-                  height: 90,
-                  stretch: true,
-                  classes: 'hero-marker',
-                  marks: [
-                    Mark(
-                      Pen.expressive
-                          .generator(11, fill: RoughFillStyle.solid)
-                          .polygon([
-                            PointD(6, 22),
-                            PointD(414, 14),
-                            PointD(410, 76),
-                            PointD(12, 82),
-                          ]),
-                      stroke: Tone.paper,
-                      fill: Tone.sun,
-                      width: 0,
-                    ),
-                  ],
-                ),
-                // The full stop sits inside the highlight, so it never
-                // drifts away from the words or wraps alone.
                 t('drawn by hand.'),
-                doodle(
-                  width: 420,
-                  height: 24,
-                  stretch: true,
-                  classes: 'hero-underline',
-                  marks: [
-                    Mark(
-                      roughCurve(Pen.expressive.generator(4), [
-                        (6, 16),
-                        (120, 9),
-                        (260, 14),
-                        (414, 6),
-                      ]),
-                      stroke: Tone.coral,
-                      width: 4,
-                    ),
-                  ],
+                const RawText(
+                  '<svg viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><path d="M3 19Q132 -3 348 7Q367 12 354 13Q158 7 8 24Q-2 24 3 19Z"/></svg>',
                 ),
               ], 'hero-highlight'),
             ],
-            'hero-title pop',
-            {'id': 'hero-title', 'style': '--i:1'},
+            'hero-title',
+            {'id': 'hero-title'},
           ),
-          el(
-            'p',
-            [t('Every border, fill, icon, and letter, drawn by a seeded pen.')],
-            'hero-lede pop',
-            {'style': '--i:2'},
-          ),
-          el(
-            'div',
-            [
-              WiredButton(
-                href: SiteLinks.install,
-                seed: 7,
-                child: t('Get started'),
-              ),
-              WiredButton(
-                href: SiteLinks.storybook,
-                variant: WiredButtonVariant.secondary,
-                seed: 12,
-                child: t('Play with every widget'),
-              ),
-            ],
-            'hero-actions pop',
-            {'style': '--i:3'},
-          ),
-          el('div', [const InstallCommand()], 'pop', {'style': '--i:4'}),
-        ], 'hero-copy'),
-        el('div', [
-          const Phone(),
           el('p', [
-            doodle(
-              width: 120,
-              height: 70,
-              classes: 'hero-note-arrow draw',
-              marks: [
-                for (final arrow in roughArrow(Pen.playful.generator(5), [
-                  (110, 10),
-                  (70, 18),
-                  (38, 40),
-                  (14, 62),
-                ]))
-                  Mark(arrow, width: 2.2),
-              ],
+            t('Every border, fill, icon, and letter, drawn by a seeded pen.'),
+          ], 'hero-lede'),
+          el('div', [
+            WiredButton(
+              href: SiteLinks.install,
+              seed: 7,
+              child: t('Get started'),
             ),
-            t('Tap it. Then drag the pen.'),
-          ], 'hero-note'),
-        ], 'hero-stage'),
-        const HeroConfetti(),
+            anchor(SiteLinks.storybook, [t('Try the widgets')]),
+          ], 'hero-actions'),
+          const InstallCommand(),
+        ], 'hero-copy'),
+        _notebook(),
       ],
       'hero',
       {'aria-labelledby': 'hero-title'},
     );
   }
+}
+
+const _tasks = [
+  ('Sketch the onboarding', true, 31),
+  ('Water the cactus', false, 32),
+  ('Call grandma back', false, 33),
+];
+
+Component _notebook() {
+  return el('div', [
+    const RawText(notebookSun),
+    const RawText(notebookRays),
+    el('div', [
+      el('div', const [], 'note-tape', {'aria-hidden': 'true'}),
+      el('div', [
+        el('h2', [t('My sketchbook')]),
+        el('output', [t('1/3')], 'note-count'),
+      ], 'note-head'),
+      el('progress', const [], 'note-progress', {
+        'max': '${_tasks.length}',
+        'value': '1',
+        'aria-label': 'Tasks complete',
+      }),
+      el('ul', [
+        for (final (label, done, seed) in _tasks)
+          el('li', [
+            sketchCheckbox(label, seed: seed, checked: done, strike: true),
+          ]),
+      ], 'note-tasks'),
+      const WiredGuide.butterfly(),
+    ], 'note-paper'),
+    const RawText(notebookCactus),
+    el(
+      'div',
+      [
+        const RawText(notebookArrow),
+        el('span', [t('Try a checkbox')]),
+      ],
+      'note-hint',
+      {'aria-hidden': 'true'},
+    ),
+  ], 'notebook');
 }
 
 /// `flutter pub add skribble` with a copy button.
@@ -143,24 +113,20 @@ class InstallCommand extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return WiredBox(
-      seed: 21,
-      classes: 'install',
-      child: Component.fragment([
-        el('span', [t(r'$')], 'install-prompt', {'aria-hidden': 'true'}),
-        el('code', [t('flutter pub add skribble')], 'install-code'),
-        el(
-          'button',
-          [t('Copy')],
-          'install-copy',
-          {
-            'type': 'button',
-            'data-copy': 'flutter pub add skribble',
-            'aria-label': 'Copy the install command',
-          },
-        ),
-      ]),
-    );
+    return el('div', [
+      el('span', [t(r'$')], 'install-prompt', {'aria-hidden': 'true'}),
+      el('code', [t('flutter pub add skribble')], 'install-code'),
+      el(
+        'button',
+        [t('Copy')],
+        'install-copy',
+        {
+          'type': 'button',
+          'data-copy': 'flutter pub add skribble',
+          'aria-label': 'Copy the install command',
+        },
+      ),
+    ], 'install');
   }
 }
 
@@ -171,12 +137,6 @@ class InstallCommand extends StatelessComponent {
 class Phone extends StatelessComponent {
   /// Creates the phone.
   const Phone({super.key});
-
-  static const _tasks = [
-    ('Sketch the onboarding', true, 31),
-    ('Water the cactus', false, 32),
-    ('Call grandma back', false, 33),
-  ];
 
   @override
   Component build(BuildContext context) {
@@ -346,7 +306,7 @@ class Phone extends StatelessComponent {
   }
 }
 
-/// Bright doodles scattered around the hero. Each is drawn twice with
+/// Bright doodles scattered around the closing section. Each is drawn twice with
 /// different seeds and the two drawings take turns, so the lines boil like
 /// hand-drawn animation; the doodles also drift, and lean towards the
 /// pointer. All of it is decoration, hidden from assistive technology, and

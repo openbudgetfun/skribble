@@ -116,11 +116,15 @@ class WiredToggle extends HookWidget {
       height: thumbRadius,
       child: WiredCanvas(
         painter: WiredRoundedRectangleBase(
-          strokeWidth: theme.strokeWidth,
+          strokeWidth: value ? theme.strokeWidth : theme.controlStrokeWidth,
           borderRadius: BorderRadius.circular(thumbRadius / 2),
           // Switched on, the track fills with the active colour.
           fillColor: value ? theme.activeColor : theme.fillColor,
-          borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
+          borderColor: !enabled
+              ? theme.disabledBorderColor
+              : value
+              ? theme.borderColor
+              : theme.controlBorderColor,
         ),
         seed: seed,
         fillerType: RoughFilter.solidFiller,

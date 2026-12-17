@@ -5,6 +5,8 @@ description: Hand-drawn cards, dividers, list tiles, scaffolds, and other layout
 
 # Layout
 
+Cards, dividers and table rules use the 1px Notebook surface pen by default. A card blends the outline into its own wash. Controls inside keep their stronger pen.
+
 skribble provides layout and structural widgets that form the scaffolding of your app's UI. These replace Material and Cupertino containers with sketchy hand-drawn borders and paper-like backgrounds. All layout widgets read their palette from `WiredTheme.of(context)`.
 
 ---
@@ -433,7 +435,7 @@ WiredFitText.wrap(
 
 ### Notes
 
-- Shrinking scales the laid-out line, glyphs and line height together, so it works with any font, including the default Noto Sketch, and adds no dependency.
+- Shrinking scales the laid-out line, glyphs and line height together, so it works with any font, including the default Noto, and adds no dependency.
 - The reader's text scale is kept: with 2× text a 14 px label starts at 28 px and shrinks to no less than 21 px. A label already at or below `minFontSize` never shrinks; it is only cut short.
 - The box reports its full-size width to `IntrinsicWidth` and its scaled baseline to baseline-aligned rows.
 - The full text stays available to screen readers, even when the ellipsis cuts what is drawn.
@@ -678,7 +680,7 @@ HookBuilder(
 
 ## Shared ink and typography
 
-Borders in this category now use the nearest `WiredThemeData.strokeWidth` (1.6 logical pixels by default) and drawing configuration. Rounded pen caps and joins, bleed insets, and sufficient divider space keep the stroke visible. Labels that apply a local text style retain the inherited font family. Theme changes repaint the updated color and width. See [Theme System](../core/theme-system) for configuration and [the quality report](https://github.com/openbudgetfun/skribble/blob/main/docs/hand-drawn-quality.md) for the rendering checks.
+Notebook uses `WiredThemeData.surfaceStrokeWidth` for cards and rules, `controlStrokeWidth` for idle controls and `strokeWidth` for emphasis. At the default pen these are 1, 1.5 and 2 logical pixels. Rounded pen caps, bleed insets and room around labels keep the ink clear. See the [theme system](../core/theme-system#outline-colours) for custom widths and [the quality report](https://github.com/openbudgetfun/skribble/blob/main/docs/hand-drawn-quality.md) for rendering checks.
 
 <!-- {/docsWidgetInkSection} -->
 

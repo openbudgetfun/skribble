@@ -25,10 +25,10 @@ Any Flutter app works, including one made with `flutter create`. skribble suppor
 From your Flutter app's directory, add the library and its default typeface in one step:
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
-`skribble` paints the hand-drawn borders, fills, and icons. `skribble_font_noto_sketch` adds Skribble Noto Sketch, the default lettering: it is the step that makes text _look_ hand-drawn too. There is nothing else to set up: no font registration, no assets to copy, and no Material app.
+The Notebook theme uses white paper, indigo ink and the gentlest hand-drawn Noto face. Flutter registers the single Regular face from `skribble_font_noto` automatically. The font works offline.
 
 Then import the library in your Dart files:
 
@@ -43,18 +43,18 @@ That is the whole setup. Continue with the [Quick Start](/getting-started/quick-
 
 ## Choose another typeface
 
-Skribble Noto Sketch is the recommended lettering, and you need no code to use it. To pick another one, install its package and select it on the theme:
+Plain skribble Noto is included. To choose another typeface, install its package and set the theme font.
 
 <!-- {=docsTypefaceTable} -->
 
 | Typeface                                  | Package                     | Select with                                                  | Follows the roughness level |
 | ----------------------------------------- | --------------------------- | ------------------------------------------------------------ | --------------------------- |
-| Skribble Noto Sketch (default)            | `skribble_font_noto_sketch` | nothing: it is the default, or `WiredFont.notoSketch`        | No                          |
-| Skribble Noto Soft                        | `skribble_font_noto`        | `WiredThemeData(font: WiredFont.noto)`                       | No                          |
-| Skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
+| skribble Noto (default)                   | `skribble_font_noto`        | Included automatically as `WiredFont.noto`                   | No                          |
+| skribble Noto Sketch                      | `skribble_font_noto_sketch` | `WiredThemeData(font: WiredFont.notoSketch)`                 | No                          |
+| skribble Noto Lively                      | `skribble_font_noto_lively` | `WiredThemeData(font: WiredFont.notoLively)`                 | No                          |
 | Recursive Casual, Linear, and Mono (code) | `skribble_font_recursive`   | `WiredThemeData(font: WiredFont.casual)`, `.linear`, `.mono` | Yes                         |
 
-Install the package for each typeface you select; every package bundles its own font files, so it works offline. The Skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
+Install a separate package for each additional typeface. Each package bundles its own font files for offline use. The skribble Noto packages register their family and cover Latin, Greek, and Cyrillic in one Regular face, and Flutter synthesizes bold and italic. Recursive has seven real weights with italics, and its package registers nothing: list the faces you use in your app's pubspec, as `dart run skribble_font_recursive:pubspec_fonts` prints them, so the app bundles only those (see [Recursive faces](/getting-started/installation#recursive-faces)). An explicit `fontFamily` on `WiredThemeData` overrides the choice.
 
 <!-- {/docsTypefaceTable} -->
 
@@ -98,8 +98,8 @@ To use the default family on a single `TextStyle` outside the theme, qualify it 
 ```dart
 // Static example: configuration
 TextStyle(
-  fontFamily: skribbleFontFamily, // 'SkribbleNotoSketch'
-  package: 'skribble_font_noto_sketch',
+  fontFamily: skribbleFontFamily, // 'SkribbleNoto'
+  package: 'skribble_font_noto',
 )
 ```
 
@@ -107,9 +107,9 @@ Every other script Noto covers, including Arabic, Hebrew, Devanagari, Thai, Chin
 
 ## Troubleshooting
 
-**Text is drawn in the system font.** Borders, buttons, and cards render hand-drawn without a font package, but text needs one. Check that `skribble_font_noto_sketch` (or the package for the typeface you selected) is listed under `dependencies` in your `pubspec.yaml`, then stop the app and run it again: a hot reload does not load newly added font assets. For a Recursive typeface, also check that your pubspec declares its faces at the theme's roughness level ([Recursive faces](#recursive-faces)).
+**Text is drawn in the system font.** Check for a local `fontFamily` override. Stop and rebuild the app after upgrading so Flutter refreshes its font manifest.
 
-**pub resolved `skribble_font_noto_sketch 0.0.0`.** Version `0.0.0` only reserves the package name and contains no fonts. These docs follow the `main` branch, so a package they describe can reach pub.dev with the next release. Until it does, keep the lettering of the latest published release with `flutter pub add skribble_font_recursive`; the Recursive Casual face is that release's default. From `skribble_font_recursive` 0.5, also declare its faces ([Recursive faces](#recursive-faces)).
+**Upgrading an existing app.** Remove the explicit Sketch dependency if nothing else uses it. To keep that lettering, retain `skribble_font_noto_sketch` and choose `WiredThemeData(font: WiredFont.notoSketch)`.
 
 **Version solving failed.** Check the [requirements](#requirements) with `flutter --version`, and run `flutter upgrade` if your Flutter is older.
 

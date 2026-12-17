@@ -85,7 +85,7 @@ class WiredCard extends HookWidget {
           child: WiredCanvas(
             painter: WiredRoundedRectangleBase(
               borderRadius: borderRadius,
-              strokeWidth: theme.strokeWidth,
+              strokeWidth: theme.surfaceStrokeWidth,
               fillColor: wash ?? theme.fillColor,
               borderColor: theme.surfaceBorderColor(wash),
             ),

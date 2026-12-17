@@ -21,7 +21,7 @@
 //! ```
 
 /// The outline width, in logical pixels, skribble draws with by default.
-pub const STROKE_WIDTH: f32 = 1.6;
+pub const STROKE_WIDTH: f32 = 2.0;
 
 /// How far the hand wanders by default: skribble's playful roughness.
 pub const ROUGHNESS: f64 = 1.1;
@@ -117,8 +117,8 @@ pub fn readable_on(background: Rgba, ink: Rgba, paper: Rgba) -> Rgba {
 pub mod swatch {
 	use super::Rgba;
 
-	/// Clean paper with a whisper of pink, `oklch(99% 0.012 330)`: the light page and the dark appearance's ink.
-	pub const PAPER: Rgba = Rgba::hex(0xff_fa_fe);
+	/// Notebook white, the light page and the dark appearance's ink.
+	pub const PAPER: Rgba = Rgba::hex(0xff_ff_ff);
 	/// A deep indigo night, `oklch(21% 0.06 288)`: the dark page.
 	pub const NIGHT: Rgba = Rgba::hex(0x18_1232);
 	/// Deep indigo ink, `oklch(26% 0.07 300)`: outlines and running text on paper.

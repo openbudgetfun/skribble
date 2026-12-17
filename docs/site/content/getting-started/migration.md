@@ -25,11 +25,11 @@ You can stay on `WiredMaterialApp` (the transitional bridge over `MaterialApp`) 
 Add skribble and its default hand-drawn typeface, plus the optional icon and emoji packages if you want them. `flutter pub add` picks the latest compatible versions:
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 flutter pub add skribble_icons skribble_emoji # optional
 ```
 
-Add `skribble_font_noto_sketch`, the default typeface, whenever you want `Text` to render hand-drawn; without it, borders and shapes still look sketched but text falls back to the platform font.
+The main library now brings in `skribble_font_noto`. Flutter registers the bundled family for you.
 
 ## Step 2: Adopt the palette
 
@@ -385,7 +385,7 @@ Text(
   'Make something lovely',
   style: const TextStyle(
     fontFamily: skribbleFontFamily,
-    package: 'skribble_font_noto_sketch',
+    package: 'skribble_font_noto',
     fontSize: 24,
   ),
 )
@@ -397,14 +397,14 @@ Or let the theme pick the family — this is the recipe to reach for first:
 // Static example: pseudocode
 SkribbleApp(
   wiredTheme: WiredThemeData(
-    font: WiredFont.notoSketch, // default; .casual, .linear, or .mono follow the roughness
+    font: WiredFont.noto, // default; .casual, .linear, or .mono follow the roughness
     roughnessLevel: WiredRoughness.playful,
     // ... other properties
   ),
 )
 ```
 
-A bare `TextStyle` qualifies the bundled family with `package: 'skribble_font_noto_sketch'` (install that package first). Inside a themed app you rarely need this — the theme's `font` resolves the right family everywhere.
+A bare `TextStyle` qualifies the bundled family with `package: 'skribble_font_noto'`. Inside a themed app you rarely need this — the theme's `font` resolves the right family everywhere.
 
 ## Step 7: Add Accessibility
 

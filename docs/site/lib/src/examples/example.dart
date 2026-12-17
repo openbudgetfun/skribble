@@ -239,7 +239,10 @@ class _Stage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: docsSurface(context, color: const Color(0xfffdf3e4)),
+      decoration: docsSurface(
+        context,
+        color: WiredTheme.of(context).tintAt(1, amount: .10),
+      ),
       child: Stack(
         children: [
           const Positioned.fill(

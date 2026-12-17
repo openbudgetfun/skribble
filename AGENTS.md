@@ -37,7 +37,13 @@ Everything skribble draws for people to see, from the storybook, the example app
 
 <!-- {=docsVividDesignRules} -->
 
-skribble is a sticker book, not a pencil sketch on grey paper. Whether you are a person or an agent, build with colour and motion by default, and tone it down only when the brief asks for calm.
+Notebook is the default across skribble. Start with white paper, deep indigo text and plain skribble Noto. The night theme uses white ink on indigo. Keep the handwriting subtle on labels, data and paragraphs. Save Sketch for a short note and Recursive Mono for code.
+
+**Ink**
+
+- Use the theme's surface pen for cards, menus and rules (1 logical pixel), the control pen for idle fields and secondary actions (1.5), and the full pen for selection, focus and primary actions (2). A larger base pen scales all three. Keep the same text padding when a line gets stronger.
+- In a long list, use one boundary between rows. Keep hand-drawn icons legible by giving their labels room. Group related content with a tint or whitespace before adding more ink.
+- Give motion a destination. Keep one `WiredGuide.butterfly` in the margin and change its `position` as the next step moves. Keep a visible step label and let the reader keep keyboard focus.
 
 **Colour**
 
@@ -70,7 +76,7 @@ skribble is a sticker book, not a pencil sketch on grey paper. Whether you are a
 skribble's endgame is a **standalone design system library** — a peer of `package:material_ui` / `package:cupertino_ui`, depending only on `flutter/widgets` and below, not a hand-drawn skin over Material widgets.
 
 - **New code MUST NOT import `package:flutter/material.dart` or `package:flutter/cupertino.dart`.**
-- Existing Material usage is transitional debt. The current state is tracked in `docs/material-dependency-audit.txt` (regenerate with `dart run tool/audit_material_dependencies.dart > docs/material-dependency-audit.txt`; CI fails if this file goes stale): <!-- {~materialSkinDebt:"{{ materialDebt.skin }}"} -->63<!-- {/materialSkinDebt} --> core files wrap a Material or Cupertino widget ("skin" debt — the real rewrite work), <!-- {~materialHelperDebt:"{{ materialDebt.helpers }}"} -->12<!-- {/materialHelperDebt} --> core files only use helpers/constants (mechanical import swaps, do these opportunistically).
+- Existing Material usage is transitional debt. The current state is tracked in `docs/material-dependency-audit.txt` (regenerate with `dart run tool/audit_material_dependencies.dart > docs/material-dependency-audit.txt`; CI fails if this file goes stale): <!-- {~materialSkinDebt:"{{ materialDebt.skin }}"} -->63<!-- {/materialSkinDebt} --> core files wrap a Material or Cupertino widget ("skin" debt — the real rewrite work), <!-- {~materialHelperDebt:"{{ materialDebt.helpers }}"} -->10<!-- {/materialHelperDebt} --> core files only use helpers/constants (mechanical import swaps, do these opportunistically).
 - `packages/skribble/lib/src/compat/` is the sanctioned compatibility layer and the only place allowed to import material/cupertino. Its job is interop and migration (theme conversion both ways, hosting Material widgets in a Skribble app, hosting Wired widgets in a Material or Cupertino app), not parity. Nothing in the core may depend on it, and it must not grow new `MaterialApp` passthroughs.
 - New Skribble apps use `SkribbleApp` (built on `WidgetsApp`, no Material ancestor). `WiredMaterialApp` (`lib/src/compat/wired_material_app.dart`) is the transitional bridge for apps that still need `MaterialApp`.
 - Rewrite order for skin-debt: leaf input widgets first (buttons, checkbox, switch, slider, text field), then containers/navigation (scaffold, app bar, tabs), keeping `WiredMaterialApp`/`WiredTheme`/`WiredMaterialTheme` as the compatibility bridge for consuming apps until the last PR.

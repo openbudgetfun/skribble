@@ -1,16 +1,16 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
 
-/// A hand-drawn button corresponding to Flutter's [CupertinoButton].
+/// A hand-drawn button corresponding to Flutter's `CupertinoButton`.
 ///
-/// Provides the same API as [CupertinoButton] with a sketchy hand-drawn
-/// rounded rectangle border and optional hachure fill.
+/// Provides the same API as `CupertinoButton` with a sketchy hand-drawn
+/// rounded rectangle border and optional solid fill.
 class WiredCupertinoButton extends HookWidget {
   /// The widget below this in the tree.
   final Widget child;
@@ -21,7 +21,9 @@ class WiredCupertinoButton extends HookWidget {
   /// The amount of padding around the [child].
   final EdgeInsetsGeometry? padding;
 
-  /// The background color of the button. Defaults to transparent.
+  final bool _filled;
+
+  /// Custom background. The filled constructor reads the theme accent.
   final Color? color;
 
   /// The color to use when the button is disabled.
@@ -46,32 +48,35 @@ class WiredCupertinoButton extends HookWidget {
     required this.onPressed,
     this.padding,
     this.color,
-    this.disabledColor = CupertinoColors.quaternarySystemFill,
-    this.minSize = kMinInteractiveDimensionCupertino,
+    this.disabledColor = WiredPalette.mutedPaper,
+    this.minSize = 44,
     this.pressedOpacity = 0.4,
     this.borderRadius = const BorderRadius.all(Radius.circular(8)),
     this.alignment = Alignment.center,
-  });
+  }) : _filled = false;
 
-  /// Creates a filled variant, analogous to [CupertinoButton.filled].
+  /// Creates a filled variant, analogous to `CupertinoButton.filled`.
   const WiredCupertinoButton.filled({
     super.key,
     required this.child,
     required this.onPressed,
     this.padding,
-    this.disabledColor = CupertinoColors.quaternarySystemFill,
-    this.minSize = kMinInteractiveDimensionCupertino,
+    this.disabledColor = WiredPalette.mutedPaper,
+    this.minSize = 44,
     this.pressedOpacity = 0.4,
     this.borderRadius = const BorderRadius.all(Radius.circular(8)),
     this.alignment = Alignment.center,
-  }) : color = CupertinoColors.activeBlue;
+  }) : color = null,
+       _filled = true;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final isPressed = useState(false);
     final enabled = onPressed != null;
-    final effectiveFill = enabled ? color : disabledColor;
+    final effectiveFill = enabled
+        ? (_filled ? theme.accentColor : color)
+        : disabledColor;
     final hasFill = effectiveFill != null;
     final effectiveRadius = borderRadius ?? BorderRadius.circular(8);
 
@@ -106,15 +111,20 @@ class WiredCupertinoButton extends HookWidget {
                     Positioned.fill(
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: _filled
+                              ? theme.strokeWidth
+                              : theme.controlStrokeWidth,
                           borderRadius: effectiveRadius,
                           fillColor: hasFill ? effectiveFill : theme.fillColor,
-                          borderColor: theme.borderColor,
+                          borderColor: !enabled
+                              ? theme.disabledBorderColor
+                              : _filled
+                              ? theme.borderColor
+                              : theme.controlBorderColor,
                         ),
                         fillerType: hasFill
-                            ? RoughFilter.hachureFiller
+                            ? RoughFilter.solidFiller
                             : RoughFilter.noFiller,
-                        fillerConfig: FillerConfig.build(hachureGap: 2.5),
                       ),
                     ),
                     Padding(
@@ -127,8 +137,8 @@ class WiredCupertinoButton extends HookWidget {
                       child: DefaultTextStyle.merge(
                         style: TextStyle(
                           color: hasFill
-                              ? const Color(0xFFFFFFFF)
-                              : theme.borderColor,
+                              ? theme.onColor(effectiveFill)
+                              : theme.textColor,
                           fontSize: 16,
                         ),
                         child: child,

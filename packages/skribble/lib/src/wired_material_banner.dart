@@ -74,7 +74,7 @@ class WiredMaterialBanner extends HookWidget {
             : WiredPalette.mix(theme.markerColor, theme.fillColor, 0.3));
     final outline = night && backgroundColor == null
         ? theme.markerColor
-        : theme.borderColor;
+        : theme.surfaceBorderColor(bgColor);
 
     return buildWiredElement(
       child: Stack(
@@ -82,7 +82,7 @@ class WiredMaterialBanner extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 borderRadius: BorderRadius.circular(12),
                 fillColor: bgColor,
                 borderColor: outline,

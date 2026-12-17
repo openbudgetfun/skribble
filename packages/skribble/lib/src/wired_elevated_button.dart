@@ -71,7 +71,7 @@ class WiredElevatedButton extends WiredButtonBase {
             : RoughBoxShape.roundedRectangle,
         borderRadius: borderRadius,
         borderStyle: RoughDrawingStyle(
-          width: theme.strokeWidth,
+          width: theme.controlStrokeWidth,
           color: onPressed == null
               ? theme.disabledBorderColor
               : theme.controlBorderColor,

@@ -136,7 +136,7 @@ class WiredCupertinoListTile extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     borderRadius: BorderRadius.circular(8),
                     fillColor: backgroundColor!,
                     borderColor: backgroundColor!,

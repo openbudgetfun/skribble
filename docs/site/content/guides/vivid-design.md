@@ -5,13 +5,32 @@ description: Design with skribble the way it is meant to look - bright colourway
 
 # Vivid and alive
 
-A hand-drawn interface should feel like a page from a sticker book: bright washes, a loud button, words swiped with a highlighter, and drawings that wriggle. skribble's defaults start there, and this guide shows how to keep going. It is also written for coding agents: paste the rules below into your agent's instructions, or point it at this page.
+Notebook gives a busy interface a clear reading order. Let people see the main action first, follow their progress in colour and spot the next step with a small hand-drawn cue. The same approach works on a white page and in the night theme.
+
+## Choose a pattern
+
+| Screen              | Start with                                                                                               | Make the next step clear                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Form                | One `WiredCard(height: null)` for related fields. Keep labels visible above `WiredInput`.                | Use a filled **Save** action and a text **Cancel** action. Show errors beside the field and keep the typed value.                          |
+| Inbox or table      | Use a `WiredListTile` per item or a `WiredDataTable` for comparable values. Use one rule between rows.   | Mark the current row or sort column. Keep numbers aligned and reserve bright fills for status or selection.                                |
+| Dashboard           | Tint related panels with `theme.tintAt(index)`. Give a category the same colour in its chart and legend. | Label the key value in plain Noto. Pair each status colour with a word or icon.                                                            |
+| Checklist or wizard | Keep one `WiredGuide.butterfly` in the margin beside a visible step label.                               | Update its position when the next unfinished step changes. Let it travel back on undo. Keep keyboard focus on the control the person used. |
+
+For a three-step checklist, the guide positions are 0, 0.5 and 1 when the rows are equally spaced. For wrapping rows, measure the step centres. Keep the same guide mounted so a second tap redirects the current flight. The [motion guide](/core/motion) covers reduced motion and [the web guide](/guides/jaspr) shows how to connect the same interaction to native HTML controls.
+
+Before shipping, try a phone width, a wide screen, larger text and both themes. Tab through the controls with motion disabled. The main action, the current step and any error should all be clear from a still frame.
 
 ## The rules
 
 <!-- {=docsVividDesignRules} -->
 
-skribble is a sticker book, not a pencil sketch on grey paper. Whether you are a person or an agent, build with colour and motion by default, and tone it down only when the brief asks for calm.
+Notebook is the default across skribble. Start with white paper, deep indigo text and plain skribble Noto. The night theme uses white ink on indigo. Keep the handwriting subtle on labels, data and paragraphs. Save Sketch for a short note and Recursive Mono for code.
+
+**Ink**
+
+- Use the theme's surface pen for cards, menus and rules (1 logical pixel), the control pen for idle fields and secondary actions (1.5), and the full pen for selection, focus and primary actions (2). A larger base pen scales all three. Keep the same text padding when a line gets stronger.
+- In a long list, use one boundary between rows. Keep hand-drawn icons legible by giving their labels room. Group related content with a tint or whitespace before adding more ink.
+- Give motion a destination. Keep one `WiredGuide.butterfly` in the margin and change its `position` as the next step moves. Keep a visible step label and let the reader keep keyboard focus.
 
 **Colour**
 

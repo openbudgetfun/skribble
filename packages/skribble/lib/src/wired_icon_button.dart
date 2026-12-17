@@ -231,7 +231,9 @@ class WiredIconButton extends HookWidget {
                         Positioned.fill(
                           child: WiredCanvas(
                             painter: WiredCircleBase(
-                              strokeWidth: theme.strokeWidth,
+                              strokeWidth: selected
+                                  ? theme.strokeWidth
+                                  : theme.controlStrokeWidth,
                               diameterRatio: 0.85,
                               fillColor: paintedWash ?? const Color(0x00000000),
                               borderColor: selected

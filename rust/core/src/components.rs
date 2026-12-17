@@ -74,6 +74,25 @@ pub enum ButtonVariant {
 	Secondary,
 }
 
+// Keep fills and labels intact while scaling outlines with the caller's pen.
+const fn surface(theme: Theme) -> Theme {
+	Theme {
+		stroke_width: theme.stroke_width * 0.5,
+		..theme
+	}
+}
+
+const fn control(theme: Theme, selected: bool) -> Theme {
+	if selected {
+		theme
+	} else {
+		Theme {
+			stroke_width: theme.stroke_width * 0.75,
+			..theme
+		}
+	}
+}
+
 /// A button's border: a rough rectangle, filled with the accent when it is
 /// the primary action. Draw its label in [`Ink::content_tone`].
 pub fn button(variant: ButtonVariant, seed: i64, theme: Theme) -> Ink {
@@ -81,7 +100,13 @@ pub fn button(variant: ButtonVariant, seed: i64, theme: Theme) -> Ink {
 		ButtonVariant::Primary => FillStyle::Solid,
 		ButtonVariant::Secondary => FillStyle::None,
 	};
-	Ink::outline(InkShape::Rectangle, BUTTON_CANVAS, seed, theme).filled(fill_style, theme.accent())
+	Ink::outline(
+		InkShape::Rectangle,
+		BUTTON_CANVAS,
+		seed,
+		control(theme, variant == ButtonVariant::Primary),
+	)
+	.filled(fill_style, theme.accent())
 }
 
 /// A box's border, optionally filled; the fill defaults to the marker.
@@ -94,7 +119,7 @@ pub fn boxed(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme)
 ///
 /// Colour-code a run of cards with [`Theme::accent_at`].
 pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
-	Ink::outline(InkShape::Rectangle, CARD_CANVAS, seed, theme)
+	Ink::outline(InkShape::Rectangle, CARD_CANVAS, seed, surface(theme))
 		.filled(fill_style, fill.unwrap_or(theme.marker()))
 }
 
@@ -113,12 +138,17 @@ pub fn badge(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme)
 
 /// A text field's frame.
 pub const fn input(seed: i64, theme: Theme) -> Ink {
-	Ink::outline(InkShape::Rectangle, INPUT_CANVAS, seed, theme)
+	Ink::outline(
+		InkShape::Rectangle,
+		INPUT_CANVAS,
+		seed,
+		control(theme, false),
+	)
 }
 
 /// A rough horizontal rule.
 pub const fn divider(seed: i64, theme: Theme) -> Ink {
-	Ink::outline(InkShape::Rule, DIVIDER_CANVAS, seed, theme)
+	Ink::outline(InkShape::Rule, DIVIDER_CANVAS, seed, surface(theme))
 }
 
 /// The ink of a checkbox.
@@ -133,7 +163,12 @@ pub struct CheckboxInk {
 /// A checkbox: a rough square that gets a tick when `checked`.
 pub fn checkbox(checked: bool, seed: i64, theme: Theme) -> CheckboxInk {
 	CheckboxInk {
-		square: Ink::outline(InkShape::Rectangle, MARK_CANVAS, seed, theme),
+		square: Ink::outline(
+			InkShape::Rectangle,
+			MARK_CANVAS,
+			seed,
+			control(theme, checked),
+		),
 		tick: checked
 			.then(|| Ink::outline(InkShape::Check, MARK_CANVAS, seed.wrapping_add(1), theme)),
 	}
@@ -151,7 +186,12 @@ pub struct RadioInk {
 /// A radio button: a rough circle that gets a dot when `selected`.
 pub fn radio(selected: bool, seed: i64, theme: Theme) -> RadioInk {
 	RadioInk {
-		ring: Ink::outline(InkShape::Ellipse, MARK_CANVAS, seed, theme),
+		ring: Ink::outline(
+			InkShape::Ellipse,
+			MARK_CANVAS,
+			seed,
+			control(theme, selected),
+		),
 		dot: selected.then(|| {
 			Ink::outline(InkShape::Ellipse, DOT_CANVAS, seed.wrapping_add(1), theme)
 				.without_outline()
@@ -182,7 +222,7 @@ pub fn switch(on: bool, seed: i64, theme: Theme) -> SwitchInk {
 		FillStyle::None
 	};
 	SwitchInk {
-		track: Ink::outline(InkShape::Capsule, TRACK_CANVAS, seed, theme)
+		track: Ink::outline(InkShape::Capsule, TRACK_CANVAS, seed, control(theme, on))
 			.filled(track_fill, theme.active()),
 		knob: Ink::outline(InkShape::Ellipse, KNOB_CANVAS, seed.wrapping_add(1), theme)
 			.filled(FillStyle::Solid, theme.paper()),
@@ -396,6 +436,27 @@ mod tests {
 
 	#[test]
 	fn rules_and_frames_are_outlines() {
+		let theme = Theme {
+			stroke_width: 4.0,
+			..THEME
+		};
+		assert_eq!(divider(1, theme).theme.stroke_width, 2.0);
+		assert_eq!(
+			card(1, FillStyle::None, None, theme).theme.stroke_width,
+			2.0
+		);
+		assert_eq!(input(1, theme).theme.stroke_width, 3.0);
+		assert_eq!(
+			button(ButtonVariant::Secondary, 1, theme)
+				.theme
+				.stroke_width,
+			3.0
+		);
+		assert_eq!(
+			button(ButtonVariant::Primary, 1, theme).theme.stroke_width,
+			4.0
+		);
+		assert_eq!(checkbox(true, 1, theme).square.theme.stroke_width, 4.0);
 		assert_eq!(divider(1, THEME).shape, InkShape::Rule);
 		assert!(input(1, THEME).fill.is_none());
 	}

@@ -19,7 +19,7 @@ const _description =
 /// Describes the link-preview image for screen readers and when it fails
 /// to load.
 const shareImageAlt =
-    'skribble: hand-drawn widgets for Flutter, lettered in Noto Sketch.';
+    'skribble: hand-drawn widgets for Flutter, lettered in Noto.';
 
 /// The document every page shares: metadata, styles, header, and footer.
 class SitePage extends StatelessComponent {
@@ -71,7 +71,7 @@ class SitePage extends StatelessComponent {
       base: config.basePath,
       meta: {
         'description': description,
-        'theme-color': '#fffafe',
+        'theme-color': '#ffffff',
         'color-scheme': 'light dark',
         if (noIndex) 'robots': 'noindex',
       },
@@ -123,6 +123,7 @@ class SitePage extends StatelessComponent {
           RawText(':root{--slider-thumb:${sliderThumbDataUri()}}'),
         ]),
         el('style', [RawText(assets.css)]),
+        el('script', const [RawText(skribbleGuideScript)]),
         el('script', const [], null, {'src': 'site.js', 'defer': ''}),
       ],
       body: Component.fragment([

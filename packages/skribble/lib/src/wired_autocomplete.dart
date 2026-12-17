@@ -74,13 +74,20 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                       child: Stack(
                         children: [
                           Positioned.fill(
-                            child: WiredCanvas(
-                              painter: WiredRectangleBase(
-                                strokeWidth: theme.strokeWidth,
-                                fillColor: theme.fillColor,
-                                borderColor: theme.borderColor,
+                            child: ListenableBuilder(
+                              listenable: focusNode,
+                              builder: (context, _) => WiredCanvas(
+                                painter: WiredRectangleBase(
+                                  strokeWidth: focusNode.hasFocus
+                                      ? theme.strokeWidth
+                                      : theme.controlStrokeWidth,
+                                  fillColor: theme.fillColor,
+                                  borderColor: focusNode.hasFocus
+                                      ? theme.borderColor
+                                      : theme.controlBorderColor,
+                                ),
+                                fillerType: RoughFilter.noFiller,
                               ),
-                              fillerType: RoughFilter.noFiller,
                             ),
                           ),
                           TextField(
@@ -141,9 +148,9 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                     Positioned.fill(
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: theme.surfaceStrokeWidth,
                           borderRadius: BorderRadius.circular(12),
-                          borderColor: theme.borderColor,
+                          borderColor: theme.surfaceBorderColor(),
                         ),
                         fillerType: RoughFilter.noFiller,
                       ),

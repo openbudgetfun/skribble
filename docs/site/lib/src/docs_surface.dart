@@ -10,38 +10,41 @@ RoughBoxDecoration docsSurface(
   bool focused = false,
   double radius = 8,
 }) {
-  final config = WiredTheme.of(context).drawConfig;
+  final theme = WiredTheme.of(context);
 
   return RoughBoxDecoration(
     shape: RoughBoxShape.roundedRectangle,
     borderRadius: BorderRadius.circular(radius),
-    drawConfig: config,
-    filler: SolidFiller(FillerConfig.build(drawConfig: config)),
+    drawConfig: theme.drawConfig,
+    filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
     fillStyle: RoughDrawingStyle(color: color),
     borderStyle: RoughDrawingStyle(
-      color: focused ? const Color(0xff2a1a40) : const Color(0x00000000),
-      width: focused ? 1.5 : 0,
+      color: focused ? theme.borderColor : const Color(0x00000000),
+      width: focused ? theme.strokeWidth : 0,
     ),
   );
 }
 
 /// A rough rounded outline that groups related content without a fill.
 RoughBoxDecoration docsFrame(BuildContext context, {double radius = 12}) {
-  final config = WiredTheme.of(context).drawConfig;
+  final theme = WiredTheme.of(context);
 
   return RoughBoxDecoration(
     shape: RoughBoxShape.roundedRectangle,
     borderRadius: BorderRadius.circular(radius),
-    drawConfig: config,
-    borderStyle: const RoughDrawingStyle(color: docsRule, width: 1.6),
+    drawConfig: theme.drawConfig,
+    borderStyle: RoughDrawingStyle(
+      color: docsRule,
+      width: theme.surfaceStrokeWidth,
+    ),
   );
 }
 
 /// Hairline colour shared by frames, table rules, and the header edge.
-const Color docsRule = Color(0xffd9cdc1);
+const Color docsRule = Color(0xffdbd5e6);
 
 /// Secondary copy: groups, breadcrumbs, hints, and quiet labels.
-const Color docsQuietInk = Color(0xff796c7a);
+const Color docsQuietInk = WiredPalette.mutedInk;
 
 /// Keyboard-accessible documentation action without a permanent underline.
 class DocsAction extends HookWidget {
@@ -113,9 +116,9 @@ class DocsAction extends HookWidget {
                 ? docsSurface(
                     context,
                     color: selected == true
-                        ? const Color(0xfff6dfd5)
+                        ? WiredTheme.of(context).markerColor
                         : hovered.value
-                        ? const Color(0xffeee9f0)
+                        ? WiredTheme.of(context).tintAt(1, amount: .16)
                         : const Color(0x00000000),
                     focused: focused.value,
                   )

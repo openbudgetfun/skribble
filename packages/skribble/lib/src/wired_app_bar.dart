@@ -97,7 +97,7 @@ class WiredAppBar extends HookWidget implements PreferredSizeWidget {
                 y1: 0,
                 x2: double.infinity,
                 y2: 0,
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 borderColor: theme.surfaceBorderColor(),
               ),
               fillerType: RoughFilter.noFiller,

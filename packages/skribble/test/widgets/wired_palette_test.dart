@@ -59,12 +59,12 @@ void main() {
     () {
       const border = WiredPalette.cobalt;
       final theme = WiredThemeData(borderColor: border, softenBorders: true);
-      final softened = WiredPalette.mix(border, theme.fillColor, 0.4);
+      final softened = WiredPalette.mix(border, theme.fillColor, 0.46);
       expect(theme.surfaceBorderColor(), softened);
       expect(theme.disabledBorderColor, softened);
       expect(
         theme.surfaceBorderColor(border),
-        WiredPalette.mix(theme.fillColor, border, 0.4),
+        WiredPalette.mix(theme.fillColor, border, 0.46),
       );
     },
   );
@@ -113,7 +113,7 @@ void main() {
         _contrast(theme.disabledTextColor, page),
         greaterThanOrEqualTo(4.5),
       );
-      expect(surface, greaterThan(1));
+      expect(surface, greaterThanOrEqualTo(3));
       expect(surface, lessThan(control));
       expect(control, greaterThanOrEqualTo(3));
       expect(control, lessThan(_contrast(theme.borderColor, page)));

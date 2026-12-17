@@ -60,9 +60,9 @@ class WiredAboutDialog extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     borderRadius: BorderRadius.circular(16),
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.noFiller,
                 ),
@@ -120,12 +120,12 @@ class WiredAboutDialog extends HookWidget {
                       height: theme.inkExtent,
                       child: WiredCanvas(
                         painter: WiredLineBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: theme.surfaceStrokeWidth,
                           x1: 0,
                           y1: 1,
                           x2: double.maxFinite,
                           y2: 1,
-                          borderColor: theme.borderColor,
+                          borderColor: theme.surfaceBorderColor(),
                         ),
                         fillerType: RoughFilter.noFiller,
                       ),

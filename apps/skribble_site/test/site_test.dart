@@ -71,7 +71,7 @@ void main() {
       expect(meta('og:image'), 'https://skribble.dev/docs/share-card.png');
       expect(meta('og:image:width'), '1200');
       expect(meta('og:image:height'), '630');
-      expect(meta('og:image:alt'), contains('Noto Sketch'));
+      expect(meta('og:image:alt'), contains('Noto'));
       expect(meta('og:title'), page.querySelector('title')?.text);
       expect(meta('og:description'), meta('description'));
       expect(meta('twitter:card'), 'summary_large_image');
@@ -81,16 +81,16 @@ void main() {
       expect(meta('twitter:image:alt'), meta('og:image:alt'));
     });
 
-    test('letters the page in Noto Sketch', () {
+    test('letters the page in Noto', () {
       final css = File('${_root.path}/apps/skribble_site/web/site.css')
           .readAsStringSync();
 
-      expect(criticalFaces.first.$1, 'SkribbleNotoSketch');
-      expect(css, contains('--font-body: "SkribbleNotoSketch"'));
+      expect(criticalFaces.first.$1, 'SkribbleNoto');
+      expect(css, contains('--font-body: "SkribbleNoto"'));
       expect(css, contains('--font-display: var(--font-body);'));
     });
 
-    test('letters headings in Noto Sketch without a faux bold', () {
+    test('letters headings in Noto without a faux bold', () {
       final css = File('${_root.path}/apps/skribble_site/web/site.css')
           .readAsStringSync();
       final headings = RegExp(r'h1,\s*h2,\s*h3\s*\{([^}]*)\}').firstMatch(css);
@@ -250,16 +250,16 @@ void main() {
           .map((input) => input.attributes['value']);
 
       expect(picks, [for (final family in _assets.fonts) family.family]);
-      expect(picks.first, 'SkribbleNotoSketch');
+      expect(picks.first, 'SkribbleNoto');
       expect(
         page
             .querySelector('input[name="font-family"][checked]')
             ?.attributes['value'],
-        'SkribbleNotoSketch',
+        'SkribbleNoto',
       );
       expect(
         page.querySelector('[data-font-install]')?.text,
-        'flutter pub add skribble_font_noto_sketch',
+        'flutter pub add skribble_font_noto',
       );
     });
 

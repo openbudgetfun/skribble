@@ -56,10 +56,10 @@ skribble needs Flutter 3.47.0 or later (Dart 3.13.0 or later). Run `flutter --ve
 <!-- {=docsQuickInstallSection|replace:"// Static example: setup\n":""} -->
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
-`skribble` draws the widgets; `skribble_font_noto_sketch` adds the default hand-drawn lettering. Without the font package, borders still look sketchy but text falls back to the system font. Then import the library:
+The package includes plain skribble Noto, so widgets and text share the Notebook style from the first frame. Import the library in your Dart files.
 
 ```dart
 import 'package:skribble/skribble.dart';
@@ -76,18 +76,33 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
+  var pages = 0;
   runApp(
     SkribbleApp(
-      title: 'My sketchy app',
-      // Supplies the Material theme and localizations that some Wired
-      // widgets, such as WiredInput, still need while they wrap Material.
+      title: 'My notebook',
+      darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: Text('My sketchy app')),
+        appBar: WiredAppBar(title: const Text('My notebook')),
         body: Center(
-          child: WiredButton(
-            onPressed: () {},
-            child: Text('Press me'),
+          child: StatefulBuilder(
+            builder: (context, update) => Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                WiredFilledButton(
+                  inkInteraction: WiredInkInteraction.redraw,
+                  onPressed: () => update(() => pages++),
+                  child: Text('Add page ($pages)'),
+                ),
+                WiredTextButton(
+                  onPressed: pages == 0 ? null : () => update(() => pages--),
+                  child: const Text('Undo'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -97,6 +112,18 @@ void main() {
 ```
 
 <!-- {/docsMinimalAppSection} -->
+
+<!-- {=docsNotebookStart} -->
+
+## Design your first screen
+
+Notebook is built in. Start with `SkribbleApp`, keep plain skribble Noto for reading and choose one action that moves the task forward. In a note editor, **Save note** gets a `WiredFilledButton`. Put **Cancel** in a `WiredTextButton` and give **Preview** a `WiredOutlinedButton` if it needs a visible boundary.
+
+Let each widget choose its pen. A 1 px card groups the fields, a 1.5 px outline invites input and a 2 px stroke shows focus. To change the palette, pass the same `WiredColorway` to the light and dark themes. An explicit `borderColor` requests uniform borders. Set `softenBorders: true` alongside it to keep the three widths.
+
+See [Notebook patterns for forms, lists and multi-step tasks](https://openbudgetfun.github.io/skribble/guides/vivid-design#choose-a-pattern) for examples you can use in your app.
+
+<!-- {/docsNotebookStart} -->
 
 The [Quick Start](https://openbudgetfun.github.io/skribble/getting-started/quick-start) builds a full form and a widget test from here, and [Installation](https://openbudgetfun.github.io/skribble/getting-started/installation) covers other typefaces, icons, maps, and charts.
 
@@ -112,7 +139,7 @@ Butterflies, hearts, smiles, flowers, sparkles, scribbles, leaves, clouds, suns,
 WiredDoodle(kind: WiredDoodleKind.butterfly, seed: 8)
 ```
 
-skribble is meant to look like a sticker book: bright washes, one loud button, highlighted words, and ink that draws itself on and wriggles. Start from a colourway (`sunny` is the default, then `berry`, `ocean`, `citrus`, and the calm `quiet`) and colour-code content with `theme.accentAt(index)`:
+Choose a colourway once. Use `theme.accentAt(index)` to distinguish categories and `theme.tintAt(index)` for larger groups. Keep a single `WiredGuide.butterfly` beside a changing step and update its position as people progress. The current step should remain clear when motion is off.
 
 ```dart
 SkribbleApp(
@@ -134,9 +161,9 @@ SkribbleApp(
 | Package                                                                           | What it adds                                                                                 |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [`skribble`](https://pub.dev/packages/skribble)                                   | The Wired widgets, `SkribbleApp`, the theme, and the Flutter painting layer. Start here.     |
-| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | Skribble Noto Sketch, the default hand-drawn lettering                                       |
-| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Skribble Noto Soft, the calmest Noto level                                                   |
-| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | Skribble Noto Lively, the most playful Noto level                                            |
+| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Plain skribble Noto, the default hand-drawn lettering                                        |
+| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | skribble Noto Sketch, with a bounce and alternating letters                                  |
+| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | skribble Noto Lively, the most playful Noto level                                            |
 | [`skribble_font_recursive`](https://pub.dev/packages/skribble_font_recursive)     | Roughened Recursive Casual, Linear, and Mono, which follow the roughness level               |
 | [`skribble_icons`](https://pub.dev/packages/skribble_icons)                       | Every icon set behind one import, with a unified lookup                                      |
 | [`skribble_icons_material`](https://pub.dev/packages/skribble_icons_material)     | Flutter's Material icons as hand-drawable geometry                                           |

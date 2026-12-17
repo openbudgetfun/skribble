@@ -108,7 +108,7 @@ class WiredCupertinoTextField extends HookWidget {
             Positioned.fill(
               child: WiredCanvas(
                 painter: WiredRoundedRectangleBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: theme.controlStrokeWidth,
                   borderRadius: borderRadius,
                   borderColor: theme.borderColor,
                 ),

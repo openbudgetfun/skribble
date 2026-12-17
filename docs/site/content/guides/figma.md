@@ -1,34 +1,35 @@
 ---
 title: Figma workflow
-description: How Skribble designs travel to Figma — the published .fig file, the generated font and specimen kit, the agent workflow, and the handoff rules for reviewers.
+description: Use the live Notebook design system, bring the fonts and pen specimens into Figma, and compare a handoff with Flutter.
 ---
 
 # Figma workflow
 
-Skribble hands work to Figma as real assets, not screenshots. Two different artifacts make that possible:
+Start in the [live Notebook library](https://www.figma.com/design/pjRi0rh4NWkGRROPlWLLBo/Skribble-Design-System). On [Foundations](https://www.figma.com/design/pjRi0rh4NWkGRROPlWLLBo/Skribble-Design-System?node-id=1806-3), compare the white and night palettes and check the lettering against the outline specimen drawn from plain skribble Noto.
 
-- **The published Figma file** — the editable design system, exported from Figma and attached to the latest GitHub release as `skribble-design-system.fig`. Its page structure is documented in [the design directory README](https://github.com/openbudgetfun/skribble/blob/main/docs/design/README.md).
-- **The generated design kit** — the bundled fonts, editable SVG pen specimens, token reference, and a manifest, produced from this repository at a chosen version. [Design kit](../reference/design-kit) is the reference table; this page is the procedure around it.
+Use the [generated design kit](../reference/design-kit) for the fonts, pen geometry, and tokens that match your code. The [released Figma file](https://github.com/openbudgetfun/skribble/releases/latest/download/skribble-design-system.fig) captures a particular release. The live library can contain newer changes.
 
-Use both: the kit gives you the current fonts and the exact rough pen geometry the Flutter library renders; the `.fig` gives you the assembled pages, components, palette, brand marks, and flourishes to edit against.
+## Use skribble Noto in Figma
+
+Install [the Regular TTF](https://raw.githubusercontent.com/openbudgetfun/skribble/main/packages/skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf). The design kit includes a desktop helper for applying it to a selection or the active library. Follow [the editable text instructions](../reference/design-kit#apply-the-font-to-editable-text) to choose the right scope or make the font available to a remote agent.
 
 ## Generate the design kit
 
-Run from the repository root, at the tag that matches the `skribble` version your design targets:
+Run this from the repository root at the revision your design targets.
 
 ```bash
-git checkout v<version>
 devenv shell dart run packages/skribble/tool/design_kit.dart
 ```
 
 The kit lands in `build/design-kit/` and contains:
 
-- 39 TTF files — Skribble Noto Sketch (the default), Skribble Noto, and Skribble Noto Lively, plus the Casual, Linear, and Mono families at all three roughness levels, four styles each — with `fonts/OFL.txt` and `fonts/OFL-Noto.txt`
+- 39 TTF files — skribble Noto (the default), skribble Noto Sketch, and skribble Noto Lively, plus the Casual, Linear, and Mono families at all three roughness levels, four styles each — with `fonts/OFL.txt` and `fonts/OFL-Noto.txt`
+- `figma-noto/manifest.json` and `figma-noto/code.js` for applying the installed face
 - 18 editable SVG pen specimens — six per roughness level
 - `manifest.json` listing every font, specimen, layout frame, and the motion timings
 - `README.md` (a copy of the [design kit](../reference/design-kit) page), `LICENSE`, and an offline `index.html` preview
 
-Regenerate the kit after changing fonts or the rough engine; never hand-edit its output. Generating from `main` produces assets that do not match any published version — always check out the release tag first.
+Regenerate the kit after changing fonts, theme tokens, or the rough engine. For released apps, use the matching release tag.
 
 ## The agent design workflow
 
@@ -94,9 +95,9 @@ Keep this shape so bundles stay predictable across agents. Copy the kit's `READM
 
 ### Step 6: Load the results into Figma
 
-1. Install the fonts locally for editing, and upload the four styles of each used family to your Figma account so remote runtimes (Figma MCP and agent access) can see them. The family table and upload steps are in the [design kit fonts section](../reference/design-kit#fonts-for-figma).
+1. Install `SkribbleNoto-Regular.ttf` and make it available in the Figma environment you use for editing. Plain skribble Noto has one weight. Each optional Recursive family has four styles. See [fonts for Figma](../reference/design-kit#fonts-for-figma).
 2. Import specimen SVGs from `svg/`. Each file carries an editable `ink` group and an invisible `layout-bounds` rectangle; size the frame from the root SVG dimensions, and never shrink a hit region to the visible stroke.
-3. Add labels as live text using the installed Skribble styles — do not outline text and do not simulate bold or italic.
+3. Keep labels editable. The shared library uses Noto Sans when the custom font is unavailable. For exact handoff, apply skribble Noto Regular and check line breaks against Flutter.
 4. Create the variables and text styles from the token table below, then build components from the specimens.
 
 ### Step 7: Point at the results
@@ -107,17 +108,16 @@ Close the loop by stating where everything lives. A results pointer names the bu
 
 Mirror the theme in Figma so both sides stay in sync:
 
-| Skribble token                    | Figma home                                                                               |
-| --------------------------------- | ---------------------------------------------------------------------------------------- |
-| Ink outline `#1A2B3C`             | Color variable `ink/outline`                                                             |
-| Paper fill `#FEFEFE`              | Color variable `ink/paper`                                                               |
-| Text black                        | Color variable `ink/text`                                                                |
-| Pen width 1.6 px                  | Number variable `ink/pen` (bind to stroke weights)                                       |
-| Reserved bleed 2.7 / 3.1 / 5.4 px | Number variables `ink/bleed-gentle` / `-playful` / `-expressive`                         |
-| Roughness preset                  | String variable `ink/roughness`; it selects which specimen set a component imports       |
-| Typeface families and styles      | Text styles named `Skribble/Regular`, `Skribble-Bold`, and so on for every loaded family |
+| skribble token                      | Figma home                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| White paper and indigo night        | `color/paper` switches from `#FFFFFF` to `#181232`                                               |
+| Indigo text and strong outlines     | `color/ink` switches from `#2A1A40` to `#FFFFFF`                                                 |
+| Fine and medium lines               | `color/surface`, `color/control` and `color/outline`                                             |
+| Primary, active and selected states | `color/accent`, `color/active` and `color/marker`                                                |
+| Resting outline widths              | `stroke/surface` (1 px), `stroke/control` (1.5 px) and `stroke/ink` (2 px)                       |
+| Typeface families and styles        | `Skribble/Display`, `Skribble/Heading`, `Skribble/Body`, `Skribble/Label` and `Skribble/Caption` |
 
-Do not translate roughness into Figma effects — there is no roughen filter that matches the pen engine. Roughness lives in the imported specimen geometry; the variable only records which preset a component uses. The published `.fig` carries the assembled version of these tokens on its `🎨 Foundations` page.
+Choose the roughness preset when importing a pen specimen. The geometry already includes pressure, wobble and room for ink at the edges. Keep the SVG at its original size to preserve the stroke width.
 
 ## Motion in a static file
 
@@ -132,7 +132,7 @@ When a Figma file comes back for implementation, check parity before writing wid
 - Hit regions match the layout frames, including the 48 px button target; visible ink is not the touch target.
 - Clear space respects the preset bleed (3.7 / 4.6 / 5.8 px per edge).
 - Selected and focus treatments stay distinguishable with motion disabled.
-- Text uses the real Skribble styles loaded from the kit, so line heights and fallbacks match the Flutter render.
+- Text uses the installed skribble faces. Check line heights, wrapping and fallbacks against the Flutter render.
 
 ## Where released assets live
 

@@ -10,10 +10,10 @@ import 'wired_roughness.dart';
 /// names, so it bundles only those. `dart run
 /// skribble_font_recursive:pubspec_fonts` prints the entries.
 ///
-/// [noto], [notoSketch], and [notoLively] are Skribble Noto, generated from
+/// [noto], [notoSketch], and [notoLively] are skribble Noto, generated from
 /// Google Noto Sans. Each is a fixed level of hand-drawn character in its own
 /// package, so they ignore the roughness level. They ship a Regular face for
-/// Latin, Greek, and Cyrillic; every other Noto script is in the Skribble Noto
+/// Latin, Greek, and Cyrillic; every other Noto script is in the skribble Noto
 /// font kit attached to each release.
 enum WiredFont {
   /// Recursive Sans Casual, a warped handwriting that follows the roughness
@@ -27,23 +27,23 @@ enum WiredFont {
   /// Recursive Mono Linear, preserving equal character advances for code.
   mono,
 
-  /// Skribble Noto, the calmest Noto level: a round pen with a gentle wobble.
-  /// Requires the `skribble_font_noto` package.
+  /// skribble Noto, the default and calmest level, a round pen with a gentle wobble.
+  /// Included through the `skribble_font_noto` package.
   noto,
 
-  /// Skribble Noto Sketch, the default: a stronger wobble, a slight bounce,
+  /// skribble Noto Sketch, with a stronger wobble, a slight bounce,
   /// and three alternating drawings of every Latin letter. Requires the
   /// `skribble_font_noto_sketch` package.
   notoSketch,
 
-  /// Skribble Noto Lively: a wider pen, the strongest wobble and bounce, and
+  /// skribble Noto Lively: a wider pen, the strongest wobble and bounce, and
   /// roomier spacing. Requires the `skribble_font_noto_lively` package.
   notoLively;
 
   /// The Recursive typefaces, which follow the roughness level.
   static const List<WiredFont> recursiveFonts = [casual, linear, mono];
 
-  /// The Skribble Noto typefaces, from calmest to most playful.
+  /// The skribble Noto typefaces, from calmest to most playful.
   static const List<WiredFont> notoFonts = [noto, notoSketch, notoLively];
 
   /// The package that ships this typeface's font files.
@@ -68,7 +68,7 @@ enum WiredFont {
   /// Package font family for [roughness], suitable for a Flutter TextStyle.
   /// Set `package:` to [package] when using this name directly.
   ///
-  /// Skribble Noto families are fixed levels and ignore [roughness].
+  /// skribble Noto families are fixed levels and ignore [roughness].
   String familyFor(WiredRoughness roughness) {
     switch (this) {
       case noto:

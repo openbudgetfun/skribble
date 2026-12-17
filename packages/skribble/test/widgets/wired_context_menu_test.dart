@@ -365,7 +365,8 @@ void main() {
           .whereType<WiredRoundedRectangleBase>()
           .single;
       expect(paper.fillColor, dark.fillColor);
-      expect(paper.borderColor, dark.borderColor);
+      expect(paper.borderColor, dark.surfaceBorderColor());
+      expect(paper.strokeWidth, dark.surfaceStrokeWidth);
     });
   });
 }

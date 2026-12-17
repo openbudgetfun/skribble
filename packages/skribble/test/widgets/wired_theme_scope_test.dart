@@ -158,7 +158,7 @@ void main() {
     );
     expect(builds, 1, reason: 'an equal theme does not notify');
 
-    final changed = WiredThemeData(font: WiredFont.noto);
+    final changed = WiredThemeData(font: WiredFont.notoSketch);
     await tester.pumpWidget(
       _host(WiredThemeScope(data: changed, child: child)),
     );

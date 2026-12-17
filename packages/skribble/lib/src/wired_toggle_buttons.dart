@@ -106,7 +106,9 @@ class _WiredToggleButton extends HookWidget {
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRectangleBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: selected
+                        ? theme.strokeWidth
+                        : theme.controlStrokeWidth,
                     fillColor: theme.markerColor,
                     borderColor: selected
                         ? theme.borderColor

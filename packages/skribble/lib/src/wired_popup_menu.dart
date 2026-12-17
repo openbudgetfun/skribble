@@ -55,7 +55,10 @@ class WiredPopupMenuButton<T> extends HookWidget {
         onSelected: onSelected,
         color: theme.fillColor,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: theme.borderColor, width: theme.strokeWidth),
+          side: BorderSide(
+            color: theme.surfaceBorderColor(),
+            width: theme.surfaceStrokeWidth,
+          ),
         ),
         itemBuilder: (context) => items.map((item) {
           return PopupMenuItem<T>(
@@ -67,8 +70,8 @@ class WiredPopupMenuButton<T> extends HookWidget {
                 drawConfig: theme.drawConfig,
                 shape: RoughBoxShape.rectangle,
                 borderStyle: RoughDrawingStyle(
-                  width: theme.strokeWidth,
-                  color: theme.borderColor,
+                  width: theme.surfaceStrokeWidth,
+                  color: theme.surfaceBorderColor(),
                 ),
               ),
               // The ink padding inside each item's hand-drawn box.

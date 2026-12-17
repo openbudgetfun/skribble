@@ -35,16 +35,16 @@ Future<double> _natural(
 RenderParagraph _paragraph(WidgetTester tester, String text) =>
     tester.renderObject<RenderParagraph>(find.text(text));
 
-/// Loads the bundled Noto Sketch font, the default skribble typeface, from
+/// Loads the bundled Noto font, the default skribble typeface, from
 /// its package next to this one.
-Future<void> _loadNotoSketch() async {
-  const root = '../skribble_font_noto_sketch';
+Future<void> _loadNoto() async {
+  const root = '../skribble_font_noto';
   final loader = FontLoader(
-    'packages/${WiredFont.notoSketch.package}/'
-    '${WiredFont.notoSketch.familyFor(WiredRoughness.playful)}',
+    'packages/${WiredFont.noto.package}/'
+    '${WiredFont.noto.familyFor(WiredRoughness.playful)}',
   );
   final bytes = File(
-    '$root/assets/fonts/SkribbleNotoSketch-Regular.ttf',
+    '$root/assets/fonts/SkribbleNoto-Regular.ttf',
   ).readAsBytesSync();
   loader.addFont(Future.value(ByteData.sublistView(bytes)));
   await loader.load();
@@ -103,13 +103,13 @@ void main() {
         expect(_paragraph(tester, _label).didExceedMaxLines, isTrue);
       });
 
-      testWidgets('fits a long label in the default Noto Sketch font', (
+      testWidgets('fits a long label in the default Noto font', (
         tester,
       ) async {
-        await _loadNotoSketch();
+        await _loadNoto();
         final noto = TextStyle(
-          fontFamily: WiredFont.notoSketch.familyFor(WiredRoughness.playful),
-          package: WiredFont.notoSketch.package,
+          fontFamily: WiredFont.noto.familyFor(WiredRoughness.playful),
+          package: WiredFont.noto.package,
           fontSize: 14,
         );
         final natural = await _natural(tester, _label, noto);

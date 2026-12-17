@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
-/// A hand-drawn slider corresponding to Flutter's [CupertinoSlider].
+/// A hand-drawn slider corresponding to Flutter's `CupertinoSlider`.
 ///
-/// Provides the same API as [CupertinoSlider] with a sketchy hand-drawn
+/// Provides the same API as `CupertinoSlider` with a sketchy hand-drawn
 /// track and rounded thumb.
 ///
 /// The slider reports a slider role, its value, and increase and decrease
@@ -78,7 +78,8 @@ class WiredCupertinoSlider extends HookWidget {
     final theme = WiredTheme.of(context);
     final enabled = onChanged != null;
     final effectiveActiveColor = activeColor ?? theme.activeColor;
-    final effectiveInactiveColor = inactiveColor ?? CupertinoColors.systemGrey4;
+    final effectiveInactiveColor =
+        inactiveColor ?? theme.tintAt(1, amount: .16);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     // A one-value range has nowhere to travel; keep the thumb at the start
     // instead of dividing by zero.
@@ -165,10 +166,10 @@ class WiredCupertinoSlider extends HookWidget {
                           height: _trackHeight,
                           child: WiredCanvas(
                             painter: WiredRoundedRectangleBase(
-                              strokeWidth: theme.strokeWidth,
+                              strokeWidth: theme.controlStrokeWidth,
                               borderRadius: BorderRadius.circular(2),
                               fillColor: effectiveInactiveColor,
-                              borderColor: theme.borderColor,
+                              borderColor: theme.controlBorderColor,
                             ),
                             fillerType: RoughFilter.noFiller,
                           ),

@@ -24,12 +24,12 @@ void main() {
       }
     });
 
-    test('letters pages in Skribble Noto Sketch first', () {
+    test('letters pages in Skribble Noto first', () {
       expect(
         skribbleCss,
         contains(
-          '--skribble-font: "SkribbleNotoSketch", "Skribble Noto Sketch", '
-          '"Skribble",',
+          '--skribble-font: "SkribbleNoto", "Skribble Noto", '
+          'system-ui, sans-serif',
         ),
       );
     });
@@ -129,7 +129,7 @@ void main() {
 
     test('draws a visible keyboard focus ring', () {
       expect(skribbleCss, contains('.skribble-button:focus-visible'));
-      expect(skribbleCss, contains('outline: 2px dashed'));
+      expect(skribbleCss, contains('outline: 2px solid'));
     });
 
     test('styles every class the components render', () {
@@ -173,7 +173,7 @@ void main() {
     test('defaults to the sunny colourway', () {
       final root = ruleFor(skribbleCss, ':where(:root)');
       expect(root['--skribble-ink'], '#2a1a40');
-      expect(root['--skribble-paper'], '#fffafe');
+      expect(root['--skribble-paper'], '#ffffff');
       expect(root['--skribble-accent'], '#fb6a50');
       expect(root['--skribble-marker'], '#fadb2c');
       expect(root['--skribble-active'], '#60ccfc');
@@ -188,11 +188,11 @@ void main() {
       );
       expect(
         paired.declarations['--skribble-ink'],
-        'light-dark(#2a1a40, #fffafe)',
+        'light-dark(#2a1a40, #ffffff)',
       );
       expect(
         paired.declarations['--skribble-paper'],
-        'light-dark(#fffafe, #181232)',
+        'light-dark(#ffffff, #181232)',
       );
       expect(
         paired.declarations['--skribble-on-wash'],

@@ -94,6 +94,21 @@ void main() {
     expect(await _pixel(tester, const Offset(33.5, 55)), WiredPalette.blush);
   });
 
+  testWidgets('sunny night keeps the white smile visible on violet', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        WiredTheme(
+          data: WiredThemeData.cuddly(brightness: Brightness.dark),
+          child: const WiredLogo(size: 100),
+        ),
+      ),
+    );
+    expect(await _pixel(tester, const Offset(50, 40)), WiredPalette.nightFace);
+    expect(await _pixel(tester, const Offset(9.5, 50)), WiredPalette.paper);
+  });
+
   testWidgets('takes its colours from the theme at night', (tester) async {
     await tester.pumpWidget(
       _app(

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>skribble • Three ways to draw less</title>
+<style>
+{{fonts}}
+{{style}}
+</style>
+</head>
+<body>
+<main id="study" data-page="home" data-look="notebook" data-mode="light">
+  <div class="tools">
+    <div class="choices" role="group" aria-label="Example">
+      <button data-page="home" aria-pressed="true">Homepage</button>
+      <button data-page="plan" aria-pressed="false">Planner</button>
+      <button data-page="lines" aria-pressed="false">Ink test</button>
+    </div>
+    <div class="switches">
+      <button id="replay" title="Replay the guide" aria-label="Replay the guide">
+        <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.6 7.4"/></svg>
+      </button>
+      <button id="motion" title="Reduce motion" aria-label="Reduce motion" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></svg>
+      </button>
+      <button id="night" title="Night paper" aria-label="Night paper" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M21.4 14.1A9.8 9.8 0 0 1 9.9 2.6a9.7 9.7 0 1 0 11.5 11.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="looks" role="group" aria-label="Design direction">
+    <button data-look="current" aria-pressed="false">Original</button>
+    <button data-look="notebook" aria-pressed="true">Notebook</button>
+    <button data-look="cut" aria-pressed="false">Cut paper</button>
+    <button data-look="type" aria-pressed="false">Typeset</button>
+  </div>
+  <div id="demo" class="skribble-page">
+    <div id="original">{{original}}</div>
+    <section id="home" aria-label="Homepage concept">
+      <header>
+        <span class="brand">{{logo}}skribble</span>
+        <nav aria-label="Resources">
+          <a href="https://openbudgetfun.github.io/skribble/widgets/buttons" target="_blank" rel="noopener">Widgets</a>
+          <a href="https://openbudgetfun.github.io/skribble/core/rough-engine" target="_blank" rel="noopener">Pens</a>
+          <a href="https://openbudgetfun.github.io/skribble/" target="_blank" rel="noopener">Docs</a>
+          <a href="https://github.com/openbudgetfun/skribble" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </header>
+      <div class="hero">
+        <div class="pitch">
+          <p class="eyebrow">A hand-drawn design system for Flutter</p>
+          <h1>Ship apps<br>that look<br><em>drawn by hand.<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="{{brush}}"/></svg></em></h1>
+          <p class="lede">Every border, fill, icon, and letter, drawn by a seeded pen.</p>
+          <div class="actions">{{install}}<a href="https://openbudgetfun.github.io/skribble/storybook/" target="_blank" rel="noopener">Play with every widget</a></div>
+          <button id="copy" title="Copy the install command"><code>$ flutter pub add skribble</code>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M14 5V3H3V16H5"/></svg>
+          </button>
+          <small id="feedback" role="status"></small>
+        </div>
+        <div class="stage">
+          {{sun}}
+          {{rays}}
+          <div class="paper">
+            <div class="tape" aria-hidden="true"></div>
+            <div id="tasks">
+              <div class="notehead"><h2>My sketchbook</h2><output id="count"></output></div>
+              <progress id="meter" max="3" value="1" aria-label="Tasks complete"></progress>
+              <div id="todos"></div>
+            </div>
+          </div>
+          {{cactus}}
+          <div class="caption">{{arrow}}<span id="hint">Try a checkbox</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="plan" aria-label="Group itinerary" hidden>
+      <div class="planhead">
+        <div><p class="eyebrow">Field club &nbsp; / &nbsp; Trip 04</p><h1>Alpine weekend</h1></div>
+        <div class="tripstats"><b id="summary"></b><progress max="8" value="2" aria-label="Stops visited"></progress></div>
+      </div>
+      <div class="filters">
+        <div role="group" aria-label="Filter stops">
+          <button data-day="0" aria-pressed="true">All stops</button>
+          <button data-day="1" aria-pressed="false">Sat 14</button>
+          <button data-day="2" aria-pressed="false">Sun 15</button>
+        </div>
+        <button id="jump">Next stop ↓</button>
+      </div>
+      <div class="itinerary" tabindex="0" aria-label="Scrollable itinerary" role="region">
+        <ol id="stops"></ol>
+      </div>
+      <div class="planfoot"><span id="upnext" role="status"></span><button id="reset">Reset trip</button></div>
+    </section>
+    <section id="lines" aria-label="Live pen comparison" hidden>
+      <h2>Same components, different weight</h2>
+      <div class="specimens">
+        <div class="before"><h3>Original</h3></div>
+        <div class="after"><h3 id="other">Notebook</h3></div>
+      </div>
+      <template id="parts">{{card}}{{divider}}<div>{{primary}}{{secondary}}</div></template>
+      <label class="weight">Base width <input id="weight" type="range" min="1.5" max="4" step="0.25" value="2"><output for="weight">2 px</output></label>
+      <p id="detail"></p>
+      <h2>Same path, four pens</h2>
+      <div class="swatches" role="group" aria-label="Inspect a pen">
+        <button data-pen="uniform"><svg viewBox="0 0 140 52" aria-hidden="true"><path d="{{uniformEdge}}"/></svg><span>Uniform</span></button>
+        <button data-pen="fine"><svg viewBox="0 0 140 52" aria-hidden="true"><path d="{{fineEdge}}"/></svg><span>Fineliner</span></button>
+        <button data-pen="ink"><svg viewBox="0 0 140 52" aria-hidden="true"><path d="{{inkEdge}}"/></svg><span>Ink</span></button>
+        <button data-pen="brush"><svg viewBox="0 0 140 52" aria-hidden="true"><path d="{{brushEdge}}"/></svg><span>Brush</span></button>
+      </div>
+      <p class="sample-note">Each starts at the same width. Pick a pen to inspect its corners and seam.</p>
+      <div class="zoom">
+        <svg viewBox="0 0 140 52" aria-hidden="true"><path/></svg>
+        <p aria-live="polite"><strong id="pen-name"></strong> <span id="pen-note"></span></p>
+      </div>
+    </section>
+    <template id="rows">{{rows}}</template>
+    <template id="bug">{{butterfly}}</template>
+    <template id="path">{{trail}}</template>
+  </div>
+  <div class="notes">
+    <div aria-live="polite"><strong id="what"></strong> <span id="why"></span></div>
+    <label class="guide-choice"><input type="checkbox" checked>Show guides</label>
+    <details class="capacity" hidden>
+      <summary>How many stops fit before you scroll?</summary>
+      <label>Viewport <select id="size"><option value="390">390 px</option><option value="712" selected>712 px</option><option value="1280">1280 px</option></select></label>
+      <div id="chart"></div>
+      <p>Complete stops in the same 336 px list, measured in Chromium with all details closed. Shared rules and smaller gaps free up space. These counts measure layout only.</p>
+    </details>
+  </div>
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

@@ -3,25 +3,46 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:skribble/src/doodles/doodle_geometry.dart';
+import 'package:skribble/src/notebook.dart';
 import 'package:skribble/src/wired_doodle_kind.dart';
 import 'package:skribble/src/wired_roughness.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
-/// The theme's default pen, `kWiredStrokeWidth`. That constant lives in a
-/// Flutter library, and this tool runs on the plain Dart VM.
-const double _strokeWidth = 1.6;
+// A resting shape. Selected and focused states take the emphasis pen.
+NotebookPen _pen(String shape) => switch (shape) {
+  'card' ||
+  'swatch' ||
+  'dialog' ||
+  'snack-bar' ||
+  'tooltip' ||
+  'menu' => NotebookPen.surface,
+  'fab' ||
+  'radio-dot' ||
+  'thumb' ||
+  'avatar' ||
+  'filled-button' => NotebookPen.emphasis,
+  _ => NotebookPen.control,
+};
 
 /// Exports the same curves used by Flutter for Figma, GitHub, and browsers.
 void main() {
   Directory('assets/brand').createSync(recursive: true);
   Directory('assets/flourishes').createSync(recursive: true);
 
-  // The face takes the theme's marker colour on day and night paper, and
-  // paper on lilac, where a lilac face would vanish.
+  final ink = NotebookColors.hex(NotebookColors.ink);
+  final paper = NotebookColors.hex(NotebookColors.paper);
+  final marker = NotebookColors.hex(NotebookColors.marker);
+  final night = NotebookColors.hex(NotebookColors.night);
+  // The night mark uses a violet face so its white features stand out.
   for (final variant in [
-    (name: 'light', ink: '#34283F', face: '#E5DDF4', paper: '#FFFAF0'),
-    (name: 'dark', ink: '#FFFAF0', face: '#4A3B5E', paper: '#292331'),
-    (name: 'lilac', ink: '#34283F', face: '#FFFAF0', paper: '#E5DDF4'),
+    (name: 'light', ink: ink, face: marker, paper: paper),
+    (
+      name: 'dark',
+      ink: paper,
+      face: NotebookColors.hex(NotebookColors.nightFace),
+      paper: night,
+    ),
+    (name: 'lilac', ink: ink, face: paper, paper: '#E5DDF4'),
   ]) {
     File('assets/brand/skribble-${variant.name}.svg').writeAsStringSync(
       _logoSvg(ink: variant.ink, face: variant.face, background: variant.paper),
@@ -34,16 +55,16 @@ void main() {
   for (final kind in WiredDoodleKind.values) {
     for (final seed in [1, 8, 21]) {
       File('assets/flourishes/${kind.name}-$seed.svg').writeAsStringSync(
-        _svg(doodleGeometry(kind, seed: seed, amplitude: 1.25), '#34283F'),
+        _svg(doodleGeometry(kind, seed: seed, amplitude: 1.25), ink),
       );
     }
   }
 
   // Browsers show favicons tiny, so they get a stronger pen.
   final favicon = _logoSvg(
-    ink: '#34283F',
-    face: '#E5DDF4',
-    background: '#FFFAF0',
+    ink: ink,
+    face: marker,
+    background: paper,
     width: 6,
   );
   File('docs/site/web/favicon.svg').writeAsStringSync(favicon);
@@ -57,9 +78,9 @@ void main() {
     'apps/skribble_storybook/web/icons/skribble-maskable.svg',
   ).writeAsStringSync(
     _logoSvg(
-      ink: '#34283F',
-      face: '#E5DDF4',
-      background: '#FFFAF0',
+      ink: ink,
+      face: marker,
+      background: paper,
       width: 6,
       bleed: true,
     ),
@@ -69,6 +90,7 @@ void main() {
 
   for (final spec in [
     (name: 'button', width: 160.0, height: 42.0, radius: 10.0),
+    (name: 'filled-button', width: 160.0, height: 42.0, radius: 10.0),
     (name: 'input', width: 320.0, height: 56.0, radius: 12.0),
     (name: 'card', width: 320.0, height: 160.0, radius: 16.0),
     (name: 'checkbox', width: 27.0, height: 27.0, radius: 6.0),
@@ -84,6 +106,7 @@ void main() {
     (name: 'search', width: 320.0, height: 48.0, radius: 24.0),
     (name: 'combo', width: 320.0, height: 60.0, radius: 0.0),
   ]) {
+    final pen = _pen(spec.name);
     for (final level in WiredRoughness.values) {
       final generator = Generator(
         DrawConfig.build(
@@ -94,7 +117,9 @@ void main() {
         SolidFiller(FillerConfig.defaultConfig),
       );
       final inset =
-          _strokeWidth / 2 + 1 + level.maxRandomnessOffset * level.roughness;
+          pen.width() * level.pen.reach +
+          1 +
+          level.maxRandomnessOffset * level.roughness;
       final drawing = spec.radius == 0
           ? generator.rectangle(
               inset,
@@ -130,6 +155,8 @@ void main() {
       shapes['${spec.name}/${level.name}'] = {
         'width': spec.width,
         'height': spec.height,
+        'pen': pen.name,
+        'strokeWidth': pen.width(),
         'path': path,
         'fillPath': _svgOps(drawing.sets.first.ops),
       };
@@ -144,10 +171,13 @@ void main() {
     (name: 'fab', size: 56.0, ratio: 1.0),
     (name: 'avatar', size: 64.0, ratio: 1.0),
   ]) {
+    final pen = _pen(spec.name);
     for (final level in WiredRoughness.values) {
       final roughness = level.roughness * math.min(1.0, spec.size / 48);
       final inset =
-          _strokeWidth / 2 + 1 + level.maxRandomnessOffset * roughness;
+          pen.width() * level.pen.reach +
+          1 +
+          level.maxRandomnessOffset * roughness;
       final generator = Generator(
         DrawConfig.build(
           roughness: roughness,
@@ -178,6 +208,8 @@ void main() {
       shapes['${spec.name}/${level.name}'] = {
         'width': spec.size,
         'height': spec.size,
+        'pen': pen.name,
+        'strokeWidth': pen.width(),
         'path': path,
         'fillPath': _svgOps(drawing.sets.first.ops),
       };

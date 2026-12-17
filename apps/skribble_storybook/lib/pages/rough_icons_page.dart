@@ -9,7 +9,7 @@ import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 /// Lazy-rendered gallery of every precomputed roughened Material icon.
 ///
 /// Renders only the visible rows of the grid via `GridView.builder`, so the
-/// full 8.6k-icon catalog stays scrollable on low-end devices. Cells are
+/// full icon catalog stays scrollable on low-end devices. Cells are
 /// tappable and open a hand-drawn preview dialog with the icon drawn at
 /// 24/48/96 px alongside its identifier.
 class RoughIconsPage extends HookWidget {
@@ -29,7 +29,10 @@ class RoughIconsPage extends HookWidget {
 
     final filteredEntries = useMemoized(
       () {
-        final query = searchQuery.value.trim().toLowerCase();
+        final query = searchQuery.value.trim().toLowerCase().replaceAll(
+          ' ',
+          '_',
+        );
         if (query.isEmpty) {
           return sortedEntries;
         }
@@ -43,6 +46,7 @@ class RoughIconsPage extends HookWidget {
     );
 
     final totalCount = sortedEntries.length;
+    final labelSize = MediaQuery.textScalerOf(context).scale(13);
 
     return WiredScaffold(
       appBar: WiredAppBar(
@@ -88,20 +92,22 @@ class RoughIconsPage extends HookWidget {
                   )
                 : GridView.builder(
                     padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 64,
-                          childAspectRatio: 0.72,
-                        ),
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 8 * labelSize,
+                      mainAxisExtent: 60 + 4.5 * labelSize,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 4,
+                    ),
                     itemCount: filteredEntries.length,
                     itemBuilder: (context, index) {
                       final entry = filteredEntries[index];
+                      final face = _iconFace(entry.key);
                       return InkWell(
                         onTap: () =>
                             _showPopup(context, entry.key, entry.value),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            const SizedBox(height: 10),
                             WiredIcon(
                               // Storybook gallery: renders every catalogued
                               // codepoint at runtime; const evaluation (and
@@ -118,15 +124,25 @@ class RoughIconsPage extends HookWidget {
                                 entry.value,
                                 fontFamily: 'MaterialIcons',
                               ),
-                              size: 24,
+                              size: 32,
+                              markerColor: theme.accentAt(face.wash),
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 8),
                             Text(
-                              entry.key,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(fontSize: 8),
+                              face.name,
+                              style: const TextStyle(fontSize: 13, height: 1.3),
                               textAlign: TextAlign.center,
                               maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              face.variant,
+                              style: TextStyle(
+                                fontSize: 12,
+                                height: 1.4,
+                                color: theme.disabledTextColor,
+                              ),
+                              maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ],
@@ -157,8 +173,8 @@ class RoughIconsPage extends HookWidget {
                 // same icon across rebuilds and app runs.
                 seed: codePoint,
                 borderStyle: RoughDrawingStyle(
-                  width: 2,
-                  color: theme.borderColor,
+                  width: theme.surfaceStrokeWidth,
+                  color: theme.surfaceBorderColor(),
                 ),
               ),
               child: Column(
@@ -197,6 +213,9 @@ class RoughIconsPage extends HookWidget {
                                 fontFamily: 'MaterialIcons',
                               ),
                               size: size,
+                              markerColor: theme.accentAt(
+                                _iconFace(identifier).wash,
+                              ),
                               semanticLabel: identifier,
                             ),
                             const SizedBox(height: 6),
@@ -217,6 +236,25 @@ class RoughIconsPage extends HookWidget {
       ),
     );
   }
+}
+
+// A style keeps its marker colour when search changes the order of the grid.
+({String name, String variant, int wash}) _iconFace(String identifier) {
+  final split = identifier.lastIndexOf('_');
+  final (variant, wash) = switch (identifier.substring(split + 1)) {
+    'outlined' => ('Outlined', 1),
+    'rounded' => ('Rounded', 2),
+    'sharp' => ('Sharp', 3),
+    _ => ('Regular', 0),
+  };
+  final name = wash == 0 || split < 0
+      ? identifier
+      : identifier.substring(0, split);
+  return (
+    name: name[0].toUpperCase() + name.substring(1).replaceAll('_', ' '),
+    variant: variant,
+    wash: wash,
+  );
 }
 
 /// Returns whether [query] matches the icon [identifier] or its raw

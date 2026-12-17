@@ -7,6 +7,20 @@ description: Generate little hand-drawn butterflies, hearts, smiles, and other u
 
 `WiredDoodle` generates smooth, slightly uneven curves for the corners of a page, an empty state, or a small thank-you. Choose a drawing and an integer seed. The same seed keeps the same shape across rebuilds.
 
+## Guide the next step
+
+Reserve a vertical margin beside the work. A single butterfly can follow the reader from the first step to the last. Keep the current step visible in the text too, so the drawing can stay decorative.
+
+```dart
+// Static example: api
+SizedBox(
+  height: 140,
+  child: WiredGuide.butterfly(position: done ? 1 : 0),
+)
+```
+
+`position` runs from 0 at the top to 1 at the bottom. In an evenly spaced list, use `index / (count - 1)` for two or more steps. For a single step use 0.5. The default butterfly is 40 logical pixels across and a flight takes 560ms. Pass `size` or `duration` to change either. The guide mirrors its turn in right-to-left layouts and lands immediately with reduced motion. See the storybook sketchbook for a working checkbox and input.
+
 ## Choose a flourish
 
 ```dart
@@ -67,7 +81,7 @@ WiredBoil(
 
 ## The logo: inked brackets
 
-`WiredLogo(size: 48)` renders the skribble logo: a smiling face in square brackets, inked with a fineliner over a marker-filled face with rosy cheeks. The ink is the theme's text colour and the face its marker colour, so the logo reads on day and night paper. The outlines have fixed geometry and ink the same way at every roughness, so the mark stays recognisable everywhere.
+`WiredLogo(size: 48)` renders the skribble logo: a smiling face in square brackets, inked with a fineliner over a marker-filled face with rosy cheeks. The face follows the marker colour. The sunny night logo puts its white smile on violet so its features stay visible. The outlines have fixed geometry and ink the same way at every roughness, so the mark stays recognisable everywhere.
 
 ```dart
 // Static example: api

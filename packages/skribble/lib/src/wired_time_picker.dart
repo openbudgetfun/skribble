@@ -173,10 +173,12 @@ class _TimeField extends HookWidget {
                     painter: WiredRectangleBase(
                       // A keyboard focus shows as a heavier pen.
                       strokeWidth: focused.value
-                          ? theme.strokeWidth * 2
-                          : theme.strokeWidth,
+                          ? theme.strokeWidth
+                          : theme.controlStrokeWidth,
                       fillColor: theme.fillColor,
-                      borderColor: theme.borderColor,
+                      borderColor: focused.value
+                          ? theme.borderColor
+                          : theme.controlBorderColor,
                     ),
                     fillerType: RoughFilter.noFiller,
                   ),

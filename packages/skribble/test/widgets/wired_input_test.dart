@@ -11,6 +11,11 @@ void main() {
     return (canvas.painter as WiredRoundedRectangleBase).borderColor;
   }
 
+  double width(WidgetTester tester) {
+    final canvas = tester.widget<WiredCanvas>(find.byType(WiredCanvas));
+    return (canvas.painter as WiredRoundedRectangleBase).strokeWidth;
+  }
+
   for (final field in const [WiredInput(), WiredSearchBar(), WiredTextArea()]) {
     testWidgets('${field.runtimeType} uses full ink only while focused', (
       tester,
@@ -18,9 +23,11 @@ void main() {
       final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
       await pumpWired(tester, field, theme: theme);
       expect(outline(tester), theme.controlBorderColor);
+      expect(width(tester), theme.controlStrokeWidth);
       await tester.tap(find.byWidget(field));
       await tester.pumpAndSettle();
       expect(outline(tester), theme.borderColor);
+      expect(width(tester), theme.strokeWidth);
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
       expect(outline(tester), theme.controlBorderColor);

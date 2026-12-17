@@ -75,7 +75,7 @@ Key types:
 - `kWiredButtonHeight` — the least height of a button (42.0); buttons grow with their label
 - `kWiredChipHeight` — the least height of a chip (36.0)
 - `kWiredInkPadding` — the least space between the ink and the content inside it: 8 above and below, 12 at the sides
-- `kWiredStrokeWidth` — the default pen width, 1.6 logical pixels: what `WiredThemeData.strokeWidth` and the painter bases start from
+- `kWiredStrokeWidth` — the default pen width, 2 logical pixels: what `WiredThemeData.strokeWidth` and the painter bases start from
 - `kWiredButtonPadding` — the space inside buttons and chips: 8 above and below, 16 at the sides
 
 ### 4. Theme and app shell
@@ -299,9 +299,9 @@ The main library depends on:
 | Package                                                                           | What it adds                                                                                 |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [`skribble`](https://pub.dev/packages/skribble)                                   | The Wired widgets, `SkribbleApp`, the theme, and the Flutter painting layer. Start here.     |
-| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | Skribble Noto Sketch, the default hand-drawn lettering                                       |
-| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Skribble Noto Soft, the calmest Noto level                                                   |
-| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | Skribble Noto Lively, the most playful Noto level                                            |
+| [`skribble_font_noto`](https://pub.dev/packages/skribble_font_noto)               | Plain skribble Noto, the default hand-drawn lettering                                        |
+| [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) | skribble Noto Sketch, with a bounce and alternating letters                                  |
+| [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) | skribble Noto Lively, the most playful Noto level                                            |
 | [`skribble_font_recursive`](https://pub.dev/packages/skribble_font_recursive)     | Roughened Recursive Casual, Linear, and Mono, which follow the roughness level               |
 | [`skribble_icons`](https://pub.dev/packages/skribble_icons)                       | Every icon set behind one import, with a unified lookup                                      |
 | [`skribble_icons_material`](https://pub.dev/packages/skribble_icons_material)     | Flutter's Material icons as hand-drawable geometry                                           |
@@ -429,16 +429,18 @@ See [Rough engine](/core/rough-engine#scalable-svg-centrelines).
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 ```
 
-| Export                                 | Purpose                                                                       |
-| -------------------------------------- | ----------------------------------------------------------------------------- |
-| `WiredBox`, `WiredCard`, `WiredCircle` | Content wrapped in a rough rectangle or ellipse, optionally filled            |
-| `WiredButton`, `WiredButtonVariant`    | A rough `<a>` or `<button>`; `primary` or `secondary`                         |
-| `WiredHighlight`, `WiredHighlightKind` | Inline underline, circle, marker, strikethrough, or box around text           |
-| `WiredDivider`                         | A rough horizontal rule                                                       |
-| `WiredSketch`, `SketchPoint`           | Standalone doodles at an explicit size, with optional arrowheads              |
-| `SketchLayer`                          | One shape in a `WiredSketch.layers` scene, with its own ink, fill, and wobble |
-| `skribbleCss`                          | The base stylesheet: positioning, custom properties, motion, focus            |
-| `RoughFillStyle`                       | Re-exported from `skribble_rough`                                             |
+| Export                                 | Purpose                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------- |
+| `WiredBox`, `WiredCard`, `WiredCircle` | Content wrapped in a rough rectangle or ellipse, optionally filled              |
+| `WiredButton`, `WiredButtonVariant`    | A rough `<a>` or `<button>`; `primary` or `secondary`                           |
+| `WiredHighlight`, `WiredHighlightKind` | Inline underline, circle, marker, strikethrough, or box around text             |
+| `WiredDivider`                         | A rough horizontal rule                                                         |
+| `WiredGuide`                           | A brief wing beat beside the next action or a scroll-linked trail between steps |
+| `WiredSketch`, `SketchPoint`           | Standalone doodles at an explicit size, with optional arrowheads                |
+| `SketchLayer`                          | One shape in a `WiredSketch.layers` scene, with its own ink, fill, and wobble   |
+| `skribbleGuideScript`                  | Optional browser helper that moves a butterfly between HTML targets             |
+| `skribbleCss`                          | The base stylesheet: positioning, custom properties, motion, focus              |
+| `RoughFillStyle`                       | Re-exported from `skribble_rough`                                               |
 
 Components render on the server with zero client JavaScript. See [Using skribble on Jaspr](/guides/jaspr).
 
@@ -471,7 +473,7 @@ Full dartdoc API reference is available at:
 
 ## Hand-drawn quality additions
 
-- `WiredThemeData.inkExtent`: pen-and-wobble space for dividers; default `strokeWidth` is `kWiredStrokeWidth` (1.6) and `roughness` is 1.1.
+- `WiredThemeData.inkExtent`: pen-and-wobble space for dividers; default `strokeWidth` is `kWiredStrokeWidth` (2) and `roughness` is 1.1.
 - `WiredSvgPrimitive.path(clipPaths: ...)`: SVG clipping paths in primitive coordinates; source colors support optional alpha.
 - `skribble_font_roughen` exports `VisualDiff` and `DiffResult` for HTML specimens and outline-change statistics; these are not pixel comparisons.
 
@@ -482,6 +484,9 @@ SVG path primitives also accept `strokeDashArray`, `strokeDashOffset`, `strokeCa
 `WiredRoughness.gentle`, `.playful`, and `.expressive` are public exports. Pass a level through `WiredThemeData(roughnessLevel: ...)` or `copyWith(roughnessLevel: ...)` to coordinate the font, pen, and drawing defaults; `WiredThemeData(pen: ...)` overrides only the pen. `WiredThemeData.fontPackage` resolves bundled families for standalone text styles. Explicit font and geometry overrides remain supported. `DrawConfig.lineWobble` selects the local wandering strength, with zero restoring gently bowed edges.
 
 ## Ink motion
+
+- [`WiredGuide.butterfly`](../widgets/flourishes#guide-the-next-step) tracks a vertical position from 0 to 1, including mid-flight changes.
+- `WiredThemeData.surfaceStrokeWidth` and `controlStrokeWidth` scale with `strokeWidth` for Notebook surfaces and controls.
 
 - `WiredDraw`: opt-in, one-time drawing entrance.
 - `WiredDrawTransition`: inherited pen progress from any `Animation<double>`.
@@ -516,7 +521,7 @@ These constructors preserve the original constructors and avoid requiring Materi
 
 `WiredLogo` draws the skribble logo, the inked brackets: a smiling face in square brackets over a marker-filled face with rosy cheeks (`faceColor`, `cheekColor`). `WiredDoodle` adds seeded butterflies, hearts, smiles, flowers, sparkles, scribbles, and leaves through `WiredDoodleKind`. `WiredPalette` holds the design kit's colours, including the vivid washes (`sunshine`, `tomato`, `tangerine`, `sky`, `aqua`, `mint`, `lime`, `bubblegum`, `grape`, `cobalt`). `WiredColorway` (`sunny`, `berry`, `ocean`, `citrus`, `quiet`) and `WiredThemeData.colorway(...)` build a light or dark theme from one of them; `WiredThemeData.cuddly()` is the sunny colourway. Themes carry `accentColor` and `accents`, with `accentAt(index)`, `onColor(wash)`, `onMarkerColor`, `onAccentColor`, and `inkOn(wash)` keeping labels at 4.5:1 contrast. See [Vivid and alive](/guides/vivid-design). See [Flourishes and logo](/widgets/flourishes).
 
-`WiredFont` selects bundled Casual, Sans Linear, or Mono typography, with dedicated upright and italic weights 300–900. `WiredFont.variableFamilyFor` resolves a shared variable font for each roughness level; use `FontVariation` values for continuous weight, casualness, monospace, and slant, plus cursive letterform selection. `WiredThemeData.font` defaults to `WiredFont.notoSketch`; the Recursive values follow the inherited roughness, and `fontFamily` remains the explicit string override. `WiredFont.noto`, `notoSketch`, and `notoLively` select the fixed-level Skribble Noto families. `skribbleFontFamily` is `'SkribbleNotoSketch'`, registered by `skribble_font_noto_sketch`. `WiredFont.package` and `WiredFont.packageFor(family)` name the package whose pubspec registers a family (null for the Recursive families, which the app declares from `skribble_font_recursive` under their plain names), `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` name the package that ships the font files, `WiredFont.recursiveFonts` and `WiredFont.notoFonts` group the values, and `WiredThemeData.fontPackage` resolves through `packageFor`. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` (with `RecursiveFace`, `RecursiveFont`, and `RecursiveLevel`) for the pubspec entries its `pubspec_fonts` command prints. `WiredBrandIcon` exposes curated Simple Icons vector artwork through `.data` for `WiredSvgIcon`.
+`WiredFont` selects bundled Casual, Sans Linear, or Mono typography, with dedicated upright and italic weights 300–900. `WiredFont.variableFamilyFor` resolves a shared variable font for each roughness level; use `FontVariation` values for continuous weight, casualness, monospace, and slant, plus cursive letterform selection. `WiredThemeData.font` defaults to `WiredFont.noto`; the Recursive values follow the inherited roughness, and `fontFamily` remains the explicit string override. `WiredFont.noto`, `noto`, and `notoLively` select the fixed-level skribble Noto families. `skribbleFontFamily` is `'SkribbleNoto'`, registered by `skribble_font_noto`. `WiredFont.package` and `WiredFont.packageFor(family)` name the package whose pubspec registers a family (null for the Recursive families, which the app declares from `skribble_font_recursive` under their plain names), `WiredFont.assetPackage` and `WiredFont.assetPackageFor(family)` name the package that ships the font files, `WiredFont.recursiveFonts` and `WiredFont.notoFonts` group the values, and `WiredThemeData.fontPackage` resolves through `packageFor`. `skribble_font_recursive` exports `skribbleRecursiveFaces`, `selectRecursiveFaces`, and `recursivePubspecFonts` (with `RecursiveFace`, `RecursiveFont`, and `RecursiveLevel`) for the pubspec entries its `pubspec_fonts` command prints. `WiredBrandIcon` exposes curated Simple Icons vector artwork through `.data` for `WiredSvgIcon`.
 
 ### Map location indicators
 

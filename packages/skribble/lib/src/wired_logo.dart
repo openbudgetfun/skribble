@@ -17,7 +17,7 @@ import 'wired_theme.dart';
 /// The outlines are the same paths as the brand SVGs in `assets/brand`, and
 /// they ink the same way in every theme so the mark stays recognisable. The
 /// colours follow the theme: the ink is its text colour and the face its
-/// marker colour, so the logo reads on day and night paper alike.
+/// marker colour. The sunny night mark uses violet under the white smile.
 ///
 /// Wrap it in a `WiredDrawTransition` to watch the pen draw it.
 class WiredLogo extends WiredBaseWidget {
@@ -38,7 +38,7 @@ class WiredLogo extends WiredBaseWidget {
   final Color? color;
 
   /// The marker fill behind the face, defaulting to the theme's marker
-  /// colour. A transparent colour leaves the face unfilled.
+  /// colour, or violet for sunny nights. A transparent colour leaves the face unfilled.
   final Color? faceColor;
 
   /// The blush on the cheeks. A transparent colour leaves them out, which
@@ -52,7 +52,14 @@ class WiredLogo extends WiredBaseWidget {
   Widget buildWiredElement() => Builder(
     builder: (context) {
       final theme = WiredTheme.of(context);
-      final face = faceColor ?? theme.markerColor;
+      // White ink disappears on yellow. Match the night brand asset while
+      // leaving other colourways and explicit face colours in control.
+      final night =
+          theme.markerColor == WiredPalette.sunshine &&
+          theme.fillColor == WiredPalette.night &&
+          theme.textColor == WiredPalette.paper;
+      final face =
+          faceColor ?? (night ? WiredPalette.nightFace : theme.markerColor);
       Widget layer(_LogoLayer layer, Color color) => WiredCanvas(
         painter: _LogoPainter(layer, color),
         fillerType: RoughFilter.noFiller,

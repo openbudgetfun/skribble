@@ -89,7 +89,7 @@ void main() {
           final field = $.tester.widget<EditableText>($(EditableText));
           if (theme.roughnessLevel != level ||
               field.style.fontFamily !=
-                  'packages/skribble_font_noto_sketch/SkribbleNotoSketch') {
+                  'packages/skribble_font_noto/SkribbleNoto') {
             throw StateError(
               'The app level did not cascade to the notebook and input.',
             );

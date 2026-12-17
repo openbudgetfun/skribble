@@ -66,12 +66,12 @@ class WiredExpansionPanelList extends HookWidget {
                 height: theme.inkExtent,
                 child: WiredCanvas(
                   painter: WiredLineBase(
-                    strokeWidth: theme.strokeWidth,
+                    strokeWidth: theme.surfaceStrokeWidth,
                     x1: 0,
                     y1: 0,
                     x2: double.infinity,
                     y2: 0,
-                    borderColor: theme.borderColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
                   fillerType: RoughFilter.noFiller,
                 ),
@@ -118,8 +118,8 @@ class WiredExpansionPanelList extends HookWidget {
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.rectangle,
         borderStyle: RoughDrawingStyle(
-          width: theme.strokeWidth,
-          color: theme.borderColor,
+          width: theme.surfaceStrokeWidth,
+          color: theme.surfaceBorderColor(),
         ),
       ),
       child: Column(

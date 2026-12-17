@@ -19,8 +19,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    const path =
-        'skribble_font_noto_sketch/assets/fonts/SkribbleNotoSketch-Regular.ttf';
+    const path = 'skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf';
     final sibling = File('../$path');
     final file = sibling.existsSync() ? sibling : File('packages/$path');
     final loader = FontLoader(_font)

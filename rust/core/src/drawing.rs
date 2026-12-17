@@ -230,7 +230,7 @@ mod tests {
 		assert!(light.contains(r#"viewBox="0 0 100 50""#));
 		assert!(light.contains(r##"fill="#fadb2c""##));
 		assert!(light.contains(r##"stroke="#2a1a40""##));
-		assert!(dark.contains(r##"stroke="#fffafe""##));
+		assert!(dark.contains(r##"stroke="#ffffff""##));
 		assert!(!light.contains("preserveAspectRatio"));
 	}
 

@@ -23,10 +23,10 @@ The library ships more than 100 production-ready widgets, each prefixed with `Wi
 <!-- {=docsQuickInstallSection} -->
 
 ```bash
-flutter pub add skribble skribble_font_noto_sketch
+flutter pub add skribble
 ```
 
-`skribble` draws the widgets; `skribble_font_noto_sketch` adds the default hand-drawn lettering. Without the font package, borders still look sketchy but text falls back to the system font. Then import the library:
+The package includes plain skribble Noto, so widgets and text share the Notebook style from the first frame. Import the library in your Dart files.
 
 ```dart
 // Static example: setup
@@ -34,6 +34,18 @@ import 'package:skribble/skribble.dart';
 ```
 
 <!-- {/docsQuickInstallSection} -->
+
+<!-- {=docsNotebookStart|replace:"https://openbudgetfun.github.io/skribble/guides/":"/guides/"} -->
+
+## Design your first screen
+
+Notebook is built in. Start with `SkribbleApp`, keep plain skribble Noto for reading and choose one action that moves the task forward. In a note editor, **Save note** gets a `WiredFilledButton`. Put **Cancel** in a `WiredTextButton` and give **Preview** a `WiredOutlinedButton` if it needs a visible boundary.
+
+Let each widget choose its pen. A 1 px card groups the fields, a 1.5 px outline invites input and a 2 px stroke shows focus. To change the palette, pass the same `WiredColorway` to the light and dark themes. An explicit `borderColor` requests uniform borders. Set `softenBorders: true` alongside it to keep the three widths.
+
+See [Notebook patterns for forms, lists and multi-step tasks](/guides/vivid-design#choose-a-pattern) for examples you can use in your app.
+
+<!-- {/docsNotebookStart} -->
 
 ## Start here
 

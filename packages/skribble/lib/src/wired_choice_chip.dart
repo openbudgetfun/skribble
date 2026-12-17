@@ -75,7 +75,9 @@ class WiredChoiceChip extends HookWidget {
                     Positioned.fill(
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: selected
+                              ? theme.strokeWidth
+                              : theme.controlStrokeWidth,
                           borderRadius: BorderRadius.circular(16),
                           fillColor: selected
                               ? theme.markerColor

@@ -55,6 +55,8 @@ class ExamplePage extends StatelessWidget {
 
 ## Step 1: WiredButton
 
+Use `WiredButton` for a general action. For a page with several choices, give the most important one a `WiredFilledButton` and use a text or outlined button for the rest. The [Notebook patterns](/guides/vivid-design#choose-a-pattern) show how to choose controls for each screen.
+
 <!-- {=docsFirstWidgetButton} -->
 
 ```dart

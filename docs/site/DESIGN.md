@@ -2,18 +2,18 @@
 name: skribble documentation
 description: Clean paper, deep indigo ink, vivid washes, and working hand-drawn Flutter components.
 colors:
-  paper: "#fffafe"
+  paper: "#ffffff"
   ink: "#2a1a40"
-  quiet-ink: "#796c7a"
+  quiet-ink: "#6c5984"
   link-ink: "#714265"
-  coral: "#e87960"
-  selected-paper: "#f6dfd5"
+  coral: "#fb6a50"
+  selected-paper: "#fadb2c"
   code-paper: "#eee9f0"
   inline-code-paper: "#eee7f0"
-  quote-paper: "#eef1df"
-  rule: "#d9cdc1"
-  stage-paper: "#fdf3e4"
-  table-head-paper: "#f3ebe4"
+  quote-paper: "#e7fdf0"
+  rule: "#dbd5e6"
+  stage-paper: "#f1faff"
+  table-head-paper: "#e8f7ff"
   syntax-keyword: "#784175"
   syntax-string: "#35634b"
   syntax-number: "#9c482b"
@@ -21,29 +21,29 @@ colors:
   syntax-type: "#315c83"
 typography:
   headline:
-    fontFamily: SkribbleNotoSketch
+    fontFamily: SkribbleNoto
     fontSize: "42px"
     fontWeight: 700
     lineHeight: 1.25
   section:
-    fontFamily: SkribbleNotoSketch
+    fontFamily: SkribbleNoto
     fontSize: "29px"
     fontWeight: 700
     lineHeight: 1.25
   subsection:
-    fontFamily: SkribbleNotoSketch
+    fontFamily: SkribbleNoto
     fontSize: "23px"
     fontWeight: 700
     lineHeight: 1.25
   body:
-    fontFamily: SkribbleNotoSketch
+    fontFamily: SkribbleNoto
     fontSize: "16px"
     lineHeight: 1.65
   navigation:
-    fontFamily: SkribbleNotoSketch
+    fontFamily: SkribbleNoto
     fontSize: "13px"
   label:
-    fontFamily: SkribbleNotoSketch
+    fontFamily: SkribbleNoto
     fontSize: "12px"
   code:
     fontFamily: SkribbleMonoPlayful
@@ -100,14 +100,14 @@ components:
 
 **Creative North Star: "A little ink. A lot of possibility."**
 
-The documentation is a working expression of the Wired identity: clean paper, hand-lettered indigo text, rough outlines, vivid washes, and coloured hatching. Playful is the default. The Pen picker offers Gentle, Playful, and Expressive, changing the rough geometry and code lettering throughout the site; prose stays in Noto Sketch.
+The documentation is a working expression of the Wired identity: clean paper, hand-lettered indigo text, rough outlines, vivid washes, and coloured hatching. Playful is the default. The Pen picker offers Gentle, Playful, and Expressive, changing the rough geometry and code lettering throughout the site; prose stays in Noto.
 
 Reading space stays calm around the interactive ink. Examples use real Wired controls, and decorative movement leaves text and layout available. The binding product constraints are readable, selectable documentation on phones and desktops, keyboard navigation, accessible controls, and reduced-motion support; see [PRODUCT.md](PRODUCT.md).
 
 **Key Characteristics:**
 
 - Clean paper and deep indigo ink.
-- Playful lettering and seed-stable rough geometry.
+- Plain skribble Noto and seed-stable rough geometry.
 - Colour and hatching on working examples.
 - Open reading space with compact navigation.
 - Ink motion that preserves content and state.
@@ -116,16 +116,16 @@ This file records the implemented documentation system. Values in frontmatter de
 
 ## Colors
 
-Warm neutral surfaces carry plum text, with coral marking the working filled action and softer colour fields separating reading contexts.
+Use white paper for reading and indigo ink for text. Use tomato on the main action, sky for active controls and sunshine on the selected navigation item.
 
 ### Primary
 
-- **Plum ink** (`ink`) carries body text, navigation, and the standard rough outline.
+- **Indigo ink** (`ink`) carries body text, navigation, and the standard rough outline.
 - **Link ink** (`link-ink`) accompanies underlining in article links.
 
 ### Secondary
 
-- **Coral marker** (`coral`) fills the live action while retaining plum foreground text.
+- **Coral marker** (`coral`) fills the live action while retaining indigo foreground text.
 
 ### Neutral
 
@@ -140,13 +140,13 @@ Warm neutral surfaces carry plum text, with coral marking the working filled act
 
 The golden note and moss motion card are local example themes, not mandatory colours for every card. Their scoped overrides demonstrate the library's theme model.
 
-Syntax colours distinguish keywords and literals in purple, strings in green, numbers in rust, comments in muted plum, and types and titles in blue. Unclassified source retains the surrounding ink colour.
+Syntax colours distinguish keywords and literals in purple, strings in green, numbers in rust, comments in muted purple, and types and titles in blue. Unclassified source retains the surrounding ink colour.
 
 **The Opaque Label Rule.** Filled actions keep an opaque backing under their text throughout decorative redraw.
 
 ## Typography
 
-SkribbleNotoSketch is the bundled default: Google Noto redrawn with a round marker pen, the same lettering at every preset. Headings, body, and navigation use it; Noto Sketch has one Regular face, so bold headings are synthesised. Code uses the Recursive Mono family for the selected preset (SkribbleMonoPlayful by default) so columns stay aligned. Emphasis comes from weight, scale, and spacing.
+SkribbleNoto is the bundled default. Use the plain face for navigation, paragraphs, data and labels. Reserve Sketch for short annotations and Recursive Mono for code.
 
 The frontmatter records the recurring article hierarchy. Lower heading levels continue at 20 and 18 logical pixels. Heading line height is compact; paragraph line height is more open. Selection separators are supplied by the selection delegate, not extra blank lines in rendered text.
 
@@ -168,7 +168,7 @@ The documentation uses flat paper fields, coloured hatching, and rough outlines.
 
 ## Shapes
 
-Wired geometry supplies softly bowed, uneven rectangular edges. The default stroke is 2.4 logical pixels. Playful uses roughness 1.5, maximum randomness offset 1.6, and line wobble 0.65. Gentle uses 1.25, 1.2, and 0 respectively; Expressive uses 1.8, 2, and 1. Reuse the library painter so lettering and edges respond together to the toolbar.
+Notebook uses a 1px surface pen, a 1.5px control pen and a 2px emphasis pen. Roughness is independent. The roughness, maximum offset and wobble values are 0.9, 1 and 0 for Gentle, 1.1, 1.2 and 0.35 for Playful, and 1.8, 2 and 1 for Expressive. Changing roughness leaves plain Noto unchanged.
 
 Solid fills retain slight seeded marker overlap. The user approved this restraint: preserve the pixel-sized irregularity without restoring the long-edge spline bulge. Selected, hovered, and focused documentation actions, code panels, and quotations share a rough rounded rectangle with an 8-pixel radius. That radius is not a global card or button radius.
 
@@ -176,7 +176,7 @@ Solid fills retain slight seeded marker overlap. The user approved this restrain
 
 ### Buttons
 
-Filled, outlined, and text actions are real Wired controls. The live filled action uses coral with plum text; outlined actions use the theme's rough border; text actions keep their lighter footprint. Inherit the library's control sizing and interaction states rather than inventing a second documentation button system.
+Use real Wired controls. A filled action has a tomato wash, an indigo label and a 2px outline. A secondary action uses the 1.5px control pen. A text action has an underline. Keyboard focus adds a solid ring without changing layout.
 
 Pressure is the theme's default interaction. The live save action explicitly uses redraw. Keyboard focus remains visible. Disabled states and activation semantics belong to the Wired implementation.
 
@@ -186,13 +186,13 @@ WiredCard uses a rough rectangle with optional hachure fill. The interactive not
 
 ### Inputs / Fields
 
-Search uses one rough rectangle and the search padding token. Its quiet-ink hint has an explicit colour override. Focus adds 0.6 logical pixels to the existing stroke; it does not add a second rounded border. Provide a semantic label independently of the placeholder.
+Search uses one rough rectangle and the search padding token. Its quiet-ink hint has an explicit colour override. Focus increases the line from 1.5 to 2 logical pixels; it does not add a second rounded border. Provide a semantic label independently of the placeholder.
 
 ### Navigation
 
 Navigation groups and secondary labels use quiet ink; page links use the navigation text role. Selected items receive selected-paper and selected semantics. Brand and table-of-contents links have keyboard activation, link semantics with their visible label, and a rough two-pixel focus outline. Narrow layouts expose Explore and Close menu actions.
 
-Page links, copy actions, and toolbar choices use DocsAction without a permanent underline. Standard actions have a minimum height of 44 pixels and 9-pixel vertical, 12-pixel horizontal padding. Dense actions — sidebar page links, the Pen picker, code-panel copy actions, and example choices — use 36 pixels with 6-pixel vertical, 10-pixel horizontal padding, so more of the catalog fits without dropping below a comfortable pointer target. Hover adds code-paper; selection takes precedence with selected-paper. Keyboard focus adds a 1.5-pixel plum rough outline. Keep article-link underlining distinct from these quiet controls.
+Page links, copy actions, and toolbar choices use DocsAction without a permanent underline. Standard actions have a minimum height of 44 pixels and 9-pixel vertical, 12-pixel horizontal padding. Dense actions — sidebar page links, the Pen picker, code-panel copy actions, and example choices — use 36 pixels with 6-pixel vertical, 10-pixel horizontal padding, so more of the catalog fits without dropping below a comfortable pointer target. Hover adds code-paper; selection takes precedence with selected-paper. Keyboard focus adds a 2 px hand-drawn outline in the current ink colour. Keep article-link underlining distinct from these quiet controls.
 
 The table of contents lists section headings in semibold and subsections in regular weight, indented behind a rule-coloured guide. The section being read takes selected-paper, ink text, and selected semantics; it follows scrolling and settles on the last heading at the end of a page.
 

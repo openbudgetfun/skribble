@@ -62,7 +62,9 @@ class WiredSearchBar extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: focus.hasFocus
+                    ? theme.strokeWidth
+                    : theme.controlStrokeWidth,
                 borderRadius: BorderRadius.circular(24),
                 borderColor: focus.hasFocus
                     ? theme.borderColor

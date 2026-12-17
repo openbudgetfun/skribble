@@ -66,7 +66,7 @@ class WiredFilledButton extends WiredButtonBase {
         borderRadius: borderRadius,
         borderStyle: RoughDrawingStyle(
           width: theme.strokeWidth,
-          color: enabled ? theme.controlBorderColor : theme.disabledBorderColor,
+          color: enabled ? theme.borderColor : theme.disabledBorderColor,
         ),
         fillStyle: RoughDrawingStyle(color: fill),
         filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),

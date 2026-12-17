@@ -70,6 +70,8 @@ final fromCupertino = WiredThemeInterop.fromCupertinoTheme(CupertinoTheme.of(con
 
 `fromThemeData` maps `colorScheme.primary` to `borderColor`, `onSurface` to `textColor`, `surface` to `fillColor`, `error` to `errorColor`, `primaryContainer` to `markerColor`, `ThemeData.disabledColor` to `disabledTextColor`, the first non-zero border width in the card/dialog/sheet/input/divider shape language to `strokeWidth`, and `textTheme.bodyMedium` to `fontFamily`. Roughness and motion are not expressible in `ThemeData`, so they keep the Skribble defaults and can be overridden with `copyWith`.
 
+Notebook uses a 1 px divider, a 1.5 px enabled field outline and a 2 px focused outline in the Material bridge. When these three widths follow the Notebook proportions, converting the theme back preserves the full pen width. A custom uniform border keeps its chosen width.
+
 Back out to Cupertino:
 
 ```dart

@@ -5,9 +5,11 @@ description: Hand-drawn form controls, text fields, toggles, and sliders in the 
 
 # Inputs
 
+The autocomplete field uses the control pen until it gains focus. The suggestions panel uses the surface pen so its frame stays quieter than the field.
+
 `WiredInput`, `WiredTextArea` and `WiredSearchBar` use `theme.controlBorderColor` at rest and `theme.borderColor` on focus. An enabled `WiredInput` with an error keeps `theme.errorColor` even on focus.
 
-Input borders inherit the theme's roughness (1.1 by default) and its 1.6-pixel pen. Long outlines use two gently wandering strokes. Small circular switch and slider thumbs reduce their jitter with their size, preserving a visible paper centre under the stronger theme.
+Input borders inherit the theme's roughness (1.1 by default) and its pen. Fields use 1.5px at rest and 2px on focus. A checked box also gets full ink. Long outlines use two gently wandering strokes. Small circular switch and slider thumbs reduce their jitter with their size, preserving a visible paper centre under the stronger theme.
 
 skribble replaces standard form controls with sketchy, hand-drawn equivalents. All input widgets read their palette from `WiredTheme.of(context)` and extend `HookWidget`.
 
