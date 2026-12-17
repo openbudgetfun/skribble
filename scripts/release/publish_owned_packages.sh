@@ -211,6 +211,29 @@ package_registry() {
 	' <<<"$record"
 }
 
+publish_command=(monochange publish packages)
+if [[ "${GITHUB_ACTIONS:-}" == true && "$TAG" == rust/v* ]]; then
+	# Monochange 0.26.0 assigns Cargo uploads to the primary tag when a
+	# release includes trusted pub.dev packages, even with --package. Our
+	# workflow authenticates to crates.io only on the Rust tag. Verify that
+	# tag and every owned crate before handling routing here instead.
+	if [[ "${GITHUB_REF_TYPE:-}" != tag || "${GITHUB_REF:-}" != "refs/tags/$TAG" ||
+		"${GITHUB_REF_NAME:-}" != "$TAG" || -z "${GITHUB_SHA:-}" ]] ||
+		! jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" --argjson members "$members_json" '
+			.resolved_commit == $sha and .record_commit == $sha and
+			([.record.release_targets[] | select(.tag_name == $tag) | .id] == ["rust"]) and
+			(.record.package_publications as $pubs | all($members[]; . as $pkg |
+				[$pubs[] | select(.package == $pkg) | [.ecosystem, .registry, "rust/v" + .version]]
+				== [["cargo", "crates_io", $tag]]))
+		' <<<"$record" >/dev/null; then
+		echo "Error: Rust tag $TAG does not match the Actions run or its crate publications." >&2
+		exit 1
+	fi
+	# Leave the OIDC identity and token intact. Only the single-crate
+	# command omits the ref used by Monochange's release-wide planner.
+	publish_command=(env -u GITHUB_REF monochange publish packages)
+fi
+
 cargo_retry_delay="${CARGO_RETRY_DELAY_SECONDS:-60}"
 failed=""
 uploaded=""
@@ -227,7 +250,7 @@ while IFS= read -r package; do
 
 	pkg_registry="$(package_registry "$package")"
 
-	if monochange publish packages --package "$package" --stream-output --format json "$@"; then
+	if "${publish_command[@]}" --package "$package" --stream-output --format json "$@"; then
 		if [[ "$DRY_RUN" -eq 0 ]]; then
 			uploaded="$uploaded $package "
 		fi
@@ -237,7 +260,7 @@ while IFS= read -r package; do
 		# wait window. Wait once and retry that crate before recording a failure.
 		echo "::warning::$package failed to publish to crates.io; waiting ${cargo_retry_delay}s and retrying once" >&2
 		sleep "$cargo_retry_delay"
-		if monochange publish packages --package "$package" --stream-output --format json "$@"; then
+		if "${publish_command[@]}" --package "$package" --stream-output --format json "$@"; then
 			uploaded="$uploaded $package "
 		else
 			echo "::warning::$package failed to publish on retry; continuing with the remaining packages" >&2
