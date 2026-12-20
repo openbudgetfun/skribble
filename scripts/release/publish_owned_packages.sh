@@ -228,7 +228,7 @@ if [[ "${GITHUB_ACTIONS:-}" == true && ( "$TAG" == rust/v* || "$TAG" == leptoski
 				[$pubs[] | select(.package == $pkg) | [.ecosystem, .registry, $namespace + "/v" + .version]]
 				== [["cargo", "crates_io", $tag]]))
 		' <<<"$record" >/dev/null; then
-		echo "Error: ${namespace^} tag $TAG does not match the Actions run or its crate publications." >&2
+		echo "Error: Cargo tag $TAG does not match the Actions run or its crate publications." >&2
 		exit 1
 	fi
 	# Leave the OIDC identity and token intact. Only the single-crate
