@@ -127,7 +127,7 @@ publish = { enabled = false }
 release_title = "skribble.dev v{{ version }} ({{ date }})"
 changelog_version_title = "[{{ version }}]({{ tag_url }}) ({{ date }})"
 
-# The Rust crates in rust/. They share the workspace version, so they release
+# The core Rust crates share the workspace version, so they release
 # together in the `rust` group under `rust/v<version>` tags. The engine's id,
 # rust:skribble_rough, keeps it apart from the Dart engine of the same name.
 [package."rust:skribble_rough"]
@@ -137,6 +137,13 @@ type = "cargo"
 [package.skribble_core]
 path = "rust/core"
 type = "cargo"
+
+[package.leptoskit_skribble]
+path = "rust/leptoskit"
+type = "cargo"
+tag = true
+release = true
+version_format = "namespaced"
 
 # The npm packages in js/. Their internal dependencies are plain semver ranges
 # ("^0.1.0") that monochange rewrites on each release; see

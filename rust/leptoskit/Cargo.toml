@@ -1,0 +1,24 @@
+[package]
+name = "leptoskit_skribble"
+version = "0.5.1"
+authors.workspace = true
+categories = ["gui", "graphics", "visualization"]
+edition.workspace = true
+homepage.workspace = true
+keywords = ["leptoskit", "skribble", "hand-drawn", "sketch", "design-system"]
+license.workspace = true
+readme = "README.md"
+repository = "https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit"
+rust-version = "1.95.0"
+description = "Hand-drawn components, charts, and maps for leptoskit, drawn by skribble's framework-free Rust core and rendered as native vectors on every platform."
+
+[dependencies]
+leptoskit = { workspace = true }
+skribble_core = { workspace = true }
+
+[dev-dependencies]
+leptoskit_testing = { workspace = true }
+leptoskit_web = { workspace = true }
+
+[lints]
+workspace = true

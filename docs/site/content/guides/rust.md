@@ -11,7 +11,7 @@ The ink comes from [`skribble_rough`](https://github.com/openbudgetfun/skribble/
 
 ## Using it in a leptoskit app
 
-[leptoskit](https://github.com/leptoskit/leptoskit) apps get skribble's components, charts, and maps from leptoskit's own [`leptoskit_skribble`](https://github.com/leptoskit/leptoskit/tree/main/crates/leptoskit_skribble) crate. It is built on `skribble_core` and draws its ink with leptoskit's `Vector` element, so it looks the same on the web, macOS, iOS, Android, Windows, and Linux. leptoskit moves quickly, so the integration lives in leptoskit and follows its releases; skribble only supplies the primitives. See that crate's documentation for the components.
+[leptoskit](https://github.com/leptoskit/leptoskit) apps get skribble's components, charts, and maps from skribble's [`leptoskit_skribble`](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit) crate. It is built on `skribble_core` and draws its ink with leptoskit's `Vector` element, so it looks the same on the web, macOS, iOS, Android, Windows, and Linux. The integration lives in this repository and follows leptoskit releases. See that crate's documentation for the components.
 
 ## 1. Install
 

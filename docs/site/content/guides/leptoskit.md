@@ -1,24 +1,24 @@
 ---
 title: Using skribble with leptoskit (Rust)
-description: leptoskit apps get skribble's hand-drawn components, charts, and maps from leptoskit's own leptoskit_skribble crate, built on skribble_core.
+description: leptoskit apps get skribble's hand-drawn components, charts, and maps from skribble's leptoskit_skribble crate, built on skribble_core.
 ---
 
 # Using skribble with leptoskit (Rust)
 
-[leptoskit](https://github.com/leptoskit/leptoskit) lets you write an app's interface once in Rust and render it on the web and as native widgets on macOS, iOS, Android, Windows, and Linux. Its [`leptoskit_skribble`](https://github.com/leptoskit/leptoskit/tree/main/crates/leptoskit_skribble) crate gives that interface skribble's hand-drawn look: rough borders, sketched fills, pen marks around text, scribbles, charts, and maps, drawn with leptoskit's `Vector` element on every platform.
+[leptoskit](https://github.com/leptoskit/leptoskit) lets you write an app's interface once in Rust and render it on the web and as native widgets on macOS, iOS, Android, Windows, and Linux. skribble's [`leptoskit_skribble`](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit) crate gives that interface skribble's hand-drawn look: rough borders, sketched fills, pen marks around text, scribbles, charts, and maps, drawn with leptoskit's `Vector` element on every platform.
 
-The integration lives in the leptoskit repository so it can follow leptoskit's fast-moving API, and it builds on [`skribble_core`](rust), skribble's framework-free design system for Rust. skribble supplies the colours, the component ink, the charts, and the maps; leptoskit turns them into components.
+The integration lives in this repository at `rust/leptoskit` and builds on [`skribble_core`](rust), skribble's framework-free design system for Rust. skribble supplies the colours, the component ink, the charts, and the maps; leptoskit turns them into components.
 
 ## Install
 
-Add `leptoskit_skribble` from the leptoskit repository. Once leptoskit publishes it to crates.io, depend on its version there instead.
+Install the crate from crates.io. Each release names the leptoskit version it builds against, and its minor version follows leptoskit's.
 
 ```toml
 [dependencies]
-leptoskit_skribble = { git = "https://github.com/leptoskit/leptoskit" }
+leptoskit_skribble = "0.5"
 ```
 
-Its documentation lists every component, chart, and map, and its `ink` module renders any `skribble_core` drawing as leptoskit elements. Read it in the [crate's README](https://github.com/leptoskit/leptoskit/tree/main/crates/leptoskit_skribble).
+Its documentation lists every component, chart, and map, and its `ink` module renders any `skribble_core` drawing as leptoskit elements. Read it in the [crate's README](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit).
 
 ```rust
 use leptoskit::prelude::*;

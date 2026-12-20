@@ -67,7 +67,7 @@ Notebook is the default across skribble. Start with white paper, deep indigo tex
 
 **On the web**, `skribble_jaspr`'s stylesheet uses the same sunny colours, written as modern CSS colour: hex values that upgrade to wider-gamut `oklch()` on Display P3 screens, light and dark pairs in `light-dark()`, and tints mixed with `color-mix(in oklab, …)`. Colour-code boxes with the `skribble-wash-1` to `skribble-wash-6` classes, tint big surfaces with `skribble-tint-1` to `skribble-tint-6`, stagger entrances with `skribble-pop` and an inline `--i`, draw ink on with `skribble-draw`, and lift cards on hover with `skribble-lift`.
 
-**In Rust**, `skribble_core`'s default `Theme` is the same sunny colourway, and leptoskit's `leptoskit_skribble` draws with it. Colour-code cards with `theme.accent_at(i)`, fill switched-on controls with `theme.active()`, keep `ButtonVariant::Primary` for the one loud action, and pick another colourway with `Theme::colorway(Colorway::Berry)`.
+**In Rust**, `skribble_core`'s default `Theme` is the same sunny colourway, and skribble's `leptoskit_skribble` draws with it. Colour-code cards with `theme.accent_at(i)`, fill switched-on controls with `theme.active()`, keep `ButtonVariant::Primary` for the one loud action, and pick another colourway with `Theme::colorway(Colorway::Berry)`.
 
 <!-- {/docsVividDesignRules} -->
 
@@ -181,7 +181,7 @@ skribble/
 ├── docs/site/                 # Documentation site (Flutter); pages live in docs/site/content/
 ├── templates/                 # MDT providers for documentation shared across files
 ├── js/                        # npm packages: @skribble.dev/rough + React, React Native, Vue, Svelte
-└── rust/                      # Cargo workspace: skribble_rough (Rust engine) + skribble_core (framework-free design system)
+└── rust/                      # Cargo workspace: skribble_rough (Rust engine) + skribble_core (framework-free design system) + leptoskit_skribble (leptoskit integration)
 ```
 
 <!-- {/docsRepoLayout} -->

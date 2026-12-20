@@ -515,11 +515,11 @@ if [[ "$1" == "publish" && "$2" == "packages" ]]; then
 	if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
 		# Monochange 0.26.0 returns success without an upload when the Rust
 		# tag is visible in a release with trusted pub.dev packages.
-		if [[ "$GITHUB_REF_NAME" == rust/* && -n "${GITHUB_REF:-}" ]]; then
+		if [[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* ) && -n "${GITHUB_REF:-}" ]]; then
 			echo '{"status":"skipped_out_of_scope"}'
 			exit 0
 		fi
-		[[ "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF" == "refs/tags/$GITHUB_REF_NAME" ]] || exit 1
+		[[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* ) || "$GITHUB_REF" == "refs/tags/$GITHUB_REF_NAME" ]] || exit 1
 	fi
 	printf '%s\n' "$pkg" >>"$STUB_MC_LOG"
 	if [[ -n "${STUB_FAIL_ONCE_PACKAGE:-}" && "$pkg" == "$STUB_FAIL_ONCE_PACKAGE" && -n "${STUB_FAIL_ONCE_FLAG:-}" && -f "$STUB_FAIL_ONCE_FLAG" ]]; then
@@ -664,6 +664,37 @@ else
 	pass "Rust publishing rejects mismatched refs, commits and registries"
 fi
 assert_eq "Invalid Rust runs attempt no uploads or verification" "" "$(cat "$MC_LOG" "$CURL_LOG")"
+
+# Independent Cargo package follows the same authenticated routing guard.
+LEPTOS_RECORD="$TMP_ROOT/leptos-record.json"
+LEPTOS_CONFIG="$TMP_ROOT/leptos-config.json"
+LEPTOS_READINESS="$TMP_ROOT/leptos-readiness.json"
+jq '.record.release_targets += [{"id":"leptoskit_skribble", "kind":"package", "version":"0.1.1", "version_format":"namespaced", "tag":true, "release":true, "tag_name":"leptoskit_skribble/v0.1.1", "members":["leptoskit_skribble"]}] | .record.package_publications += [{"package":"leptoskit_skribble", "ecosystem":"cargo", "registry":"crates_io", "version":"0.1.1"}]' "$PR284_RECORD" >"$LEPTOS_RECORD"
+jq '.config.packages += [{"id":"leptoskit_skribble", "path":"rust/leptoskit", "publish":{"enabled":true}}]' "$PR284_CONFIG" >"$LEPTOS_CONFIG"
+jq '.publish_order += ["leptoskit_skribble"]' "$PR284_READINESS" >"$LEPTOS_READINESS"
+assert_contains "Independent Cargo tag dispatches in initial wave" "leptoskit_skribble/v0.1.1" "$("$DISPATCH_SCRIPT" --record "$LEPTOS_RECORD" --wave initial --list)"
+run_leptos_tag() (
+ cd "$ROOT_DIR"
+ PATH="$PUB_STUB_BIN:$PATH" GITHUB_ACTIONS=true GITHUB_REF_TYPE=tag \
+ GITHUB_REF_NAME=leptoskit_skribble/v0.1.1 GITHUB_REF="${1:-refs/tags/leptoskit_skribble/v0.1.1}" GITHUB_SHA="${2:-$PR284_COMMIT}" \
+ STUB_RECORD_FILE="${3:-$LEPTOS_RECORD}" STUB_CONFIG_FILE="$LEPTOS_CONFIG" STUB_READINESS_FILE="$LEPTOS_READINESS" STUB_CURL_LOG="$CURL_LOG" STUB_MC_LOG="$MC_LOG" \
+ CARGO_RETRY_DELAY_SECONDS=0 PUBLISH_VERIFY_TIMEOUT_SECONDS=0 \
+ "$PUBLISH_OWNED_SCRIPT" leptoskit_skribble/v0.1.1 --readiness "$LEPTOS_READINESS"
+)
+: >"$MC_LOG"
+: >"$CURL_LOG"
+out="$(run_leptos_tag)"
+assert_eq "Independent Cargo tag publishes its own package" "leptoskit_skribble" "$(cat "$MC_LOG")"
+assert_contains "Independent Cargo tag verifies crates.io" "https://crates.io/api/v1/crates/leptoskit_skribble|User-Agent:" "$(cat "$CURL_LOG")"
+jq '(.record.package_publications[] | select(.package == "leptoskit_skribble")).registry = "pub_dev"' "$LEPTOS_RECORD" >"$TMP_ROOT/leptos-bad.json"
+: >"$MC_LOG"
+: >"$CURL_LOG"
+if run_leptos_tag refs/tags/rust/v0.1.1 >/dev/null 2>&1 || run_leptos_tag "" 1111111111111111111111111111111111111111 >/dev/null 2>&1 || run_leptos_tag "" "" "$TMP_ROOT/leptos-bad.json" >/dev/null 2>&1; then
+ fail "Independent Cargo tag rejects mismatched refs, commits and registries"
+else
+ pass "Independent Cargo tag rejects mismatched refs, commits and registries"
+fi
+assert_eq "Invalid independent Cargo runs attempt no uploads or verification" "" "$(cat "$MC_LOG" "$CURL_LOG")"
 
 # 3c. skribble_charts/v0.4.1 and skribble_maps/v0.4.1
 for companion in skribble_charts skribble_maps; do
@@ -841,6 +872,7 @@ cat >"$GH_REL_PLAN" <<'EOF'
 {
   "releases": [
     { "tag_name": "v0.4.1", "name": "v0.4.1 (2026-11-24)", "body": "Main release notes", "prerelease": false, "draft": false, "generate_release_notes": false },
+    { "tag_name": "leptoskit_skribble/v0.1.1", "name": "leptoskit_skribble v0.1.1", "body": "Integration notes", "prerelease": false, "draft": false, "generate_release_notes": false },
     { "tag_name": "rust/v0.1.1", "name": "rust v0.1.1 (2026-11-24)", "body": "Rust release notes", "prerelease": false, "draft": false, "generate_release_notes": false },
     { "tag_name": "skribble_charts/v0.4.1", "name": "skribble_charts v0.4.1 (2026-11-24)", "body": "Charts release notes", "prerelease": false, "draft": false, "generate_release_notes": false },
     { "tag_name": "skribble_maps/v0.4.1", "name": "skribble_maps v0.4.1 (2026-11-24)", "body": "Maps release notes", "prerelease": false, "draft": false, "generate_release_notes": false },
@@ -886,7 +918,7 @@ assert_not_contains "v0.4.1 never touches companion tags" "skribble_maps/v0.4.1"
 assert_eq "v0.4.1 output action is created" "created" "$(jq -r '.action' "$TMP_ROOT/rel-main.json")"
 
 # Namespaced tags each create ONLY their own tag with --latest=false.
-for ns_tag in rust/v0.1.1 skribble_charts/v0.4.1 skribble_maps/v0.4.1 skribble_site/v1.1.0; do
+for ns_tag in leptoskit_skribble/v0.1.1 rust/v0.1.1 skribble_charts/v0.4.1 skribble_maps/v0.4.1 skribble_site/v1.1.0; do
 	: >"$REL_GH_LOG"
 	PATH="$REL_STUB_BIN:$PATH" STUB_REL_GH_LOG="$REL_GH_LOG" STUB_RELEASE_STATE="missing" \
 		"$PUBLISH_RELEASE_SCRIPT" "$ns_tag" --plan "$GH_REL_PLAN" --repo openbudgetfun/skribble >/dev/null
@@ -923,6 +955,7 @@ commit1="$(GIT_AUTHOR_NAME=Test GIT_AUTHOR_EMAIL=test@example.invalid GIT_COMMIT
 git -C "$SITE_REPO" update-ref HEAD "$commit1"
 git -C "$SITE_REPO" tag v0.4.1 "$commit1"
 git -C "$SITE_REPO" tag rust/v0.1.1 "$commit1"
+git -C "$SITE_REPO" tag leptoskit_skribble/v0.1.1 "$commit1"
 git -C "$SITE_REPO" tag skribble_charts/v0.4.1 "$commit1"
 git -C "$SITE_REPO" tag skribble_maps/v0.4.1 "$commit1"
 git -C "$SITE_REPO" tag skribble_site/v1.1.0 "$commit1"
@@ -931,7 +964,7 @@ pushd "$SITE_REPO" >/dev/null
 assert_contains "v0.4.1 owns website deploy on 5-tag commit" \
 	"Would dispatch Docs Pages on main for v0.4.1." \
 	"$("$DEPLOY_WEBSITE_SCRIPT" v0.4.1 --dry-run)"
-for other in rust/v0.1.1 skribble_charts/v0.4.1 skribble_maps/v0.4.1 skribble_site/v1.1.0; do
+for other in leptoskit_skribble/v0.1.1 rust/v0.1.1 skribble_charts/v0.4.1 skribble_maps/v0.4.1 skribble_site/v1.1.0; do
 	assert_contains "$other yields website deploy to v0.4.1" \
 		"v0.4.1 owns the website deploy" \
 		"$("$DEPLOY_WEBSITE_SCRIPT" "$other" --dry-run)"
@@ -963,7 +996,7 @@ unique_regexes="$(sed -n "s/.*tag_regex='\([^']*\)'.*/\1/p" "$PUBLISH_WORKFLOW" 
 assert_eq "publish and website jobs share identical tag_regex" "1" "$(wc -l <<<"$unique_regexes" | tr -d ' ')"
 
 tag_regex="$unique_regexes"
-for valid_tag in v0.4.1 rust/v0.1.1 js/v0.1.0 skribble_charts/v0.4.1 skribble_maps/v0.4.1 skribble_site/v1.1.0 v1.0.0-rc.1 rust/v0.2.0-beta.1+build.2; do
+for valid_tag in v0.4.1 leptoskit_skribble/v0.1.1 rust/v0.1.1 js/v0.1.0 skribble_charts/v0.4.1 skribble_maps/v0.4.1 skribble_site/v1.1.0 v1.0.0-rc.1 rust/v0.2.0-beta.1+build.2; do
 	if [[ "$valid_tag" =~ $tag_regex ]]; then
 		pass "tag_regex accepts valid release tag '$valid_tag'"
 	else

@@ -5,7 +5,7 @@
 # Every release target in the monochange release record is grouped into two
 # waves:
 #   - Wave 1 (initial): independent targets that can publish right away
-#     (`main` v*, `rust/v*`, `js/v*`, non-registry tags such as
+#     (`main` v*, `rust/v*`, `leptoskit_skribble/v*`, `js/v*`, non-registry tags such as
 #     `skribble_site/v*`, plus Dart companion tags when `main` is not in the
 #     release).
 #   - Wave 2 (dependents): non-`main` Dart targets (`skribble_charts/v*`,

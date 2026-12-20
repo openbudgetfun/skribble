@@ -1,0 +1,277 @@
+//! Hand-drawn checkboxes, radio buttons, and switches.
+//!
+//! Each is one accessible control containing its drawing and its label, so
+//! the whole row responds to a press and assistive technology announces the
+//! label with the state. Keyboard focus redraws the mark's outline (the
+//! square, the circle, or the track) in the focus pen with a heavier line.
+
+use leptoskit::native::Element;
+use leptoskit::native::FocusIndicator;
+use leptoskit::native::Role;
+use leptoskit::prelude::*;
+use skribble_core::Ink;
+use skribble_core::InkDrawing;
+use skribble_core::Tone;
+use skribble_core::components;
+
+use crate::Theme;
+use crate::focus::FOCUS;
+use crate::focus::FocusOutline;
+use crate::ink::cached_ink;
+use crate::ink::ink_layer;
+use crate::ink::tone_class;
+use crate::ink::with_class;
+
+/// The focus outline of a toggle whose mark is outlined by `ink`.
+fn mark_focus(ink: &Ink, drawing: &InkDrawing, focus: Tone, label: &str) -> FocusOutline {
+	FocusOutline::from_ink_drawing(
+		ink,
+		drawing,
+		focus,
+		FocusIndicator::WhileFocusVisible,
+		label,
+	)
+}
+
+/// The shared row: an accessible control with `role` and `checked`, its
+/// drawing, then its label. The drawing holds `outline`'s indicator.
+#[allow(
+	clippy::too_many_arguments,
+	reason = "one private helper shared by three components"
+)]
+fn toggle_row(
+	label: String,
+	role: Role,
+	checked: bool,
+	disabled: bool,
+	drawing: Element,
+	outline: &FocusOutline,
+	theme: Theme,
+	on_press: impl Fn() + Send + Sync + 'static,
+) -> Element {
+	let row = Pressable(label.clone())
+		.role(role)
+		.aria_checked(checked)
+		.enabled(!disabled)
+		.class("self-start flex-row items-center gap-3 min-h-11")
+		.class(tone_class("text", theme.ink()))
+		.child(drawing)
+		.child(Text(label).class("text-base"))
+		.on_press(on_press);
+	let row = outline.control(row);
+	if disabled {
+		row.class("opacity-50")
+	} else {
+		row
+	}
+}
+
+/// A checkbox drawn by hand: a rough square that gets a tick.
+///
+/// Like every leptoskit control it shows `checked` and proposes the opposite
+/// through `on_toggle`; keep the value in your state and rebuild with it.
+///
+/// ```
+/// use leptoskit::prelude::*;
+/// use leptoskit_skribble::WiredCheckbox;
+///
+/// let row = WiredCheckbox::builder()
+/// 	.label("Email me updates")
+/// 	.checked(true)
+/// 	.on_toggle(|on: bool| println!("{on}"))
+/// 	.build();
+/// assert_eq!(row.text_content(), "Email me updates");
+/// ```
+#[component]
+pub fn WiredCheckbox(
+	/// The visible label, which also names the checkbox.
+	#[prop(into)]
+	label: String,
+	/// Whether the box is ticked.
+	checked: bool,
+	/// Receives the proposed new state.
+	on_toggle: impl Fn(bool) + Send + Sync + 'static,
+	/// Shows the checkbox but ignores presses.
+	#[prop(optional)]
+	disabled: bool,
+	/// Chooses the wobble. The same seed always draws the same box and tick.
+	#[prop(default = 1)]
+	seed: i64,
+	/// The colours to draw with.
+	#[prop(default = Theme::SKRIBBLE)]
+	theme: Theme,
+	/// The pen the mark's outline is redrawn with while it has keyboard
+	/// focus.
+	#[prop(default = FOCUS)]
+	focus: Tone,
+	/// Extra Tailwind classes for the row.
+	#[prop(optional, into)]
+	class: Option<String>,
+) -> Element {
+	let ink = components::checkbox(checked, seed, theme);
+	let (square_drawing, square_layer) = cached_ink(&ink.square);
+	let outline = mark_focus(&ink.square, &square_drawing, focus, &label);
+	let drawing = View()
+		.class("w-6 h-6")
+		.child(square_layer)
+		.child(outline.indicator())
+		.children(ink.tick.map(|tick| ink_layer(&tick)));
+	let row = toggle_row(
+		label,
+		Role::Checkbox,
+		checked,
+		disabled,
+		drawing,
+		&outline,
+		theme,
+		move || on_toggle(!checked),
+	);
+	with_class(row, class)
+}
+
+/// A radio button drawn by hand: a rough circle that gets a dot.
+///
+/// Render one per option, select at most one, and group the options in a
+/// view with the radio group role and a name, so assistive technology
+/// announces them as one set. `on_select` runs when this option is chosen.
+///
+/// ```
+/// use leptoskit::native::Role;
+/// use leptoskit::prelude::*;
+/// use leptoskit_skribble::WiredRadio;
+///
+/// let options = View()
+/// 	.role(Role::RadioGroup)
+/// 	.aria_label("Tool")
+/// 	.class("gap-2")
+/// 	.child(
+/// 		WiredRadio::builder()
+/// 			.label("Pencil")
+/// 			.selected(true)
+/// 			.on_select(|| {})
+/// 			.build()
+/// 			.into_view(),
+/// 	)
+/// 	.child(
+/// 		WiredRadio::builder()
+/// 			.label("Brush")
+/// 			.seed(2)
+/// 			.selected(false)
+/// 			.on_select(|| {})
+/// 			.build()
+/// 			.into_view(),
+/// 	);
+/// assert_eq!(options.children.len(), 2);
+/// ```
+#[component]
+pub fn WiredRadio(
+	/// The visible label, which also names the option.
+	#[prop(into)]
+	label: String,
+	/// Whether this option is the selected one.
+	selected: bool,
+	/// Runs when this option is chosen.
+	on_select: impl Fn() + Send + Sync + 'static,
+	/// Shows the option but ignores presses.
+	#[prop(optional)]
+	disabled: bool,
+	/// Chooses the wobble. The same seed always draws the same circle.
+	#[prop(default = 1)]
+	seed: i64,
+	/// The colours to draw with.
+	#[prop(default = Theme::SKRIBBLE)]
+	theme: Theme,
+	/// The pen the mark's outline is redrawn with while it has keyboard
+	/// focus.
+	#[prop(default = FOCUS)]
+	focus: Tone,
+	/// Extra Tailwind classes for the row.
+	#[prop(optional, into)]
+	class: Option<String>,
+) -> Element {
+	let ink = components::radio(selected, seed, theme);
+	let (ring_drawing, ring_layer) = cached_ink(&ink.ring);
+	let outline = mark_focus(&ink.ring, &ring_drawing, focus, &label);
+	let drawing = View()
+		.class("w-6 h-6")
+		.child(ring_layer)
+		.child(outline.indicator())
+		.children(ink.dot.map(|dot| ink_layer(&dot)));
+	let row = toggle_row(
+		label,
+		Role::Radio,
+		selected,
+		disabled,
+		drawing,
+		&outline,
+		theme,
+		on_select,
+	);
+	with_class(row, class)
+}
+
+/// A switch drawn by hand: a rough capsule that fills with the marker, and a
+/// knob that slides to the end.
+///
+/// ```
+/// use leptoskit::prelude::*;
+/// use leptoskit_skribble::WiredSwitch;
+///
+/// let row = WiredSwitch::builder()
+/// 	.label("Dark paper")
+/// 	.on(false)
+/// 	.on_toggle(|on: bool| println!("{on}"))
+/// 	.build();
+/// assert_eq!(row.text_content(), "Dark paper");
+/// ```
+#[component]
+pub fn WiredSwitch(
+	/// The visible label, which also names the switch.
+	#[prop(into)]
+	label: String,
+	/// Whether the switch is on.
+	on: bool,
+	/// Receives the proposed new state.
+	on_toggle: impl Fn(bool) + Send + Sync + 'static,
+	/// Shows the switch but ignores presses.
+	#[prop(optional)]
+	disabled: bool,
+	/// Chooses the wobble. The same seed always draws the same track and knob.
+	#[prop(default = 1)]
+	seed: i64,
+	/// The colours to draw with.
+	#[prop(default = Theme::SKRIBBLE)]
+	theme: Theme,
+	/// The pen the mark's outline is redrawn with while it has keyboard
+	/// focus.
+	#[prop(default = FOCUS)]
+	focus: Tone,
+	/// Extra Tailwind classes for the row.
+	#[prop(optional, into)]
+	class: Option<String>,
+) -> Element {
+	let ink = components::switch(on, seed, theme);
+	let (track_drawing, track_layer) = cached_ink(&ink.track);
+	let outline = mark_focus(&ink.track, &track_drawing, focus, &label);
+	let drawing = View()
+		.class("w-[52px] h-7")
+		.child(track_layer)
+		.child(outline.indicator())
+		.child(
+			View()
+				.class("absolute top-[4px] w-5 h-5")
+				.class(format!("left-[{}px]", ink.knob_left))
+				.child(ink_layer(&ink.knob)),
+		);
+	let row = toggle_row(
+		label,
+		Role::Switch,
+		on,
+		disabled,
+		drawing,
+		&outline,
+		theme,
+		move || on_toggle(!on),
+	);
+	with_class(row, class)
+}

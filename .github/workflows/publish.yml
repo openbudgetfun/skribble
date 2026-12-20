@@ -59,9 +59,9 @@ jobs:
             echo "::error::Input tag '$INPUT_TAG' does not match the dispatched tag ref '$REF_NAME'."
             exit 1
           fi
-          tag_regex='^((rust|js|skribble_charts|skribble_maps|skribble_site)/)?v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          tag_regex='^((rust|leptoskit_skribble|js|skribble_charts|skribble_maps|skribble_site)/)?v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
           if [[ ! "$REF_NAME" =~ $tag_regex ]]; then
-            echo "::error::Tag '$REF_NAME' does not match a release tag pattern (v<semver>, rust/v<semver>, js/v<semver>, skribble_charts/v<semver>, skribble_maps/v<semver>, or skribble_site/v<semver>)."
+            echo "::error::Tag '$REF_NAME' does not match a release tag pattern (v<semver>, rust/v<semver>, leptoskit_skribble/v<semver>, js/v<semver>, skribble_charts/v<semver>, skribble_maps/v<semver>, or skribble_site/v<semver>)."
             exit 1
           fi
           echo "release_tag=$REF_NAME" >>"$GITHUB_OUTPUT"
@@ -211,7 +211,7 @@ jobs:
       # relies on `CARGO_REGISTRY_TOKEN` for crates.io trusted publishing.
       # `crates-io-auth-action` exchanges the GitHub Actions OIDC token for a
       # short-lived crates.io token and revokes it automatically in its post
-      # step.
+      # step. Every Cargo-owned tag, including leptoskit_skribble, uses it.
       - name: Authenticate with crates.io trusted publishing
         id: crates_auth
         if: steps.owned.outputs.cargo == 'true'
@@ -219,7 +219,7 @@ jobs:
 
       # Each package only accepts its own trusted-publishing rules, so every
       # tag publishes just the release targets it owns: the main group for
-      # `v<version>`, the Rust group for `rust/v<version>`, the npm group for
+      # `v<version>`, the Rust group for `rust/v<version>`, leptoskit_skribble for `leptoskit_skribble/v<version>`, the npm group for
       # `js/v<version>`, and each companion package for its namespaced tag.
       # Re-runs skip versions that already exist on their registry.
       #
@@ -360,9 +360,9 @@ jobs:
             echo "::error::Input tag '$INPUT_TAG' does not match the dispatched tag ref '$REF_NAME'."
             exit 1
           fi
-          tag_regex='^((rust|js|skribble_charts|skribble_maps|skribble_site)/)?v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          tag_regex='^((rust|leptoskit_skribble|js|skribble_charts|skribble_maps|skribble_site)/)?v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
           if [[ ! "$REF_NAME" =~ $tag_regex ]]; then
-            echo "::error::Tag '$REF_NAME' does not match a release tag pattern (v<semver>, rust/v<semver>, js/v<semver>, skribble_charts/v<semver>, skribble_maps/v<semver>, or skribble_site/v<semver>)."
+            echo "::error::Tag '$REF_NAME' does not match a release tag pattern (v<semver>, rust/v<semver>, leptoskit_skribble/v<semver>, js/v<semver>, skribble_charts/v<semver>, skribble_maps/v<semver>, or skribble_site/v<semver>)."
             exit 1
           fi
           echo "release_tag=$REF_NAME" >>"$GITHUB_OUTPUT"

@@ -190,7 +190,7 @@ SkribbleApp(
 | [`skribble_rough`](rust/rough/) (Rust) | The rough engine for Rust, drawing byte-identical SVG                                                               |
 | [`skribble_core`](rust/core/) (Rust)   | skribble's design system for Rust, free of any UI framework: colourways, component ink, scribbles, charts, and maps |
 
-leptoskit apps get skribble through leptoskit's own [`leptoskit_skribble`](https://github.com/leptoskit/leptoskit/tree/main/crates/leptoskit_skribble) crate, built on `skribble_core`.
+leptoskit apps get skribble through skribble's [`leptoskit_skribble`](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit) crate, built on `skribble_core`.
 
 ## Apps
 

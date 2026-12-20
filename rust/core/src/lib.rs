@@ -28,9 +28,9 @@
 //! # Adapters
 //!
 //! skribble does not ship UI components for a Rust framework itself; each
-//! framework integrates these primitives on its own schedule. leptoskit's
-//! integration lives in the leptoskit repository as
-//! [`leptoskit_skribble`](https://github.com/leptoskit/leptoskit/tree/main/crates/leptoskit_skribble).
+//! framework integrates these primitives on its own schedule. skribble's
+//! leptoskit integration lives in this repository as
+//! [`leptoskit_skribble`](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit).
 //! An adapter usually needs three things:
 //!
 //! - a way to paint an [`InkDrawing`]: one vector element per
