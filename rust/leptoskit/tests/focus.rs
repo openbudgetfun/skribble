@@ -1,0 +1,521 @@
+//! skribble's focus rule, checked on every control that can take focus:
+//!
+//! > A focused skribble control shows focus by redrawing its own hand-drawn
+//! > outline in the focus colour with a heavier stroke. No host-drawn or
+//! > rectangular focus ring ever appears on a skribble control, on any host.
+//!
+//! These tests run through leptoskit's real renderer and layout engine. They
+//! check what the crate commits: every focusable widget asks the host to
+//! draw no ring (`draws_own_focus`), it has a drawn indicator that is empty
+//! until focus arrives, focus fills it with the control's own outline in the
+//! focus pen at the heavier weight, blur empties it, and nothing moves.
+//!
+//! What they cannot check is a host's pixels: that `AppKit`, `UIKit`, Android, or
+//! a browser honours `draws_own_focus`. The bridge renderers' own tests and
+//! the screenshots in the pull request cover that. The last test reads this
+//! crate's sources, so a new component that creates a focusable widget
+//! without a `FocusOutline` fails here before it ships.
+
+use leptoskit::native::Element;
+use leptoskit::native::FocusIndicator;
+use leptoskit::native::Frame;
+use leptoskit::native::NativeEvent;
+use leptoskit::native::NativeKind;
+use leptoskit::native::remember::ScreenState;
+use leptoskit::prelude::*;
+use leptoskit::reactive::Owner;
+use leptoskit::yoga::NodeId;
+use leptoskit_skribble::Theme;
+use leptoskit_skribble::focus::FOCUS;
+use leptoskit_skribble::focus::focus_width;
+use leptoskit_skribble::maps::Camera;
+use leptoskit_skribble::maps::LatLng;
+use leptoskit_skribble::maps::MapPin;
+use leptoskit_skribble::maps::WiredMap;
+use leptoskit_skribble::maps::WiredMapZoomControls;
+use leptoskit_skribble::skribble_core::components;
+use leptoskit_skribble::*;
+use leptoskit_testing::WidgetTester;
+
+/// One focusable skribble control, rendered alone on a phone screen.
+struct Control {
+	name: &'static str,
+	screen: fn() -> Element,
+	shows: FocusIndicator,
+}
+
+fn controls() -> Vec<Control> {
+	vec![
+		Control {
+			name: "WiredInput",
+			screen: || {
+				WiredInput::builder()
+					.label("Email")
+					.value("")
+					.on_change(|_: &str| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocused,
+		},
+		Control {
+			name: "WiredInput (secret)",
+			screen: || {
+				WiredInput::builder()
+					.label("Password")
+					.value("")
+					.secret(true)
+					.on_change(|_: &str| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocused,
+		},
+		Control {
+			name: "WiredButton (primary)",
+			screen: || {
+				WiredButton::builder()
+					.label("Sign in")
+					.variant(ButtonVariant::Primary)
+					.on_press(|| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+		Control {
+			name: "WiredButton (secondary)",
+			screen: || {
+				WiredButton::builder()
+					.label("Cancel")
+					.on_press(|| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+		Control {
+			name: "WiredCheckbox",
+			screen: || {
+				WiredCheckbox::builder()
+					.label("Remember me")
+					.checked(true)
+					.on_toggle(|_: bool| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+		Control {
+			name: "WiredRadio",
+			screen: || {
+				WiredRadio::builder()
+					.label("Monthly")
+					.selected(false)
+					.on_select(|| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+		Control {
+			name: "WiredSwitch",
+			screen: || {
+				WiredSwitch::builder()
+					.label("Dark paper")
+					.on(true)
+					.on_toggle(|_: bool| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+		Control {
+			name: "WiredMapZoomControls",
+			screen: || {
+				WiredMapZoomControls::builder()
+					.zoom(12.0)
+					.on_zoom(|_: f64| {})
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+		Control {
+			name: "WiredMap pressable pin",
+			screen: || {
+				let here = LatLng::new(51.5074, -0.1278);
+				WiredMap::builder()
+					.camera(Camera::new(here, 12.0))
+					.width(320.0)
+					.height(200.0)
+					.pins(vec![MapPin::new(here, "Cafe").with_on_press(|| {})])
+					.build()
+			},
+			shows: FocusIndicator::WhileFocusVisible,
+		},
+	]
+}
+
+/// Mounts `screen` with the state a running app keeps between builds, so a
+/// control's focus survives the rebuild an event causes.
+fn with_screen(screen: fn() -> Element, test: impl FnOnce(&mut WidgetTester)) {
+	Owner::new().with(|| {
+		let state = ScreenState::new();
+		state.provide();
+		let mut tester = WidgetTester::new(move || state.build(screen), 390.0, 844.0)
+			.expect("the screen mounts");
+		test(&mut tester);
+	});
+}
+
+/// Every committed node, parents before children.
+fn nodes(tester: &WidgetTester) -> Vec<NodeId> {
+	let surface = tester.surface();
+	let mut found = Vec::new();
+	let mut pending: Vec<_> = surface.root().into_iter().collect();
+
+	while let Some(id) = pending.pop() {
+		found.push(id);
+		pending.extend(surface.children(id).iter().rev().copied());
+	}
+
+	found
+}
+
+/// Whether a widget of `kind` takes keyboard focus on some host.
+fn takes_focus(kind: NativeKind) -> bool {
+	matches!(
+		kind,
+		NativeKind::TextInput
+			| NativeKind::PasswordInput
+			| NativeKind::TextArea
+			| NativeKind::Button
+			| NativeKind::Pressable
+			| NativeKind::Checkbox
+			| NativeKind::Radio
+			| NativeKind::Switch
+			| NativeKind::Slider
+	)
+}
+
+fn focusables(tester: &WidgetTester) -> Vec<NodeId> {
+	let surface = tester.surface();
+	nodes(tester)
+		.into_iter()
+		.filter(|&id| takes_focus(surface.kind(id)))
+		.collect()
+}
+
+/// The drawn indicator that belongs to `control`: inside it for a pressable
+/// control, or beside it in its frame for a text field.
+fn indicator_of(tester: &WidgetTester, control: NodeId) -> NodeId {
+	let surface = tester.surface();
+	let is_indicator = |id: NodeId| surface.props(id).focus_indicator().is_some();
+	let mut inside = vec![control];
+
+	while let Some(id) = inside.pop() {
+		if id != control && is_indicator(id) {
+			return id;
+		}
+
+		inside.extend(surface.children(id).iter().copied());
+	}
+
+	let frame = surface
+		.parent(control)
+		.expect("a text field sits in a frame");
+
+	surface
+		.children(frame)
+		.iter()
+		.copied()
+		.find(|&id| is_indicator(id))
+		.expect("every focusable Skribble control has a drawn focus indicator")
+}
+
+/// The stroke paths an indicator draws, with their widths.
+fn strokes(tester: &WidgetTester, indicator: NodeId) -> Vec<(String, f32)> {
+	pen_strokes(tester, indicator)
+		.into_iter()
+		.map(|(path, width, _)| (path, width))
+		.collect()
+}
+
+/// The strokes under `indicator`, each with whether it is in the focus pen
+/// (the light half, which these tests render in) rather than a band of
+/// paper under it.
+fn pen_strokes(tester: &WidgetTester, indicator: NodeId) -> Vec<(String, f32, bool)> {
+	let surface = tester.surface();
+	let pen = ink::color(FOCUS.light);
+	let mut found = Vec::new();
+	let mut pending = surface.children(indicator).to_vec();
+
+	while let Some(id) = pending.pop() {
+		let in_pen = surface.props(id).color == Some(pen);
+
+		if let Some(drawing) = surface.props(id).drawing.as_ref() {
+			for path in drawing.paths() {
+				if let Some(stroke) = path.stroke_style() {
+					found.push((path.data().to_string(), stroke.width(), in_pen));
+				}
+			}
+		}
+
+		pending.extend(surface.children(id).iter().copied());
+	}
+
+	found
+}
+
+/// Every path a node's subtree draws, outside its focus indicators.
+fn drawn_paths(tester: &WidgetTester, root: NodeId) -> Vec<String> {
+	let surface = tester.surface();
+	let mut found = Vec::new();
+	let mut pending = vec![root];
+
+	while let Some(id) = pending.pop() {
+		if surface.props(id).focus_indicator().is_some() {
+			continue;
+		}
+
+		if let Some(drawing) = surface.props(id).drawing.as_ref() {
+			found.extend(drawing.paths().iter().map(|path| path.data().to_string()));
+		}
+
+		pending.extend(surface.children(id).iter().copied());
+	}
+
+	found
+}
+
+/// Whether a vector under `indicator` paints in the focus pen, which the
+/// light appearance these tests render in resolves to its light half.
+fn in_pen(tester: &WidgetTester, indicator: NodeId) -> bool {
+	let surface = tester.surface();
+	let pen = ink::color(FOCUS.light);
+	let mut pending = surface.children(indicator).to_vec();
+
+	while let Some(id) = pending.pop() {
+		if surface.kind(id) == NativeKind::Vector && surface.props(id).color == Some(pen) {
+			return true;
+		}
+
+		pending.extend(surface.children(id).iter().copied());
+	}
+
+	false
+}
+
+fn frames(tester: &WidgetTester) -> Vec<(NodeId, Option<Frame>)> {
+	let surface = tester.surface();
+	nodes(tester)
+		.into_iter()
+		.map(|id| (id, surface.frame(id)))
+		.collect()
+}
+
+#[test]
+fn every_focusable_control_turns_the_host_ring_off_and_has_a_drawn_one() {
+	for control in controls() {
+		with_screen(control.screen, |tester| {
+			let focusables = focusables(tester);
+			assert!(!focusables.is_empty(), "{} takes focus", control.name);
+			for id in focusables {
+				let surface = tester.surface();
+				assert!(
+					surface.props(id).draws_own_focus(),
+					"{}: the host's own focus ring is still on",
+					control.name
+				);
+				let indicator = indicator_of(tester, id);
+				assert_eq!(
+					surface.props(indicator).focus_indicator(),
+					Some(control.shows),
+					"{}",
+					control.name
+				);
+				assert_eq!(surface.props(indicator).aria().hidden, Some(true));
+				assert!(
+					strokes(tester, indicator).is_empty(),
+					"{}: the focus outline shows before focus arrives",
+					control.name
+				);
+			}
+		});
+	}
+}
+
+#[test]
+fn focus_redraws_the_outline_heavier_in_the_focus_pen_and_blur_removes_it() {
+	let theme = Theme::SKRIBBLE;
+	for control in controls() {
+		let stroke_width = match control.name {
+			"WiredInput" | "WiredInput (secret)" => components::input(1, theme).theme.stroke_width,
+			"WiredButton (primary)" => {
+				components::button(ButtonVariant::Primary, 1, theme)
+					.theme
+					.stroke_width
+			}
+			"WiredButton (secondary)" => {
+				components::button(ButtonVariant::default(), 1, theme)
+					.theme
+					.stroke_width
+			}
+			"WiredCheckbox" => {
+				components::checkbox(true, 1, theme)
+					.square
+					.theme
+					.stroke_width
+			}
+			"WiredRadio" => components::radio(false, 1, theme).ring.theme.stroke_width,
+			"WiredSwitch" => components::switch(true, 1, theme).track.theme.stroke_width,
+			"WiredMapZoomControls" | "WiredMap pressable pin" => theme.stroke_width,
+			other => panic!("missing expected pen for {other}"),
+		};
+		let heavier = focus_width(stroke_width);
+		with_screen(control.screen, |tester| {
+			for id in focusables(tester) {
+				let before = frames(tester);
+				tester.surface().dispatch_event(id, &NativeEvent::Focus);
+				tester.pump();
+
+				let indicator = indicator_of(tester, id);
+				let drawn = pen_strokes(tester, indicator);
+				let focus: Vec<_> = drawn.iter().filter(|(.., pen)| *pen).collect();
+				assert_eq!(focus.len(), 1, "{}: one focus outline", control.name);
+				let (path, width, _) = focus[0];
+				assert!((width - heavier).abs() < f32::EPSILON, "{}", control.name);
+				// A filled control's outline sits on a wider band of paper
+				// on the same path, which keeps it apart from the fill.
+				for (band, band_width, _) in drawn.iter().filter(|(.., pen)| !*pen) {
+					assert_eq!(band, path, "{}: the band follows the outline", control.name);
+					assert!(*band_width > heavier, "{}", control.name);
+				}
+
+				// The same hand-drawn path as the control's own border, not a
+				// new shape around it.
+				let owner = tester.surface().parent(indicator).expect("a parent");
+				assert!(
+					drawn_paths(tester, owner).contains(path),
+					"{}: the focus outline is not the control's own outline",
+					control.name
+				);
+				assert!(
+					in_pen(tester, indicator),
+					"{}: the outline is not in the focus pen",
+					control.name
+				);
+				// Focus arrives without moving anything that was there.
+				for (node, frame) in &before {
+					assert_eq!(
+						tester.surface().frame(*node),
+						*frame,
+						"{}: focus moved a widget",
+						control.name
+					);
+				}
+
+				tester.surface().dispatch_event(id, &NativeEvent::Blur);
+				tester.pump();
+				assert!(
+					strokes(tester, indicator_of(tester, id)).is_empty(),
+					"{}: blur leaves the focus outline behind",
+					control.name
+				);
+			}
+		});
+	}
+}
+
+#[test]
+fn the_app_still_hears_focus_and_blur() {
+	use std::sync::atomic::AtomicUsize;
+	use std::sync::atomic::Ordering;
+
+	static HEARD: AtomicUsize = AtomicUsize::new(0);
+	let screen = || {
+		View()
+			.child(
+				WiredInput::builder()
+					.label("Name")
+					.value("")
+					.on_change(|_: &str| {})
+					.build()
+					.into_view(),
+			)
+			.on(NativeEventSlot::Focus, |_| {
+				HEARD.fetch_add(1, Ordering::SeqCst);
+				EventOutcome::Handled
+			})
+	};
+	with_screen(screen, |tester| {
+		let field = focusables(tester)[0];
+		tester.surface().dispatch_event(field, &NativeEvent::Focus);
+		assert_eq!(
+			HEARD.load(Ordering::SeqCst),
+			1,
+			"focus still bubbles to the app"
+		);
+	});
+}
+
+/// A source check, so the rule holds for components that do not exist yet:
+/// any file in this crate that creates a widget which can take focus also
+/// gives it a `FocusOutline`. It cannot tell which widget the outline went
+/// to; the behaviour tests above check that for the components they list.
+#[test]
+fn every_source_that_makes_a_focusable_widget_draws_its_focus() {
+	const FOCUSABLE: [&str; 7] = [
+		"Pressable(",
+		"Button(",
+		"TextInput()",
+		"PasswordInput()",
+		"TextArea()",
+		"Checkbox(",
+		"Slider(",
+	];
+	let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+	let mut pending = vec![root];
+	let mut checked = 0;
+
+	while let Some(path) = pending.pop() {
+		if path.is_dir() {
+			for entry in std::fs::read_dir(&path).expect("a readable source folder") {
+				pending.push(entry.expect("a directory entry").path());
+			}
+
+			continue;
+		}
+
+		if path.extension().is_none_or(|extension| extension != "rs") {
+			continue;
+		}
+
+		let source = std::fs::read_to_string(&path).expect("a readable source file");
+		// Doc examples and tests may build bare widgets.
+		let code: String = source
+			.split("#[cfg(test)]")
+			.next()
+			.unwrap_or_default()
+			.lines()
+			.filter(|line| !line.trim_start().starts_with("//"))
+			.collect::<Vec<_>>()
+			.join("\n");
+		let makes = FOCUSABLE.iter().any(|widget| {
+			code.match_indices(widget).any(|(at, _)| {
+				// `WiredButton(` and the like are components, not widgets.
+				!code[..at].ends_with(|character: char| character.is_alphanumeric())
+			})
+		});
+
+		if makes && !path.ends_with("focus.rs") {
+			checked += 1;
+			assert!(
+				code.contains("FocusOutline")
+					&& code.contains(".control(")
+					&& code.contains(".indicator()"),
+				"{} makes a focusable widget without a FocusOutline: Skribble's focus rule says a \
+				 focused control redraws its own outline, and the host draws no ring",
+				path.display()
+			);
+		}
+	}
+
+	assert!(
+		checked >= 5,
+		"the scan found the focusable components ({checked})"
+	);
+}

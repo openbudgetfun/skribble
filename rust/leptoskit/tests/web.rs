@@ -1,0 +1,346 @@
+//! What the components server-render on the web, where leptoskit draws their
+//! ink as inline SVG.
+
+use leptoskit::prelude::*;
+use leptoskit_skribble::Theme;
+use leptoskit_skribble::*;
+use leptoskit_web::render_element_to_string;
+
+fn html(element: Element) -> String {
+	render_element_to_string(element)
+}
+
+/// Every inline ink drawing in `html`, as its `<svg>` markup.
+fn ink_svgs(html: &str) -> Vec<&str> {
+	html.match_indices("<svg ")
+		.map(|(start, _)| {
+			let end = start + html[start..].find("</svg>").expect("a closed svg") + 6;
+			&html[start..end]
+		})
+		.collect()
+}
+
+#[test]
+fn a_button_is_a_real_button_with_decorative_ink() {
+	let html = html(WiredButton::builder().label("Save").on_press(|| {}).build());
+	assert!(html.contains("<button"), "{html}");
+	assert!(html.contains("aria-label=\"Save\""), "{html}");
+
+	let svgs = ink_svgs(&html);
+	assert_eq!(svgs.len(), 2, "a fill and an outline: {html}");
+	for svg in &svgs {
+		assert!(svg.contains("aria-hidden=\"true\""), "{svg}");
+		assert!(svg.contains("preserveAspectRatio=\"none\""), "{svg}");
+	}
+	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
+	assert!(
+		svgs[0].contains("fill=\"currentColor\"") && html.contains("text-[#fb6a50]"),
+		"the primary button is filled with the tomato accent: {html}"
+	);
+	assert!(svgs[1].contains("stroke=\"currentColor\""), "{}", svgs[1]);
+}
+
+#[test]
+fn ink_follows_dark_mode_through_its_text_colour() {
+	let html = html(
+		WiredBox::builder()
+			.children(Fragment::new().with(Text("Box")))
+			.build(),
+	);
+	assert!(ink_svgs(&html)[0].contains("currentColor"), "{html}");
+	assert!(html.contains("text-[#2a1a40]"), "indigo ink: {html}");
+	assert!(
+		html.contains(&format!(
+			"dark:text-[{}]",
+			Theme::SKRIBBLE.dark.ink.css_hex()
+		)),
+		"paper ink on night: {html}"
+	);
+}
+
+#[test]
+fn the_page_is_clean_paper_and_an_indigo_night() {
+	let html = html(
+		SkribblePage::builder()
+			.children(Fragment::new().with(Text("Hi")))
+			.build(),
+	);
+	assert!(
+		html.contains(&format!("bg-[{}]", Theme::SKRIBBLE.light.paper.css_hex())),
+		"{html}"
+	);
+	assert!(html.contains("dark:bg-[#181232]"), "{html}");
+}
+
+#[test]
+fn a_primary_label_flips_to_dark_on_the_accent_at_night() {
+	let html = html(WiredButton::builder().label("Go").on_press(|| {}).build());
+	assert!(
+		html.contains("text-[#2a1a40]") && html.contains("dark:text-[#181232]"),
+		"indigo on tomato by day, night on tomato after dark: {html}"
+	);
+}
+
+#[test]
+fn marks_use_the_sunshine_marker_and_controls_use_the_sky_active_colour() {
+	for element in [
+		WiredHighlight::builder()
+			.kind(HighlightKind::Marker)
+			.children(Fragment::new().with(Text("Hi")))
+			.build(),
+		WiredBox::builder()
+			.fill_style(FillStyle::Hachure)
+			.children(Fragment::new().with(Text("Box")))
+			.build(),
+	] {
+		let html = html(element);
+		assert!(html.contains("text-[#fadb2c]"), "{html}");
+	}
+	for element in [
+		WiredSwitch::builder()
+			.label("On")
+			.on(true)
+			.on_toggle(|_: bool| {})
+			.build(),
+		WiredProgress::builder().label("Half").value(0.5).build(),
+	] {
+		let html = html(element);
+		assert!(html.contains("text-[#60ccfc]"), "{html}");
+	}
+}
+
+#[test]
+fn colour_coded_cards_take_their_wash_and_readable_ink() {
+	let theme = Theme::SKRIBBLE;
+	let washes: Vec<String> = (0..6)
+		.map(|index| {
+			html(
+				WiredCard::builder()
+					.seed(index as i64)
+					.fill_style(FillStyle::Solid)
+					.fill(theme.accent_at(index))
+					.children(Fragment::new().with(Text("Card")))
+					.build(),
+			)
+		})
+		.collect();
+	for (index, html) in washes.iter().enumerate() {
+		let wash = theme.accent_at(index).light;
+		let hex = format!(
+			"text-[#{:02x}{:02x}{:02x}]",
+			wash.red, wash.green, wash.blue
+		);
+		assert!(
+			html.contains(&hex),
+			"card {index} is washed with {hex}: {html}"
+		);
+		assert!(
+			html.contains("dark:text-[#181232]"),
+			"dark labels on a vivid wash at night: {html}"
+		);
+	}
+}
+
+#[test]
+fn another_colourway_recolours_every_component() {
+	let theme = Theme::colorway(Colorway::Ocean);
+	let html = html(
+		WiredButton::builder()
+			.label("Dive")
+			.on_press(|| {})
+			.theme(theme)
+			.build(),
+	);
+	assert!(html.contains("text-[#5497fa]"), "a cobalt primary: {html}");
+	let html = self::html(
+		WiredHighlight::builder()
+			.kind(HighlightKind::Marker)
+			.theme(theme)
+			.children(Fragment::new().with(Text("Sea")))
+			.build(),
+	);
+	assert!(html.contains("text-[#31eff8]"), "an aqua marker: {html}");
+}
+
+#[test]
+fn controls_render_their_aria_roles_and_states() {
+	let html = html(
+		View()
+			.child(
+				WiredCheckbox::builder()
+					.label("Email me")
+					.checked(true)
+					.on_toggle(|_: bool| {})
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredSwitch::builder()
+					.label("Dark paper")
+					.on(false)
+					.on_toggle(|_: bool| {})
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredRadio::builder()
+					.label("Pencil")
+					.selected(true)
+					.on_select(|| {})
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredProgress::builder()
+					.label("Uploading")
+					.value(0.25)
+					.build()
+					.into_view(),
+			),
+	);
+	for expected in [
+		"role=\"checkbox\"",
+		"role=\"switch\"",
+		"role=\"radio\"",
+		"aria-checked=\"true\"",
+		"aria-checked=\"false\"",
+		"role=\"progressbar\"",
+		"aria-valuenow=\"25\"",
+	] {
+		assert!(html.contains(expected), "missing {expected} in {html}");
+	}
+}
+
+#[test]
+fn a_ticked_checkbox_draws_the_tick_as_ink() {
+	let unticked = html(
+		WiredCheckbox::builder()
+			.label("A")
+			.checked(false)
+			.on_toggle(|_: bool| {})
+			.build(),
+	);
+	let ticked = html(
+		WiredCheckbox::builder()
+			.label("A")
+			.checked(true)
+			.on_toggle(|_: bool| {})
+			.build(),
+	);
+	assert_eq!(ink_svgs(&unticked).len(), 1);
+	assert_eq!(ink_svgs(&ticked).len(), 2);
+	assert!(!ticked.contains('✓'));
+}
+
+#[test]
+fn a_sketch_keeps_its_own_size_and_pen_ink() {
+	let html = html(
+		Sketch::builder()
+			.width(120.0)
+			.height(60.0)
+			.shapes(vec![
+				Shape::curve([(4.0, 50.0), (40.0, 10.0), (116.0, 12.0)]).with_arrowhead(),
+			])
+			.label("An arrow")
+			.build(),
+	);
+	assert!(html.contains("aria-label=\"An arrow\""), "{html}");
+	let svg = ink_svgs(&html)[0];
+	assert!(svg.contains("viewBox=\"0 0 120 60\""), "{svg}");
+	// Pen ink is filled outlines rather than strokes, drawn at its own size.
+	assert!(svg.contains("fill=\"currentColor\""), "{svg}");
+	assert!(!svg.contains("preserveAspectRatio=\"none\""), "{svg}");
+}
+
+#[test]
+fn server_rendering_is_byte_stable() {
+	let screen = || {
+		SkribblePage::builder()
+			.class("gap-4 p-4")
+			.children(
+				Fragment::new()
+					.with(
+						WiredCard::builder()
+							.seed(3)
+							.fill_style(FillStyle::Hachure)
+							.children(Fragment::new().with(Text("Card")))
+							.build(),
+					)
+					.with(
+						WiredButton::builder()
+							.label("Go")
+							.seed(4)
+							.on_press(|| {})
+							.build(),
+					)
+					.with(WiredDivider::builder().seed(5).build()),
+			)
+			.build()
+	};
+	assert_eq!(html(screen()), html(screen()));
+}
+
+#[test]
+fn progress_hachure_keeps_its_density_at_every_value() {
+	let quarter = html(WiredProgress::builder().label("Upload").value(0.25).build());
+	let svgs = ink_svgs(&quarter);
+	assert_eq!(svgs.len(), 2, "a filling and a track");
+	// The filling's canvas is a quarter of the 240-unit track, so it stretches
+	// by the same factor as the track does.
+	assert!(svgs[0].contains("viewBox=\"0 0 60 24\""), "{}", svgs[0]);
+	assert!(svgs[1].contains("viewBox=\"0 0 240 24\""), "{}", svgs[1]);
+}
+
+#[test]
+fn the_browser_draws_no_focus_outline_and_the_frame_draws_its_own() {
+	let field = html(
+		WiredInput::builder()
+			.label("Email")
+			.value("")
+			.on_change(|_: &str| {})
+			.build(),
+	);
+	let input = &field[field.find("<input").expect("a real input")..];
+	let input = &input[..input.find('>').expect("a closed tag")];
+	assert!(input.contains("data-lk-focus-ring=\"drawn\""), "{input}");
+	assert!(
+		field.contains("data-lk-focus-indicator=\"focused\""),
+		"the frame holds the outline that shows while the field is focused: {field}"
+	);
+	assert!(
+		field.contains("[data-lk-focus-ring=drawn]") && field.contains("outline:none!important"),
+		"the page turns the browser's outline off: {field}"
+	);
+
+	let button = html(WiredButton::builder().label("Save").on_press(|| {}).build());
+	let tag = &button[button.find("<button").expect("a real button")..];
+	let tag = &tag[..tag.find('>').expect("a closed tag")];
+	assert!(tag.contains("data-lk-focus-ring=\"drawn\""), "{tag}");
+	assert!(
+		button.contains("data-lk-focus-indicator=\"focus-visible\""),
+		"a click leaves no ring; keyboard focus shows one: {button}"
+	);
+}
+
+#[test]
+fn glass_blurs_what_is_behind_it_on_the_web() {
+	let html = html(
+		WiredGlass::builder()
+			.children(Fragment::new().with(Text("Weekend")))
+			.build(),
+	);
+	assert!(
+		html.contains("backdrop-filter:blur(12px) saturate(1.7);"),
+		"{html}"
+	);
+	assert!(
+		html.contains("-webkit-backdrop-filter:blur(12px) saturate(1.7);"),
+		"{html}"
+	);
+	let svgs = ink_svgs(&html);
+	assert_eq!(svgs.len(), 3, "a rim and two glints: {html}");
+	for svg in &svgs {
+		assert!(svg.contains("aria-hidden=\"true\""), "{svg}");
+	}
+	assert!(html.contains("Weekend"), "{html}");
+}

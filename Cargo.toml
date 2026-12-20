@@ -12,6 +12,9 @@ repository = "https://github.com/openbudgetfun/skribble"
 rust-version = "1.88.0"
 
 [workspace.dependencies]
+leptoskit = "0.5.1"
+leptoskit_testing = "0.5.1"
+leptoskit_web = "0.5.1"
 skribble_core = { path = "rust/core", version = "0.2.2" }
 skribble_rough = { path = "rust/rough", version = "0.2.2" }
 

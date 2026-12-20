@@ -12,7 +12,7 @@
 #
 # Primary main-group tags (`v<version>`, non-prerelease) are marked Latest so
 # `releases/latest/download/skribble-design-system.fig` stays on the main
-# release; namespaced tags (`rust/v*`, `skribble_charts/v*`,
+# release; namespaced tags (`rust/v*`, `leptoskit_skribble/v*`, `skribble_charts/v*`,
 # `skribble_maps/v*`, `skribble_site/v*`, `js/v*`) pass `--latest=false`.
 #
 # Re-runs are safe: an existing published release is left untouched (preserving

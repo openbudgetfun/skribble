@@ -212,21 +212,23 @@ package_registry() {
 }
 
 publish_command=(monochange publish packages)
-if [[ "${GITHUB_ACTIONS:-}" == true && "$TAG" == rust/v* ]]; then
+if [[ "${GITHUB_ACTIONS:-}" == true && ( "$TAG" == rust/v* || "$TAG" == leptoskit_skribble/v* ) ]]; then
 	# Monochange 0.26.0 assigns Cargo uploads to the primary tag when a
 	# release includes trusted pub.dev packages, even with --package. Our
-	# workflow authenticates to crates.io only on the Rust tag. Verify that
+	# workflow authenticates to crates.io on the owning Cargo tag. Verify that
 	# tag and every owned crate before handling routing here instead.
+	namespace="${TAG%%/*}"
 	if [[ "${GITHUB_REF_TYPE:-}" != tag || "${GITHUB_REF:-}" != "refs/tags/$TAG" ||
 		"${GITHUB_REF_NAME:-}" != "$TAG" || -z "${GITHUB_SHA:-}" ]] ||
-		! jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" --argjson members "$members_json" '
+		! jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" --arg namespace "$namespace" --argjson members "$members_json" '
 			.resolved_commit == $sha and .record_commit == $sha and
-			([.record.release_targets[] | select(.tag_name == $tag) | .id] == ["rust"]) and
+			([.record.release_targets[] | select(.tag_name == $tag) | .id] == [$namespace]) and
+			(if $namespace == "leptoskit_skribble" then $members == ["leptoskit_skribble"] else true end) and
 			(.record.package_publications as $pubs | all($members[]; . as $pkg |
-				[$pubs[] | select(.package == $pkg) | [.ecosystem, .registry, "rust/v" + .version]]
+				[$pubs[] | select(.package == $pkg) | [.ecosystem, .registry, $namespace + "/v" + .version]]
 				== [["cargo", "crates_io", $tag]]))
 		' <<<"$record" >/dev/null; then
-		echo "Error: Rust tag $TAG does not match the Actions run or its crate publications." >&2
+		echo "Error: ${namespace^} tag $TAG does not match the Actions run or its crate publications." >&2
 		exit 1
 	fi
 	# Leave the OIDC identity and token intact. Only the single-crate

@@ -5,7 +5,7 @@
 # The website ships with releases. Every publish run calls this with its tag,
 # and one tag per release commit owns the deploy, so a release with several
 # tags deploys once. The owner is the first release tag at the commit in
-# canonical priority order: `v<version>`, then `rust/v*`, `js/v*`,
+# canonical priority order: `v<version>`, then `rust/v*`, `leptoskit_skribble/v*`, `js/v*`,
 # `skribble_maps/v*`, `skribble_charts/v*`, and `skribble_site/v*`. A
 # rust-only, js-only, or site-only release deploys the website too, since its
 # docs live there. A tag matching none of these owns its own deploy.
@@ -55,7 +55,7 @@ if ! commit="$(git rev-list -n1 "refs/tags/$TAG" 2>/dev/null)"; then
 fi
 
 owner=""
-for pattern in 'v[0-9]*' 'rust/v[0-9]*' 'js/v[0-9]*' 'skribble_maps/v[0-9]*' 'skribble_charts/v[0-9]*' 'skribble_site/v[0-9]*'; do
+for pattern in 'v[0-9]*' 'rust/v[0-9]*' 'leptoskit_skribble/v[0-9]*' 'js/v[0-9]*' 'skribble_maps/v[0-9]*' 'skribble_charts/v[0-9]*' 'skribble_site/v[0-9]*'; do
 	owner="$(git tag --points-at "$commit" --list "$pattern" | head -n1)"
 	[[ -n "$owner" ]] && break
 done

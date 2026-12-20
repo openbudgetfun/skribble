@@ -139,8 +139,8 @@ jobs:
             (cd "$package" && pnpm dlx publint@0.3.25 --strict)
           done
 
-  # The Rust crates in rust/: skribble_rough and skribble, neither of which
-  # depends on a UI framework. The toolchain comes from rust-toolchain.toml.
+  # The Rust workspace includes the framework-free core and rough engine, plus
+  # the leptoskit_skribble integration. The toolchain comes from rust-toolchain.toml.
   rust-crates:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:

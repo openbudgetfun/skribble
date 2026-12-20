@@ -3,7 +3,7 @@ name: Release PR
 # Every push to main either refreshes the release pull request from pending
 # changesets, or — when the commit on main is a merged release commit — creates
 # and pushes all release tags and dispatches the independent Wave 1 publish.yml
-# runs on their tag refs. Companion Dart tags that depend on the main group are
+# runs on their tag refs, including independent Cargo package tags. Companion Dart tags that depend on the main group are
 # dispatched automatically by the main group's publish run once it succeeds.
 # `monochange run release-local` remains available for a release from a local
 # checkout.
