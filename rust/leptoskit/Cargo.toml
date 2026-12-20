@@ -8,7 +8,7 @@ homepage.workspace = true
 keywords = ["leptoskit", "skribble", "hand-drawn", "sketch", "design-system"]
 license.workspace = true
 readme = "README.md"
-repository.workspace = true
+repository = "https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit"
 rust-version = "1.95.0"
 description = "Hand-drawn components, charts, and maps for leptoskit, drawn by skribble's framework-free Rust core and rendered as native vectors on every platform."
 
