@@ -35,10 +35,11 @@ pub(crate) fn disabled_tone(theme: Theme) -> Tone {
 }
 
 /// The outline of a toggle: full ink when checked, selected, or on; the idle
-/// control tone otherwise; and the disabled tone when disabled.
+/// control tone otherwise; and muted ink when disabled, following Flutter's
+/// checkbox disabled policy.
 pub(crate) fn toggle(theme: Theme, active: bool, disabled: bool) -> Tone {
 	if disabled {
-		disabled_tone(theme)
+		theme.muted_ink()
 	} else if active {
 		theme.ink()
 	} else {
@@ -242,8 +243,10 @@ mod tests {
 		let theme = Theme::SKRIBBLE;
 		assert_eq!(toggle(theme, false, false).light, Rgba::hex(0x63_58_76));
 		assert_eq!(toggle(theme, true, false), theme.ink());
-		assert_eq!(toggle(theme, false, true), disabled_tone(theme));
-		assert_eq!(toggle(theme, true, true), disabled_tone(theme));
+		assert_eq!(toggle(theme, false, true), theme.muted_ink());
+		assert_eq!(toggle(theme, true, true), theme.muted_ink());
+		assert_eq!(toggle(theme, false, true).light, Rgba::hex(0x6c_59_84));
+		assert_eq!(toggle(theme, true, true).dark, Rgba::hex(0xbc_b1_d3));
 	}
 
 	#[test]

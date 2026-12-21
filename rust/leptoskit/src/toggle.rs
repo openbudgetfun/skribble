@@ -268,6 +268,11 @@ pub fn WiredSwitch(
 	class: Option<String>,
 ) -> Element {
 	let mut ink = components::switch(on, seed, theme);
+	if disabled {
+		// A disabled switch keeps no active wash, like a disabled checked
+		// checkbox; the muted track and knob show its state.
+		ink.track = ink.track.filled(FillStyle::None, theme.active());
+	}
 	ink.track = ink
 		.track
 		.outlined(crate::border::toggle(theme, on, disabled));

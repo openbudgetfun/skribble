@@ -215,12 +215,16 @@ fn idle_toggles_soften_and_disabled_toggles_use_muted_content() {
 		),
 	] {
 		assert!(
-			has_tone(&disabled, "#958ea3", "#77768b"),
-			"46% disabled outline: {disabled}"
+			has_tone(&disabled, "#6c5984", "#bcb1d3"),
+			"muted outline and mark: {disabled}"
 		);
 		assert!(
-			has_tone(&disabled, "#6c5984", "#bcb1d3"),
-			"muted content: {disabled}"
+			!disabled.contains("text-[#958ea3]") && !disabled.contains("text-[#77768b]"),
+			"disabled toggles do not use the 46% button outline: {disabled}"
+		);
+		assert!(
+			!disabled.contains("text-[#60ccfc]"),
+			"disabled toggles keep no active wash: {disabled}"
 		);
 		assert!(!disabled.contains("opacity-50"), "{disabled}");
 	}
