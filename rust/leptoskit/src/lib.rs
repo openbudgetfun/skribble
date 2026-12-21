@@ -60,7 +60,7 @@
 //! | [`WiredCheckbox`](fn@WiredCheckbox)   | A rough square that gets a tick                                   |
 //! | [`WiredRadio`](fn@WiredRadio)         | A rough circle that gets a dot                                    |
 //! | [`WiredSwitch`](fn@WiredSwitch)       | A rough capsule with a sliding knob                               |
-//! | [`WiredProgress`](fn@WiredProgress)   | A rough track that fills with hachure                             |
+//! | [`WiredProgress`](fn@WiredProgress)   | A rough track that fills solid in the active colour               |
 //! | [`WiredHighlight`](fn@WiredHighlight) | An underline, circle, box, strike, or marker around text          |
 //! | [`WiredDivider`](fn@WiredDivider)     | A rough horizontal rule                                           |
 //! | [`Sketch`](fn@Sketch)                 | Any [`Shape`] at an explicit size: arrows, scribbles, annotations |
@@ -109,7 +109,6 @@
 
 #![allow(non_snake_case)]
 
-mod border;
 mod button;
 pub mod charts;
 mod container;

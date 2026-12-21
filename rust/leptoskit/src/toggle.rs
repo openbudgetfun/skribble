@@ -112,10 +112,11 @@ pub fn WiredCheckbox(
 	class: Option<String>,
 ) -> Element {
 	let mut ink = components::checkbox(checked, seed, theme);
-	ink.square = ink
-		.square
-		.outlined(crate::border::toggle(theme, checked, disabled));
 	if disabled {
+		ink.square = ink
+			.square
+			.filled(FillStyle::None, theme.active())
+			.outlined(theme.muted_ink());
 		ink.tick = ink.tick.map(|tick| tick.outlined(theme.muted_ink()));
 	}
 	let (square_drawing, square_layer) = cached_ink(&ink.square);
@@ -199,10 +200,11 @@ pub fn WiredRadio(
 	class: Option<String>,
 ) -> Element {
 	let mut ink = components::radio(selected, seed, theme);
-	ink.ring = ink
-		.ring
-		.outlined(crate::border::toggle(theme, selected, disabled));
 	if disabled {
+		ink.ring = ink
+			.ring
+			.filled(FillStyle::None, theme.active())
+			.outlined(theme.muted_ink());
 		ink.dot = ink
 			.dot
 			.map(|dot| dot.filled(FillStyle::Solid, theme.muted_ink()));
@@ -271,14 +273,12 @@ pub fn WiredSwitch(
 	if disabled {
 		// A disabled switch keeps no active wash, like a disabled checked
 		// checkbox; the muted track and knob show its state.
-		ink.track = ink.track.filled(FillStyle::None, theme.active());
+		ink.track = ink
+			.track
+			.filled(FillStyle::None, theme.active())
+			.outlined(theme.muted_ink());
+		ink.knob = ink.knob.outlined(theme.muted_ink());
 	}
-	ink.track = ink
-		.track
-		.outlined(crate::border::toggle(theme, on, disabled));
-	ink.knob = ink
-		.knob
-		.outlined(crate::border::toggle(theme, true, disabled));
 	let (track_drawing, track_layer) = cached_ink(&ink.track);
 	let outline = mark_focus(&ink.track, &track_drawing, focus, &label);
 	let drawing = View()

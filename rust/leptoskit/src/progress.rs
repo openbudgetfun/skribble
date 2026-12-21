@@ -10,7 +10,8 @@ use crate::Theme;
 use crate::ink::ink_layer;
 use crate::ink::with_class;
 
-/// A progress bar drawn by hand: a rough track that fills with hachure.
+/// A progress bar drawn by hand: a rough track that fills solid in the active
+/// colour.
 ///
 /// It is a progress bar for assistive technology, which reads the label and
 /// the percentage.
@@ -42,7 +43,7 @@ pub fn WiredProgress(
 	let ink = components::progress(value, seed, theme);
 	let done = ink.done;
 	// The filled part draws on a canvas as wide as its share of the track, so
-	// the hachure keeps one density at every value instead of squeezing up.
+	// it scales evenly with the track.
 	let filling = ink.filling.map(|filling| {
 		View()
 			.class("absolute top-0 left-0 h-full")

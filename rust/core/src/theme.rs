@@ -5,7 +5,21 @@ use crate::colorway::Colorway;
 use crate::colorway::ROUGHNESS;
 use crate::colorway::Rgba;
 use crate::colorway::STROKE_WIDTH;
+use crate::colorway::alpha_blend;
+use crate::colorway::mix;
+use crate::colorway::night_tint;
 use crate::colorway::readable_on;
+
+/// How much ink a surface or disabled outline mixes into its surface.
+const SURFACE_BORDER_WEIGHT: f64 = 0.46;
+/// How much ink an idle control outline mixes into paper.
+const CONTROL_BORDER_WEIGHT: f64 = 0.70;
+/// How much ink an enabled secondary/outlined button mixes into paper.
+const OUTLINED_BUTTON_BORDER_WEIGHT: f64 = 0.85;
+/// How much wash a light-mode surface tint mixes into paper.
+const LIGHT_TINT_AMOUNT: f64 = 0.30;
+/// How much wash a dark-mode surface tint mixes into night paper.
+const NIGHT_TINT_AMOUNT: f64 = 0.14;
 
 /// The colours of one appearance, light or dark.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,6 +30,8 @@ pub struct Palette {
 	pub paper: Rgba,
 	/// Disabled labels.
 	pub muted_ink: Rgba,
+	/// Errors, such as invalid inputs and error messages.
+	pub error: Rgba,
 	/// The highlighter under selected things: marker highlights and default
 	/// box fills.
 	pub marker: Rgba,
@@ -38,6 +54,7 @@ impl Palette {
 			ink: appearance.ink(),
 			paper: appearance.paper(),
 			muted_ink: appearance.muted_ink(),
+			error: appearance.error(),
 			marker: colorway.marker(appearance),
 			accent: colorway.accent(appearance),
 			active: colorway.active(appearance),
@@ -185,6 +202,14 @@ impl Theme {
 		}
 	}
 
+	/// The error tone: cherry red on light paper and glowing cherry on night.
+	pub const fn error(&self) -> Tone {
+		Tone {
+			light: self.light.error,
+			dark: self.dark.error,
+		}
+	}
+
 	/// The marker tone, the highlighter under selected things.
 	pub const fn marker(&self) -> Tone {
 		Tone {
@@ -218,6 +243,91 @@ impl Theme {
 		}
 	}
 
+	/// A soft tint of [`Self::accent_at`] for large surfaces such as page
+	/// sections, panels, and banners.
+	///
+	/// In light mode this mixes 30% of the wash into paper in `OKLab`, matching
+	/// Flutter's `WiredThemeData.tintAt`. In dark mode this uses Flutter's
+	/// `WiredPalette.nightTint` (14% mix with 1.8× chroma lift and warm-hue
+	/// remapping) so tinted surfaces stay colourful on night paper while
+	/// keeping paper ink readable.
+	pub fn tint_at(&self, index: usize) -> Tone {
+		Tone {
+			light: mix(self.light.wash(index), self.light.paper, LIGHT_TINT_AMOUNT),
+			dark: night_tint(self.dark.wash(index), self.dark.paper, NIGHT_TINT_AMOUNT),
+		}
+	}
+
+	/// Quiet ink for rules, cards, and other surfaces: 46% of the readable ink
+	/// mixed into `wash` (or paper when `wash` is `None`) in `OKLab`, matching
+	/// Flutter's `WiredThemeData.surfaceBorderColor`.
+	///
+	/// Custom ink colours (different from Notebook's default ink in that
+	/// appearance) stay at full strength.
+	pub fn surface_border(&self, wash: Option<Tone>) -> Tone {
+		let resolve = |palette: Palette, appearance: Appearance, wash: Option<Rgba>| {
+			if palette.ink != appearance.ink() {
+				return palette.ink;
+			}
+			let base = match wash {
+				Some(wash) => alpha_blend(wash, palette.paper),
+				None => palette.paper,
+			};
+			mix(palette.on(base), base, SURFACE_BORDER_WEIGHT)
+		};
+		Tone {
+			light: resolve(self.light, Appearance::Light, wash.map(|tone| tone.light)),
+			dark: resolve(self.dark, Appearance::Dark, wash.map(|tone| tone.dark)),
+		}
+	}
+
+	/// A stronger outline for idle controls (fields and unselected toggles):
+	/// 70% ink mixed into paper in `OKLab`, matching Flutter's
+	/// `WiredThemeData.controlBorderColor`.
+	///
+	/// Focus, selection, and primary actions keep the full [`Self::ink`].
+	/// Custom ink colours stay at full strength.
+	pub fn control_border(&self) -> Tone {
+		let resolve = |palette: Palette, appearance: Appearance| {
+			if palette.ink != appearance.ink() {
+				return palette.ink;
+			}
+			mix(palette.ink, palette.paper, CONTROL_BORDER_WEIGHT)
+		};
+		Tone {
+			light: resolve(self.light, Appearance::Light),
+			dark: resolve(self.dark, Appearance::Dark),
+		}
+	}
+
+	/// Opaque softened ink for enabled secondary/outlined buttons: 85% ink
+	/// mixed into paper in `OKLab`, matching Flutter's
+	/// `WiredThemeData.outlinedButtonBorderColor`.
+	///
+	/// Custom ink colours stay at full strength.
+	pub fn outlined_button_border(&self) -> Tone {
+		let resolve = |palette: Palette, appearance: Appearance| {
+			if palette.ink != appearance.ink() {
+				return palette.ink;
+			}
+			let mixed = mix(palette.ink, palette.paper, OUTLINED_BUTTON_BORDER_WEIGHT);
+			Rgba {
+				alpha: 0xff,
+				..mixed
+			}
+		};
+		Tone {
+			light: resolve(self.light, Appearance::Light),
+			dark: resolve(self.dark, Appearance::Dark),
+		}
+	}
+
+	/// Disabled outlines recede to surface ink on paper (46%), matching
+	/// Flutter's `WiredThemeData.disabledBorderColor`.
+	pub fn disabled_border(&self) -> Tone {
+		self.surface_border(None)
+	}
+
 	/// The ink or paper that reads better on `wash` in each appearance: the
 	/// tone for a label, icon, or number drawn on it.
 	pub fn on(&self, wash: Tone) -> Tone {
@@ -240,6 +350,11 @@ impl Theme {
 	/// The tone for marks on the active colour.
 	pub fn on_active(&self) -> Tone {
 		self.on(self.active())
+	}
+
+	/// The tone for marks on the error colour.
+	pub fn on_error(&self) -> Tone {
+		self.on(self.error())
 	}
 }
 
@@ -295,5 +410,136 @@ mod tests {
 		assert!(!Theme::SKRIBBLE.ink().is_fixed());
 		assert_eq!(Tone::from(swatch::SKY), Tone::fixed(swatch::SKY));
 		assert_eq!(Theme::SKRIBBLE.ink().get(Appearance::Dark), swatch::PAPER);
+	}
+
+	#[test]
+	fn error_role_matches_flutter_cherry_swatches() {
+		let theme = Theme::SKRIBBLE;
+		assert_eq!(theme.error().light, swatch::CHERRY);
+		assert_eq!(theme.error().dark, swatch::CHERRY_GLOW);
+		assert_eq!(theme.on_error().light, swatch::PAPER);
+		assert_eq!(theme.on_error().dark, swatch::NIGHT);
+	}
+
+	#[test]
+	fn border_tones_match_flutter_and_preserve_custom_ink() {
+		let theme = Theme::SKRIBBLE;
+
+		let surface = theme.surface_border(None);
+		assert_eq!(surface.light, Rgba::hex(0x95_8e_a3));
+		assert_eq!(surface.dark, Rgba::hex(0x77_76_8b));
+		assert_eq!(theme.disabled_border(), surface);
+
+		let sky_surface = theme.surface_border(Some(Tone::fixed(swatch::SKY)));
+		assert_eq!(sky_surface.light, Rgba::hex(0x4e_75_a0));
+		assert_eq!(sky_surface.dark, Rgba::hex(0x41_70_99));
+
+		let control = theme.control_border();
+		assert_eq!(control.light, Rgba::hex(0x63_58_76));
+		assert_eq!(control.dark, Rgba::hex(0xb1_b0_bd));
+
+		let outlined = theme.outlined_button_border();
+		assert_eq!(outlined.light, Rgba::hex(0x45_38_5b));
+		assert_eq!(outlined.dark, Rgba::hex(0xd7_d7_de));
+		assert_eq!(outlined.light.alpha, 0xff);
+		assert_eq!(outlined.dark.alpha, 0xff);
+
+		for appearance in Appearance::ALL {
+			let paper = theme.paper().get(appearance);
+			let s = surface.get(appearance).contrast(paper);
+			let c = control.get(appearance).contrast(paper);
+			let o = outlined.get(appearance).contrast(paper);
+			let full = theme.ink().get(appearance).contrast(paper);
+			assert!(s >= 3.0, "{appearance:?} surface contrast {s}");
+			assert!(
+				s < c && c < o && o < full,
+				"{appearance:?}: {s} < {c} < {o} < {full}"
+			);
+		}
+
+		let mut custom = theme;
+		custom.light.ink = Rgba::hex(0x12_34_56);
+		assert_eq!(custom.surface_border(None).light, custom.light.ink);
+		assert_eq!(
+			custom.surface_border(Some(theme.marker())).light,
+			custom.light.ink
+		);
+		assert_eq!(custom.control_border().light, custom.light.ink);
+		assert_eq!(custom.outlined_button_border().light, custom.light.ink);
+		assert_eq!(custom.disabled_border().light, custom.light.ink);
+		// Dark side keeps default ink, so it still softens.
+		assert_eq!(custom.control_border().dark, Rgba::hex(0xb1_b0_bd));
+	}
+
+	#[test]
+	fn tint_at_matches_flutter_for_sunny_berry_and_quiet() {
+		let sunny = Theme::colorway(Colorway::Sunny);
+		let expected_sunny = [
+			(0xff_da_e8, 0x3a_12_56), // bubblegum
+			(0xd4_f0_ff, 0x1f_21_63), // sky
+			(0xfd_f5_cd, 0x4f_1d_4c), // sunshine (warm -> raspberry plum)
+			(0xd1_fb_e3, 0x16_2c_52), // mint
+			(0xe3_d8_ff, 0x2e_0a_65), // grape
+			(0xff_e4_d0, 0x54_14_33), // tangerine (warm -> wine)
+		];
+		for (index, (light, dark)) in expected_sunny.into_iter().enumerate() {
+			let tint = sunny.tint_at(index);
+			assert_eq!(
+				tint.light,
+				Rgba::hex(light),
+				"sunny[{index}] light: {}",
+				tint.light.css_hex()
+			);
+			assert_eq!(
+				tint.dark,
+				Rgba::hex(dark),
+				"sunny[{index}] dark: {}",
+				tint.dark.css_hex()
+			);
+		}
+		assert_eq!(sunny.tint_at(6), sunny.tint_at(0));
+
+		let berry = Theme::colorway(Colorway::Berry);
+		let expected_berry = [
+			(0xff_cc_eb, 0x3d_00_58), // magenta
+			(0xe3_d8_ff, 0x2e_0a_65), // grape
+			(0xff_e4_d0, 0x54_14_33), // tangerine
+			(0xd2_fb_fd, 0x19_28_60), // aqua
+			(0xfd_f5_cd, 0x4f_1d_4c), // sunshine
+			(0xd1_fb_e3, 0x16_2c_52), // mint
+		];
+		for (index, (light, dark)) in expected_berry.into_iter().enumerate() {
+			let tint = berry.tint_at(index);
+			assert_eq!(
+				tint.light,
+				Rgba::hex(light),
+				"berry[{index}] light: {}",
+				tint.light.css_hex()
+			);
+			assert_eq!(
+				tint.dark,
+				Rgba::hex(dark),
+				"berry[{index}] dark: {}",
+				tint.dark.css_hex()
+			);
+		}
+
+		let quiet = Theme::colorway(Colorway::Quiet);
+		assert_eq!(quiet.tint_at(0).dark, Rgba::hex(0x20_08_4d));
+
+		// Running ink stays readable on every tint in every colourway.
+		for colorway in Colorway::ALL {
+			let theme = Theme::colorway(colorway);
+			for index in 0..6 {
+				let tint = theme.tint_at(index);
+				for appearance in Appearance::ALL {
+					let ratio = tint.get(appearance).contrast(theme.ink().get(appearance));
+					assert!(
+						ratio >= 4.5,
+						"{colorway:?} {appearance:?} tint[{index}]: {ratio}"
+					);
+				}
+			}
+		}
 	}
 }

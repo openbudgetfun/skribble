@@ -64,6 +64,17 @@ pub const KNOB_SIZE: f32 = 20.0;
 /// The distance from the top of a switch to its knob, in logical pixels.
 pub const KNOB_TOP: f32 = 4.0;
 
+/// Corner radius for a card, in nominal canvas units, matching Flutter's `WiredCard`.
+pub const CARD_RADIUS: f64 = 16.0;
+/// Corner radius for a box, in nominal canvas units, matching `skribble_jaspr`'s `WiredBox`.
+pub const BOX_RADIUS: f64 = 12.0;
+/// Corner radius for a text field, in nominal canvas units, matching Flutter's `WiredInput`.
+pub const INPUT_RADIUS: f64 = 12.0;
+/// Corner radius for a button, in nominal canvas units, matching Flutter's buttons.
+pub const BUTTON_RADIUS: f64 = 10.0;
+/// Corner radius for a checkbox, in nominal canvas units, matching Flutter's `WiredCheckbox`.
+pub const CHECKBOX_RADIUS: f64 = 6.0;
+
 /// How much a button stands out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ButtonVariant {
@@ -93,34 +104,52 @@ const fn control(theme: Theme, selected: bool) -> Theme {
 	}
 }
 
-/// A button's border: a rough rectangle, filled with the accent when it is
-/// the primary action. Draw its label in [`Ink::content_tone`].
+/// A button's border: a rough rounded rectangle, filled with the accent when
+/// it is the primary action. Draw its label in [`Ink::content_tone`].
 pub fn button(variant: ButtonVariant, seed: i64, theme: Theme) -> Ink {
-	let fill_style = match variant {
-		ButtonVariant::Primary => FillStyle::Solid,
-		ButtonVariant::Secondary => FillStyle::None,
+	let (fill_style, outline) = match variant {
+		ButtonVariant::Primary => (FillStyle::Solid, theme.ink()),
+		ButtonVariant::Secondary => (FillStyle::None, theme.outlined_button_border()),
 	};
 	Ink::outline(
-		InkShape::Rectangle,
+		InkShape::RoundedRectangle {
+			radius: BUTTON_RADIUS,
+		},
 		BUTTON_CANVAS,
 		seed,
 		control(theme, variant == ButtonVariant::Primary),
 	)
+	.outlined(outline)
 	.filled(fill_style, theme.accent())
 }
 
 /// A box's border, optionally filled; the fill defaults to the marker.
 pub fn boxed(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
-	Ink::outline(InkShape::Rectangle, BOX_CANVAS, seed, theme)
-		.filled(fill_style, fill.unwrap_or(theme.marker()))
+	Ink::outline(
+		InkShape::RoundedRectangle { radius: BOX_RADIUS },
+		BOX_CANVAS,
+		seed,
+		theme,
+	)
+	.filled(fill_style, fill.unwrap_or(theme.marker()))
 }
 
 /// A card's border, optionally filled; the fill defaults to the marker.
 ///
 /// Colour-code a run of cards with [`Theme::accent_at`].
 pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
-	Ink::outline(InkShape::Rectangle, CARD_CANVAS, seed, surface(theme))
-		.filled(fill_style, fill.unwrap_or(theme.marker()))
+	let wash = fill.unwrap_or(theme.marker());
+	let solid_wash = (fill_style == FillStyle::Solid).then_some(wash);
+	Ink::outline(
+		InkShape::RoundedRectangle {
+			radius: CARD_RADIUS,
+		},
+		CARD_CANVAS,
+		seed,
+		surface(theme),
+	)
+	.outlined(theme.surface_border(solid_wash))
+	.filled(fill_style, wash)
 }
 
 /// A rough ellipse around content, optionally filled; the fill defaults to
@@ -137,65 +166,91 @@ pub fn badge(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme)
 }
 
 /// A text field's frame.
-pub const fn input(seed: i64, theme: Theme) -> Ink {
+pub fn input(seed: i64, theme: Theme) -> Ink {
 	Ink::outline(
-		InkShape::Rectangle,
+		InkShape::RoundedRectangle {
+			radius: INPUT_RADIUS,
+		},
 		INPUT_CANVAS,
 		seed,
 		control(theme, false),
 	)
+	.outlined(theme.control_border())
 }
 
 /// A rough horizontal rule.
-pub const fn divider(seed: i64, theme: Theme) -> Ink {
+pub fn divider(seed: i64, theme: Theme) -> Ink {
 	Ink::outline(InkShape::Rule, DIVIDER_CANVAS, seed, surface(theme))
+		.outlined(theme.surface_border(None))
 }
 
 /// The ink of a checkbox.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct CheckboxInk {
-	/// The rough square.
+	/// The rough rounded square, filled with the active colour when checked.
 	pub square: Ink,
-	/// The tick, when checked. It draws over the square.
+	/// The tick, when checked, in [`Theme::on_active`]. It draws over the
+	/// square.
 	pub tick: Option<Ink>,
 }
 
-/// A checkbox: a rough square that gets a tick when `checked`.
+/// A checkbox: a rough rounded square that fills with the active colour and
+/// gets a tick when `checked`.
 pub fn checkbox(checked: bool, seed: i64, theme: Theme) -> CheckboxInk {
+	let (fill_style, outline) = if checked {
+		(FillStyle::Solid, theme.ink())
+	} else {
+		(FillStyle::None, theme.control_border())
+	};
 	CheckboxInk {
 		square: Ink::outline(
-			InkShape::Rectangle,
+			InkShape::RoundedRectangle {
+				radius: CHECKBOX_RADIUS,
+			},
 			MARK_CANVAS,
 			seed,
 			control(theme, checked),
-		),
-		tick: checked
-			.then(|| Ink::outline(InkShape::Check, MARK_CANVAS, seed.wrapping_add(1), theme)),
+		)
+		.outlined(outline)
+		.filled(fill_style, theme.active()),
+		tick: checked.then(|| {
+			Ink::outline(InkShape::Check, MARK_CANVAS, seed.wrapping_add(1), theme)
+				.outlined(theme.on_active())
+		}),
 	}
 }
 
 /// The ink of a radio button.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct RadioInk {
-	/// The rough circle.
+	/// The rough circle, filled with the active colour when selected.
 	pub ring: Ink,
-	/// The dot, when selected. It draws over the ring.
+	/// The dot, when selected, in [`Theme::on_active`]. It draws over the
+	/// ring.
 	pub dot: Option<Ink>,
 }
 
-/// A radio button: a rough circle that gets a dot when `selected`.
+/// A radio button: a rough circle that fills with the active colour and gets a
+/// dot when `selected`.
 pub fn radio(selected: bool, seed: i64, theme: Theme) -> RadioInk {
+	let (fill_style, outline) = if selected {
+		(FillStyle::Solid, theme.ink())
+	} else {
+		(FillStyle::None, theme.control_border())
+	};
 	RadioInk {
 		ring: Ink::outline(
 			InkShape::Ellipse,
 			MARK_CANVAS,
 			seed,
 			control(theme, selected),
-		),
+		)
+		.outlined(outline)
+		.filled(fill_style, theme.active()),
 		dot: selected.then(|| {
 			Ink::outline(InkShape::Ellipse, DOT_CANVAS, seed.wrapping_add(1), theme)
 				.without_outline()
-				.filled(FillStyle::Solid, theme.ink())
+				.filled(FillStyle::Solid, theme.on_active())
 		}),
 	}
 }
@@ -216,13 +271,14 @@ pub struct SwitchInk {
 /// A switch: a rough capsule that fills with the active colour, and a knob that
 /// slides to the end when `on`.
 pub fn switch(on: bool, seed: i64, theme: Theme) -> SwitchInk {
-	let track_fill = if on {
-		FillStyle::Solid
+	let (track_fill, outline) = if on {
+		(FillStyle::Solid, theme.ink())
 	} else {
-		FillStyle::None
+		(FillStyle::None, theme.control_border())
 	};
 	SwitchInk {
 		track: Ink::outline(InkShape::Capsule, TRACK_CANVAS, seed, control(theme, on))
+			.outlined(outline)
 			.filled(track_fill, theme.active()),
 		knob: Ink::outline(InkShape::Ellipse, KNOB_CANVAS, seed.wrapping_add(1), theme)
 			.filled(FillStyle::Solid, theme.paper()),
@@ -239,9 +295,8 @@ pub fn switch(on: bool, seed: i64, theme: Theme) -> SwitchInk {
 pub struct ProgressInk {
 	/// The rough track, drawn over the filling.
 	pub track: Ink,
-	/// The hachure filling, when anything is done. It covers the share of the
-	/// track's width given by [`Self::done`], and draws on a canvas that wide
-	/// so the hachure keeps one density at every value.
+	/// The solid active filling, when anything is done. It covers the share of
+	/// the track's width given by [`Self::done`].
 	pub filling: Option<Ink>,
 	/// The share done, from 0 to 1. NaN counts as nothing done.
 	pub done: f64,
@@ -265,7 +320,7 @@ pub fn progress(value: f64, seed: i64, theme: Theme) -> ProgressInk {
 		};
 		Ink::outline(InkShape::Rectangle, canvas, seed.wrapping_add(1), theme)
 			.without_outline()
-			.filled(FillStyle::Hachure, theme.active())
+			.filled(FillStyle::Solid, theme.active())
 	});
 	ProgressInk {
 		track: Ink::outline(InkShape::Rectangle, PROGRESS_CANVAS, seed, theme),
@@ -345,20 +400,53 @@ mod tests {
 	#[test]
 	fn the_primary_button_is_the_loud_one() {
 		let primary = button(ButtonVariant::Primary, 1, THEME);
+		assert_eq!(
+			primary.shape,
+			InkShape::RoundedRectangle {
+				radius: BUTTON_RADIUS
+			}
+		);
 		assert!(primary.is_solid());
+		assert_eq!(primary.outline, Some(THEME.ink()));
 		assert_eq!(primary.fill.map(|fill| fill.tone), Some(THEME.accent()));
 		assert_eq!(primary.content_tone(), THEME.on_accent());
 		let secondary = button(ButtonVariant::Secondary, 1, THEME);
+		assert_eq!(
+			secondary.shape,
+			InkShape::RoundedRectangle {
+				radius: BUTTON_RADIUS
+			}
+		);
 		assert!(secondary.fill.is_none());
+		assert_eq!(secondary.outline, Some(THEME.outlined_button_border()));
 		assert_eq!(secondary.content_tone(), THEME.ink());
 	}
 
 	#[test]
 	fn containers_default_to_the_marker_and_take_any_wash() {
 		let plain = boxed(1, FillStyle::Hachure, None, THEME);
+		assert_eq!(
+			plain.shape,
+			InkShape::RoundedRectangle { radius: BOX_RADIUS }
+		);
+		assert_eq!(plain.outline, Some(THEME.ink()));
 		assert_eq!(plain.fill.map(|fill| fill.tone), Some(THEME.marker()));
 		let coded = card(2, FillStyle::Solid, Some(THEME.accent_at(1)), THEME);
+		assert_eq!(
+			coded.shape,
+			InkShape::RoundedRectangle {
+				radius: CARD_RADIUS
+			}
+		);
+		assert_eq!(
+			coded.outline,
+			Some(THEME.surface_border(Some(THEME.accent_at(1))))
+		);
 		assert_eq!(coded.content_tone(), THEME.on(THEME.accent_at(1)));
+		let bare_card = card(2, FillStyle::None, None, THEME);
+		assert_eq!(bare_card.outline, Some(THEME.surface_border(None)));
+		let hatched_card = card(2, FillStyle::Hachure, Some(THEME.accent_at(1)), THEME);
+		assert_eq!(hatched_card.outline, Some(THEME.surface_border(None)));
 		assert_eq!(
 			circle(3, FillStyle::None, None, THEME).shape,
 			InkShape::Ellipse
@@ -369,18 +457,60 @@ mod tests {
 	}
 
 	#[test]
-	fn toggles_add_their_mark_only_when_on() {
-		assert!(checkbox(false, 1, THEME).tick.is_none());
-		let checked = checkbox(true, 1, THEME);
-		assert_eq!(checked.tick.map(|tick| tick.shape), Some(InkShape::Check));
-		assert_ne!(
-			checked.tick.map(|tick| tick.seed),
-			Some(checked.square.seed)
+	fn toggles_fill_active_and_add_their_mark_only_when_on() {
+		let unchecked = checkbox(false, 1, THEME);
+		assert_eq!(
+			unchecked.square.shape,
+			InkShape::RoundedRectangle {
+				radius: CHECKBOX_RADIUS
+			}
 		);
-		assert!(radio(false, 1, THEME).dot.is_none());
-		let dot = radio(true, 1, THEME).dot.expect("a dot");
+		assert!(unchecked.square.fill.is_none());
+		assert_eq!(unchecked.square.outline, Some(THEME.control_border()));
+		assert!(unchecked.tick.is_none());
+
+		let checked = checkbox(true, 1, THEME);
+		assert_eq!(
+			checked.square.shape,
+			InkShape::RoundedRectangle {
+				radius: CHECKBOX_RADIUS
+			}
+		);
+		assert!(checked.square.is_solid());
+		assert_eq!(
+			checked.square.fill.map(|fill| fill.tone),
+			Some(THEME.active())
+		);
+		assert_eq!(checked.square.outline, Some(THEME.ink()));
+		let tick = checked.tick.expect("a tick");
+		assert_eq!(tick.shape, InkShape::Check);
+		assert_eq!(tick.outline, Some(THEME.on_active()));
+		assert_ne!(tick.seed, checked.square.seed);
+		assert_eq!(
+			checked.square.drawing().paths[0].paint,
+			InkPaint::Fill(THEME.active())
+		);
+
+		let unselected = radio(false, 1, THEME);
+		assert!(unselected.ring.fill.is_none());
+		assert_eq!(unselected.ring.outline, Some(THEME.control_border()));
+		assert!(unselected.dot.is_none());
+
+		let selected = radio(true, 1, THEME);
+		assert!(selected.ring.is_solid());
+		assert_eq!(
+			selected.ring.fill.map(|fill| fill.tone),
+			Some(THEME.active())
+		);
+		assert_eq!(selected.ring.outline, Some(THEME.ink()));
+		assert_eq!(
+			selected.ring.drawing().paths[0].paint,
+			InkPaint::Fill(THEME.active())
+		);
+		let dot = selected.dot.expect("a dot");
 		assert!(dot.outline.is_none());
 		assert!(dot.is_solid());
+		assert_eq!(dot.fill.map(|fill| fill.tone), Some(THEME.on_active()));
 	}
 
 	#[test]
@@ -388,6 +518,8 @@ mod tests {
 		let off = switch(false, 1, THEME);
 		let on = switch(true, 1, THEME);
 		assert!(off.track.fill.is_none());
+		assert_eq!(off.track.outline, Some(THEME.control_border()));
+		assert_eq!(on.track.outline, Some(THEME.ink()));
 		assert_eq!(on.track.fill.map(|fill| fill.tone), Some(THEME.active()));
 		assert_eq!(off.knob_left, 4.0);
 		assert_eq!(on.knob_left, 28.0);
@@ -395,7 +527,7 @@ mod tests {
 	}
 
 	#[test]
-	fn progress_clamps_and_rounds() {
+	fn progress_clamps_rounds_and_fills_solid() {
 		assert_eq!(progress(0.426, 1, THEME).percent, 43.0);
 		assert_eq!(
 			progress(-1.0, 1, THEME).percent.to_bits(),
@@ -407,6 +539,11 @@ mod tests {
 		let half = progress(0.5, 1, THEME).filling.expect("a filling");
 		assert_eq!(half.canvas.width, PROGRESS_CANVAS.width / 2.0);
 		assert!(half.outline.is_none());
+		assert!(half.is_solid());
+		assert_eq!(half.fill.map(|fill| fill.tone), Some(THEME.active()));
+		let drawing = half.drawing();
+		assert_eq!(drawing.paths.len(), 1);
+		assert_eq!(drawing.paths[0].paint, InkPaint::Fill(THEME.active()));
 	}
 
 	#[test]
@@ -458,6 +595,35 @@ mod tests {
 		);
 		assert_eq!(checkbox(true, 1, theme).square.theme.stroke_width, 4.0);
 		assert_eq!(divider(1, THEME).shape, InkShape::Rule);
-		assert!(input(1, THEME).fill.is_none());
+		assert_eq!(divider(1, THEME).outline, Some(THEME.surface_border(None)));
+		let field = input(1, THEME);
+		assert_eq!(
+			field.shape,
+			InkShape::RoundedRectangle {
+				radius: INPUT_RADIUS
+			}
+		);
+		assert_eq!(field.outline, Some(THEME.control_border()));
+		assert!(field.fill.is_none());
+
+		// Rounded recipes emit distinct rounded contours rather than square paths.
+		for ink in [
+			button(ButtonVariant::Primary, 1, THEME),
+			boxed(1, FillStyle::None, None, THEME),
+			card(1, FillStyle::None, None, THEME),
+			input(1, THEME),
+			checkbox(false, 1, THEME).square,
+		] {
+			let square = Ink {
+				shape: InkShape::Rectangle,
+				..ink
+			};
+			assert_ne!(
+				ink.drawing().paths.last().map(|p| &p.data),
+				square.drawing().paths.last().map(|p| &p.data),
+				"expected rounded outline for {:?}",
+				ink.shape
+			);
+		}
 	}
 }

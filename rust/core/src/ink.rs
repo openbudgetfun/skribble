@@ -27,10 +27,16 @@ use crate::Tone;
 const SKETCH_WEIGHT: f32 = 0.75;
 
 /// What an ink layer draws, in the space of its parent.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum InkShape {
 	/// A rough rectangle around the parent.
 	Rectangle,
+	/// A rough rectangle with rounded corners; `radius` is in nominal canvas
+	/// units and is clamped to half of the shorter inner side.
+	RoundedRectangle {
+		/// Corner radius in nominal canvas units.
+		radius: f64,
+	},
 	/// A rough capsule: a rectangle whose short sides are half circles.
 	Capsule,
 	/// A rough ellipse touching the middle of each side.
@@ -224,6 +230,14 @@ impl Ink {
 		let inner_height = height - inset * 2.0;
 		match self.shape {
 			InkShape::Rectangle => generator.rectangle(inset, inset, inner_width, inner_height),
+			InkShape::RoundedRectangle { radius } => {
+				let radius = if radius.is_finite() {
+					radius.max(0.0)
+				} else {
+					0.0
+				};
+				generator.rounded_rectangle(inset, inset, inner_width, inner_height, [radius; 4])
+			}
 			InkShape::Capsule => {
 				let radius = inner_width.min(inner_height) / 2.0;
 				generator.rounded_rectangle(inset, inset, inner_width, inner_height, [radius; 4])
@@ -324,6 +338,7 @@ mod tests {
 	fn every_shape_draws_something() {
 		for shape in [
 			InkShape::Rectangle,
+			InkShape::RoundedRectangle { radius: 12.0 },
 			InkShape::Capsule,
 			InkShape::Ellipse,
 			InkShape::Rule,
@@ -332,6 +347,40 @@ mod tests {
 		] {
 			assert!(!ink(shape).drawing().is_empty(), "{shape:?}");
 		}
+	}
+
+	#[test]
+	fn rounded_rectangle_uses_the_rough_engine_rounded_path() {
+		let square = ink(InkShape::Rectangle).drawing();
+		let rounded = ink(InkShape::RoundedRectangle { radius: 12.0 }).drawing();
+		assert_ne!(square.paths[0].data, rounded.paths[0].data);
+		// The rounded contour starts past the top-left corner arc rather than
+		// at the square corner (inset = 3.0, radius = 12.0 -> x near 15.0).
+		let start_x: f64 = rounded.paths[0]
+			.data
+			.strip_prefix('M')
+			.expect("starts with M")
+			.trim_start()
+			.split([' ', ','])
+			.next()
+			.expect("x coordinate")
+			.parse()
+			.expect("numeric x");
+		assert!(
+			start_x > 12.0,
+			"expected start past corner arc, got {start_x}"
+		);
+		// Non-finite and negative radii clamp cleanly to zero without panicking.
+		assert!(
+			!ink(InkShape::RoundedRectangle { radius: -5.0 })
+				.drawing()
+				.is_empty()
+		);
+		assert!(
+			!ink(InkShape::RoundedRectangle { radius: f64::NAN })
+				.drawing()
+				.is_empty()
+		);
 	}
 
 	#[test]

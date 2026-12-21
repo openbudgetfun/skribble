@@ -64,7 +64,7 @@ pub fn WiredInput(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let ink = components::input(seed, theme).outlined(crate::border::control(theme, None, false));
+	let ink = components::input(seed, theme);
 	let (drawing, border) = cached_ink(&ink);
 	let outline =
 		FocusOutline::from_ink_drawing(&ink, &drawing, focus, FocusIndicator::WhileFocused, &label);

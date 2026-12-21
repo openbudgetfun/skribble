@@ -5,8 +5,15 @@ use leptoskit::native::FocusIndicator;
 use leptoskit::prelude::*;
 use skribble_core::FillStyle;
 use skribble_core::Tone;
+use skribble_core::colorway;
+use skribble_core::colorway::Rgba;
 use skribble_core::components;
 use skribble_core::components::ButtonVariant;
+
+/// How much of a disabled filled button's accent stays in its paper wash.
+const DISABLED_FILL_WEIGHT: f64 = 0.3;
+/// How opaque a disabled filled button's label is.
+const DISABLED_LABEL_ALPHA: u8 = 0xbf; // (0.75 * 255.0).round()
 
 use crate::Theme;
 use crate::focus::FOCUS;
@@ -78,16 +85,28 @@ pub fn WiredButton(
 	class: Option<String>,
 ) -> Element {
 	let mut ink = components::button(variant, seed, theme);
-	if disabled && variant == ButtonVariant::Primary {
-		ink = ink.filled(
-			FillStyle::Solid,
-			crate::border::disabled_fill(theme, theme.accent()),
-		);
-	}
-	let ink = ink.outlined(crate::border::control(theme, Some(variant), disabled));
 	let label_tone = if disabled {
+		ink = ink.outlined(theme.disabled_border());
 		match variant {
-			ButtonVariant::Primary => crate::border::disabled_filled_label(theme),
+			ButtonVariant::Primary => {
+				let accent = theme.accent();
+				let fill = Tone {
+					light: colorway::mix(accent.light, theme.light.paper, DISABLED_FILL_WEIGHT),
+					dark: colorway::mix(accent.dark, theme.dark.paper, DISABLED_FILL_WEIGHT),
+				};
+				ink = ink.filled(FillStyle::Solid, fill);
+				let readable = theme.on(fill);
+				Tone {
+					light: Rgba {
+						alpha: DISABLED_LABEL_ALPHA,
+						..readable.light
+					},
+					dark: Rgba {
+						alpha: DISABLED_LABEL_ALPHA,
+						..readable.dark
+					},
+				}
+			}
 			ButtonVariant::Secondary => theme.muted_ink(),
 		}
 	} else {

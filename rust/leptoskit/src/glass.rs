@@ -225,7 +225,7 @@ pub fn WiredGlass(
 		(InkShape::Capsule, Canvas::new(160.0, 44.0))
 	};
 	let rim = Ink::outline(shape, canvas.gap(6.0), seed, theme)
-		.outlined(crate::border::surface_tone(theme, surface));
+		.outlined(theme.surface_border(Some(surface)));
 	let rim = match (variant, wash) {
 		(GlassVariant::Tinted, Some(wash)) => rim.filled(FillStyle::Hachure, wash),
 		_ => rim,

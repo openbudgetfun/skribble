@@ -269,6 +269,16 @@ fn marks_use_the_sunshine_marker_and_controls_use_the_sky_active_colour() {
 		assert!(html.contains("text-[#fadb2c]"), "{html}");
 	}
 	for element in [
+		WiredCheckbox::builder()
+			.label("Check")
+			.checked(true)
+			.on_toggle(|_: bool| {})
+			.build(),
+		WiredRadio::builder()
+			.label("Radio")
+			.selected(true)
+			.on_select(|| {})
+			.build(),
 		WiredSwitch::builder()
 			.label("On")
 			.on(true)
@@ -384,7 +394,7 @@ fn controls_render_their_aria_roles_and_states() {
 }
 
 #[test]
-fn a_ticked_checkbox_draws_the_tick_as_ink() {
+fn a_ticked_checkbox_draws_the_active_fill_and_tick_as_ink() {
 	let unticked = html(
 		WiredCheckbox::builder()
 			.label("A")
@@ -400,8 +410,53 @@ fn a_ticked_checkbox_draws_the_tick_as_ink() {
 			.build(),
 	);
 	assert_eq!(ink_svgs(&unticked).len(), 1);
-	assert_eq!(ink_svgs(&ticked).len(), 2);
+	let svgs = ink_svgs(&ticked);
+	assert_eq!(
+		svgs.len(),
+		3,
+		"active fill, square outline, and tick: {ticked}"
+	);
+	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
+	assert!(ticked.contains("text-[#60ccfc]"), "active fill: {ticked}");
+	assert!(
+		has_tone(&ticked, "#2a1a40", "#181232"),
+		"tick uses on_active: {ticked}"
+	);
 	assert!(!ticked.contains('✓'));
+}
+
+#[test]
+fn a_selected_radio_fills_active_with_an_on_active_dot() {
+	let unselected = html(
+		WiredRadio::builder()
+			.label("Pencil")
+			.selected(false)
+			.on_select(|| {})
+			.build(),
+	);
+	let selected = html(
+		WiredRadio::builder()
+			.label("Pencil")
+			.selected(true)
+			.on_select(|| {})
+			.build(),
+	);
+	assert_eq!(ink_svgs(&unselected).len(), 1);
+	let svgs = ink_svgs(&selected);
+	assert_eq!(
+		svgs.len(),
+		3,
+		"active fill, ring outline, and dot: {selected}"
+	);
+	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
+	assert!(
+		selected.contains("text-[#60ccfc]"),
+		"active fill: {selected}"
+	);
+	assert!(
+		has_tone(&selected, "#2a1a40", "#181232"),
+		"dot uses on_active: {selected}"
+	);
 }
 
 #[test]
@@ -453,13 +508,15 @@ fn server_rendering_is_byte_stable() {
 }
 
 #[test]
-fn progress_hachure_keeps_its_density_at_every_value() {
+fn progress_fills_solid_at_its_share_of_the_track() {
 	let quarter = html(WiredProgress::builder().label("Upload").value(0.25).build());
 	let svgs = ink_svgs(&quarter);
 	assert_eq!(svgs.len(), 2, "a filling and a track");
 	// The filling's canvas is a quarter of the 240-unit track, so it stretches
 	// by the same factor as the track does.
 	assert!(svgs[0].contains("viewBox=\"0 0 60 24\""), "{}", svgs[0]);
+	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
+	assert!(!svgs[0].contains("stroke=\"currentColor\""), "{}", svgs[0]);
 	assert!(svgs[1].contains("viewBox=\"0 0 240 24\""), "{}", svgs[1]);
 }
 
