@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Package the bundled skribble fonts and attach the zips to a GitHub release.
+# Package the bundled skribble fonts and SkribbleMono Nerd Font archives and
+# attach the zips to a GitHub release.
 #
 # Covers every font package: skribble_font_recursive and the three Skribble
 # Noto packages (skribble_font_noto, skribble_font_noto_sketch,
-# skribble_font_noto_lively). skribble_font_recursive must exist at the tag; a
-# Noto package missing at the tag is skipped, so older tags still re-attach. The all-scripts Skribble Noto kit is attached separately
-# by scripts/release/publish_noto_kit.sh.
+# skribble_font_noto_lively), plus the three SkribbleMono Nerd Font archives
+# built from the tag's SkribbleMono faces via
+# packages/skribble_font_roughen/bin/nerd_fonts.dart. skribble_font_recursive
+# must exist at the tag; a Noto package missing at the tag is skipped, so older
+# tags still re-attach. The all-scripts Skribble Noto kit is attached
+# separately by scripts/release/publish_noto_kit.sh.
 #
 # Local replacement for the "Attach the font zips to the release" step of
 # .github/workflows/publish.yml, for releases published from a developer
@@ -68,10 +72,12 @@ for arg in "$@"; do
   esac
 done
 
-command -v zip >/dev/null || {
-  echo "Error: 'zip' is required but was not found on PATH." >&2
-  exit 1
-}
+for tool in zip dart fontforge python3; do
+  command -v "$tool" >/dev/null || {
+    echo "Error: '$tool' is required but was not found on PATH." >&2
+    exit 1
+  }
+done
 
 cd "$ROOT_DIR"
 
@@ -111,6 +117,8 @@ fi
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 
+recursive_fonts_dir=""
+
 for package in "${FONT_PACKAGES[@]}"; do
   # skribble_font_recursive keeps its faces in lib/fonts, where apps declare
   # them from; it used assets/fonts before 0.5, as the other packages do.
@@ -131,6 +139,10 @@ for package in "${FONT_PACKAGES[@]}"; do
 
   git archive "$TAG" "$fonts_path" "$pubspec_path" | tar -x -C "$scratch"
 
+  if [[ "$package" == skribble_font_recursive ]]; then
+    recursive_fonts_dir="$scratch/$fonts_path"
+  fi
+
   echo "Packaging $package fonts from $TAG..."
   "$SCRIPT_DIR/package_fonts.sh" \
     "$scratch/$fonts_path" \
@@ -138,6 +150,21 @@ for package in "${FONT_PACKAGES[@]}"; do
     "$TAG" \
     "$scratch/$pubspec_path"
 done
+
+if [[ -n "$recursive_fonts_dir" && -f "$recursive_fonts_dir/SkribbleMonoGentle-Regular.ttf" ]]; then
+  nerd_sources="$ROOT_DIR/tool/asset_sources.txt"
+  if git show "$TAG:tool/asset_sources.txt" 2>/dev/null | grep -q '^# \[nerd-fonts\]'; then
+    git show "$TAG:tool/asset_sources.txt" >"$scratch/asset_sources.txt"
+    nerd_sources="$scratch/asset_sources.txt"
+  fi
+
+  echo "Building SkribbleMono Nerd Font archives from $TAG..."
+  dart run "$ROOT_DIR/packages/skribble_font_roughen/bin/nerd_fonts.dart" \
+    --fonts-dir "$recursive_fonts_dir" \
+    --output "$scratch/artifacts" \
+    --sources "$nerd_sources" \
+    --tag "$TAG"
+fi
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo

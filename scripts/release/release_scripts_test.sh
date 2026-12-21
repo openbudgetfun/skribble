@@ -1091,6 +1091,86 @@ assert_eq "release.yml runs attribute_release_pr.sh before and after monochange 
 # shellcheck disable=SC2016
 assert_not_contains "release.yml no longer appends to the release PR body itself" '"${body}"$' "$(cat "$RELEASE_WORKFLOW")"
 
+echo "=== 8. publish_fonts.sh: dry run includes SkribbleMono Nerd Font archives ==="
+
+assert_contains "publish_fonts.sh invokes nerd_fonts.dart" \
+	"packages/skribble_font_roughen/bin/nerd_fonts.dart" "$(cat "$SCRIPT_DIR/publish_fonts.sh")"
+assert_contains "publish.yml attaches font zips via publish_fonts.sh" \
+	"./scripts/release/publish_fonts.sh" "$(cat "$PUBLISH_WORKFLOW")"
+
+FONTS_STUB_BIN="$TMP_ROOT/fonts-stub-bin"
+mkdir -p "$FONTS_STUB_BIN"
+FONTS_DART_LOG="$TMP_ROOT/fonts-dart.log"
+
+cat >"$FONTS_STUB_BIN/zip" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+# Stub zip: create the archive path (first non-flag argument).
+for arg in "$@"; do
+	if [[ "$arg" != -* ]]; then
+		touch "$arg"
+		exit 0
+	fi
+done
+exit 1
+EOF
+chmod +x "$FONTS_STUB_BIN/zip"
+
+cat >"$FONTS_STUB_BIN/fontforge" <<'EOF'
+#!/usr/bin/env bash
+exit 0
+EOF
+chmod +x "$FONTS_STUB_BIN/fontforge"
+
+cat >"$FONTS_STUB_BIN/python3" <<'EOF'
+#!/usr/bin/env bash
+exit 0
+EOF
+chmod +x "$FONTS_STUB_BIN/python3"
+
+cat >"$FONTS_STUB_BIN/dart" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >>"$STUB_FONTS_DART_LOG"
+out_dir=""
+tag=""
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+	--output)
+		out_dir="$2"
+		shift 2
+		;;
+	--tag)
+		tag="$2"
+		shift 2
+		;;
+	*)
+		shift
+		;;
+	esac
+done
+mkdir -p "$out_dir"
+for level in Gentle Playful Expressive; do
+	touch "$out_dir/SkribbleMono${level}NerdFont-${tag}.zip"
+done
+EOF
+chmod +x "$FONTS_STUB_BIN/dart"
+
+latest_main_tag="$(git -C "$ROOT_DIR" tag --list 'v[0-9]*' --sort=-v:refname | head -n1)"
+if [[ -n "$latest_main_tag" ]]; then
+	: >"$FONTS_DART_LOG"
+	fonts_out="$(PATH="$FONTS_STUB_BIN:$PATH" STUB_FONTS_DART_LOG="$FONTS_DART_LOG" \
+		"$SCRIPT_DIR/publish_fonts.sh" "$latest_main_tag" --dry-run)"
+	assert_contains "publish_fonts.sh --dry-run invokes nerd_fonts.dart" \
+		"packages/skribble_font_roughen/bin/nerd_fonts.dart" "$(cat "$FONTS_DART_LOG")"
+	assert_contains "publish_fonts.sh --dry-run lists SkribbleMonoGentleNerdFont zip" \
+		"SkribbleMonoGentleNerdFont-${latest_main_tag}.zip" "$fonts_out"
+	assert_contains "publish_fonts.sh --dry-run lists SkribbleMonoPlayfulNerdFont zip" \
+		"SkribbleMonoPlayfulNerdFont-${latest_main_tag}.zip" "$fonts_out"
+	assert_contains "publish_fonts.sh --dry-run lists SkribbleMonoExpressiveNerdFont zip" \
+		"SkribbleMonoExpressiveNerdFont-${latest_main_tag}.zip" "$fonts_out"
+fi
+
 echo
 printf 'Results: %d passed, %d failed\n' "$PASSED" "$FAILED"
 [[ "$FAILED" -eq 0 ]]
