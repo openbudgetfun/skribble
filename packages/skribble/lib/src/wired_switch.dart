@@ -14,8 +14,11 @@ class WiredSwitch extends HookWidget {
   final bool value;
 
   /// Called with the new value when the switch is tapped or activated with
-  /// Enter or Space. Null disables the switch and removes it from focus
-  /// traversal.
+  /// Enter or Space.
+  ///
+  /// Null disables the switch: taps are ignored, it leaves focus traversal,
+  /// and the track outline and knob draw in the theme's disabled color with no
+  /// active wash.
   final ValueChanged<bool>? onChanged;
 
   /// The track's fill while on. Defaults to the theme's `activeColor`.
@@ -60,6 +63,7 @@ class WiredSwitch extends HookWidget {
       end: _trackWidth - _thumbSize,
     );
 
+    final enabled = onChanged != null;
     final effectiveActiveColor = activeColor ?? theme.activeColor;
     final effectiveInactiveColor = inactiveColor ?? theme.fillColor;
     return Semantics(
@@ -91,12 +95,15 @@ class WiredSwitch extends HookWidget {
                       fillColor: value
                           ? effectiveActiveColor
                           : effectiveInactiveColor,
-                      borderColor: value
+                      borderColor: !enabled
+                          ? theme.disabledTextColor
+                          : value
                           ? theme.borderColor
                           : theme.controlBorderColor,
                     ),
-                    // The off track stays bare paper unless a colour is given.
-                    fillerType: value || inactiveColor != null
+                    // The off track stays bare paper unless a colour is
+                    // given. A disabled switch keeps no wash at all.
+                    fillerType: enabled && (value || inactiveColor != null)
                         ? RoughFilter.solidFiller
                         : RoughFilter.noFiller,
                   ),
@@ -111,7 +118,9 @@ class WiredSwitch extends HookWidget {
                         strokeWidth: theme.strokeWidth,
                         diameterRatio: 1,
                         fillColor: theme.fillColor,
-                        borderColor: theme.borderColor,
+                        borderColor: enabled
+                            ? theme.borderColor
+                            : theme.disabledTextColor,
                       ),
                       fillerType: RoughFilter.solidFiller,
                     ),

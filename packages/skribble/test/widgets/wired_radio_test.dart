@@ -257,5 +257,119 @@ void main() {
             'of nullability meaning disabled.',
       );
     });
+
+    testWidgets(
+      'disabled radio paints a muted ring and dot in light and dark themes',
+      (tester) async {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            WiredColorway.sunny,
+            brightness: brightness,
+          );
+          final muted = brightness == Brightness.light
+              ? WiredPalette.mutedInk
+              : WiredPalette.mutedPaper;
+          expect(theme.disabledTextColor, muted);
+
+          for (final selected in [false, true]) {
+            await pumpWired(
+              tester,
+              WiredRadio<String>(
+                value: 'a',
+                groupValue: selected ? 'a' : 'b',
+                onChanged: null,
+              ),
+              theme: theme,
+            );
+
+            final canvases = tester
+                .widgetList<WiredCanvas>(
+                  findWiredIn<WiredCanvas>(
+                    findWired<WiredRadio<String>>(),
+                  ),
+                )
+                .toList();
+            expect(
+              canvases,
+              hasLength(selected ? 2 : 1),
+              reason: 'A selected radio also draws its dot.',
+            );
+
+            final ringCanvas = canvases.first;
+            final ring = ringCanvas.painter as WiredCircleBase;
+            expect(ring.borderColor, muted);
+            expect(
+              ring.strokeWidth,
+              selected ? theme.strokeWidth : theme.controlStrokeWidth,
+            );
+            expect(
+              ringCanvas.fillerType,
+              RoughFilter.noFiller,
+              reason: 'A disabled selected radio draws no active wash.',
+            );
+
+            if (selected) {
+              final dotCanvas = canvases.last;
+              final dot = dotCanvas.painter as WiredCircleBase;
+              expect(dot.fillColor, muted);
+              expect(dot.borderColor, muted);
+              expect(dot.strokeWidth, theme.strokeWidth);
+              expect(dotCanvas.fillerType, RoughFilter.solidFiller);
+            }
+          }
+        }
+      },
+    );
+
+    testWidgets(
+      'enabled radio keeps its active wash and inks in light and dark themes',
+      (tester) async {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            WiredColorway.sunny,
+            brightness: brightness,
+          );
+          for (final selected in [false, true]) {
+            await pumpWired(
+              tester,
+              WiredRadio<String>(
+                value: 'a',
+                groupValue: selected ? 'a' : 'b',
+                onChanged: (_) {},
+              ),
+              theme: theme,
+            );
+
+            final canvases = tester
+                .widgetList<WiredCanvas>(
+                  findWiredIn<WiredCanvas>(
+                    findWired<WiredRadio<String>>(),
+                  ),
+                )
+                .toList();
+            expect(canvases, hasLength(selected ? 2 : 1));
+
+            final ringCanvas = canvases.first;
+            final ring = ringCanvas.painter as WiredCircleBase;
+            expect(
+              ring.borderColor,
+              selected ? theme.borderColor : theme.controlBorderColor,
+            );
+            expect(
+              ringCanvas.fillerType,
+              selected ? RoughFilter.solidFiller : RoughFilter.noFiller,
+            );
+            if (selected) {
+              expect(ring.fillColor, theme.activeColor);
+              final dotCanvas = canvases.last;
+              final dot = dotCanvas.painter as WiredCircleBase;
+              expect(dot.fillColor, theme.onActiveColor);
+              expect(dot.borderColor, theme.onActiveColor);
+              expect(dotCanvas.fillerType, RoughFilter.solidFiller);
+            }
+          }
+        }
+      },
+    );
   });
 }
