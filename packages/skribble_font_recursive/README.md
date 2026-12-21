@@ -72,6 +72,10 @@ The families are registered under their plain names, such as `SkribblePlayful`, 
 
 `WiredFont` and `WiredRoughness` in the core `skribble` package own the family names; this package owns the bytes. Keep the two in step when upgrading.
 
+## Terminal Nerd Fonts
+
+Want `SkribbleMono` in your terminal with Powerline, Font Awesome, Devicons, Octicons, Codicons, Material Design, Weather, and Seti icons? Each [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) attaches pre-patched `SkribbleMono{Gentle,Playful,Expressive}NerdFont-<tag>.zip` archives (both `Nerd Font` and `Nerd Font Mono` variants) without bloating this Flutter package. See the [SkribbleMono Nerd Font guide](https://openbudgetfun.github.io/skribble/guides/nerd-fonts) to download, install, and configure your terminal.
+
 ### Upgrading from 0.4
 
 Before 0.5 this package registered all 129 faces itself, so every app that depended on `skribble` shipped them, even with the default Skribble Noto Sketch lettering. Apps that select `WiredFont.casual`, `.linear`, or `.mono` now declare the faces as above. A `TextStyle` that named `package: 'skribble_font_recursive'` drops the `package`.

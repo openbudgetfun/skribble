@@ -168,6 +168,14 @@ Each bundled font family ships as a versioned zip attached to the GitHub release
 
 Every zip contains the family's four faces (Regular, Bold, Italic, and BoldItalic) and the `OFL.txt` license.
 
+`publish_fonts.sh` also builds and attaches three terminal Nerd Font archives from the tag's `SkribbleMono` faces using `packages/skribble_font_roughen/bin/nerd_fonts.dart` (FontForge and fonttools come from the `devenv` shell, and the pinned `FontPatcher.zip` version and SHA-256 live in `tool/asset_sources.txt`). Patched TTFs are never committed to Git:
+
+- `SkribbleMonoGentleNerdFont-<tag>.zip`
+- `SkribbleMonoPlayfulNerdFont-<tag>.zip`
+- `SkribbleMonoExpressiveNerdFont-<tag>.zip`
+
+Each Nerd Font zip contains eight TTFs (four styles each for `Nerd Font` and `--mono` `Nerd Font Mono`), `OFL.txt`, and `LICENSE-NERD-FONTS.txt`. See [SkribbleMono Nerd Font for terminals](../guides/nerd-fonts) for installation and terminal configuration.
+
 The family list is read from the `fonts:` block of `packages/skribble/pubspec.yaml`, so declaring a new family is enough to ship it. `package_fonts.sh` fails when a declared family has no matching TTFs, or when a TTF in the fonts directory is not claimed by any declared family, so a release cannot silently drop a family. Ten families are bundled today; the four-family list this replaced omitted the six Linear and Mono families that were already declared in the package.
 
 The publish workflow checks out the release tag, so it packages fonts with the `package_fonts.sh` committed at that tag. A later fix to the script reaches new tags only; use `publish:fonts` to attach the full set to a release that was tagged before the fix.
