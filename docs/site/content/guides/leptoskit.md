@@ -9,6 +9,10 @@ description: leptoskit apps get skribble's hand-drawn components, charts, and ma
 
 The integration lives in this repository at `rust/leptoskit` and builds on [`skribble_core`](rust), skribble's framework-free design system for Rust. skribble supplies the colours, the component ink, the charts, and the maps; leptoskit turns them into components.
 
+## Notebook styling
+
+`leptoskit_skribble` draws with skribble's Notebook defaults: white paper and a 2 px pen in the light theme, paper ink on a deep indigo night in the dark theme. Cards, dividers, and glass panels mix 46% of the readable ink into their surface for at least 3:1 contrast on both papers, while `WiredBox` keeps the full 2 px ink. Idle controls use 70% ink at 1.5 px, secondary buttons use 85% when enabled, and enabled primary buttons, selected marks, and focus keep the full pen. Disabled controls remain accessible as disabled without fading the whole element with opacity: outlines soften to 46%, labels take the theme's muted ink (or 75% opacity on a disabled primary button), and a disabled primary button keeps a 30% accent wash mixed toward paper. The bundled examples use plain skribble Noto (`SkribbleNoto-Regular.ttf`).
+
 ## Install
 
 Install the crate from crates.io. Each release names the leptoskit version it builds against, and its minor version follows leptoskit's.

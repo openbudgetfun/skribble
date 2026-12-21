@@ -3,6 +3,7 @@
 use leptoskit::native::Element;
 use leptoskit::native::FocusIndicator;
 use leptoskit::prelude::*;
+use skribble_core::FillStyle;
 use skribble_core::Tone;
 use skribble_core::components;
 use skribble_core::components::ButtonVariant;
@@ -76,11 +77,22 @@ pub fn WiredButton(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let ink = components::button(variant, seed, theme).outlined(crate::border::control(
-		theme,
-		Some(variant),
-		disabled,
-	));
+	let mut ink = components::button(variant, seed, theme);
+	if disabled && variant == ButtonVariant::Primary {
+		ink = ink.filled(
+			FillStyle::Solid,
+			crate::border::disabled_fill(theme, theme.accent()),
+		);
+	}
+	let ink = ink.outlined(crate::border::control(theme, Some(variant), disabled));
+	let label_tone = if disabled {
+		match variant {
+			ButtonVariant::Primary => crate::border::disabled_filled_label(theme),
+			ButtonVariant::Secondary => theme.muted_ink(),
+		}
+	} else {
+		ink.content_tone()
+	};
 	let (drawing, border) = cached_ink(&ink);
 	let outline = FocusOutline::from_ink_drawing(
 		&ink,
@@ -92,17 +104,12 @@ pub fn WiredButton(
 
 	let button = Pressable(label.clone())
 		.class("self-start items-center justify-center min-h-11 px-5 py-3")
-		.class(tone_class("text", ink.content_tone()))
+		.class(tone_class("text", label_tone))
 		.enabled(!disabled)
 		.child(border)
 		.child(outline.indicator())
 		.child(Text(label).class("text-[17px] font-semibold text-center"))
 		.on_press(on_press);
 	let button = outline.control(button);
-	let button = if disabled {
-		button.class("opacity-50")
-	} else {
-		button
-	};
 	with_class(button, class)
 }

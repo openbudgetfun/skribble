@@ -85,6 +85,7 @@ fn controls() -> Vec<Control> {
 			screen: || {
 				WiredButton::builder()
 					.label("Cancel")
+					.variant(ButtonVariant::Secondary)
 					.on_press(|| {})
 					.build()
 			},
@@ -350,7 +351,7 @@ fn focus_redraws_the_outline_heavier_in_the_focus_pen_and_blur_removes_it() {
 					.stroke_width
 			}
 			"WiredButton (secondary)" => {
-				components::button(ButtonVariant::default(), 1, theme)
+				components::button(ButtonVariant::Secondary, 1, theme)
 					.theme
 					.stroke_width
 			}

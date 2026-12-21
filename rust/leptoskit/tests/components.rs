@@ -95,6 +95,84 @@ fn a_disabled_button_cannot_be_pressed() {
 }
 
 #[test]
+fn disabled_controls_report_disabled_and_use_muted_tones_without_opacity() {
+	let mut tester = mount(|| {
+		View()
+			.class("gap-3 p-4")
+			.child(
+				WiredButton::builder()
+					.label("Primary")
+					.disabled(true)
+					.on_press(|| panic!("disabled buttons ignore presses"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredButton::builder()
+					.label("Secondary")
+					.variant(ButtonVariant::Secondary)
+					.disabled(true)
+					.on_press(|| panic!("disabled buttons ignore presses"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredCheckbox::builder()
+					.label("Check")
+					.checked(true)
+					.disabled(true)
+					.on_toggle(|_: bool| panic!("disabled checkboxes ignore toggles"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredRadio::builder()
+					.label("Radio")
+					.selected(true)
+					.disabled(true)
+					.on_select(|| panic!("disabled radios ignore selection"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredSwitch::builder()
+					.label("Switch")
+					.on(true)
+					.disabled(true)
+					.on_toggle(|_: bool| panic!("disabled switches ignore toggles"))
+					.build()
+					.into_view(),
+			)
+	});
+	let theme = Theme::SKRIBBLE;
+	let muted = ink::color(theme.muted_ink().light);
+	let mut primary_label = theme.ink().light;
+	primary_label.alpha = 0xbf;
+	let primary_label = ink::color(primary_label);
+
+	for (role, name, expected) in [
+		(Role::Button, "Primary", primary_label),
+		(Role::Button, "Secondary", muted),
+		(Role::Checkbox, "Check", muted),
+		(Role::Radio, "Radio", muted),
+		(Role::Switch, "Switch", muted),
+	] {
+		let finder = Finder::aria_role(role, name);
+		let widget = tester.find(&finder).expect("one disabled control");
+		assert_eq!(widget.props.enabled, Some(false), "{name}");
+		assert_eq!(
+			widget.props.opacity, None,
+			"{name} is not faded with opacity"
+		);
+		assert_eq!(widget.props.color, Some(expected), "{name}");
+		assert!(
+			tester.tap(&finder).is_err(),
+			"{name} ignores presses while disabled"
+		);
+	}
+}
+
+#[test]
 fn buttons_are_easy_to_hit_and_shrink_to_their_label() {
 	let tester = mount(|| {
 		View().class("w-full p-4").child(
