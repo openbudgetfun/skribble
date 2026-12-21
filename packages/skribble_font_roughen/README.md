@@ -25,4 +25,14 @@ dart run skribble_font_roughen input.ttf output.ttf --jitter 10 --family MyInk
 
 Strength is measured per 1,000 font units and accepts 0–50. Zero preserves geometry. The bundled levels use 12, 20, and 28; the CLI and `FontRoughener` default to 20 (Playful). Family names accept 1–48 ASCII letters, digits, or hyphens and must start with a letter. For variable input, first use `fonttools varLib.instancer input.ttf --no-optimize --no-recalc-timestamp -o expanded.ttf`.
 
-Tests cover malformed input, deterministic serialization, full outline coverage, preserved variation tables, intermediate instances, shaping, checksums, and weight/italic metadata for all static faces. See the documentation site's font comparison for interactive specimens and `../skribble/tool/font/VARIABLE-SOURCE.md` for source provenance.
+## Build SkribbleMono Nerd Fonts
+
+To generate the three terminal Nerd Font release archives (`SkribbleMono{Gentle,Playful,Expressive}NerdFont-<tag>.zip`) from the committed `SkribbleMono` faces:
+
+```bash
+devenv shell -- dart run packages/skribble_font_roughen/bin/nerd_fonts.dart --tag dev
+```
+
+The tool downloads and SHA-256-verifies the pinned `FontPatcher.zip` recorded under `# [nerd-fonts]` in `tool/asset_sources.txt`, patches both `Nerd Font` and `--mono` `Nerd Font Mono` variants across all four core styles (24 faces), preserves `post.isFixedPitch`, verifies representative codepoints and advance widths with `fonttools`, and writes the zips into `build/nerd-fonts/`. Patched TTFs and zips are release assets and are never committed to Git.
+
+Tests cover malformed input, deterministic serialization, full outline coverage, preserved variation tables, intermediate instances, shaping, checksums, weight/italic metadata for all static faces, and Nerd Fonts provenance, naming, option parsing, and verification logic. See the documentation site's font comparison for interactive specimens and `../skribble/tool/font/VARIABLE-SOURCE.md` for source provenance.

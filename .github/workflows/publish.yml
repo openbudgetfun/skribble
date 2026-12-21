@@ -263,9 +263,11 @@ jobs:
           "$runner" "$RELEASE_TAG" --output "$RUNNER_TEMP/publish-release.json"
         shell: devenv shell -- bash -e {0}
 
-      # Font zips belong to the main group's `v<version>` release only;
-      # companion, Rust, npm, and site tags skip this step. This runs after
-      # the GitHub release exists, and packages from the tag's committed fonts.
+      # Font zips (bundled families plus SkribbleMono Nerd Font archives patched
+      # with FontForge and verified with fonttools from the devenv shell) belong
+      # to the main group's `v<version>` release only; companion, Rust, npm, and
+      # site tags skip this step. This runs after the GitHub release exists, and
+      # builds from the tag's committed fonts.
       - name: Attach the font zips to the release
         if: startsWith(steps.verify_tag.outputs.release_tag, 'v')
         env:

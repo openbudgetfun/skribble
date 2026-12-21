@@ -73,3 +73,11 @@ NotoSans[wdth,wght].ttf version=2.015 commit=c4a321e123e4d4ff315f57f4e0adf294fe3
 # packages/skribble/lib/src/generated/skribble_glyphs.g.dart. Original artwork,
 # released with skribble under the MIT license.
 skribble-glyphs version=checked-in license=MIT
+
+# [nerd-fonts]
+# Official Nerd Fonts patcher used at release time to produce the SkribbleMono
+# Nerd Font archives (generated on release, never committed to Git). The
+# archive checksum is verified before running FontForge by
+# packages/skribble_font_roughen/bin/nerd_fonts.dart.
+nerd-fonts version=3.5.1 license=MIT homepage=https://www.nerdfonts.com
+FontPatcher.zip url=https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FontPatcher.zip sha256=42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a

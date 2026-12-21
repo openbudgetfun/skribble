@@ -346,15 +346,16 @@ in
       description = "Build the landing page and serve it locally (PORT, default 8080).";
       binary = "bash";
     };
-    # Releases are prepared on a developer machine, so the font zips that the
-    # publish workflow used to attach on tag pushes are uploaded from here.
+    # Releases are prepared on a developer machine, so the font zips (including
+    # the SkribbleMono Nerd Font archives built with FontForge) that the publish
+    # workflow attaches on tag pushes are uploaded from here.
     "publish:fonts" = {
       exec = ''
         set -e
         cd "$DEVENV_ROOT"
         ./scripts/release/publish_fonts.sh "$@"
       '';
-      description = "Package the bundled fonts and attach them to a GitHub release (--dry-run to preview).";
+      description = "Package the bundled fonts and SkribbleMono Nerd Font archives and attach them to a GitHub release (--dry-run to preview).";
       binary = "bash";
     };
     # Animated emoji as Lottie files, exported from the tag's own sources.
