@@ -45,8 +45,41 @@ const MAX_CACHED_DRAWING_PATHS: usize = 8;
 const MAX_CACHED_DRAWING_BYTES: usize = 8192;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
+enum ShapeKey {
+	Rectangle,
+	RoundedRectangle(u64),
+	Capsule,
+	Ellipse,
+	Rule,
+	Underline,
+	Check,
+}
+
+impl ShapeKey {
+	fn from_shape(shape: InkShape) -> Self {
+		match shape {
+			InkShape::Rectangle => Self::Rectangle,
+			InkShape::RoundedRectangle { radius } => {
+				let normalized = if radius.is_finite() {
+					radius.max(0.0)
+				} else {
+					0.0
+				};
+				// Normalize `-0.0` to `+0.0` so equal radii share a cache slot.
+				Self::RoundedRectangle((normalized + 0.0).to_bits())
+			}
+			InkShape::Capsule => Self::Capsule,
+			InkShape::Ellipse => Self::Ellipse,
+			InkShape::Rule => Self::Rule,
+			InkShape::Underline => Self::Underline,
+			InkShape::Check => Self::Check,
+		}
+	}
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 struct InkKey {
-	shape: Discriminant<InkShape>,
+	shape: ShapeKey,
 	width_bits: u64,
 	height_bits: u64,
 	inset_bits: u64,
@@ -61,7 +94,7 @@ struct InkKey {
 impl InkKey {
 	fn from_ink(ink: &Ink) -> Self {
 		Self {
-			shape: std::mem::discriminant(&ink.shape),
+			shape: ShapeKey::from_shape(ink.shape),
 			width_bits: ink.canvas.width.to_bits(),
 			height_bits: ink.canvas.height.to_bits(),
 			inset_bits: ink.canvas.inset.to_bits(),
@@ -425,6 +458,13 @@ mod tests {
 		let different = Ink { seed: 99, ..rect };
 		let (other_drawing, _) = cached_ink(&different);
 		assert_ne!(first_drawing.paths, other_drawing.paths);
+
+		let small_radius = ink(InkShape::RoundedRectangle { radius: 6.0 });
+		let large_radius = ink(InkShape::RoundedRectangle { radius: 16.0 });
+		assert_ne!(
+			cached_drawing(&small_radius).paths,
+			cached_drawing(&large_radius).paths
+		);
 
 		// Filling past MAX_CACHE_ENTRIES clears cleanly without growing unbounded.
 		for seed in 1000..1000 + (MAX_CACHE_ENTRIES as i64) + 16 {

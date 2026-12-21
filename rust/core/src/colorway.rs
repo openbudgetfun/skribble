@@ -88,6 +88,158 @@ impl Rgba {
 	}
 }
 
+/// The linear sRGB component of an 8-bit channel.
+fn to_linear(channel: u8) -> f64 {
+	let srgb = f64::from(channel) / 255.0;
+	if srgb <= 0.040_45 {
+		srgb / 12.92
+	} else {
+		((srgb + 0.055) / 1.055).powf(2.4)
+	}
+}
+
+/// The sRGB gamma-encoded component, clamped to 0..=1.
+fn to_gamma(linear: f64) -> f64 {
+	let value = if linear <= 0.003_130_8 {
+		12.92 * linear
+	} else {
+		1.055 * linear.powf(1.0 / 2.4) - 0.055
+	};
+	value.clamp(0.0, 1.0)
+}
+
+/// Converts an sRGB colour to `OKLab` `(L, a, b)`.
+fn to_oklab(color: Rgba) -> (f64, f64, f64) {
+	let r = to_linear(color.red);
+	let g = to_linear(color.green);
+	let b = to_linear(color.blue);
+	let l = (0.412_221_470_8 * r + 0.536_332_536_3 * g + 0.051_445_992_9 * b).cbrt();
+	let m = (0.211_903_498_2 * r + 0.680_699_545_1 * g + 0.107_396_956_6 * b).cbrt();
+	let s = (0.088_302_461_9 * r + 0.281_718_837_6 * g + 0.629_978_700_5 * b).cbrt();
+	(
+		0.210_454_255_3 * l + 0.793_617_785_0 * m - 0.004_072_046_8 * s,
+		1.977_998_495_1 * l - 2.428_592_205_0 * m + 0.450_593_709_9 * s,
+		0.025_904_037_1 * l + 0.782_771_766_2 * m - 0.808_675_766_0 * s,
+	)
+}
+
+/// Converts `OKLab` `(L, a, b)` and straight alpha (0..=1) back to 8-bit sRGB.
+fn from_oklab(lightness: f64, a: f64, b: f64, alpha: f64) -> Rgba {
+	let l = (lightness + 0.396_337_777_4 * a + 0.215_803_757_3 * b).powi(3);
+	let m = (lightness - 0.105_561_345_8 * a - 0.063_854_172_8 * b).powi(3);
+	let s = (lightness - 0.089_484_177_5 * a - 1.291_485_548_0 * b).powi(3);
+	let channel = |value: f64| (value * 255.0).round() as u8;
+	Rgba::new(
+		channel(to_gamma(
+			4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s,
+		)),
+		channel(to_gamma(
+			-1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s,
+		)),
+		channel(to_gamma(
+			-0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701_0 * s,
+		)),
+		channel(alpha.clamp(0.0, 1.0)),
+	)
+}
+
+/// Composites `foreground` over `background` using straight Porter-Duff
+/// source-over alpha blending, matching Flutter's `Color.alphaBlend`.
+pub(crate) fn alpha_blend(foreground: Rgba, background: Rgba) -> Rgba {
+	let fg_a = f64::from(foreground.alpha) / 255.0;
+	if foreground.alpha == 0 {
+		return background;
+	}
+	if foreground.alpha == 0xff {
+		return foreground;
+	}
+	let bg_a = f64::from(background.alpha) / 255.0;
+	let out_a = fg_a + bg_a * (1.0 - fg_a);
+	if out_a <= 0.0 {
+		return Rgba::new(0, 0, 0, 0);
+	}
+	let blend = |top: u8, bottom: u8| {
+		let value = (f64::from(top) * fg_a + f64::from(bottom) * bg_a * (1.0 - fg_a)) / out_a;
+		value.round().clamp(0.0, 255.0) as u8
+	};
+	Rgba::new(
+		blend(foreground.red, background.red),
+		blend(foreground.green, background.green),
+		blend(foreground.blue, background.blue),
+		(out_a * 255.0).round().clamp(0.0, 255.0) as u8,
+	)
+}
+
+/// `amount` of `color` mixed into `base` in the `OKLab` colour space: the same
+/// colour as Flutter's `WiredPalette.mix` and CSS
+/// `color-mix(in oklab, color amount, base)`.
+///
+/// `amount` is clamped to `0.0` (all `base`) through `1.0` (all `color`);
+/// `NaN` counts as `0.0`. Alpha blends linearly, and channels round to 8 bits.
+pub fn mix(color: Rgba, base: Rgba, amount: f64) -> Rgba {
+	let t = if amount.is_nan() {
+		0.0
+	} else {
+		amount.clamp(0.0, 1.0)
+	};
+	if t == 0.0 {
+		return base;
+	}
+	if t == 1.0 {
+		return color;
+	}
+	let (la, aa, ba) = to_oklab(color);
+	let (lb, ab, bb) = to_oklab(base);
+	let alpha_a = f64::from(color.alpha) / 255.0;
+	let alpha_b = f64::from(base.alpha) / 255.0;
+	from_oklab(
+		lb + (la - lb) * t,
+		ab + (aa - ab) * t,
+		bb + (ba - bb) * t,
+		alpha_b + (alpha_a - alpha_b) * t,
+	)
+}
+
+/// A tint of `wash` for a large surface on dark paper (`night`), matching
+/// Flutter's `WiredPalette.nightTint`: `amount` of `wash` mixed into `night`
+/// in `OKLab` with chroma lifted 1.8×, remapping warm washes (OKLCH hue 20° to
+/// 140°) into deep berry tones so yellows and oranges stay vibrant instead of
+/// turning olive or grey-mauve.
+pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
+	const LIFT: f64 = 1.8;
+	let t = if amount.is_nan() {
+		0.0
+	} else {
+		amount.clamp(0.0, 1.0)
+	};
+	if t == 0.0 {
+		return night;
+	}
+	let (la, aa, ba) = to_oklab(wash);
+	let (lb, ab, bb) = to_oklab(night);
+	let lightness = lb + (la - lb) * t;
+	let wash_chroma = aa.hypot(ba);
+	let wash_hue = ba.atan2(aa).to_degrees().rem_euclid(360.0);
+	let night_alpha = f64::from(night.alpha) / 255.0;
+	if (20.0..=140.0).contains(&wash_hue) && wash_chroma > 0.02 {
+		let hue = (355.0 - (wash_hue - 58.0) * 0.625).to_radians();
+		let strength = (wash_chroma / 0.12).min(1.0) * (t / 0.14).min(1.0);
+		let chroma = 0.10 * strength;
+		return from_oklab(
+			lightness + 0.02 * strength,
+			chroma * hue.cos(),
+			chroma * hue.sin(),
+			night_alpha,
+		);
+	}
+	from_oklab(
+		lightness,
+		(ab + (aa - ab) * t) * LIFT,
+		(bb + (ba - bb) * t) * LIFT,
+		night_alpha,
+	)
+}
+
 /// Whichever of `ink` and `paper` reads better on `background`: the colour
 /// for a label, icon, or number drawn on a wash. Ties go to `ink`.
 ///
@@ -206,6 +358,14 @@ impl Appearance {
 		match self {
 			Self::Light => swatch::MUTED_INK,
 			Self::Dark => swatch::MUTED_PAPER,
+		}
+	}
+
+	/// The ink for errors: cherry red on paper and glowing cherry on night.
+	pub const fn error(self) -> Rgba {
+		match self {
+			Self::Light => swatch::CHERRY,
+			Self::Dark => swatch::CHERRY_GLOW,
 		}
 	}
 
@@ -414,6 +574,38 @@ mod tests {
 		for appearance in Appearance::ALL {
 			assert!(appearance.ink().contrast(appearance.paper()) >= 7.0);
 			assert!(appearance.muted_ink().contrast(appearance.paper()) >= 4.5);
+			assert!(appearance.error().contrast(appearance.paper()) >= 4.5);
 		}
+	}
+
+	#[test]
+	fn oklab_mix_and_night_tint_match_flutter() {
+		assert_eq!(mix(swatch::SKY, swatch::PAPER, 0.0), swatch::PAPER);
+		assert_eq!(mix(swatch::SKY, swatch::PAPER, 1.0), swatch::SKY);
+		assert_eq!(mix(swatch::SKY, swatch::PAPER, f64::NAN), swatch::PAPER);
+		assert_eq!(mix(swatch::INK, swatch::PAPER, 0.46), Rgba::hex(0x95_8e_a3));
+		assert_eq!(
+			mix(swatch::PAPER, swatch::NIGHT, 0.46),
+			Rgba::hex(0x77_76_8b)
+		);
+		assert_eq!(mix(swatch::INK, swatch::PAPER, 0.70), Rgba::hex(0x63_58_76));
+		assert_eq!(
+			mix(swatch::PAPER, swatch::NIGHT, 0.70),
+			Rgba::hex(0xb1_b0_bd)
+		);
+		assert_eq!(mix(swatch::INK, swatch::PAPER, 0.85), Rgba::hex(0x45_38_5b));
+		assert_eq!(
+			mix(swatch::PAPER, swatch::NIGHT, 0.85),
+			Rgba::hex(0xd7_d7_de)
+		);
+		assert_eq!(
+			night_tint(swatch::SUNSHINE, swatch::NIGHT, 0.14),
+			Rgba::hex(0x4f_1d_4c)
+		);
+		assert_eq!(
+			night_tint(swatch::SKY, swatch::NIGHT, 0.14),
+			Rgba::hex(0x1f_21_63)
+		);
+		assert_eq!(night_tint(swatch::SKY, swatch::NIGHT, 0.0), swatch::NIGHT);
 	}
 }

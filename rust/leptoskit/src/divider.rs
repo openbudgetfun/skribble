@@ -38,7 +38,7 @@ pub fn WiredDivider(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let ink = crate::border::surface(components::divider(seed, theme));
+	let ink = components::divider(seed, theme);
 	let divider = View()
 		.role(Role::Separator)
 		.aria_orientation(Orientation::Horizontal)

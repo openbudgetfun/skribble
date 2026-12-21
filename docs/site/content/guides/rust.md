@@ -42,20 +42,20 @@ let drawing = save.drawing();
 let svg = drawing.to_svg(Appearance::Light);
 ```
 
-| Recipe      | Draws                                                                   |
-| ----------- | ----------------------------------------------------------------------- |
-| `button`    | A rough rectangle, filled with the accent for the primary action        |
-| `boxed`     | A rough rectangle, optionally filled; the fill defaults to the marker   |
-| `card`      | A roomier rectangle for grouped content                                 |
-| `circle`    | A rough ellipse, for stickers and step numbers                          |
-| `badge`     | A small capsule filled with the accent                                  |
-| `input`     | The frame around a text field                                           |
-| `divider`   | A rough horizontal rule                                                 |
-| `checkbox`  | A rough square, and a tick when checked                                 |
-| `radio`     | A rough circle, and a dot when selected                                 |
-| `switch`    | A capsule that fills with the marker, and a knob that slides to the end |
-| `progress`  | A rough track and a hachure filling as wide as the share done           |
-| `highlight` | An underline, circle, box, strike, or marker around text                |
+| Recipe      | Draws                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------- |
+| `button`    | A rough rounded rectangle, filled with the accent for the primary action              |
+| `boxed`     | A rough rounded rectangle, optionally filled; the fill defaults to the marker         |
+| `card`      | A roomier rounded rectangle for grouped content, with a softened surface border       |
+| `circle`    | A rough ellipse, for stickers and step numbers                                        |
+| `badge`     | A small capsule filled with the accent                                                |
+| `input`     | A rounded frame around a text field in the idle control border tone                   |
+| `divider`   | A rough horizontal rule in the softened surface border tone                           |
+| `checkbox`  | A rough rounded square that fills with the active colour and gets a tick when checked |
+| `radio`     | A rough circle that fills with the active colour and gets a dot when selected         |
+| `switch`    | A capsule that fills with the active colour, and a knob that slides to the end        |
+| `progress`  | A rough track and a solid active filling as wide as the share done                    |
+| `highlight` | An underline, circle, box, strike, or marker around text                              |
 
 Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build.
 
@@ -67,16 +67,18 @@ Buttons and controls are at least 44 pixels tall and grow with their text. Conte
 
 ## 3. Colour it
 
-The [Notebook patterns](vivid-design#choose-a-pattern) apply to Rust too. Use one `ButtonVariant::Primary` per task and let the component recipes choose the pen width. The default `Theme` is the sunny colourway, the same one the Flutter widgets and `skribble_jaspr` use: deep indigo ink on clean paper, paper ink on a deep indigo night in dark mode, a sunshine marker, a tomato accent, a sky-blue `active()` colour for switched-on controls, and six washes for colour-coding content. Outlines are 1.6 pixels wide with playful roughness.
+The [Notebook patterns](vivid-design#choose-a-pattern) apply to Rust too. Use one `ButtonVariant::Primary` per task and let the component recipes choose the pen width and border tone. The default `Theme` is the sunny colourway, the same one the Flutter widgets and `skribble_jaspr` use: deep indigo ink on clean paper, paper ink on a deep indigo night in dark mode, a sunshine marker, a tomato accent, a sky-blue `active()` colour for switched-on controls, an `error()` role (`CHERRY` / `CHERRY_GLOW`), and six washes for colour-coding content. Notebook uses a 2.0-pixel base pen with playful roughness: cards and dividers draw at half width (1.0 px), idle controls and secondary buttons at three quarters (1.5 px), and primary buttons, selected marks, and focus at full width (2.0 px). Softened outline tones (`surface_border`, `control_border`, `outlined_button_border`, `disabled_border`) mix ink into the surface in OKLab so each role steps up in contrast.
 
-| Role        | Used by                                                                                       |
-| ----------- | --------------------------------------------------------------------------------------------- |
-| `ink`       | Outlines, running text, pen marks                                                             |
-| `paper`     | The page behind everything                                                                    |
-| `marker`    | Marker highlights, switch tracks, progress, and the default fill of boxes, cards, and circles |
-| `accent`    | The primary button and badges: the one loud action on a screen                                |
-| `washes`    | Colour-coding, read with `theme.accent_at(index)`                                             |
-| `muted_ink` | Disabled labels                                                                               |
+| Role        | Used by                                                                                        |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| `ink`       | Outlines, running text, pen marks                                                              |
+| `paper`     | The page behind everything                                                                     |
+| `marker`    | Marker highlights and the default fill of boxes, cards, and circles                            |
+| `accent`    | The primary button and badges: the one loud action on a screen                                 |
+| `active`    | Switched-on and filled controls: switch tracks, checked checkboxes, selected radios, progress  |
+| `error`     | Errors: cherry red on light paper and glowing cherry on night (`theme.error()`)                |
+| `washes`    | Colour-coding with `theme.accent_at(index)` and soft surface tints with `theme.tint_at(index)` |
+| `muted_ink` | Disabled labels                                                                                |
 
 Pick another colourway with `Theme::colorway`: `Sunny` (the default), `Berry`, `Ocean`, `Citrus`, or `Quiet` for briefs that ask for calm. A `Theme` is a light and a dark `Palette`, a `stroke_width`, and a `roughness`, so you can also start from one and change what you need:
 
@@ -93,7 +95,7 @@ pub const MINT_ACTIONS: Theme = Theme {
 };
 ```
 
-Every colour is a `Tone`: one `Rgba` for the light appearance and one for the dark. Labels on a wash use `theme.on(wash)`, which picks the ink or paper with the better contrast in each appearance, and `Ink::content_tone` does this for solid fills. The `colorway` module holds the named `swatch`es (the same values as Flutter's `WiredPalette`), the `Colorway`s, and WCAG contrast helpers.
+Every colour is a `Tone`: one `Rgba` for the light appearance and one for the dark. Labels on a wash use `theme.on(wash)`, which picks the ink or paper with the better contrast in each appearance, and `Ink::content_tone` does this for solid fills. Large surfaces can use `theme.tint_at(index)` for a 30% OKLab wash tint on paper or Flutter's lifted `nightTint` on night paper. The `colorway` module holds the named `swatch`es (the same values as Flutter's `WiredPalette`), the `Colorway`s, WCAG contrast helpers, and the OKLab `mix` and `night_tint` functions.
 
 ## 4. Scribble
 

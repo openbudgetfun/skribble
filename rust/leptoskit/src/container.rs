@@ -125,7 +125,7 @@ pub fn WiredCard(
 	/// The card's content.
 	children: Children,
 ) -> Element {
-	let ink = crate::border::surface(components::card(seed, fill_style, fill, theme));
+	let ink = components::card(seed, fill_style, fill, theme);
 	inked(ink, "gap-3 px-6 py-5", class, children)
 }
 
