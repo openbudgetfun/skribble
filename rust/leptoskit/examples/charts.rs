@@ -148,16 +148,16 @@ fn page() -> Element {
 		.build()
 }
 
-/// skribble's lettering, Skribble Noto Sketch, from this repository.
+/// skribble's lettering, Skribble Noto, from this repository.
 const FONT_DIR: &str = concat!(
 	env!("CARGO_MANIFEST_DIR"),
-	"/../../packages/skribble_font_noto_sketch/assets/fonts"
+	"/../../packages/skribble_font_noto/assets/fonts"
 );
-const FONT_FILE: &str = "SkribbleNotoSketch-Regular.ttf";
+const FONT_FILE: &str = "SkribbleNoto-Regular.ttf";
 
-const PAGE_CSS: &str = "html,body{margin:0;height:100%}@font-face{font-family:'SkribbleNotoSketch'\
-                        ;src:url('SkribbleNotoSketch-Regular.ttf') format('truetype')}body \
-                        *{font-family:'SkribbleNotoSketch','Segoe Print','Bradley Hand',cursive}";
+const PAGE_CSS: &str = "html,body{margin:0;height:100%}@font-face{font-family:'SkribbleNoto'\
+                        ;src:url('SkribbleNoto-Regular.ttf') format('truetype')}body \
+                        *{font-family:'SkribbleNoto','Segoe Print','Bradley Hand',cursive}";
 
 fn main() -> std::io::Result<()> {
 	let path = std::env::args_os()

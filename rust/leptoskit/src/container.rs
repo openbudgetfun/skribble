@@ -97,7 +97,7 @@ pub fn WiredBox(
 	/// The content drawn over the ink.
 	children: Children,
 ) -> Element {
-	let ink = crate::border::surface(components::boxed(seed, fill_style, fill, theme));
+	let ink = components::boxed(seed, fill_style, fill, theme);
 	inked(ink, "px-5 py-3", class, children)
 }
 

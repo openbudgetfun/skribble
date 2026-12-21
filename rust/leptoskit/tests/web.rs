@@ -48,14 +48,186 @@ fn ink_follows_dark_mode_through_its_text_colour() {
 			.build(),
 	);
 	assert!(ink_svgs(&html)[0].contains("currentColor"), "{html}");
-	assert!(html.contains("text-[#2a1a40]"), "indigo ink: {html}");
+	// The box's text and its ink both keep the full indigo ink and paper ink.
+	assert_eq!(html.matches("text-[#2a1a40]").count(), 2, "{html}");
 	assert!(
-		html.contains(&format!(
-			"dark:text-[{}]",
-			Theme::SKRIBBLE.dark.ink.css_hex()
-		)),
+		html.contains("dark:text-[#ffffff]"),
 		"paper ink on night: {html}"
 	);
+	assert!(
+		!html.contains("text-[#958ea3]"),
+		"boxes keep full ink: {html}"
+	);
+}
+
+/// Whether `html` carries `light` in the light appearance and `dark` at night,
+/// as the two sorted Tailwind classes `text-[#…]` and `dark:text-[#…]`.
+fn has_tone(html: &str, light: &str, dark: &str) -> bool {
+	html.contains(&format!("text-[{light}]")) && html.contains(&format!("dark:text-[{dark}]"))
+}
+
+#[test]
+fn cards_and_dividers_soften_to_the_surface_tone() {
+	for html in [
+		html(
+			WiredCard::builder()
+				.children(Fragment::new().with(Text("Card")))
+				.build(),
+		),
+		html(WiredDivider::builder().build()),
+	] {
+		assert!(
+			has_tone(&html, "#958ea3", "#77768b"),
+			"46% ink passes 3:1 on both papers: {html}"
+		);
+	}
+}
+
+#[test]
+fn buttons_keep_primary_ink_and_use_softened_disabled_styling() {
+	let primary = html(WiredButton::builder().label("Save").on_press(|| {}).build());
+	assert_eq!(
+		primary.matches("text-[#2a1a40]").count(),
+		2,
+		"the label and outline keep full ink: {primary}"
+	);
+	assert!(primary.contains("dark:text-[#ffffff]"), "{primary}");
+	assert!(!primary.contains("text-[#45385b]"), "{primary}");
+
+	let secondary = html(
+		WiredButton::builder()
+			.label("Cancel")
+			.variant(ButtonVariant::Secondary)
+			.on_press(|| {})
+			.build(),
+	);
+	assert!(
+		has_tone(&secondary, "#45385b", "#d7d7de"),
+		"85% ink outline: {secondary}"
+	);
+
+	let disabled_primary = html(
+		WiredButton::builder()
+			.label("Saving")
+			.disabled(true)
+			.on_press(|| {})
+			.build(),
+	);
+	assert!(disabled_primary.contains("disabled"), "{disabled_primary}");
+	assert!(
+		has_tone(&disabled_primary, "#958ea3", "#77768b"),
+		"46% disabled outline: {disabled_primary}"
+	);
+	assert!(
+		has_tone(&disabled_primary, "#ffd5cb", "#542e41"),
+		"30% accent wash on paper: {disabled_primary}"
+	);
+	assert!(
+		has_tone(&disabled_primary, "#2a1a40bf", "#ffffffbf"),
+		"75% label: {disabled_primary}"
+	);
+	assert!(
+		!disabled_primary.contains("opacity-50"),
+		"{disabled_primary}"
+	);
+
+	let disabled_secondary = html(
+		WiredButton::builder()
+			.label("Later")
+			.variant(ButtonVariant::Secondary)
+			.disabled(true)
+			.on_press(|| {})
+			.build(),
+	);
+	assert!(
+		disabled_secondary.contains("disabled"),
+		"{disabled_secondary}"
+	);
+	assert!(
+		has_tone(&disabled_secondary, "#958ea3", "#77768b"),
+		"46% disabled outline: {disabled_secondary}"
+	);
+	assert!(
+		has_tone(&disabled_secondary, "#6c5984", "#bcb1d3"),
+		"muted label: {disabled_secondary}"
+	);
+	assert!(
+		!disabled_secondary.contains("opacity-50"),
+		"{disabled_secondary}"
+	);
+}
+
+#[test]
+fn idle_toggles_soften_and_disabled_toggles_use_muted_content() {
+	for idle in [
+		html(
+			WiredCheckbox::builder()
+				.label("Email")
+				.checked(false)
+				.on_toggle(|_: bool| {})
+				.build(),
+		),
+		html(
+			WiredRadio::builder()
+				.label("Pencil")
+				.selected(false)
+				.on_select(|| {})
+				.build(),
+		),
+		html(
+			WiredSwitch::builder()
+				.label("Dark paper")
+				.on(false)
+				.on_toggle(|_: bool| {})
+				.build(),
+		),
+	] {
+		assert!(
+			has_tone(&idle, "#635876", "#b1b0bd"),
+			"70% ink idle outline: {idle}"
+		);
+	}
+
+	for disabled in [
+		html(
+			WiredCheckbox::builder()
+				.label("Email")
+				.checked(true)
+				.disabled(true)
+				.on_toggle(|_: bool| {})
+				.build(),
+		),
+		html(
+			WiredRadio::builder()
+				.label("Pencil")
+				.selected(true)
+				.disabled(true)
+				.on_select(|| {})
+				.build(),
+		),
+		html(
+			WiredSwitch::builder()
+				.label("Dark paper")
+				.on(true)
+				.disabled(true)
+				.on_toggle(|_: bool| {})
+				.build(),
+		),
+	] {
+		assert!(
+			has_tone(&disabled, "#6c5984", "#bcb1d3"),
+			"muted outline and mark: {disabled}"
+		);
+		assert!(
+			!disabled.contains("text-[#958ea3]") && !disabled.contains("text-[#77768b]"),
+			"disabled toggles do not use the 46% button outline: {disabled}"
+		);
+		assert!(
+			!disabled.contains("text-[#60ccfc]"),
+			"disabled toggles keep no active wash: {disabled}"
+		);
+		assert!(!disabled.contains("opacity-50"), "{disabled}");
+	}
 }
 
 #[test]

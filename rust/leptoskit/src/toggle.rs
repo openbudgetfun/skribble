@@ -9,6 +9,7 @@ use leptoskit::native::Element;
 use leptoskit::native::FocusIndicator;
 use leptoskit::native::Role;
 use leptoskit::prelude::*;
+use skribble_core::FillStyle;
 use skribble_core::Ink;
 use skribble_core::InkDrawing;
 use skribble_core::Tone;
@@ -54,16 +55,18 @@ fn toggle_row(
 		.aria_checked(checked)
 		.enabled(!disabled)
 		.class("self-start flex-row items-center gap-3 min-h-11")
-		.class(tone_class("text", theme.ink()))
+		.class(tone_class(
+			"text",
+			if disabled {
+				theme.muted_ink()
+			} else {
+				theme.ink()
+			},
+		))
 		.child(drawing)
 		.child(Text(label).class("text-base"))
 		.on_press(on_press);
-	let row = outline.control(row);
-	if disabled {
-		row.class("opacity-50")
-	} else {
-		row
-	}
+	outline.control(row)
 }
 
 /// A checkbox drawn by hand: a rough square that gets a tick.
@@ -108,7 +111,13 @@ pub fn WiredCheckbox(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let ink = components::checkbox(checked, seed, theme);
+	let mut ink = components::checkbox(checked, seed, theme);
+	ink.square = ink
+		.square
+		.outlined(crate::border::toggle(theme, checked, disabled));
+	if disabled {
+		ink.tick = ink.tick.map(|tick| tick.outlined(theme.muted_ink()));
+	}
 	let (square_drawing, square_layer) = cached_ink(&ink.square);
 	let outline = mark_focus(&ink.square, &square_drawing, focus, &label);
 	let drawing = View()
@@ -189,7 +198,15 @@ pub fn WiredRadio(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let ink = components::radio(selected, seed, theme);
+	let mut ink = components::radio(selected, seed, theme);
+	ink.ring = ink
+		.ring
+		.outlined(crate::border::toggle(theme, selected, disabled));
+	if disabled {
+		ink.dot = ink
+			.dot
+			.map(|dot| dot.filled(FillStyle::Solid, theme.muted_ink()));
+	}
 	let (ring_drawing, ring_layer) = cached_ink(&ink.ring);
 	let outline = mark_focus(&ink.ring, &ring_drawing, focus, &label);
 	let drawing = View()
@@ -210,8 +227,8 @@ pub fn WiredRadio(
 	with_class(row, class)
 }
 
-/// A switch drawn by hand: a rough capsule that fills with the marker, and a
-/// knob that slides to the end.
+/// A switch drawn by hand: a rough capsule that fills with the active
+/// colour, and a knob that slides to the end.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -250,7 +267,18 @@ pub fn WiredSwitch(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let ink = components::switch(on, seed, theme);
+	let mut ink = components::switch(on, seed, theme);
+	if disabled {
+		// A disabled switch keeps no active wash, like a disabled checked
+		// checkbox; the muted track and knob show its state.
+		ink.track = ink.track.filled(FillStyle::None, theme.active());
+	}
+	ink.track = ink
+		.track
+		.outlined(crate::border::toggle(theme, on, disabled));
+	ink.knob = ink
+		.knob
+		.outlined(crate::border::toggle(theme, true, disabled));
 	let (track_drawing, track_layer) = cached_ink(&ink.track);
 	let outline = mark_focus(&ink.track, &track_drawing, focus, &label);
 	let drawing = View()

@@ -8,6 +8,7 @@ use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
+use leptoskit::native::Color;
 use leptoskit::native::Drawing;
 use leptoskit::native::Element;
 use leptoskit::native::NativeKind;
@@ -15,6 +16,7 @@ use leptoskit::native::Role;
 use leptoskit::native::Tristate;
 use leptoskit::native::VectorScaling;
 use leptoskit::prelude::*;
+use leptoskit::yoga::NodeId;
 // leptoskit grew a `Theme` of its own, so the glob alone would leave the name
 // ambiguous; the explicit import keeps skribble's colours.
 use leptoskit_skribble::Theme;
@@ -31,6 +33,38 @@ fn mount(render: impl FnMut() -> Element + 'static) -> WidgetTester {
 
 fn checked(widget: &Widget) -> Option<Tristate> {
 	widget.props.aria().checked
+}
+
+/// The committed node with ARIA `role` and accessible name `name`.
+fn node_for(tester: &WidgetTester, role: Role, name: &str) -> NodeId {
+	let surface = tester.surface();
+	let mut pending: Vec<NodeId> = surface.root().into_iter().collect();
+	while let Some(id) = pending.pop() {
+		let props = surface.props(id);
+		if props.aria().effective_role(surface.kind(id)) == Some(role)
+			&& props.accessible_name() == Some(name)
+		{
+			return id;
+		}
+		pending.extend(surface.children(id).iter().copied());
+	}
+	panic!("no {role:?} named {name}");
+}
+
+/// The resolved colours of every vector in `root`'s subtree.
+fn ink_colors(tester: &WidgetTester, root: NodeId) -> Vec<Color> {
+	let surface = tester.surface();
+	let mut colors = Vec::new();
+	let mut pending = vec![root];
+	while let Some(id) = pending.pop() {
+		if surface.kind(id) == NativeKind::Vector
+			&& let Some(color) = surface.props(id).color
+		{
+			colors.push(color);
+		}
+		pending.extend(surface.children(id).iter().copied());
+	}
+	colors
 }
 
 /// The ink a `WiredBox` commits at `seed`, as the native renderer drew it.
@@ -91,6 +125,147 @@ fn a_disabled_button_cannot_be_pressed() {
 		tester
 			.tap(&Finder::aria_role(Role::Button, "Save"))
 			.is_err()
+	);
+}
+
+#[test]
+fn disabled_controls_report_disabled_and_use_muted_tones_without_opacity() {
+	let mut tester = mount(|| {
+		View()
+			.class("gap-3 p-4")
+			.child(
+				WiredButton::builder()
+					.label("Primary")
+					.disabled(true)
+					.on_press(|| panic!("disabled buttons ignore presses"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredButton::builder()
+					.label("Secondary")
+					.variant(ButtonVariant::Secondary)
+					.disabled(true)
+					.on_press(|| panic!("disabled buttons ignore presses"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredCheckbox::builder()
+					.label("Check")
+					.checked(true)
+					.disabled(true)
+					.on_toggle(|_: bool| panic!("disabled checkboxes ignore toggles"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredRadio::builder()
+					.label("Radio")
+					.selected(true)
+					.disabled(true)
+					.on_select(|| panic!("disabled radios ignore selection"))
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredSwitch::builder()
+					.label("Switch")
+					.on(true)
+					.disabled(true)
+					.on_toggle(|_: bool| panic!("disabled switches ignore toggles"))
+					.build()
+					.into_view(),
+			)
+	});
+	let theme = Theme::SKRIBBLE;
+	let muted = ink::color(theme.muted_ink().light);
+	let mut primary_label = theme.ink().light;
+	primary_label.alpha = 0xbf;
+	let primary_label = ink::color(primary_label);
+
+	for (role, name, expected) in [
+		(Role::Button, "Primary", primary_label),
+		(Role::Button, "Secondary", muted),
+		(Role::Checkbox, "Check", muted),
+		(Role::Radio, "Radio", muted),
+		(Role::Switch, "Switch", muted),
+	] {
+		let finder = Finder::aria_role(role, name);
+		let widget = tester.find(&finder).expect("one disabled control");
+		assert_eq!(widget.props.enabled, Some(false), "{name}");
+		assert_eq!(
+			widget.props.opacity, None,
+			"{name} is not faded with opacity"
+		);
+		assert_eq!(widget.props.color, Some(expected), "{name}");
+		assert!(
+			tester.tap(&finder).is_err(),
+			"{name} ignores presses while disabled"
+		);
+	}
+}
+
+#[test]
+fn disabled_toggles_use_muted_ink_for_outlines_and_marks() {
+	let tester = mount(|| {
+		View()
+			.class("gap-3 p-4")
+			.child(
+				WiredCheckbox::builder()
+					.label("Check")
+					.checked(true)
+					.disabled(true)
+					.on_toggle(|_: bool| {})
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredRadio::builder()
+					.label("Radio")
+					.selected(true)
+					.disabled(true)
+					.on_select(|| {})
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredSwitch::builder()
+					.label("Switch")
+					.on(true)
+					.disabled(true)
+					.on_toggle(|_: bool| {})
+					.build()
+					.into_view(),
+			)
+	});
+	let theme = Theme::SKRIBBLE;
+	let muted = ink::color(theme.muted_ink().light);
+	let paper = ink::color(theme.paper().light);
+	let active = ink::color(theme.active().light);
+	let disabled_border = ink::color(colorway::Rgba::hex(0x95_8e_a3));
+
+	let checkbox = ink_colors(&tester, node_for(&tester, Role::Checkbox, "Check"));
+	assert_eq!(checkbox.len(), 2, "square and tick: {checkbox:?}");
+	assert!(checkbox.iter().all(|&color| color == muted), "{checkbox:?}");
+
+	let radio = ink_colors(&tester, node_for(&tester, Role::Radio, "Radio"));
+	assert_eq!(radio.len(), 2, "ring and dot: {radio:?}");
+	assert!(radio.iter().all(|&color| color == muted), "{radio:?}");
+
+	let switch = ink_colors(&tester, node_for(&tester, Role::Switch, "Switch"));
+	assert!(switch.contains(&muted), "muted track and knob: {switch:?}");
+	assert!(
+		switch.iter().all(|&color| color == muted || color == paper),
+		"only muted ink and paper: {switch:?}"
+	);
+	assert!(
+		!switch.contains(&active),
+		"no active wash while disabled: {switch:?}"
+	);
+	assert!(
+		!switch.contains(&disabled_border),
+		"no button border tone on toggles: {switch:?}"
 	);
 }
 

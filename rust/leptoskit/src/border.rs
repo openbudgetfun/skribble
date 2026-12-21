@@ -6,6 +6,17 @@ use skribble_core::Theme;
 use skribble_core::Tone;
 use skribble_core::colorway::Rgba;
 
+/// How much ink a surface or disabled outline mixes into its paper.
+const SURFACE_WEIGHT: f64 = 0.46;
+/// The readable ink mixed into paper for idle controls.
+const CONTROL_WEIGHT: f64 = 0.7;
+/// The readable ink mixed into paper for outline-only secondary buttons.
+const SECONDARY_WEIGHT: f64 = 0.85;
+/// How much of a disabled filled button's accent stays in its paper wash.
+const DISABLED_FILL_WEIGHT: f64 = 0.3;
+/// How opaque a disabled filled button's label is.
+const DISABLED_LABEL_ALPHA: f64 = 0.75;
+
 pub(crate) fn surface(ink: Ink) -> Ink {
 	let wash = ink
 		.fill
@@ -15,7 +26,53 @@ pub(crate) fn surface(ink: Ink) -> Ink {
 }
 
 pub(crate) fn surface_tone(theme: Theme, wash: Tone) -> Tone {
-	border(theme, wash, 0.4)
+	border(theme, wash, SURFACE_WEIGHT)
+}
+
+/// The softened outline of a disabled control, on paper.
+pub(crate) fn disabled_tone(theme: Theme) -> Tone {
+	border(theme, theme.paper(), SURFACE_WEIGHT)
+}
+
+/// The outline of a toggle: full ink when checked, selected, or on; the idle
+/// control tone otherwise; and muted ink when disabled, following Flutter's
+/// checkbox disabled policy.
+pub(crate) fn toggle(theme: Theme, active: bool, disabled: bool) -> Tone {
+	if disabled {
+		theme.muted_ink()
+	} else if active {
+		theme.ink()
+	} else {
+		control(theme, None, false)
+	}
+}
+
+/// The pale paper wash of a disabled filled button: 30% of `wash` mixed into
+/// paper in `OKLab`.
+pub(crate) fn disabled_fill(theme: Theme, wash: Tone) -> Tone {
+	Tone {
+		light: mix(wash.light, theme.light.paper, DISABLED_FILL_WEIGHT),
+		dark: mix(wash.dark, theme.dark.paper, DISABLED_FILL_WEIGHT),
+	}
+}
+
+/// The label of a disabled filled button: the readable ink on its pale wash,
+/// at 75% opacity.
+pub(crate) fn disabled_filled_label(theme: Theme) -> Tone {
+	let fill = disabled_fill(theme, theme.accent());
+	let alpha = (DISABLED_LABEL_ALPHA * 255.0).round() as u8;
+	let label = |palette: Palette, fill: Rgba| {
+		let chosen = if fill.contrast(palette.ink) >= fill.contrast(palette.paper) {
+			palette.ink
+		} else {
+			palette.paper
+		};
+		Rgba { alpha, ..chosen }
+	};
+	Tone {
+		light: label(theme.light, fill.light),
+		dark: label(theme.dark, fill.dark),
+	}
 }
 
 pub(crate) fn control(
@@ -23,17 +80,16 @@ pub(crate) fn control(
 	variant: Option<skribble_core::components::ButtonVariant>,
 	disabled: bool,
 ) -> Tone {
-	border(
-		theme,
-		theme.paper(),
-		if disabled {
-			0.4
-		} else if variant == Some(skribble_core::components::ButtonVariant::Secondary) {
-			0.85
-		} else {
-			0.7
-		},
-	)
+	if disabled {
+		return disabled_tone(theme);
+	}
+	match variant {
+		Some(skribble_core::components::ButtonVariant::Primary) => theme.ink(),
+		Some(skribble_core::components::ButtonVariant::Secondary) => {
+			border(theme, theme.paper(), SECONDARY_WEIGHT)
+		}
+		None => border(theme, theme.paper(), CONTROL_WEIGHT),
+	}
 }
 
 fn border(theme: Theme, wash: Tone, weight: f64) -> Tone {
@@ -63,7 +119,7 @@ fn over_paper(wash: Rgba, paper: Rgba) -> Rgba {
 	)
 }
 
-// OKLab is a linear transform of cube-root LMS. Interpolating here cancels
+// `OKLab` is a linear transform of cube-root LMS. Interpolating here cancels
 // the forward and inverse transforms without changing the blend.
 fn cones(color: Rgba) -> [f64; 3] {
 	let [red, green, blue] = [color.red, color.green, color.blue].map(|value| {
@@ -107,6 +163,7 @@ fn mix(ink: Rgba, base: Rgba, weight: f64) -> Rgba {
 mod tests {
 	use super::*;
 	use skribble_core::FillStyle;
+	use skribble_core::colorway::Appearance;
 	use skribble_core::components;
 	use skribble_core::components::ButtonVariant;
 
@@ -116,14 +173,14 @@ mod tests {
 		let wash = Tone::fixed(Rgba::hex(0x60_cc_fc));
 		let card = components::card(1, FillStyle::Solid, Some(wash), theme);
 		let edge = Tone {
-			light: Rgba::hex(0x51_80_ac),
-			dark: Rgba::hex(0x45_7b_a5),
+			light: Rgba::hex(0x4e_75_a0),
+			dark: Rgba::hex(0x41_70_99),
 		};
 		assert_eq!(surface(card), card.outlined(edge));
 		let patterned = card.filled(FillStyle::Hachure, wash);
 		let paper = Tone {
-			light: Rgba::hex(0xa2_9c_af),
-			dark: Rgba::hex(0x69_68_7f),
+			light: Rgba::hex(0x95_8e_a3),
+			dark: Rgba::hex(0x77_76_8b),
 		};
 		assert_eq!(surface(patterned), patterned.outlined(paper));
 		assert_eq!(control(theme, Some(ButtonVariant::Secondary), true), paper);
@@ -136,8 +193,27 @@ mod tests {
 			light: Rgba::hex(0x63_58_76),
 			dark: Rgba::hex(0xb1_b0_bd),
 		};
+		let secondary = Tone {
+			light: Rgba::hex(0x45_38_5b),
+			dark: Rgba::hex(0xd7_d7_de),
+		};
 		assert_eq!(control(theme, None, false), idle);
-		assert_eq!(control(theme, Some(ButtonVariant::Primary), false), idle);
+		assert_eq!(
+			control(theme, Some(ButtonVariant::Primary), false),
+			theme.ink()
+		);
+		assert_eq!(
+			control(theme, Some(ButtonVariant::Primary), false).light,
+			Rgba::hex(0x2a_1a_40)
+		);
+		assert_eq!(
+			control(theme, Some(ButtonVariant::Primary), false).dark,
+			Rgba::hex(0xff_ff_ff)
+		);
+		assert_eq!(
+			control(theme, Some(ButtonVariant::Secondary), false),
+			secondary
+		);
 		assert_eq!(
 			control(theme, Some(ButtonVariant::Secondary), false).light,
 			mix(theme.light.ink, theme.light.paper, 0.85)
@@ -145,5 +221,42 @@ mod tests {
 		theme.light.ink = Rgba::hex(0x12_34_56);
 		assert_eq!(control(theme, None, false).light, theme.light.ink);
 		assert_eq!(surface_tone(theme, theme.marker()).light, theme.light.ink);
+	}
+
+	#[test]
+	fn surface_tones_read_against_paper_and_disabled_outlines_match_them() {
+		let theme = Theme::SKRIBBLE;
+		let surface = surface_tone(theme, theme.paper());
+		assert_eq!(surface.light, Rgba::hex(0x95_8e_a3));
+		assert_eq!(surface.dark, Rgba::hex(0x77_76_8b));
+		assert_eq!(disabled_tone(theme), surface);
+		for appearance in Appearance::ALL {
+			let paper = theme.paper().get(appearance);
+			let edge = surface.get(appearance);
+			let ratio = edge.contrast(paper);
+			assert!(ratio >= 3.0, "{appearance:?}: {ratio}");
+		}
+	}
+
+	#[test]
+	fn toggles_keep_full_ink_when_active_and_soften_when_idle_or_disabled() {
+		let theme = Theme::SKRIBBLE;
+		assert_eq!(toggle(theme, false, false).light, Rgba::hex(0x63_58_76));
+		assert_eq!(toggle(theme, true, false), theme.ink());
+		assert_eq!(toggle(theme, false, true), theme.muted_ink());
+		assert_eq!(toggle(theme, true, true), theme.muted_ink());
+		assert_eq!(toggle(theme, false, true).light, Rgba::hex(0x6c_59_84));
+		assert_eq!(toggle(theme, true, true).dark, Rgba::hex(0xbc_b1_d3));
+	}
+
+	#[test]
+	fn disabled_filled_buttons_mix_their_wash_and_soften_their_label() {
+		let theme = Theme::SKRIBBLE;
+		let fill = disabled_fill(theme, theme.accent());
+		assert_eq!(fill.light, mix(theme.light.accent, theme.light.paper, 0.3));
+		assert_eq!(fill.dark, mix(theme.dark.accent, theme.dark.paper, 0.3));
+		let label = disabled_filled_label(theme);
+		assert_eq!(label.light, Rgba::new(0x2a, 0x1a, 0x40, 0xbf));
+		assert_eq!(label.dark, Rgba::new(0xff, 0xff, 0xff, 0xbf));
 	}
 }
