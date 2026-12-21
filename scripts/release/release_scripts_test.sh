@@ -1171,6 +1171,111 @@ if [[ -n "$latest_main_tag" ]]; then
 		"SkribbleMonoExpressiveNerdFont-${latest_main_tag}.zip" "$fonts_out"
 fi
 
+echo "=== 9. sync_rust_versions.sh: rust group version sync and mismatch guard ==="
+
+SYNC_SCRIPT="$SCRIPT_DIR/sync_rust_versions.sh"
+SYNC_STUB_BIN="$TMP_ROOT/sync-stub-bin"
+mkdir -p "$SYNC_STUB_BIN"
+SYNC_CARGO_LOG="$TMP_ROOT/sync-cargo.log"
+
+cat >"$SYNC_STUB_BIN/cargo" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >>"$STUB_CARGO_LOG"
+EOF
+chmod +x "$SYNC_STUB_BIN/cargo"
+
+write_rust_workspace() {
+	local dir="$1"
+	local core_version="$2"
+	local rough_version="$3"
+	local leptos_version="$4"
+	rm -rf "$dir"
+	mkdir -p "$dir/rust/core" "$dir/rust/rough" "$dir/rust/leptoskit"
+	git -C "$dir" init -q
+	cat >"$dir/Cargo.toml" <<EOF
+[workspace]
+members = ["rust/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.2.2"
+
+[workspace.dependencies]
+leptoskit = "0.5.1"
+leptoskit_testing = "0.5.1"
+leptoskit_web = "0.5.1"
+skribble_core = { path = "rust/core", version = "0.2.2" }
+skribble_rough = { path = "rust/rough", version = "0.2.2" }
+leptoskit_skribble = { path = "rust/leptoskit", version = "0.6.0" }
+EOF
+	cat >"$dir/rust/core/Cargo.toml" <<EOF
+[package]
+name = "skribble_core"
+version = "$core_version"
+
+[dependencies]
+skribble_rough = { workspace = true }
+EOF
+	cat >"$dir/rust/rough/Cargo.toml" <<EOF
+[package]
+name = "skribble_rough"
+version = "$rough_version"
+EOF
+	cat >"$dir/rust/leptoskit/Cargo.toml" <<EOF
+[package]
+name = "leptoskit_skribble"
+version = "$leptos_version"
+
+[dependencies]
+leptoskit = { workspace = true }
+skribble_core = { workspace = true }
+EOF
+}
+
+SYNC_OK_WS="$TMP_ROOT/sync-ok"
+write_rust_workspace "$SYNC_OK_WS" 0.3.0 0.3.0 0.6.0
+cp "$SYNC_OK_WS/rust/leptoskit/Cargo.toml" "$TMP_ROOT/sync-leptoskit-before.toml"
+: >"$SYNC_CARGO_LOG"
+out="$(cd "$SYNC_OK_WS" && PATH="$SYNC_STUB_BIN:$PATH" STUB_CARGO_LOG="$SYNC_CARGO_LOG" "$SYNC_SCRIPT" 2>&1)"
+assert_eq "sync_rust_versions.sh succeeds when rust crates agree" "" "$out"
+assert_eq "sync_rust_versions.sh sets [workspace.package].version to the rust group version" \
+	'version = "0.3.0"' \
+	"$(sed -n '/^\[workspace\.package\]$/,/^\[/p' "$SYNC_OK_WS/Cargo.toml" | grep '^version =')"
+assert_eq "sync_rust_versions.sh pins skribble_core path dependency" \
+	'skribble_core = { path = "rust/core", version = "0.3.0" }' \
+	"$(grep '^skribble_core = ' "$SYNC_OK_WS/Cargo.toml")"
+assert_eq "sync_rust_versions.sh pins skribble_rough path dependency" \
+	'skribble_rough = { path = "rust/rough", version = "0.3.0" }' \
+	"$(grep '^skribble_rough = ' "$SYNC_OK_WS/Cargo.toml")"
+assert_eq "sync_rust_versions.sh leaves leptoskit_skribble path dependency unchanged" \
+	'leptoskit_skribble = { path = "rust/leptoskit", version = "0.6.0" }' \
+	"$(grep '^leptoskit_skribble = ' "$SYNC_OK_WS/Cargo.toml")"
+assert_eq "sync_rust_versions.sh leaves crates.io leptoskit deps unchanged" \
+	$'leptoskit = "0.5.1"\nleptoskit_testing = "0.5.1"\nleptoskit_web = "0.5.1"' \
+	"$(grep '^leptoskit' "$SYNC_OK_WS/Cargo.toml" | grep -v '^leptoskit_skribble')"
+if cmp -s "$TMP_ROOT/sync-leptoskit-before.toml" "$SYNC_OK_WS/rust/leptoskit/Cargo.toml"; then
+	pass "sync_rust_versions.sh leaves rust/leptoskit/Cargo.toml unchanged"
+else
+	fail "sync_rust_versions.sh leaves rust/leptoskit/Cargo.toml unchanged"
+fi
+assert_eq "sync_rust_versions.sh runs cargo update --workspace" "update --workspace" "$(cat "$SYNC_CARGO_LOG")"
+
+SYNC_MISMATCH_WS="$TMP_ROOT/sync-mismatch"
+write_rust_workspace "$SYNC_MISMATCH_WS" 0.3.0 0.2.2 0.6.0
+cp "$SYNC_MISMATCH_WS/Cargo.toml" "$TMP_ROOT/sync-mismatch-before.toml"
+: >"$SYNC_CARGO_LOG"
+set +e
+out="$(cd "$SYNC_MISMATCH_WS" && PATH="$SYNC_STUB_BIN:$PATH" STUB_CARGO_LOG="$SYNC_CARGO_LOG" "$SYNC_SCRIPT" 2>&1)"
+rc=$?
+set -e
+assert_eq "sync_rust_versions.sh fails when rust crate versions disagree" "1" "$rc"
+assert_contains "sync_rust_versions.sh reports the rust crate versions that disagree" \
+	"rust group version mismatch: rust/core/Cargo.toml has 0.3.0 but rust/rough/Cargo.toml has 0.2.2" "$out"
+assert_eq "sync_rust_versions.sh does not rewrite Cargo.toml on mismatch" \
+	"$(cat "$TMP_ROOT/sync-mismatch-before.toml")" "$(cat "$SYNC_MISMATCH_WS/Cargo.toml")"
+assert_eq "sync_rust_versions.sh does not run cargo on mismatch" "" "$(cat "$SYNC_CARGO_LOG")"
+
 echo
 printf 'Results: %d passed, %d failed\n' "$PASSED" "$FAILED"
 [[ "$FAILED" -eq 0 ]]
