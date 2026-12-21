@@ -267,7 +267,7 @@ HookBuilder(
 ### Notes
 
 - The outer circle is 48x48px using `WiredCircleBase` with a 0.7 diameter ratio.
-- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot in a 24x24px box with a 0.6 diameter ratio, is drawn in `theme.onActiveColor`. A disabled radio keeps an ink dot on paper.
+- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot in a 24x24px box with a 0.6 diameter ratio, is drawn in `theme.onActiveColor`. A disabled radio draws its ring and selected dot in `theme.disabledTextColor` on bare paper, with no active wash.
 - An underlying `Radio` with transparent fill handles hit testing and keyboard focus. The radio is one semantics node in a mutually exclusive group. With `onChanged: null` it is disabled: it leaves focus traversal and offers no tap action. `WiredRadioListTile` and `WiredSwitchListTile` likewise disable the whole row when `onChanged` is null.
 
 ---
@@ -340,6 +340,7 @@ HookBuilder(
 - Thumb diameter: 24px.
 - Animation duration: 200ms with `Curves.easeInOut`.
 - The active track is washed with the theme's `activeColor`; the inactive track has no fill unless `inactiveColor` is set, which is then painted.
+- A disabled switch draws its track outline and knob outline in `theme.disabledTextColor`, keeps the knob's paper fill, and paints no track wash, even when `activeColor` or `inactiveColor` is set.
 
 ---
 

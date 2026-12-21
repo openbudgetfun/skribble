@@ -220,6 +220,136 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets(
+      'disabled switch paints a muted track and knob in light and dark themes',
+      (tester) async {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            WiredColorway.sunny,
+            brightness: brightness,
+          );
+          final muted = brightness == Brightness.light
+              ? WiredPalette.mutedInk
+              : WiredPalette.mutedPaper;
+          expect(theme.disabledTextColor, muted);
+
+          for (final on in [false, true]) {
+            await pumpWired(
+              tester,
+              WiredSwitch(value: on, onChanged: null),
+              theme: theme,
+            );
+            await tester.pumpAndSettle();
+
+            final canvases = tester
+                .widgetList<WiredCanvas>(
+                  findWiredIn<WiredCanvas>(findWired<WiredSwitch>()),
+                )
+                .toList();
+            expect(canvases, hasLength(2));
+
+            final trackCanvas = canvases.firstWhere(
+              (canvas) => canvas.painter is WiredRoundedRectangleBase,
+            );
+            final track = trackCanvas.painter as WiredRoundedRectangleBase;
+            expect(track.borderColor, muted);
+            expect(
+              track.strokeWidth,
+              on ? theme.strokeWidth : theme.controlStrokeWidth,
+            );
+            expect(
+              trackCanvas.fillerType,
+              RoughFilter.noFiller,
+              reason: 'A disabled switched-on track draws no active wash.',
+            );
+
+            final knobCanvas = canvases.firstWhere(
+              (canvas) => canvas.painter is WiredCircleBase,
+            );
+            final knob = knobCanvas.painter as WiredCircleBase;
+            expect(knob.borderColor, muted);
+            expect(knob.fillColor, theme.fillColor);
+            expect(knob.strokeWidth, theme.strokeWidth);
+            expect(knobCanvas.fillerType, RoughFilter.solidFiller);
+          }
+        }
+      },
+    );
+
+    testWidgets('disabled switch drops a custom track wash', (tester) async {
+      const custom = Color(0xFF00FF00);
+      for (final on in [false, true]) {
+        await pumpWired(
+          tester,
+          WiredSwitch(
+            value: on,
+            activeColor: on ? custom : null,
+            inactiveColor: on ? null : custom,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final trackCanvas = tester
+            .widgetList<WiredCanvas>(
+              findWiredIn<WiredCanvas>(findWired<WiredSwitch>()),
+            )
+            .firstWhere(
+              (canvas) => canvas.painter is WiredRoundedRectangleBase,
+            );
+        expect(
+          trackCanvas.fillerType,
+          RoughFilter.noFiller,
+          reason: 'A disabled switch shows no track wash.',
+        );
+      }
+    });
+
+    testWidgets(
+      'enabled switch keeps its active wash and inks in light and dark themes',
+      (tester) async {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            WiredColorway.sunny,
+            brightness: brightness,
+          );
+          for (final on in [false, true]) {
+            await pumpWired(
+              tester,
+              WiredSwitch(value: on, onChanged: (_) {}),
+              theme: theme,
+            );
+            await tester.pumpAndSettle();
+
+            final canvases = tester
+                .widgetList<WiredCanvas>(
+                  findWiredIn<WiredCanvas>(findWired<WiredSwitch>()),
+                )
+                .toList();
+            final trackCanvas = canvases.firstWhere(
+              (canvas) => canvas.painter is WiredRoundedRectangleBase,
+            );
+            final track = trackCanvas.painter as WiredRoundedRectangleBase;
+            expect(
+              track.borderColor,
+              on ? theme.borderColor : theme.controlBorderColor,
+            );
+            expect(
+              trackCanvas.fillerType,
+              on ? RoughFilter.solidFiller : RoughFilter.noFiller,
+            );
+            if (on) expect(track.fillColor, theme.activeColor);
+
+            final knobCanvas = canvases.firstWhere(
+              (canvas) => canvas.painter is WiredCircleBase,
+            );
+            final knob = knobCanvas.painter as WiredCircleBase;
+            expect(knob.borderColor, theme.borderColor);
+            expect(knob.fillColor, theme.fillColor);
+          }
+        }
+      },
+    );
+
     testWidgets('keeps custom colors on the public API', (tester) async {
       const active = Color(0xFF00FF00);
       const inactive = Color(0xFFFF0000);

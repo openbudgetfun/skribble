@@ -25,9 +25,11 @@ class WiredRadio<T> extends HookWidget {
 
   /// Called with the radio's value when it is tapped.
   ///
-  /// Null disables the radio, matching the framework convention. The value is
-  /// never null from this widget; the nullable parameter type keeps lambdas
-  /// written for `Radio.onChanged` assignable.
+  /// Null disables the radio, matching the framework convention. Taps are
+  /// ignored and the ring and selected dot draw in the theme's disabled
+  /// color without an active wash. The value is never null from this widget;
+  /// the nullable parameter type keeps lambdas written for `Radio.onChanged`
+  /// assignable.
   final void Function(T? value)? onChanged;
 
   /// <!-- {=dartSemanticLabelOptional|trim|linePrefix:"  /// "} -->
@@ -57,6 +59,15 @@ class WiredRadio<T> extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final isSelected = value == groupValue;
+    final enabled = onChanged != null;
+    // A disabled radio draws its ring and selected dot in muted ink with no
+    // active wash, matching WiredCheckbox.
+    final ink = !enabled
+        ? theme.disabledTextColor
+        : isSelected
+        ? theme.borderColor
+        : theme.controlBorderColor;
+    final dotInk = enabled ? theme.onActiveColor : theme.disabledTextColor;
 
     // One node: the label and state here merge with the inner control's
     // focus and tap actions.
@@ -81,12 +92,10 @@ class WiredRadio<T> extends HookWidget {
                     diameterRatio: .7,
                     // A selected radio fills with the active wash.
                     fillColor: theme.activeColor,
-                    borderColor: isSelected
-                        ? theme.borderColor
-                        : theme.controlBorderColor,
+                    borderColor: ink,
                   ),
                   seed: seed,
-                  fillerType: isSelected && onChanged != null
+                  fillerType: isSelected && enabled
                       ? RoughFilter.solidFiller
                       : RoughFilter.noFiller,
                 ),
@@ -99,12 +108,8 @@ class WiredRadio<T> extends HookWidget {
                     painter: WiredCircleBase(
                       strokeWidth: theme.strokeWidth,
                       diameterRatio: .6,
-                      fillColor: onChanged != null
-                          ? theme.onActiveColor
-                          : theme.textColor,
-                      borderColor: onChanged != null
-                          ? theme.onActiveColor
-                          : theme.borderColor,
+                      fillColor: dotInk,
+                      borderColor: dotInk,
                     ),
                     seed: seed,
                     fillerType: RoughFilter.solidFiller,
