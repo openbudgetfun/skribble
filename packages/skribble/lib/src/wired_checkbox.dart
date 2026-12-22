@@ -57,7 +57,9 @@ class WiredCheckbox extends HookWidget {
     required this.value,
     this.onChanged,
     this.semanticLabel,
-    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusCheckbox)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusCheckbox),
+    ),
     this.tapTargetSize = WiredTapTargetSize.padded,
   });
 

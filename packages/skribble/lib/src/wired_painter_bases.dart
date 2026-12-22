@@ -226,7 +226,9 @@ class WiredRoundedRectangleBase extends _PreparedWiredPainter {
 
   /// Creates a rounded rectangle painter.
   const WiredRoundedRectangleBase({
-    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusCard)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusCard),
+    ),
     this.fillColor = kWiredDefaultFillColor,
     this.borderColor = kWiredDefaultBorderColor,
     this.strokeWidth = kWiredStrokeWidth,

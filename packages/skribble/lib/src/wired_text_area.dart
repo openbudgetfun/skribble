@@ -65,7 +65,9 @@ class WiredTextArea extends HookWidget {
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
                 // The same soft corners as a single-line WiredInput.
-                borderRadius: const BorderRadius.all(Radius.circular(kSkribbleRadiusInput)),
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(kSkribbleRadiusInput),
+                ),
                 strokeWidth: focus.hasFocus
                     ? theme.strokeWidth
                     : theme.controlStrokeWidth,

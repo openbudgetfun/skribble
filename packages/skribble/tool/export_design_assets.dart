@@ -91,15 +91,30 @@ void main() {
 
   for (final spec in [
     (name: 'button', width: 160.0, height: 42.0, radius: kSkribbleRadiusButton),
-    (name: 'filled-button', width: 160.0, height: 42.0, radius: kSkribbleRadiusButton),
+    (
+      name: 'filled-button',
+      width: 160.0,
+      height: 42.0,
+      radius: kSkribbleRadiusButton,
+    ),
     (name: 'input', width: 320.0, height: 56.0, radius: kSkribbleRadiusInput),
     (name: 'card', width: 320.0, height: 160.0, radius: kSkribbleRadiusCard),
-    (name: 'checkbox', width: 27.0, height: 27.0, radius: kSkribbleRadiusCheckbox),
+    (
+      name: 'checkbox',
+      width: 27.0,
+      height: 27.0,
+      radius: kSkribbleRadiusCheckbox,
+    ),
     (name: 'switch', width: 60.0, height: 24.0, radius: 12.0),
     (name: 'chip', width: 112.0, height: 32.0, radius: 16.0),
     (name: 'swatch', width: 94.0, height: 72.0, radius: 12.0),
     (name: 'dialog', width: 400.0, height: 240.0, radius: 0.0),
-    (name: 'text-area', width: 320.0, height: 120.0, radius: kSkribbleRadiusInput),
+    (
+      name: 'text-area',
+      width: 320.0,
+      height: 120.0,
+      radius: kSkribbleRadiusInput,
+    ),
     (name: 'snack-bar', width: 400.0, height: 56.0, radius: 0.0),
     (name: 'tooltip', width: 160.0, height: 32.0, radius: 0.0),
     (name: 'menu', width: 240.0, height: 160.0, radius: 0.0),

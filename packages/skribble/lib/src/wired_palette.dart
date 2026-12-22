@@ -157,8 +157,8 @@ abstract final class WiredPalette {
       // colourfulness and the amount, so a pastel stays gentle.
       final hue =
           (kSkribbleNightTintWarmHueTo -
-                  (washHue - kSkribbleNightTintWarmHueFrom) *
-                      kSkribbleNightTintWarmHueScale) *
+              (washHue - kSkribbleNightTintWarmHueFrom) *
+                  kSkribbleNightTintWarmHueScale) *
           math.pi /
           180;
       final strength =

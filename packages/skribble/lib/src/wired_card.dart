@@ -55,7 +55,9 @@ class WiredCard extends HookWidget {
     this.color,
     this.height = 130.0,
     this.padding = kWiredInkPadding,
-    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusCard)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusCard),
+    ),
     this.seed,
   });
 

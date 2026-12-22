@@ -83,7 +83,8 @@ import 'package:skribble_jaspr/src/design_tokens.g.dart';
 /// from `skribble_font_noto` and declare `@font-face` for the
 /// `SkribbleNoto` family to use the default lettering. A locally
 /// installed "Skribble Noto" and system fonts are fallbacks.
-const String skribbleCss = '''
+const String skribbleCss =
+    '''
 :where(:root) {
   color-scheme: light dark;
   --skribble-ink: $kSkribbleInk;

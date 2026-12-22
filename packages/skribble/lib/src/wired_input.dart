@@ -117,7 +117,9 @@ class WiredInput extends HookWidget {
     this.suffixIcon,
     this.errorText,
     this.obscureText = false,
-    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusInput)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusInput),
+    ),
     this.semanticLabel,
     this.seed,
   });

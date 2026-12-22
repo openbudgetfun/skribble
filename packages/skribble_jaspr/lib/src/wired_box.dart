@@ -37,7 +37,11 @@ class WiredBox extends StatelessComponent {
   });
 
   /// The nominal canvas a box is drawn on before it stretches.
-  static const InkCanvas boxCanvas = InkCanvas(240, 120, radius: kSkribbleRadiusBox);
+  static const InkCanvas boxCanvas = InkCanvas(
+    240,
+    120,
+    radius: kSkribbleRadiusBox,
+  );
 
   /// The content drawn over the ink.
   final Component child;
@@ -109,7 +113,12 @@ class WiredCard extends StatelessComponent {
   });
 
   /// The nominal canvas a card is drawn on before it stretches.
-  static const InkCanvas cardCanvas = InkCanvas(320, 200, gap: 10, radius: kSkribbleRadiusCard);
+  static const InkCanvas cardCanvas = InkCanvas(
+    320,
+    200,
+    gap: 10,
+    radius: kSkribbleRadiusCard,
+  );
 
   /// The card's content.
   final Component child;

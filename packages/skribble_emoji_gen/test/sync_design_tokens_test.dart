@@ -90,6 +90,82 @@ void main() {
     expect(tokens.readAsStringSync(), source);
   });
 
+  test('rejects a p3 value when only the hex changes', () {
+    final tokens = jsonDecode(source) as Map<String, dynamic>;
+    final tomato =
+        (tokens['swatches'] as Map<String, dynamic>)['tomato']
+            as Map<String, dynamic>;
+    tomato['hex'] = '#e04a35';
+    expect(
+      () => renderDesignTokenFiles(jsonEncode(tokens)),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          allOf(
+            contains('swatches.tomato.p3'),
+            contains('#e04a35'),
+            contains('oklch(70% 0.232 32)'),
+            contains('lightness 61.6%'),
+            contains('hue 31.0°'),
+          ),
+        ),
+      ),
+    );
+  });
+
+  test('accepts a matching hex and p3 change', () {
+    final tokens = jsonDecode(source) as Map<String, dynamic>;
+    final tomato =
+        (tokens['swatches'] as Map<String, dynamic>)['tomato']
+            as Map<String, dynamic>;
+    tomato['hex'] = '#e04a35';
+    tomato['p3'] = 'oklch(61.6% 0.24 31)';
+    final files = renderDesignTokenFiles(jsonEncode(tokens));
+    expect(
+      files[flutterTokensPath],
+      contains('const int kSkribbleColorTomato = 0xFFE04A35;'),
+    );
+    expect(
+      files[jasprTokensPath],
+      contains("const String kSkribbleAccent = '#e04a35';"),
+    );
+  });
+
+  test('compares p3 hue across 0 and 360 degrees', () {
+    final tokens = jsonDecode(source) as Map<String, dynamic>;
+    final magenta =
+        (tokens['swatches'] as Map<String, dynamic>)['magenta']
+            as Map<String, dynamic>;
+    magenta['hex'] = '#ff288c';
+    magenta['p3'] = 'oklch(66% 0.26 0.5)';
+    expect(() => renderDesignTokenFiles(jsonEncode(tokens)), returnsNormally);
+  });
+
+  test('--check fails when a p3 value drifts from its hex', () {
+    final root = Directory.systemTemp.createTempSync('skribble-tokens-p3-');
+    addTearDown(() => root.deleteSync(recursive: true));
+    final tokens = jsonDecode(source) as Map<String, dynamic>;
+    final tomato =
+        (tokens['swatches'] as Map<String, dynamic>)['tomato']
+            as Map<String, dynamic>;
+    tomato['hex'] = '#e04a35';
+    File('${root.path}/design/tokens.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(jsonEncode(tokens));
+    expect(
+      () => syncDesignTokens(root, check: true),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          contains('swatches.tomato.p3'),
+        ),
+      ),
+    );
+    expect(Directory('${root.path}/packages').existsSync(), isFalse);
+  });
+
   test('reports malformed input clearly', () {
     final tokens = jsonDecode(source) as Map<String, dynamic>;
 

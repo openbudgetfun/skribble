@@ -142,7 +142,9 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: theme.fillColor,
-                          borderRadius: BorderRadius.circular(kSkribbleRadiusInput),
+                          borderRadius: BorderRadius.circular(
+                            kSkribbleRadiusInput,
+                          ),
                         ),
                       ),
                     ),
@@ -150,7 +152,9 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
                           strokeWidth: theme.surfaceStrokeWidth,
-                          borderRadius: BorderRadius.circular(kSkribbleRadiusInput),
+                          borderRadius: BorderRadius.circular(
+                            kSkribbleRadiusInput,
+                          ),
                           borderColor: theme.surfaceBorderColor(),
                         ),
                         fillerType: RoughFilter.noFiller,

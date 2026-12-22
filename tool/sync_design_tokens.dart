@@ -120,10 +120,7 @@ DesignTokenSyncResult syncDesignTokens(Directory root, {bool check = false}) {
   if (!source.existsSync()) {
     throw FormatException('${source.path} does not exist.');
   }
-  final files = renderDesignTokenFiles(
-    source.readAsStringSync(),
-    sourceName: designTokensSourcePath,
-  );
+  final files = renderDesignTokenFiles(source.readAsStringSync());
   final stale = <String>[];
   final written = <String>[];
   for (final MapEntry(key: path, value: contents) in files.entries) {
@@ -161,8 +158,9 @@ Future<void> main(List<String> arguments) async {
     if (argument == '--check') {
       check = true;
     } else {
-      stderr.writeln('Unknown option: $argument');
-      stderr.writeln('Usage: dart run tool/sync_design_tokens.dart [--check]');
+      stderr
+        ..writeln('Unknown option: $argument')
+        ..writeln('Usage: dart run tool/sync_design_tokens.dart [--check]');
       exitCode = 64;
       return;
     }
@@ -393,12 +391,7 @@ _Tokens _parseTokens(String source, String sourceName) {
     String? p3;
     if (item['p3'] != null) {
       final value = _asString(item['p3'], sourceName, 'swatches.$name.p3');
-      if (!RegExp(r'^oklch\(.+\)$').hasMatch(value)) {
-        throw FormatException(
-          '$sourceName: swatches.$name.p3 must be an oklch(...) colour, '
-          'got "$value".',
-        );
-      }
+      _validateP3(sourceName, name, hex.toLowerCase(), value);
       p3 = value;
     }
     swatches[name] = _Swatch(hex.toLowerCase(), p3);
@@ -1212,6 +1205,62 @@ String _rustHex(String hex) {
 
 String _argb(String hex) => '0xFF${hex.substring(1).toUpperCase()}';
 
+final _p3Pattern = RegExp(
+  r'^oklch\(\s*([0-9]+(?:\.[0-9]+)?)%\s+([0-9]+(?:\.[0-9]+)?)\s+'
+  r'([0-9]+(?:\.[0-9]+)?)\s*\)$',
+);
+
+void _validateP3(String source, String name, String hex, String p3) {
+  final match = _p3Pattern.firstMatch(p3);
+  if (match == null) {
+    throw FormatException(
+      '$source: swatches.$name.p3 must be an oklch(L% C H) colour, '
+      'got "$p3".',
+    );
+  }
+  final p3Lightness = double.parse(match.group(1)!);
+  final p3Chroma = double.parse(match.group(2)!);
+  final p3Hue = double.parse(match.group(3)!);
+  final (hexLightness, hexChroma, hexHue) = _hexOklch(hex);
+  if ((p3Lightness - hexLightness).abs() > 1 ||
+      _hueDistance(hexHue, p3Hue) > 1.5 ||
+      p3Chroma < hexChroma - 0.005) {
+    final lightness = _formatOklch(hexLightness, 1);
+    final chroma = _formatOklch(hexChroma, 3);
+    final hue = _formatOklchHue(hexHue, 1);
+    final chromaFloor = _formatOklch(hexChroma - 0.005, 3);
+    throw FormatException(
+      '$source: swatches.$name.p3 "$p3" does not match '
+      'swatches.$name.hex "$hex": expected lightness $lightness% and hue '
+      '$hue° (hex OKLCH is $lightness% $chroma $hue°); p3 chroma may not '
+      'go below $chromaFloor.',
+    );
+  }
+}
+
+(double, double, double) _hexOklch(String hex) {
+  final argb = 0xFF000000 | int.parse(hex.substring(1), radix: 16);
+  final (lightness, a, b) = _toOklab(argb);
+  return (
+    lightness * 100,
+    math.sqrt(a * a + b * b),
+    (math.atan2(b, a) * 180 / math.pi) % 360,
+  );
+}
+
+double _hueDistance(double a, double b) {
+  final difference = (a - b).abs() % 360;
+  return difference > 180 ? 360 - difference : difference;
+}
+
+String _formatOklch(double value, int digits) => value.toStringAsFixed(digits);
+
+String _formatOklchHue(double hue, int digits) {
+  final text = (hue % 360).toStringAsFixed(digits);
+  final full = 360.toStringAsFixed(digits);
+  return text == full ? 0.0.toStringAsFixed(digits) : text;
+}
+
 int _nightTint(int wash, int night, _Tokens tokens) {
   final amount = tokens.nightTintAmount;
   final t = amount.clamp(0.0, 1.0);
@@ -1230,8 +1279,8 @@ int _nightTint(int wash, int night, _Tokens tokens) {
         math.pi /
         180;
     final strength =
-        math.min(1.0, washChroma / tokens.warmChromaDivisor) *
-        math.min(1.0, t / tokens.nightTintAmount);
+        math.min(1, washChroma / tokens.warmChromaDivisor) *
+        math.min(1, t / tokens.nightTintAmount);
     final chroma = tokens.warmChroma * strength;
     return _fromOklab(
       lightness + tokens.warmLightnessLift * strength,

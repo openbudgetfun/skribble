@@ -41,7 +41,9 @@ class WiredFilledButton extends WiredButtonBase {
     super.semanticLabel,
     super.inkInteraction,
     super.seed,
-    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusButton)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusButton),
+    ),
   });
 
   @override

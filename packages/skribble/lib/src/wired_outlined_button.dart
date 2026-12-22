@@ -23,7 +23,9 @@ class WiredOutlinedButton extends WiredButtonBase {
     super.onPressed,
     super.semanticLabel,
     super.inkInteraction,
-    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusButton)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusButton),
+    ),
     super.seed,
   });
 
