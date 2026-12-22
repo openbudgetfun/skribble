@@ -41,79 +41,17 @@ class _KnownDifference {
     this.caseName,
     this.property,
     this.current,
-    this.reason, {
-    this.appearance,
-  });
+    this.reason,
+  );
 
   final String caseName;
   final String property;
-  final String? appearance;
   final String current;
   final String reason;
 }
 
 /// Differences between Jaspr and Flutter.
 const List<_KnownDifference> _knownDifferences = [
-  _KnownDifference(
-    'button_disabled',
-    'outline',
-    '#2a1a40',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of swapping to the disabled outline colour.',
-    appearance: 'light',
-  ),
-  _KnownDifference(
-    'button_disabled',
-    'outline',
-    '#ffffff',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of swapping to the disabled outline colour.',
-    appearance: 'dark',
-  ),
-  _KnownDifference(
-    'button_disabled',
-    'fill',
-    '#fb6a50',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of mixing the accent into the paper.',
-    appearance: 'light',
-  ),
-  _KnownDifference(
-    'button_disabled',
-    'fill',
-    '#fb6a50',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of mixing the accent into the paper.',
-    appearance: 'dark',
-  ),
-  _KnownDifference(
-    'button_disabled',
-    'content',
-    '#2a1a40',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of drawing the label at 75% alpha.',
-    appearance: 'light',
-  ),
-  _KnownDifference(
-    'button_disabled',
-    'content',
-    '#181232',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of drawing the label at 75% alpha.',
-    appearance: 'dark',
-  ),
-  _KnownDifference(
-    'button_disabled',
-    'opacity',
-    '0.55',
-    'Jaspr dims disabled buttons with opacity 0.55 instead of swapping to the disabled outline, wash, and label colours.',
-  ),
-  _KnownDifference(
-    'focus_ring',
-    'radius',
-    '0',
-    "Jaspr's CSS outline has no corner radius; Flutter's button focus ring uses radius 12.",
-  ),
-  _KnownDifference(
-    'highlight_underline',
-    'outlineWidth',
-    '2',
-    'Jaspr draws the underline at the 2 px base pen; Flutter paints underline highlights at twice the theme pen (4 px).',
-  ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[0]',
@@ -173,7 +111,7 @@ class _Checker {
   _Checker(this.fixture);
 
   final Map<String, dynamic> fixture;
-  final Set<(String, String, String)> _used = {};
+  final Set<(String, String)> _used = {};
   final Set<String> _checkedCases = {};
   final List<String> failures = [];
 
@@ -251,9 +189,7 @@ class _Checker {
         .where(
           (difference) =>
               difference.caseName == caseName &&
-              difference.property == property &&
-              (difference.appearance == null ||
-                  difference.appearance == appearance),
+              difference.property == property,
         )
         .firstOrNull;
     if (known != null) {
@@ -277,7 +213,7 @@ class _Checker {
           'remove it from _knownDifferences',
         );
       }
-      _used.add((caseName, property, known.appearance ?? '*'));
+      _used.add((caseName, property));
       return;
     }
     if (actual == null || expected == null) {
@@ -296,34 +232,6 @@ class _Checker {
         '$caseName.$appearance ($property): Jaspr $actual != fixture $expected',
       );
     }
-  }
-
-  void checkExtraKnown(
-    String caseName,
-    String property,
-    String actual, {
-    String? appearance,
-  }) {
-    final known = _knownDifferences
-        .where(
-          (difference) =>
-              difference.caseName == caseName &&
-              difference.property == property &&
-              difference.appearance == appearance,
-        )
-        .firstOrNull;
-    if (known == null) {
-      failures.add('No known difference for $caseName.$property');
-      return;
-    }
-    if (actual != known.current) {
-      failures.add(
-        '$caseName ($property): known difference changed: platform is '
-        '$actual, expected documented current value ${known.current} '
-        '(${known.reason})',
-      );
-    }
-    _used.add((caseName, property, known.appearance ?? '*'));
   }
 
   void checkColor(
@@ -372,7 +280,7 @@ class _Checker {
       );
       expect(
         _used,
-        contains((known.caseName, known.property, known.appearance ?? '*')),
+        contains((known.caseName, known.property)),
         reason:
             'Known difference ${known.caseName}.${known.property} was never checked',
       );
@@ -631,7 +539,7 @@ void main() {
         );
       }
 
-      // Disabled button (primary look, dimmed by opacity).
+      // Disabled button (primary look, swapped to the disabled recipe).
       {
         final body = await renderBody(
           tester,
@@ -643,16 +551,15 @@ void main() {
         final button = single(body, '.skribble-button');
         expect(button.attributes['aria-disabled'], 'true');
         expect(button.classes, contains('skribble-button--primary'));
-        final opacity = _declaration(
-          '.skribble-button[aria-disabled="true"]',
-          'opacity',
-        );
         checker.checkRecipe(
           'button_disabled',
           mode,
           _Recipe(
             outline: _resolve(
-              _declaration('.skribble-ink-outline', 'stroke'),
+              _declaration(
+                '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline',
+                'stroke',
+              ),
               vars,
               mode,
             ),
@@ -663,25 +570,24 @@ void main() {
             ),
             fillStyle: _markupFillStyle(button),
             fill: _resolve(
-              _declaration('.skribble-ink-solid', 'fill'),
+              _declaration(
+                '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+                'fill',
+              ),
               vars,
               mode,
             ),
             radius: WiredButton.buttonCanvas.radius,
             content: _resolve(
-              _declaration('.skribble-button--primary', 'color'),
+              _declaration(
+                '.skribble-button--primary[aria-disabled="true"]',
+                'color',
+              ),
               vars,
               mode,
             ),
           ),
         );
-        if (mode == 'light') {
-          checker.checkExtraKnown(
-            'button_disabled',
-            'opacity',
-            _resolve(opacity, vars, mode),
-          );
-        }
       }
 
       // Underline highlight.
@@ -709,7 +615,10 @@ void main() {
               mode,
             ),
             outlineWidth: _lengthPx(
-              _declaration('.skribble-ink-outline', 'stroke-width'),
+              _declaration(
+                '.skribble-highlight--underline .skribble-ink-outline',
+                'stroke-width',
+              ),
               vars,
               mode,
             ),
@@ -782,6 +691,8 @@ void main() {
           vars,
           mode,
         );
+        // CSS grows an outline's corner radius by its offset and half its
+        // stroke width; Flutter's ring radius 12 is the stroke centreline.
         checker.checkRecipe(
           'focus_ring',
           mode,
@@ -790,7 +701,10 @@ void main() {
             outlineWidth: width,
             fillStyle: 'none',
             fill: null,
-            radius: _cssBorderRadius('.skribble-button', vars, mode),
+            radius:
+                _cssBorderRadius('.skribble-button', vars, mode) +
+                gap +
+                width / 2,
             content: null,
             gap: gap,
           ),
@@ -837,6 +751,125 @@ void main() {
 
     checker.finish();
   });
+
+  testServer(
+    'disabled outlined buttons match Flutter and recipes follow custom variables',
+    (
+      tester,
+    ) async {
+      // Flutter's WiredOutlinedButton is not in design/component-parity.json.
+      // Its disabled recipe comes from wired_outlined_button.dart and
+      // wired_theme.dart: disabledBorderColor = mix(ink, paper, 46%)
+      // (#958ea3 light, #77768b dark), the control pen stroke width, no fill,
+      // and disabledTextColor = WiredPalette.mutedInk/mutedPaper (#6c5984 /
+      // #bcb1d3).
+      final body = await renderBody(
+        tester,
+        const WiredButton(
+          variant: WiredButtonVariant.secondary,
+          attributes: {'aria-disabled': 'true'},
+          child: Component.text('Cancel'),
+        ),
+      );
+      final button = single(body, '.skribble-button');
+      expect(button.classes, contains('skribble-button--secondary'));
+      expect(body.querySelectorAll('.skribble-ink-solid'), isEmpty);
+      final light = _rootVariables('light');
+      final dark = _rootVariables('dark');
+      final outline = _declaration(
+        '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline',
+        'stroke',
+      );
+      final label = _declaration(
+        '.skribble-button--secondary[aria-disabled="true"]',
+        'color',
+      );
+      expect(_resolve(outline, light, 'light'), '#958ea3');
+      expect(_resolve(outline, dark, 'dark'), '#77768b');
+      expect(_resolve(label, light, 'light'), '#6c5984');
+      expect(_resolve(label, dark, 'dark'), '#bcb1d3');
+      expect(
+        _lengthPx(
+          _declaration(
+            '.skribble-button--secondary > .skribble-ink > .skribble-ink-outline',
+            'stroke-width',
+          ),
+          light,
+          'light',
+        ),
+        1.5,
+      );
+
+      final custom = <String, String>{
+        ...light,
+        '--skribble-ink': '#112233',
+        '--skribble-paper': '#f0f0f0',
+        '--skribble-accent': '#008800',
+        '--skribble-muted-ink': '#445566',
+        '--skribble-stroke-width': '3px',
+      };
+      expect(
+        _resolve(
+          _declaration(
+            '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+            'fill',
+          ),
+          custom,
+          'light',
+        ),
+        _mixHex('#008800', '#f0f0f0', 0.3),
+      );
+      expect(
+        _resolve(
+          _declaration(
+            '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline',
+            'stroke',
+          ),
+          custom,
+          'light',
+        ),
+        _mixHex('#112233', '#f0f0f0', 0.46),
+      );
+      expect(
+        _resolve(
+          _declaration(
+            '.skribble-button--primary[aria-disabled="true"]',
+            'color',
+          ),
+          custom,
+          'light',
+        ),
+        '#112233bf',
+      );
+      expect(
+        _resolve(
+          _declaration(
+            '.skribble-button--secondary[aria-disabled="true"]',
+            'color',
+          ),
+          custom,
+          'light',
+        ),
+        '#445566',
+      );
+      final underline = _declaration(
+        '.skribble-highlight--underline .skribble-ink-outline',
+        'stroke-width',
+      );
+      expect(_lengthPx(underline, custom, 'light'), 6);
+      expect(
+        _resolve(
+          _declaration(
+            '.skribble-highlight--underline .skribble-ink-outline',
+            'stroke',
+          ),
+          custom,
+          'light',
+        ),
+        '#008800',
+      );
+    },
+  );
 }
 
 Map<String, dynamic> _fixture() {
@@ -956,6 +989,7 @@ String _squash(String value) => value.replaceAll(RegExp(r'\s+'), ' ').trim();
 
 String _resolve(String raw, Map<String, String> vars, String mode) {
   final value = raw.trim();
+  if (value == 'transparent') return '#00000000';
   if (RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(value)) {
     return value.toLowerCase();
   }
@@ -1088,18 +1122,40 @@ String _mixHex(String colorHex, String baseHex, double amount) {
   final t = amount.clamp(0.0, 1.0);
   if (t == 0) return baseHex.toLowerCase();
   if (t == 1) return colorHex.toLowerCase();
-  final a = _toOklab(_rgb(colorHex));
-  final b = _toOklab(_rgb(baseHex));
+  final a = _rgba(colorHex);
+  final b = _rgba(baseHex);
+  final alpha = b.$4 + (a.$4 - b.$4) * t;
+  if (alpha == 0) return '#00000000';
+  final aLab = _toOklab((a.$1, a.$2, a.$3));
+  final bLab = _toOklab((b.$1, b.$2, b.$3));
+  // CSS color-mix interpolates premultiplied colour in OKLab.
+  double channel(double from, double to) =>
+      (to * b.$4 * (1 - t) + from * a.$4 * t) / alpha;
   return _fromOklab(
-    b.$1 + (a.$1 - b.$1) * t,
-    b.$2 + (a.$2 - b.$2) * t,
-    b.$3 + (a.$3 - b.$3) * t,
+    channel(aLab.$1, bLab.$1),
+    channel(aLab.$2, bLab.$2),
+    channel(aLab.$3, bLab.$3),
+    (alpha * 255).round(),
   );
 }
 
-(int, int, int) _rgb(String hex) {
-  final value = int.parse(hex.substring(1), radix: 16);
-  return ((value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff);
+(int, int, int, double) _rgba(String hex) {
+  final digits = hex.substring(1);
+  final value = int.parse(digits, radix: 16);
+  if (digits.length == 8) {
+    return (
+      (value >> 24) & 0xff,
+      (value >> 16) & 0xff,
+      (value >> 8) & 0xff,
+      (value & 0xff) / 255,
+    );
+  }
+  return (
+    (value >> 16) & 0xff,
+    (value >> 8) & 0xff,
+    value & 0xff,
+    1,
+  );
 }
 
 double _toLinear(int channel) {
@@ -1131,7 +1187,7 @@ double _cbrt(double x) =>
   );
 }
 
-String _fromOklab(double lightness, double a, double b) {
+String _fromOklab(double lightness, double a, double b, [int alpha = 255]) {
   final l = math.pow(lightness + 0.3963377774 * a + 0.2158037573 * b, 3);
   final m = math.pow(lightness - 0.1055613458 * a - 0.0638541728 * b, 3);
   final s = math.pow(lightness - 0.0894841775 * a - 1.2914855480 * b, 3);
@@ -1145,9 +1201,13 @@ String _fromOklab(double lightness, double a, double b) {
   final bl = channel(
     _toGamma(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s),
   );
-  return '#${r.toRadixString(16).padLeft(2, '0')}'
+  final hex =
+      '#${r.toRadixString(16).padLeft(2, '0')}'
       '${g.toRadixString(16).padLeft(2, '0')}'
       '${bl.toRadixString(16).padLeft(2, '0')}';
+  return alpha == 255
+      ? hex
+      : '$hex${alpha.clamp(0, 255).toRadixString(16).padLeft(2, '0')}';
 }
 
 List<int> _channels(String hex) {

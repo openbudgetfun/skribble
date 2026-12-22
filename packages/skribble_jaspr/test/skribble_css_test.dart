@@ -13,6 +13,7 @@ void main() {
     test('declares every theme custom property', () {
       for (final property in [
         '--skribble-ink',
+        '--skribble-muted-ink',
         '--skribble-paper',
         '--skribble-accent',
         '--skribble-on-accent',
@@ -106,6 +107,15 @@ void main() {
       expect(forced['.skribble-button .skribble-ink-outline'], {
         'stroke': 'ButtonText',
       });
+      expect(
+        forced['.skribble-button:disabled,\n  .skribble-button[aria-disabled="true"]'],
+        {'color': 'GrayText'},
+      );
+      expect(
+        forced['.skribble-button:disabled > .skribble-ink > .skribble-ink-outline,\n'
+            '  .skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline'],
+        {'stroke': 'GrayText'},
+      );
       // Forced text over the accent fill would be unreadable.
       expect(forced['.skribble-ink-solid'], {'fill': 'none'});
       expect(
@@ -179,6 +189,7 @@ void main() {
     test('defaults to the sunny colourway', () {
       final root = ruleFor(skribbleCss, ':where(:root)');
       expect(root['--skribble-ink'], '#2a1a40');
+      expect(root['--skribble-muted-ink'], '#6c5984');
       expect(root['--skribble-paper'], '#ffffff');
       expect(root['--skribble-accent'], '#fb6a50');
       expect(root['--skribble-marker'], '#fadb2c');
@@ -208,6 +219,10 @@ void main() {
       expect(
         paired.declarations['--skribble-ink'],
         'light-dark(#2a1a40, #ffffff)',
+      );
+      expect(
+        paired.declarations['--skribble-muted-ink'],
+        'light-dark(#6c5984, #bcb1d3)',
       );
       expect(
         paired.declarations['--skribble-paper'],
@@ -364,13 +379,147 @@ void main() {
       },
     );
 
+    test(
+      'rounds buttons for the 12px focus ring without changing their look',
+      () {
+        final button = ruleFor(skribbleCss, '.skribble-button');
+        expect(button['background'], 'none');
+        expect(button['border'], '0');
+        // Chromium draws the outline's outer radius at 7 + 4 + 2 = 13px, so
+        // the 2px stroke is centred at 7 + 4 + 1 = 12px.
+        expect(button['border-radius'], '7px');
+        expect(ruleFor(skribbleCss, '.skribble-button::before'), {
+          'content': "''",
+          'position': 'absolute',
+          'inset': '0',
+        });
+        expect(
+          ruleFor(skribbleCss, '.skribble-button:focus-visible'),
+          {'outline': '2px solid var(--skribble-ink)', 'outline-offset': '4px'},
+        );
+        // Flutter's focus ring is a 2px stroke at radius 12.
+        final radius =
+            cssPixels(button['border-radius']!, em: 16) +
+            cssPixels(
+              ruleFor(
+                skribbleCss,
+                '.skribble-button:focus-visible',
+              )['outline-offset']!,
+              em: 16,
+            ) +
+            cssPixels(
+                  '2px',
+                  em: 16,
+                ) /
+                2;
+        expect(radius, 12);
+      },
+    );
+
+    test('swaps disabled button colours instead of fading the control', () {
+      expect(skribbleCss, isNot(contains('opacity: 0.55')));
+      final rules = cssRules(skribbleCss);
+      for (final selector in [
+        '.skribble-button:disabled',
+        '.skribble-button[aria-disabled="true"]',
+        '.skribble-button--primary:disabled',
+        '.skribble-button--primary[aria-disabled="true"]',
+        '.skribble-button--secondary:disabled',
+        '.skribble-button--secondary[aria-disabled="true"]',
+        '.skribble-button:disabled > .skribble-ink > .skribble-ink-outline',
+        '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline',
+        '.skribble-button--primary:disabled > .skribble-ink > .skribble-ink-solid',
+        '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+      ]) {
+        expect(
+          rules.any(
+            (rule) =>
+                rule.atRules.isEmpty &&
+                rule.selector
+                    .split(',')
+                    .map((part) => part.trim())
+                    .contains(selector),
+          ),
+          isTrue,
+          reason: selector,
+        );
+      }
+      bool hasSelector(String selector) => rules.any(
+        (rule) =>
+            rule.atRules.isEmpty &&
+            rule.selector
+                .split(',')
+                .map((part) => part.trim())
+                .contains(selector),
+      );
+      expect(
+        hasSelector('.skribble-button--secondary[aria-disabled="true"]'),
+        isTrue,
+      );
+      final disabled = rules.singleWhere(
+        (rule) =>
+            rule.atRules.isEmpty &&
+            rule.selector
+                .split(',')
+                .map((part) => part.trim())
+                .contains('.skribble-button--secondary[aria-disabled="true"]'),
+      );
+      expect(disabled.declarations, {'color': 'var(--skribble-muted-ink)'});
+      final fill = rules.singleWhere(
+        (rule) =>
+            rule.atRules.isEmpty &&
+            rule.selector
+                .split(',')
+                .map((part) => part.trim())
+                .contains(
+                  '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+                ),
+      );
+      expect(fill.declarations, {
+        'fill': 'color-mix(in oklab, var(--skribble-fill, var(--skribble-accent)) 30%, var(--skribble-paper))',
+      });
+    });
+
+    test(
+      'underline highlights draw at twice the base pen inside their overlay',
+      () {
+        final ink = ruleFor(
+          skribbleCss,
+          '.skribble-highlight--underline > .skribble-ink',
+        );
+        expect(ink['bottom'], 'calc(-0.3em - var(--skribble-stroke-width))');
+        expect(ink['height'], '0.5em');
+        expect(
+          ruleFor(
+            skribbleCss,
+            '.skribble-highlight .skribble-ink-outline',
+          )['stroke'],
+          'var(--skribble-highlight, var(--skribble-ink))',
+        );
+        for (final kind in ['circle', 'strikethrough', 'box', 'marker']) {
+          expect(
+            cssRules(skribbleCss).where(
+              (rule) =>
+                  rule.selector.contains('skribble-highlight--$kind') &&
+                  rule.declarations.containsKey('stroke-width'),
+            ),
+            isEmpty,
+            reason: kind,
+          );
+        }
+      },
+    );
+
     test('underlines default to the accent colour', () {
       expect(
         ruleFor(
           skribbleCss,
           '.skribble-highlight--underline .skribble-ink-outline',
         ),
-        {'stroke': 'var(--skribble-highlight, var(--skribble-accent))'},
+        {
+          'stroke': 'var(--skribble-highlight, var(--skribble-accent))',
+          'stroke-width': 'calc(var(--skribble-stroke-width) * 2)',
+        },
       );
       expect(
         ruleFor(skribbleCss, '.skribble-highlight .skribble-ink-outline'),

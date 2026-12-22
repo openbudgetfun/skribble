@@ -1,5 +1,9 @@
 import 'package:skribble_jaspr/src/design_tokens.g.dart';
 
+/// Flutter's filled button draws its disabled label at 75% alpha. It is a
+/// button recipe value rather than a shared design token.
+const String _kDisabledLabelAlpha = '75%';
+
 /// The base stylesheet for skribble's Jaspr components.
 ///
 /// Put it on every page that renders wired components, either inline or as
@@ -21,6 +25,7 @@ import 'package:skribble_jaspr/src/design_tokens.g.dart';
 /// | Property                  | Used for                                   |
 /// | ------------------------- | ------------------------------------------ |
 /// | `--skribble-ink`          | Outlines, pen highlights, button labels    |
+/// | `--skribble-muted-ink`    | Disabled outlined button labels            |
 /// | `--skribble-paper`        | The `.skribble-page` background            |
 /// | `--skribble-accent`       | Default fills and primary buttons          |
 /// | `--skribble-on-accent`    | Text on accent fills                       |
@@ -88,6 +93,7 @@ const String skribbleCss =
 :where(:root) {
   color-scheme: light dark;
   --skribble-ink: $kSkribbleInk;
+  --skribble-muted-ink: $kSkribbleMutedInk;
   --skribble-paper: $kSkribblePaper;
   --skribble-accent: $kSkribbleAccent;
   --skribble-on-accent: $kSkribbleInk;
@@ -118,6 +124,7 @@ const String skribbleCss =
 @media (prefers-color-scheme: dark) {
   :where(:root) {
     --skribble-ink: $kSkribblePaper;
+    --skribble-muted-ink: $kSkribbleMutedPaper;
     --skribble-paper: $kSkribbleNight;
     --skribble-on-accent: $kSkribbleNight;
     --skribble-on-marker: $kSkribbleNight;
@@ -130,6 +137,7 @@ const String skribbleCss =
 @supports (color: light-dark(#000, #fff)) {
   :where(:root) {
     --skribble-ink: light-dark($kSkribbleInk, $kSkribblePaper);
+    --skribble-muted-ink: light-dark($kSkribbleMutedInk, $kSkribbleMutedPaper);
     --skribble-paper: light-dark($kSkribblePaper, $kSkribbleNight);
     --skribble-on-accent: light-dark($kSkribbleInk, $kSkribbleNight);
     --skribble-on-marker: light-dark($kSkribbleInk, $kSkribbleNight);
@@ -232,8 +240,20 @@ const String skribbleCss =
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
+  /* Browsers expand an outline's radius by its offset and width, so 7px
+     renders the 2px focus ring 4px out with a 12px corner radius, like
+     Flutter. The box itself has no painted background or border. */
+  border-radius: 7px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep the button's full rectangular hit area clickable at the rounded
+   corners the focus ring needs. */
+.skribble-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .skribble-button--primary {
@@ -251,8 +271,31 @@ const String skribbleCss =
 
 .skribble-button:disabled,
 .skribble-button[aria-disabled="true"] {
-  opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Flutter's disabled recipes swap colours instead of fading the whole
+   control: a filled button keeps a pale accent wash and its contrasting
+   label at 75% alpha, an outlined button empties, and both take the disabled
+   outline tone. */
+.skribble-button:disabled > .skribble-ink > .skribble-ink-outline,
+.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline {
+  stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineDisabled, var(--skribble-paper));
+}
+
+.skribble-button--primary:disabled,
+.skribble-button--primary[aria-disabled="true"] {
+  color: color-mix(in oklab, var(--skribble-ink) $_kDisabledLabelAlpha, transparent);
+}
+
+.skribble-button--primary:disabled > .skribble-ink > .skribble-ink-solid,
+.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid {
+  fill: color-mix(in oklab, var(--skribble-fill, var(--skribble-accent)) $kSkribbleTintAmount, var(--skribble-paper));
+}
+
+.skribble-button--secondary:disabled,
+.skribble-button--secondary[aria-disabled="true"] {
+  color: var(--skribble-muted-ink);
 }
 
 .skribble-wobble > .skribble-ink {
@@ -371,10 +414,13 @@ const String skribbleCss =
   stroke: var(--skribble-highlight, var(--skribble-ink));
 }
 
-/* An underline is an accent pen mark by default, like Flutter's underline
-   highlight; the other pen kinds stay in ink. */
+/* An underline is an accent pen mark at twice the base pen by default, like
+   Flutter's underline highlight; the other pen kinds stay in ink at the base
+   pen. Flutter also floors the width at 8% of the highlight's height, which
+   server-rendered CSS cannot measure here. */
 .skribble-highlight--underline .skribble-ink-outline {
   stroke: var(--skribble-highlight, var(--skribble-accent));
+  stroke-width: calc(var(--skribble-stroke-width) * 2);
 }
 
 /* Full strength: a translucent marker on night paper turns muddy. */
@@ -384,7 +430,7 @@ const String skribbleCss =
 
 .skribble-highlight--underline > .skribble-ink {
   top: auto;
-  bottom: -0.3em;
+  bottom: calc(-0.3em - var(--skribble-stroke-width));
   height: 0.5em;
 }
 
@@ -680,6 +726,16 @@ const String skribbleCss =
   .skribble-button[aria-pressed="true"] > .skribble-ink > .skribble-ink-outline,
   .skribble-button:focus-visible > .skribble-ink > .skribble-ink-outline {
     stroke: ButtonText;
+  }
+
+  .skribble-button:disabled,
+  .skribble-button[aria-disabled="true"] {
+    color: GrayText;
+  }
+
+  .skribble-button:disabled > .skribble-ink > .skribble-ink-outline,
+  .skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline {
+    stroke: GrayText;
   }
 }
 ''';

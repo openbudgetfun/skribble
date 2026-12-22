@@ -57,7 +57,7 @@ let svg = drawing.to_svg(Appearance::Light);
 | `progress`  | A 20 px rough track and a solid active filling as wide as the share done              |
 | `highlight` | An accent underline, circle, box, strike, or marker around text                       |
 
-Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build. An underline highlight defaults to the theme's accent colour; other pen marks default to ink and marker highlights to the marker.
+Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build. An underline highlight defaults to the theme's accent colour and draws at twice `Theme::stroke_width` (4 px with Notebook's 2 px pen) as a slightly rising, bowed cubic, scaling with a custom pen; other pen marks default to ink at the base pen and marker highlights to the marker. A stretched underline does not know its final text height, so the recipe omits Flutter's 8%-of-height floor.
 
 <!-- {=rustInkRoom} -->
 

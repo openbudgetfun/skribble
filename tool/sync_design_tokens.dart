@@ -1014,6 +1014,8 @@ String _renderJasprTokens(_Tokens tokens) {
 
   section('Notebook swatches and the sunny colourway.');
   string('kSkribbleInk', hex('ink'));
+  string('kSkribbleMutedInk', hex('mutedInk'));
+  string('kSkribbleMutedPaper', hex('mutedPaper'));
   string('kSkribblePaper', hex('paper'));
   string('kSkribbleNight', hex('night'));
   string('kSkribbleAccent', hex(sunny.accent));
@@ -1058,6 +1060,7 @@ String _renderJasprTokens(_Tokens tokens) {
     'kSkribbleOutlineOutlinedButton',
     _cssPercent(tokens.outlineOutlinedButton),
   );
+  string('kSkribbleOutlineDisabled', _cssPercent(tokens.outlineDisabled));
 
   section('Roughness and lettering.');
   number(

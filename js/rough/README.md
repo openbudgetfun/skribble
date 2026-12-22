@@ -30,7 +30,7 @@ import { sketch, toSvgString } from "@skribble.dev/rough";
 
 const box = sketch(
   { type: "rectangle", x: 4, y: 4, width: 192, height: 92 },
-  { seed: 7, fill: "#ffd43b", fillStyle: "hachure" },
+  { seed: 7, fill: "#fadb2c", fillStyle: "hachure" },
 );
 
 document.body.innerHTML = toSvgString(box, { width: 200, height: 100, label: "A sketched box" });

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/server_test.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
@@ -117,6 +119,63 @@ void main() {
 
       expect(single(body, 'p').text.trim(), 'Draw it differently');
       expect(single(body, '.skribble-highlight em').text, 'differently');
+    });
+
+    testServer('underlines keep a Flutter-like rise, bow, and seed variation', (
+      tester,
+    ) async {
+      final unique = <String>{};
+      for (var seed = 1; seed <= 50; seed++) {
+        final body = await renderBody(
+          tester,
+          WiredHighlight(seed: seed, child: const Component.text('mark')),
+        );
+        final svg = single(body, 'svg');
+        expect(svg.attributes['viewBox'], '0 0 100 20', reason: 'seed $seed');
+        final data = absolutePath(
+          single(svg, '.skribble-ink-outline').attributes['d']!,
+        );
+        expect(data, contains('C'), reason: 'seed $seed');
+        unique.add(data);
+        final values = RegExp(r'-?\d+(?:\.\d+)?')
+            .allMatches(data)
+            .map((match) => double.parse(match[0]!))
+            .toList();
+        expect(values, hasLength(8), reason: 'seed $seed: $data');
+        // The overlay is 0.5em tall: 8px at 16px text, 12px at 24px text.
+        for (final height in [8.0, 12.0]) {
+          const scaleX = 2.0;
+          final scaleY = height / 20.0;
+          final points = [
+            for (var i = 0; i < values.length; i += 2)
+              (values[i] * scaleX, values[i + 1] * scaleY),
+          ];
+          final rise = points[0].$2 - points[3].$2;
+          expect(
+            rise,
+            inInclusiveRange(2.0, 4.0),
+            reason: 'seed $seed at height $height',
+          );
+          final ys = <double>[];
+          for (var step = 0; step <= 100; step++) {
+            final t = step / 100.0;
+            final u = 1 - t;
+            ys.add(
+              u * u * u * points[0].$2 +
+                  3 * u * u * t * points[1].$2 +
+                  3 * u * t * t * points[2].$2 +
+                  t * t * t * points[3].$2,
+            );
+          }
+          final range = ys.reduce(math.max) - ys.reduce(math.min);
+          expect(
+            range,
+            inInclusiveRange(2.0, 8.0),
+            reason: 'seed $seed at height $height',
+          );
+        }
+      }
+      expect(unique.length, greaterThanOrEqualTo(45));
     });
 
     testServer('renders identical markup for the same seed', (tester) async {
