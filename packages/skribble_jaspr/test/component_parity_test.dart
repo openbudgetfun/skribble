@@ -1,0 +1,1082 @@
+// Checks skribble_jaspr's stylesheet and rendered markup against the shared
+// component parity fixture in `design/component-parity.json`.
+//
+// The fixture is recorded from Flutter's real widgets by
+// `packages/skribble/test/design/component_parity_test.dart`. CSS
+// `color-mix()` values are resolved with the same OKLab maths Flutter uses.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_test/server_test.dart';
+import 'package:skribble_jaspr/skribble_jaspr.dart';
+
+import 'helpers/css.dart';
+import 'helpers/render.dart';
+
+class _Recipe {
+  const _Recipe({
+    required this.outline,
+    required this.outlineWidth,
+    required this.fillStyle,
+    required this.fill,
+    required this.radius,
+    required this.content,
+    this.gap,
+  });
+
+  final String? outline;
+  final double outlineWidth;
+  final String fillStyle;
+  final String? fill;
+  final double radius;
+  final String? content;
+  final double? gap;
+}
+
+class _KnownDifference {
+  const _KnownDifference(
+    this.caseName,
+    this.property,
+    this.current,
+    this.reason, {
+    this.appearance,
+  });
+
+  final String caseName;
+  final String property;
+  final String? appearance;
+  final String current;
+  final String reason;
+}
+
+/// Differences between Jaspr and Flutter.
+const List<_KnownDifference> _knownDifferences = [
+  _KnownDifference(
+    'button_disabled',
+    'outline',
+    '#2a1a40',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of swapping to the disabled outline colour.',
+    appearance: 'light',
+  ),
+  _KnownDifference(
+    'button_disabled',
+    'outline',
+    '#ffffff',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of swapping to the disabled outline colour.',
+    appearance: 'dark',
+  ),
+  _KnownDifference(
+    'button_disabled',
+    'fill',
+    '#fb6a50',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of mixing the accent into the paper.',
+    appearance: 'light',
+  ),
+  _KnownDifference(
+    'button_disabled',
+    'fill',
+    '#fb6a50',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of mixing the accent into the paper.',
+    appearance: 'dark',
+  ),
+  _KnownDifference(
+    'button_disabled',
+    'content',
+    '#2a1a40',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of drawing the label at 75% alpha.',
+    appearance: 'light',
+  ),
+  _KnownDifference(
+    'button_disabled',
+    'content',
+    '#181232',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of drawing the label at 75% alpha.',
+    appearance: 'dark',
+  ),
+  _KnownDifference(
+    'button_disabled',
+    'opacity',
+    '0.55',
+    'Jaspr dims disabled buttons with opacity 0.55 instead of swapping to the disabled outline, wash, and label colours.',
+  ),
+  _KnownDifference(
+    'focus_ring',
+    'radius',
+    '0',
+    "Jaspr's CSS outline has no corner radius; Flutter's button focus ring uses radius 12.",
+  ),
+  _KnownDifference(
+    'highlight_underline',
+    'outlineWidth',
+    '2',
+    'Jaspr draws the underline at the 2 px base pen; Flutter paints underline highlights at twice the theme pen (4 px).',
+  ),
+  _KnownDifference(
+    'sunny.dark',
+    'tintAt[0]',
+    '#3a1256',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+  ),
+  _KnownDifference(
+    'sunny.dark',
+    'tintAt[1]',
+    '#1f2163',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+  ),
+  _KnownDifference(
+    'sunny.dark',
+    'tintAt[2]',
+    '#4f1d4c',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+  ),
+  _KnownDifference(
+    'sunny.dark',
+    'tintAt[3]',
+    '#162c52',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+  ),
+  _KnownDifference(
+    'sunny.dark',
+    'tintAt[4]',
+    '#2e0a65',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+  ),
+  _KnownDifference(
+    'sunny.dark',
+    'tintAt[5]',
+    '#541433',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+  ),
+];
+
+class _Checker {
+  _Checker(this.fixture);
+
+  final Map<String, dynamic> fixture;
+  final Set<(String, String, String)> _used = {};
+  final Set<String> _checkedCases = {};
+  final List<String> failures = [];
+
+  void checkRecipe(String caseName, String appearance, _Recipe actual) {
+    _checkedCases.add(caseName);
+    final expected =
+        (fixture['cases'] as Map<String, dynamic>)[caseName]
+            as Map<String, dynamic>;
+    final values = expected[appearance] as Map<String, dynamic>;
+    _checkField(
+      caseName,
+      appearance,
+      'outline',
+      actual.outline,
+      values['outline'] as String?,
+      isColor: true,
+    );
+    _checkField(
+      caseName,
+      appearance,
+      'outlineWidth',
+      _number(actual.outlineWidth),
+      _numberValue(values['outlineWidth']),
+    );
+    _checkField(
+      caseName,
+      appearance,
+      'fillStyle',
+      actual.fillStyle,
+      values['fillStyle'] as String,
+    );
+    _checkField(
+      caseName,
+      appearance,
+      'fill',
+      actual.fill,
+      values['fill'] as String?,
+      isColor: true,
+    );
+    _checkField(
+      caseName,
+      appearance,
+      'radius',
+      _number(actual.radius),
+      _numberValue(values['radius']),
+    );
+    _checkField(
+      caseName,
+      appearance,
+      'content',
+      actual.content,
+      values['content'] as String?,
+      isColor: true,
+    );
+    if (actual.gap != null) {
+      _checkField(
+        caseName,
+        appearance,
+        'gap',
+        _number(actual.gap!),
+        _numberValue(values['gap']),
+      );
+    }
+  }
+
+  void _checkField(
+    String caseName,
+    String appearance,
+    String property,
+    String? actual,
+    String? expected, {
+    bool isColor = false,
+  }) {
+    final known = _knownDifferences
+        .where(
+          (difference) =>
+              difference.caseName == caseName &&
+              difference.property == property &&
+              (difference.appearance == null ||
+                  difference.appearance == appearance),
+        )
+        .firstOrNull;
+    if (known != null) {
+      final value = actual ?? 'null';
+      final matchesCurrent = isColor
+          ? _colorsClose(value, known.current)
+          : value == known.current;
+      if (!matchesCurrent) {
+        failures.add(
+          '$caseName.$appearance ($property): known difference changed: '
+          'platform is $value, expected documented current value '
+          '${known.current} (${known.reason})',
+        );
+      }
+      final matchesExpected =
+          expected != null &&
+          (isColor ? _colorsClose(value, expected) : value == expected);
+      if (matchesExpected) {
+        failures.add(
+          '$caseName.$appearance ($property): known difference is fixed; '
+          'remove it from _knownDifferences',
+        );
+      }
+      _used.add((caseName, property, known.appearance ?? '*'));
+      return;
+    }
+    if (actual == null || expected == null) {
+      if (actual != expected) {
+        failures.add(
+          '$caseName.$appearance ($property): Jaspr $actual != fixture $expected',
+        );
+      }
+      return;
+    }
+    final matches = isColor
+        ? _colorsClose(actual, expected)
+        : actual == expected;
+    if (!matches) {
+      failures.add(
+        '$caseName.$appearance ($property): Jaspr $actual != fixture $expected',
+      );
+    }
+  }
+
+  void checkExtraKnown(
+    String caseName,
+    String property,
+    String actual, {
+    String? appearance,
+  }) {
+    final known = _knownDifferences
+        .where(
+          (difference) =>
+              difference.caseName == caseName &&
+              difference.property == property &&
+              difference.appearance == appearance,
+        )
+        .firstOrNull;
+    if (known == null) {
+      failures.add('No known difference for $caseName.$property');
+      return;
+    }
+    if (actual != known.current) {
+      failures.add(
+        '$caseName ($property): known difference changed: platform is '
+        '$actual, expected documented current value ${known.current} '
+        '(${known.reason})',
+      );
+    }
+    _used.add((caseName, property, known.appearance ?? '*'));
+  }
+
+  void checkColor(
+    String caseName,
+    String appearance,
+    String property,
+    String actual,
+    String expected,
+  ) {
+    _checkedCases.add(caseName);
+    _checkField(
+      caseName,
+      appearance,
+      property,
+      actual,
+      expected,
+      isColor: true,
+    );
+  }
+
+  void finish() {
+    for (final known in _knownDifferences) {
+      expect(
+        _checkedCases,
+        contains(known.caseName),
+        reason: 'Known difference names unknown case ${known.caseName}',
+      );
+      expect(
+        _used,
+        contains((known.caseName, known.property, known.appearance ?? '*')),
+        reason:
+            'Known difference ${known.caseName}.${known.property} was never checked',
+      );
+    }
+    expect(failures, isEmpty, reason: failures.join('\n'));
+  }
+}
+
+void main() {
+  testServer('component recipes match the parity fixture', (tester) async {
+    final fixture = _fixture();
+    final checker = _Checker(fixture);
+    final variables = <String, Map<String, String>>{
+      'light': _rootVariables('light'),
+      'dark': _rootVariables('dark'),
+    };
+
+    for (final mode in ['light', 'dark']) {
+      final vars = variables[mode]!;
+
+      // Bare card.
+      {
+        final body = await renderBody(
+          tester,
+          const WiredCard(child: Component.text('Card')),
+        );
+        final card = single(body, '.skribble-card');
+        expect(card.classes, contains('skribble-card'));
+        expect(card.querySelectorAll('.skribble-ink-outline'), hasLength(1));
+        expect(card.querySelectorAll('.skribble-ink-solid'), isEmpty);
+        expect(card.querySelectorAll('.skribble-ink-hatch'), isEmpty);
+        final outline = _declaration(
+          '.skribble-card > .skribble-ink > .skribble-ink-outline',
+          'stroke',
+        );
+        final width = _declaration(
+          '.skribble-card > .skribble-ink > .skribble-ink-outline',
+          'stroke-width',
+        );
+        final content = _declaration('.skribble-page', 'color');
+        checker.checkRecipe(
+          'card_bare',
+          mode,
+          _Recipe(
+            outline: _resolve(outline, vars, mode),
+            outlineWidth: _lengthPx(width, vars, mode),
+            fillStyle: 'none',
+            fill: null,
+            radius: WiredCard.cardCanvas.radius,
+            content: _resolve(content, vars, mode),
+          ),
+        );
+      }
+
+      // Washed and hatched cards.
+      for (final (caseName, fillStyle) in [
+        ('card_washed', RoughFillStyle.solid),
+        ('card_hatched', RoughFillStyle.hachure),
+      ]) {
+        final body = await renderBody(
+          tester,
+          WiredCard(
+            fillStyle: fillStyle,
+            classes: 'skribble-wash-1',
+            child: const Component.text('Card'),
+          ),
+        );
+        final card = single(body, '.skribble-card');
+        expect(card.classes, contains('skribble-wash-1'));
+        final hasSolid = card
+            .querySelectorAll('.skribble-ink-solid')
+            .isNotEmpty;
+        final hasHatch = card
+            .querySelectorAll('.skribble-ink-hatch')
+            .isNotEmpty;
+        expect(hasSolid, fillStyle == RoughFillStyle.solid);
+        expect(hasHatch, fillStyle == RoughFillStyle.hachure);
+        final outline = _declaration(
+          '.skribble-card:has(> .skribble-ink > :is(.skribble-ink-solid, .skribble-ink-hatch)) > .skribble-ink > .skribble-ink-outline',
+          'stroke',
+          atRuleContains: '@supports selector(:has(*))',
+        );
+        final width = _declaration(
+          '.skribble-card > .skribble-ink > .skribble-ink-outline',
+          'stroke-width',
+        );
+        final fill = _resolve(
+          _declaration('.skribble-wash-1', '--skribble-fill'),
+          vars,
+          mode,
+        );
+        final content = hasSolid
+            ? _declaration(
+                '.skribble-box:has(> .skribble-ink > .skribble-ink-solid)[class*="skribble-wash-"]',
+                'color',
+              )
+            : _declaration('.skribble-page', 'color');
+        checker.checkRecipe(
+          caseName,
+          mode,
+          _Recipe(
+            outline: _resolve(
+              outline,
+              {...vars, '--skribble-fill': fill},
+              mode,
+            ),
+            outlineWidth: _lengthPx(width, vars, mode),
+            fillStyle: fillStyle == RoughFillStyle.solid ? 'solid' : 'hachure',
+            fill: fill,
+            radius: WiredCard.cardCanvas.radius,
+            content: _resolve(content, vars, mode),
+          ),
+        );
+      }
+
+      // Divider.
+      {
+        final body = await renderBody(tester, const WiredDivider());
+        final divider = single(body, '.skribble-divider');
+        expect(divider.querySelectorAll('.skribble-ink-outline'), hasLength(1));
+        checker.checkRecipe(
+          'divider',
+          mode,
+          _Recipe(
+            outline: _resolve(
+              _declaration(
+                '.skribble-divider > .skribble-ink > .skribble-ink-outline',
+                'stroke',
+              ),
+              vars,
+              mode,
+            ),
+            outlineWidth: _lengthPx(
+              _declaration(
+                '.skribble-divider > .skribble-ink > .skribble-ink-outline',
+                'stroke-width',
+              ),
+              vars,
+              mode,
+            ),
+            fillStyle: 'none',
+            fill: null,
+            radius: 0,
+            content: null,
+          ),
+        );
+      }
+
+      // Primary button.
+      {
+        final body = await renderBody(
+          tester,
+          const WiredButton(child: Component.text('Save')),
+        );
+        final button = single(body, '.skribble-button');
+        expect(button.classes, contains('skribble-button--primary'));
+        expect(button.querySelectorAll('.skribble-ink-solid'), isNotEmpty);
+        checker.checkRecipe(
+          'button_primary',
+          mode,
+          _Recipe(
+            outline: _resolve(
+              _declaration('.skribble-ink-outline', 'stroke'),
+              vars,
+              mode,
+            ),
+            outlineWidth: _lengthPx(
+              _declaration('.skribble-ink-outline', 'stroke-width'),
+              vars,
+              mode,
+            ),
+            fillStyle: 'solid',
+            fill: _resolve(
+              _declaration('.skribble-ink-solid', 'fill'),
+              vars,
+              mode,
+            ),
+            radius: WiredButton.buttonCanvas.radius,
+            content: _resolve(
+              _declaration('.skribble-button--primary', 'color'),
+              vars,
+              mode,
+            ),
+          ),
+        );
+      }
+
+      // Outlined button.
+      {
+        final body = await renderBody(
+          tester,
+          const WiredButton(
+            variant: WiredButtonVariant.secondary,
+            child: Component.text('Cancel'),
+          ),
+        );
+        final button = single(body, '.skribble-button');
+        expect(button.classes, contains('skribble-button--secondary'));
+        expect(button.querySelectorAll('.skribble-ink-solid'), isEmpty);
+        checker.checkRecipe(
+          'button_outlined',
+          mode,
+          _Recipe(
+            outline: _resolve(
+              _declaration(
+                '.skribble-button--secondary > .skribble-ink > .skribble-ink-outline',
+                'stroke',
+              ),
+              vars,
+              mode,
+            ),
+            outlineWidth: _lengthPx(
+              _declaration(
+                '.skribble-button--secondary > .skribble-ink > .skribble-ink-outline',
+                'stroke-width',
+              ),
+              vars,
+              mode,
+            ),
+            fillStyle: 'none',
+            fill: null,
+            radius: WiredButton.buttonCanvas.radius,
+            content: _resolve(
+              _declaration('.skribble-button', 'color'),
+              vars,
+              mode,
+            ),
+          ),
+        );
+      }
+
+      // Disabled button (primary look, dimmed by opacity).
+      {
+        final body = await renderBody(
+          tester,
+          const WiredButton(
+            attributes: {'aria-disabled': 'true'},
+            child: Component.text('Save'),
+          ),
+        );
+        final button = single(body, '.skribble-button');
+        expect(button.attributes['aria-disabled'], 'true');
+        expect(button.classes, contains('skribble-button--primary'));
+        final opacity = _declaration(
+          '.skribble-button[aria-disabled="true"]',
+          'opacity',
+        );
+        checker.checkRecipe(
+          'button_disabled',
+          mode,
+          _Recipe(
+            outline: _resolve(
+              _declaration('.skribble-ink-outline', 'stroke'),
+              vars,
+              mode,
+            ),
+            outlineWidth: _lengthPx(
+              _declaration('.skribble-ink-outline', 'stroke-width'),
+              vars,
+              mode,
+            ),
+            fillStyle: 'solid',
+            fill: _resolve(
+              _declaration('.skribble-ink-solid', 'fill'),
+              vars,
+              mode,
+            ),
+            radius: WiredButton.buttonCanvas.radius,
+            content: _resolve(
+              _declaration('.skribble-button--primary', 'color'),
+              vars,
+              mode,
+            ),
+          ),
+        );
+        if (mode == 'light') {
+          checker.checkExtraKnown(
+            'button_disabled',
+            'opacity',
+            _resolve(opacity, vars, mode),
+          );
+        }
+      }
+
+      // Underline highlight.
+      {
+        final body = await renderBody(
+          tester,
+          const WiredHighlight(child: Component.text('mark')),
+        );
+        final highlight = single(body, '.skribble-highlight');
+        expect(highlight.classes, contains('skribble-highlight--underline'));
+        expect(
+          highlight.querySelectorAll('.skribble-ink-outline'),
+          hasLength(1),
+        );
+        checker.checkRecipe(
+          'highlight_underline',
+          mode,
+          _Recipe(
+            outline: _resolve(
+              _declaration(
+                '.skribble-highlight--underline .skribble-ink-outline',
+                'stroke',
+              ),
+              vars,
+              mode,
+            ),
+            outlineWidth: _lengthPx(
+              _declaration('.skribble-ink-outline', 'stroke-width'),
+              vars,
+              mode,
+            ),
+            fillStyle: 'none',
+            fill: null,
+            radius: 0,
+            content: _resolve(
+              _declaration('.skribble-page', 'color'),
+              vars,
+              mode,
+            ),
+          ),
+        );
+      }
+
+      // Marker highlight.
+      {
+        final body = await renderBody(
+          tester,
+          const WiredHighlight(
+            kind: WiredHighlightKind.marker,
+            child: Component.text('mark'),
+          ),
+        );
+        final highlight = single(body, '.skribble-highlight');
+        expect(highlight.classes, contains('skribble-highlight--marker'));
+        expect(highlight.querySelectorAll('.skribble-ink-solid'), hasLength(1));
+        checker.checkRecipe(
+          'highlight_marker',
+          mode,
+          _Recipe(
+            outline: null,
+            outlineWidth: 0,
+            fillStyle: 'solid',
+            fill: _resolve(
+              _declaration('.skribble-highlight .skribble-ink-solid', 'fill'),
+              vars,
+              mode,
+            ),
+            radius: 0,
+            content: _resolve(
+              _declaration('.skribble-highlight--marker', 'color'),
+              vars,
+              mode,
+            ),
+          ),
+        );
+      }
+
+      // Focus ring.
+      {
+        final body = await renderBody(
+          tester,
+          const WiredButton(child: Component.text('Focus')),
+        );
+        expect(
+          single(body, '.skribble-button').classes,
+          contains('skribble-button'),
+        );
+        final outline = _declaration(
+          '.skribble-button:focus-visible',
+          'outline',
+        );
+        final parts = _splitWhitespace(outline);
+        expect(parts[1], 'solid');
+        final width = _lengthPx(parts[0], vars, mode);
+        final tone = _resolve(parts.last, vars, mode);
+        final gap = _lengthPx(
+          _declaration('.skribble-button:focus-visible', 'outline-offset'),
+          vars,
+          mode,
+        );
+        // CSS outlines have no corner radius unless a border-radius is set;
+        // the stylesheet sets none on .skribble-button.
+        checker.checkRecipe(
+          'focus_ring',
+          mode,
+          _Recipe(
+            outline: tone,
+            outlineWidth: width,
+            fillStyle: 'none',
+            fill: null,
+            radius: 0,
+            content: null,
+            gap: gap,
+          ),
+        );
+      }
+
+      // Tints, resolved from the pinned light-dark() color-mix rules.
+      {
+        final body = await renderBody(
+          tester,
+          Component.element(
+            tag: 'div',
+            children: [
+              for (var index = 1; index <= 6; index++)
+                Component.element(
+                  tag: 'div',
+                  classes: 'skribble-tint-$index',
+                  children: const [Component.text('Tint')],
+                ),
+            ],
+          ),
+        );
+        for (var index = 1; index <= 6; index++) {
+          final tint = single(body, '.skribble-tint-$index');
+          expect(tint.classes, contains('skribble-tint-$index'));
+          final declaration = _tintDeclaration(index);
+          final value = _resolve(declaration, vars, mode);
+          final sunny =
+              (fixture['colorways'] as Map<String, dynamic>)['sunny']
+                  as Map<String, dynamic>;
+          final tintAt =
+              (sunny[mode] as Map<String, dynamic>)['tintAt'] as List<dynamic>;
+          final expected = tintAt[index - 1] as String;
+          checker.checkColor(
+            'sunny.$mode',
+            mode,
+            'tintAt[${index - 1}]',
+            value,
+            expected,
+          );
+        }
+      }
+    }
+
+    checker.finish();
+  });
+}
+
+Map<String, dynamic> _fixture() {
+  var dir = Directory.current.absolute;
+  while (true) {
+    final candidate = File('${dir.path}/design/component-parity.json');
+    if (candidate.existsSync()) {
+      return jsonDecode(candidate.readAsStringSync()) as Map<String, dynamic>;
+    }
+    final parent = dir.parent;
+    if (parent.path == dir.path) break;
+    dir = parent;
+  }
+  throw StateError(
+    'Could not find design/component-parity.json from ${Directory.current.path}',
+  );
+}
+
+Map<String, String> _rootVariables(String mode) {
+  final rules = cssRules(skribbleCss)
+      .where((rule) => rule.selector == ':where(:root)')
+      .toList();
+  final raw = <String, String>{};
+  void apply(CssRule rule) {
+    for (final entry in rule.declarations.entries) {
+      if (entry.key.startsWith('--')) {
+        raw[entry.key] = entry.value;
+      }
+    }
+  }
+
+  apply(rules.singleWhere((rule) => rule.atRules.isEmpty));
+  if (mode == 'dark') {
+    apply(
+      rules.singleWhere(
+        (rule) => rule.atRules.contains('@media (prefers-color-scheme: dark)'),
+      ),
+    );
+  }
+  apply(
+    rules.singleWhere(
+      (rule) =>
+          rule.atRules.contains('@supports (color: light-dark(#000, #fff))'),
+    ),
+  );
+  // Display P3 upgrades are ignored: the fixture stores sRGB hex values.
+  return raw;
+}
+
+String _tintDeclaration(int index) {
+  final rules = cssRules(skribbleCss).where(
+    (rule) =>
+        rule.selector == '.skribble-tint-$index' &&
+        rule.declarations.containsKey('background-color'),
+  );
+  final pinned = rules.where((rule) {
+    final value = _squash(rule.declarations['background-color'] ?? '');
+    return rule.atRules.contains('@supports (color: light-dark(#000, #fff))') &&
+        value.startsWith('light-dark(') &&
+        !value.contains('oklch(from');
+  });
+  if (pinned.isNotEmpty) return pinned.first.declarations['background-color']!;
+  return rules
+      .singleWhere((rule) => rule.atRules.isEmpty)
+      .declarations['background-color']!;
+}
+
+String _declaration(
+  String selector,
+  String property, {
+  String? atRuleContains,
+}) {
+  final rules = cssRules(skribbleCss).where(
+    (rule) =>
+        _selectors(rule.selector).contains(selector) &&
+        rule.declarations.containsKey(property) &&
+        (atRuleContains == null
+            ? rule.atRules.isEmpty
+            : rule.atRules.any((at) => at.contains(atRuleContains))),
+  );
+  if (rules.isEmpty) {
+    throw StateError('No CSS rule $selector { $property }');
+  }
+  return rules.first.declarations[property]!;
+}
+
+List<String> _selectors(String selector) =>
+    _splitTopLevel(selector)
+        .map((part) => part.replaceAll(RegExp(r'\s+'), ' ').trim())
+        .toList();
+
+String _squash(String value) => value.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+String _resolve(String raw, Map<String, String> vars, String mode) {
+  final value = raw.trim();
+  if (RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(value)) {
+    return value.toLowerCase();
+  }
+  if (value.startsWith('var(')) {
+    final args = _splitTopLevel(_callArgs(value));
+    final name = args.first.trim();
+    if (vars.containsKey(name)) {
+      return _resolve(vars[name]!, vars, mode);
+    }
+    if (args.length > 1) {
+      return _resolve(args[1], vars, mode);
+    }
+    throw StateError('Unknown custom property $name in $raw');
+  }
+  if (value.startsWith('light-dark(')) {
+    final args = _splitTopLevel(_callArgs(value));
+    return _resolve(mode == 'dark' ? args[1] : args[0], vars, mode);
+  }
+  if (value.startsWith('color-mix(')) {
+    final args = _splitTopLevel(_callArgs(value));
+    if (args.first.trim() != 'in oklab') {
+      throw StateError('Unsupported color-mix space in $raw');
+    }
+    final first = _colorAndPercent(args[1], vars, mode);
+    final second = _colorAndPercent(args[2], vars, mode);
+    var firstPercent = first.percent;
+    var secondPercent = second.percent;
+    if (firstPercent == null && secondPercent == null) {
+      firstPercent = 50;
+      secondPercent = 50;
+    } else {
+      firstPercent ??= 100 - secondPercent!;
+      secondPercent ??= 100 - firstPercent;
+    }
+    return _mixHex(first.color, second.color, firstPercent / 100);
+  }
+  return value;
+}
+
+String _callArgs(String value) {
+  final open = value.indexOf('(');
+  if (open < 0 || !value.endsWith(')')) {
+    throw StateError('Not a CSS function: $value');
+  }
+  return value.substring(open + 1, value.length - 1);
+}
+
+({String color, double? percent}) _colorAndPercent(
+  String argument,
+  Map<String, String> vars,
+  String mode,
+) {
+  final tokens = _splitWhitespace(argument);
+  final color = _resolve(tokens.first, vars, mode);
+  if (tokens.length == 1) return (color: color, percent: null);
+  final percentText = _resolve(tokens.sublist(1).join(' '), vars, mode);
+  if (!percentText.endsWith('%')) {
+    throw StateError('Unsupported color-mix percentage: $percentText');
+  }
+  return (
+    color: color,
+    percent: double.parse(percentText.substring(0, percentText.length - 1)),
+  );
+}
+
+List<String> _splitTopLevel(String value) {
+  final parts = <String>[];
+  var depth = 0;
+  var start = 0;
+  for (var index = 0; index < value.length; index++) {
+    final char = value[index];
+    if (char == '(') {
+      depth++;
+    } else if (char == ')') {
+      depth--;
+    } else if (char == ',' && depth == 0) {
+      parts.add(value.substring(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.add(value.substring(start).trim());
+  return parts;
+}
+
+List<String> _splitWhitespace(String value) {
+  final parts = <String>[];
+  var depth = 0;
+  var start = 0;
+  for (var index = 0; index < value.length; index++) {
+    final char = value[index];
+    if (char == '(') {
+      depth++;
+    } else if (char == ')') {
+      depth--;
+    } else if (RegExp(r'\s').hasMatch(char) && depth == 0) {
+      if (start < index) parts.add(value.substring(start, index));
+      start = index + 1;
+    }
+  }
+  if (start < value.length) parts.add(value.substring(start));
+  return parts;
+}
+
+double _lengthPx(String raw, Map<String, String> vars, String mode) {
+  var value = raw.trim();
+  // Resolve any var() references inside calc() or a plain length.
+  value = value.replaceAllMapped(RegExp(r'var\([^)]*\)'), (match) {
+    return _resolve(match[0]!, vars, mode);
+  });
+  final calc = RegExp(r'^calc\(([\d.]+)px\s*\*\s*([\d.]+)\)$')
+      .firstMatch(value);
+  if (calc != null) {
+    return double.parse(calc[1]!) * double.parse(calc[2]!);
+  }
+  final plain = RegExp(r'^([\d.]+)px$').firstMatch(value);
+  if (plain != null) return double.parse(plain[1]!);
+  throw StateError('Unsupported CSS length: $raw -> $value');
+}
+
+String _number(double value) =>
+    value == value.roundToDouble() ? value.toInt().toString() : '$value';
+
+String _numberValue(Object? value) {
+  if (value is int) return value.toString();
+  if (value is double) return _number(value);
+  throw StateError('Expected a fixture number, got $value');
+}
+
+String _mixHex(String colorHex, String baseHex, double amount) {
+  final t = amount.clamp(0.0, 1.0);
+  if (t == 0) return baseHex.toLowerCase();
+  if (t == 1) return colorHex.toLowerCase();
+  final a = _toOklab(_rgb(colorHex));
+  final b = _toOklab(_rgb(baseHex));
+  return _fromOklab(
+    b.$1 + (a.$1 - b.$1) * t,
+    b.$2 + (a.$2 - b.$2) * t,
+    b.$3 + (a.$3 - b.$3) * t,
+  );
+}
+
+(int, int, int) _rgb(String hex) {
+  final value = int.parse(hex.substring(1), radix: 16);
+  return ((value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff);
+}
+
+double _toLinear(int channel) {
+  final c = channel / 255.0;
+  return c <= 0.04045
+      ? c / 12.92
+      : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+}
+
+double _toGamma(double c) {
+  final v = c <= 0.0031308 ? 12.92 * c : 1.055 * math.pow(c, 1 / 2.4) - 0.055;
+  return v.clamp(0.0, 1.0);
+}
+
+double _cbrt(double x) =>
+    x < 0 ? -math.pow(-x, 1 / 3).toDouble() : math.pow(x, 1 / 3).toDouble();
+
+(double, double, double) _toOklab((int, int, int) rgb) {
+  final r = _toLinear(rgb.$1);
+  final g = _toLinear(rgb.$2);
+  final b = _toLinear(rgb.$3);
+  final l = _cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  final m = _cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  final s = _cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return (
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  );
+}
+
+String _fromOklab(double lightness, double a, double b) {
+  final l = math.pow(lightness + 0.3963377774 * a + 0.2158037573 * b, 3);
+  final m = math.pow(lightness - 0.1055613458 * a - 0.0638541728 * b, 3);
+  final s = math.pow(lightness - 0.0894841775 * a - 1.2914855480 * b, 3);
+  int channel(double value) => (value * 255).round().clamp(0, 255);
+  final r = channel(
+    _toGamma(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+  );
+  final g = channel(
+    _toGamma(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+  );
+  final bl = channel(
+    _toGamma(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s),
+  );
+  return '#${r.toRadixString(16).padLeft(2, '0')}'
+      '${g.toRadixString(16).padLeft(2, '0')}'
+      '${bl.toRadixString(16).padLeft(2, '0')}';
+}
+
+List<int> _channels(String hex) {
+  final digits = hex.substring(1);
+  int channel(int start) =>
+      int.parse(digits.substring(start, start + 2), radix: 16);
+  final alpha = digits.length == 8 ? channel(6) : 255;
+  return [channel(0), channel(2), channel(4), alpha];
+}
+
+bool _colorsClose(String actual, String expected) {
+  final a = _channels(actual);
+  final b = _channels(expected);
+  for (var index = 0; index < 4; index++) {
+    if ((a[index] - b[index]).abs() > 1) return false;
+  }
+  return true;
+}

@@ -1,0 +1,686 @@
+//! Checks `leptoskit_skribble`'s rendered output against the shared component
+//! parity fixture in `design/component-parity.json`.
+//!
+//! The fixture is recorded from Flutter's real widgets by
+//! `packages/skribble/test/design/component_parity_test.dart`. This test reads
+//! it at runtime from the repository root, so it never ships in the crate.
+
+use std::collections::HashSet;
+use std::fs;
+use std::path::PathBuf;
+
+use leptoskit::native::Appearance;
+use leptoskit::native::Color;
+use leptoskit::native::Element;
+use leptoskit::native::NativeEvent;
+use leptoskit::native::NativeKind;
+use leptoskit::native::NativeProps;
+use leptoskit::native::PathData;
+use leptoskit::native::Stroke;
+use leptoskit::native::remember::ScreenState;
+use leptoskit::prelude::*;
+use leptoskit::reactive::Owner;
+use leptoskit::yoga::NodeId;
+use leptoskit_skribble::Theme;
+use leptoskit_skribble::focus::FOCUS;
+use leptoskit_skribble::focus::focus_ring;
+use leptoskit_skribble::skribble_core::Canvas;
+use leptoskit_skribble::skribble_core::Ink;
+use leptoskit_skribble::skribble_core::InkShape;
+use leptoskit_skribble::skribble_core::components;
+use leptoskit_skribble::skribble_core::components::ButtonVariant;
+use leptoskit_skribble::*;
+use leptoskit_testing::WidgetTester;
+use serde_json::Value;
+
+/// One rendered component recipe in the fixture's shape.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Recipe {
+	outline: Option<String>,
+	outline_width: String,
+	fill_style: String,
+	fill: Option<String>,
+	radius: String,
+	content: Option<String>,
+	gap: Option<String>,
+}
+
+#[derive(Debug, Clone)]
+struct PathInfo {
+	fill: bool,
+	stroke: Option<f32>,
+	data: PathData,
+}
+
+#[derive(Debug, Clone)]
+struct VectorInfo {
+	color: String,
+	paths: Vec<PathInfo>,
+}
+
+/// A documented difference between `leptoskit_skribble` and Flutter.
+struct KnownDifference {
+	case: &'static str,
+	property: &'static str,
+	current: &'static str,
+	reason: &'static str,
+}
+
+const KNOWN_DIFFERENCES: &[KnownDifference] = &[KnownDifference {
+	case: "focus_ring",
+	property: "geometry",
+	current: "hand-drawn",
+	reason: "Flutter's button focus ring is a crisp rounded rectangle while Rust's is hand-drawn; geometry is out of scope (tone, width, gap and radius are in).",
+}];
+
+struct Checker {
+	fixture: Value,
+	used: HashSet<(String, String)>,
+	checked_cases: HashSet<String>,
+	failures: Vec<String>,
+}
+
+impl Checker {
+	fn new(fixture: Value) -> Self {
+		Self {
+			fixture,
+			used: HashSet::new(),
+			checked_cases: HashSet::new(),
+			failures: Vec::new(),
+		}
+	}
+
+	fn check_recipe(&mut self, case: &str, appearance: &str, actual: &Recipe) {
+		self.checked_cases.insert(case.to_owned());
+		let expected = self.fixture["cases"][case][appearance].clone();
+		assert!(
+			!expected.is_null(),
+			"fixture has no case {case}.{appearance}"
+		);
+		self.check_field(
+			case,
+			appearance,
+			"outline",
+			actual.outline.as_deref(),
+			expected["outline"].as_str(),
+			true,
+		);
+		let outline_width = number_value(&expected["outlineWidth"]);
+		self.check_field(
+			case,
+			appearance,
+			"outlineWidth",
+			Some(&actual.outline_width),
+			Some(&outline_width),
+			false,
+		);
+		self.check_field(
+			case,
+			appearance,
+			"fillStyle",
+			Some(&actual.fill_style),
+			expected["fillStyle"].as_str(),
+			false,
+		);
+		self.check_field(
+			case,
+			appearance,
+			"fill",
+			actual.fill.as_deref(),
+			expected["fill"].as_str(),
+			true,
+		);
+		let radius = number_value(&expected["radius"]);
+		self.check_field(
+			case,
+			appearance,
+			"radius",
+			Some(&actual.radius),
+			Some(&radius),
+			false,
+		);
+		self.check_field(
+			case,
+			appearance,
+			"content",
+			actual.content.as_deref(),
+			expected["content"].as_str(),
+			true,
+		);
+		if let Some(gap) = &actual.gap {
+			let expected_gap = number_value(&expected["gap"]);
+			self.check_field(
+				case,
+				appearance,
+				"gap",
+				Some(gap),
+				Some(&expected_gap),
+				false,
+			);
+		}
+	}
+
+	fn check_field(
+		&mut self,
+		case: &str,
+		appearance: &str,
+		property: &str,
+		actual: Option<&str>,
+		expected: Option<&str>,
+		is_color: bool,
+	) {
+		if let Some(known) = KNOWN_DIFFERENCES
+			.iter()
+			.find(|known| known.case == case && known.property == property)
+		{
+			let actual = actual.unwrap_or("null");
+			if actual != known.current {
+				self.failures.push(format!(
+					"{case}.{appearance} ({property}): known difference changed: \
+					 platform is {actual}, expected documented current value {} ({})",
+					known.current, known.reason,
+				));
+			}
+			if actual == expected.unwrap_or("null") {
+				self.failures.push(format!(
+					"{case}.{appearance} ({property}): known difference is fixed; \
+					 remove it from KNOWN_DIFFERENCES"
+				));
+			}
+			self.used.insert((case.to_owned(), property.to_owned()));
+			return;
+		}
+		match (actual, expected) {
+			(Some(actual), Some(expected)) if is_color => {
+				if !colors_close(actual, expected) {
+					self.failures.push(format!(
+						"{case}.{appearance} ({property}): rendered {actual} != fixture {expected}"
+					));
+				}
+			}
+			(actual, expected) if actual != expected => {
+				self.failures.push(format!(
+					"{case}.{appearance} ({property}): rendered {actual:?} != fixture {expected:?}"
+				));
+			}
+			_ => {}
+		}
+	}
+
+	fn check_extra_known(&mut self, case: &str, property: &str, actual: &str) {
+		let known = KNOWN_DIFFERENCES
+			.iter()
+			.find(|known| known.case == case && known.property == property)
+			.unwrap_or_else(|| panic!("no known difference for {case}.{property}"));
+		if actual != known.current {
+			self.failures.push(format!(
+				"{case} ({property}): known difference changed: platform is {actual}, \
+				 expected documented current value {} ({})",
+				known.current, known.reason,
+			));
+		}
+		self.used.insert((case.to_owned(), property.to_owned()));
+	}
+
+	fn finish(self) {
+		for known in KNOWN_DIFFERENCES {
+			assert!(
+				self.checked_cases.contains(known.case),
+				"known difference names unknown or unchecked case {}",
+				known.case,
+			);
+			assert!(
+				self.used
+					.contains(&(known.case.to_owned(), known.property.to_owned())),
+				"known difference {}.{} was never checked",
+				known.case,
+				known.property,
+			);
+		}
+		assert!(
+			self.failures.is_empty(),
+			"component parity failures:\n{}",
+			self.failures.join("\n"),
+		);
+	}
+}
+
+fn main_fixture() -> Value {
+	let mut dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+	loop {
+		let candidate = dir.join("design/component-parity.json");
+		if candidate.exists() {
+			return serde_json::from_str(
+				&fs::read_to_string(&candidate)
+					.unwrap_or_else(|error| panic!("read {}: {error}", candidate.display())),
+			)
+			.expect("valid component parity JSON");
+		}
+		assert!(
+			dir.pop(),
+			"could not find design/component-parity.json above {}",
+			env!("CARGO_MANIFEST_DIR")
+		);
+	}
+}
+
+fn mount(mut render: impl FnMut() -> Element + 'static, appearance: Appearance) -> WidgetTester {
+	WidgetTester::new(
+		move || {
+			View()
+				.class("w-full h-full")
+				.with_props(move |props| props.appearance = Some(appearance))
+				.child(render())
+		},
+		390.0,
+		844.0,
+	)
+	.expect("the screen mounts")
+}
+
+fn component_root(tester: &WidgetTester) -> NodeId {
+	let surface = tester.surface();
+	let root = surface.root().expect("a committed root");
+	surface.children(root)[0]
+}
+
+fn collect_vectors(tester: &WidgetTester, root: NodeId) -> Vec<VectorInfo> {
+	let surface = tester.surface();
+	let mut vectors = Vec::new();
+	let mut pending = vec![root];
+	while let Some(id) = pending.pop() {
+		if surface.kind(id) == NativeKind::Vector {
+			let props = surface.props(id);
+			let drawing = props.drawing.as_ref().expect("vector has a drawing");
+			let paths = drawing
+				.paths()
+				.iter()
+				.map(|path| PathInfo {
+					fill: path.fill_paint().is_some(),
+					stroke: path.stroke_style().map(Stroke::width),
+					data: path.data().clone(),
+				})
+				.collect();
+			vectors.push(VectorInfo {
+				color: color_hex(props.color.expect("vector has a colour")),
+				paths,
+			});
+		}
+		let children = surface.children(id);
+		for child in children.iter().rev() {
+			pending.push(*child);
+		}
+	}
+	vectors
+}
+
+fn find_node(
+	tester: &WidgetTester,
+	root: NodeId,
+	predicate: impl Fn(&NativeProps, NativeKind) -> bool,
+) -> Option<NodeId> {
+	let surface = tester.surface();
+	let mut pending = vec![root];
+	while let Some(id) = pending.pop() {
+		if predicate(surface.props(id), surface.kind(id)) {
+			return Some(id);
+		}
+		for child in surface.children(id).iter().rev() {
+			pending.push(*child);
+		}
+	}
+	None
+}
+
+fn recipe_from_vectors(
+	vectors: &[VectorInfo],
+	content: Option<String>,
+	expected_outline: &PathData,
+	expected_radius: &str,
+) -> Recipe {
+	let mut outline_index = None;
+	let mut best_width = 0.0_f32;
+	for (index, vector) in vectors.iter().enumerate() {
+		let width = vector
+			.paths
+			.iter()
+			.filter_map(|path| path.stroke)
+			.fold(0.0_f32, f32::max);
+		if width > 0.0 && width > best_width {
+			best_width = width;
+			outline_index = Some(index);
+		}
+	}
+	let outline_index = outline_index.expect("an outline vector");
+	let outline_vector = &vectors[outline_index];
+	let outline_path = outline_vector
+		.paths
+		.iter()
+		.find(|path| path.stroke.is_some())
+		.expect("an outline stroke");
+	let radius = if outline_path.data == *expected_outline {
+		expected_radius.to_owned()
+	} else {
+		"outline geometry mismatch".to_owned()
+	};
+	let (fill_style, fill) = if let Some(vector) = vectors
+		.iter()
+		.find(|vector| vector.paths.iter().any(|path| path.fill))
+	{
+		("solid".to_owned(), Some(vector.color.clone()))
+	} else if let Some((_, vector)) = vectors.iter().enumerate().find(|(index, vector)| {
+		*index != outline_index && vector.paths.iter().any(|path| path.stroke.is_some())
+	}) {
+		("hachure".to_owned(), Some(vector.color.clone()))
+	} else {
+		("none".to_owned(), None)
+	};
+	Recipe {
+		outline: Some(outline_vector.color.clone()),
+		outline_width: number(f64::from(best_width)),
+		fill_style,
+		fill,
+		radius,
+		content,
+		gap: None,
+	}
+}
+
+fn rounded_outline(canvas: Canvas, seed: i64, radius: f64) -> PathData {
+	let ink = Ink::outline(
+		InkShape::RoundedRectangle { radius },
+		canvas,
+		seed,
+		Theme::SKRIBBLE,
+	);
+	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
+}
+
+fn rectangle_outline(canvas: Canvas, seed: i64) -> PathData {
+	let ink = Ink::outline(InkShape::Rectangle, canvas, seed, Theme::SKRIBBLE);
+	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
+}
+
+fn fixture_radius(fixture: &Value, case: &str, appearance: &str) -> f64 {
+	fixture["cases"][case][appearance]["radius"]
+		.as_f64()
+		.unwrap_or_else(|| panic!("missing radius for {case}.{appearance}"))
+}
+
+fn appearance_name(appearance: Appearance) -> &'static str {
+	match appearance {
+		Appearance::Light => "light",
+		Appearance::Dark => "dark",
+		Appearance::System => unreachable!("tests pin light or dark"),
+	}
+}
+
+fn color_hex(color: Color) -> String {
+	let rgb = format!(
+		"#{:02x}{:02x}{:02x}",
+		color.red(),
+		color.green(),
+		color.blue()
+	);
+	if color.alpha() == 0xff {
+		rgb
+	} else {
+		format!("{rgb}{:02x}", color.alpha())
+	}
+}
+
+fn number(value: f64) -> String {
+	if value.fract() == 0.0 {
+		format!("{}", value as i64)
+	} else {
+		format!("{value}")
+	}
+}
+
+fn number_value(value: &Value) -> String {
+	if let Some(integer) = value.as_i64() {
+		integer.to_string()
+	} else if let Some(float) = value.as_f64() {
+		number(float)
+	} else {
+		panic!("expected a number in fixture, got {value}");
+	}
+}
+
+fn channels(hex: &str) -> [i16; 4] {
+	let hex = hex.strip_prefix('#').expect("hex starts with #");
+	let parse =
+		|range: std::ops::Range<usize>| i16::from_str_radix(&hex[range], 16).expect("hex channel");
+	let alpha = if hex.len() == 8 { parse(6..8) } else { 255 };
+	[parse(0..2), parse(2..4), parse(4..6), alpha]
+}
+
+fn colors_close(actual: &str, expected: &str) -> bool {
+	channels(actual)
+		.into_iter()
+		.zip(channels(expected))
+		.all(|(a, b)| (a - b).abs() <= 1)
+}
+
+#[test]
+fn rendered_components_match_flutter() {
+	let fixture = main_fixture();
+	let mut checker = Checker::new(fixture.clone());
+
+	for appearance in [Appearance::Light, Appearance::Dark] {
+		let key = appearance_name(appearance);
+
+		// Cards: bare, washed, and hatched.
+		for (case, fill_style) in [
+			("card_bare", None),
+			("card_washed", Some(FillStyle::Solid)),
+			("card_hatched", Some(FillStyle::Hachure)),
+		] {
+			let radius = fixture_radius(&fixture, case, key);
+			let tester = mount(
+				move || match fill_style {
+					Some(fill_style) => WiredCard::builder()
+						.fill_style(fill_style)
+						.fill(Theme::SKRIBBLE.accent_at(0))
+						.children(Fragment::new().with(Text("Card")))
+						.build(),
+					None => WiredCard::builder()
+						.children(Fragment::new().with(Text("Card")))
+						.build(),
+				},
+				appearance,
+			);
+			let root = component_root(&tester);
+			let content = color_hex(
+				tester
+					.surface()
+					.props(root)
+					.color
+					.expect("card content colour"),
+			);
+			let vectors = collect_vectors(&tester, root);
+			let expected = rounded_outline(components::CARD_CANVAS, 1, radius);
+			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+			checker.check_recipe(case, key, &recipe);
+		}
+
+		// Primary button.
+		{
+			let case = "button_primary";
+			let radius = fixture_radius(&fixture, case, key);
+			let tester = mount(
+				|| {
+					WiredButton::builder()
+						.label("Save")
+						.variant(ButtonVariant::Primary)
+						.on_press(|| {})
+						.build()
+				},
+				appearance,
+			);
+			let root = component_root(&tester);
+			let content = color_hex(
+				tester
+					.surface()
+					.props(root)
+					.color
+					.expect("button label colour"),
+			);
+			let vectors = collect_vectors(&tester, root);
+			let expected = rounded_outline(components::BUTTON_CANVAS, 1, radius);
+			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+			checker.check_recipe(case, key, &recipe);
+		}
+
+		// Checked checkbox.
+		{
+			let case = "checkbox_on";
+			let radius = fixture_radius(&fixture, case, key);
+			let tester = mount(
+				|| {
+					WiredCheckbox::builder()
+						.label("Check")
+						.checked(true)
+						.on_toggle(|_: bool| {})
+						.build()
+				},
+				appearance,
+			);
+			let root = component_root(&tester);
+			let vectors = collect_vectors(&tester, root);
+			let tick = vectors.last().expect("checkbox tick").color.clone();
+			let expected = rounded_outline(components::MARK_CANVAS, 1, radius);
+			let recipe = recipe_from_vectors(&vectors, Some(tick), &expected, &number(radius));
+			checker.check_recipe(case, key, &recipe);
+		}
+
+		// Input.
+		{
+			let case = "input_idle";
+			let radius = fixture_radius(&fixture, case, key);
+			let tester = mount(
+				|| {
+					WiredInput::builder()
+						.label("Name")
+						.value("Ada")
+						.on_change(|_: &str| {})
+						.build()
+				},
+				appearance,
+			);
+			let root = component_root(&tester);
+			let field = find_node(&tester, root, |_, kind| kind == NativeKind::TextInput)
+				.expect("text input");
+			let content = color_hex(
+				tester
+					.surface()
+					.props(field)
+					.color
+					.expect("input text colour"),
+			);
+			let vectors = collect_vectors(&tester, root);
+			let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
+			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+			checker.check_recipe(case, key, &recipe);
+		}
+
+		// Progress.
+		{
+			let case = "progress";
+			let radius = fixture_radius(&fixture, case, key);
+			let tester = mount(
+				|| WiredProgress::builder().label("Up").value(0.5).build(),
+				appearance,
+			);
+			let root = component_root(&tester);
+			let vectors = collect_vectors(&tester, root);
+			let expected = rectangle_outline(components::PROGRESS_CANVAS, 1);
+			let recipe = recipe_from_vectors(&vectors, None, &expected, &number(radius));
+			checker.check_recipe(case, key, &recipe);
+		}
+
+		// Focus ring on the primary button. Focus uses a reactive Show, so
+		// mount it with the app state a running app keeps between builds.
+		{
+			let case = "focus_ring";
+			let radius = fixture_radius(&fixture, case, key);
+			Owner::new().with(|| {
+				let state = ScreenState::new();
+				state.provide();
+				let mut tester = WidgetTester::new(
+					move || {
+						state.build(|| {
+							View()
+								.class("w-full h-full")
+								.with_props(move |props| props.appearance = Some(appearance))
+								.child(
+									WiredButton::builder()
+										.label("Focus")
+										.variant(ButtonVariant::Primary)
+										.on_press(|| {})
+										.build(),
+								)
+						})
+					},
+					390.0,
+					844.0,
+				)
+				.expect("the screen mounts");
+				let root = component_root(&tester);
+				let focusable = find_node(&tester, root, |props, _| props.draws_own_focus())
+					.expect("focusable button");
+				tester
+					.surface()
+					.dispatch_event(focusable, &NativeEvent::Focus);
+				tester.pump();
+				let indicator =
+					find_node(&tester, root, |props, _| props.focus_indicator().is_some())
+						.expect("focus indicator");
+				let vectors = collect_vectors(&tester, indicator);
+				let expected_ink = components::button(ButtonVariant::Primary, 1, Theme::SKRIBBLE);
+				let expected_ring = focus_ring(&expected_ink, FOCUS, radius);
+				let expected_path =
+					PathData::parse(&expected_ring.paths[0].data).expect("ring path");
+				let mut recipe =
+					recipe_from_vectors(&vectors, None, &expected_path, &number(radius));
+				let surface = tester.surface();
+				let owner = surface.parent(indicator).expect("ring owner");
+				let owner_frame = surface.frame(owner).expect("owner frame");
+				let ring_frame = surface.frame(indicator).expect("ring frame");
+				let gap = -ring_frame.x;
+				assert!(
+					(ring_frame.y + gap).abs() < 0.01,
+					"ring gap y {} vs x {gap}",
+					ring_frame.y
+				);
+				assert!(
+					(ring_frame.width - (owner_frame.width + gap * 2.0)).abs() < 0.01,
+					"ring width {} vs owner {}",
+					ring_frame.width,
+					owner_frame.width
+				);
+				assert!(
+					(ring_frame.height - (owner_frame.height + gap * 2.0)).abs() < 0.01,
+					"ring height {} vs owner {}",
+					ring_frame.height,
+					owner_frame.height
+				);
+				recipe.gap = Some(number(f64::from(gap)));
+				checker.check_recipe(case, key, &recipe);
+				let ring_data = vectors[0]
+					.paths
+					.iter()
+					.find_map(|path| path.stroke.map(|_| path.data.to_string()))
+					.expect("ring stroke");
+				let geometry = if ring_data.matches('C').count() > 1 {
+					"hand-drawn"
+				} else {
+					"crisp"
+				};
+				checker.check_extra_known(case, "geometry", geometry);
+			});
+		}
+	}
+
+	checker.finish();
+}
