@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import 'design_tokens.g.dart';
 import 'motion/wired_boil.dart';
 import 'motion/wired_curves.dart';
 import 'motion/wired_draw.dart';
@@ -44,7 +45,7 @@ class WiredHighlight extends HookWidget {
     this.style = WiredHighlightStyle.marker,
     this.animate = true,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 560),
+    this.duration = const Duration(milliseconds: kSkribbleMotionHighlightMs),
     this.padding = const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
     this.seed = 1,
   });

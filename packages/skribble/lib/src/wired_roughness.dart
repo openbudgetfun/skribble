@@ -1,5 +1,7 @@
 import 'package:skribble_rough/skribble_rough.dart' show RoughPen;
 
+import 'design_tokens.g.dart';
+
 /// Coordinated icon, border, pen, and lettering presets for a Wired theme.
 ///
 /// Each level bundles regular, bold, italic, and bold italic fonts and the
@@ -8,30 +10,30 @@ import 'package:skribble_rough/skribble_rough.dart' show RoughPen;
 enum WiredRoughness {
   /// The gentler original lettering and tidy, softly bowed borders.
   gentle(
-    fontFamily: 'SkribbleGentle',
-    roughness: 0.9,
-    maxRandomnessOffset: 1,
-    lineWobble: 0,
-    pen: RoughPen.fineliner,
+    fontFamily: kSkribbleRoughnessGentleFontFamily,
+    roughness: kSkribbleRoughnessGentleAmplitude,
+    maxRandomnessOffset: kSkribbleRoughnessGentleOffset,
+    lineWobble: kSkribbleRoughnessGentleLineWobble,
+    pen: kSkribbleRoughnessGentlePen,
   ),
 
   /// The default: neat, lightly wavering ink, like a careful drawing in a
   /// notebook, with playful lettering.
   playful(
-    fontFamily: 'SkribblePlayful',
-    roughness: 1.1,
-    maxRandomnessOffset: 1.2,
-    lineWobble: 0.35,
-    pen: RoughPen.ink,
+    fontFamily: kSkribbleRoughnessPlayfulFontFamily,
+    roughness: kSkribbleRoughnessPlayfulAmplitude,
+    maxRandomnessOffset: kSkribbleRoughnessPlayfulOffset,
+    lineWobble: kSkribbleRoughnessPlayfulLineWobble,
+    pen: kSkribbleRoughnessPlayfulPen,
   ),
 
   /// Strongly hand-drawn lettering and locally wandering borders.
   expressive(
-    fontFamily: 'Skribble',
-    roughness: 1.8,
-    maxRandomnessOffset: 2,
-    lineWobble: 1,
-    pen: RoughPen.brush,
+    fontFamily: kSkribbleRoughnessExpressiveFontFamily,
+    roughness: kSkribbleRoughnessExpressiveAmplitude,
+    maxRandomnessOffset: kSkribbleRoughnessExpressiveOffset,
+    lineWobble: kSkribbleRoughnessExpressiveLineWobble,
+    pen: kSkribbleRoughnessExpressivePen,
   );
 
   const WiredRoughness({

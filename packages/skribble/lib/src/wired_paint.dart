@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'design_tokens.g.dart';
 import 'notebook.dart';
 import 'wired_palette.dart';
 
@@ -36,15 +37,15 @@ const double kWiredChipHeight = 36.0;
 /// sides. Every skribble control keeps at least this much space around its
 /// content and grows to keep it as the content grows.
 const EdgeInsets kWiredInkPadding = EdgeInsets.symmetric(
-  horizontal: 12,
-  vertical: 8,
+  horizontal: kSkribbleInkPaddingHorizontal,
+  vertical: kSkribbleInkPaddingVertical,
 );
 
 /// The space inside a button or a chip: [kWiredInkPadding], a little wider
 /// so a label reads as something to press.
 const EdgeInsets kWiredButtonPadding = EdgeInsets.symmetric(
-  horizontal: 16,
-  vertical: 8,
+  horizontal: kSkribbleButtonPaddingHorizontal,
+  vertical: kSkribbleButtonPaddingVertical,
 );
 
 /// Utility class with default Paint objects for wired widgets.
@@ -60,7 +61,7 @@ class WiredBase {
       ..isAntiAlias = true
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 2;
+      ..strokeWidth = kWiredStrokeWidth;
   }
 
   /// Returns the standard outline paint used by hand-drawn shapes.

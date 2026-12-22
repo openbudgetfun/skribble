@@ -1,9 +1,10 @@
 import 'package:jaspr/jaspr.dart';
+import 'package:skribble_jaspr/src/design_tokens.g.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
 /// The default roughness shared by every Jaspr component, matching
 /// Flutter's `WiredRoughness.playful` amplitude.
-const double kWiredRoughness = 1.1;
+const double kWiredRoughness = kSkribbleRoughnessPlayfulAmplitude;
 
 /// The closed shapes the stretched ink overlays can draw.
 enum InkShape {
@@ -245,7 +246,7 @@ Component _path(
       'd': data,
       'fill': fill,
       'stroke': stroke,
-      if (stroked) 'stroke-width': '2',
+      if (stroked) 'stroke-width': _number(kSkribbleStrokeWidth),
       if (stroked) 'stroke-linecap': 'round',
       if (stroked) 'stroke-linejoin': 'round',
       // One dash covers the whole path, for the `skribble-draw` reveal.

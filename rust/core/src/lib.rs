@@ -48,6 +48,7 @@ mod ink;
 pub mod maps;
 mod scribble;
 mod theme;
+mod tokens;
 
 pub use drawing::InkDrawing;
 pub use drawing::InkPaint;

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import 'canvas/wired_painter_base.dart';
+import 'design_tokens.g.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_paint.dart';
 
@@ -225,7 +226,7 @@ class WiredRoundedRectangleBase extends _PreparedWiredPainter {
 
   /// Creates a rounded rectangle painter.
   const WiredRoundedRectangleBase({
-    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusCard)),
     this.fillColor = kWiredDefaultFillColor,
     this.borderColor = kWiredDefaultBorderColor,
     this.strokeWidth = kWiredStrokeWidth,

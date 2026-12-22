@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
@@ -54,7 +55,7 @@ class WiredCard extends HookWidget {
     this.color,
     this.height = 130.0,
     this.padding = kWiredInkPadding,
-    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+    this.borderRadius = const BorderRadius.all(Radius.circular(kSkribbleRadiusCard)),
     this.seed,
   });
 

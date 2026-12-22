@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../design_tokens.g.dart';
 import 'wired_motion.dart';
 
 /// Draws descendant Wired outlines and hatch fills once when mounted.
@@ -11,7 +12,7 @@ class WiredDraw extends StatefulWidget {
   /// Creates a one-shot pen entrance using a standard Flutter ticker.
   const WiredDraw({
     super.key,
-    this.duration = const Duration(milliseconds: 650),
+    this.duration = const Duration(milliseconds: kSkribbleMotionDrawMs),
     this.curve = Curves.easeInOutCubic,
     required this.child,
   }) : assert(duration >= Duration.zero);

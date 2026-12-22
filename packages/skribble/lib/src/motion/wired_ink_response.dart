@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../design_tokens.g.dart';
 import '../wired_theme.dart';
 import 'wired_draw.dart';
 import 'wired_ink_interaction.dart';
@@ -41,7 +42,7 @@ class _WiredInkResponseState extends State<WiredInkResponse>
   final _states = WidgetStatesController();
   late final _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 120),
+    duration: const Duration(milliseconds: kSkribbleMotionPressMs),
   );
   bool _enabled = true;
   bool _pressed = false;
@@ -49,7 +50,7 @@ class _WiredInkResponseState extends State<WiredInkResponse>
   late final _redraw = AnimationController(
     vsync: this,
     value: 1,
-    duration: const Duration(milliseconds: 360),
+    duration: const Duration(milliseconds: kSkribbleMotionBoilMs),
   );
   late final Animation<double> _drawProgress = _redraw.drive(
     CurveTween(curve: Curves.easeOutCubic),

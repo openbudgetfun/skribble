@@ -167,6 +167,7 @@ in
       exec = ''
         set -e
         fix:docs
+        fix:tokens
         fix:format
         fix:lint
       '';
@@ -195,12 +196,20 @@ in
       '';
       description = "Sync MDT template blocks to fix documentation drift.";
     };
+    "fix:tokens" = {
+      exec = ''
+        set -e
+        dart run tool/sync_design_tokens.dart
+      '';
+      description = "Sync the generated design token constants.";
+    };
     "lint:all" = {
       exec = ''
         set -e
         lint:format
         lint:analyze
         lint:docs
+        lint:tokens
         # Workspace validation plus every configured lint rule: changeset
         # summary/heading/body policy and Dart manifest hygiene. `monochange
         # check --fix` repairs the fixable ones.
@@ -250,6 +259,13 @@ in
         mdt check
       '';
       description = "Check MDT template blocks are up to date.";
+    };
+    "lint:tokens" = {
+      exec = ''
+        set -e
+        dart run tool/sync_design_tokens.dart --check
+      '';
+      description = "Check the generated design token constants are current.";
     };
     "test:all" = {
       exec = ''

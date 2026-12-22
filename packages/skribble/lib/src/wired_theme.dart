@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import 'design_tokens.g.dart';
 import 'motion/wired_ink_interaction.dart';
 import 'notebook.dart';
 import 'rough/skribble_rough.dart';
@@ -17,7 +18,7 @@ import 'wired_theme_scope.dart';
 /// The family is registered
 /// by the `skribble_font_noto` package; pass that as `TextStyle.package`
 /// when using this name in a bare `TextStyle`.
-const String skribbleFontFamily = 'SkribbleNoto';
+const String skribbleFontFamily = kSkribbleFontFamily;
 
 /// Theme data for Wired widgets: the palette, the pen, the roughness level,
 /// the typeface, and the motion policy.
@@ -367,13 +368,16 @@ class WiredThemeData {
   /// Use it for page sections, panels, and banners that should carry colour
   /// without the full wash shouting. Ink stays readable on it in light and
   /// dark themes.
-  Color tintAt(int index, {double amount = 0.3}) =>
+  Color tintAt(int index, {double amount = kSkribbleTintAmount}) =>
       WiredPalette.mix(accentAt(index), fillColor, amount);
 
   /// Quiet ink for rules and cards. The line picks up the card's [wash],
   /// or the paper colour when bare. Softened outlines use whichever of
   /// [borderColor] and [fillColor] contrasts more with that surface.
-  Color surfaceBorderColor([Color? wash]) {
+  Color surfaceBorderColor([Color? wash]) =>
+      _softenedBorder(wash, kSkribbleOutlineSurface);
+
+  Color _softenedBorder(Color? wash, double weight) {
     if (!softenBorders) return borderColor;
     final base = wash == null
         ? fillColor
@@ -385,23 +389,30 @@ class WiredThemeData {
         _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
         ? borderColor
         : fillColor;
-    return WiredPalette.mix(ink, base, 0.46);
+    return WiredPalette.mix(ink, base, weight);
   }
 
   /// A stronger outline for idle controls. Focus and selection keep the
   /// full [borderColor].
   late final Color controlBorderColor = softenBorders
-      ? WiredPalette.mix(borderColor, fillColor, 0.7)
+      ? WiredPalette.mix(borderColor, fillColor, kSkribbleOutlineControl)
       : borderColor;
 
   /// Opaque softened ink for enabled outlined buttons, between [controlBorderColor]
   /// and the full [borderColor] used for focus.
   late final Color outlinedButtonBorderColor = softenBorders
-      ? WiredPalette.mix(borderColor, fillColor, 0.85).withValues(alpha: 1)
+      ? WiredPalette.mix(
+          borderColor,
+          fillColor,
+          kSkribbleOutlineOutlinedButton,
+        ).withValues(alpha: 1)
       : borderColor;
 
   /// Disabled outlines recede to surface ink without dimming the label.
-  late final Color disabledBorderColor = surfaceBorderColor();
+  late final Color disabledBorderColor = _softenedBorder(
+    null,
+    kSkribbleOutlineDisabled,
+  );
 
   /// Whichever of [textColor] and [fillColor] reads better on [background]:
   /// the colour for a label, icon, or number drawn on a wash.

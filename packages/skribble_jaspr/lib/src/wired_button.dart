@@ -1,4 +1,5 @@
 import 'package:jaspr/jaspr.dart';
+import 'package:skribble_jaspr/src/design_tokens.g.dart';
 import 'package:skribble_jaspr/src/ink.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
@@ -47,7 +48,7 @@ class WiredButton extends StatelessComponent {
     160,
     48,
     inset: 2.5,
-    radius: 10,
+    radius: kSkribbleRadiusButton,
   );
 
   /// The button's label.

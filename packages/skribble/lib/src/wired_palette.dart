@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'notebook.dart';
+import 'design_tokens.g.dart';
 
 /// Clean paper, deep indigo ink, a deep night, and loud marker colours shared
 /// with the Figma kit and the `skribble_jaspr` stylesheet.
@@ -15,89 +15,89 @@ import 'notebook.dart';
 /// stay legible in light and dark themes alike.
 abstract final class WiredPalette {
   /// Notebook white paper and the ink on night paper.
-  static const paper = Color(NotebookColors.paper);
+  static const paper = Color(kSkribbleColorPaper);
 
   /// The dark background: a deep indigo night, `oklch(21% 0.06 288)`, which
   /// the vivid colours glow against.
-  static const night = Color(NotebookColors.night);
+  static const night = Color(kSkribbleColorNight);
 
   /// The light foreground and outline: deep indigo ink,
   /// `oklch(26% 0.07 300)`.
-  static const ink = Color(NotebookColors.ink);
+  static const ink = Color(kSkribbleColorInk);
 
   /// Face of the sunny logo on night paper.
-  static const nightFace = Color(NotebookColors.nightFace);
+  static const nightFace = Color(kSkribbleColorNightFace);
 
   /// A pale purple accent wash: the quiet colourway's marker.
-  static const lilac = Color(0xFFE5DDF4);
+  static const lilac = Color(kSkribbleColorLilac);
 
   /// A warm pink accent wash.
-  static const peach = Color(0xFFF6DFD5);
+  static const peach = Color(kSkribbleColorPeach);
 
   /// A pale green accent wash.
-  static const sage = Color(0xFFDDEAD9);
+  static const sage = Color(kSkribbleColorSage);
 
   /// A soft yellow accent wash.
-  static const butter = Color(0xFFF6E8AF);
+  static const butter = Color(kSkribbleColorButter);
 
   /// Secondary text on light paper, `oklch(50% 0.07 305)`.
-  static const mutedInk = Color(0xFF6C5984);
+  static const mutedInk = Color(kSkribbleColorMutedInk);
 
   /// Secondary text on dark paper, `oklch(78% 0.05 300)`.
-  static const mutedPaper = Color(0xFFBCB1D3);
+  static const mutedPaper = Color(kSkribbleColorMutedPaper);
 
   /// A deep violet wash: the quiet colourway's evening marker on [night],
   /// `oklch(36% 0.08 295)`.
-  static const dusk = Color(0xFF413362);
+  static const dusk = Color(kSkribbleColorDusk);
 
   /// A soft warm coral (stamp ink).
-  static const coral = Color(0xFFE87960);
+  static const coral = Color(kSkribbleColorCoral);
 
   /// Rosy cheeks: the blush on the logo's face and on happy emoji.
-  static const blush = Color(0xFFF59C9C);
+  static const blush = Color(kSkribbleColorBlush);
 
   /// A loud highlighter yellow: the sunny marker, `oklch(89% 0.175 98)`.
-  static const sunshine = Color(NotebookColors.marker);
+  static const sunshine = Color(kSkribbleColorSunshine);
 
   /// A hot red-orange: the sunny accent for primary actions,
   /// `oklch(70% 0.183 32)`.
-  static const tomato = Color(NotebookColors.accent);
+  static const tomato = Color(kSkribbleColorTomato);
 
   /// A juicy orange, `oklch(79% 0.138 58)`.
-  static const tangerine = Color(0xFFFCA35A);
+  static const tangerine = Color(kSkribbleColorTangerine);
 
   /// A clear, bright sky blue: the sunny colour for switched-on and filled
   /// controls, `oklch(80% 0.12 230)`.
-  static const sky = Color(NotebookColors.active);
+  static const sky = Color(kSkribbleColorSky);
 
   /// An electric aqua, `oklch(87% 0.141 200)`.
-  static const aqua = Color(0xFF31EFF8);
+  static const aqua = Color(kSkribbleColorAqua);
 
   /// A neon mint green, `oklch(84% 0.181 160)`.
-  static const mint = Color(0xFF2FEDA1);
+  static const mint = Color(kSkribbleColorMint);
 
   /// A loud, acid lime, `oklch(91% 0.217 125)`.
-  static const lime = Color(0xFFC1F92E);
+  static const lime = Color(kSkribbleColorLime);
 
   /// A hot bubblegum pink, `oklch(75% 0.163 355)`.
-  static const bubblegum = Color(0xFFFC7EB3);
+  static const bubblegum = Color(kSkribbleColorBubblegum);
 
   /// A shocking magenta: the loudest colour skribble has,
   /// `oklch(68% 0.254 345)`.
-  static const magenta = Color(0xFFFB39BB);
+  static const magenta = Color(kSkribbleColorMagenta);
 
   /// A bright ultraviolet grape, `oklch(68% 0.186 298)`.
-  static const grape = Color(0xFFA879FA);
+  static const grape = Color(kSkribbleColorGrape);
 
   /// An electric cobalt blue, `oklch(68% 0.162 258)`.
-  static const cobalt = Color(0xFF5497FA);
+  static const cobalt = Color(kSkribbleColorCobalt);
 
   /// A deep cherry red: error ink on light paper (5.3:1 on [paper]),
   /// `oklch(55% 0.21 15)`.
-  static const cherry = Color(0xFFCF1748);
+  static const cherry = Color(kSkribbleColorCherry);
 
   /// A bright cherry: error ink on [night] (6.7:1), `oklch(72% 0.17 12)`.
-  static const cherryGlow = Color(0xFFFB7188);
+  static const cherryGlow = Color(kSkribbleColorCherryGlow);
 
   /// [amount] of [color] mixed into [base] in the OKLab colour space: the
   /// same colour as CSS `color-mix(in oklab, color amount, base)`.
@@ -137,24 +137,36 @@ abstract final class WiredPalette {
   ///
   /// Use it for panels, banners, and sections in a dark theme, with the full
   /// wash in the surface's outline or heading.
-  static Color nightTint(Color wash, Color night, {double amount = 0.14}) {
+  static Color nightTint(
+    Color wash,
+    Color night, {
+    double amount = kSkribbleNightTintAmount,
+  }) {
     final t = amount.clamp(0.0, 1.0);
     if (t == 0) return night;
     final a = _toOklab(wash);
     final b = _toOklab(night);
-    const lift = 1.8;
     final lightness = b.$1 + (a.$1 - b.$1) * t;
     final washChroma = math.sqrt(a.$2 * a.$2 + a.$3 * a.$3);
     final washHue = (math.atan2(a.$3, a.$2) * 180 / math.pi) % 360;
-    if (washHue >= 20 && washHue <= 140 && washChroma > 0.02) {
+    if (washHue >= kSkribbleNightTintWarmHueMin &&
+        washHue <= kSkribbleNightTintWarmHueMax &&
+        washChroma > kSkribbleNightTintWarmChromaMin) {
       // Tangerine (about 58°) lands on wine (355°), sunshine (about 98°)
       // on raspberry plum (330°); the strength follows the wash's own
       // colourfulness and the amount, so a pastel stays gentle.
-      final hue = (355 - (washHue - 58) * 0.625) * math.pi / 180;
-      final strength = math.min(1, washChroma / 0.12) * math.min(1, t / 0.14);
-      final chroma = 0.10 * strength;
+      final hue =
+          (kSkribbleNightTintWarmHueTo -
+                  (washHue - kSkribbleNightTintWarmHueFrom) *
+                      kSkribbleNightTintWarmHueScale) *
+          math.pi /
+          180;
+      final strength =
+          math.min(1, washChroma / kSkribbleNightTintWarmChromaDivisor) *
+          math.min(1, t / kSkribbleNightTintAmount);
+      final chroma = kSkribbleNightTintWarmChroma * strength;
       return _fromOklab(
-        lightness + 0.02 * strength,
+        lightness + kSkribbleNightTintWarmLightnessLift * strength,
         chroma * math.cos(hue),
         chroma * math.sin(hue),
         night.a,
@@ -162,8 +174,8 @@ abstract final class WiredPalette {
     }
     return _fromOklab(
       lightness,
-      (b.$2 + (a.$2 - b.$2) * t) * lift,
-      (b.$3 + (a.$3 - b.$3) * t) * lift,
+      (b.$2 + (a.$2 - b.$2) * t) * kSkribbleNightTintLift,
+      (b.$3 + (a.$3 - b.$3) * t) * kSkribbleNightTintLift,
       night.a,
     );
   }
@@ -227,83 +239,83 @@ enum WiredColorway {
   /// Highlighter yellow, tomato red, and sky blue, with bubblegum, mint,
   /// grape, and tangerine washes. The default.
   sunny(
-    marker: WiredPalette.sunshine,
-    accent: WiredPalette.tomato,
-    active: WiredPalette.sky,
+    marker: Color(kSkribbleColorwaySunnyMarker),
+    accent: Color(kSkribbleColorwaySunnyAccent),
+    active: Color(kSkribbleColorwaySunnyActive),
     accents: [
-      WiredPalette.bubblegum,
-      WiredPalette.sky,
-      WiredPalette.sunshine,
-      WiredPalette.mint,
-      WiredPalette.grape,
-      WiredPalette.tangerine,
+      Color(kSkribbleColorwaySunnyWash1),
+      Color(kSkribbleColorwaySunnyWash2),
+      Color(kSkribbleColorwaySunnyWash3),
+      Color(kSkribbleColorwaySunnyWash4),
+      Color(kSkribbleColorwaySunnyWash5),
+      Color(kSkribbleColorwaySunnyWash6),
     ],
   ),
 
   /// Bubblegum pink, grape violet, and electric aqua, with magenta,
   /// tangerine, and sunshine.
   berry(
-    marker: WiredPalette.bubblegum,
-    accent: WiredPalette.grape,
-    active: WiredPalette.aqua,
+    marker: Color(kSkribbleColorwayBerryMarker),
+    accent: Color(kSkribbleColorwayBerryAccent),
+    active: Color(kSkribbleColorwayBerryActive),
     accents: [
-      WiredPalette.magenta,
-      WiredPalette.grape,
-      WiredPalette.tangerine,
-      WiredPalette.aqua,
-      WiredPalette.sunshine,
-      WiredPalette.mint,
+      Color(kSkribbleColorwayBerryWash1),
+      Color(kSkribbleColorwayBerryWash2),
+      Color(kSkribbleColorwayBerryWash3),
+      Color(kSkribbleColorwayBerryWash4),
+      Color(kSkribbleColorwayBerryWash5),
+      Color(kSkribbleColorwayBerryWash6),
     ],
   ),
 
   /// Electric aqua, cobalt blue, and neon mint, with lime, grape, and a
   /// tangerine spark.
   ocean(
-    marker: WiredPalette.aqua,
-    accent: WiredPalette.cobalt,
-    active: WiredPalette.mint,
+    marker: Color(kSkribbleColorwayOceanMarker),
+    accent: Color(kSkribbleColorwayOceanAccent),
+    active: Color(kSkribbleColorwayOceanActive),
     accents: [
-      WiredPalette.aqua,
-      WiredPalette.cobalt,
-      WiredPalette.mint,
-      WiredPalette.tangerine,
-      WiredPalette.lime,
-      WiredPalette.grape,
+      Color(kSkribbleColorwayOceanWash1),
+      Color(kSkribbleColorwayOceanWash2),
+      Color(kSkribbleColorwayOceanWash3),
+      Color(kSkribbleColorwayOceanWash4),
+      Color(kSkribbleColorwayOceanWash5),
+      Color(kSkribbleColorwayOceanWash6),
     ],
   ),
 
   /// Acid lime, juicy tangerine, and hot magenta, with sunshine, bubblegum,
   /// and sky.
   citrus(
-    marker: WiredPalette.lime,
-    accent: WiredPalette.tangerine,
-    active: WiredPalette.magenta,
+    marker: Color(kSkribbleColorwayCitrusMarker),
+    accent: Color(kSkribbleColorwayCitrusAccent),
+    active: Color(kSkribbleColorwayCitrusActive),
     accents: [
-      WiredPalette.lime,
-      WiredPalette.tangerine,
-      WiredPalette.sunshine,
-      WiredPalette.bubblegum,
-      WiredPalette.sky,
-      WiredPalette.mint,
+      Color(kSkribbleColorwayCitrusWash1),
+      Color(kSkribbleColorwayCitrusWash2),
+      Color(kSkribbleColorwayCitrusWash3),
+      Color(kSkribbleColorwayCitrusWash4),
+      Color(kSkribbleColorwayCitrusWash5),
+      Color(kSkribbleColorwayCitrusWash6),
     ],
   ),
 
   /// The calm lilac, peach, sage, and butter washes, for apps that want to
   /// whisper. The marker is [WiredPalette.dusk] on dark paper.
   quiet(
-    marker: WiredPalette.lilac,
-    darkMarker: WiredPalette.dusk,
-    accent: WiredPalette.lilac,
-    darkAccent: WiredPalette.dusk,
-    active: WiredPalette.sage,
-    darkActive: WiredPalette.dusk,
+    marker: Color(kSkribbleColorwayQuietMarker),
+    darkMarker: Color(kSkribbleColorwayQuietDarkMarker),
+    accent: Color(kSkribbleColorwayQuietAccent),
+    darkAccent: Color(kSkribbleColorwayQuietDarkAccent),
+    active: Color(kSkribbleColorwayQuietActive),
+    darkActive: Color(kSkribbleColorwayQuietDarkActive),
     accents: [
-      WiredPalette.lilac,
-      WiredPalette.peach,
-      WiredPalette.sage,
-      WiredPalette.butter,
+      Color(kSkribbleColorwayQuietWash1),
+      Color(kSkribbleColorwayQuietWash2),
+      Color(kSkribbleColorwayQuietWash3),
+      Color(kSkribbleColorwayQuietWash4),
     ],
-    darkAccents: [WiredPalette.dusk],
+    darkAccents: [Color(kSkribbleColorwayQuietDarkWash1)],
   );
 
   const WiredColorway({

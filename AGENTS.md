@@ -71,6 +71,16 @@ Notebook is the default across skribble. Start with white paper, deep indigo tex
 
 <!-- {/docsVividDesignRules} -->
 
+### Design tokens
+
+<!-- {=docsDesignTokens} -->
+
+Platform design constants come from one authored file, `design/tokens.json`: the named sRGB swatches (with the Display P3 `oklch()` upgrades Jaspr uses), the five colourways and their light and dark roles, the base stroke width and pen role factors, outline softening weights, tint amounts and night-tint parameters, roughness presets, the default font family name, shared corner radii, Flutter's ink and button padding, and the shared motion durations. Generated constants live in `packages/skribble/lib/src/design_tokens.g.dart`, `packages/skribble_jaspr/lib/src/design_tokens.g.dart`, and `rust/core/src/tokens.rs`.
+
+Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them, and `--check` (or `lint:tokens`, part of `lint:all` and `fix:all`) to verify they are current. A look change starts in `design/tokens.json`: change the value there, regenerate, and commit the generated files. Never edit a generated constants file by hand. Where a platform deliberately differs from Flutter, such as Jaspr's CSS spacing units, the value stays hand-written beside that platform's code.
+
+<!-- {/docsDesignTokens} -->
+
 ### Material decoupling direction (hard target)
 
 skribble's endgame is a **standalone design system library** — a peer of `package:material_ui` / `package:cupertino_ui`, depending only on `flutter/widgets` and below, not a hand-drawn skin over Material widgets.
@@ -194,15 +204,19 @@ skribble/
 # Install dependencies
 flutter pub get
 
-# Run every lint check: dprint formatting, dart analyze, MDT docs sync, and monochange
+# Run every lint check: dprint formatting, dart analyze, MDT docs sync, generated token sync, and monochange
 lint:all
 
-# Fix everything fixable: MDT docs sync, dprint formatting, then dart fix
+# Fix everything fixable: MDT docs sync, generated tokens, dprint formatting, then dart fix
 fix:all
 
 # Sync the shared MDT documentation blocks, or check that they are in sync
 fix:docs
 lint:docs
+
+# Sync the generated design token constants, or check them for drift
+fix:tokens
+lint:tokens
 
 # Run dart analyze across all packages (infos are fatal)
 melos run analyze

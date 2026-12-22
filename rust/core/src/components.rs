@@ -25,6 +25,7 @@ use crate::Ink;
 use crate::InkShape;
 use crate::Theme;
 use crate::Tone;
+use crate::tokens;
 
 /// The canvas a button's border is drawn on.
 pub const BUTTON_CANVAS: Canvas = Canvas::new(160.0, 48.0).inset(2.5);
@@ -65,15 +66,15 @@ pub const KNOB_SIZE: f32 = 20.0;
 pub const KNOB_TOP: f32 = 4.0;
 
 /// Corner radius for a card, in nominal canvas units, matching Flutter's `WiredCard`.
-pub const CARD_RADIUS: f64 = 16.0;
+pub const CARD_RADIUS: f64 = tokens::RADIUS_CARD;
 /// Corner radius for a box, in nominal canvas units, matching `skribble_jaspr`'s `WiredBox`.
-pub const BOX_RADIUS: f64 = 12.0;
+pub const BOX_RADIUS: f64 = tokens::RADIUS_BOX;
 /// Corner radius for a text field, in nominal canvas units, matching Flutter's `WiredInput`.
-pub const INPUT_RADIUS: f64 = 12.0;
+pub const INPUT_RADIUS: f64 = tokens::RADIUS_INPUT;
 /// Corner radius for a button, in nominal canvas units, matching Flutter's buttons.
-pub const BUTTON_RADIUS: f64 = 10.0;
+pub const BUTTON_RADIUS: f64 = tokens::RADIUS_BUTTON;
 /// Corner radius for a checkbox, in nominal canvas units, matching Flutter's `WiredCheckbox`.
-pub const CHECKBOX_RADIUS: f64 = 6.0;
+pub const CHECKBOX_RADIUS: f64 = tokens::RADIUS_CHECKBOX;
 
 /// How much a button stands out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -88,7 +89,7 @@ pub enum ButtonVariant {
 // Keep fills and labels intact while scaling outlines with the caller's pen.
 const fn surface(theme: Theme) -> Theme {
 	Theme {
-		stroke_width: theme.stroke_width * 0.5,
+		stroke_width: theme.stroke_width * tokens::PEN_SURFACE,
 		..theme
 	}
 }
@@ -98,7 +99,7 @@ const fn control(theme: Theme, selected: bool) -> Theme {
 		theme
 	} else {
 		Theme {
-			stroke_width: theme.stroke_width * 0.75,
+			stroke_width: theme.stroke_width * tokens::PEN_CONTROL,
 			..theme
 		}
 	}

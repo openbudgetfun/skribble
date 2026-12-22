@@ -20,11 +20,13 @@
 //! assert_eq!(swatch::SUNSHINE.css_hex(), "#fadb2c");
 //! ```
 
+use crate::tokens;
+
 /// The outline width, in logical pixels, skribble draws with by default.
-pub const STROKE_WIDTH: f32 = 2.0;
+pub const STROKE_WIDTH: f32 = tokens::STROKE_WIDTH;
 
 /// How far the hand wanders by default: skribble's playful roughness.
-pub const ROUGHNESS: f64 = 1.1;
+pub const ROUGHNESS: f64 = tokens::ROUGHNESS;
 
 /// An sRGB colour with 8 bits per channel and straight alpha.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -206,7 +208,6 @@ pub fn mix(color: Rgba, base: Rgba, amount: f64) -> Rgba {
 /// 140°) into deep berry tones so yellows and oranges stay vibrant instead of
 /// turning olive or grey-mauve.
 pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
-	const LIFT: f64 = 1.8;
 	let t = if amount.is_nan() {
 		0.0
 	} else {
@@ -221,12 +222,17 @@ pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
 	let wash_chroma = aa.hypot(ba);
 	let wash_hue = ba.atan2(aa).to_degrees().rem_euclid(360.0);
 	let night_alpha = f64::from(night.alpha) / 255.0;
-	if (20.0..=140.0).contains(&wash_hue) && wash_chroma > 0.02 {
-		let hue = (355.0 - (wash_hue - 58.0) * 0.625).to_radians();
-		let strength = (wash_chroma / 0.12).min(1.0) * (t / 0.14).min(1.0);
-		let chroma = 0.10 * strength;
+	if (tokens::NIGHT_TINT_WARM_HUE_MIN..=tokens::NIGHT_TINT_WARM_HUE_MAX).contains(&wash_hue)
+		&& wash_chroma > tokens::NIGHT_TINT_WARM_CHROMA_MIN
+	{
+		let hue = (tokens::NIGHT_TINT_WARM_HUE_TO
+			- (wash_hue - tokens::NIGHT_TINT_WARM_HUE_FROM) * tokens::NIGHT_TINT_WARM_HUE_SCALE)
+			.to_radians();
+		let strength = (wash_chroma / tokens::NIGHT_TINT_WARM_CHROMA_DIVISOR).min(1.0)
+			* (t / tokens::NIGHT_TINT_AMOUNT).min(1.0);
+		let chroma = tokens::NIGHT_TINT_WARM_CHROMA * strength;
 		return from_oklab(
-			lightness + 0.02 * strength,
+			lightness + tokens::NIGHT_TINT_WARM_LIGHTNESS_LIFT * strength,
 			chroma * hue.cos(),
 			chroma * hue.sin(),
 			night_alpha,
@@ -234,8 +240,8 @@ pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
 	}
 	from_oklab(
 		lightness,
-		(ab + (aa - ab) * t) * LIFT,
-		(bb + (ba - bb) * t) * LIFT,
+		(ab + (aa - ab) * t) * tokens::NIGHT_TINT_LIFT,
+		(bb + (ba - bb) * t) * tokens::NIGHT_TINT_LIFT,
 		night_alpha,
 	)
 }
@@ -268,59 +274,60 @@ pub fn readable_on(background: Rgba, ink: Rgba, paper: Rgba) -> Rgba {
 /// with [`NIGHT`](swatch::NIGHT) text at 4.5:1 or better.
 pub mod swatch {
 	use super::Rgba;
+	use crate::tokens;
 
 	/// Notebook white, the light page and the dark appearance's ink.
-	pub const PAPER: Rgba = Rgba::hex(0xff_ff_ff);
+	pub const PAPER: Rgba = Rgba::hex(tokens::SWATCH_PAPER);
 	/// A deep indigo night, `oklch(21% 0.06 288)`: the dark page.
-	pub const NIGHT: Rgba = Rgba::hex(0x18_1232);
+	pub const NIGHT: Rgba = Rgba::hex(tokens::SWATCH_NIGHT);
 	/// Deep indigo ink, `oklch(26% 0.07 300)`: outlines and running text on paper.
-	pub const INK: Rgba = Rgba::hex(0x2a_1a_40);
+	pub const INK: Rgba = Rgba::hex(tokens::SWATCH_INK);
 	/// Faded indigo ink, for disabled labels on paper.
-	pub const MUTED_INK: Rgba = Rgba::hex(0x6c_59_84);
+	pub const MUTED_INK: Rgba = Rgba::hex(tokens::SWATCH_MUTED_INK);
 	/// Faded paper, for disabled labels on night.
-	pub const MUTED_PAPER: Rgba = Rgba::hex(0xbc_b1_d3);
+	pub const MUTED_PAPER: Rgba = Rgba::hex(tokens::SWATCH_MUTED_PAPER);
 
 	/// A pale purple wash: the quiet colourway's marker.
-	pub const LILAC: Rgba = Rgba::hex(0xe5_dd_f4);
+	pub const LILAC: Rgba = Rgba::hex(tokens::SWATCH_LILAC);
 	/// A pale peach wash.
-	pub const PEACH: Rgba = Rgba::hex(0xf6_df_d5);
+	pub const PEACH: Rgba = Rgba::hex(tokens::SWATCH_PEACH);
 	/// A pale sage wash.
-	pub const SAGE: Rgba = Rgba::hex(0xdd_ea_d9);
+	pub const SAGE: Rgba = Rgba::hex(tokens::SWATCH_SAGE);
 	/// A pale butter wash.
-	pub const BUTTER: Rgba = Rgba::hex(0xf6_e8_af);
+	pub const BUTTER: Rgba = Rgba::hex(tokens::SWATCH_BUTTER);
 	/// A deep violet wash: the quiet colourway's marker on night.
-	pub const DUSK: Rgba = Rgba::hex(0x41_33_62);
+	pub const DUSK: Rgba = Rgba::hex(tokens::SWATCH_DUSK);
 	/// A soft coral.
-	pub const CORAL: Rgba = Rgba::hex(0xe8_79_60);
+	pub const CORAL: Rgba = Rgba::hex(tokens::SWATCH_CORAL);
 	/// A soft blush pink.
-	pub const BLUSH: Rgba = Rgba::hex(0xf5_9c_9c);
+	pub const BLUSH: Rgba = Rgba::hex(tokens::SWATCH_BLUSH);
 
 	/// Highlighter yellow: the default marker.
-	pub const SUNSHINE: Rgba = Rgba::hex(0xfa_db_2c);
+	pub const SUNSHINE: Rgba = Rgba::hex(tokens::SWATCH_SUNSHINE);
 	/// A juicy tomato red: the default accent on primary actions.
-	pub const TOMATO: Rgba = Rgba::hex(0xfb_6a_50);
+	pub const TOMATO: Rgba = Rgba::hex(tokens::SWATCH_TOMATO);
 	/// A bright tangerine orange.
-	pub const TANGERINE: Rgba = Rgba::hex(0xfc_a3_5a);
+	pub const TANGERINE: Rgba = Rgba::hex(tokens::SWATCH_TANGERINE);
 	/// A clear sky blue.
-	pub const SKY: Rgba = Rgba::hex(0x60_cc_fc);
+	pub const SKY: Rgba = Rgba::hex(tokens::SWATCH_SKY);
 	/// A glowing aqua.
-	pub const AQUA: Rgba = Rgba::hex(0x31_ef_f8);
+	pub const AQUA: Rgba = Rgba::hex(tokens::SWATCH_AQUA);
 	/// A fresh mint green.
-	pub const MINT: Rgba = Rgba::hex(0x2f_ed_a1);
+	pub const MINT: Rgba = Rgba::hex(tokens::SWATCH_MINT);
 	/// An acid lime.
-	pub const LIME: Rgba = Rgba::hex(0xc1_f9_2e);
+	pub const LIME: Rgba = Rgba::hex(tokens::SWATCH_LIME);
 	/// A bubblegum pink.
-	pub const BUBBLEGUM: Rgba = Rgba::hex(0xfc_7e_b3);
+	pub const BUBBLEGUM: Rgba = Rgba::hex(tokens::SWATCH_BUBBLEGUM);
 	/// A shocking magenta, `oklch(68% 0.254 345)`: the loudest colour.
-	pub const MAGENTA: Rgba = Rgba::hex(0xfb_39_bb);
+	pub const MAGENTA: Rgba = Rgba::hex(tokens::SWATCH_MAGENTA);
 	/// A grape violet.
-	pub const GRAPE: Rgba = Rgba::hex(0xa8_79_fa);
+	pub const GRAPE: Rgba = Rgba::hex(tokens::SWATCH_GRAPE);
 	/// A cornflower cobalt blue.
-	pub const COBALT: Rgba = Rgba::hex(0x54_97_fa);
+	pub const COBALT: Rgba = Rgba::hex(tokens::SWATCH_COBALT);
 	/// A cherry red for errors on paper.
-	pub const CHERRY: Rgba = Rgba::hex(0xcf_17_48);
+	pub const CHERRY: Rgba = Rgba::hex(tokens::SWATCH_CHERRY);
 	/// A glowing cherry for errors on night.
-	pub const CHERRY_GLOW: Rgba = Rgba::hex(0xfb_71_88);
+	pub const CHERRY_GLOW: Rgba = Rgba::hex(tokens::SWATCH_CHERRY_GLOW);
 }
 
 /// Light or dark: which page a colour is drawn on.
@@ -375,40 +382,34 @@ impl Appearance {
 	}
 }
 
-const SUNNY: [Rgba; 6] = [
-	swatch::BUBBLEGUM,
-	swatch::SKY,
-	swatch::SUNSHINE,
-	swatch::MINT,
-	swatch::GRAPE,
-	swatch::TANGERINE,
-];
-const BERRY: [Rgba; 6] = [
-	swatch::MAGENTA,
-	swatch::GRAPE,
-	swatch::TANGERINE,
-	swatch::AQUA,
-	swatch::SUNSHINE,
-	swatch::MINT,
-];
-const OCEAN: [Rgba; 6] = [
-	swatch::AQUA,
-	swatch::COBALT,
-	swatch::MINT,
-	swatch::TANGERINE,
-	swatch::LIME,
-	swatch::GRAPE,
-];
-const CITRUS: [Rgba; 6] = [
-	swatch::LIME,
-	swatch::TANGERINE,
-	swatch::SUNSHINE,
-	swatch::BUBBLEGUM,
-	swatch::SKY,
-	swatch::MINT,
-];
-const QUIET: [Rgba; 4] = [swatch::LILAC, swatch::PEACH, swatch::SAGE, swatch::BUTTER];
-const QUIET_DARK: [Rgba; 1] = [swatch::DUSK];
+const fn rgba_array<const N: usize>(values: [u32; N]) -> [Rgba; N] {
+	let mut out = [Rgba::new(0, 0, 0, 0); N];
+	let mut index = 0;
+	while index < N {
+		out[index] = Rgba::hex(values[index]);
+		index += 1;
+	}
+	out
+}
+
+const SUNNY_LIGHT: [Rgba; 6] = rgba_array(tokens::COLORWAY_SUNNY_WASHES_LIGHT);
+const SUNNY_DARK: [Rgba; 6] = rgba_array(tokens::COLORWAY_SUNNY_WASHES_DARK);
+const BERRY_LIGHT: [Rgba; 6] = rgba_array(tokens::COLORWAY_BERRY_WASHES_LIGHT);
+const BERRY_DARK: [Rgba; 6] = rgba_array(tokens::COLORWAY_BERRY_WASHES_DARK);
+const OCEAN_LIGHT: [Rgba; 6] = rgba_array(tokens::COLORWAY_OCEAN_WASHES_LIGHT);
+const OCEAN_DARK: [Rgba; 6] = rgba_array(tokens::COLORWAY_OCEAN_WASHES_DARK);
+const CITRUS_LIGHT: [Rgba; 6] = rgba_array(tokens::COLORWAY_CITRUS_WASHES_LIGHT);
+const CITRUS_DARK: [Rgba; 6] = rgba_array(tokens::COLORWAY_CITRUS_WASHES_DARK);
+const QUIET_LIGHT: [Rgba; 4] = rgba_array(tokens::COLORWAY_QUIET_WASHES_LIGHT);
+const QUIET_DARK: [Rgba; 1] = rgba_array(tokens::COLORWAY_QUIET_WASHES_DARK);
+
+const fn appearance_color(light: u32, dark: u32, appearance: Appearance) -> Rgba {
+	let value = match appearance {
+		Appearance::Light => light,
+		Appearance::Dark => dark,
+	};
+	Rgba::hex(value)
+}
 
 /// A named set of vivid colours: the marker under selected things, the accent
 /// on the one primary action, the active colour of switched-on controls, and
@@ -449,25 +450,63 @@ impl Colorway {
 	/// The highlighter under selected and active things. Vivid colourways glow
 	/// the same on night; the quiet one dims to dusk.
 	pub const fn marker(self, appearance: Appearance) -> Rgba {
-		match (self, appearance) {
-			(Self::Sunny, _) => swatch::SUNSHINE,
-			(Self::Berry, _) => swatch::BUBBLEGUM,
-			(Self::Ocean, _) => swatch::AQUA,
-			(Self::Citrus, _) => swatch::LIME,
-			(Self::Quiet, Appearance::Light) => swatch::LILAC,
-			(Self::Quiet, Appearance::Dark) => swatch::DUSK,
+		match self {
+			Self::Sunny => appearance_color(
+				tokens::COLORWAY_SUNNY_MARKER_LIGHT,
+				tokens::COLORWAY_SUNNY_MARKER_DARK,
+				appearance,
+			),
+			Self::Berry => appearance_color(
+				tokens::COLORWAY_BERRY_MARKER_LIGHT,
+				tokens::COLORWAY_BERRY_MARKER_DARK,
+				appearance,
+			),
+			Self::Ocean => appearance_color(
+				tokens::COLORWAY_OCEAN_MARKER_LIGHT,
+				tokens::COLORWAY_OCEAN_MARKER_DARK,
+				appearance,
+			),
+			Self::Citrus => appearance_color(
+				tokens::COLORWAY_CITRUS_MARKER_LIGHT,
+				tokens::COLORWAY_CITRUS_MARKER_DARK,
+				appearance,
+			),
+			Self::Quiet => appearance_color(
+				tokens::COLORWAY_QUIET_MARKER_LIGHT,
+				tokens::COLORWAY_QUIET_MARKER_DARK,
+				appearance,
+			),
 		}
 	}
 
 	/// The fill of the one primary action on a screen.
 	pub const fn accent(self, appearance: Appearance) -> Rgba {
-		match (self, appearance) {
-			(Self::Sunny, _) => swatch::TOMATO,
-			(Self::Berry, _) => swatch::GRAPE,
-			(Self::Ocean, _) => swatch::COBALT,
-			(Self::Citrus, _) => swatch::TANGERINE,
-			(Self::Quiet, Appearance::Light) => swatch::LILAC,
-			(Self::Quiet, Appearance::Dark) => swatch::DUSK,
+		match self {
+			Self::Sunny => appearance_color(
+				tokens::COLORWAY_SUNNY_ACCENT_LIGHT,
+				tokens::COLORWAY_SUNNY_ACCENT_DARK,
+				appearance,
+			),
+			Self::Berry => appearance_color(
+				tokens::COLORWAY_BERRY_ACCENT_LIGHT,
+				tokens::COLORWAY_BERRY_ACCENT_DARK,
+				appearance,
+			),
+			Self::Ocean => appearance_color(
+				tokens::COLORWAY_OCEAN_ACCENT_LIGHT,
+				tokens::COLORWAY_OCEAN_ACCENT_DARK,
+				appearance,
+			),
+			Self::Citrus => appearance_color(
+				tokens::COLORWAY_CITRUS_ACCENT_LIGHT,
+				tokens::COLORWAY_CITRUS_ACCENT_DARK,
+				appearance,
+			),
+			Self::Quiet => appearance_color(
+				tokens::COLORWAY_QUIET_ACCENT_LIGHT,
+				tokens::COLORWAY_QUIET_ACCENT_DARK,
+				appearance,
+			),
 		}
 	}
 
@@ -475,24 +514,47 @@ impl Colorway {
 	/// progress fills, checked boxes, and completed steps. It differs from the
 	/// marker and the accent, so a screen shows three colours, not one.
 	pub const fn active(self, appearance: Appearance) -> Rgba {
-		match (self, appearance) {
-			(Self::Sunny, _) => swatch::SKY,
-			(Self::Berry, _) => swatch::AQUA,
-			(Self::Ocean, _) => swatch::MINT,
-			(Self::Citrus, _) => swatch::MAGENTA,
-			(Self::Quiet, Appearance::Light) => swatch::SAGE,
-			(Self::Quiet, Appearance::Dark) => swatch::DUSK,
+		match self {
+			Self::Sunny => appearance_color(
+				tokens::COLORWAY_SUNNY_ACTIVE_LIGHT,
+				tokens::COLORWAY_SUNNY_ACTIVE_DARK,
+				appearance,
+			),
+			Self::Berry => appearance_color(
+				tokens::COLORWAY_BERRY_ACTIVE_LIGHT,
+				tokens::COLORWAY_BERRY_ACTIVE_DARK,
+				appearance,
+			),
+			Self::Ocean => appearance_color(
+				tokens::COLORWAY_OCEAN_ACTIVE_LIGHT,
+				tokens::COLORWAY_OCEAN_ACTIVE_DARK,
+				appearance,
+			),
+			Self::Citrus => appearance_color(
+				tokens::COLORWAY_CITRUS_ACTIVE_LIGHT,
+				tokens::COLORWAY_CITRUS_ACTIVE_DARK,
+				appearance,
+			),
+			Self::Quiet => appearance_color(
+				tokens::COLORWAY_QUIET_ACTIVE_LIGHT,
+				tokens::COLORWAY_QUIET_ACTIVE_DARK,
+				appearance,
+			),
 		}
 	}
 	/// The washes for colour-coding cards, chips, and series, in order. Never
 	/// empty.
 	pub const fn washes(self, appearance: Appearance) -> &'static [Rgba] {
 		match (self, appearance) {
-			(Self::Sunny, _) => &SUNNY,
-			(Self::Berry, _) => &BERRY,
-			(Self::Ocean, _) => &OCEAN,
-			(Self::Citrus, _) => &CITRUS,
-			(Self::Quiet, Appearance::Light) => &QUIET,
+			(Self::Sunny, Appearance::Light) => &SUNNY_LIGHT,
+			(Self::Sunny, Appearance::Dark) => &SUNNY_DARK,
+			(Self::Berry, Appearance::Light) => &BERRY_LIGHT,
+			(Self::Berry, Appearance::Dark) => &BERRY_DARK,
+			(Self::Ocean, Appearance::Light) => &OCEAN_LIGHT,
+			(Self::Ocean, Appearance::Dark) => &OCEAN_DARK,
+			(Self::Citrus, Appearance::Light) => &CITRUS_LIGHT,
+			(Self::Citrus, Appearance::Dark) => &CITRUS_DARK,
+			(Self::Quiet, Appearance::Light) => &QUIET_LIGHT,
 			(Self::Quiet, Appearance::Dark) => &QUIET_DARK,
 		}
 	}

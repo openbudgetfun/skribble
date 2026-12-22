@@ -1,3 +1,5 @@
+import 'package:skribble_jaspr/src/design_tokens.g.dart';
+
 /// The base stylesheet for skribble's Jaspr components.
 ///
 /// Put it on every page that renders wired components, either inline or as
@@ -84,41 +86,41 @@
 const String skribbleCss = '''
 :where(:root) {
   color-scheme: light dark;
-  --skribble-ink: #2a1a40;
-  --skribble-paper: #ffffff;
-  --skribble-accent: #fb6a50;
-  --skribble-on-accent: #2a1a40;
-  --skribble-marker: #fadb2c;
-  --skribble-on-marker: #2a1a40;
-  --skribble-active: #60ccfc;
-  --skribble-wash-1: #fc7eb3;
-  --skribble-wash-2: #60ccfc;
-  --skribble-wash-3: #fadb2c;
-  --skribble-wash-4: #2feda1;
-  --skribble-wash-5: #a879fa;
-  --skribble-wash-6: #fca35a;
-  --skribble-on-wash: #2a1a40;
-  --skribble-tint-amount: 30%;
-  --skribble-night-tint-amount: 14%;
-  --skribble-night-tint-lift: 1.8;
-  --skribble-night-tint-1: #3a1256;
-  --skribble-night-tint-2: #1f2163;
-  --skribble-night-tint-3: #4f1d4c;
-  --skribble-night-tint-4: #162c52;
-  --skribble-night-tint-5: #2e0a65;
-  --skribble-night-tint-6: #541433;
-  --skribble-stroke-width: 2px;
-  --skribble-font: "SkribbleNoto", "Skribble Noto", system-ui, sans-serif;
+  --skribble-ink: $kSkribbleInk;
+  --skribble-paper: $kSkribblePaper;
+  --skribble-accent: $kSkribbleAccent;
+  --skribble-on-accent: $kSkribbleInk;
+  --skribble-marker: $kSkribbleMarker;
+  --skribble-on-marker: $kSkribbleInk;
+  --skribble-active: $kSkribbleActive;
+  --skribble-wash-1: $kSkribbleWash1;
+  --skribble-wash-2: $kSkribbleWash2;
+  --skribble-wash-3: $kSkribbleWash3;
+  --skribble-wash-4: $kSkribbleWash4;
+  --skribble-wash-5: $kSkribbleWash5;
+  --skribble-wash-6: $kSkribbleWash6;
+  --skribble-on-wash: $kSkribbleInk;
+  --skribble-tint-amount: $kSkribbleTintAmount;
+  --skribble-night-tint-amount: $kSkribbleNightTintAmount;
+  --skribble-night-tint-lift: $kSkribbleNightTintLift;
+  --skribble-night-tint-1: $kSkribbleNightTint1;
+  --skribble-night-tint-2: $kSkribbleNightTint2;
+  --skribble-night-tint-3: $kSkribbleNightTint3;
+  --skribble-night-tint-4: $kSkribbleNightTint4;
+  --skribble-night-tint-5: $kSkribbleNightTint5;
+  --skribble-night-tint-6: $kSkribbleNightTint6;
+  --skribble-stroke-width: $kSkribbleStrokeWidthCss;
+  --skribble-font: "$kSkribbleFontFamily", "Skribble Noto", system-ui, sans-serif;
 }
 
 /* Browsers without light-dark() switch on the system appearance. */
 @media (prefers-color-scheme: dark) {
   :where(:root) {
-    --skribble-ink: #ffffff;
-    --skribble-paper: #181232;
-    --skribble-on-accent: #181232;
-    --skribble-on-marker: #181232;
-    --skribble-on-wash: #181232;
+    --skribble-ink: $kSkribblePaper;
+    --skribble-paper: $kSkribbleNight;
+    --skribble-on-accent: $kSkribbleNight;
+    --skribble-on-marker: $kSkribbleNight;
+    --skribble-on-wash: $kSkribbleNight;
   }
 }
 
@@ -126,11 +128,11 @@ const String skribbleCss = '''
    pins its subtree to night paper whatever the system says. */
 @supports (color: light-dark(#000, #fff)) {
   :where(:root) {
-    --skribble-ink: light-dark(#2a1a40, #ffffff);
-    --skribble-paper: light-dark(#ffffff, #181232);
-    --skribble-on-accent: light-dark(#2a1a40, #181232);
-    --skribble-on-marker: light-dark(#2a1a40, #181232);
-    --skribble-on-wash: light-dark(#2a1a40, #181232);
+    --skribble-ink: light-dark($kSkribbleInk, $kSkribblePaper);
+    --skribble-paper: light-dark($kSkribblePaper, $kSkribbleNight);
+    --skribble-on-accent: light-dark($kSkribbleInk, $kSkribbleNight);
+    --skribble-on-marker: light-dark($kSkribbleInk, $kSkribbleNight);
+    --skribble-on-wash: light-dark($kSkribbleInk, $kSkribbleNight);
   }
 }
 
@@ -139,15 +141,15 @@ const String skribbleCss = '''
 @media (color-gamut: p3) {
   @supports (color: oklch(0% 0 0)) {
     :where(:root) {
-      --skribble-accent: oklch(70% 0.232 32);
-      --skribble-marker: oklch(89% 0.202 98);
-      --skribble-active: oklch(80% 0.13 230);
-      --skribble-wash-1: oklch(75% 0.212 355);
-      --skribble-wash-2: oklch(80% 0.13 230);
-      --skribble-wash-3: oklch(89% 0.202 98);
-      --skribble-wash-4: oklch(84% 0.249 160);
-      --skribble-wash-5: oklch(68% 0.202 298);
-      --skribble-wash-6: oklch(79% 0.174 58);
+      --skribble-accent: $kSkribbleAccentP3;
+      --skribble-marker: $kSkribbleMarkerP3;
+      --skribble-active: $kSkribbleActiveP3;
+      --skribble-wash-1: $kSkribbleWash1P3;
+      --skribble-wash-2: $kSkribbleWash2P3;
+      --skribble-wash-3: $kSkribbleWash3P3;
+      --skribble-wash-4: $kSkribbleWash4P3;
+      --skribble-wash-5: $kSkribbleWash5P3;
+      --skribble-wash-6: $kSkribbleWash6P3;
     }
   }
 }
@@ -195,7 +197,7 @@ const String skribbleCss = '''
 
 .skribble-ink-hatch {
   stroke: var(--skribble-fill, var(--skribble-accent));
-  stroke-width: calc(var(--skribble-stroke-width) * 0.75);
+  stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenControl);
 }
 
 .skribble-ink-solid {
@@ -276,7 +278,7 @@ const String skribbleCss = '''
   }
 
   .skribble-button:not(:disabled):not([aria-disabled="true"]):hover > .skribble-ink {
-    animation: skribble-boil-a 0.36s steps(1, end);
+    animation: skribble-boil-a $kSkribbleDurationBoil steps(1, end);
   }
 
   .skribble-button:not(:disabled):not([aria-disabled="true"]):hover > .skribble-ink + .skribble-ink {
@@ -292,32 +294,32 @@ const String skribbleCss = '''
   .skribble-draw .skribble-ink-hatch {
     stroke-dasharray: 1 1;
     stroke-dashoffset: 1;
-    animation: skribble-draw 0.65s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
-    animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s));
+    animation: skribble-draw $kSkribbleDurationDraw cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * $kSkribbleDurationStagger + var(--skribble-delay, 0s));
   }
 
   .skribble-draw .skribble-ink-hatch {
     animation-duration: 1.1s;
-    animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s) + 0.25s);
+    animation-delay: calc(var(--i, 0) * $kSkribbleDurationStagger + var(--skribble-delay, 0s) + 0.25s);
   }
 
   .skribble-draw .skribble-ink-solid {
     opacity: 0;
     animation: skribble-ink-in 0.5s ease-out forwards;
-    animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s) + 0.2s);
+    animation-delay: calc(var(--i, 0) * $kSkribbleDurationStagger + var(--skribble-delay, 0s) + 0.2s);
   }
 
   .skribble-draw .skribble-highlight > .skribble-ink,
   .skribble-highlight.skribble-draw > .skribble-ink {
     clip-path: inset(-20% 100% -20% 0);
-    animation: skribble-swipe 0.56s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
-    animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s) + 0.3s);
+    animation: skribble-swipe $kSkribbleDurationHighlight cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * $kSkribbleDurationStagger + var(--skribble-delay, 0s) + 0.3s);
   }
 
   .skribble-pop {
-    animation: skribble-pop 0.72s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-    animation: skribble-pop 0.72s linear(0, 0.0314, 0.1111, 0.2202, 0.3438, 0.4702, 0.5911, 0.701, 0.7965, 0.8762, 0.94, 0.9887, 1.0238, 1.0473, 1.0611, 1.0673, 1.0676, 1.0639, 1.0574, 1.0495, 1.0409, 1.0324, 1.0244, 1.0174, 1.0113, 1.0064, 1.0025, 0.9996, 0.9976, 0.9963, 0.9956, 0.9954, 0.9958, 0.9969, 0.998, 0.999, 1) both;
-    animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s));
+    animation: skribble-pop $kSkribbleDurationEntrance cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation: skribble-pop $kSkribbleDurationEntrance linear(0, 0.0314, 0.1111, 0.2202, 0.3438, 0.4702, 0.5911, 0.701, 0.7965, 0.8762, 0.94, 0.9887, 1.0238, 1.0473, 1.0611, 1.0673, 1.0676, 1.0639, 1.0574, 1.0495, 1.0409, 1.0324, 1.0244, 1.0174, 1.0113, 1.0064, 1.0025, 0.9996, 0.9976, 0.9963, 0.9956, 0.9954, 0.9958, 0.9969, 0.998, 0.999, 1) both;
+    animation-delay: calc(var(--i, 0) * $kSkribbleDurationStagger + var(--skribble-delay, 0s));
   }
 
   .skribble-lift {
@@ -578,21 +580,21 @@ const String skribbleCss = '''
    overlay changes, so nested controls never inherit a card's faint ink. */
 .skribble-divider > .skribble-ink > .skribble-ink-outline,
 .skribble-card > .skribble-ink > .skribble-ink-outline {
-  stroke-width: calc(var(--skribble-stroke-width) * 0.5);
-  stroke: color-mix(in oklab, var(--skribble-ink) 46%, var(--skribble-paper));
+  stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenSurface);
+  stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineSurface, var(--skribble-paper));
 }
 
 /* A washed card softens its outline with the contrasting ink mixed into its
    own wash, like Flutter's surfaceBorderColor(wash). */
 @supports selector(:has(*)) {
   .skribble-card:has(> .skribble-ink > :is(.skribble-ink-solid, .skribble-ink-hatch)) > .skribble-ink > .skribble-ink-outline {
-    stroke: color-mix(in oklab, var(--skribble-on-wash) 46%, var(--skribble-fill, var(--skribble-accent)));
+    stroke: color-mix(in oklab, var(--skribble-on-wash) $kSkribbleOutlineSurface, var(--skribble-fill, var(--skribble-accent)));
   }
 }
 
 .skribble-button--secondary > .skribble-ink > .skribble-ink-outline {
-  stroke-width: calc(var(--skribble-stroke-width) * 0.75);
-  stroke: color-mix(in oklab, var(--skribble-ink) 85%, var(--skribble-paper));
+  stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenControl);
+  stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineOutlinedButton, var(--skribble-paper));
 }
 
 .skribble-button:focus-visible {

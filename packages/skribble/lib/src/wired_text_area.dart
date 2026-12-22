@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
@@ -64,7 +65,7 @@ class WiredTextArea extends HookWidget {
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
                 // The same soft corners as a single-line WiredInput.
-                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                borderRadius: const BorderRadius.all(Radius.circular(kSkribbleRadiusInput)),
                 strokeWidth: focus.hasFocus
                     ? theme.strokeWidth
                     : theme.controlStrokeWidth,

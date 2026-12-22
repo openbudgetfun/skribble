@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:skribble/src/design_tokens.g.dart';
 import 'package:skribble/src/notebook.dart';
 import 'package:skribble/src/wired_font.dart';
 import 'package:skribble/src/wired_roughness.dart';
@@ -165,7 +166,11 @@ Future<void> exportDesignKit(
       'strokeWidths': {for (final pen in NotebookPen.values) pen.name: pen.width()},
       'fonts': fontRecords,
       'specimens': specimenRecords,
-      'motion': {'pressMs': 120, 'entryRevealMs': 650, 'revealOnce': true},
+      'motion': {
+        'pressMs': kSkribbleMotionPressMs,
+        'entryRevealMs': kSkribbleMotionDrawMs,
+        'revealOnce': true,
+      },
     })}\n',
   );
   await File('${destination.path}/index.html').writeAsString('''
@@ -238,18 +243,37 @@ $preview
 
 /// Fixed design examples. Layout sizes are handoff choices, not widget minima.
 const designSpecimens = [
-  DesignSpecimen('button', 160, 48, y: 3, inkHeight: 42, radius: 10),
+  DesignSpecimen(
+    'button',
+    160,
+    48,
+    y: 3,
+    inkHeight: 42,
+    radius: kSkribbleRadiusButton,
+  ),
   DesignSpecimen(
     'button-pressed',
     160,
     48,
     y: 3,
     inkHeight: 42,
-    radius: 10,
+    radius: kSkribbleRadiusButton,
     pressed: true,
   ),
-  DesignSpecimen('field', 280, 56, radius: 12, pen: NotebookPen.control),
-  DesignSpecimen('card', 280, 130, radius: 16, pen: NotebookPen.surface),
+  DesignSpecimen(
+    'field',
+    280,
+    56,
+    radius: kSkribbleRadiusInput,
+    pen: NotebookPen.control,
+  ),
+  DesignSpecimen(
+    'card',
+    280,
+    130,
+    radius: kSkribbleRadiusCard,
+    pen: NotebookPen.surface,
+  ),
   DesignSpecimen('focus-ring', 168, 56, radius: 8),
   DesignSpecimen(
     'navigation-selected',
