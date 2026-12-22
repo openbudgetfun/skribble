@@ -2,15 +2,18 @@
 
 use crate::Tone;
 use crate::colorway::Rgba;
+use crate::colorway::swatch;
 
 /// The inks a chart draws with, in light and dark appearances.
 ///
-/// Start from [`ChartTheme::SKRIBBLE`], skribble's own palette, and replace the
+/// Start from [`ChartTheme::SKRIBBLE`], Notebook's palette, or build one from
+/// a [`Theme`](crate::Theme) with [`ChartTheme::from_theme`], and replace the
 /// roles you need. Rising and falling candles, the grid, and indicator lines
 /// each carry two [`Tone`]s so they follow the host's appearance without any
 /// JavaScript.
 ///
 /// ```
+/// use skribble_core::Theme;
 /// use skribble_core::Tone;
 /// use skribble_core::charts::ChartTheme;
 /// use skribble_core::colorway::Rgba;
@@ -22,6 +25,7 @@ use crate::colorway::Rgba;
 /// 	},
 /// 	..ChartTheme::SKRIBBLE
 /// };
+/// assert_eq!(ChartTheme::from_theme(Theme::SKRIBBLE).background, ChartTheme::SKRIBBLE.background);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ChartTheme {
@@ -43,50 +47,139 @@ pub struct ChartTheme {
 	pub stroke_width: f32,
 }
 
+/// The chart colours for one appearance, before pairing light and dark.
+#[derive(Clone, Copy)]
+struct AppearanceColors {
+	background: Rgba,
+	foreground: Rgba,
+	grid: Rgba,
+	rise: Rgba,
+	fall: Rgba,
+	indicators: [Rgba; 4],
+}
+
+/// Linear sRGB interpolation matching Flutter's `Color.lerp` for 8-bit
+/// channels: straight-channel maths followed by half-away-from-zero rounding.
+fn lerp(from: Rgba, to: Rgba, amount: f64) -> Rgba {
+	let channel = |start: u8, end: u8| {
+		(f64::from(start) + (f64::from(end) - f64::from(start)) * amount).round() as u8
+	};
+	Rgba::new(
+		channel(from.red, to.red),
+		channel(from.green, to.green),
+		channel(from.blue, to.blue),
+		channel(from.alpha, to.alpha),
+	)
+}
+
+/// Matches `WiredChartStyle.fromTheme` for one appearance of `palette`.
+fn appearance_colors(palette: crate::Palette) -> AppearanceColors {
+	let dark = palette.paper.luminance() < 0.18;
+	let (rise, fall, indicators) = if dark {
+		(
+			swatch::MINT,
+			swatch::CHERRY_GLOW,
+			[
+				swatch::GRAPE,
+				swatch::SKY,
+				swatch::SUNSHINE,
+				swatch::TANGERINE,
+			],
+		)
+	} else {
+		(
+			Rgba::hex(0x0e_9f_6e),
+			Rgba::hex(0xd8_1b_60),
+			[
+				Rgba::hex(0x7c_4d_db),
+				Rgba::hex(0x1c_7e_d6),
+				Rgba::hex(0xd9_73_1a),
+				Rgba::hex(0xcf_17_48),
+			],
+		)
+	};
+	AppearanceColors {
+		background: palette.paper,
+		foreground: palette.ink,
+		grid: lerp(palette.paper, palette.ink, 0.16),
+		rise,
+		fall,
+		indicators,
+	}
+}
+
 impl ChartTheme {
-	/// skribble's chart palette: warm paper, green rises, and rust falls.
+	/// Notebook's chart palette, matching Flutter's `WiredChartStyle.fromTheme`:
+	/// white paper and indigo ink by day, night paper and paper ink after dark,
+	/// vivid mint and cherry marks, and a grid mixed 16% ink into the paper.
 	pub const SKRIBBLE: Self = Self {
 		background: Tone {
-			light: Rgba::new(0xff, 0xfc, 0xf5, 0xff),
-			dark: Rgba::new(0x1b, 0x1a, 0x17, 0xff),
+			light: swatch::PAPER,
+			dark: swatch::NIGHT,
 		},
 		foreground: Tone {
-			light: Rgba::new(0x30, 0x2e, 0x2a, 0xff),
-			dark: Rgba::new(0xf2, 0xef, 0xe6, 0xff),
+			light: swatch::INK,
+			dark: swatch::PAPER,
 		},
 		grid: Tone {
-			light: Rgba::new(0xdc, 0xd8, 0xcf, 0xff),
-			dark: Rgba::new(0x3d, 0x3f, 0x3b, 0xff),
+			light: Rgba::new(0xdd, 0xda, 0xe0, 0xff),
+			dark: Rgba::new(0x3d, 0x38, 0x53, 0xff),
 		},
 		rise: Tone {
-			light: Rgba::new(0x26, 0x77, 0x55, 0xff),
-			dark: Rgba::new(0x85, 0xc7, 0xa0, 0xff),
+			light: Rgba::new(0x0e, 0x9f, 0x6e, 0xff),
+			dark: swatch::MINT,
 		},
 		fall: Tone {
-			light: Rgba::new(0xba, 0x49, 0x45, 0xff),
-			dark: Rgba::new(0xe3, 0x9a, 0x87, 0xff),
+			light: Rgba::new(0xd8, 0x1b, 0x60, 0xff),
+			dark: swatch::CHERRY_GLOW,
 		},
 		indicator_colors: [
 			Tone {
-				light: Rgba::new(0x48, 0x64, 0xa4, 0xff),
-				dark: Rgba::new(0x9f, 0xbe, 0xeb, 0xff),
+				light: Rgba::new(0x7c, 0x4d, 0xdb, 0xff),
+				dark: swatch::GRAPE,
 			},
 			Tone {
-				light: Rgba::new(0xb4, 0x76, 0x27, 0xff),
-				dark: Rgba::new(0xde, 0xc1, 0x8c, 0xff),
+				light: Rgba::new(0x1c, 0x7e, 0xd6, 0xff),
+				dark: swatch::SKY,
 			},
 			Tone {
-				light: Rgba::new(0x84, 0x55, 0x96, 0xff),
-				dark: Rgba::new(0xd1, 0xa9, 0xe8, 0xff),
+				light: Rgba::new(0xd9, 0x73, 0x1a, 0xff),
+				dark: swatch::SUNSHINE,
 			},
 			Tone {
-				light: Rgba::new(0x31, 0x81, 0x8a, 0xff),
-				dark: Rgba::new(0x84, 0xcb, 0xd1, 0xff),
+				light: Rgba::new(0xcf, 0x17, 0x48, 0xff),
+				dark: swatch::TANGERINE,
 			},
 		],
 		roughness: 0.35,
 		stroke_width: 1.0,
 	};
+
+	/// Builds the chart palette for `theme`, matching Flutter's
+	/// `WiredChartStyle.fromTheme`: paper and ink come from the theme's paper
+	/// and ink, the grid mixes 16% ink into the paper, and rising, falling, and
+	/// indicator inks pick deeper tones on day paper or skribble's vivid washes
+	/// on night paper, keeping at least 3:1 against the paper either way.
+	pub fn from_theme(theme: crate::Theme) -> Self {
+		let light = appearance_colors(theme.light);
+		let dark = appearance_colors(theme.dark);
+		let pair = |light: Rgba, dark: Rgba| Tone { light, dark };
+		Self {
+			background: pair(light.background, dark.background),
+			foreground: pair(light.foreground, dark.foreground),
+			grid: pair(light.grid, dark.grid),
+			rise: pair(light.rise, dark.rise),
+			fall: pair(light.fall, dark.fall),
+			indicator_colors: [
+				pair(light.indicators[0], dark.indicators[0]),
+				pair(light.indicators[1], dark.indicators[1]),
+				pair(light.indicators[2], dark.indicators[2]),
+				pair(light.indicators[3], dark.indicators[3]),
+			],
+			roughness: 0.35,
+			stroke_width: 1.0,
+		}
+	}
 
 	/// The tone for the indicator at `index`, cycling through
 	/// [`Self::indicator_colors`].
@@ -110,5 +203,66 @@ mod tests {
 		let theme = ChartTheme::SKRIBBLE;
 		assert_eq!(theme.indicator(0), theme.indicator(4));
 		assert_ne!(theme.indicator(0), theme.indicator(1));
+	}
+
+	/// The expected values come from Flutter's `WiredChartStyle.fromTheme`
+	/// with Notebook's `fillColor` (#ffffff / #181232) and `textColor`
+	/// (#2a1a40 / #ffffff): `Color.lerp(fill, text, 0.16)` for the grid, and the
+	/// theme's vivid or deep rise, fall, and indicator constants.
+	#[test]
+	fn the_default_palette_is_notebook_from_theme() {
+		let theme = ChartTheme::SKRIBBLE;
+		assert_eq!(theme, ChartTheme::from_theme(crate::Theme::SKRIBBLE));
+		assert_eq!(theme.background.light, Rgba::hex(0xff_ff_ff));
+		assert_eq!(theme.background.dark, Rgba::new(0x18, 0x12, 0x32, 0xff));
+		assert_eq!(theme.foreground.light, Rgba::hex(0x2a_1a_40));
+		assert_eq!(theme.foreground.dark, Rgba::hex(0xff_ff_ff));
+		assert_eq!(theme.grid.light, Rgba::hex(0xdd_da_e0));
+		assert_eq!(theme.grid.dark, Rgba::hex(0x3d_38_53));
+		assert_eq!(theme.rise.light, Rgba::hex(0x0e_9f_6e));
+		assert_eq!(theme.rise.dark, Rgba::hex(0x2f_ed_a1));
+		assert_eq!(theme.fall.light, Rgba::hex(0xd8_1b_60));
+		assert_eq!(theme.fall.dark, Rgba::hex(0xfb_71_88));
+		let light_indicators = [0x7c_4d_db, 0x1c_7e_d6, 0xd9_73_1a, 0xcf_17_48];
+		let dark_indicators = [0xa8_79_fa, 0x60_cc_fc, 0xfa_db_2c, 0xfc_a3_5a];
+		for (index, (light, dark)) in light_indicators
+			.into_iter()
+			.zip(dark_indicators)
+			.enumerate()
+		{
+			assert_eq!(theme.indicator_colors[index].light, Rgba::hex(light));
+			assert_eq!(theme.indicator_colors[index].dark, Rgba::hex(dark));
+		}
+	}
+
+	#[test]
+	fn from_theme_follows_a_custom_palette() {
+		let theme = crate::Theme {
+			light: crate::Palette {
+				paper: Rgba::hex(0x11_22_33),
+				ink: Rgba::hex(0xee_dd_cc),
+				..crate::Palette::LIGHT
+			},
+			dark: crate::Palette {
+				paper: Rgba::hex(0xff_ff_ff),
+				ink: Rgba::hex(0x20_10_30),
+				..crate::Palette::DARK
+			},
+			..crate::Theme::SKRIBBLE
+		};
+		let chart = ChartTheme::from_theme(theme);
+		// The light half has dark paper, so it picks the vivid night inks and
+		// still uses the light palette's own paper and ink.
+		assert_eq!(chart.background.light, theme.light.paper);
+		assert_eq!(chart.foreground.light, theme.light.ink);
+		assert_eq!(chart.rise.light, swatch::MINT);
+		assert_eq!(
+			chart.grid.light,
+			lerp(theme.light.paper, theme.light.ink, 0.16)
+		);
+		// The dark half has light paper, so it picks day inks.
+		assert_eq!(chart.background.dark, Rgba::hex(0xff_ff_ff));
+		assert_eq!(chart.foreground.dark, Rgba::hex(0x20_10_30));
+		assert_eq!(chart.rise.dark, Rgba::hex(0x0e_9f_6e));
 	}
 }

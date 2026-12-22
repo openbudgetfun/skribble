@@ -10,8 +10,8 @@ use crate::Theme;
 use crate::ink::ink_layer;
 use crate::ink::with_class;
 
-/// A progress bar drawn by hand: a rough track that fills solid in the active
-/// colour.
+/// A progress bar drawn by hand: a 20-pixel-tall rough track that fills solid
+/// in the active colour.
 ///
 /// It is a progress bar for assistive technology, which reads the label and
 /// the percentage.
@@ -58,7 +58,7 @@ pub fn WiredProgress(
 		.aria_value_min(0.0)
 		.aria_value_max(100.0)
 		.aria_value_now(ink.percent)
-		.class("w-full h-6")
+		.class("w-full h-5")
 		.children(filling)
 		.child(ink_layer(&ink.track));
 	with_class(bar, class)

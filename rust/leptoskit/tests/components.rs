@@ -570,6 +570,7 @@ fn progress_reports_its_value_and_fills_that_share_of_the_track() {
 		.find(&Finder::aria_role(Role::ProgressBar, "Uploading"))
 		.expect("one progress bar");
 	assert_eq!(bar.props.aria().value_now, Some(40.0));
+	assert_eq!(bar.frame.height, 20.0);
 
 	let surface = tester.surface();
 	let root = surface.root().expect("a committed root");
@@ -1017,4 +1018,118 @@ fn glass_can_be_a_rounded_panel_without_glints() {
 	assert_eq!(surface.children(panel).len(), 3, "rim and two rows");
 	let frame = surface.frame(panel).expect("laid out");
 	assert_eq!((frame.width, frame.height), (240.0, 320.0));
+}
+/// Flutter-derived hex expectations for glass under Notebook:
+/// regular frost is paper at 26% light / 55% dark; tinted surface is
+/// `Color.lerp(paper@frost, marker@max(frost,0.45), 0.5)`; rim is
+/// `borderColor` (or `onColor(fill)` for prominent) at 62% alpha, with no
+/// hachure strokes over the surface.
+#[test]
+fn glass_matches_notebook_frost_rim_and_tinted_surface() {
+	use leptoskit::native::Appearance;
+	use leptoskit::native::Color;
+
+	fn rgba(color: Color) -> (u8, u8, u8, u8) {
+		(color.red(), color.green(), color.blue(), color.alpha())
+	}
+
+	fn pane(variant: GlassVariant, appearance: Appearance) -> WidgetTester {
+		WidgetTester::new(
+			move || {
+				View()
+					.class("w-full h-full")
+					.with_props(move |props| props.appearance = Some(appearance))
+					.child(
+						WiredGlass::builder()
+							.variant(variant)
+							.seed(3)
+							.children(Fragment::new().with(Text("Pane")))
+							.build(),
+					)
+			},
+			PHONE.0,
+			PHONE.1,
+		)
+		.expect("the glass mounts")
+	}
+
+	let theme = Theme::SKRIBBLE;
+	for (appearance, frost, tint_hex, rim_hex) in [
+		(
+			Appearance::Light,
+			0x42,
+			(0xfd, 0xed, 0x96, 0x5b),
+			(0x2a, 0x1a, 0x40, 0x9e),
+		),
+		(
+			Appearance::Dark,
+			0x8c,
+			(0x89, 0x77, 0x2f, 0x8c),
+			(0xff, 0xff, 0xff, 0x9e),
+		),
+	] {
+		let tester = pane(GlassVariant::Regular, appearance);
+		let surface = tester.surface();
+		let root = surface.root().expect("a root");
+		let regular = surface.children(root)[0];
+		let background = surface.props(regular).background.expect("a frost");
+		let paper = if appearance == Appearance::Dark {
+			theme.paper().dark
+		} else {
+			theme.paper().light
+		};
+		assert_eq!(
+			rgba(background),
+			(paper.red, paper.green, paper.blue, frost),
+			"regular frost in {appearance:?}"
+		);
+		let rim = surface.children(regular)[0];
+		assert_eq!(
+			rgba(surface.props(rim).color.expect("rim ink")),
+			rim_hex,
+			"regular rim in {appearance:?}"
+		);
+
+		let tester = pane(GlassVariant::Tinted, appearance);
+		let surface = tester.surface();
+		let root = surface.root().expect("a root");
+		let tinted = surface.children(root)[0];
+		assert_eq!(
+			rgba(surface.props(tinted).background.expect("a tinted surface")),
+			tint_hex,
+			"tinted surface in {appearance:?}"
+		);
+		let rim = surface.children(tinted)[0];
+		assert_eq!(
+			rgba(surface.props(rim).color.expect("rim ink")),
+			rim_hex,
+			"tinted rim in {appearance:?}"
+		);
+		let drawing = surface.props(rim).drawing.as_ref().expect("rim drawing");
+		assert_eq!(drawing.paths().len(), 1, "no hachure strokes over the tint");
+		assert!(
+			drawing
+				.paths()
+				.iter()
+				.all(|path| path.stroke_style().is_some()),
+			"the tinted rim is a single stroke"
+		);
+
+		let tester = pane(GlassVariant::Prominent, appearance);
+		let surface = tester.surface();
+		let root = surface.root().expect("a root");
+		let prominent = surface.children(root)[0];
+		let rim = surface.children(prominent)[0];
+		let on_fill = theme.on(theme.accent());
+		let on_fill = if appearance == Appearance::Dark {
+			on_fill.dark
+		} else {
+			on_fill.light
+		};
+		assert_eq!(
+			rgba(surface.props(rim).color.expect("rim ink")),
+			(on_fill.red, on_fill.green, on_fill.blue, 0x9e),
+			"prominent rim uses onColor in {appearance:?}"
+		);
+	}
 }

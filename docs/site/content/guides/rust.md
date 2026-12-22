@@ -54,10 +54,10 @@ let svg = drawing.to_svg(Appearance::Light);
 | `checkbox`  | A rough rounded square that fills with the active colour and gets a tick when checked |
 | `radio`     | A rough circle that fills with the active colour and gets a dot when selected         |
 | `switch`    | A capsule that fills with the active colour, and a knob that slides to the end        |
-| `progress`  | A rough track and a solid active filling as wide as the share done                    |
-| `highlight` | An underline, circle, box, strike, or marker around text                              |
+| `progress`  | A 20 px rough track and a solid active filling as wide as the share done              |
+| `highlight` | An accent underline, circle, box, strike, or marker around text                       |
 
-Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build.
+Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build. An underline highlight defaults to the theme's accent colour; other pen marks default to ink and marker highlights to the marker.
 
 <!-- {=rustInkRoom} -->
 
@@ -130,7 +130,7 @@ let chart = CandlestickChart {
 let drawing = chart.drawing(360.0, 220.0)?;
 ```
 
-`LineChart` draws a line through values or points, and `BarChart` draws bars growing from zero (lay its `labels()` out under the plot yourself). `ChartTheme` holds the paper, grid, rise, fall, and indicator tones. The `indicators` module computes `sma`, `ema`, `bollinger`, `rsi`, and `macd` with the same numbers as the Flutter [`skribble_charts`](charts) package.
+`LineChart` draws a line through values or points, and `BarChart` draws bars growing from zero (lay its `labels()` out under the plot yourself). `ChartTheme` holds the paper, grid, rise, fall, and indicator tones; its default `ChartTheme::SKRIBBLE` is Notebook's white paper and indigo ink, and `ChartTheme::from_theme(theme)` matches Flutter's `WiredChartStyle.fromTheme`. The `indicators` module computes `sma`, `ema`, `bollinger`, `rsi`, and `macd` with the same numbers as the Flutter [`skribble_charts`](charts) package.
 
 ## 6. Maps
 
@@ -156,7 +156,7 @@ let ink = features_drawing(
 );
 ```
 
-`pin_drawing` draws a pastel `PinCategory` pin with a cream sticker edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
+`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `pin_drawing` draws a pastel `PinCategory` pin with a cream sticker edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
 
 ## 7. Icons
 

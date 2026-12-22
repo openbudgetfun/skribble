@@ -16,7 +16,7 @@ const DISABLED_FILL_WEIGHT: f64 = 0.3;
 const DISABLED_LABEL_ALPHA: u8 = 0xbf; // (0.75 * 255.0).round()
 
 use crate::Theme;
-use crate::focus::FOCUS;
+use crate::focus::BUTTON_RING_RADIUS;
 use crate::focus::FocusOutline;
 use crate::ink::cached_ink;
 use crate::ink::tone_class;
@@ -27,8 +27,9 @@ use crate::ink::with_class;
 ///
 /// It is a real button on every platform, named by its label, and at least
 /// 44 pixels tall so it is easy to hit; larger text makes it taller. Keyboard
-/// focus redraws its border in the focus pen with a heavier line; a click
-/// leaves no ring behind, and the platform draws none of its own.
+/// focus draws a separate hand-drawn ring 4 pixels outside in the theme's full
+/// ink at the base pen; a click leaves no ring behind, and the platform draws
+/// none of its own.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -76,10 +77,9 @@ pub fn WiredButton(
 	/// The colours to draw with.
 	#[prop(default = Theme::SKRIBBLE)]
 	theme: Theme,
-	/// The pen the border is redrawn with while the button has keyboard
-	/// focus.
-	#[prop(default = FOCUS)]
-	focus: Tone,
+	/// The ink the focus ring draws with. Defaults to the theme's ink.
+	#[prop(optional, into)]
+	focus: Option<Tone>,
 	/// Extra Tailwind classes, such as `w-full`.
 	#[prop(optional, into)]
 	class: Option<String>,
@@ -112,11 +112,13 @@ pub fn WiredButton(
 	} else {
 		ink.content_tone()
 	};
-	let (drawing, border) = cached_ink(&ink);
-	let outline = FocusOutline::from_ink_drawing(
+	let (_, border) = cached_ink(&ink);
+	let focus = focus.unwrap_or_else(|| theme.ink());
+	let outline = FocusOutline::ring_at_base_pen(
 		&ink,
-		&drawing,
 		focus,
+		BUTTON_RING_RADIUS,
+		theme.stroke_width,
 		FocusIndicator::WhileFocusVisible,
 		&label,
 	);

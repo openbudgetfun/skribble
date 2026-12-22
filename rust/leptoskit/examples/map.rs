@@ -141,7 +141,7 @@ fn map_night() -> Element {
 				.with(
 					View()
 						.class("flex-row items-center justify-between")
-						.child(Heading(2, "Charcoal paper").class("text-xl font-bold"))
+						.child(Heading(2, "Night paper").class("text-xl font-bold"))
 						.child(
 							WiredBadge::builder()
 								.seed(22)
@@ -165,7 +165,7 @@ fn map_night() -> Element {
 						.background(MapStyle::DARK)
 						.theme(MEADOW)
 						.seed(3)
-						.label("The same walk on charcoal paper")
+						.label("The same walk on night paper")
 						.build(),
 				),
 		)
