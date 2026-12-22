@@ -32,7 +32,7 @@ class WiredSketch extends StatelessComponent {
     required this.width,
     required this.height,
     this.seed = 1,
-    this.roughness = 1,
+    this.roughness = kWiredRoughness,
     this.fill,
     this.fillStyle = RoughFillStyle.none,
     this.color,
@@ -68,7 +68,7 @@ class WiredSketch extends StatelessComponent {
     required this.height,
     required List<SketchLayer> layers,
     this.seed = 1,
-    this.roughness = 1,
+    this.roughness = kWiredRoughness,
     this.label,
     this.classes,
     super.key,
@@ -88,7 +88,7 @@ class WiredSketch extends StatelessComponent {
     required double height,
     double inset = 3,
     int seed = 1,
-    double roughness = 1,
+    double roughness = kWiredRoughness,
     String? fill,
     RoughFillStyle fillStyle = RoughFillStyle.none,
     String? color,
@@ -120,7 +120,7 @@ class WiredSketch extends StatelessComponent {
     required double height,
     double inset = 3,
     int seed = 1,
-    double roughness = 1,
+    double roughness = kWiredRoughness,
     String? fill,
     RoughFillStyle fillStyle = RoughFillStyle.none,
     String? color,
@@ -155,7 +155,7 @@ class WiredSketch extends StatelessComponent {
     required SketchPoint to,
     bool arrowhead = false,
     int seed = 1,
-    double roughness = 1,
+    double roughness = kWiredRoughness,
     String? color,
     String? label,
     String? classes,
@@ -184,7 +184,7 @@ class WiredSketch extends StatelessComponent {
     required double height,
     required List<SketchPoint> points,
     int seed = 1,
-    double roughness = 1,
+    double roughness = kWiredRoughness,
     String? fill,
     RoughFillStyle fillStyle = RoughFillStyle.none,
     String? color,
@@ -215,7 +215,7 @@ class WiredSketch extends StatelessComponent {
     required List<SketchPoint> points,
     bool arrowhead = false,
     int seed = 1,
-    double roughness = 1,
+    double roughness = kWiredRoughness,
     String? color,
     String? label,
     String? classes,
@@ -261,7 +261,8 @@ class WiredSketch extends StatelessComponent {
   /// Chooses the wobble. The same seed always draws the same doodle.
   final int seed;
 
-  /// How far the hand wanders from the ideal shape.
+  /// How far the hand wanders from the ideal shape. Defaults to
+  /// [kWiredRoughness], Flutter's playful amplitude.
   final double roughness;
 
   /// The fill colour, as any CSS colour. Only closed shapes are filled.
@@ -553,9 +554,6 @@ Drawable _withArrowhead(
 
   return Drawable(
     options: shaft.options,
-    sets: [
-      ...shaft.sets,
-      for (final barb in barbs) ...barb.sets,
-    ],
+    sets: [...shaft.sets, for (final barb in barbs) ...barb.sets],
   );
 }

@@ -1,6 +1,10 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
+/// The default roughness shared by every Jaspr component, matching
+/// Flutter's `WiredRoughness.playful` amplitude.
+const double kWiredRoughness = 1.1;
+
 /// The closed shapes the stretched ink overlays can draw.
 enum InkShape {
   /// A rough rectangle.
@@ -59,7 +63,7 @@ final class InkCanvas {
 /// [FillerConfig.defaultConfig] advance one global random stream.
 Generator inkGenerator({
   required int seed,
-  double roughness = 1,
+  double roughness = kWiredRoughness,
   RoughFillStyle fillStyle = RoughFillStyle.none,
   double gap = 8,
 }) {
@@ -79,7 +83,7 @@ RoughSvg drawInkShape(
   InkShape shape,
   InkCanvas canvas, {
   required int seed,
-  double roughness = 1,
+  double roughness = kWiredRoughness,
   RoughFillStyle fillStyle = RoughFillStyle.none,
 }) {
   final generator = inkGenerator(
@@ -222,11 +226,7 @@ String customProperty(String property, String value, String argument) {
 
   return (
     classes: joinClasses([...classes, className]),
-    attributes: {
-      if (style.isNotEmpty) 'style': style,
-      ...defaults,
-      ...extra,
-    },
+    attributes: {if (style.isNotEmpty) 'style': style, ...defaults, ...extra},
   );
 }
 

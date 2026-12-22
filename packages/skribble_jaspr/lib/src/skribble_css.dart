@@ -27,7 +27,9 @@
 /// | `--skribble-active`       | Switched-on and filled controls            |
 /// | `--skribble-wash-1` … `6` | Vivid washes for colour-coding content     |
 /// | `--skribble-on-wash`      | Text on a solid wash                       |
-/// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in (30%) |
+/// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in by day (30%) |
+/// | `--skribble-night-tint-amount` | How much wash they mix into night paper (14%) |
+/// | `--skribble-night-tint-lift` | Night tint chroma lift (1.8)                 |
 /// | `--skribble-stroke-width` | Full pen for primary actions and focus                |
 /// | `--skribble-font`         | Button labels and `.skribble-page`         |
 ///
@@ -39,6 +41,9 @@
 /// wash turns to `--skribble-on-wash`. The classes `skribble-tint-1` to
 /// `skribble-tint-6` give any element a soft tint of a wash as its
 /// background, for sections and panels that carry colour without shouting.
+/// By day they mix 30% of the wash into the paper; on night paper they mix
+/// 14%, lift the chroma 1.8 times, and remap warm washes to deep berries,
+/// matching Flutter's `WiredPalette.nightTint`.
 ///
 /// The defaults are skribble's sunny colourway: indigo ink on clean paper,
 /// a tomato accent, a highlighter-yellow marker, a sky-blue active colour,
@@ -94,6 +99,14 @@ const String skribbleCss = '''
   --skribble-wash-6: #fca35a;
   --skribble-on-wash: #2a1a40;
   --skribble-tint-amount: 30%;
+  --skribble-night-tint-amount: 14%;
+  --skribble-night-tint-lift: 1.8;
+  --skribble-night-tint-1: #3a1256;
+  --skribble-night-tint-2: #1f2163;
+  --skribble-night-tint-3: #4f1d4c;
+  --skribble-night-tint-4: #162c52;
+  --skribble-night-tint-5: #2e0a65;
+  --skribble-night-tint-6: #541433;
   --skribble-stroke-width: 2px;
   --skribble-font: "SkribbleNoto", "Skribble Noto", system-ui, sans-serif;
 }
@@ -206,13 +219,14 @@ const String skribbleCss = '''
   gap: 0.5em;
   min-height: 2.75rem;
   margin: 0;
-  padding: 0.7em 1.3em;
+  padding: 0.75em 1.3em;
   border: 0;
   background: none;
   color: var(--skribble-ink);
   font: inherit;
   font-family: var(--skribble-font);
-  font-size: 1.05rem;
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -221,6 +235,11 @@ const String skribbleCss = '''
 
 .skribble-button--primary {
   color: var(--skribble-on-accent);
+  font-weight: 600;
+}
+
+.skribble-button--secondary {
+  font-weight: 500;
 }
 
 .skribble-button > .skribble-ink + .skribble-ink {
@@ -273,7 +292,7 @@ const String skribbleCss = '''
   .skribble-draw .skribble-ink-hatch {
     stroke-dasharray: 1 1;
     stroke-dashoffset: 1;
-    animation: skribble-draw 0.8s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+    animation: skribble-draw 0.65s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
     animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s));
   }
 
@@ -291,7 +310,7 @@ const String skribbleCss = '''
   .skribble-draw .skribble-highlight > .skribble-ink,
   .skribble-highlight.skribble-draw > .skribble-ink {
     clip-path: inset(-20% 100% -20% 0);
-    animation: skribble-swipe 0.6s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+    animation: skribble-swipe 0.56s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
     animation-delay: calc(var(--i, 0) * 70ms + var(--skribble-delay, 0s) + 0.3s);
   }
 
@@ -347,6 +366,12 @@ const String skribbleCss = '''
 
 .skribble-highlight .skribble-ink-outline {
   stroke: var(--skribble-highlight, var(--skribble-ink));
+}
+
+/* An underline is an accent pen mark by default, like Flutter's underline
+   highlight; the other pen kinds stay in ink. */
+.skribble-highlight--underline .skribble-ink-outline {
+  stroke: var(--skribble-highlight, var(--skribble-accent));
 }
 
 /* Full strength: a translucent marker on night paper turns muddy. */
@@ -413,6 +438,89 @@ const String skribbleCss = '''
 .skribble-tint-5 { background-color: color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)); }
 .skribble-tint-6 { background-color: color-mix(in oklab, var(--skribble-wash-6) var(--skribble-tint-amount), var(--skribble-paper)); }
 
+/* Browsers without light-dark() switch night tints on the system
+   appearance. The static values are Flutter's sunny nightTint results. */
+@media (prefers-color-scheme: dark) {
+  .skribble-tint-1 { background-color: var(--skribble-night-tint-1); }
+  .skribble-tint-2 { background-color: var(--skribble-night-tint-2); }
+  .skribble-tint-3 { background-color: var(--skribble-night-tint-3); }
+  .skribble-tint-4 { background-color: var(--skribble-night-tint-4); }
+  .skribble-tint-5 { background-color: var(--skribble-night-tint-5); }
+  .skribble-tint-6 { background-color: var(--skribble-night-tint-6); }
+}
+
+/* With light-dark(), night tints follow color-scheme on any subtree, like
+   the theme custom properties. */
+@supports (color: light-dark(#000, #fff)) {
+  .skribble-tint-1 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)),
+      var(--skribble-night-tint-1)
+    );
+  }
+  .skribble-tint-2 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)),
+      var(--skribble-night-tint-2)
+    );
+  }
+  .skribble-tint-3 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-3) var(--skribble-tint-amount), var(--skribble-paper)),
+      var(--skribble-night-tint-3)
+    );
+  }
+  .skribble-tint-4 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)),
+      var(--skribble-night-tint-4)
+    );
+  }
+  .skribble-tint-5 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)),
+      var(--skribble-night-tint-5)
+    );
+  }
+  .skribble-tint-6 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-6) var(--skribble-tint-amount), var(--skribble-paper)),
+      var(--skribble-night-tint-6)
+    );
+  }
+}
+
+/* Compute night tints from the live washes: mix 14% into night paper and
+   lift chroma 1.8 times, like Flutter's WiredPalette.nightTint. Warm washes
+   (sunshine and tangerine) use the remapped deep berries in
+   --skribble-night-tint-3 and --skribble-night-tint-6. */
+@supports (color: light-dark(#000, #fff)) and (color: oklch(from red l c h)) {
+  .skribble-tint-1 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)),
+      oklch(from color-mix(in oklab, var(--skribble-wash-1) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
+    );
+  }
+  .skribble-tint-2 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)),
+      oklch(from color-mix(in oklab, var(--skribble-wash-2) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
+    );
+  }
+  .skribble-tint-4 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)),
+      oklch(from color-mix(in oklab, var(--skribble-wash-4) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
+    );
+  }
+  .skribble-tint-5 {
+    background-color: light-dark(
+      color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)),
+      oklch(from color-mix(in oklab, var(--skribble-wash-5) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
+    );
+  }
+}
+
 .skribble-highlight--marker > .skribble-ink {
   top: 0.08em;
   left: -0.2em;
@@ -472,6 +580,14 @@ const String skribbleCss = '''
 .skribble-card > .skribble-ink > .skribble-ink-outline {
   stroke-width: calc(var(--skribble-stroke-width) * 0.5);
   stroke: color-mix(in oklab, var(--skribble-ink) 46%, var(--skribble-paper));
+}
+
+/* A washed card softens its outline with the contrasting ink mixed into its
+   own wash, like Flutter's surfaceBorderColor(wash). */
+@supports selector(:has(*)) {
+  .skribble-card:has(> .skribble-ink > :is(.skribble-ink-solid, .skribble-ink-hatch)) > .skribble-ink > .skribble-ink-outline {
+    stroke: color-mix(in oklab, var(--skribble-on-wash) 46%, var(--skribble-fill, var(--skribble-accent)));
+  }
 }
 
 .skribble-button--secondary > .skribble-ink > .skribble-ink-outline {
@@ -551,6 +667,7 @@ const String skribbleCss = '''
 }
 
 @media (forced-colors: active) {
+  .skribble-card:has(> .skribble-ink > :is(.skribble-ink-solid, .skribble-ink-hatch)) > .skribble-ink > .skribble-ink-outline,
   .skribble-card > .skribble-ink > .skribble-ink-outline,
   .skribble-divider > .skribble-ink > .skribble-ink-outline {
     stroke: CanvasText;

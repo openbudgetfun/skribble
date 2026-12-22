@@ -26,7 +26,7 @@ class WiredBox extends StatelessComponent {
   const WiredBox({
     required this.child,
     this.seed = 1,
-    this.roughness = 1,
+    this.roughness = kWiredRoughness,
     this.fill,
     this.fillStyle = RoughFillStyle.none,
     this.tag = 'div',
@@ -45,6 +45,7 @@ class WiredBox extends StatelessComponent {
   final int seed;
 
   /// How far the hand wanders from a straight line; zero is ruler-straight.
+  /// Defaults to [kWiredRoughness], Flutter's playful amplitude.
   final double roughness;
 
   /// The fill colour, as any CSS colour.
@@ -93,7 +94,8 @@ class WiredBox extends StatelessComponent {
 /// A hand-drawn card: a padded [WiredBox] for grouping related content.
 ///
 /// Renders a `<div class="skribble-card">`. Give it a heading inside [child]
-/// for screen readers; the border itself is decorative.
+/// for screen readers; the border itself is decorative. A card with a fill
+/// softens its outline into that fill, like Flutter's `surfaceBorderColor`.
 class WiredCard extends StatelessComponent {
   /// Creates a hand-drawn card around [child].
   const WiredCard({
@@ -106,12 +108,7 @@ class WiredCard extends StatelessComponent {
   });
 
   /// The nominal canvas a card is drawn on before it stretches.
-  static const InkCanvas cardCanvas = InkCanvas(
-    320,
-    200,
-    gap: 10,
-    radius: 14,
-  );
+  static const InkCanvas cardCanvas = InkCanvas(320, 200, gap: 10, radius: 16);
 
   /// The card's content.
   final Component child;
@@ -135,7 +132,7 @@ class WiredCard extends StatelessComponent {
       canvas: cardCanvas,
       baseClass: 'skribble-box skribble-card',
       seed: seed,
-      roughness: 1,
+      roughness: kWiredRoughness,
       fill: fill,
       fillStyle: fillStyle,
       tag: 'div',
@@ -156,7 +153,7 @@ class WiredCircle extends StatelessComponent {
   const WiredCircle({
     required this.child,
     this.seed = 1,
-    this.roughness = 1,
+    this.roughness = kWiredRoughness,
     this.fill,
     this.fillStyle = RoughFillStyle.none,
     this.tag = 'div',
@@ -174,7 +171,8 @@ class WiredCircle extends StatelessComponent {
   /// Chooses the wobble. The same seed always draws the same ellipse.
   final int seed;
 
-  /// How far the hand wanders from a perfect curve.
+  /// How far the hand wanders from a perfect curve. Defaults to
+  /// [kWiredRoughness], Flutter's playful amplitude.
   final double roughness;
 
   /// The fill colour, as any CSS colour. See [WiredBox.fill].
@@ -234,9 +232,7 @@ Component _inkBox({
   );
   final merged = mergeAttributes(
     classes: [baseClass, classes],
-    styles: [
-      if (fill != null) customProperty('--skribble-fill', fill, 'fill'),
-    ],
+    styles: [if (fill != null) customProperty('--skribble-fill', fill, 'fill')],
     attributes: attributes,
   );
 

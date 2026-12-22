@@ -28,7 +28,7 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 | `strokeWidth`         | `double`         | `2` (`kWiredStrokeWidth`)              | Default border stroke width                                                     |
 | `roughnessLevel`      | `WiredRoughness` | `playful`                              | Coordinated defaults for borders, icons, pens, and lettering                    |
 | `pen`                 | `RoughPen`       | Level pen (`RoughPen.ink` for playful) | How lines are inked; an explicit constructor value overrides the preset         |
-| `roughness`           | `double`         | Level value (`1.5` for playful)        | Resolved amplitude; an explicit constructor value overrides the preset          |
+| `roughness`           | `double`         | Level value (`1.1` for playful)        | Resolved amplitude; an explicit constructor value overrides the preset          |
 | `fontFamily`          | `String`         | `SkribbleNoto` (`font` default)        | Resolved bundled or custom family                                               |
 | `fontPackage`         | `String?`        | Font package for bundled families      | Asset package (`WiredFont.packageFor`); null for custom app fonts               |
 | `qualifiedFontFamily` | `String`         | `packages/<fontPackage>/<fontFamily>`  | Full asset name the theme applies, with no `package:` on its text styles        |

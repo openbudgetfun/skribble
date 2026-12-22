@@ -1,7 +1,46 @@
 import 'package:skribble_jaspr/src/ink.dart';
+import 'package:skribble_rough/skribble_rough.dart';
 import 'package:test/test.dart';
 
+double _playfulRoughness() => 1.1;
+
 void main() {
+  group('roughness', () {
+    test('defaults to Flutter playful roughness', () {
+      expect(kWiredRoughness, 1.1);
+    });
+
+    test('uses that default for generated ink and shapes', () {
+      const canvas = InkCanvas(120, 60, radius: 12);
+      final generator = RoughSvg.fromDrawable(
+        inkGenerator(seed: 7).line(2, 10, 118, 10),
+      );
+      final explicitGenerator = RoughSvg.fromDrawable(
+        inkGenerator(
+          seed: 7,
+          roughness: _playfulRoughness(),
+        ).line(2, 10, 118, 10),
+      );
+      final shape = drawInkShape(InkShape.roundedRectangle, canvas, seed: 7);
+      final explicitShape = drawInkShape(
+        InkShape.roundedRectangle,
+        canvas,
+        seed: 7,
+        roughness: _playfulRoughness(),
+      );
+      final flatShape = drawInkShape(
+        InkShape.roundedRectangle,
+        canvas,
+        seed: 7,
+        roughness: 1,
+      );
+
+      expect(generator.compact().outline, explicitGenerator.compact().outline);
+      expect(shape.compact().outline, explicitShape.compact().outline);
+      expect(shape.compact().outline, isNot(flatShape.compact().outline));
+    });
+  });
+
   group('customProperty', () {
     test('declares a custom property', () {
       expect(

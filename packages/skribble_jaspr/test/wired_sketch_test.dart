@@ -5,6 +5,8 @@ import 'package:skribble_jaspr/skribble_jaspr.dart';
 
 import 'helpers/render.dart';
 
+double _playfulRoughness() => 1.1;
+
 /// Counts the subpaths (pen strokes) in an SVG path.
 int _strokes(String data) => 'M'.allMatches(absolutePath(data)).length;
 
@@ -13,12 +15,8 @@ void main() {
     final sketches = <String, Component Function()>{
       'rectangle': () => WiredSketch.rectangle(width: 120, height: 60),
       'ellipse': () => WiredSketch.ellipse(width: 80, height: 80),
-      'line': () => WiredSketch.line(
-        width: 100,
-        height: 20,
-        from: (2, 10),
-        to: (98, 10),
-      ),
+      'line': () =>
+          WiredSketch.line(width: 100, height: 20, from: (2, 10), to: (98, 10)),
       'polygon': () => WiredSketch.polygon(
         width: 60,
         height: 60,
@@ -53,11 +51,7 @@ void main() {
     testServer('a label makes the sketch an image', (tester) async {
       final body = await renderBody(
         tester,
-        WiredSketch.ellipse(
-          width: 40,
-          height: 40,
-          label: 'A hand-drawn sun',
-        ),
+        WiredSketch.ellipse(width: 40, height: 40, label: 'A hand-drawn sun'),
       );
       final svg = single(body, 'svg');
 
@@ -161,6 +155,136 @@ void main() {
         await renderMarkup(tester, arrow()),
         await renderMarkup(tester, arrow()),
       );
+    });
+
+    testServer('defaults every shape to playful 1.1 roughness', (tester) async {
+      final shapes = <String, (Component, Component, Component)>{
+        'rectangle': (
+          WiredSketch.rectangle(width: 120, height: 60, seed: 4),
+          WiredSketch.rectangle(
+            width: 120,
+            height: 60,
+            seed: 4,
+            roughness: _playfulRoughness(),
+          ),
+          WiredSketch.rectangle(width: 120, height: 60, seed: 4, roughness: 1),
+        ),
+        'ellipse': (
+          WiredSketch.ellipse(width: 80, height: 60, seed: 4),
+          WiredSketch.ellipse(
+            width: 80,
+            height: 60,
+            seed: 4,
+            roughness: _playfulRoughness(),
+          ),
+          WiredSketch.ellipse(width: 80, height: 60, seed: 4, roughness: 1),
+        ),
+        'line': (
+          WiredSketch.line(
+            width: 100,
+            height: 20,
+            seed: 4,
+            from: (2, 10),
+            to: (98, 10),
+          ),
+          WiredSketch.line(
+            width: 100,
+            height: 20,
+            seed: 4,
+            from: (2, 10),
+            to: (98, 10),
+            roughness: _playfulRoughness(),
+          ),
+          WiredSketch.line(
+            width: 100,
+            height: 20,
+            seed: 4,
+            from: (2, 10),
+            to: (98, 10),
+            roughness: 1,
+          ),
+        ),
+        'polygon': (
+          WiredSketch.polygon(
+            width: 60,
+            height: 60,
+            seed: 4,
+            points: const [(30, 2), (58, 58), (2, 58)],
+          ),
+          WiredSketch.polygon(
+            width: 60,
+            height: 60,
+            seed: 4,
+            points: const [(30, 2), (58, 58), (2, 58)],
+            roughness: _playfulRoughness(),
+          ),
+          WiredSketch.polygon(
+            width: 60,
+            height: 60,
+            seed: 4,
+            points: const [(30, 2), (58, 58), (2, 58)],
+            roughness: 1,
+          ),
+        ),
+        'curve': (
+          WiredSketch.curve(
+            width: 120,
+            height: 60,
+            seed: 4,
+            points: const [(4, 50), (40, 10), (80, 40), (116, 12)],
+          ),
+          WiredSketch.curve(
+            width: 120,
+            height: 60,
+            seed: 4,
+            points: const [(4, 50), (40, 10), (80, 40), (116, 12)],
+            roughness: _playfulRoughness(),
+          ),
+          WiredSketch.curve(
+            width: 120,
+            height: 60,
+            seed: 4,
+            points: const [(4, 50), (40, 10), (80, 40), (116, 12)],
+            roughness: 1,
+          ),
+        ),
+        'layers': (
+          WiredSketch.layers(
+            width: 60,
+            height: 60,
+            seed: 4,
+            layers: [
+              SketchLayer.ellipse(center: (30, 30), width: 40, height: 40),
+            ],
+          ),
+          WiredSketch.layers(
+            width: 60,
+            height: 60,
+            seed: 4,
+            roughness: _playfulRoughness(),
+            layers: [
+              SketchLayer.ellipse(center: (30, 30), width: 40, height: 40),
+            ],
+          ),
+          WiredSketch.layers(
+            width: 60,
+            height: 60,
+            seed: 4,
+            roughness: 1,
+            layers: [
+              SketchLayer.ellipse(center: (30, 30), width: 40, height: 40),
+            ],
+          ),
+        ),
+      };
+
+      for (final MapEntry(key: name, value: (defaults, playful, flat))
+          in shapes.entries) {
+        final markup = await renderMarkup(tester, defaults);
+
+        expect(markup, await renderMarkup(tester, playful), reason: name);
+        expect(markup, isNot(await renderMarkup(tester, flat)), reason: name);
+      }
     });
   });
 

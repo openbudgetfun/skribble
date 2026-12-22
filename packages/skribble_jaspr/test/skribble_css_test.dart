@@ -6,6 +6,8 @@ import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'helpers/css.dart';
 import 'helpers/render.dart';
 
+String _squash(String value) => value.replaceAll(RegExp(r'\s+'), ' ').trim();
+
 void main() {
   group('skribbleCss', () {
     test('declares every theme custom property', () {
@@ -17,6 +19,10 @@ void main() {
         '--skribble-marker',
         '--skribble-on-marker',
         for (var i = 1; i <= 6; i++) '--skribble-wash-$i',
+        '--skribble-tint-amount',
+        '--skribble-night-tint-amount',
+        '--skribble-night-tint-lift',
+        for (var i = 1; i <= 6; i++) '--skribble-night-tint-$i',
         '--skribble-stroke-width',
         '--skribble-font',
       ]) {
@@ -178,6 +184,19 @@ void main() {
       expect(root['--skribble-marker'], '#fadb2c');
       expect(root['--skribble-active'], '#60ccfc');
       expect(root['color-scheme'], 'light dark');
+      expect(root['--skribble-tint-amount'], '30%');
+      expect(root['--skribble-night-tint-amount'], '14%');
+      expect(root['--skribble-night-tint-lift'], '1.8');
+      for (final (index, hex) in const [
+        (1, '#3a1256'),
+        (2, '#1f2163'),
+        (3, '#4f1d4c'),
+        (4, '#162c52'),
+        (5, '#2e0a65'),
+        (6, '#541433'),
+      ]) {
+        expect(root['--skribble-night-tint-$index'], hex);
+      }
     });
 
     test('pairs light and dark ink with light-dark()', () {
@@ -230,21 +249,173 @@ void main() {
       }
     });
 
+    test(
+      'night tints match Flutter nightTint on fallback and pinned modes',
+      () {
+        final rules = cssRules(skribbleCss);
+        for (var i = 1; i <= 6; i++) {
+          final tintRules = rules.where(
+            (rule) => rule.selector == '.skribble-tint-$i',
+          );
+          final fallback = tintRules.singleWhere(
+            (rule) =>
+                rule.atRules.contains('@media (prefers-color-scheme: dark)'),
+          );
+          expect(
+            fallback.declarations['background-color'],
+            'var(--skribble-night-tint-$i)',
+          );
+
+          final pinned = tintRules
+              .where(
+                (rule) =>
+                    rule.atRules.contains(
+                      '@supports (color: light-dark(#000, #fff))',
+                    ) &&
+                    _squash(rule.declarations['background-color'] ?? '')
+                        .contains('light-dark('),
+              )
+              .toList();
+          expect(pinned, hasLength(1), reason: '$i');
+          expect(
+            _squash(pinned.single.declarations['background-color']!),
+            contains('var(--skribble-night-tint-$i)'),
+            reason: '$i',
+          );
+          final computed = tintRules.where(
+            (rule) =>
+                rule.atRules.any(
+                  (at) =>
+                      at.contains('light-dark') && at.contains('oklch(from'),
+                ) &&
+                _squash(rule.declarations['background-color'] ?? '')
+                    .contains('light-dark('),
+          );
+          if (i == 3 || i == 6) {
+            expect(computed, isEmpty, reason: '$i warm berry');
+          } else {
+            expect(computed, hasLength(1), reason: '$i');
+            expect(
+              _squash(computed.single.declarations['background-color']!),
+              contains('--skribble-night-tint-amount'),
+              reason: '$i',
+            );
+          }
+        }
+        expect(
+          skribbleCss,
+          contains('calc(c * var(--skribble-night-tint-lift))'),
+        );
+      },
+    );
+
+    test('washed card outlines mix contrasting ink into their own wash', () {
+      final rules = cssRules(skribbleCss);
+      final base = rules.singleWhere(
+        (rule) =>
+            rule.atRules.isEmpty &&
+            rule.selector.startsWith(
+              '.skribble-divider > .skribble-ink > .skribble-ink-outline',
+            ) &&
+            rule.selector.contains('.skribble-card'),
+      );
+      expect(
+        base.declarations['stroke'],
+        'color-mix(in oklab, var(--skribble-ink) 46%, var(--skribble-paper))',
+      );
+
+      final washed = rules.singleWhere(
+        (rule) =>
+            rule.atRules.contains('@supports selector(:has(*))') &&
+            rule.selector.contains('.skribble-card:has(') &&
+            rule.declarations.containsKey('stroke'),
+      );
+      expect(washed.atRules, contains('@supports selector(:has(*))'));
+      expect(
+        _squash(washed.declarations['stroke']!),
+        'color-mix(in oklab, var(--skribble-on-wash) 46%, '
+        'var(--skribble-fill, var(--skribble-accent)))',
+      );
+      final forced = rules.singleWhere(
+        (rule) =>
+            rule.selector.contains('.skribble-card:has(') &&
+            rule.atRules.contains('@media (forced-colors: active)'),
+      );
+      expect(forced.declarations['stroke'], 'CanvasText');
+    });
+
+    test(
+      'styles 16px button labels with Notebook weights and a 44px target',
+      () {
+        final button = ruleFor(skribbleCss, '.skribble-button');
+        expect(button['font-size'], '1rem');
+        expect(cssPixels(button['font-size']!, em: 16), 16);
+        expect(button['min-height'], '2.75rem');
+        expect(cssPixels(button['min-height']!, em: 16), 44);
+        expect(button['font-weight'], '500');
+        expect(
+          ruleFor(skribbleCss, '.skribble-button--primary')['font-weight'],
+          '600',
+        );
+        expect(
+          ruleFor(skribbleCss, '.skribble-button--secondary')['font-weight'],
+          '500',
+        );
+      },
+    );
+
+    test('underlines default to the accent colour', () {
+      expect(
+        ruleFor(
+          skribbleCss,
+          '.skribble-highlight--underline .skribble-ink-outline',
+        ),
+        {'stroke': 'var(--skribble-highlight, var(--skribble-accent))'},
+      );
+      expect(
+        ruleFor(skribbleCss, '.skribble-highlight .skribble-ink-outline'),
+        {'stroke': 'var(--skribble-highlight, var(--skribble-ink))'},
+      );
+      expect(ruleFor(skribbleCss, '.skribble-highlight .skribble-ink-solid'), {
+        'fill': 'var(--skribble-highlight, var(--skribble-marker))',
+      });
+    });
+
+    test('matches Flutter draw and highlight swipe timings', () {
+      final rules = cssRules(skribbleCss);
+      final draw = rules.singleWhere(
+        (rule) =>
+            rule.declarations['animation']?.contains('skribble-draw') ?? false,
+      );
+      expect(draw.declarations['animation'], contains('skribble-draw 0.65s'));
+      expect(
+        draw.atRules,
+        contains(contains('(prefers-reduced-motion: no-preference)')),
+      );
+      final swipe = rules.singleWhere(
+        (rule) =>
+            rule.declarations['animation']?.contains('skribble-swipe') ?? false,
+      );
+      expect(swipe.declarations['animation'], contains('skribble-swipe 0.56s'));
+      expect(
+        swipe.atRules,
+        contains(contains('(prefers-reduced-motion: no-preference)')),
+      );
+      expect(skribbleCss, isNot(contains('skribble-swipe 0.6s')));
+    });
+
     test('wash classes colour-code a fill', () {
       for (var i = 1; i <= 6; i++) {
-        expect(
-          ruleFor(skribbleCss, '.skribble-wash-$i'),
-          {'--skribble-fill': 'var(--skribble-wash-$i)'},
-        );
+        expect(ruleFor(skribbleCss, '.skribble-wash-$i'), {
+          '--skribble-fill': 'var(--skribble-wash-$i)',
+        });
       }
     });
 
     test('draws ink on, pops, and lifts only with motion allowed', () {
       final moving = {
         for (final rule in cssRules(skribbleCss))
-          if (rule.selector.contains(
-            RegExp(r'skribble-(draw|pop|lift)\b'),
-          ))
+          if (rule.selector.contains(RegExp(r'skribble-(draw|pop|lift)\b')))
             rule.selector: rule.atRules,
       };
       expect(moving.keys, contains(contains('.skribble-pop')));

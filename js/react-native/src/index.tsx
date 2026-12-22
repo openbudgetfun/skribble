@@ -138,7 +138,7 @@ function SketchImpl(props: SketchProps) {
  * them, or pass `stroke` and `fill` directly.
  *
  * ```tsx
- * <Sketch width={120} height={60} color="#1f1d1a" shape={{ type: "circle", x: 60, y: 30, diameter: 50 }} />
+ * <Sketch width={120} height={60} color="#2a1a40" shape={{ type: "circle", x: 60, y: 30, diameter: 50 }} />
  * ```
  */
 export const Sketch = memo(SketchImpl, sketchPropsEqual);

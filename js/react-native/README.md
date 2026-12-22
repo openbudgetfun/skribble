@@ -16,9 +16,9 @@ export function Badge() {
     <Sketch
       width={120}
       height={60}
-      color="#1f1d1a"
+      color="#2a1a40"
       shape={{ type: "roundedRectangle", x: 4, y: 4, width: 112, height: 52, radius: 12 }}
-      fill="#ffd43b"
+      fill="#fadb2c"
       fillStyle="hachure"
       label="New"
     />

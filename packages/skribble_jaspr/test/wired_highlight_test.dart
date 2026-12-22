@@ -25,6 +25,18 @@ void main() {
       }
     });
 
+    testServer('defaults to the underline kind', (tester) async {
+      final body = await renderBody(
+        tester,
+        const WiredHighlight(child: Component.text('word')),
+      );
+      final span = single(body, '.skribble-highlight');
+
+      expect(span.classes, contains('skribble-highlight--underline'));
+      expect(body.querySelectorAll('.skribble-ink-outline'), hasLength(1));
+      expect(body.querySelectorAll('.skribble-ink-solid'), isEmpty);
+    });
+
     testServer('draws pen kinds as outlines', (tester) async {
       for (final kind in [
         WiredHighlightKind.underline,
