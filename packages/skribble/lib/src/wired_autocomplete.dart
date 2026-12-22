@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
@@ -141,7 +142,9 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: theme.fillColor,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(
+                            kSkribbleRadiusInput,
+                          ),
                         ),
                       ),
                     ),
@@ -149,7 +152,9 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
                           strokeWidth: theme.surfaceStrokeWidth,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(
+                            kSkribbleRadiusInput,
+                          ),
                           borderColor: theme.surfaceBorderColor(),
                         ),
                         fillerType: RoughFilter.noFiller,

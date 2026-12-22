@@ -1,16 +1,18 @@
+import 'design_tokens.g.dart';
+
 /// Notebook pen weights shared by the Flutter theme and pure Dart exporters.
 ///
 /// The full width belongs to the caller. Surface and control widths keep their
 /// proportions when an app changes pens.
 enum NotebookPen {
   /// Cards, panels and rules.
-  surface(0.5),
+  surface(kSkribblePenSurface),
 
   /// Fields and secondary controls at rest.
-  control(0.75),
+  control(kSkribblePenControl),
 
   /// Primary actions, selection and focus.
-  emphasis(1);
+  emphasis(kSkribblePenEmphasis);
 
   const NotebookPen(this.factor);
 
@@ -18,7 +20,7 @@ enum NotebookPen {
   final double factor;
 
   /// Full pen in logical pixels.
-  static const double base = 2;
+  static const double base = kSkribbleStrokeBase;
 
   /// Logical width for a given full pen.
   double width([double full = base]) => full * factor;
@@ -27,25 +29,25 @@ enum NotebookPen {
 /// The default sRGB colours, also available to tools without dart:ui.
 abstract final class NotebookColors {
   /// Day paper and night ink.
-  static const paper = 0xFFFFFFFF;
+  static const int paper = kSkribbleColorPaper;
 
   /// Night paper.
-  static const night = 0xFF181232;
+  static const int night = kSkribbleColorNight;
 
   /// Day ink.
-  static const ink = 0xFF2A1A40;
+  static const int ink = kSkribbleColorInk;
 
   /// Selected items.
-  static const marker = 0xFFFADB2C;
+  static const int marker = kSkribbleColorwaySunnyMarker;
 
   /// Primary action.
-  static const accent = 0xFFFB6A50;
+  static const int accent = kSkribbleColorwaySunnyAccent;
 
   /// Active controls.
-  static const active = 0xFF60CCFC;
+  static const int active = kSkribbleColorwaySunnyActive;
 
   /// Violet behind the white smile on night paper.
-  static const nightFace = 0xFF7B52D6;
+  static const int nightFace = kSkribbleColorNightFace;
 
   /// Six-digit CSS and SVG notation for opaque colours.
   static String hex(int argb) =>

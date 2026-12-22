@@ -1,4 +1,5 @@
 import 'package:jaspr/jaspr.dart';
+import 'package:skribble_jaspr/src/design_tokens.g.dart';
 import 'package:skribble_jaspr/src/ink.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
@@ -36,7 +37,11 @@ class WiredBox extends StatelessComponent {
   });
 
   /// The nominal canvas a box is drawn on before it stretches.
-  static const InkCanvas boxCanvas = InkCanvas(240, 120, radius: 12);
+  static const InkCanvas boxCanvas = InkCanvas(
+    240,
+    120,
+    radius: kSkribbleRadiusBox,
+  );
 
   /// The content drawn over the ink.
   final Component child;
@@ -108,7 +113,12 @@ class WiredCard extends StatelessComponent {
   });
 
   /// The nominal canvas a card is drawn on before it stretches.
-  static const InkCanvas cardCanvas = InkCanvas(320, 200, gap: 10, radius: 16);
+  static const InkCanvas cardCanvas = InkCanvas(
+    320,
+    200,
+    gap: 10,
+    radius: kSkribbleRadiusCard,
+  );
 
   /// The card's content.
   final Component child;

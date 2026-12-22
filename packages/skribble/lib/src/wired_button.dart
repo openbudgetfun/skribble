@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'design_tokens.g.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
@@ -26,7 +27,9 @@ class WiredButton extends WiredButtonBase {
     super.semanticLabel,
     super.inkInteraction,
     super.seed,
-    this.borderRadius = const BorderRadius.all(Radius.circular(10)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusButton),
+    ),
   });
 
   @override

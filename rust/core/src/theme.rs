@@ -9,17 +9,7 @@ use crate::colorway::alpha_blend;
 use crate::colorway::mix;
 use crate::colorway::night_tint;
 use crate::colorway::readable_on;
-
-/// How much ink a surface or disabled outline mixes into its surface.
-const SURFACE_BORDER_WEIGHT: f64 = 0.46;
-/// How much ink an idle control outline mixes into paper.
-const CONTROL_BORDER_WEIGHT: f64 = 0.70;
-/// How much ink an enabled secondary/outlined button mixes into paper.
-const OUTLINED_BUTTON_BORDER_WEIGHT: f64 = 0.85;
-/// How much wash a light-mode surface tint mixes into paper.
-const LIGHT_TINT_AMOUNT: f64 = 0.30;
-/// How much wash a dark-mode surface tint mixes into night paper.
-const NIGHT_TINT_AMOUNT: f64 = 0.14;
+use crate::tokens;
 
 /// The colours of one appearance, light or dark.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -253,8 +243,16 @@ impl Theme {
 	/// keeping paper ink readable.
 	pub fn tint_at(&self, index: usize) -> Tone {
 		Tone {
-			light: mix(self.light.wash(index), self.light.paper, LIGHT_TINT_AMOUNT),
-			dark: night_tint(self.dark.wash(index), self.dark.paper, NIGHT_TINT_AMOUNT),
+			light: mix(
+				self.light.wash(index),
+				self.light.paper,
+				tokens::TINT_AMOUNT,
+			),
+			dark: night_tint(
+				self.dark.wash(index),
+				self.dark.paper,
+				tokens::NIGHT_TINT_AMOUNT,
+			),
 		}
 	}
 
@@ -265,6 +263,10 @@ impl Theme {
 	/// Custom ink colours (different from Notebook's default ink in that
 	/// appearance) stay at full strength.
 	pub fn surface_border(&self, wash: Option<Tone>) -> Tone {
+		self.surface_border_with(wash, tokens::OUTLINE_SURFACE)
+	}
+
+	fn surface_border_with(&self, wash: Option<Tone>, weight: f64) -> Tone {
 		let resolve = |palette: Palette, appearance: Appearance, wash: Option<Rgba>| {
 			if palette.ink != appearance.ink() {
 				return palette.ink;
@@ -273,7 +275,7 @@ impl Theme {
 				Some(wash) => alpha_blend(wash, palette.paper),
 				None => palette.paper,
 			};
-			mix(palette.on(base), base, SURFACE_BORDER_WEIGHT)
+			mix(palette.on(base), base, weight)
 		};
 		Tone {
 			light: resolve(self.light, Appearance::Light, wash.map(|tone| tone.light)),
@@ -292,7 +294,7 @@ impl Theme {
 			if palette.ink != appearance.ink() {
 				return palette.ink;
 			}
-			mix(palette.ink, palette.paper, CONTROL_BORDER_WEIGHT)
+			mix(palette.ink, palette.paper, tokens::OUTLINE_CONTROL)
 		};
 		Tone {
 			light: resolve(self.light, Appearance::Light),
@@ -310,7 +312,7 @@ impl Theme {
 			if palette.ink != appearance.ink() {
 				return palette.ink;
 			}
-			let mixed = mix(palette.ink, palette.paper, OUTLINED_BUTTON_BORDER_WEIGHT);
+			let mixed = mix(palette.ink, palette.paper, tokens::OUTLINE_OUTLINED_BUTTON);
 			Rgba {
 				alpha: 0xff,
 				..mixed
@@ -325,7 +327,7 @@ impl Theme {
 	/// Disabled outlines recede to surface ink on paper (46%), matching
 	/// Flutter's `WiredThemeData.disabledBorderColor`.
 	pub fn disabled_border(&self) -> Tone {
-		self.surface_border(None)
+		self.surface_border_with(None, tokens::OUTLINE_DISABLED)
 	}
 
 	/// The ink or paper that reads better on `wash` in each appearance: the

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../design_tokens.g.dart';
 import 'wired_curves.dart';
 import 'wired_draw.dart';
 import 'wired_motion.dart';
@@ -30,7 +31,7 @@ class WiredEntrance extends StatefulWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 720),
+    this.duration = const Duration(milliseconds: kSkribbleMotionEntranceMs),
     this.curve = WiredCurves.springy,
     this.offset = const Offset(0, 18),
     this.scale = 0.92,
@@ -48,9 +49,9 @@ class WiredEntrance extends StatefulWidget {
     super.key,
     required int index,
     required this.child,
-    Duration stagger = const Duration(milliseconds: 70),
+    Duration stagger = const Duration(milliseconds: kSkribbleMotionStaggerMs),
     int maxStaggered = 10,
-    this.duration = const Duration(milliseconds: 720),
+    this.duration = const Duration(milliseconds: kSkribbleMotionEntranceMs),
     this.curve = WiredCurves.springy,
     this.offset = const Offset(0, 18),
     this.scale = 0.92,
@@ -244,8 +245,8 @@ class WiredCascade extends StatelessWidget {
     required this.children,
     this.direction = Axis.vertical,
     this.spacing = 0,
-    this.stagger = const Duration(milliseconds: 70),
-    this.duration = const Duration(milliseconds: 720),
+    this.stagger = const Duration(milliseconds: kSkribbleMotionStaggerMs),
+    this.duration = const Duration(milliseconds: kSkribbleMotionEntranceMs),
     this.curve = WiredCurves.springy,
     this.mainAxisAlignment = MainAxisAlignment.start,
     this.mainAxisSize = MainAxisSize.min,

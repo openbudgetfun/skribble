@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show TextInputFormatter;
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
@@ -116,7 +117,9 @@ class WiredInput extends HookWidget {
     this.suffixIcon,
     this.errorText,
     this.obscureText = false,
-    this.borderRadius = const BorderRadius.all(Radius.circular(12)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusInput),
+    ),
     this.semanticLabel,
     this.seed,
   });

@@ -74,15 +74,19 @@ flutter pub get
 # Install dependencies
 flutter pub get
 
-# Run every lint check: dprint formatting, dart analyze, MDT docs sync, and monochange
+# Run every lint check: dprint formatting, dart analyze, MDT docs sync, generated token sync, and monochange
 lint:all
 
-# Fix everything fixable: MDT docs sync, dprint formatting, then dart fix
+# Fix everything fixable: MDT docs sync, generated tokens, dprint formatting, then dart fix
 fix:all
 
 # Sync the shared MDT documentation blocks, or check that they are in sync
 fix:docs
 lint:docs
+
+# Sync the generated design token constants, or check them for drift
+fix:tokens
+lint:tokens
 
 # Run dart analyze across all packages (infos are fatal)
 melos run analyze

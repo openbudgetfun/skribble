@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import 'design_tokens.g.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
@@ -56,7 +57,9 @@ class WiredCheckbox extends HookWidget {
     required this.value,
     this.onChanged,
     this.semanticLabel,
-    this.borderRadius = const BorderRadius.all(Radius.circular(6)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(kSkribbleRadiusCheckbox),
+    ),
     this.tapTargetSize = WiredTapTargetSize.padded,
   });
 
