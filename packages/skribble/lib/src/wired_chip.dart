@@ -5,6 +5,7 @@ import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_chip_delete_button.dart';
 import 'wired_fit_text.dart';
+import 'wired_ink_seed.dart';
 import 'wired_theme.dart';
 
 /// A chip with a hand-drawn rounded rectangle border.
@@ -44,12 +45,9 @@ class WiredChip extends HookWidget {
     this.deleteButtonSemanticLabel,
   });
 
-  /// <!-- {=dartInkSeed|trim|linePrefix:"  /// "} -->
-  /// Varies the hand behind this widget's ink. The same seed always draws
-  /// the same wobble, so neighbouring shapes of the same size need different
-  /// seeds to stop them reading as copies of each other. Null keeps the
-  /// theme's seed.
-  /// <!-- {/dartInkSeed} -->
+  /// Varies the hand behind this chip's ink. The same seed always draws the
+  /// same wobble. When null, the hand follows the letters of a text [label],
+  /// so neighbouring chips differ on their own.
   final int? seed;
 
   @override
@@ -69,44 +67,33 @@ class WiredChip extends HookWidget {
                   child: WiredCanvas(
                     painter: WiredRoundedRectangleBase(
                       strokeWidth: theme.controlStrokeWidth,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(kWiredChipHeight / 2),
+                      fillColor: theme.fillColor,
                       borderColor: theme.controlBorderColor,
                     ),
-                    seed: seed,
-                    fillerType: RoughFilter.noFiller,
+                    seed: seed ?? wiredLabelSeed(label),
+                    fillerType: RoughFilter.solidFiller,
                   ),
                 ),
-                Padding(
-                  padding: kWiredButtonPadding,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (avatar != null) ...[
-                        avatar!,
-                        const SizedBox(width: 8),
-                      ],
-                      Flexible(
-                        child: WiredFitText.wrap(
-                          style: TextStyle(
-                            color: theme.textColor,
-                            fontSize: 14,
-                          ),
-                          // A semantic label replaces the label's own text, not joins it.
-                          child: semanticLabel == null
-                              ? label
-                              : ExcludeSemantics(child: label),
-                        ),
-                      ),
-                      if (onDeleted != null) ...[
-                        const SizedBox(width: 4),
-                        WiredChipDeleteButton(
+                WiredChipContent(
+                  avatar: avatar,
+                  label: WiredFitText.wrap(
+                    style: TextStyle(
+                      color: theme.textColor,
+                      fontSize: 14,
+                    ),
+                    // A semantic label replaces the label's own text, not joins it.
+                    child: semanticLabel == null
+                        ? label
+                        : ExcludeSemantics(child: label),
+                  ),
+                  delete: onDeleted == null
+                      ? null
+                      : WiredChipDeleteButton(
                           onDeleted: onDeleted!,
                           color: theme.textColor,
                           semanticLabel: deleteButtonSemanticLabel,
                         ),
-                      ],
-                    ],
-                  ),
                 ),
               ],
             ),

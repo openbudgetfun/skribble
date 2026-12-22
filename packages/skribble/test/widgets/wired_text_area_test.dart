@@ -140,4 +140,44 @@ void main() {
       expect(textField.style?.color, Colors.red);
     });
   });
+
+  group('WiredTextArea label', () {
+    testWidgets('writes labelText above the field, in bold', (tester) async {
+      await pumpWired(tester, WiredTextArea(labelText: 'Story'));
+      final label = find.text('Story');
+      expect(label, findsOneWidget);
+      expect(tester.widget<Text>(label).style?.fontWeight, FontWeight.bold);
+      expect(
+        tester.getBottomLeft(label).dy,
+        lessThan(tester.getTopLeft(find.byType(EditableText)).dy),
+      );
+    });
+
+    testWidgets('merges labelStyle over the field label style', (
+      tester,
+    ) async {
+      await pumpWired(
+        tester,
+        WiredTextArea(
+          labelText: 'Story',
+          labelStyle: const TextStyle(fontSize: 20),
+        ),
+      );
+      final style = tester.widget<Text>(find.text('Story')).style!;
+      expect(style.fontSize, 20);
+      expect(style.fontWeight, kWiredFieldLabelStyle.fontWeight);
+    });
+
+    testWidgets('names the field unless semanticLabel does', (tester) async {
+      await pumpWired(tester, WiredTextArea(labelText: 'Story'));
+      expect(find.bySemanticsLabel('Story'), findsOneWidget);
+
+      await pumpWired(
+        tester,
+        WiredTextArea(labelText: 'Story', semanticLabel: 'Your story'),
+      );
+      expect(find.bySemanticsLabel('Your story'), findsOneWidget);
+      expect(find.bySemanticsLabel('Story'), findsNothing);
+    });
+  });
 }

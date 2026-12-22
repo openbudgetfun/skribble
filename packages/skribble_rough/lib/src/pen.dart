@@ -25,7 +25,7 @@ final class RoughPen {
     this.repeatWidth = 0.5,
     this.repeatCoverage = 0.45,
     this.closure = 2.5,
-    this.closureDrift = 0.9,
+    this.closureDrift = 0.45,
   });
 
   /// Constant width, round caps, and no closure. Painted as a plain stroke.

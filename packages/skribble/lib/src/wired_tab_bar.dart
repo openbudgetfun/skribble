@@ -85,12 +85,12 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
             height: theme.inkExtent,
             child: WiredCanvas(
               painter: WiredLineBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 x1: 0,
                 y1: 0,
                 x2: double.infinity,
                 y2: 0,
-                borderColor: theme.borderColor,
+                borderColor: theme.surfaceBorderColor(),
               ),
               fillerType: RoughFilter.noFiller,
             ),
@@ -144,7 +144,7 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
                           style: TextStyle(
                             color: selected
                                 ? theme.onMarkerColor
-                                : theme.disabledTextColor,
+                                : theme.secondaryTextColor,
                             fontWeight: selected
                                 ? FontWeight.bold
                                 : FontWeight.normal,

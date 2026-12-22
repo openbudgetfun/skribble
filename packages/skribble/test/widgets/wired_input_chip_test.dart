@@ -80,7 +80,7 @@ void main() {
         ),
       );
       final opacity = tester.widget<Opacity>(find.byType(Opacity));
-      expect(opacity.opacity, 0.5);
+      expect(opacity.opacity, 0.65);
     });
   });
 

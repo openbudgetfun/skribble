@@ -333,6 +333,48 @@ void main() {
       }
     });
 
+    group('coloured-in candles', () {
+      const wash = Color(0xffaaeebb);
+      const pen = Color(0xff102030);
+      final candles = [
+        _candle(0, open: '90', close: '110', low: '70', high: '130'),
+      ];
+      Future<int> washed({Color? outline, double visibleCount = 4}) async {
+        final pixels = await _pixels(
+          _scene(
+            candles: candles,
+            visibleCount: visibleCount,
+            style: WiredChartStyle(riseWash: wash, outline: outline),
+          ),
+        );
+        var count = 0;
+        for (var i = 0; i < pixels.length; i += 4) {
+          if (Color.fromARGB(
+                pixels[i + 3],
+                pixels[i],
+                pixels[i + 1],
+                pixels[i + 2],
+              ) ==
+              wash) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      test(
+        'fill roomy bodies with the wash once there is an outline',
+        () async {
+          expect(await washed(outline: pen), greaterThan(400));
+          expect(await washed(), 0);
+        },
+      );
+
+      test('narrow ones keep their coloured lines', () async {
+        expect(await washed(outline: pen, visibleCount: 400), 0);
+      });
+    });
+
     test('doji is identical in both styles without an invented body', () async {
       final candles = [
         _candle(0, open: '100', close: '100', high: '120', low: '80'),

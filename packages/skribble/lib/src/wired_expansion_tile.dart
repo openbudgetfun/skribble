@@ -30,6 +30,12 @@ class WiredExpansionTile extends HookWidget {
   /// expanded state.
   final bool initiallyExpanded;
 
+  /// Whether to rule a line under the tile's header. Defaults to true.
+  ///
+  /// Turn it off for the last tile of a card or a list, where the frame
+  /// already closes the group.
+  final bool showDivider;
+
   /// <!-- {=dartSemanticLabelOptional|trim|linePrefix:"  /// "} -->
   /// Optional semantic label for accessibility.
   /// <!-- {/dartSemanticLabelOptional} -->
@@ -43,6 +49,7 @@ class WiredExpansionTile extends HookWidget {
     this.leading,
     this.children = const [],
     this.initiallyExpanded = false,
+    this.showDivider = true,
     this.semanticLabel,
   });
 
@@ -76,6 +83,7 @@ class WiredExpansionTile extends HookWidget {
                           style: TextStyle(
                             color: theme.textColor,
                             fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
                           child: title,
                         ),
@@ -83,7 +91,7 @@ class WiredExpansionTile extends HookWidget {
                           const SizedBox(height: 2),
                           DefaultTextStyle.merge(
                             style: TextStyle(
-                              color: theme.disabledTextColor,
+                              color: theme.secondaryTextColor,
                               fontSize: 14,
                             ),
                             child: subtitle!,
@@ -104,20 +112,23 @@ class WiredExpansionTile extends HookWidget {
               ),
             ),
           ),
-          SizedBox(
-            height: theme.inkExtent,
-            child: WiredCanvas(
-              painter: WiredLineBase(
-                strokeWidth: theme.surfaceStrokeWidth,
-                x1: 0,
-                y1: 0,
-                x2: double.infinity,
-                y2: 0,
-                borderColor: theme.surfaceBorderColor(),
+          if (showDivider)
+            // The rule starts and ends with the title, as a list tile's does.
+            Container(
+              height: theme.inkExtent,
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              child: WiredCanvas(
+                painter: WiredLineBase(
+                  strokeWidth: theme.surfaceStrokeWidth,
+                  x1: 0,
+                  y1: 0,
+                  x2: double.infinity,
+                  y2: 0,
+                  borderColor: theme.surfaceBorderColor(),
+                ),
+                fillerType: RoughFilter.noFiller,
               ),
-              fillerType: RoughFilter.noFiller,
             ),
-          ),
           if (isExpanded.value)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

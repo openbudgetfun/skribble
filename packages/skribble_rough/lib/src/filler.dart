@@ -621,17 +621,7 @@ class SolidFiller extends Filler {
 
   @override
   OpSet fill(List<PointD> points) {
-    List<PointD> result = [];
-    if (points.length > 2) {
-      result = points
-          .map(
-            (point) => PointD(
-              point.x + config.drawConfig.offsetSymmetric(config.fillWeight),
-              point.y + config.drawConfig.offsetSymmetric(config.fillWeight),
-            ),
-          )
-          .toList();
-    }
+    final result = points.length > 2 ? _loosen(points) : const <PointD>[];
     return OpSet(
       type: OpSetType.fillPath,
       // Smoothing a polygon as a spline rounds its corners and overshoots long
@@ -644,6 +634,59 @@ class SolidFiller extends Filler {
               Op.lineTo(result.first),
             ],
     );
+  }
+
+  /// How far the pen travels around a shape before the hand drifts again.
+  static const double _drift = 24;
+
+  /// Nudges [points] off the outline the way one loose coat of ink would lie.
+  ///
+  /// The hand drifts somewhere new every [_drift] pixels and glides there in
+  /// between, so the closely spaced points of a curve move together and it
+  /// stays round. Corners further apart than that each get their own nudge.
+  List<PointD> _loosen(List<PointD> points) {
+    PointD nudge() => PointD(
+      config.drawConfig.offsetSymmetric(config.fillWeight),
+      config.drawConfig.offsetSymmetric(config.fillWeight),
+    );
+    double between(PointD a, PointD b) {
+      final dx = b.x - a.x;
+      final dy = b.y - a.y;
+      return sqrt(dx * dx + dy * dy);
+    }
+
+    final along = [0.0];
+    for (var i = 1; i < points.length; i++) {
+      along.add(along.last + between(points[i - 1], points[i]));
+    }
+    final stops = [(at: 0.0, by: nudge())];
+    for (final at in along.skip(1)) {
+      if (at - stops.last.at >= _drift) stops.add((at: at, by: nudge()));
+    }
+    // Back to where it began, so the coat closes without a step.
+    stops.add((
+      at: along.last + between(points.last, points.first),
+      by: stops.first.by,
+    ));
+
+    final loose = <PointD>[];
+    var stop = 0;
+    for (final (i, point) in points.indexed) {
+      while (stop < stops.length - 2 && along[i] >= stops[stop + 1].at) {
+        stop++;
+      }
+      final from = stops[stop];
+      final to = stops[stop + 1];
+      final span = to.at - from.at;
+      final t = span > 0 ? (along[i] - from.at) / span : 0.0;
+      loose.add(
+        PointD(
+          point.x + from.by.x + (to.by.x - from.by.x) * t,
+          point.y + from.by.y + (to.by.y - from.by.y) * t,
+        ),
+      );
+    }
+    return loose;
   }
 }
 

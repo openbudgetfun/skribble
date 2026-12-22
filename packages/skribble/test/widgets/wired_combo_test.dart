@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   for (final direction in TextDirection.values) {
@@ -28,13 +27,7 @@ void main() {
           : field.right - label.right;
       expect(inset, greaterThanOrEqualTo(16));
       expect(label.center.dy, closeTo(field.center.dy, 1));
-      final arrow = tester.getRect(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is WiredCanvas &&
-              widget.painter is WiredInvertedTriangleBase,
-        ),
-      );
+      final arrow = tester.getRect(findWiredGlyph(SkribbleGlyphs.chevronDown));
       expect(arrow.center.dy, closeTo(field.center.dy, 1));
       expect(
         direction == TextDirection.ltr
@@ -55,8 +48,33 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(tester.getSize(find.byType(WiredCombo<String>)).height, 60);
+    expect(tester.getSize(find.byType(WiredCombo<String>)).height, 48);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an empty selection shows the hint until one is picked', (
+    tester,
+  ) async {
+    final theme = WiredThemeData();
+    await pumpWired(
+      tester,
+      WiredCombo<String>.options(
+        options: const {'a': Text('Alpha'), 'b': Text('Beta')},
+        hint: 'Choose one…',
+      ),
+      theme: theme,
+    );
+    expect(
+      tester.widget<Text>(find.text('Choose one…')).style?.color,
+      theme.disabledTextColor,
+    );
+
+    await tester.tap(findWired<WiredCombo<String>>());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Beta').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Choose one…').hitTestable(), findsNothing);
+    expect(find.text('Beta').hitTestable(), findsOneWidget);
   });
 
   testWidgets('long labels and large text fit without covering the indicator', (
@@ -78,13 +96,7 @@ void main() {
     );
     final field = tester.getRect(find.byType(WiredCombo<String>));
     final text = tester.getRect(find.text(label));
-    final arrow = tester.getRect(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is WiredCanvas &&
-            widget.painter is WiredInvertedTriangleBase,
-      ),
-    );
+    final arrow = tester.getRect(findWiredGlyph(SkribbleGlyphs.chevronDown));
     expect(field.height, 96);
     expect(text.right, lessThan(arrow.left));
     expect(text.top, greaterThan(field.top));

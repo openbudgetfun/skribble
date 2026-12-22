@@ -7,8 +7,8 @@ import 'rough/skribble_rough.dart';
 import 'wired_button_base.dart';
 import 'wired_theme.dart';
 
-/// An elevated button: a paper face over a pencilled offset shadow. A disabled
-/// one lies flat, with no shadow and a faded outline.
+/// An elevated button: a paper face that stands off the page on a block of
+/// ink. A disabled one lies flat, with no shadow and a faded outline.
 class WiredElevatedButton extends WiredButtonBase {
   /// <!-- {=dartRoughBorderRadius|trim|linePrefix:"  /// "} -->
   /// Corner radii drawn with the theme's roughness. Use [BorderRadius.zero]
@@ -39,36 +39,36 @@ class WiredElevatedButton extends WiredButtonBase {
       backgroundBuilder: onPressed == null
           ? null
           : (context) => Positioned(
-              left: 2,
-              top: 2,
-              right: -2,
-              bottom: -2,
+              left: 3,
+              top: 3,
+              right: -3,
+              bottom: -3,
               child: Container(
                 decoration: RoughBoxDecoration(
-                  seed: seed ?? 1,
                   progress: WiredDrawTransition.progressOf(context),
                   pressure: WiredInkResponse.pressureOf(context),
-                  drawConfig: theme.drawConfig,
+                  drawConfig: inkConfig(theme),
                   shape: borderRadius == BorderRadius.zero
                       ? RoughBoxShape.rectangle
                       : RoughBoxShape.roundedRectangle,
                   borderRadius: borderRadius,
                   borderStyle: RoughDrawingStyle(
-                    width: 0.5,
-                    color: theme.borderColor.withValues(alpha: 0.7),
+                    width: theme.controlStrokeWidth,
+                    color: theme.controlBorderColor,
                   ),
                   fillStyle: RoughDrawingStyle(
-                    color: theme.borderColor.withValues(alpha: 0.7),
+                    color: theme.controlBorderColor,
                   ),
-                  filler: HachureFiller(FillerConfig.build(hachureGap: 3)),
+                  filler: SolidFiller(
+                    FillerConfig.build(drawConfig: theme.drawConfig),
+                  ),
                 ),
               ),
             ),
       decorationBuilder: (context) => RoughBoxDecoration(
-        seed: seed ?? 1,
         progress: WiredDrawTransition.progressOf(context),
         pressure: WiredInkResponse.pressureOf(context),
-        drawConfig: theme.drawConfig,
+        drawConfig: inkConfig(theme),
         shape: borderRadius == BorderRadius.zero
             ? RoughBoxShape.rectangle
             : RoughBoxShape.roundedRectangle,
@@ -80,7 +80,10 @@ class WiredElevatedButton extends WiredButtonBase {
               : theme.controlBorderColor,
         ),
         fillStyle: RoughDrawingStyle(color: theme.fillColor),
-        filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
+        // A disabled button lies flat: no shadow, and the page shows through.
+        filler: onPressed == null
+            ? null
+            : SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       ),
       textStyle: TextButton.styleFrom(
         foregroundColor: theme.textColor,

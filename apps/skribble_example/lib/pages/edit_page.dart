@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-
 import 'package:skribble_example/models/note.dart';
+import 'package:skribble_example/widgets/meadow_page.dart';
 import 'package:skribble_example/widgets/note_card.dart';
+import 'package:skribble_example/widgets/tinted_card.dart';
 
 /// The names of the theme's washes a note can be coloured in with, in the
-/// order of `WiredThemeData.accentAt`. The first is the default.
+/// order of `WiredThemeData.accentAt`. A new note starts in mint.
 const _washNames = [
   'Bubblegum',
   'Sky',
@@ -38,8 +39,9 @@ class EditPage extends HookWidget {
     final contentController = useTextEditingController(
       text: existingNote?.content ?? '',
     );
-    final selectedWash = useState(existingNote?.wash ?? 0);
+    final selectedWash = useState(existingNote?.wash ?? 3);
     final theme = WiredTheme.of(context);
+    final wash = theme.accentAt(selectedWash.value);
     // The preview card redraws as the title and text change.
     useListenable(Listenable.merge([titleController, contentController]));
 
@@ -58,8 +60,16 @@ class EditPage extends HookWidget {
       Navigator.pop(context, note);
     }
 
+    final label = TextStyle(
+      color: theme.textColor,
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+    );
+
     return WiredScaffold(
       appBar: WiredAppBar(
+        // The back button's ink stands over the page's left edge.
+        contentWidth: 728,
         leading: WiredIconButton(
           icon: Icons.arrow_back,
           onPressed: () => Navigator.pop(context),
@@ -67,109 +77,111 @@ class EditPage extends HookWidget {
         ),
         title: Text(isNew ? 'New note' : 'Edit note'),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: MeadowPage(
+        maxWidth: 720,
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+        seed: 7,
+        children: [
+          // The sheet you write on takes the note's colour as you pick it.
+          TintedCard(
+            wash: selectedWash.value,
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
+            child: Stack(
               children: [
-                WiredInput(
-                  controller: titleController,
-                  hintText: 'Note title...',
-                ),
-                const SizedBox(height: 16),
-                WiredTextArea(
-                  controller: contentController,
-                  hintText: 'Write your thoughts...',
-                  maxLines: 12,
-                  minLines: 6,
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  'Colour',
-                  style: TextStyle(
-                    color: theme.textColor,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final (index, name) in _washNames.indexed)
-                      // A colour is picked with its own wash, so the
-                      // selected chip shows the colour it names.
-                      WiredTheme(
-                        data: theme.copyWith(
-                          markerColor: theme.accentAt(index),
-                        ),
-                        child: WiredChoiceChip(
-                          // Neighbouring chips of the same size get their
-                          // own seeds, so their wobbles don't read as copies.
-                          seed: index + 1,
-                          selected: selectedWash.value == index,
-                          onSelected: (_) => selectedWash.value = index,
-                          label: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // On its own wash the swatch would vanish, so
-                              // the picked colour shows a tick instead.
-                              if (selectedWash.value == index)
-                                WiredIcon(
-                                  icon: Icons.check,
-                                  size: 16,
-                                  color: theme.onColor(theme.accentAt(index)),
-                                )
-                              else
+                    WiredInput(
+                      controller: titleController,
+                      labelText: 'Title',
+                      labelStyle: label,
+                      hintText: 'Name your note',
+                    ),
+                    const SizedBox(height: 16),
+                    WiredTextArea(
+                      controller: contentController,
+                      labelText: 'Note',
+                      labelStyle: label,
+                      hintText: 'What is on your mind?',
+                      maxLines: 12,
+                      minLines: 4,
+                    ),
+                    const SizedBox(height: 20),
+                    Padding(
+                      // In line with the chips' ink.
+                      padding: const EdgeInsetsDirectional.only(start: 3),
+                      child: Text('Colour', style: label),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final (index, name) in _washNames.indexed)
+                          WiredChoiceChip(
+                            // Neighbouring chips of the same size get their
+                            // own seeds, so their wobbles don't read as copies.
+                            seed: index + 1,
+                            selected: selectedWash.value == index,
+                            onSelected: (_) => selectedWash.value = index,
+                            label: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 6,
+                              children: [
                                 Container(
-                                  width: 14,
-                                  height: 14,
+                                  width: 18,
+                                  height: 18,
                                   decoration: BoxDecoration(
                                     color: theme.accentAt(index),
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: theme.borderColor,
+                                      color: selectedWash.value == index
+                                          ? theme.onMarkerColor
+                                          : theme.borderColor,
                                     ),
                                   ),
                                 ),
-                              const SizedBox(width: 6),
-                              Text(name),
-                            ],
+                                Text(name),
+                              ],
+                            ),
                           ),
-                        ),
-                      ),
+                      ],
+                    ),
                   ],
                 ),
-                const SizedBox(height: 20),
-                Text(
-                  'Preview',
-                  style: TextStyle(
-                    color: theme.textColor,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                PositionedDirectional(
+                  top: 0,
+                  end: 2,
+                  child: WiredDoodle(
+                    kind: WiredDoodleKind.flower,
+                    size: 32,
+                    seed: selectedWash.value + 1,
+                    strokeWidth: theme.controlStrokeWidth,
+                    fillColor: wash,
                   ),
-                ),
-                const SizedBox(height: 8),
-                NoteCard(
-                  note: (existingNote ?? Note.create()).copyWith(
-                    title: titleController.text,
-                    content: contentController.text,
-                    wash: selectedWash.value,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                WiredFilledButton(
-                  onPressed: save,
-                  child: Text(isNew ? 'Create note' : 'Save changes'),
                 ),
               ],
             ),
           ),
-        ),
+          const SizedBox(height: 20),
+          Padding(
+            // In line with the card's ink.
+            padding: const EdgeInsetsDirectional.only(start: 3),
+            child: Text('Preview', style: label),
+          ),
+          const SizedBox(height: 8),
+          NoteCard(
+            note: (existingNote ?? Note.create()).copyWith(
+              title: titleController.text,
+              content: contentController.text,
+              wash: selectedWash.value,
+            ),
+          ),
+          const SizedBox(height: 32),
+          WiredFilledButton(
+            onPressed: save,
+            child: Text(isNew ? 'Create note' : 'Save changes'),
+          ),
+        ],
       ),
     );
   }

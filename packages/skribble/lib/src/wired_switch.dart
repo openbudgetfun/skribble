@@ -101,9 +101,9 @@ class WiredSwitch extends HookWidget {
                           ? theme.borderColor
                           : theme.controlBorderColor,
                     ),
-                    // The off track stays bare paper unless a colour is
-                    // given. A disabled switch keeps no wash at all.
-                    fillerType: enabled && (value || inactiveColor != null)
+                    // The off track is bare paper unless a colour is given.
+                    // A disabled switch keeps no wash at all.
+                    fillerType: enabled
                         ? RoughFilter.solidFiller
                         : RoughFilter.noFiller,
                   ),

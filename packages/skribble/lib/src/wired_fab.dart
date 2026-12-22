@@ -14,6 +14,9 @@ import 'wired_icon.dart';
 import 'wired_theme.dart';
 import 'wired_tooltip.dart';
 
+/// The pen weight of a floating action button's icon.
+const double _glyphWeight = 600;
+
 /// A floating action button: a hand-drawn circle washed with the theme's
 /// `accentColor`, with its icon in the theme's `onAccentColor`.
 ///
@@ -138,7 +141,7 @@ class WiredFloatingActionButton extends HookWidget {
     super.key,
     required IconData this.icon,
     this.onPressed,
-    this.iconSize = 36,
+    this.iconSize = 48,
     this.iconColor,
     this.foregroundColor,
     this.backgroundColor,
@@ -182,9 +185,8 @@ class WiredFloatingActionButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final enabled = onPressed != null;
-    final outline = enabled
-        ? theme.controlBorderColor
-        : theme.disabledBorderColor;
+    // The screen's main action gets the full pen, like a filled button.
+    final outline = enabled ? theme.borderColor : theme.disabledBorderColor;
     final wash = backgroundColor ?? theme.accentColor;
     final foreground = foregroundColor ?? theme.onColor(wash);
     final glyphColor = iconColor ?? foreground;
@@ -203,7 +205,9 @@ class WiredFloatingActionButton extends HookWidget {
                 WiredCanvas(
                   painter: WiredCircleBase(
                     strokeWidth: theme.strokeWidth,
-                    diameterRatio: 0.9,
+                    // Out to the size it promises, past the room a circle
+                    // usually leaves for its wobble.
+                    diameterRatio: 1.04,
                     fillColor: wash,
                     borderColor: outline,
                   ),
@@ -212,7 +216,9 @@ class WiredFloatingActionButton extends HookWidget {
                 WiredIcon(
                   icon: icon!,
                   color: glyphColor,
-                  size: iconSize ?? size * 0.43,
+                  size: iconSize ?? size * 0.5,
+                  // The loudest control on the screen takes a bolder line.
+                  weight: _glyphWeight,
                 ),
               ],
             ),
@@ -299,7 +305,12 @@ class _ExtendedFace extends HookWidget {
     final collapsed = !isExtended && icon != null;
     final glyph = icon == null
         ? null
-        : WiredIcon(icon: icon!, color: iconColor, size: iconSize);
+        : WiredIcon(
+            icon: icon!,
+            color: iconColor,
+            size: iconSize,
+            weight: _glyphWeight,
+          );
     final effectivePadding = collapsed
         ? EdgeInsets.zero
         : padding ??

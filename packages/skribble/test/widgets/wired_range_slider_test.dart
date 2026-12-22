@@ -13,7 +13,6 @@ void main() {
       );
 
       expectRenders(tester, findWired<WiredRangeSlider>());
-      expectPaints(findWired<WiredRangeSlider>());
     });
 
     testWidgets('exposes a slider role with the current range', (tester) async {
@@ -131,7 +130,6 @@ void main() {
         semanticsOf(tester, findWired<WiredRangeSlider>()).value,
         '0.4 to 0.6',
       );
-      expectPaints(findWired<WiredRangeSlider>());
     });
 
     testWidgets('honours custom min, max, and divisions', (tester) async {
@@ -152,7 +150,6 @@ void main() {
         '20.0 to 80.0',
       );
       expectRenders(tester, findWired<WiredRangeSlider>());
-      expectPaints(findWired<WiredRangeSlider>());
     });
 
     testWidgets('lays out and paints in RTL', (tester) async {
@@ -166,7 +163,6 @@ void main() {
       );
 
       expectRenders(tester, findWired<WiredRangeSlider>());
-      expectPaints(findWired<WiredRangeSlider>());
       expectSemantics(tester, findWired<WiredRangeSlider>(), isSlider: true);
     });
 
@@ -200,6 +196,57 @@ void main() {
       expectSemantics(tester, findWired<WiredRangeSlider>(), isSlider: true);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  testWidgets('rules one line and colours the part between the thumbs', (
+    tester,
+  ) async {
+    final theme = WiredThemeData();
+    for (final direction in TextDirection.values) {
+      final pixels = await paintWired(
+        tester,
+        WiredRangeSlider.between(
+          start: .25,
+          end: .5,
+          onChanged: (start, end) => true,
+        ),
+        theme: theme,
+        textDirection: direction,
+        surfaceSize: const Size(320, 80),
+      );
+      final box = tester.getRect(findWired<WiredRangeSlider>());
+      final fill = pixels.boundsOf(theme.activeColor)!;
+      // A quarter to a half of the way along, from the side text starts.
+      final start = direction == TextDirection.ltr
+          ? (fill.left - box.left) / box.width
+          : (box.right - fill.right) / box.width;
+      expect(start, closeTo(.3, .08), reason: direction.name);
+      expect(fill.width / box.width, closeTo(.16, .08));
+      // The line runs on past both thumbs.
+      final ink = pixels.boundsOf(theme.borderColor, within: box)!;
+      expect(ink.left, lessThan(fill.left - 20));
+      expect(ink.right, greaterThan(fill.right + 20));
+    }
+  });
+
+  testWidgets('thumbs are paper discs ringed in ink', (tester) async {
+    final theme = WiredThemeData();
+    final pixels = await paintWired(
+      tester,
+      WiredRangeSlider.between(
+        start: .25,
+        end: .75,
+        onChanged: (start, end) => true,
+      ),
+      theme: theme,
+      surfaceSize: const Size(320, 80),
+    );
+    final box = tester.getRect(findWired<WiredRangeSlider>());
+    final fill = pixels.boundsOf(theme.activeColor)!;
+    // Just off either end of the fill is the middle of a thumb.
+    for (final x in [fill.left - 5, fill.right + 5]) {
+      expect(pixels.at(Offset(x, box.center.dy)), theme.fillColor);
+    }
   });
 
   testWidgets('can be disabled by omitting onChanged', (tester) async {

@@ -46,7 +46,7 @@ void main() {
       'material': skribbleMaterialIconCount,
     };
     const samples = <String, int>{
-      'glyphs': 51,
+      'glyphs': 60,
       'simple': 144,
       'lucide': 144,
       'bxs': 144,

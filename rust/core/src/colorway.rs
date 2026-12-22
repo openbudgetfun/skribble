@@ -205,8 +205,8 @@ pub fn mix(color: Rgba, base: Rgba, amount: f64) -> Rgba {
 /// A tint of `wash` for a large surface on dark paper (`night`), matching
 /// Flutter's `WiredPalette.nightTint`: `amount` of `wash` mixed into `night`
 /// in `OKLab` with chroma lifted 1.8×, remapping warm washes (OKLCH hue 20° to
-/// 140°) into deep berry tones so yellows and oranges stay vibrant instead of
-/// turning olive or grey-mauve.
+/// 140°) to the evening sky, a dusky indigo for yellows and a coral plum for
+/// oranges, instead of turning olive or grey-mauve.
 pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
 	let t = if amount.is_nan() {
 		0.0
@@ -226,7 +226,8 @@ pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
 		&& wash_chroma > tokens::NIGHT_TINT_WARM_CHROMA_MIN
 	{
 		let hue = (tokens::NIGHT_TINT_WARM_HUE_TO
-			- (wash_hue - tokens::NIGHT_TINT_WARM_HUE_FROM) * tokens::NIGHT_TINT_WARM_HUE_SCALE)
+			- (wash_hue - tokens::NIGHT_TINT_WARM_HUE_FROM).max(0.0)
+				* tokens::NIGHT_TINT_WARM_HUE_SCALE)
 			.to_radians();
 		let strength = (wash_chroma / tokens::NIGHT_TINT_WARM_CHROMA_DIVISOR).min(1.0)
 			* (t / tokens::NIGHT_TINT_AMOUNT).min(1.0);
@@ -661,12 +662,12 @@ mod tests {
 			Rgba::hex(0xd7_d7_de)
 		);
 		assert_eq!(
-			night_tint(swatch::SUNSHINE, swatch::NIGHT, 0.14),
-			Rgba::hex(0x4f_1d_4c)
+			night_tint(swatch::SUNSHINE, swatch::NIGHT, 0.24),
+			Rgba::hex(0x50_46_a7)
 		);
 		assert_eq!(
-			night_tint(swatch::SKY, swatch::NIGHT, 0.14),
-			Rgba::hex(0x1f_21_63)
+			night_tint(swatch::SKY, swatch::NIGHT, 0.24),
+			Rgba::hex(0x1f_34_78)
 		);
 		assert_eq!(night_tint(swatch::SKY, swatch::NIGHT, 0.0), swatch::NIGHT);
 	}

@@ -328,14 +328,14 @@ void main() {
 
     // -- Dimensions --
 
-    testWidgets('renders with correct height (42.0)', (tester) async {
+    testWidgets('is at least kWiredButtonHeight tall', (tester) async {
       await pumpApp(
         tester,
         WiredButton(onPressed: () {}, child: const Text('Height test')),
       );
 
       final buttonSize = tester.getSize(find.byType(WiredButton));
-      expect(buttonSize.height, 42.0);
+      expect(buttonSize.height, kWiredButtonHeight);
     });
 
     // -- Interaction --
@@ -449,7 +449,7 @@ testWidgets('the settings screen keeps the ink padding', (tester) async {
 });
 ```
 
-- `crampedText` finds text closer than `kWiredInkPadding` to the hand-drawn rectangle, rounded rectangle, or circle around it, or spilling past it. Gaps are measured in the content's own size, so a scaled-down preview is judged by its proportions, and text or ink hidden by scrolling and clips is ignored. Badges and other pills under 24 pixels keep their own tight fit. When two borders of the same size overlap, such as an elevated button's face and its offset shadow, the label is measured against the one painted on top.
+- `crampedText` finds text closer than `kWiredInkPadding` to the hand-drawn rectangle, rounded rectangle, or circle around it, or spilling past it. Gaps are measured in the content's own size, so a scaled-down preview is judged by its proportions, and text or ink hidden by scrolling and clips is ignored. Badges and other pills up to 24 pixels tall keep their own tight fit, and that limit grows with the reader's text size. Pages an `IndexedStack` or `Offstage` keeps hidden are skipped. When two borders of the same size overlap, such as an elevated button's face and its offset shadow, the label is measured against the one painted on top.
 - `crampedText(root, lines: true)` also reports a hand-drawn line (a divider, an underline, or a tab indicator drawn with `WiredLineBase`) whose ink crosses or touches a text's glyph box. `crampedText(root, icons: true)` also reports a hand-drawn icon whose ink comes within `iconGap` pixels (4 by default) of the shape around it, such as an icon button's circle; a circle is measured along its curve. Both are off by default. Each result's `ink` says which check found it: `CrampedInk.border`, `CrampedInk.line`, or `CrampedInk.icon`.
 - `squeezedText` finds paragraphs wrapped into four or more lines in under 140 pixels, the sign of a layout that should reflow on a phone.
 

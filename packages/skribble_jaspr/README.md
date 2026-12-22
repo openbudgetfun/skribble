@@ -106,12 +106,12 @@ Place `const WiredGuide.butterfly()` beside the visible next task and `const Wir
 | `--skribble-wash-1` … `6`      | bubblegum, sky, sunshine, mint, grape, tangerine | Colour-coding, with `skribble-wash-N`        |
 | `--skribble-on-wash`           | `#2a1a40` / `#181232`                            | Text on a solid wash                         |
 | `--skribble-tint-amount`       | `30%`                                            | How much wash `skribble-tint-N` mixes by day |
-| `--skribble-night-tint-amount` | `14%`                                            | How much wash it mixes into night paper      |
+| `--skribble-night-tint-amount` | `24%`                                            | How much wash it mixes into night paper      |
 | `--skribble-night-tint-lift`   | `1.8`                                            | How much a night tint lifts its chroma       |
 | `--skribble-stroke-width`      | `2px`                                            | Outline width; underlines draw at twice this |
 | `--skribble-font`              | `"SkribbleNoto"`, then system faces              | Button labels and `.skribble-page`           |
 
-The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes mix 30% of a wash into the paper by day with `color-mix(in oklab, …)`. On night paper they match Flutter's `WiredPalette.nightTint`: 14% of the wash into night paper, chroma lifted 1.8 times, and warm washes remapped to deep berries. Browsers without `light-dark()` follow `prefers-color-scheme`, and browsers without relative colour syntax use the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values.
+The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes mix 30% of a wash into the paper by day with `color-mix(in oklab, …)`. On night paper they match Flutter's `WiredPalette.nightTint`: 24% of the wash into night paper, chroma lifted 1.8 times, and warm washes turned to the evening sky: a dusky indigo for sunshine and a coral plum for tangerine. Browsers without `light-dark()` follow `prefers-color-scheme`, and browsers without relative colour syntax use the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values.
 
 Defaults use `:where(:root)`, so any rule of yours wins. The `fill` and `color` arguments set `--skribble-fill` and `--skribble-highlight` on the element.
 

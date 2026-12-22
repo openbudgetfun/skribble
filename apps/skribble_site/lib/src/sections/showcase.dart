@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
@@ -5,6 +7,7 @@ import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
+import 'package:skribble_site/src/section_art.dart';
 import 'package:skribble_site/src/sections/hero.dart';
 
 /// A slow, endless strip of widget names.
@@ -106,23 +109,39 @@ class FillGallery extends StatelessComponent {
     final (_, style, tone, shape) = _fills[index];
     final seed = _seeds[seedIndex];
 
+    final (:fill, :outline, :under, :over) = shape.draw(
+      Pen.playful.generator(
+        seed + index,
+        fill: style,
+        gap: style == RoughFillStyle.dots ? 13 : 8,
+      ),
+      Pen.playful.generator(seed + index + 40),
+    );
+
     return doodle(
       width: 220,
-      height: 150,
+      height: 170,
       classes: 'seed seed--$seedIndex',
       marks: [
+        for (final detail in under) Mark(detail, width: 2.2),
+        // The fill of a smooth shape is hatched inside a polygon whose own
+        // edge stays out of sight under the outline.
         Mark(
-          shape.draw(
-            Pen.playful.generator(
-              seed + index,
-              fill: style,
-              gap: style == RoughFillStyle.dots ? 15 : 8,
-            ),
-          ),
-          fill: tone,
-          width: 2.2,
+          fill,
+          // On its own purple the balloon would be lost in the section's.
+          fill: shape == _Shape.balloon ? Tone.pink : tone,
+          width: 0.01,
           fillWidth: style == RoughFillStyle.dots ? 2.4 : 1.6,
         ),
+        for (final detail in [outline, ...over]) Mark(detail, width: 2.2),
+        if (shape == _Shape.flower)
+          Mark(
+            Pen.gentle
+                .generator(seed + index + 80, fill: RoughFillStyle.solid)
+                .circle(110, 88, 38),
+            fill: Tone.sun,
+            width: 2.2,
+          ),
       ],
     );
   }
@@ -130,12 +149,12 @@ class FillGallery extends StatelessComponent {
   static const _seeds = [7, 23, 58];
 
   static final _fills = <(String, RoughFillStyle, Tone, _Shape)>[
-    ('hachure', RoughFillStyle.hachure, Tone.coral, _Shape.box),
-    ('crossHatch', RoughFillStyle.crossHatch, Tone.lilac, _Shape.oval),
-    ('zigzag', RoughFillStyle.zigzag, Tone.mint, _Shape.star),
-    ('dashed', RoughFillStyle.dashed, Tone.sky, _Shape.heart),
-    ('dots', RoughFillStyle.dots, Tone.pink, _Shape.blob),
-    ('solid', RoughFillStyle.solid, Tone.sun, _Shape.cloud),
+    ('hachure', RoughFillStyle.hachure, Tone.coral, _Shape.heart),
+    ('crossHatch', RoughFillStyle.crossHatch, Tone.sky, _Shape.balloon),
+    ('zigzag', RoughFillStyle.zigzag, Tone.mint, _Shape.leaf),
+    ('dashed', RoughFillStyle.dashed, Tone.lilac, _Shape.cloud),
+    ('dots', RoughFillStyle.dots, Tone.pink, _Shape.flower),
+    ('solid', RoughFillStyle.solid, Tone.sun, _Shape.sun),
   ];
 
   @override
@@ -144,6 +163,7 @@ class FillGallery extends StatelessComponent {
       id: 'ink',
       classes: 'section--band section--band-lilac',
       eyebrow: 'The rough engine',
+      art: SectionArt.rainbow,
       title: [
         t('Every line is '),
         const WiredHighlight(
@@ -157,13 +177,13 @@ class FillGallery extends StatelessComponent {
         el(
           'div',
           [
-            for (final (index, (name, _, _, _)) in _fills.indexed)
+            for (final (index, (name, _, tone, _)) in _fills.indexed)
               el(
                 'figure',
                 [
                   el('div', [
                     _art(index, 0),
-                  ], 'fill-art'),
+                  ], 'fill-art fill-art--${tone.name}'),
                   el('figcaption', [
                     // A narrow screen shows only the value, `.hachure`.
                     el('code', [
@@ -200,47 +220,145 @@ class FillGallery extends StatelessComponent {
   }
 }
 
-enum _Shape {
-  box,
-  oval,
-  star,
-  heart,
-  blob,
-  cloud;
+/// A shape's fill and outline, with extra strokes drawn under and over them.
+typedef _Sketch = ({
+  Drawable fill,
+  Drawable outline,
+  List<Drawable> under,
+  List<Drawable> over,
+});
 
-  Drawable draw(Generator g) => switch (this) {
-    _Shape.box => g.rectangle(30, 22, 160, 106),
-    _Shape.oval => g.ellipse(110, 75, 170, 116),
-    _Shape.star => roughStar(g, 110, 78, 68),
-    _Shape.heart => g.polygon([
-      for (final (x, y) in const [
-        (110, 140),
-        (40, 82),
-        (34, 46),
-        (58, 18),
-        (90, 18),
-        (110, 42),
-        (130, 18),
-        (162, 18),
-        (186, 46),
-        (180, 82),
-      ])
-        PointD(x.toDouble(), y.toDouble()),
-    ]),
-    _Shape.blob => g.polygon([
-      for (final (x, y) in const [
-        (40, 40),
-        (100, 16),
-        (170, 30),
-        (196, 80),
-        (160, 130),
-        (90, 134),
-        (30, 104),
-      ])
-        PointD(x.toDouble(), y.toDouble()),
-    ]),
-    _Shape.cloud => g.roundedRectangle(24, 34, 172, 86, 40, 40, 40, 40),
+/// What each card of the fill gallery draws: something you might see on a
+/// spring walk.
+enum _Shape {
+  heart,
+  balloon,
+  leaf,
+  cloud,
+  flower,
+  sun;
+
+  /// The fill from [g], and everything else from the plain [pen].
+  _Sketch draw(Generator g, Generator pen) {
+    final outline = _smooth(_outline);
+    final (:under, :over) = _details(pen);
+    return (
+      fill: g.polygon(outline),
+      outline: pen.curvePath(outline),
+      under: under,
+      over: over,
+    );
+  }
+
+  List<(num, num)> get _outline => switch (this) {
+    heart => const [
+      (110, 156), (72, 124), (40, 92), (34, 56), (56, 28), (88, 28), //
+      (110, 54), (134, 26), (166, 30), (186, 58), (178, 94), (146, 126),
+    ],
+    balloon => const [
+      (110, 10), (146, 20), (166, 50), (158, 88), (132, 116), //
+      (110, 124), (88, 116), (62, 88), (54, 50), (74, 20),
+    ],
+    leaf => const [
+      (40, 142), (36, 104), (52, 66), (88, 36), (134, 22), (186, 20), //
+      (182, 68), (164, 110), (128, 138), (84, 148),
+    ],
+    cloud => const [
+      (28, 128), (14, 104), (34, 80), (54, 76), (66, 44), (98, 30), //
+      (126, 46), (152, 38), (178, 60), (180, 82), (204, 98), (196, 126),
+      (150, 136), (80, 136),
+    ],
+    // Five round petals.
+    flower => [
+      for (var petal = 0; petal < 5; petal++)
+        for (final (turn, reach) in const [
+          (-.5, 34), (-.36, 62), (-.17, 76), (.17, 76), (.36, 62), //
+        ])
+          (
+            110 + math.cos((petal + turn) * math.pi * .4 - math.pi / 2) * reach,
+            88 + math.sin((petal + turn) * math.pi * .4 - math.pi / 2) * reach,
+          ),
+    ],
+    sun => [
+      for (var i = 0; i < 12; i++)
+        (
+          110 + math.cos(i * math.pi / 6) * 44,
+          85 + math.sin(i * math.pi / 6) * 44,
+        ),
+    ],
   };
+
+  ({List<Drawable> under, List<Drawable> over}) _details(Generator pen) =>
+      switch (this) {
+        heart => const (under: [], over: []),
+        balloon => (
+          under: [
+            pen.curvePath(_points(const [(110, 130), (104, 146), (116, 164)])),
+          ],
+          over: [
+            pen.polygon(_points(const [(110, 123), (102, 135), (119, 134)])),
+          ],
+        ),
+        leaf => (
+          under: const [],
+          over: [
+            pen.curvePath(_points(const [(20, 162), (74, 112), (148, 54)])),
+            pen.curvePath(_points(const [(74, 112), (76, 86), (72, 68)])),
+            pen.curvePath(_points(const [(98, 92), (128, 96), (146, 92)])),
+          ],
+        ),
+        cloud => const (under: [], over: []),
+        flower => (under: const [], over: const []),
+        sun => (
+          under: [
+            for (var i = 0; i < 12; i++)
+              pen.line(
+                110 + math.cos(i * math.pi / 6) * 56,
+                85 + math.sin(i * math.pi / 6) * 56,
+                110 + math.cos(i * math.pi / 6) * (i.isEven ? 76 : 68),
+                85 + math.sin(i * math.pi / 6) * (i.isEven ? 76 : 68),
+              ),
+          ],
+          over: [
+            pen.curvePath(
+              _points(
+                const [(92, 92), (97, 99), (110, 103), (123, 99), (128, 92)],
+              ),
+            ),
+            pen.line(96, 74, 96, 78),
+            pen.line(124, 74, 124, 78),
+          ],
+        ),
+      };
+
+  static List<PointD> _points(List<(num, num)> points) => [
+    for (final (x, y) in points) PointD(x.toDouble(), y.toDouble()),
+  ];
+
+  /// A smooth closed line, sampled from a curve through [points].
+  static List<PointD> _smooth(List<(num, num)> points) {
+    final n = points.length;
+    (double, double) at(int i) {
+      final (x, y) = points[(i + n) % n];
+      return (x.toDouble(), y.toDouble());
+    }
+
+    double blend(double a, double b, double c, double d, double t) =>
+        .5 *
+        (2 * b +
+            (c - a) * t +
+            (2 * a - 5 * b + 4 * c - d) * t * t +
+            (3 * b - a - 3 * c + d) * t * t * t);
+
+    return [
+      for (var i = 0; i <= n; i++)
+        for (final t in i == n ? const [0.0] : const [0.0, .5])
+          PointD(
+            blend(at(i - 1).$1, at(i).$1, at(i + 1).$1, at(i + 2).$1, t),
+            blend(at(i - 1).$2, at(i).$2, at(i + 1).$2, at(i + 2).$2, t),
+          ),
+    ];
+  }
 }
 
 /// The three pens side by side, each drawing the same little form.
@@ -252,8 +370,13 @@ class PenComparison extends StatelessComponent {
   Component build(BuildContext context) {
     return pageSection(
       id: 'pens',
-      eyebrow: 'Themes',
-      title: [t('Three pens, one design system')],
+      classes: 'section--band section--band-sky',
+      eyebrow: 'Pens',
+      art: SectionArt.jar,
+      title: [
+        t('Three pens, '),
+        el('span', [t('one design system')], 'keep'),
+      ],
       lede: 'One setting redraws the whole app.',
       children: [
         el('div', [
@@ -266,7 +389,17 @@ class PenComparison extends StatelessComponent {
                   height: 300,
                   stretch: true,
                   classes: 'pen-card-frame',
-                  marks: [Mark(roughBox(pen.generator(140 + index), 320, 300))],
+                  marks: [
+                    Mark(
+                      roughBox(
+                        pen.generator(140 + index),
+                        320,
+                        300,
+                        radius: 16,
+                      ),
+                      width: 1,
+                    ),
+                  ],
                 ),
                 el('h3', [t(_title(pen))]),
                 el('div', [
@@ -285,6 +418,8 @@ class PenComparison extends StatelessComponent {
                             150,
                             46,
                           ),
+                          width: 2.4,
+                          nib: true,
                         ),
                       ],
                     ),
@@ -307,38 +442,46 @@ class PenComparison extends StatelessComponent {
                             26,
                           ),
                           fill: Tone.sky,
+                          nib: true,
                         ),
                         Mark(
-                          roughCurve(pen.generator(170 + index), [
-                            (5, 14),
-                            (11, 21),
-                            (23, 4),
-                          ]),
+                          roughTick(size: 26),
                           width: 3,
+                          classes: 'tick',
                         ),
                       ],
                     ),
                     t('Remember me'),
                   ], 'pen-demo-check'),
-                  doodle(
-                    width: 260,
-                    height: 18,
-                    stretch: true,
-                    classes: 'pen-demo-wave',
-                    marks: [
-                      Mark(
-                        roughSquiggle(
-                          pen.generator(180 + index),
-                          260,
-                          18,
-                          loops: 6,
-                        ),
-                        stroke: Tone.lilac,
-                        width: 2.4,
-                      ),
-                    ],
-                  ),
                 ], 'pen-demo'),
+                // A pen shows best up close: the corner of a box it drew, held
+                // under a lens. The two passes of a gentle pen lie on top of
+                // each other; an expressive one's wander apart.
+                el(
+                  'div',
+                  [
+                    doodle(
+                      width: 104,
+                      height: 104,
+                      stretch: true,
+                      marks: [
+                        Mark(
+                          roughBox(
+                            pen.generator(184 + index, magnify: 5),
+                            360,
+                            360,
+                            inset: 36,
+                            radius: 34,
+                          ),
+                          width: 9,
+                          nib: true,
+                        ),
+                      ],
+                    ),
+                  ],
+                  'pen-lens',
+                  const {'aria-hidden': 'true'},
+                ),
                 el('dl', [
                   el('dt', [t('roughness')]),
                   el('dd', [t('${pen.roughness}')]),
@@ -352,11 +495,11 @@ class PenComparison extends StatelessComponent {
         ], 'pen-grid'),
         el('div', [
           anchor(SiteLinks.theming, [t('Theme your app')]),
+          el('details', [
+            el('summary', [t('Try the three pens on a phone')]),
+            const Phone(),
+          ], 'pen-phone'),
         ], 'section-actions'),
-        el('details', [
-          el('summary', [t('Try the three pens on a phone')]),
-          const Phone(),
-        ], 'pen-phone'),
       ],
     );
   }
@@ -372,16 +515,18 @@ class Playground extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    // Each card takes the wash its widget has in the storybook, in an order
+    // that never sets two of one colour side by side.
     Component card(
       int seed,
       String widget,
+      String wash,
       String href,
-      List<Component> demo, {
-      String? classes,
-    }) {
+      List<Component> demo,
+    ) {
       return WiredCard(
         seed: seed,
-        classes: ['play-card reveal', ?classes].join(' '),
+        classes: 'play-card play-card--$wash reveal',
         child: Component.fragment([
           el('div', [
             // The widget's name wears a highlighter swipe in the card's
@@ -411,6 +556,7 @@ class Playground extends StatelessComponent {
     return pageSection(
       id: 'widgets',
       eyebrow: 'Widgets',
+      art: SectionArt.wateringCan,
       title: [
         t('Touch the '),
         const WiredHighlight(
@@ -423,16 +569,17 @@ class Playground extends StatelessComponent {
       lede: 'Real inputs. Go on, poke them.',
       children: [
         el('div', [
-          card(201, 'WiredCheckbox', 'docs/widgets/selection', [
+          card(201, 'WiredCheckbox', 'mint', 'docs/widgets/selection', [
             sketchCheckbox('Bring snacks', seed: 210, checked: true),
             sketchCheckbox('Pack the sketchbook', seed: 211),
             sketchCheckbox('Charge the pencil', seed: 212),
           ]),
-          card(202, 'WiredSwitch', 'docs/widgets/selection', [
+          card(202, 'WiredSwitch', 'pink', 'docs/widgets/selection', [
             sketchSwitch('Notifications', seed: 220, checked: true),
             sketchSwitch('Reduce motion', seed: 222),
+            sketchSwitch('Birdsong', seed: 224, checked: true),
           ]),
-          card(203, 'WiredRadio', 'docs/widgets/selection', [
+          card(203, 'WiredRadio', 'lilac', 'docs/widgets/selection', [
             for (final (index, size) in ['Small', 'Medium', 'Large'].indexed)
               sketchRadio(
                 size,
@@ -441,7 +588,18 @@ class Playground extends StatelessComponent {
                 checked: index == 1,
               ),
           ]),
-          card(204, 'WiredFilterChip', 'docs/widgets/selection', [
+          card(205, 'WiredInput', 'pink', 'docs/widgets/inputs', [
+            sketchField(
+              'Name your sketchbook',
+              id: 'play-name',
+              seed: 250,
+              placeholder: 'Things in bloom',
+            ),
+          ]),
+          card(206, 'WiredSlider', 'sun', 'docs/widgets/inputs', [
+            sketchSlider('Ink level', id: 'play-ink', seed: 260),
+          ]),
+          card(204, 'WiredFilterChip', 'mint', 'docs/widgets/selection', [
             el('div', [
               sketchChip('Ink', seed: 240, checked: true),
               sketchChip('Paper', seed: 242),
@@ -449,60 +607,87 @@ class Playground extends StatelessComponent {
               sketchChip('Crayons', seed: 246),
             ], 'chip-row'),
           ]),
-          card(205, 'WiredInput', 'docs/widgets/inputs', [
-            sketchField(
-              'Name your sketchbook',
-              id: 'play-name',
-              seed: 250,
-              placeholder: 'Rainy day ideas',
-            ),
-          ]),
-          card(206, 'WiredSlider', 'docs/widgets/inputs', [
-            sketchSlider('Ink level', id: 'play-ink', seed: 260),
-          ]),
-          card(207, 'WiredProgress', 'docs/widgets/loading', [
-            el(
-              'div',
-              [
-                doodle(
-                  width: 260,
-                  height: 26,
-                  stretch: true,
-                  marks: [
-                    Mark(
-                      roughBox(
-                        // A solid sky fill, as WiredProgress draws it.
-                        Pen.playful.generator(270, fill: RoughFillStyle.solid),
-                        260,
-                        26,
+          card(207, 'WiredProgress', 'sun', 'docs/widgets/loading', [
+            for (final (index, (label, percent)) in const [
+              ('Colouring in', 62),
+              ('Drying the ink', 24),
+            ].indexed) ...[
+              para(label, classes: 'muted'),
+              el(
+                'div',
+                [
+                  doodle(
+                    width: 260,
+                    height: 16,
+                    stretch: true,
+                    marks: [
+                      Mark(
+                        roughBox(
+                          // Paper under the fill, as every idle control is.
+                          Pen.gentle.generator(
+                            271 + index * 4,
+                            fill: RoughFillStyle.solid,
+                          ),
+                          260,
+                          16,
+                          radius: 6,
+                        ),
+                        fill: Tone.paper,
+                        width: 0.01,
                       ),
-                      fill: Tone.sky,
-                      classes: 'progress-fill',
-                    ),
-                    Mark(roughBox(Pen.playful.generator(271), 260, 26)),
-                  ],
-                ),
-              ],
-              'progress',
-              {
-                'role': 'progressbar',
-                'aria-label': 'Uploading doodles',
-              },
-            ),
-            para('Uploading doodles…', classes: 'muted'),
+                      Mark(
+                        roughBox(
+                          // A solid sky fill, as WiredProgress draws it.
+                          Pen.playful.generator(
+                            270 + index * 4,
+                            fill: RoughFillStyle.solid,
+                          ),
+                          260,
+                          16,
+                          radius: 6,
+                        ),
+                        fill: Tone.sky,
+                        width: 1.6,
+                        classes: 'progress-fill',
+                      ),
+                      Mark(
+                        roughBox(
+                          Pen.playful.generator(271 + index * 4),
+                          260,
+                          16,
+                          radius: 6,
+                        ),
+                        width: 1.6,
+                      ),
+                    ],
+                  ),
+                ],
+                index == 0 ? 'progress' : 'progress progress--still',
+                {
+                  'role': 'progressbar',
+                  'aria-label': label,
+                  if (index > 0) 'aria-valuenow': '$percent',
+                  'style': '--done:$percent',
+                },
+              ),
+            ],
           ]),
-          card(208, 'WiredTabBar', 'docs/widgets/navigation', [
-            const _Tabs(),
-          ]),
-          card(209, 'WiredButton', 'docs/widgets/buttons', [
+          card(209, 'WiredFilledButton', 'sky', 'docs/widgets/buttons', [
             el('div', [
-              WiredButton(seed: 290, child: t('Primary')),
+              WiredButton(seed: 290, child: t('Stamp it')),
               WiredButton(
                 seed: 291,
                 variant: WiredButtonVariant.secondary,
-                child: t('Outline'),
+                child: t('Not now'),
               ),
             ], 'button-row'),
+            para(
+              'One loud button, and quiet ones beside it.',
+              classes: 'muted',
+            ),
+          ]),
+          card(208, 'WiredTabBar', 'tangerine', 'docs/widgets/navigation', [
+            const _Tabs(),
           ]),
         ], 'play-grid'),
         el('div', [
@@ -511,7 +696,7 @@ class Playground extends StatelessComponent {
             seed: 299,
             child: t('Open the full storybook'),
           ),
-          anchor(SiteLinks.widgets, [t('Browse the widget catalog')]),
+          anchor(SiteLinks.widgets, [t('Browse the widget catalogue')]),
         ], 'section-actions'),
       ],
     );
@@ -543,19 +728,24 @@ class _Tabs extends StatelessComponent {
                 if (index == 0) 'checked': '',
               }),
               el('span', [t(name)], 'tab-label'),
+              // A marker pill marks the open tab, as WiredTabBar draws it.
               doodle(
-                width: 80,
-                height: 12,
+                width: 112,
+                height: 40,
                 stretch: true,
-                classes: 'tab-underline',
+                classes: 'tab-marker',
                 marks: [
                   Mark(
-                    roughCurve(Pen.playful.generator(280 + index), [
-                      (3, 7),
-                      (40, 5),
-                      (77, 7),
-                    ]),
-                    width: 3,
+                    roughBox(
+                      Pen.gentle.generator(
+                        280 + index,
+                        fill: RoughFillStyle.solid,
+                      ),
+                      112,
+                      40,
+                      radius: 17,
+                    ),
+                    fill: Tone.sun,
                   ),
                 ],
               ),
@@ -564,6 +754,7 @@ class _Tabs extends StatelessComponent {
         'tab-list',
         {'role': 'radiogroup', 'aria-label': 'Drawing stage'},
       ),
+      ruledLine('tab-rule'),
       el(
         'div',
         [

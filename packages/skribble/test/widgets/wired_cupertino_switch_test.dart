@@ -129,12 +129,25 @@ void main() {
       expect(find.byType(WiredCupertinoSwitch), findsOneWidget);
     });
 
-    testWidgets('has reduced opacity when disabled', (tester) async {
-      await pumpSubject(tester);
-      final opacity = tester.widget<AnimatedOpacity>(
-        find.byType(AnimatedOpacity),
+    testWidgets('a disabled switch is inked faintly and keeps no wash', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        const WiredCupertinoSwitch(value: true, onChanged: null),
+        theme: theme,
       );
-      expect(opacity.opacity, 0.4);
+      expect(pixels.count(theme.activeColor), 0);
+      expect(pixels.count(theme.borderColor), 0);
+
+      final enabled = await paintWired(
+        tester,
+        WiredCupertinoSwitch(value: true, onChanged: (_) {}),
+        theme: theme,
+      );
+      expect(enabled.count(theme.activeColor), greaterThan(100));
+      expect(enabled.count(theme.borderColor), greaterThan(0));
     });
 
     testWidgets('has semantic label when provided', (tester) async {

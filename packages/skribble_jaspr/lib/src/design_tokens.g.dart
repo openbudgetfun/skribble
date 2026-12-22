@@ -30,16 +30,16 @@ const String kSkribbleWash5P3 = 'oklch(68% 0.202 298)';
 const String kSkribbleWash6P3 = 'oklch(79% 0.174 58)';
 
 // Night tints computed from the sunny washes.
-const String kSkribbleNightTint1 = '#3a1256';
-const String kSkribbleNightTint2 = '#1f2163';
-const String kSkribbleNightTint3 = '#4f1d4c';
-const String kSkribbleNightTint4 = '#162c52';
-const String kSkribbleNightTint5 = '#2e0a65';
-const String kSkribbleNightTint6 = '#541433';
+const String kSkribbleNightTint1 = '#531961';
+const String kSkribbleNightTint2 = '#1f3478';
+const String kSkribbleNightTint3 = '#5046a7';
+const String kSkribbleNightTint4 = '#01445a';
+const String kSkribbleNightTint5 = '#3c0f7c';
+const String kSkribbleNightTint6 = '#7f2948';
 
 // Tint amounts, pen roles and outline weights.
 const String kSkribbleTintAmount = '30%';
-const String kSkribbleNightTintAmount = '14%';
+const String kSkribbleNightTintAmount = '24%';
 const String kSkribbleNightTintLift = '1.8';
 const String kSkribbleStrokeWidthCss = '2px';
 const double kSkribbleStrokeWidth = 2.0;
@@ -51,6 +51,8 @@ const String kSkribbleOutlineDisabled = '46%';
 
 // Roughness and lettering.
 const double kSkribbleRoughnessPlayfulAmplitude = 1.1;
+const double kSkribbleRoughnessPlayfulOffset = 1.2;
+const double kSkribbleRoughnessPlayfulLineWobble = 0.35;
 const String kSkribbleFontFamily = 'SkribbleNoto';
 
 // Corner radii.

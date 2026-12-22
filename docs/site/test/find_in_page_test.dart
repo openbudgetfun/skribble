@@ -171,7 +171,10 @@ void main() {
         )
         .first
         .toRect();
-    await tester.tapAt(paragraph.localToGlobal(rect.center));
+    // On a letter, not on the hairline between the middle two.
+    await tester.tapAt(
+      paragraph.localToGlobal(rect.center + const Offset(4, 0)),
+    );
     await tester.pumpAndSettle();
     expect(
       find.textContaining('Destination text.', findRichText: true),

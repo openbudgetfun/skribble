@@ -90,7 +90,7 @@ class WiredCupertinoTextField extends HookWidget {
     this.keyboardType,
     this.textInputAction,
     this.style,
-    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
     this.borderRadius = const BorderRadius.all(Radius.circular(8)),
     this.focusNode,
     this.autofocus = false,
@@ -110,9 +110,10 @@ class WiredCupertinoTextField extends HookWidget {
                 painter: WiredRoundedRectangleBase(
                   strokeWidth: theme.controlStrokeWidth,
                   borderRadius: borderRadius,
-                  borderColor: theme.borderColor,
+                  fillColor: theme.fillColor,
+                  borderColor: theme.controlBorderColor,
                 ),
-                fillerType: RoughFilter.noFiller,
+                fillerType: RoughFilter.solidFiller,
               ),
             ),
             Row(
@@ -149,7 +150,7 @@ class WiredCupertinoTextField extends HookWidget {
                       hintStyle:
                           placeholderStyle ??
                           TextStyle(
-                            color: theme.textColor.withValues(alpha: 0.4),
+                            color: theme.disabledTextColor,
                             fontSize: 16,
                           ),
                       filled: false,

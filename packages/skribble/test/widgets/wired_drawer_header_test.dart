@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -120,6 +121,34 @@ void main() {
       );
       expect(find.text('B'), findsOneWidget);
       expect(find.text('C'), findsOneWidget);
+    });
+  });
+
+  group('WiredDrawerHeader splash', () {
+    testWidgets('wears a soft wash its ink reads on, day and night', (
+      tester,
+    ) async {
+      for (final theme in [
+        WiredThemeData(),
+        WiredThemeData.colorway(
+          WiredColorway.sunny,
+          brightness: Brightness.dark,
+        ),
+      ]) {
+        final pixels = await paintWired(
+          tester,
+          const WiredDrawerHeader(child: SizedBox.shrink()),
+          theme: theme,
+        );
+        final header = tester.getRect(find.byType(WiredDrawerHeader));
+        final wash = pixels.at(header.center);
+        expect(wash, isNot(theme.fillColor));
+        final (a, b) = (
+          wash.computeLuminance() + .05,
+          theme.textColor.computeLuminance() + .05,
+        );
+        expect(a > b ? a / b : b / a, greaterThan(4.5));
+      }
     });
   });
 }

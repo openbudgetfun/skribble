@@ -145,6 +145,24 @@ void main() {
       },
     );
 
+    test('a narrow chart names both ends of its time axis', () {
+      List<Rect> times(Size size) {
+        final scene = _scene(candles: _candles(142), size: size);
+        return [
+          for (final label in _paintLabels(scene))
+            // The time zone is named past the end of the prices.
+            if (label.rect.top >= scene.plotBottom &&
+                label.rect.left < scene.priceRect.right)
+              label.rect,
+        ];
+      }
+
+      final narrow = times(const Size(280, 420));
+      expect(narrow, hasLength(2));
+      expect(narrow.first.right, lessThan(narrow.last.left));
+      expect(times(const Size(1280, 420)).length, greaterThan(2));
+    });
+
     test('empty history centres its message in the price pane', () {
       final scene = _scene(candles: const []);
       final labels = _paintLabels(scene);

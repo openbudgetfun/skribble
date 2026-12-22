@@ -142,7 +142,10 @@ void main() {
       ).style;
       expect(titleStyle.fontSize, 17);
       expect(subtitleStyle.fontSize, 14);
-      expect(subtitleStyle.color, WiredPalette.mutedInk); // disabled ink
+      // Quieter than the title, but darker than disabled ink.
+      final theme = WiredTheme.of(tester.element(find.text('Sub')));
+      expect(subtitleStyle.color, theme.secondaryTextColor);
+      expect(subtitleStyle.color, isNot(theme.disabledTextColor));
     });
   });
 }

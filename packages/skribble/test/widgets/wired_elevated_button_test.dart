@@ -156,4 +156,32 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('WiredElevatedButton block', () {
+    testWidgets('stands on ink when enabled, and lies flat when not', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      Future<int> inkBelow(VoidCallback? onPressed) async {
+        final pixels = await paintWired(
+          tester,
+          WiredElevatedButton(onPressed: onPressed, child: const Text('Go')),
+          theme: theme,
+        );
+        final face = tester.getRect(find.byType(WiredElevatedButton));
+        return pixels.count(
+          theme.controlBorderColor,
+          within: Rect.fromLTRB(
+            face.left,
+            face.bottom - 2,
+            face.right + 4,
+            face.bottom + 4,
+          ),
+        );
+      }
+
+      expect(await inkBelow(() {}), greaterThan(40));
+      expect(await inkBelow(null), 0);
+    });
+  });
 }

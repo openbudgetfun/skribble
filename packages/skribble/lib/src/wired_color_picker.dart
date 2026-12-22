@@ -3,7 +3,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
@@ -82,11 +81,12 @@ class WiredColorPicker extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 borderRadius: BorderRadius.circular(12),
-                borderColor: theme.borderColor,
+                fillColor: theme.fillColor,
+                borderColor: theme.surfaceBorderColor(),
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           Padding(
@@ -159,8 +159,7 @@ class _ColorSwatch extends HookWidget {
                   strokeWidth: isSelected ? 3 : 1.5,
                   borderColor: theme.borderColor,
                 ),
-                fillerType: RoughFilter.hachureFiller,
-                fillerConfig: FillerConfig.build(hachureGap: 2.0),
+                fillerType: RoughFilter.solidFiller,
               ),
               // Check mark for selected
               if (isSelected)

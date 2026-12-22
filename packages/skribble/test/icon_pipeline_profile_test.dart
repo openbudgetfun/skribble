@@ -126,6 +126,6 @@ void main() {
     }
     // ignore: avoid_print
     print('TOTAL: ${sum.toStringAsFixed(3)} ms/icon');
-    expect(count, 102);
+    expect(count, 120);
   });
 }

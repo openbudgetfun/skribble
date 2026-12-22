@@ -134,7 +134,7 @@ class WiredMaterialBanner extends HookWidget {
                 child: DefaultTextStyle.merge(
                   style:
                       contentTextStyle ??
-                      TextStyle(color: theme.textColor, fontSize: 14),
+                      TextStyle(color: theme.textColor, fontSize: 16),
                   child: content,
                 ),
               ),
@@ -142,10 +142,17 @@ class WiredMaterialBanner extends HookWidget {
           ),
           if (actions.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: actions,
+              padding: const EdgeInsets.only(top: 12),
+              // Long labels move to a second line instead of running off
+              // the banner.
+              child: SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: actions,
+                ),
               ),
             ),
         ],
@@ -163,11 +170,14 @@ class WiredMaterialBanner extends HookWidget {
           child: DefaultTextStyle.merge(
             style:
                 contentTextStyle ??
-                TextStyle(color: theme.textColor, fontSize: 14),
+                TextStyle(color: theme.textColor, fontSize: 16),
             child: content,
           ),
         ),
-        if (actions.isNotEmpty) ...actions,
+        for (final action in actions) ...[
+          const SizedBox(width: 8),
+          action,
+        ],
       ],
     );
   }

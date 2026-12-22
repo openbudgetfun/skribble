@@ -15,17 +15,17 @@ pub const OUTLINE_DISABLED: f64 = 0.46;
 
 // Tint amounts and night-tint parameters.
 pub const TINT_AMOUNT: f64 = 0.3;
-pub const NIGHT_TINT_AMOUNT: f64 = 0.14;
+pub const NIGHT_TINT_AMOUNT: f64 = 0.24;
 pub const NIGHT_TINT_LIFT: f64 = 1.8;
 pub const NIGHT_TINT_WARM_HUE_MIN: f64 = 20.0;
 pub const NIGHT_TINT_WARM_HUE_MAX: f64 = 140.0;
 pub const NIGHT_TINT_WARM_CHROMA_MIN: f64 = 0.02;
 pub const NIGHT_TINT_WARM_HUE_FROM: f64 = 58.0;
-pub const NIGHT_TINT_WARM_HUE_TO: f64 = 355.0;
-pub const NIGHT_TINT_WARM_HUE_SCALE: f64 = 0.625;
-pub const NIGHT_TINT_WARM_CHROMA_DIVISOR: f64 = 0.12;
-pub const NIGHT_TINT_WARM_CHROMA: f64 = 0.1;
-pub const NIGHT_TINT_WARM_LIGHTNESS_LIFT: f64 = 0.02;
+pub const NIGHT_TINT_WARM_HUE_TO: f64 = 362.0;
+pub const NIGHT_TINT_WARM_HUE_SCALE: f64 = 1.95;
+pub const NIGHT_TINT_WARM_CHROMA_DIVISOR: f64 = 0.17;
+pub const NIGHT_TINT_WARM_CHROMA: f64 = 0.15;
+pub const NIGHT_TINT_WARM_LIGHTNESS_LIFT: f64 = 0.085;
 
 // Corner radii.
 pub const RADIUS_BUTTON: f64 = 10.0;

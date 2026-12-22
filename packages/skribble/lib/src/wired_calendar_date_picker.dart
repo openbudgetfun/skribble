@@ -1,15 +1,30 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'
+    show DatePickerMode, MaterialLocalizations;
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
+import 'motion/wired_motion.dart';
 import 'wired_base.dart';
+import 'wired_month_grid.dart';
 import 'wired_theme.dart';
 
-/// A hand-drawn calendar date picker that wraps Flutter's
-/// [CalendarDatePicker] for full API parity.
+/// A hand-drawn calendar date picker, with the parameters of Flutter's
+/// `CalendarDatePicker`.
 ///
-/// Provides the same parameters as [CalendarDatePicker] while adding
-/// a sketchy rounded-rectangle border around the picker.
+/// It heads its month, writes its days, and swipes the marker over the
+/// picked one exactly as `WiredCalendar` does, on a sheet of paper with
+/// rounded corners. Tap the month's name to pick a year.
+///
+/// The days are one stop for the Tab key: the arrow keys move between them
+/// and across months, and Enter or Space picks one. Days before [firstDate],
+/// after [lastDate], or refused by [selectableDayPredicate] are faded.
+///
+/// See also:
+///  * `WiredCalendar`, a month without the bounds or the years.
+///  * `showWiredDatePicker`, which shows a date picker dialog.
 class WiredCalendarDatePicker extends HookWidget {
   /// The initially selected date.
   final DateTime initialDate;
@@ -23,7 +38,7 @@ class WiredCalendarDatePicker extends HookWidget {
   /// Called when the user selects a date.
   final ValueChanged<DateTime> onDateChanged;
 
-  /// Called when the displayed month changes.
+  /// Called with the first day of the month when the displayed month changes.
   final ValueChanged<DateTime>? onDisplayedMonthChanged;
 
   /// The initial calendar mode (day or year).
@@ -47,6 +62,91 @@ class WiredCalendarDatePicker extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final words = MaterialLocalizations.of(context);
+    final first = _dayOf(firstDate);
+    final last = _dayOf(lastDate);
+    final picked = useState(_dayOf(initialDate));
+    final month = useState(DateTime(initialDate.year, initialDate.month));
+    final years = useState(initialCalendarMode == DatePickerMode.year);
+    // The day the keyboard is on, while the days have its focus.
+    final cursor = useState<DateTime?>(null);
+
+    bool selectable(DateTime day) =>
+        !day.isBefore(first) &&
+        !day.isAfter(last) &&
+        (selectableDayPredicate?.call(day) ?? true);
+
+    void show(DateTime target) {
+      final next = DateTime(target.year, target.month);
+      if (next == month.value) return;
+      month.value = next;
+      onDisplayedMonthChanged?.call(next);
+    }
+
+    void pick(DateTime day) {
+      if (!selectable(day)) return;
+      picked.value = day;
+      onDateChanged(day);
+    }
+
+    final previous = DateTime(month.value.year, month.value.month - 1);
+    final next = DateTime(month.value.year, month.value.month + 1);
+    final canGoBack = !previous.isBefore(DateTime(first.year, first.month));
+    final canGoOn = !next.isAfter(DateTime(last.year, last.month));
+
+    void turn({required bool forward}) {
+      if (forward ? canGoOn : canGoBack) show(forward ? next : previous);
+    }
+
+    void pickYear(int year) {
+      final days = DateTime(year, month.value.month + 1, 0).day;
+      var day = DateTime(
+        year,
+        month.value.month,
+        picked.value.day.clamp(1, days),
+      );
+      if (day.isBefore(first)) day = first;
+      if (day.isAfter(last)) day = last;
+      years.value = false;
+      show(day);
+      pick(day);
+    }
+
+    // The keyboard lands on the picked day when it is in view, or else on the
+    // first of the month.
+    final landing =
+        DateTime(picked.value.year, picked.value.month) == month.value
+        ? picked.value
+        : month.value;
+
+    KeyEventResult onKey(FocusNode node, KeyEvent event) {
+      if (event is KeyUpEvent) return KeyEventResult.ignored;
+      final on = cursor.value ?? landing;
+      final forward = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
+      final step = switch (event.logicalKey) {
+        LogicalKeyboardKey.arrowLeft => -forward,
+        LogicalKeyboardKey.arrowRight => forward,
+        LogicalKeyboardKey.arrowUp => -7,
+        LogicalKeyboardKey.arrowDown => 7,
+        _ => null,
+      };
+      if (step != null) {
+        // Calendar arithmetic: a day is not always 24 hours long.
+        final day = DateTime(on.year, on.month, on.day + step);
+        if (!day.isBefore(first) && !day.isAfter(last)) {
+          show(day);
+          cursor.value = day;
+        }
+        return KeyEventResult.handled;
+      }
+      if (event.logicalKey == LogicalKeyboardKey.enter ||
+          event.logicalKey == LogicalKeyboardKey.space) {
+        pick(on);
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+
     return buildWiredElement(
       child: Stack(
         children: [
@@ -54,62 +154,59 @@ class WiredCalendarDatePicker extends HookWidget {
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
                 strokeWidth: theme.surfaceStrokeWidth,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(kSkribbleRadiusCard),
+                fillColor: theme.fillColor,
                 borderColor: theme.surfaceBorderColor(),
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           Padding(
-            // Narrow at the sides, so the month name has room on a phone.
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-            // The selected day and year are marked with the highlighter,
-            // as every selection in skribble is. The month name is set in
-            // full ink, tightly, so it reads and fits on a phone.
-            child: Theme(
-              data: Theme.of(context).copyWith(
-                textTheme: Theme.of(context).textTheme.copyWith(
-                  titleSmall: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: theme.textColor,
-                    letterSpacing: 0,
-                  ),
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                WiredMonthHeader(
+                  title: words.formatMonthYear(month.value),
+                  titleHint: words.selectYearSemanticsLabel,
+                  open: years.value,
+                  onTitle: () => years.value = !years.value,
+                  showArrows: !years.value,
+                  previousLabel: words.previousMonthTooltip,
+                  nextLabel: words.nextMonthTooltip,
+                  onPrevious: canGoBack ? () => turn(forward: false) : null,
+                  onNext: canGoOn ? () => turn(forward: true) : null,
                 ),
-                datePickerTheme: DatePickerThemeData(
-                  // The month, its arrows, and the weekday initials are in
-                  // full ink, like WiredCalendar's header.
-                  subHeaderForegroundColor: theme.textColor,
-                  toggleButtonTextStyle: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0,
+                const SizedBox(height: 4),
+                if (years.value)
+                  _Years(
+                    first: first.year,
+                    last: last.year,
+                    picked: month.value.year,
+                    onPick: pickYear,
+                  )
+                else
+                  Focus(
+                    debugLabel: 'WiredCalendarDatePicker days',
+                    onFocusChange: (focused) =>
+                        cursor.value = focused ? landing : null,
+                    onKeyEvent: onKey,
+                    child: AnimatedSwitcher(
+                      duration: WiredMotion.enabledOf(context)
+                          ? const Duration(milliseconds: 180)
+                          : Duration.zero,
+                      child: _Days(
+                        key: ValueKey(month.value),
+                        month: month.value,
+                        picked: picked.value,
+                        cursor: cursor.value,
+                        selectable: selectable,
+                        onPick: pick,
+                        onTurn: turn,
+                      ),
+                    ),
                   ),
-                  weekdayStyle: TextStyle(
-                    color: theme.textColor,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  dayStyle: const TextStyle(fontSize: 16),
-                  // The selected day gets the same highlighter swipe as
-                  // WiredCalendar, not a circle, and today is not ringed.
-                  dayShape: const WidgetStatePropertyAll(_MarkerSwipeBorder()),
-                  todayBorder: BorderSide.none,
-                  dayBackgroundColor: _marked(theme.markerColor),
-                  dayForegroundColor: _markedInk(theme),
-                  yearBackgroundColor: _marked(theme.markerColor),
-                  yearForegroundColor: _markedInk(theme),
-                  todayBackgroundColor: _marked(theme.markerColor),
-                  todayForegroundColor: _markedInk(theme),
-                ),
-              ),
-              child: CalendarDatePicker(
-                initialDate: initialDate,
-                firstDate: firstDate,
-                lastDate: lastDate,
-                onDateChanged: onDateChanged,
-                onDisplayedMonthChanged: onDisplayedMonthChanged,
-                initialCalendarMode: initialCalendarMode,
-                selectableDayPredicate: selectableDayPredicate,
-              ),
+              ],
             ),
           ),
         ],
@@ -118,69 +215,164 @@ class WiredCalendarDatePicker extends HookWidget {
   }
 }
 
-/// [marker] behind selected days and years, nothing behind the rest.
-WidgetStateProperty<Color?> _marked(Color marker) =>
-    WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.selected) ? marker : null,
-    );
+DateTime _dayOf(DateTime date) => DateTime(date.year, date.month, date.day);
 
-/// The ink on the marker for selected days and years, the theme's ink for
-/// the rest, and the faded ink for days that cannot be picked.
-WidgetStateProperty<Color?> _markedInk(WiredThemeData theme) =>
-    WidgetStateProperty.resolveWith((states) {
-      if (states.contains(WidgetState.selected)) return theme.onMarkerColor;
-      if (states.contains(WidgetState.disabled)) return theme.disabledTextColor;
-      return theme.textColor;
-    });
+/// The weekday initials and the days of one month.
+class _Days extends HookWidget {
+  const _Days({
+    super.key,
+    required this.month,
+    required this.picked,
+    required this.cursor,
+    required this.selectable,
+    required this.onPick,
+    required this.onTurn,
+  });
 
-/// A highlighter swipe across a day cell: a broad, slightly tilted band
-/// with chiselled ends, the shape `WiredHighlight` leaves behind a number.
-class _MarkerSwipeBorder extends OutlinedBorder {
-  const _MarkerSwipeBorder({super.side});
+  final DateTime month;
+  final DateTime picked;
+
+  /// The day the keyboard is on, or null when it is elsewhere.
+  final DateTime? cursor;
+  final bool Function(DateTime day) selectable;
+  final ValueChanged<DateTime> onPick;
+  final void Function({required bool forward}) onTurn;
 
   @override
-  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
-
-  Path _swipe(Rect rect) {
-    // A rounded band two thirds as tall as the cell, tipped a few degrees
-    // like a quick pass of a chisel marker.
-    final band = Rect.fromCenter(
-      center: rect.center,
-      width: rect.width * 0.96,
-      height: rect.height * 0.68,
-    );
-    final tilt = Matrix4.identity()
-      ..translateByDouble(rect.center.dx, rect.center.dy, 0, 1)
-      ..rotateZ(-0.06)
-      ..translateByDouble(-rect.center.dx, -rect.center.dy, 0, 1);
-    return (Path()..addRRect(
-          RRect.fromRectAndCorners(
-            band,
-            topLeft: Radius.circular(band.height * 0.5),
-            bottomLeft: Radius.circular(band.height * 0.3),
-            topRight: Radius.circular(band.height * 0.3),
-            bottomRight: Radius.circular(band.height * 0.5),
+  Widget build(BuildContext context) {
+    final words = MaterialLocalizations.of(context);
+    final firstWeekday = words.firstDayOfWeekIndex;
+    final leading = (month.weekday % 7 - firstWeekday) % 7;
+    final count = DateTime(month.year, month.month + 1, 0).day;
+    final weeks = ((leading + count) / 7).ceil();
+    return GestureDetector(
+      // A swipe turns the page, as on a phone's own calendar.
+      onHorizontalDragEnd: (details) {
+        final speed = details.primaryVelocity ?? 0;
+        if (speed.abs() < 200) return;
+        final rtl = Directionality.of(context) == TextDirection.rtl;
+        onTurn(forward: (speed < 0) != rtl);
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          WiredWeekdayRow(
+            initials: [
+              for (var day = 0; day < 7; day++)
+                words.narrowWeekdays[(firstWeekday + day) % 7],
+            ],
           ),
-        ))
-        .transform(tilt.storage);
+          for (var week = 0; week < weeks; week++)
+            Row(
+              children: [
+                for (var column = 0; column < 7; column++)
+                  Expanded(
+                    child: switch (week * 7 + column - leading + 1) {
+                      final day && >= 1 when day <= count => _day(
+                        context,
+                        DateTime(month.year, month.month, day),
+                      ),
+                      _ => const SizedBox(height: _rowHeight),
+                    },
+                  ),
+              ],
+            ),
+        ],
+      ),
+    );
   }
 
-  @override
-  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _swipe(rect);
-
-  @override
-  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _swipe(rect);
-
-  @override
-  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
-    if (side.style == BorderStyle.none || side.width == 0) return;
-    canvas.drawPath(_swipe(rect), side.toPaint());
+  Widget _day(BuildContext context, DateTime day) {
+    final theme = WiredTheme.of(context);
+    final words = MaterialLocalizations.of(context);
+    final enabled = selectable(day);
+    final today = day == _dayOf(DateTime.now());
+    final number = words.formatDecimal(day.day);
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      selected: day == picked,
+      label:
+          '$number, ${words.formatFullDate(day)}'
+          '${today ? ', ${words.currentDateLabel}' : ''}',
+      excludeSemantics: true,
+      onTap: enabled ? () => onPick(day) : null,
+      child: MouseRegion(
+        cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled ? () => onPick(day) : null,
+          child: WiredDayCell(
+            number,
+            height: _rowHeight,
+            selected: day == picked,
+            today: today,
+            focused: day == cursor,
+            color: enabled ? theme.textColor : theme.disabledTextColor,
+          ),
+        ),
+      ),
+    );
   }
+}
+
+/// The height of a week, which keeps every day a comfortable target.
+const double _rowHeight = 48;
+
+/// The years to choose from, three to a row, opening on the picked one.
+class _Years extends HookWidget {
+  const _Years({
+    required this.first,
+    required this.last,
+    required this.picked,
+    required this.onPick,
+  });
+
+  final int first;
+  final int last;
+  final int picked;
+  final ValueChanged<int> onPick;
+
+  static const _columns = 3;
+  static const double _extent = 52;
+  static const double _height = _extent * 6;
 
   @override
-  ShapeBorder scale(double t) => _MarkerSwipeBorder(side: side.scale(t));
-
-  @override
-  _MarkerSwipeBorder copyWith({BorderSide? side}) =>
-      _MarkerSwipeBorder(side: side ?? this.side);
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final words = MaterialLocalizations.of(context);
+    final rows = ((last - first + 1) / _columns).ceil();
+    final scroll = useScrollController(
+      initialScrollOffset:
+          ((picked - first) ~/ _columns * _extent - _extent * 2)
+              .clamp(0, (rows * _extent - _height).clamp(0, double.infinity))
+              .toDouble(),
+    );
+    return SizedBox(
+      height: _height,
+      child: GridView.builder(
+        controller: scroll,
+        padding: EdgeInsets.zero,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: _columns,
+          mainAxisExtent: _extent,
+        ),
+        itemCount: last - first + 1,
+        itemBuilder: (context, index) {
+          final year = first + index;
+          return Semantics(
+            button: true,
+            selected: year == picked,
+            child: WiredYearCell(
+              words.formatYear(DateTime(year)),
+              selected: year == picked,
+              today: year == DateTime.now().year,
+              color: theme.textColor,
+              onTap: () => onPick(year),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }

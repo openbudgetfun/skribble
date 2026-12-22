@@ -32,6 +32,7 @@ export {
   OpSetBuilder,
   OpsGenerator,
   computeEllipseAllPoints,
+  ellipsePolygon,
   ellipseSet,
   generateEllipseParams,
   type EllipseParams,

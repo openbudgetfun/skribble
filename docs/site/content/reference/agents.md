@@ -617,7 +617,7 @@ Notebook is the default across skribble. Start with white paper, deep indigo tex
 - Each colour role takes its own colour, so a screen never collapses into one hue: the `markerColor` (sunshine yellow in sunny) marks selected chips, segments, and navigation; the `accentColor` (tomato) fills the primary action; and the `activeColor` (sky blue) fills switched-on switches, checked boxes, radios, sliders, and progress.
 - Colour-code content. Cards, chips, tags, and chart series take `theme.accentAt(index)`, as in `WiredCard(color: theme.accentAt(i), ...)`. Five cards should be five colours, not five beige boxes.
 - Give big surfaces, such as page sections, panels, and banners, a soft tint with `theme.tintAt(index)` (the wash mixed into the paper in OKLab, like CSS `color-mix(in oklab, …)`) instead of leaving a whole screen on bare paper.
-- Mark the words that matter with `WiredHighlight`, and fill empty space with a `WiredDoodle` (sun, sparkle, rainbow, confetti) in an accent colour.
+- Mark the words that matter with `WiredHighlight`, and fill empty space with a `WiredDoodle` (sun, sparkle, rainbow, confetti) in an accent colour. Give one focal place per screen, such as a header or an empty state, a `WiredMeadow`: a hand-drawn spring day that turns to moon and fireflies at night.
 - Keep indigo ink on paper for running text, and put the colour in fills, washes, highlights, and doodles. Labels on a wash use `theme.onColor(wash)`, or `theme.inkOn(wash)` for a whole subtree, which keeps 4.5:1 contrast in light and dark themes.
 - Don't reach for greys, beiges, or washed-out pastels to look tasteful, don't fade a wash with opacity (a translucent marker turns muddy on night paper), and don't hardcode hex colours: use the theme and `WiredPalette`.
 - Dark mode is a deep indigo night, not grey: the same vivid washes glow on it, with night-coloured labels.
@@ -1100,8 +1100,8 @@ These are the built-in painters agents should reuse where possible:
 
 ```dart
 // Static example: api
-const double kWiredButtonHeight = 42.0; // a minimum: buttons grow with text
-const double kWiredChipHeight = 36.0; // a minimum: chips grow with text
+const double kWiredButtonHeight = 44.0; // a minimum: buttons grow with text
+const double kWiredChipHeight = 40.0; // a minimum: chips grow with text
 const EdgeInsets kWiredInkPadding = EdgeInsets.symmetric(horizontal: 12, vertical: 8);
 const EdgeInsets kWiredButtonPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 8);
 const Color _defaultBorderColor = WiredPalette.ink;

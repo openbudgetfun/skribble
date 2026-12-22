@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/picked_note.dart';
+import 'package:skribble_storybook/components/spring_day.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of chips, pickers, segmented controls and the colour picker.
@@ -16,36 +18,107 @@ class SelectionPage extends HookWidget {
     final filters = useState(<String>{'Vegetarian'});
     final choice = useState('Medium');
     final inputChipSelected = useState(true);
-    final pickerIndex = useState(0);
+    final pickerIndex = useState(3);
     final segmentedValue = useState(0);
     final slidingValue = useState('a');
     final timerDuration = useState(const Duration(hours: 1, minutes: 30));
-    final pickedColor = useState<Color>(Colors.blue);
+    final pickedColor = useState<Color>(WiredPalette.sky);
+    final moment = useState(springDay);
+    final day = useState(springDay);
+    final hour = useState(springDay);
 
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const Text('Selection'),
       ),
       body: ShowcaseList(
+        seed: 5,
+        guest: '🐿️',
+        sky: 0,
+        tagline: 'Pick a few of your favourites.',
         children: [
           ShowcaseSection(
-            index: 0,
+            index: 5,
+            title: 'WiredCupertinoDatePicker',
+            lead: true,
+            children: [
+              ComponentShowcase(
+                title: 'Date and time picker',
+                description: 'Three wheels, one moment.',
+                child: _Wheels(
+                  note: PickedNote(
+                    heading: weekdayName(moment.value),
+                    value: _clock(moment.value),
+                    caption: hourIdea(moment.value.hour).caption,
+                    doodle: hourIdea(moment.value.hour).doodle,
+                    wash: hourIdea(moment.value.hour).wash,
+                  ),
+                  child: WiredCupertinoDatePicker(
+                    use24hFormat: true,
+                    initialDateTime: springDay,
+                    onDateTimeChanged: (value) => moment.value = value,
+                  ),
+                ),
+              ),
+              ComponentShowcase(
+                title: 'Date only',
+                description: 'For birthdays and bulbs.',
+                child: _Wheels(
+                  note: PickedNote(
+                    heading: weekdayName(day.value),
+                    value:
+                        '${day.value.day} '
+                        '${monthName(day.value.month).substring(0, 3)}',
+                    caption: monthIdea(day.value.month).caption,
+                    doodle: monthIdea(day.value.month).doodle,
+                    wash: monthIdea(day.value.month).wash,
+                  ),
+                  child: WiredCupertinoDatePicker(
+                    mode: CupertinoDatePickerMode.date,
+                    initialDateTime: springDay,
+                    onDateTimeChanged: (value) => day.value = value,
+                  ),
+                ),
+              ),
+              ComponentShowcase(
+                title: 'Time only',
+                description: 'For trains and tea.',
+                child: _Wheels(
+                  note: PickedNote(
+                    value: _clock(hour.value),
+                    caption: hourIdea(hour.value.hour).caption,
+                    doodle: hourIdea(hour.value.hour).doodle,
+                    wash: hourIdea(hour.value.hour).wash,
+                  ),
+                  child: WiredCupertinoDatePicker(
+                    mode: CupertinoDatePickerMode.time,
+                    use24hFormat: true,
+                    initialDateTime: springDay,
+                    onDateTimeChanged: (value) => hour.value = value,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          ShowcaseSection(
+            index: 1,
             title: 'WiredChip',
             children: [
               ComponentShowcase(
-                title: 'Basic Chip',
-                description:
-                    'Rounded rectangle with optional avatar and delete.',
+                title: 'Basic chip',
+                description: 'A little label, with an avatar or a close mark if you like.',
                 child: Wrap(
                   spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    const WiredChip(label: Text('Flutter')),
-                    const WiredChip(label: Text('Dart')),
-                    WiredChip(label: const Text('Deletable'), onDeleted: () {}),
+                    const WiredChip(label: Text('Tulips')),
+                    const WiredChip(label: Text('Daisies')),
+                    WiredChip(label: const Text('Bluebells'), onDeleted: () {}),
                     const WiredChip(
-                      avatar: WiredIcon(icon: Icons.person, size: 16),
-                      label: Text('With Avatar'),
+                      avatar: WiredIcon(icon: Icons.person_outline, size: 18),
+                      label: Text('Mia'),
                     ),
                   ],
                 ),
@@ -53,12 +126,12 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 1,
+            index: 3,
             title: 'WiredFilterChip',
             children: [
               ComponentShowcase(
-                title: 'Filter Chip',
-                description: 'Chip with checkmark for filtering.',
+                title: 'Filter chip',
+                description: 'Tick as many as you want.',
                 child: Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -81,11 +154,11 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 4,
             title: 'WiredChoiceChip',
             children: [
               ComponentShowcase(
-                title: 'Choice Chip',
+                title: 'Choice chip',
                 description: 'Exactly one is marked with the highlighter.',
                 child: Wrap(
                   spacing: 8,
@@ -103,23 +176,32 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 3,
+            index: 0,
             title: 'WiredInputChip',
             children: [
               ComponentShowcase(
-                title: 'Input Chip',
-                description: 'Selectable chip with delete and avatar.',
+                title: 'Input chip',
+                description: 'Someone or something you can pick, then let go.',
                 child: Wrap(
                   spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     WiredInputChip(
-                      label: const Text('Flutter'),
+                      label: const Text('Fern'),
                       selected: inputChipSelected.value,
                       onSelected: (v) => inputChipSelected.value = v,
                       onDeleted: () => inputChipSelected.value = false,
-                      avatar: const CircleAvatar(
-                        radius: 10,
-                        child: Text('F', style: TextStyle(fontSize: 10)),
+                      avatar: WiredAvatar(
+                        radius: 12,
+                        backgroundColor: WiredTheme.of(context).accentAt(3),
+                        child: const Text(
+                          'F',
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                     WiredInputChip(
@@ -132,23 +214,66 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 4,
+            index: 10,
+            title: 'WiredCupertinoTimerPicker',
+            children: [
+              ComponentShowcase(
+                title: 'Hours and minutes',
+                description: 'How long until the bread is out of the oven?',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WiredCupertinoTimerPicker(
+                      height: 200,
+                      initialTimerDuration: timerDuration.value,
+                      onTimerDurationChanged: (d) => timerDuration.value = d,
+                    ),
+                    const SizedBox(height: 12),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 3),
+                      child: Text(
+                        'Selected: '
+                        '${timerDuration.value.toString().split('.')[0]}',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              ComponentShowcase(
+                title: 'Minutes and seconds',
+                child: WiredCupertinoTimerPicker(
+                  mode: WiredCupertinoTimerPickerMode.ms,
+                  height: 200,
+                  secondInterval: 15,
+                  onTimerDurationChanged: (_) {},
+                ),
+              ),
+            ],
+          ),
+          ShowcaseSection(
+            index: 2,
             title: 'WiredActionChip',
             children: [
               ComponentShowcase(
-                title: 'Action Chip',
-                description: 'Tappable chip with optional icon.',
+                title: 'Action chip',
+                description: 'A small button in a chip’s clothes.',
                 child: Wrap(
                   spacing: 8,
                   children: [
                     WiredActionChip(
                       label: const Text('Share'),
-                      avatar: const WiredIcon(icon: Icons.share, size: 16),
+                      avatar: const WiredIcon(
+                        icon: Icons.share_outlined,
+                        size: 16,
+                      ),
                       onPressed: () {},
                     ),
                     WiredActionChip(
                       label: const Text('Copy'),
-                      avatar: const WiredIcon(icon: Icons.copy, size: 16),
+                      avatar: const WiredIcon(
+                        icon: Icons.copy_outlined,
+                        size: 16,
+                      ),
                       onPressed: () {},
                     ),
                   ],
@@ -161,56 +286,20 @@ class SelectionPage extends HookWidget {
             title: 'WiredCupertinoPicker',
             children: [
               ComponentShowcase(
-                title: 'Picker Wheel',
-                description:
-                    'Cupertino-style scroll picker with sketchy border.',
-                child: Column(
-                  children: [
-                    SizedBox(
-                      width: 200,
-                      child: WiredCupertinoPicker(
-                        height: 160,
-                        onSelectedItemChanged: (i) => pickerIndex.value = i,
-                        children: [for (final month in _months) Text(month)],
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text('Picked: ${_months[pickerIndex.value]}'),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          ShowcaseSection(
-            index: 6,
-            title: 'WiredCupertinoDatePicker',
-            children: [
-              ComponentShowcase(
-                title: 'Date & Time Picker',
-                description: 'iOS-style date/time picker with sketchy border.',
-                child: SizedBox(
-                  height: 216,
-                  child: WiredCupertinoDatePicker(onDateTimeChanged: (_) {}),
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Date Only',
-                child: SizedBox(
-                  height: 216,
-                  child: WiredCupertinoDatePicker(
-                    mode: CupertinoDatePickerMode.date,
-                    onDateTimeChanged: (_) {},
+                title: 'Picker wheel',
+                description: 'Spin the wheel; the marker shows your pick.',
+                child: BesideNote(
+                  width: 344,
+                  note: PickedNote(
+                    value: _months[pickerIndex.value],
+                    caption: monthIdea(pickerIndex.value + 1).caption,
+                    doodle: monthIdea(pickerIndex.value + 1).doodle,
+                    wash: monthIdea(pickerIndex.value + 1).wash,
                   ),
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Time Only (24h)',
-                child: SizedBox(
-                  height: 216,
-                  child: WiredCupertinoDatePicker(
-                    mode: CupertinoDatePickerMode.time,
-                    use24hFormat: true,
-                    onDateTimeChanged: (_) {},
+                  child: WiredCupertinoPicker(
+                    initialItem: pickerIndex.value,
+                    onSelectedItemChanged: (i) => pickerIndex.value = i,
+                    children: [for (final month in _months) Text(month)],
                   ),
                 ),
               ),
@@ -221,9 +310,8 @@ class SelectionPage extends HookWidget {
             title: 'WiredCupertinoSegmentedControl',
             children: [
               ComponentShowcase(
-                title: 'Segmented Control',
-                description:
-                    'iOS-style segmented control with sketchy borders.',
+                title: 'Segmented control',
+                description: 'One of a few, side by side.',
                 child: WiredCupertinoSegmentedControl<int>(
                   children: const {
                     0: Text('Day'),
@@ -235,7 +323,7 @@ class SelectionPage extends HookWidget {
                 ),
               ),
               ComponentShowcase(
-                title: 'Custom Color',
+                title: 'Custom colour',
                 child: WiredCupertinoSegmentedControl<int>(
                   children: const {
                     0: Text('Small'),
@@ -244,22 +332,22 @@ class SelectionPage extends HookWidget {
                   },
                   groupValue: 1,
                   onValueChanged: (_) {},
-                  selectedColor: WiredTheme.of(context).accentColor,
+                  selectedColor: WiredTheme.of(context).accentAt(3),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 9,
             title: 'WiredSlidingSegmentedControl',
             children: [
               ComponentShowcase(
-                title: 'Sliding Segmented Control',
-                description: 'iOS-style sliding control with sketchy thumb.',
+                title: 'Sliding segmented control',
+                description: 'The marked thumb slides to your choice.',
                 child: WiredSlidingSegmentedControl<String>(
                   children: const {
                     'a': Text('All'),
-                    'b': Text('Favorites'),
+                    'b': Text('Favourites'),
                     'c': Text('Recent'),
                   },
                   groupValue: slidingValue.value,
@@ -269,28 +357,34 @@ class SelectionPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 9,
+            index: 8,
             title: 'WiredColorPicker',
             children: [
               ComponentShowcase(
-                title: 'Color Picker',
-                description: 'Grid of sketchy circle swatches to pick a color.',
+                title: 'Colour picker',
+                description: 'A paintbox of swatches to pick from.',
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     WiredColorPicker(
                       selectedColor: pickedColor.value,
+                      colors: _paintbox,
                       onColorChanged: (c) => pickedColor.value = c,
                     ),
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: pickedColor.value,
-                            shape: BoxShape.circle,
+                        SizedBox.square(
+                          dimension: 32,
+                          child: WiredCanvas(
+                            painter: WiredCircleBase(
+                              strokeWidth: WiredTheme.of(
+                                context,
+                              ).controlStrokeWidth,
+                              fillColor: pickedColor.value,
+                              borderColor: WiredTheme.of(context).borderColor,
+                            ),
+                            fillerType: RoughFilter.solidFiller,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -304,49 +398,50 @@ class SelectionPage extends HookWidget {
               ),
             ],
           ),
-          ShowcaseSection(
-            index: 10,
-            title: 'WiredCupertinoTimerPicker',
-            children: [
-              ComponentShowcase(
-                title: 'Hours & Minutes',
-                description:
-                    'iOS timer wheels composed on the sketchy picker '
-                    'internals.',
-                child: Column(
-                  children: [
-                    SizedBox(
-                      width: 300,
-                      child: WiredCupertinoTimerPicker(
-                        initialTimerDuration: timerDuration.value,
-                        onTimerDurationChanged: (d) => timerDuration.value = d,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Selected: ${timerDuration.value.toString().split('.')[0]}',
-                    ),
-                  ],
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Minutes & Seconds',
-                child: SizedBox(
-                  width: 240,
-                  child: WiredCupertinoTimerPicker(
-                    mode: WiredCupertinoTimerPickerMode.ms,
-                    height: 160,
-                    secondInterval: 15,
-                    onTimerDurationChanged: (_) {},
-                  ),
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );
   }
 }
 
-const _months = ['January', 'February', 'March', 'April', 'May', 'June'];
+/// The paintbox, from the vivid end of `WiredPalette` to its pastels.
+const List<Color> _paintbox = [
+  WiredPalette.tomato,
+  WiredPalette.tangerine,
+  WiredPalette.sunshine,
+  WiredPalette.lime,
+  WiredPalette.mint,
+  WiredPalette.aqua,
+  WiredPalette.sky,
+  WiredPalette.cobalt,
+  WiredPalette.grape,
+  WiredPalette.magenta,
+  WiredPalette.bubblegum,
+  WiredPalette.blush,
+  WiredPalette.peach,
+  WiredPalette.sage,
+  WiredPalette.lilac,
+];
+
+final List<String> _months = [
+  for (var month = 1; month <= 12; month++) monthName(month),
+];
+
+/// [moment]'s time of day, as `08:05`.
+String _clock(DateTime moment) {
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${two(moment.hour)}:${two(moment.minute)}';
+}
+
+/// A set of date wheels, one width on every demo, beside a [note] of what
+/// they are set to.
+class _Wheels extends HookWidget {
+  const _Wheels({required this.note, required this.child});
+
+  final Widget note;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      BesideNote(width: 344, height: 216, note: note, child: child);
+}

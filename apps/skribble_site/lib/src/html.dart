@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:jaspr/jaspr.dart';
+import 'package:skribble_site/src/section_art.dart';
 
 /// Shorthand for an HTML element, keeping section markup close to the HTML
 /// it renders.
@@ -30,7 +31,8 @@ Component anchor(
   Map<String, String>? attributes,
 }) => el('a', children, classes, {'href': href, ...?attributes});
 
-/// A section with a heading wired to it for assistive technology.
+/// A section with a heading wired to it for assistive technology, and an
+/// optional drawing beside the heading.
 Component pageSection({
   required String id,
   required String eyebrow,
@@ -38,6 +40,7 @@ Component pageSection({
   required List<Component> children,
   String? lede,
   String? classes,
+  SectionArt? art,
 }) {
   return el(
     'section',
@@ -46,6 +49,7 @@ Component pageSection({
         el('p', [t(eyebrow)], 'eyebrow'),
         el('h2', title, null, {'id': '$id-title'}),
         if (lede != null) para(lede, classes: 'lede'),
+        if (art != null) art.component,
       ], 'section-head reveal'),
       ...children,
     ],

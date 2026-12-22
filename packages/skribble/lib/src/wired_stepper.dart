@@ -63,32 +63,8 @@ class WiredStepper extends HookWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (int i = 0; i < steps.length; i++) ...[
-            _buildStep(i, steps[i], theme, MediaQuery.textScalerOf(context)),
-            if (i < steps.length - 1)
-              Padding(
-                // The connector runs from the middle of the circle above,
-                // however large the circle has grown.
-                padding: EdgeInsetsDirectional.only(
-                  start: _circleSize(MediaQuery.textScalerOf(context)) / 2 - 1,
-                ),
-                child: SizedBox(
-                  width: 2,
-                  height: 24,
-                  child: WiredCanvas(
-                    painter: WiredLineBase(
-                      strokeWidth: theme.strokeWidth,
-                      x1: 0,
-                      y1: 0,
-                      x2: 0,
-                      y2: 24,
-                      borderColor: theme.borderColor,
-                    ),
-                    fillerType: RoughFilter.noFiller,
-                  ),
-                ),
-              ),
-          ],
+          for (final (i, step) in steps.indexed)
+            _buildStep(i, step, theme, MediaQuery.textScalerOf(context)),
         ],
       ),
     );
@@ -102,42 +78,43 @@ class WiredStepper extends HookWidget {
   ) {
     final isActive = index == currentStep;
     final isCompleted = index < currentStep;
+    final isLast = index == steps.length - 1;
+    final circle = _circleSize(textScaler);
 
-    return GestureDetector(
-      onTap: () => onStepTapped?.call(index),
-      behavior: HitTestBehavior.opaque,
+    final row = Padding(
+      // Room for the line down to the next circle.
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox.square(
             // The circle keeps the ink's breathing room as text grows.
-            dimension: _circleSize(textScaler),
+            dimension: circle,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 WiredCanvas(
                   painter: WiredCircleBase(
                     strokeWidth: theme.strokeWidth,
-                    diameterRatio: 0.85,
-                    fillColor: theme.activeColor,
+                    fillColor: isCompleted || isActive
+                        ? theme.activeColor
+                        : theme.fillColor,
                     borderColor: theme.borderColor,
                   ),
-                  fillerType: isCompleted || isActive
-                      ? RoughFilter.solidFiller
-                      : RoughFilter.noFiller,
+                  fillerType: RoughFilter.solidFiller,
                 ),
                 if (isCompleted)
                   WiredSvgIcon(
                     data: SkribbleGlyphs.check,
                     size: 16,
-                    color: theme.onMarkerColor,
+                    color: theme.onActiveColor,
                     weight: 500,
                   )
                 else
                   Text(
                     '${index + 1}',
                     style: TextStyle(
-                      color: isActive ? theme.onMarkerColor : theme.textColor,
+                      color: isActive ? theme.onActiveColor : theme.textColor,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -152,7 +129,9 @@ class WiredStepper extends HookWidget {
               children: [
                 DefaultTextStyle.merge(
                   style: TextStyle(
-                    color: isActive ? theme.textColor : theme.disabledTextColor,
+                    color: isActive
+                        ? theme.textColor
+                        : theme.secondaryTextColor,
                     fontSize: 16,
                     fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
                   ),
@@ -161,8 +140,8 @@ class WiredStepper extends HookWidget {
                 if (step.subtitle != null)
                   DefaultTextStyle.merge(
                     style: TextStyle(
-                      color: theme.disabledTextColor,
-                      fontSize: 12,
+                      color: theme.secondaryTextColor,
+                      fontSize: 14,
                     ),
                     child: step.subtitle!,
                   ),
@@ -177,8 +156,46 @@ class WiredStepper extends HookWidget {
         ],
       ),
     );
+
+    return GestureDetector(
+      onTap: () => onStepTapped?.call(index),
+      behavior: HitTestBehavior.opaque,
+      child: isLast
+          ? row
+          : Stack(
+              children: [
+                // One pen line from this circle's edge to the next one's,
+                // however tall the step's content makes the gap.
+                PositionedDirectional(
+                  key: ValueKey('wired-step-connector-$index'),
+                  start: circle / 2 - _connectorExtent / 2,
+                  top: circle - _circleInset,
+                  bottom: -_circleInset,
+                  width: _connectorExtent,
+                  child: WiredCanvas(
+                    painter: WiredLineBase(
+                      strokeWidth: theme.strokeWidth,
+                      x1: _connectorExtent / 2,
+                      y1: 0,
+                      x2: _connectorExtent / 2,
+                      y2: double.infinity,
+                      borderColor: theme.borderColor,
+                    ),
+                    fillerType: RoughFilter.noFiller,
+                  ),
+                ),
+                row,
+              ],
+            ),
+    );
   }
 }
+
+/// The width of the box the connector's pen wobbles in.
+const double _connectorExtent = 8;
+
+/// How far a step circle's ink sits inside its box.
+const double _circleInset = 4;
 
 /// The step circle's diameter: 36 pixels, or enough for its number and the
 /// ink's breathing room when the text is scaled up.

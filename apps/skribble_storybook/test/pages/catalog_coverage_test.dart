@@ -126,7 +126,16 @@ void main() {
       await tester.tap(find.text('Pause motion'));
       await tester.pump();
       expect(
-        tester.widget<WiredMotion>(find.byType(WiredMotion).last).enabled,
+        tester
+            .widget<WiredMotion>(
+              find
+                  .ancestor(
+                    of: find.byType(ListView),
+                    matching: find.byType(WiredMotion),
+                  )
+                  .first,
+            )
+            .enabled,
         isFalse,
       );
       await tester.tap(find.text('Show content'));

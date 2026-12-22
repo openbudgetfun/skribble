@@ -7,7 +7,7 @@ description: Hand-drawn icon rendering, SVG icon data, animated icons, and the r
 
 skribble draws icons by hand. Strokes are inked with the theme's pen, so they taper and swell like every other line in the interface; silhouettes waver and can be filled solid, hatched, or left as an inked outline. Every icon honours a **weight** from 100 to 700, so you can make icons thinner or bolder without changing sets.
 
-The core package ships 51 of its own drawings, `SkribbleGlyphs`, which Wired widgets use for their checks, chevrons, and close buttons. Larger catalogs (Material, Lucide, Boxicons, and brand sets) live in separate packages.
+The core package ships 60 of its own drawings, `SkribbleGlyphs`, which Wired widgets use for their checks, chevrons, and close buttons. Larger catalogs (Material, Lucide, Boxicons, and brand sets) live in separate packages.
 
 ---
 
@@ -15,7 +15,7 @@ In the storybook, open **Rough icons** to compare Regular, Outlined, Rounded and
 
 ## WiredIcon
 
-Draws a Flutter `IconData` by hand. It looks the icon up in the registered catalog (see [Activating Material icons](#activating-material-icons)). Without a catalog, about sixty common Material icons — home, search, check, close, the arrows and chevrons, and more — are drawn with the matching `SkribbleGlyphs`. Anything else falls back to Flutter's `Icon`.
+Draws a Flutter `IconData` by hand. Material icons that are line drawings already (arrows, chevrons, a tick, and the outlined home, search, mail, and so on) are drawn with the matching `SkribbleGlyphs`: one stroke of the pen for each line, whichever catalog is registered. Everything else, and any icon given a `fillStyle` or `markerColor` of its own, comes from the registered catalog (see [Activating Material icons](#activating-material-icons)). Without a catalog, the solid versions of those icons take the glyphs too, and anything else falls back to Flutter's `Icon`.
 
 ```dart
 // Live example: icon
@@ -190,7 +190,7 @@ Each primitive supports an optional `fillRule` parameter (`WiredSvgFillRule.nonZ
 
 ## WiredAnimatedIcon
 
-A hand-drawn wrapper around Flutter's `AnimatedIcon`. Applies skribble theme colors while preserving the standard animation behavior.
+An icon that morphs between two shapes. The menu-to-close and menu-to-arrow icons are drawn with skribble's own pen, in three uneven strokes; other `AnimatedIcons` keep Material's smooth morph in the theme's text colour.
 
 ```dart
 // Live example: animated-icon
@@ -233,7 +233,6 @@ HookBuilder(
 
 ### Notes
 
-- Wraps the standard `AnimatedIcon` in `buildWiredElement` for repaint isolation.
 - Color defaults to `theme.textColor` when not specified.
 
 ---
@@ -303,7 +302,7 @@ skribble's own glyphs ship with the core package. Each third-party set ships as 
 
 | Package                       | Names  | Style                   | License    |
 | ----------------------------- | ------ | ----------------------- | ---------- |
-| `skribble` (`SkribbleGlyphs`) | 51     | hand-drawn strokes      | MIT        |
+| `skribble` (`SkribbleGlyphs`) | 60     | hand-drawn strokes      | MIT        |
 | `skribble_icons_simple`       | 3,472  | brand marks             | CC0-1.0    |
 | `skribble_icons_material`     | 8,600+ | Flutter's `Icons`       | Apache-2.0 |
 | `skribble_icons_lucide`       | 2,056  | 2px open outlines       | ISC        |
@@ -324,7 +323,7 @@ dart pub add skribble_icons_lucide
 
 ### skribble's glyphs
 
-`SkribbleGlyphs` are 51 interface icons drawn for skribble as 24-unit strokes: home, search, settings, star, heart, user, menu, close, check, plus, minus, the four arrows and four chevrons, edit, delete, share, copy, mail, phone, camera, image, calendar, clock, lock, unlock, eye, eye off, notification, more (both directions), info, warning, grip, sun, moon, sparkle, filter, download, upload, link, bookmark, flag, pin, send, and refresh. They have a little personality — the house has a chimney, the magnifier a glint, the menu's last line is short — and because they are strokes, the pen and `weight` apply fully.
+`SkribbleGlyphs` are 60 interface icons drawn for skribble as 24-unit strokes: home, search, settings, star, heart, user, menu, close, check, plus, minus, the four arrows and four chevrons, edit, delete, share, copy, mail, phone, camera, image, calendar, clock, lock, unlock, eye, eye off, notification, more (both directions), info, warning, grip, sun, moon, sparkle, filter, download, upload, link, bookmark, flag, pin, send, refresh, archive, compass, drafts, file plus, folder, inbox, save, tree, and umbrella. They have a little personality — the house has a chimney, the magnifier a glint, the menu's last line is short — and because they are strokes, the pen and `weight` apply fully.
 
 ```dart
 // Static example: api
@@ -338,7 +337,7 @@ Wired widgets draw their own chrome with these glyphs, so checkboxes, chips, ste
 
 ### Activating Material icons
 
-`WiredIcon` resolves an `IconData` through a registered catalog. Importing an icon package is not enough on its own, so call the registration once during startup. Without it, `WiredIcon` draws the matching `SkribbleGlyphs` for about sixty common Material icons and falls back to Flutter's plain `Icon` widget for the rest.
+`WiredIcon` resolves an `IconData` through a registered catalog. Importing an icon package is not enough on its own, so call the registration once during startup. Without it, `WiredIcon` draws the matching `SkribbleGlyphs` for about a hundred common Material icons and falls back to Flutter's plain `Icon` widget for the rest.
 
 ```dart
 // Static example: api
@@ -398,7 +397,7 @@ print(match?.data); // WiredSvgIconData
 | -------------------------------- | -------------------- | ----------------------------------------------------- |
 | `lookupSkribbleIconByIdentifier` | `WiredSvgIconData?`  | Geometry for an identifier across every bundled set.  |
 | `lookupSkribbleIcon`             | `SkribbleIconMatch?` | Geometry plus the `SkribbleIconSet` that supplied it. |
-| `SkribbleGlyphs.all[name]`       | `WiredSvgIconData?`  | skribble's 51 glyphs only.                            |
+| `SkribbleGlyphs.all[name]`       | `WiredSvgIconData?`  | skribble's 60 glyphs only.                            |
 | `lookupLucideIconByIdentifier`   | `WiredSvgIconData?`  | Lucide only.                                          |
 | `lookupBxsIconByIdentifier`      | `WiredSvgIconData?`  | Boxicons Solid only.                                  |
 | `lookupCibIconByIdentifier`      | `WiredSvgIconData?`  | CoreUI Brands only.                                   |
@@ -464,7 +463,7 @@ Theme-derived icon outline deformation follows the active geometry amplitude, in
 
 ## Animated glyph compatibility
 
-`WiredAnimatedIcon.menuClose(progress: animation)` selects the built-in menu-to-close glyph without requiring a Material import. This compatibility widget uses Flutter's smooth glyph morph. Use `WiredDraw` or `WiredDrawTransition` around Wired components when you want hand-drawn outlines to appear as pen strokes.
+`WiredAnimatedIcon.menuClose(progress: animation)` draws a menu whose strokes cross into a close mark, without requiring a Material import. Use `WiredDraw` or `WiredDrawTransition` around Wired components when you want hand-drawn outlines to appear as pen strokes.
 
 ## Simple Icons brand marks
 

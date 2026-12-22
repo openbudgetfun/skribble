@@ -4,12 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
+import 'generated/skribble_glyphs.g.dart';
 import 'wired_base.dart';
+import 'wired_icon.dart';
 import 'wired_theme.dart';
 
-/// A hand-drawn dropdown selector with a padded label and trailing indicator.
+/// A hand-drawn dropdown selector with a padded label and a pen chevron.
 ///
-/// Wraps a `DropdownButton` with a sketchy field border and outlined triangle.
+/// Wraps a `DropdownButton` with a sketchy field border on paper. Give it a
+/// [hint] to show while nothing is picked.
 /// Menu rows have their own borders, independent of the selected label.
 ///
 /// See also:
@@ -17,6 +21,9 @@ import 'wired_theme.dart';
 class WiredCombo<T> extends HookWidget {
   /// The selected value, or null for an empty field.
   final T? value;
+
+  /// Shown in the field while [value] is null, such as "Choose one…".
+  final String? hint;
 
   /// Available menu rows, including their enabled state and tap callbacks.
   final List<DropdownMenuItem<T>> items;
@@ -30,6 +37,7 @@ class WiredCombo<T> extends HookWidget {
     super.key,
     required this.items,
     this.value,
+    this.hint,
     this.onChanged,
   });
 
@@ -40,10 +48,12 @@ class WiredCombo<T> extends HookWidget {
     Key? key,
     required Map<T, Widget> options,
     T? value,
+    String? hint,
     bool? Function(T?)? onChanged,
   }) => WiredCombo<T>(
     key: key,
     value: value,
+    hint: hint,
     onChanged: onChanged,
     items: [
       for (final option in options.entries)
@@ -57,7 +67,8 @@ class WiredCombo<T> extends HookWidget {
     final internalValue = useState<T?>(value);
     // Reserve a scaled 24px label line plus vertical breathing room.
     final height = math.max(
-      60.0,
+      // As tall as a WiredInput, and a full touch target.
+      kMinInteractiveDimension,
       MediaQuery.textScalerOf(context).scale(24) + 24,
     );
 
@@ -81,24 +92,24 @@ class WiredCombo<T> extends HookWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 icon: Padding(
                   padding: const EdgeInsetsDirectional.only(start: 12),
-                  child: WiredCanvas(
-                    painter: WiredInvertedTriangleBase(
-                      strokeWidth: 1.4,
-                      borderColor: theme.borderColor,
-                    ),
-                    drawConfig: theme.drawConfig.copyWith(
-                      roughness: 0.7,
-                      maxRandomnessOffset: 0.6,
-                      lineWobble: 0.1,
-                    ),
-                    fillerType: RoughFilter.noFiller,
-                    size: const Size(18, 14),
+                  child: WiredSvgIcon(
+                    data: SkribbleGlyphs.chevronDown,
+                    color: theme.textColor,
                   ),
                 ),
                 selectedItemBuilder: (context) => [
                   for (final item in items) _label(item),
                 ],
                 value: internalValue.value,
+                hint: switch (hint) {
+                  null => null,
+                  final hint => Text(
+                    hint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: theme.disabledTextColor),
+                  ),
+                },
                 items: [
                   for (final item in items)
                     DropdownMenuItem<T>(
@@ -146,12 +157,14 @@ class WiredCombo<T> extends HookWidget {
   Widget _border(WiredThemeData theme) => IgnorePointer(
     child: WiredCanvas(
       painter: WiredRoundedRectangleBase(
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
+        borderRadius: const BorderRadius.all(
+          Radius.circular(kSkribbleRadiusInput),
+        ),
         strokeWidth: theme.controlStrokeWidth,
         fillColor: theme.fillColor,
-        borderColor: theme.borderColor,
+        borderColor: theme.controlBorderColor,
       ),
-      fillerType: RoughFilter.noFiller,
+      fillerType: RoughFilter.solidFiller,
     ),
   );
 }

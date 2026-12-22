@@ -325,9 +325,12 @@ class WiredCircleBase extends _PreparedWiredPainter {
     Filler filler,
   ) {
     // A thumb needs a paper centre: full card-sized jitter consumes most of a
-    // 24px circle. Scale both the wobble and its inset with the available size.
+    // 24px circle, and turns a radio's ring into a pentagon. Scale both the
+    // wobble and its inset with the circle itself.
     final config = drawConfig.copyWith(
-      roughness: drawConfig.roughness * math.min(1, size.shortestSide / 48),
+      roughness:
+          drawConfig.roughness *
+          math.min(1, size.shortestSide * diameterRatio / 60),
     );
     final Generator generator = Generator(config, filler);
     final rect = _inkRect(size, strokeWidth, config);

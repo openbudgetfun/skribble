@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 Finder get _paint => find.descendant(
@@ -145,6 +146,58 @@ void main() {
       );
       expect(find.bySemanticsLabel('Read me'), findsOneWidget);
       handle.dispose();
+    });
+  });
+
+  group('WiredHighlight ink', () {
+    testWidgets('covers whatever is underneath, day and night', (
+      tester,
+    ) async {
+      for (final theme in [
+        WiredThemeData(),
+        WiredThemeData.colorway(
+          WiredColorway.sunny,
+          brightness: Brightness.dark,
+        ),
+      ]) {
+        final pixels = await paintWired(
+          tester,
+          const ColoredBox(
+            color: WiredPalette.grape,
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: WiredHighlight(
+                animate: false,
+                child: SizedBox(width: 80, height: 30),
+              ),
+            ),
+          ),
+          theme: theme,
+        );
+        expect(
+          pixels.at(tester.getCenter(_paint)),
+          theme.markerColor,
+        );
+      }
+    });
+
+    testWidgets('a broad swipe runs past its words at both ends', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        const WiredHighlight(
+          animate: false,
+          padding: EdgeInsets.zero,
+          child: SizedBox(key: Key('word'), width: 120, height: 60),
+        ),
+        theme: theme,
+      );
+      final word = tester.getRect(find.byKey(const Key('word')));
+      final swipe = pixels.boundsOf(theme.markerColor)!;
+      expect(swipe.left, lessThan(word.left));
+      expect(swipe.right, greaterThan(word.right));
     });
   });
 }

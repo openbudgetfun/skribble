@@ -52,8 +52,9 @@ class WiredBadge extends HookWidget {
         child,
         if (isVisible)
           Positioned(
-            right: label == null ? -6 : 0,
-            top: label == null ? -6 : 0,
+            // A dot sits on the corner itself, touching what it marks.
+            right: label == null ? -2 : 0,
+            top: label == null ? -2 : 0,
             // A label pill hangs off the corner, most of it past the child,
             // so it marks the child without covering it.
             child: FractionalTranslation(
@@ -85,26 +86,30 @@ class WiredBadge extends HookWidget {
                               fillColor: fill,
                               borderColor: theme.borderColor,
                               borderRadius: const BorderRadius.all(
-                                Radius.circular(9),
+                                Radius.circular(11),
                               ),
                             ),
                             seed: seed,
                             fillerType: RoughFilter.solidFiller,
                           ),
                         ),
-                        Padding(
+                        Container(
+                          // Wide enough that a single digit sits in a
+                          // round badge.
+                          constraints: const BoxConstraints(minWidth: 24),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
+                            horizontal: 7,
+                            vertical: 4,
                           ),
                           child: Text(
                             label!,
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                               color: theme.onColor(fill),
-                              // Readable numerals: 11 pixels, bold.
-                              fontSize: 11,
+                              // Readable numerals: 12 pixels, bold.
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              height: 1.2,
+                              height: 1.25,
                             ),
                           ),
                         ),

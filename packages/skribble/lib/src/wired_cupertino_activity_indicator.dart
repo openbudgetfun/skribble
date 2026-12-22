@@ -93,6 +93,7 @@ class WiredCupertinoActivityIndicator extends HookWidget {
             painter: _ActivityIndicatorPainter(
               progress: animating ? controller.value : 0,
               color: effectiveColor,
+              coreColor: theme.markerColor,
               radius: radius,
               strokeWidth: strokeWidth,
               segmentCount: segmentCount,
@@ -116,6 +117,9 @@ class WiredCupertinoActivityIndicator extends HookWidget {
 class _ActivityIndicatorPainter extends CustomPainter {
   final double progress;
   final Color color;
+
+  /// The sun in the middle of the rays.
+  final Color coreColor;
   final double radius;
   final double strokeWidth;
   final int segmentCount;
@@ -123,6 +127,7 @@ class _ActivityIndicatorPainter extends CustomPainter {
   _ActivityIndicatorPainter({
     required this.progress,
     required this.color,
+    required this.coreColor,
     required this.radius,
     required this.strokeWidth,
     required this.segmentCount,
@@ -141,6 +146,21 @@ class _ActivityIndicatorPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
 
+    // A little sun sits in the middle, inked once it is big enough to hold
+    // an outline.
+    final core = radius * 0.34;
+    canvas.drawCircle(center, core, Paint()..color = coreColor);
+    if (core >= 4) {
+      canvas.drawCircle(
+        center,
+        core,
+        paint
+          ..color = color
+          ..strokeWidth = strokeWidth * 0.75,
+      );
+      paint.strokeWidth = strokeWidth;
+    }
+
     for (var i = 0; i < segmentCount; i++) {
       final fade = (1 - i / segmentCount).clamp(0.0, 1.0);
 
@@ -150,7 +170,7 @@ class _ActivityIndicatorPainter extends CustomPainter {
 
       // Add deterministic jitter so each tick looks hand-drawn.
       final jitter = (i % 3 - 1) * strokeWidth * 0.2;
-      final inner = radius * 0.55;
+      final inner = radius * 0.6;
       final outer = radius - strokeWidth / 2 - 0.5 + jitter;
 
       final a = headAngle + i * segmentAngle;
@@ -167,6 +187,7 @@ class _ActivityIndicatorPainter extends CustomPainter {
   bool shouldRepaint(_ActivityIndicatorPainter oldDelegate) =>
       progress != oldDelegate.progress ||
       color != oldDelegate.color ||
+      coreColor != oldDelegate.coreColor ||
       radius != oldDelegate.radius ||
       strokeWidth != oldDelegate.strokeWidth ||
       segmentCount != oldDelegate.segmentCount;

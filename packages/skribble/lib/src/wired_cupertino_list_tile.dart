@@ -101,7 +101,7 @@ class WiredCupertinoListTile extends HookWidget {
                   const SizedBox(height: 2),
                   DefaultTextStyle.merge(
                     style: TextStyle(
-                      color: theme.disabledTextColor,
+                      color: theme.secondaryTextColor,
                       fontSize: 14,
                     ),
                     child: subtitle!,
@@ -113,7 +113,7 @@ class WiredCupertinoListTile extends HookWidget {
           if (additionalTrailingText != null) ...[
             const SizedBox(width: 8),
             DefaultTextStyle.merge(
-              style: TextStyle(color: theme.disabledTextColor, fontSize: 14),
+              style: TextStyle(color: theme.secondaryTextColor, fontSize: 14),
               child: Text(additionalTrailingText!),
             ),
           ],

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-
 import 'package:skribble_example/models/sketch_settings.dart';
+import 'package:skribble_example/widgets/meadow_page.dart';
 import 'package:skribble_example/widgets/sketch_notes_about.dart';
+import 'package:skribble_example/widgets/tinted_card.dart';
 
 /// The settings page for the Sketch Notes app.
 ///
@@ -23,6 +25,8 @@ class SettingsPage extends HookWidget {
 
     return WiredScaffold(
       appBar: WiredAppBar(
+        // The back button's ink stands over the page's left edge.
+        contentWidth: 728,
         leading: WiredIconButton(
           icon: Icons.arrow_back,
           onPressed: () => Navigator.pop(context),
@@ -30,8 +34,10 @@ class SettingsPage extends HookWidget {
         ),
         title: const Text('Settings'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+      body: MeadowPage(
+        maxWidth: 720,
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+        seed: 5,
         children: [
           _Section(
             title: 'Appearance',
@@ -44,15 +50,14 @@ class SettingsPage extends HookWidget {
                 title: const Text('Dark mode'),
                 subtitle: Text(
                   current.night
-                      ? 'Paper ink on a deep indigo night'
-                      : 'Indigo ink on clean paper',
+                      ? 'White ink under the moon'
+                      : 'Indigo ink in the sunshine',
                 ),
+                showDivider: false,
               ),
+              const _Rule(),
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -62,32 +67,34 @@ class SettingsPage extends HookWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Adjust the sketchiness of drawn elements',
+                      'How much every line wobbles',
                       style: TextStyle(
-                        color: theme.disabledTextColor,
+                        color: theme.secondaryTextColor,
                         fontSize: 14,
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    WiredSlider(
-                      value: current.roughness,
-                      min: 0.5,
-                      max: 2.5,
-                      semanticLabel: 'Roughness',
-                      // Returning true lets the slider move to the new value.
-                      onChanged: (value) {
-                        settings.value = current.copyWith(roughness: value);
-                        return true;
-                      },
+                    const SizedBox(height: 16),
+                    // The end of the track stands under the words.
+                    _Outdent(
+                      by: 5,
+                      child: WiredSlider(
+                        value: current.roughness,
+                        min: 0.5,
+                        max: 2.5,
+                        semanticLabel: 'Roughness',
+                        // Returning true lets the slider move to the new value.
+                        onChanged: (value) {
+                          settings.value = current.copyWith(roughness: value);
+                          return true;
+                        },
+                      ),
                     ),
                   ],
                 ),
               ),
+              const _Rule(above: 12),
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -95,12 +102,11 @@ class SettingsPage extends HookWidget {
                       'Text size',
                       style: TextStyle(color: theme.textColor, fontSize: 16),
                     ),
-                    const SizedBox(height: 8),
-                    // Scrolls sideways rather than clipping the sizes when
-                    // the system text is very large.
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
+                    const SizedBox(height: 12),
+                    _Outdent(
+                      by: 2,
                       child: WiredSegmentedButton<NoteTextSize>(
+                        expanded: true,
                         segments: [
                           for (final size in NoteTextSize.values)
                             WiredButtonSegment(
@@ -131,31 +137,50 @@ class SettingsPage extends HookWidget {
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (final (wash, kind) in const [
-                (0, WiredDoodleKind.heart),
-                (2, WiredDoodleKind.sparkle),
-                (3, WiredDoodleKind.flower),
-              ])
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: WiredDoodle(
-                    kind: kind,
-                    size: 44,
-                    seed: wash + 2,
-                    color: theme.borderColor,
-                    fillColor: theme.accentAt(wash),
-                  ),
-                ),
-            ],
-          ),
         ],
       ),
     );
   }
+}
+
+/// The line between two settings, with the same room on either side.
+class _Rule extends StatelessWidget {
+  const _Rule({this.above = 4});
+
+  /// The room over it, which the setting above brings some of itself.
+  final double above;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.fromLTRB(14, above, 14, 14),
+    child: const WiredDivider(),
+  );
+}
+
+/// Lets a control's box reach [by] pixels past the words on both sides, so
+/// its ink lines up with them.
+class _Outdent extends StatelessWidget {
+  const _Outdent({required this.by, required this.child});
+
+  final double by;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Transform.translate(
+      offset: Offset(
+        Directionality.of(context) == TextDirection.rtl ? by : -by,
+        0,
+      ),
+      child: OverflowBox(
+        fit: OverflowBoxFit.deferToChild,
+        alignment: AlignmentDirectional.centerStart,
+        minWidth: box.maxWidth + by * 2,
+        maxWidth: box.maxWidth + by * 2,
+        child: child,
+      ),
+    ),
+  );
 }
 
 /// A group of settings on a panel tinted with one of the theme's washes,
@@ -174,18 +199,10 @@ class _Section extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    // On night paper the panel takes a night tint, which glows in the
-    // wash's hue instead of greying, and the full wash goes in its outline.
-    final night = theme.fillColor.computeLuminance() < 0.2;
-    final card = WiredCard(
-      height: 0,
-      color: night
-          ? WiredPalette.nightTint(theme.accentAt(wash), theme.fillColor)
-          : theme.tintAt(wash, amount: 0.22),
-      seed: wash + 1,
-      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-      child: WiredTheme(
-        data: theme,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: TintedCard(
+        wash: wash,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -211,20 +228,6 @@ class _Section extends HookWidget {
             const SizedBox(height: 4),
             ...children,
           ],
-        ),
-      ),
-    );
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: night
-              ? WiredTheme(
-                  data: theme.copyWith(borderColor: theme.accentAt(wash)),
-                  child: card,
-                )
-              : card,
         ),
       ),
     );

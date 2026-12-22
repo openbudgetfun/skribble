@@ -294,7 +294,7 @@ void main() {
           ),
           WidgetShot(
             name: 'navigation/wired-user-accounts-drawer-header',
-            anchor: 'User Accounts Header',
+            anchor: 'User accounts header',
           ),
           WidgetShot(name: 'navigation/wired-drawer', anchor: 'WiredDrawer'),
           WidgetShot(
@@ -338,7 +338,7 @@ void main() {
           ),
           WidgetShot(
             name: 'selection/wired-cupertino-segmented-control',
-            anchor: 'Segmented Control',
+            anchor: 'Segmented control',
           ),
           WidgetShot(
             name: 'selection/wired-sliding-segmented-control',

@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/app.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/pages/feedback_page.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
+
+import '../support/showcase_sections.dart';
 
 void main() {
   group('FeedbackPage', () {
@@ -24,7 +25,10 @@ void main() {
 
     testWidgets('shows WiredAnimatedIcon section', (tester) async {
       await navigateToFeedback(tester);
-      expect(find.text('WiredAnimatedIcon'), findsOneWidget);
+      expect(
+        await scrollToSection(tester, 'WiredAnimatedIcon'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('has back button', (tester) async {
@@ -39,10 +43,9 @@ void main() {
 
     testWidgets('page contains multiple showcase sections', (tester) async {
       await navigateToFeedback(tester);
-      // Feedback page has sections for Dialog, Badge, Progress, etc.
-      // Just verify the page rendered with a ListView containing content
-      expect(find.byType(ListView), findsOneWidget);
-      expect(find.byType(RepaintBoundary), findsWidgets);
+      for (final name in ['WiredDialog', 'WiredBadge', 'WiredProgress']) {
+        expect(await scrollToSection(tester, name), findsOneWidget);
+      }
     });
 
     testWidgets('navigates back to home', (tester) async {
@@ -61,13 +64,10 @@ void main() {
       tester,
     ) async {
       await navigateToFeedback(tester);
-      await tester.scrollUntilVisible(
-        find.text('WiredCupertinoActivityIndicator'),
-        500,
-        scrollable: find.byType(Scrollable).first,
+      expect(
+        await scrollToSection(tester, 'WiredCupertinoActivityIndicator'),
+        findsOneWidget,
       );
-      await tester.pumpAndSettle();
-      expect(find.text('WiredCupertinoActivityIndicator'), findsOneWidget);
       // The toggle demo starts paused so pages stay settle-safe.
       expect(find.text('Start animation'), findsOneWidget);
     });

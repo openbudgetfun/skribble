@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -139,6 +140,29 @@ void main() {
       );
       expect(find.text('A'), findsOneWidget);
       expect(find.text('B'), findsOneWidget);
+    });
+  });
+
+  group('WiredToggleButtons join', () {
+    testWidgets('washes the selected button inside one shared outline', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        WiredToggleButtons(
+          isSelected: const [false, true],
+          onPressed: (_) {},
+          children: const [Text('Bold'), Text('Slant')],
+        ),
+        theme: theme,
+      );
+      final group = tester.getRect(find.byType(WiredToggleButtons));
+      final wash = pixels.boundsOf(theme.markerColor)!;
+      expect(group.contains(wash.topLeft), isTrue);
+      expect(group.contains(wash.bottomRight), isTrue);
+      expect(wash.left, greaterThan(tester.getTopRight(find.text('Bold')).dx));
+      expect(group.height, kWiredButtonHeight);
     });
   });
 }

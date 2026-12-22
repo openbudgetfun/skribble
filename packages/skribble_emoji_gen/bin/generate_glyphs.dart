@@ -14,8 +14,10 @@ const _defaultOutput =
 ///
 /// Each glyph is a 24-unit stroke drawing in `tool/glyphs`, listed in
 /// `glyphs.json` with a description and the Material icon codepoints it can
-/// stand in for. The output is `SkribbleGlyphs`, a set of named constants, and
-/// the codepoint fallback map `WiredIcon` uses when no catalog is registered.
+/// stand in for: `material` ones when no icon catalog is registered, and
+/// `lines`, which are line drawings already, always. The output is
+/// `SkribbleGlyphs`, a set of named constants, and the codepoint maps
+/// `WiredIcon` looks in.
 /// Geometry, names, and fallbacks come from one source, so they cannot drift.
 Future<void> main(List<String> arguments) async {
   final parser = ArgParser()
@@ -53,6 +55,7 @@ Future<void> main(List<String> arguments) async {
   final constants = StringBuffer();
   final all = StringBuffer();
   final fallbacks = StringBuffer();
+  final lines = StringBuffer();
   final seenCodePoints = <int>{};
 
   for (final glyph in glyphs) {
@@ -94,20 +97,22 @@ Future<void> main(List<String> arguments) async {
       ..writeln();
     all.writeln("    '$name': $constant,");
 
-    for (final value in (glyph['material'] as List<Object?>? ?? const [])) {
-      final codePoint = int.parse(
-        (value! as String).toLowerCase().replaceFirst('0x', ''),
-        radix: 16,
-      );
-      if (!seenCodePoints.add(codePoint)) {
-        throw StateError(
-          'Codepoint 0x${codePoint.toRadixString(16)} is '
-          'claimed by more than one glyph.',
+    for (final (key, entries) in [('material', fallbacks), ('lines', lines)]) {
+      for (final value in (glyph[key] as List<Object?>? ?? const [])) {
+        final codePoint = int.parse(
+          (value! as String).toLowerCase().replaceFirst('0x', ''),
+          radix: 16,
+        );
+        if (!seenCodePoints.add(codePoint)) {
+          throw StateError(
+            'Codepoint 0x${codePoint.toRadixString(16)} is '
+            'claimed by more than one glyph.',
+          );
+        }
+        entries.writeln(
+          '  0x${codePoint.toRadixString(16)}: SkribbleGlyphs.$constant,',
         );
       }
-      fallbacks.writeln(
-        '  0x${codePoint.toRadixString(16)}: SkribbleGlyphs.$constant,',
-      );
     }
   }
 
@@ -149,6 +154,17 @@ Future<void> main(List<String> arguments) async {
       'const Map<int, WiredSvgIconData> kSkribbleGlyphMaterialFallbacks = {',
     )
     ..write(fallbacks)
+    ..writeln('};')
+    ..writeln()
+    ..writeln(
+      '/// Glyphs for Material icons that are line drawings already, such as',
+    )
+    ..writeln('/// arrows and the outlined icons, keyed by the `MaterialIcons`')
+    ..writeln(
+      '/// codepoint. One pen stroke draws each line, whatever is registered.',
+    )
+    ..writeln('const Map<int, WiredSvgIconData> kSkribbleGlyphLines = {')
+    ..write(lines)
     ..writeln('};');
   final rendered = buffer.toString();
 

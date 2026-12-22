@@ -170,4 +170,42 @@ void main() {
       expect(find.text('Close'), findsOneWidget);
     });
   });
+
+  group('WiredCupertinoAlertDialog text scale', () {
+    testWidgets('stacks its two actions once the text is enlarged', (
+      tester,
+    ) async {
+      Future<(Offset, Offset)> actionsAt(double scale) async {
+        await pumpWiredScaled(
+          tester,
+          WiredCupertinoAlertDialog(
+            title: const Text('Delete note?'),
+            actions: [
+              WiredCupertinoDialogAction(
+                onPressed: () {},
+                child: const Text('Keep'),
+              ),
+              WiredCupertinoDialogAction(
+                onPressed: () {},
+                child: const Text('Delete'),
+              ),
+            ],
+          ),
+          scale: scale,
+        );
+        return (
+          tester.getCenter(find.text('Keep')),
+          tester.getCenter(find.text('Delete')),
+        );
+      }
+
+      final (keep, delete) = await actionsAt(1);
+      expect(keep.dy, delete.dy);
+      expect(keep.dx, lessThan(delete.dx));
+
+      final (tallKeep, tallDelete) = await actionsAt(1.3);
+      expect((tallKeep.dy - tallDelete.dy).abs(), greaterThan(30));
+      expect(tester.takeException(), isNull);
+    });
+  });
 }

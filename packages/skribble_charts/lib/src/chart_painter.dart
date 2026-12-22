@@ -69,7 +69,7 @@ final class ChartScene {
       }
     }
 
-    final labelStyle = textStyle ?? const TextStyle(fontSize: 11);
+    final labelStyle = textStyle ?? const TextStyle(fontSize: 13);
     final hasAxes = size.width >= 180 && size.height >= 80;
     // Buckets only reduce density. The extremes they keep do not depend on the
     // plot width, so a provisional width can size the price labels first.
@@ -300,6 +300,22 @@ final class ChartScene {
   /// Number of price envelopes painted after reducing subpixel candle density.
   /// At most one bucket per logical horizontal pixel, plus partial edge buckets.
   int get visibleBucketCount => _buckets.length;
+
+  /// The ink and washes of coloured-in candles, or null while the candles are
+  /// too narrow, or the style too crisp, to colour in.
+  ({Color outline, Color rise, Color fall})? get _inked {
+    final outline = style.outline;
+    if (outline == null || !style.handDrawn || _buckets.isEmpty) return null;
+    final first = _buckets.first;
+    final slot = priceRect.width / viewport.visibleCount;
+    if (slot * (first.end - first.start) * 0.68 < 6) return null;
+
+    return (
+      outline: outline,
+      rise: style.riseWash ?? style.rise,
+      fall: style.fallWash ?? style.fall,
+    );
+  }
 
   /// Original indices preserving first, last, minimum, and maximum values in
   /// each subpixel bucket. Pointer inspection continues to use source candles.
@@ -634,6 +650,7 @@ final class ChartPainter extends CustomPainter {
     final fallOutlines = Path();
     final riseHatches = Path();
     var hasHatches = false;
+    final inked = scene._inked;
 
     for (final candle in scene._buckets) {
       final x = scene.xForIndex(candle.centerIndex);
@@ -701,12 +718,13 @@ final class ChartPainter extends CustomPainter {
     final washAlpha = handDrawn ? 0.10 : 0.24;
 
     canvas
-      ..drawPath(riseWicks, strokePaint..color = style.rise)
-      ..drawPath(fallWicks, strokePaint..color = style.fall)
+      ..drawPath(riseWicks, strokePaint..color = inked?.outline ?? style.rise)
+      ..drawPath(fallWicks, strokePaint..color = inked?.outline ?? style.fall)
       ..drawPath(bgBodies, fillPaint..color = style.background)
       ..drawPath(
         riseWashBodies,
-        fillPaint..color = style.rise.withValues(alpha: washAlpha),
+        fillPaint
+          ..color = inked?.rise ?? style.rise.withValues(alpha: washAlpha),
       )
       ..drawPath(
         fallWashBodies,
@@ -714,22 +732,30 @@ final class ChartPainter extends CustomPainter {
       )
       ..drawPath(
         fallSolidBodies,
-        fillPaint..color = style.fall.withValues(alpha: 0.85),
+        fillPaint..color = inked?.fall ?? style.fall.withValues(alpha: 0.85),
       );
 
     if (hasHatches) {
       canvas.drawPath(
         riseHatches,
         Paint()
-          ..color = style.rise.withValues(alpha: 0.64)
-          ..strokeWidth = 0.65
+          ..color = (inked?.outline ?? style.rise).withValues(
+            alpha: inked == null ? 0.64 : 0.7,
+          )
+          ..strokeWidth = inked == null ? 0.65 : 0.9
           ..style = PaintingStyle.stroke,
       );
     }
 
     canvas
-      ..drawPath(riseOutlines, strokePaint..color = style.rise)
-      ..drawPath(fallOutlines, strokePaint..color = style.fall);
+      ..drawPath(
+        riseOutlines,
+        strokePaint..color = inked?.outline ?? style.rise,
+      )
+      ..drawPath(
+        fallOutlines,
+        strokePaint..color = inked?.outline ?? style.fall,
+      );
   }
 
   void _addSide(Path path, double x, double top, double bottom, int seed) {
@@ -1057,6 +1083,7 @@ final class ChartPainter extends CustomPainter {
     final fallOutlines = Path();
     final riseHatches = Path();
     var hasHatches = false;
+    final inked = scene._inked;
 
     for (final candle in scene._buckets) {
       final width = math.max<double>(
@@ -1111,19 +1138,29 @@ final class ChartPainter extends CustomPainter {
       )
       ..drawPath(
         riseWash,
-        fillPaint..color = style.rise.withValues(alpha: 0.35),
+        fillPaint
+          ..color =
+              inked?.rise.withValues(alpha: 0.85) ??
+              style.rise.withValues(alpha: 0.35),
       )
       ..drawPath(
         fallSolid,
-        fillPaint..color = style.fall.withValues(alpha: 0.85),
+        // Lighter than a candle body: the bars are far bigger, and at full
+        // strength they would shout over the prices.
+        fillPaint
+          ..color =
+              inked?.fall.withValues(alpha: 0.85) ??
+              style.fall.withValues(alpha: 0.5),
       );
 
     if (hasHatches) {
       canvas.drawPath(
         riseHatches,
         Paint()
-          ..color = style.rise.withValues(alpha: 0.64)
-          ..strokeWidth = 0.65
+          ..color = (inked?.outline ?? style.rise).withValues(
+            alpha: inked == null ? 0.64 : 0.55,
+          )
+          ..strokeWidth = inked == null ? 0.65 : 0.9
           ..style = PaintingStyle.stroke,
       );
     }
@@ -1132,9 +1169,29 @@ final class ChartPainter extends CustomPainter {
       final strokePaint = Paint()
         ..strokeWidth = 1
         ..style = PaintingStyle.stroke;
+      // The bars stand on one line of the pen, which leaves zero where it is.
+      if (inked != null) {
+        final base = Path()
+          ..moveTo(rect.left, rect.bottom)
+          ..cubicTo(
+            rect.left + rect.width / 3,
+            rect.bottom - style.roughness * .6,
+            rect.left + rect.width * 2 / 3,
+            rect.bottom + style.roughness * .6,
+            rect.right,
+            rect.bottom,
+          );
+        canvas.drawPath(base, strokePaint..color = inked.outline);
+      }
       canvas
-        ..drawPath(riseOutlines, strokePaint..color = style.rise)
-        ..drawPath(fallOutlines, strokePaint..color = style.fall);
+        ..drawPath(
+          riseOutlines,
+          strokePaint..color = inked?.outline ?? style.rise,
+        )
+        ..drawPath(
+          fallOutlines,
+          strokePaint..color = inked?.outline ?? style.fall,
+        );
     }
 
     return maximum;
@@ -1195,7 +1252,7 @@ final class ChartPainter extends CustomPainter {
             canvas,
             '${(level * 100).toStringAsFixed(1)}%',
             Offset(left + 3, y - 1),
-            fontSize: 9,
+            fontSize: _paneFontSize,
             align: Alignment.bottomLeft,
           );
         }
@@ -1262,33 +1319,60 @@ final class ChartPainter extends CustomPainter {
         firstTime.day != lastTime.day;
     final slot = scene.priceRect.width / count;
 
-    for (var step = 0; step < count; step++) {
-      final x = scene.priceRect.left + slot * (step + 0.5);
-      final time = scene.timeForX(x);
+    String label(DateTime time) {
       final date =
           '${time.day.toString().padLeft(2, '0')}/${time.month.toString().padLeft(2, '0')}';
       final clock =
           '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
-      final label = interval.inHours >= 24
+      return interval.inHours >= 24
           ? date
           : crossesDay
           ? '$date $clock'
           : clock;
-      _text(
-        canvas,
-        label,
-        Offset(x, bottom + 8),
-        fontSize: _timeFontSize,
-        maxWidth: slot,
-        align: Alignment.topCenter,
-      );
+    }
+
+    final style = scene.textStyle.copyWith(fontSize: _timeFontSize);
+    final ends = [label(firstTime), label(lastTime)];
+    // One time in the middle of a narrow plot says nothing about how long the
+    // plot spans, so it names both ends instead while there is room to.
+    if (count == 1 &&
+        ends.fold<double>(
+              16,
+              (width, end) =>
+                  width + _measure(end, style, scene.textScaler).width,
+            ) <=
+            scene.priceRect.width) {
+      for (final (i, end) in ends.indexed) {
+        _text(
+          canvas,
+          end,
+          Offset(
+            i == 0 ? scene.priceRect.left : scene.priceRect.right,
+            bottom + 8,
+          ),
+          fontSize: _timeFontSize,
+          align: i == 0 ? Alignment.topLeft : Alignment.topRight,
+        );
+      }
+    } else {
+      for (var step = 0; step < count; step++) {
+        final x = scene.priceRect.left + slot * (step + 0.5);
+        _text(
+          canvas,
+          label(scene.timeForX(x)),
+          Offset(x, bottom + 8),
+          fontSize: _timeFontSize,
+          maxWidth: slot,
+          align: Alignment.topCenter,
+        );
+      }
     }
 
     _text(
       canvas,
       'UTC',
       Offset(scene.priceRect.right + _labelGap, bottom + 8),
-      fontSize: 9,
+      fontSize: _timeFontSize,
       maxWidth: labelWidth,
     );
   }
@@ -1326,10 +1410,10 @@ final class ChartPainter extends CustomPainter {
 }
 
 /// Lower-pane title and scale label size before text scaling.
-const double _paneFontSize = 10;
+const double _paneFontSize = 13;
 
 /// Time axis label size before text scaling.
-const double _timeFontSize = 10;
+const double _timeFontSize = 13;
 
 /// Gap between the plot's right edge and its axis labels.
 const double _labelGap = 7;

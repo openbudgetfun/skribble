@@ -678,4 +678,78 @@ void main() {
       expect(scheme.onTertiary, WiredPalette.ink);
     });
   });
+
+  group('WiredThemeData quiet inks', () {
+    final day = WiredThemeData();
+    final night = WiredThemeData.colorway(
+      WiredColorway.sunny,
+      brightness: Brightness.dark,
+    );
+    double contrast(Color a, Color b) {
+      final (x, y) = (a.computeLuminance() + .05, b.computeLuminance() + .05);
+      return x > y ? x / y : y / x;
+    }
+
+    test('secondaryTextColor sits between the text and the disabled ink', () {
+      for (final theme in [day, night]) {
+        final paper = theme.fillColor;
+        final secondary = contrast(theme.secondaryTextColor, paper);
+        expect(secondary, lessThan(contrast(theme.textColor, paper)));
+        expect(
+          secondary,
+          greaterThan(contrast(theme.disabledTextColor, paper)),
+        );
+        expect(secondary, greaterThan(4.5));
+      }
+    });
+
+    test('idle labels keep full ink by day and step back at night', () {
+      expect(day.idleLabelColor, day.textColor);
+      expect(night.idleLabelColor, night.secondaryTextColor);
+    });
+
+    test('inkOn keeps captions readable on every wash', () {
+      for (final theme in [day, night]) {
+        for (final wash in theme.accents) {
+          final ink = theme.inkOn(wash);
+          expect(
+            contrast(Color.alphaBlend(ink.secondaryTextColor, wash), wash),
+            greaterThan(4.5),
+            reason: '$wash',
+          );
+        }
+      }
+    });
+
+    test('inkOn keeps an error red, and readable', () {
+      final ink = night.inkOn(WiredPalette.sky);
+      final error = HSLColor.fromColor(ink.errorColor);
+      expect(
+        (error.hue - HSLColor.fromColor(night.errorColor).hue).abs() % 360,
+        lessThan(2),
+      );
+      expect(error.saturation, greaterThan(.5));
+      expect(contrast(ink.errorColor, ink.fillColor), greaterThan(4.4));
+    });
+
+    test('a coloured surface keeps a light rim on night paper', () {
+      for (final wash in night.accents) {
+        final rim = night.surfaceBorderColor(wash);
+        expect(
+          rim.computeLuminance(),
+          greaterThan(night.fillColor.computeLuminance()),
+          reason: '$wash',
+        );
+      }
+      expect(
+        day.surfaceBorderColor(WiredPalette.sky).computeLuminance(),
+        lessThan(WiredPalette.sky.computeLuminance()),
+      );
+    });
+
+    test('the bundled hands are set tighter than Material tracks them', () {
+      final body = day.toThemeData().textTheme.bodyMedium!;
+      expect(body.letterSpacing, lessThan(.25));
+    });
+  });
 }

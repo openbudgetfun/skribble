@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
+import 'wired_track_pen.dart';
 
 /// A dual-handle range slider with hand-drawn track and thumbs.
 ///
@@ -96,30 +96,16 @@ class WiredRangeSlider extends HookWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          SizedBox(
-            height: 1,
-            width: double.infinity,
-            child: WiredCanvas(
-              painter: WiredLineBase(
-                x1: 0,
-                y1: 0,
-                x2: double.infinity,
-                y2: 0,
-                strokeWidth: theme.strokeWidth,
-                borderColor: theme.borderColor,
-              ),
-              fillerType: RoughFilter.noFiller,
-            ),
-          ),
           SliderTheme(
             data: SliderThemeData(
-              trackHeight: 18,
+              trackHeight: kWiredTrackBar,
               rangeTrackShape: _WiredRangeTrackShape(theme),
               activeTrackColor: Colors.transparent,
               inactiveTrackColor: Colors.transparent,
               thumbColor: Colors.transparent,
               overlayColor: Colors.transparent,
               rangeThumbShape: _WiredRangeThumbShape(theme),
+              overlayShape: const _TouchRoom(),
             ),
             child: RangeSlider(
               values: currentValues.value,
@@ -143,8 +129,8 @@ class WiredRangeSlider extends HookWidget {
   }
 }
 
-/// Washes the chosen part of the track in the theme's `activeColor`, like
-/// `WiredSlider`, between the two thumbs.
+/// Rules the track in one line and colours the chosen part, between the two
+/// thumbs, over it in the theme's `activeColor`, like `WiredSlider`.
 class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
   _WiredRangeTrackShape(this.theme);
 
@@ -152,6 +138,47 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
 
   RoughDrawing? _drawing;
   Size? _drawingSize;
+  RoughDrawing? _line;
+  double? _lineWidth;
+
+  /// How far the line runs on past the thumbs' ends of travel, as
+  /// `WiredSlider`'s does.
+  static const double _overhang = 9;
+
+  /// Rules the whole track, under the chosen part.
+  void _paintLine(Canvas canvas, Rect travel) {
+    final track = Rect.fromLTRB(
+      travel.left - _overhang,
+      travel.top,
+      travel.right + _overhang,
+      travel.bottom,
+    );
+    final width = track.width.roundToDouble();
+    if (width < 1) return;
+    if (_line == null || _lineWidth != width) {
+      _lineWidth = width;
+      final reach = theme.inkExtent;
+      final config = wiredTrackConfig(theme);
+      _line =
+          WiredLineBase(
+            x1: 0,
+            y1: reach / 2,
+            x2: double.infinity,
+            y2: reach / 2,
+            strokeWidth: theme.strokeWidth,
+            borderColor: theme.borderColor,
+          ).prepare(
+            Size(width, reach),
+            config,
+            NoFiller(FillerConfig.build(drawConfig: config)),
+          );
+    }
+    canvas
+      ..save()
+      ..translate(track.left, track.center.dy - theme.inkExtent / 2);
+    _line!.paint(canvas);
+    canvas.restore();
+  }
 
   @override
   void paint(
@@ -182,22 +209,17 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
         : startThumbCenter.dx;
     // The preferred rect can come back zero tall (Material's newer track
     // geometry), so the wash takes the theme's track height itself.
-    final height = sliderTheme.trackHeight ?? 18;
+    final height = sliderTheme.trackHeight ?? kWiredTrackBar;
     final size = Size((right - left).roundToDouble(), height);
+    _paintLine(context.canvas, track);
     if (size.width < 1) return;
     if (_drawing == null || _drawingSize != size) {
       _drawingSize = size;
-      _drawing =
-          WiredRoundedRectangleBase(
-            strokeWidth: theme.strokeWidth,
-            borderRadius: BorderRadius.circular(size.height / 2),
-            fillColor: theme.activeColor,
-            borderColor: theme.activeColor,
-          ).prepare(
-            size,
-            theme.drawConfig,
-            SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
-          );
+      _drawing = wiredTrackBar(theme).prepare(
+        size,
+        wiredTrackConfig(theme),
+        SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
+      );
     }
     final canvas = context.canvas;
     canvas.save();
@@ -207,6 +229,35 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
   }
 }
 
+/// Keeps a finger's height round thumbs that travel to within half their own
+/// width of the slider's edges, and draws nothing.
+class _TouchRoom extends SliderComponentShape {
+  const _TouchRoom();
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
+      const Size(_thumbSize, 48);
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {}
+}
+
+/// The box round a thumb, the same as `WiredSlider`'s.
+const double _thumbSize = 24;
+
 class _WiredRangeThumbShape extends RangeSliderThumbShape {
   final WiredThemeData theme;
 
@@ -215,16 +266,18 @@ class _WiredRangeThumbShape extends RangeSliderThumbShape {
   late final RoughDrawing _drawing =
       WiredCircleBase(
         borderColor: theme.borderColor,
+        diameterRatio: .98,
         fillColor: theme.fillColor,
         strokeWidth: theme.strokeWidth,
       ).prepare(
-        const Size(28, 28),
+        const Size.square(_thumbSize),
         theme.drawConfig,
         SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       );
 
   @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size(28, 28);
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
+      const Size.square(_thumbSize);
 
   @override
   void paint(
@@ -242,7 +295,7 @@ class _WiredRangeThumbShape extends RangeSliderThumbShape {
   }) {
     final canvas = context.canvas;
     canvas.save();
-    canvas.translate(center.dx - 14, center.dy - 14);
+    canvas.translate(center.dx - _thumbSize / 2, center.dy - _thumbSize / 2);
     _drawing.paint(canvas);
     canvas.restore();
   }

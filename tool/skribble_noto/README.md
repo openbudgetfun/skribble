@@ -4,7 +4,7 @@ Builds the Skribble Noto typefaces: every [Google Noto](https://fonts.google.com
 
 | Level  | Family                 | Package                     | What changes                                                                    |
 | ------ | ---------------------- | --------------------------- | ------------------------------------------------------------------------------- |
-| Soft   | `Skribble Noto`        | `skribble_font_noto`        | Round pen, gentle wobble. The default.                                          |
+| Soft   | `Skribble Noto`        | `skribble_font_noto`        | Round pen a touch wider than Sketch's, gentle wobble. The default.              |
 | Sketch | `Skribble Noto Sketch` | `skribble_font_noto_sketch` | Stronger wobble, slight bounce, three alternating drawings of each a–z and A–Z. |
 | Lively | `Skribble Noto Lively` | `skribble_font_noto_lively` | Wider pen, strongest wobble and bounce, roomier spacing.                        |
 
@@ -41,7 +41,7 @@ python3 tool/skribble_noto/build.py gf/ofl build/noto
 ./scripts/release/publish_noto_kit.sh build/noto v<version> --dry-run
 ```
 
-`--only` takes family keys from [`families.json`](families.json); `--levels` takes `soft,sketch,lively`. Re-stroked outlines are cached in `<out>/.cache`, so Soft and Sketch share one re-stroke and Lively widens it with an offset. The cache is keyed only by family and pen width, and finished fonts are skipped, so after changing a source, a pen or any re-stroke parameter, delete `<out>/.cache` and the affected outputs (or use a fresh `<out>`).
+`--only` takes family keys from [`families.json`](families.json); `--levels` takes `soft,sketch,lively`. Re-stroked outlines are cached in `<out>/.cache`: every level shares one re-stroke at Sketch's pen, and Soft and Lively widen it with an offset. The cache is keyed only by family and pen width, and finished fonts are skipped, so after changing a source, a pen or any re-stroke parameter, delete `<out>/.cache` and the affected outputs (or use a fresh `<out>`).
 
 `families.json` lists all 169 families: one per script, preferring Noto Sans, falling back to Noto Serif where a script has no sans, and including Noto's other single-purpose families (Music, Znamenny Musical Notation, Symbols, Math). UI, display, mono, looped, unjoined and serif duplicates of a covered script are left out. CJK and other very dense scripts (`cjk` and `dense` categories) use a finer raster and a lighter wobble so their strokes stay legible.
 

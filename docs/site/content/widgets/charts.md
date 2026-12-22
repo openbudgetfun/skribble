@@ -239,13 +239,15 @@ WiredFinancialChart(
 )
 ```
 
-When the chart is hand-drawn, rising candle bodies are hatched and falling ones are solid, so up and down differ by more than colour. Volume bars follow the same rule: a rising bar is a light wash with hatching and a falling bar is solid, both with rough sides. Indicator lines are drawn 2.2 pixels wide with round caps.
+When the chart is hand-drawn, rising candle bodies are hatched and falling ones are solid, so up and down differ by more than colour. Volume bars follow the same rule.
+
+A style built with `fromTheme` colours its candles in like every other skribble drawing: candles and volume bars at least six pixels wide are filled with `riseWash` (mint) or `fallWash` (bubblegum) and outlined in the theme's ink, and the volume bars stand on one line of the pen at zero. Narrower ones draw their lines in `rise` and `fall` instead. Set `outline: null` for coloured lines at every width. Indicator lines are drawn 2.2 pixels wide with round caps.
 
 Styles with the same settings compare equal, so building one in `build` does not force the chart to lay out again. The selected-candle details strip beneath the plot uses the chart's own paper and ink, so a night chart in a light app stays readable.
 
 ## Labels and text size
 
-Axis, pane, and drawing labels use the ambient `DefaultTextStyle` and follow the reader's text size up to double. The right gutter widens to fit the widest price or pane scale label, up to 40% of the chart width. The time axis grows to fit its labels. When labels would touch, the chart shows fewer price ticks and time labels. A lower pane too short for its title or for both scale labels leaves them out rather than overlapping them. Very long prices switch to four significant digits in scientific notation, such as `1.234e11`.
+Axis, pane, and drawing labels use the ambient `DefaultTextStyle` and follow the reader's text size up to double. The right gutter widens to fit the widest price or pane scale label, up to 40% of the chart width. The time axis grows to fit its labels. When labels would touch, the chart shows fewer price ticks and time labels. A plot too narrow for more than one time names both of its ends instead. A lower pane too short for its title or for both scale labels leaves them out rather than overlapping them. Very long prices switch to four significant digits in scientific notation, such as `1.234e11`.
 
 ## Accessibility
 

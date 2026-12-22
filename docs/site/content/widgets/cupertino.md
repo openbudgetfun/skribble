@@ -19,7 +19,7 @@ This page is the catalog for the full `wired_cupertino_*` family: the widgets ad
 
 ## WiredCupertinoActivityIndicator
 
-An iOS-style sunburst spinner drawn with hand-drawn strokes. Each of the twelve radial segments is a jittered tick that fades out behind the leading segment, and the whole set rotates continuously while `animating` is true.
+A spinner drawn as a little sun: twelve jittered rays around a middle in the theme's `markerColor`. Each ray fades out behind the leading one, and the whole set rotates continuously while `animating` is true.
 
 ```dart
 // Live example: cupertino-activity-indicator
@@ -107,7 +107,7 @@ WiredCupertinoListTile(
 | ------------------------ | --------------------- | ------------------------------ | ------------------------------------------------------------ |
 | `leading`                | `Widget?`             | `null`                         | Widget at the start of the tile.                             |
 | `title`                  | `Widget?`             | `null`                         | Primary content (17px `theme.textColor`).                    |
-| `subtitle`               | `Widget?`             | `null`                         | Secondary content (14px `theme.disabledTextColor`).          |
+| `subtitle`               | `Widget?`             | `null`                         | Secondary content (14px `theme.secondaryTextColor`).         |
 | `trailing`               | `Widget?`             | `null`                         | Widget at the end of the tile (e.g. a chevron).              |
 | `additionalTrailingText` | `String?`             | `null`                         | Small detail label before the trailing widget.               |
 | `onTap`                  | `VoidCallback?`       | `null`                         | Called when the tile is tapped.                              |

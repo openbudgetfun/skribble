@@ -252,7 +252,7 @@ void main() {
 
   group('SkribbleGlyphs', () {
     test('ships the full vocabulary as stroke drawings', () {
-      expect(SkribbleGlyphs.all, hasLength(51));
+      expect(SkribbleGlyphs.all, hasLength(60));
       for (final MapEntry(key: name, value: glyph)
           in SkribbleGlyphs.all.entries) {
         expect(glyph.width, 24, reason: name);
@@ -263,6 +263,49 @@ void main() {
         }
       }
       expect(SkribbleGlyphs.all['arrow_left'], same(SkribbleGlyphs.arrowLeft));
+    });
+  });
+
+  group('WiredIcon with a catalog', () {
+    // Draws a frame for every icon it is asked for.
+    setUp(
+      () => registerWiredIconCatalog(
+        WiredIconCatalog(
+          name: 'frames',
+          resolve: (_) => _frame,
+          resolveByIdentifier: (_) => _frame,
+          fontFamily: 'Frames',
+          identifierCodePoints: const {},
+          codePoints: const [],
+          resolveFontIcon: (_) => null,
+        ),
+      ),
+    );
+    tearDown(clearWiredIconCatalog);
+
+    const arrow = IconData(0xe09b, fontFamily: 'MaterialIcons');
+    const favorite = IconData(0xe25b, fontFamily: 'MaterialIcons');
+
+    testWidgets('still draws an arrow with one stroke of the pen', (
+      tester,
+    ) async {
+      await _render(tester, const WiredIcon(icon: arrow));
+      expect(findWiredGlyph(SkribbleGlyphs.arrowRight), findsOneWidget);
+    });
+
+    testWidgets('takes a solid icon from the catalog', (tester) async {
+      await _render(tester, const WiredIcon(icon: favorite));
+      expect(findWiredGlyph(_frame), findsOneWidget);
+    });
+
+    testWidgets('colours in the catalog silhouette when asked to', (
+      tester,
+    ) async {
+      await _render(
+        tester,
+        const WiredIcon(icon: arrow, markerColor: WiredPalette.sky),
+      );
+      expect(findWiredGlyph(_frame), findsOneWidget);
     });
   });
 

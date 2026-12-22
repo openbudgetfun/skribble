@@ -1,15 +1,16 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_segment_wash.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn segmented control corresponding to
-/// [CupertinoSegmentedControl].
+/// `CupertinoSegmentedControl`.
 ///
-/// Provides the same generic key-based API as [CupertinoSegmentedControl]
+/// Provides the same generic key-based API as `CupertinoSegmentedControl`
 /// with sketchy hand-drawn rounded rectangle segments.
 class WiredCupertinoSegmentedControl<T extends Object> extends HookWidget {
   /// Map of segment keys to their child widgets.
@@ -50,59 +51,52 @@ class WiredCupertinoSegmentedControl<T extends Object> extends HookWidget {
     final keys = children.keys.toList();
     final theme = WiredTheme.of(context);
     final effectiveSelectedColor = selectedColor ?? theme.markerColor;
-    final effectiveBorderColor = borderColor ?? theme.borderColor;
+    final effectiveBorderColor = borderColor ?? theme.controlBorderColor;
 
     return buildWiredElement(
       child: Stack(
         children: [
-          // Outer border
-          Positioned.fill(
-            child: WiredCanvas(
-              painter: WiredRoundedRectangleBase(
-                borderRadius: BorderRadius.circular(8),
-                fillColor: unselectedColor ?? theme.fillColor,
-                strokeWidth: WiredTheme.of(context).strokeWidth,
-                borderColor: effectiveBorderColor,
-              ),
-              fillerType: RoughFilter.noFiller,
+          if (onValueChanged != null)
+            const Positioned.fill(
+              child: WiredSegmentPaper(radius: _segmentRadius),
             ),
-          ),
-          // Segments
           IntrinsicHeight(
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var i = 0; i < keys.length; i++) ...[
-                  if (i > 0)
-                    SizedBox(
-                      width: theme.inkExtent,
-                      child: WiredCanvas(
-                        painter: WiredLineBase(
-                          x1: 1,
-                          y1: 0,
-                          x2: 1,
-                          y2: double.maxFinite,
-                          strokeWidth: WiredTheme.of(context).strokeWidth,
-                          borderColor: effectiveBorderColor,
-                        ),
-                        fillerType: RoughFilter.noFiller,
-                      ),
-                    ),
+                for (final (i, key) in keys.indexed)
                   Expanded(
                     child: _SegmentTile<T>(
-                      segmentKey: keys[i],
-                      isSelected: groupValue == keys[i],
+                      segmentKey: key,
+                      isSelected: groupValue == key,
+                      isFirst: i == 0,
+                      isLast: i == keys.length - 1,
+                      followsSelected: i > 0 && groupValue == keys[i - 1],
                       selectedColor: effectiveSelectedColor,
+                      unselectedColor: unselectedColor,
                       borderColor: effectiveBorderColor,
                       onTap: onValueChanged != null
-                          ? () => onValueChanged!(keys[i])
+                          ? () => onValueChanged!(key)
                           : null,
                       padding: padding,
-                      child: children[keys[i]]!,
+                      child: children[key]!,
                     ),
                   ),
-                ],
               ],
+            ),
+          ),
+          // The outline goes on last, over the edge of the selected wash.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: WiredCanvas(
+                painter: WiredRoundedRectangleBase(
+                  borderRadius: BorderRadius.circular(_segmentRadius),
+                  strokeWidth: theme.controlStrokeWidth,
+                  borderColor: effectiveBorderColor,
+                ),
+                fillerType: RoughFilter.noFiller,
+              ),
             ),
           ),
         ],
@@ -111,10 +105,19 @@ class WiredCupertinoSegmentedControl<T extends Object> extends HookWidget {
   }
 }
 
+/// The corner radius shared by both segmented controls.
+const double _segmentRadius = 10;
+
 class _SegmentTile<T> extends HookWidget {
   final T segmentKey;
   final bool isSelected;
+  final bool isFirst;
+  final bool isLast;
+
+  /// Whether the segment before this one is selected.
+  final bool followsSelected;
   final Color selectedColor;
+  final Color? unselectedColor;
   final Color borderColor;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
@@ -123,7 +126,11 @@ class _SegmentTile<T> extends HookWidget {
   const _SegmentTile({
     required this.segmentKey,
     required this.isSelected,
+    required this.isFirst,
+    required this.isLast,
+    required this.followsSelected,
     required this.selectedColor,
+    required this.unselectedColor,
     required this.borderColor,
     required this.onTap,
     required this.padding,
@@ -132,20 +139,44 @@ class _SegmentTile<T> extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final wash = isSelected ? selectedColor : unselectedColor;
+    // Neighbours with a wash of their own would paint over the full pen.
+    final inked = onTap != null && unselectedColor == null;
     return _SegmentSemantics(
       selected: isSelected,
       onTap: onTap,
       child: Stack(
+        fit: StackFit.passthrough,
         children: [
-          if (isSelected)
+          if (wash != null)
             Positioned.fill(
+              child: WiredSegmentWash(
+                color: wash,
+                isFirst: isFirst,
+                isLast: isLast,
+                radius: _segmentRadius,
+                outline: inked && isSelected ? theme.borderColor : null,
+              ),
+            ),
+          // A selected segment's own outline takes the join's place.
+          if (!isFirst && !(inked && (isSelected || followsSelected)))
+            PositionedDirectional(
+              // Centred on the join between this segment and the last.
+              start: -4,
+              top: 3,
+              bottom: 3,
+              width: 8,
               child: WiredCanvas(
-                painter: WiredRectangleBase(
-                  strokeWidth: WiredTheme.of(context).strokeWidth,
-                  fillColor: selectedColor,
+                painter: WiredLineBase(
+                  x1: 4,
+                  y1: 0,
+                  x2: 4,
+                  y2: double.infinity,
+                  strokeWidth: theme.controlStrokeWidth,
                   borderColor: borderColor,
                 ),
-                fillerType: RoughFilter.solidFiller,
+                fillerType: RoughFilter.noFiller,
               ),
             ),
           Padding(
@@ -153,9 +184,9 @@ class _SegmentTile<T> extends HookWidget {
             child: Center(
               child: DefaultTextStyle.merge(
                 style: TextStyle(
-                  color: borderColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                  color: wash == null ? theme.textColor : theme.onColor(wash),
+                  fontSize: 15,
+                  fontWeight: isSelected ? FontWeight.bold : null,
                 ),
                 child: child,
               ),
@@ -199,7 +230,7 @@ class _SegmentSemantics extends StatelessWidget {
 }
 
 /// A hand-drawn sliding segmented control corresponding to
-/// [CupertinoSlidingSegmentedControl].
+/// `CupertinoSlidingSegmentedControl`.
 ///
 /// Same API as [WiredCupertinoSegmentedControl] but with an
 /// animated sliding selection indicator.
@@ -230,7 +261,7 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
     required this.onValueChanged,
     this.backgroundColor,
     this.thumbColor,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
   });
 
   @override
@@ -249,12 +280,12 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: WiredTheme.of(context).strokeWidth,
-                borderRadius: BorderRadius.circular(8),
+                strokeWidth: theme.controlStrokeWidth,
+                borderRadius: BorderRadius.circular(_segmentRadius),
                 fillColor: effectiveBgColor,
-                borderColor: theme.borderColor,
+                borderColor: theme.controlBorderColor,
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           // Segments
@@ -274,12 +305,11 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
                           if (i == selectedIndex)
                             Positioned.fill(
                               child: Padding(
-                                padding: const EdgeInsets.all(2),
+                                padding: const EdgeInsets.all(3),
                                 child: WiredCanvas(
                                   painter: WiredRoundedRectangleBase(
-                                    strokeWidth: WiredTheme.of(context)
-                                        .strokeWidth,
-                                    borderRadius: BorderRadius.circular(6),
+                                    strokeWidth: theme.strokeWidth,
+                                    borderRadius: BorderRadius.circular(8),
                                     fillColor: effectiveThumbColor,
                                     borderColor: theme.borderColor,
                                   ),
@@ -292,11 +322,13 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
                             child: Center(
                               child: DefaultTextStyle.merge(
                                 style: TextStyle(
-                                  color: theme.textColor,
-                                  fontSize: 14,
+                                  color: i == selectedIndex
+                                      ? theme.onColor(effectiveThumbColor)
+                                      : theme.textColor,
+                                  fontSize: 15,
                                   fontWeight: i == selectedIndex
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
+                                      ? FontWeight.bold
+                                      : null,
                                 ),
                                 child: children[keys[i]]!,
                               ),

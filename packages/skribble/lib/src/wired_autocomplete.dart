@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
 import 'wired_base.dart';
+import 'wired_input.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn wrapper around Flutter's [Autocomplete].
@@ -63,13 +64,25 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
         onSelected: onSelected,
         fieldViewBuilder:
             (context, textEditingController, focusNode, onFieldSubmitted) {
-              return Row(
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (labelText != null) ...[
-                    Text(labelText!),
-                    const SizedBox(width: 10),
+                  if (labelText case final label?) ...[
+                    ExcludeSemantics(
+                      // Over the field, starting where its ink does.
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          start: theme.inkExtent / 2,
+                        ),
+                        child: Text(label, style: kWiredFieldLabelStyle),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                   ],
-                  Expanded(
+                  Semantics(
+                    container: true,
+                    label: labelText,
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: 48),
                       child: Stack(
@@ -78,7 +91,10 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                             child: ListenableBuilder(
                               listenable: focusNode,
                               builder: (context, _) => WiredCanvas(
-                                painter: WiredRectangleBase(
+                                painter: WiredRoundedRectangleBase(
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(kSkribbleRadiusInput),
+                                  ),
                                   strokeWidth: focusNode.hasFocus
                                       ? theme.strokeWidth
                                       : theme.controlStrokeWidth,
@@ -87,7 +103,7 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                                       ? theme.borderColor
                                       : theme.controlBorderColor,
                                 ),
-                                fillerType: RoughFilter.noFiller,
+                                fillerType: RoughFilter.solidFiller,
                               ),
                             ),
                           ),
@@ -110,7 +126,7 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                                 color: theme.disabledTextColor,
                               ),
                               contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12,
+                                horizontal: 16,
                                 vertical: 12,
                               ),
                             ),
@@ -169,7 +185,7 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                           onTap: () => onSelected(option),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
+                              horizontal: 16,
                               vertical: 10,
                             ),
                             child: Text(

@@ -1067,6 +1067,14 @@ String _renderJasprTokens(_Tokens tokens) {
     'kSkribbleRoughnessPlayfulAmplitude',
     tokens.roughness['playful']!.roughness,
   );
+  number(
+    'kSkribbleRoughnessPlayfulOffset',
+    tokens.roughness['playful']!.maxRandomnessOffset,
+  );
+  number(
+    'kSkribbleRoughnessPlayfulLineWobble',
+    tokens.roughness['playful']!.lineWobble,
+  );
   string('kSkribbleFontFamily', tokens.defaultFontFamily);
 
   section('Corner radii.');
@@ -1278,7 +1286,7 @@ int _nightTint(int wash, int night, _Tokens tokens) {
       washChroma > tokens.warmChromaMin) {
     final hue =
         (tokens.warmHueTo -
-            (washHue - tokens.warmHueFrom) * tokens.warmHueScale) *
+            math.max(0, washHue - tokens.warmHueFrom) * tokens.warmHueScale) *
         math.pi /
         180;
     final strength =

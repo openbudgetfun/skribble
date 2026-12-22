@@ -43,12 +43,12 @@
     startReveals();
   }
 
-  // Confetti leans towards the pointer: each piece moves by its own depth,
-  // so the doodles drift apart like layers of paper. Only for a fine
-  // pointer, and never when the reader asked for less motion.
+  // The clouds lean towards the pointer: each moves by its own depth, so the
+  // sky drifts apart like layers of paper. Only for a fine pointer, and never
+  // when the reader asked for less motion.
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  document.querySelectorAll(".closing").forEach(function (stage) {
+  document.querySelectorAll(".spring").forEach(function (stage) {
     var frame = 0;
     stage.addEventListener("pointermove", function (event) {
       if (still.matches || !fine.matches || frame) return;
@@ -114,6 +114,7 @@
     if (!output || input.id === "hero-pen") return;
     input.addEventListener("input", function () {
       output.textContent = input.value;
+      input.parentElement.style.setProperty("--v", input.value);
     });
   });
 
@@ -166,6 +167,8 @@
     input.addEventListener("change", function () {
       if (fontInstall && input.checked) {
         fontInstall.textContent = input.dataset.install;
+        var copy = fontInstall.parentElement.querySelector("[data-copy]");
+        if (copy) copy.dataset.copy = input.dataset.install;
       }
     });
   });

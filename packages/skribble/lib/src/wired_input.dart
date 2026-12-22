@@ -5,7 +5,16 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
 import 'wired_base.dart';
+import 'wired_icon.dart';
+import 'wired_ink_seed.dart';
 import 'wired_theme.dart';
+
+/// How a field's label is written: a size up from the hint and heavier than
+/// what is typed under it, so a form scans by its labels.
+const TextStyle kWiredFieldLabelStyle = TextStyle(
+  fontSize: 16,
+  fontWeight: FontWeight.bold,
+);
 
 /// A hand-drawn text field, corresponding to Flutter's `TextField`.
 ///
@@ -93,7 +102,8 @@ class WiredInput extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
-  /// Creates an input with a single sketch border, an optional label, and the
+  /// Creates an input with a single sketch border on a sheet of the theme's
+  /// paper, so it stands out on a tinted panel, an optional label, and the
   /// common `TextField` parameters.
   const WiredInput({
     super.key,
@@ -124,12 +134,9 @@ class WiredInput extends HookWidget {
     this.seed,
   });
 
-  /// <!-- {=dartInkSeed|trim|linePrefix:"  /// "} -->
-  /// Varies the hand behind this widget's ink. The same seed always draws
-  /// the same wobble, so neighbouring shapes of the same size need different
-  /// seeds to stop them reading as copies of each other. Null keeps the
-  /// theme's seed.
-  /// <!-- {/dartInkSeed} -->
+  /// Varies the hand behind this field's ink. The same seed always draws the
+  /// same wobble. Null picks one from [labelText], or else [hintText], so
+  /// neighbouring fields differ.
   final int? seed;
 
   @override
@@ -155,7 +162,17 @@ class WiredInput extends HookWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (labelText != null) ...[
-          ExcludeSemantics(child: Text(labelText!, style: labelStyle)),
+          ExcludeSemantics(
+            // The field's ink is drawn a little inside its box; the label
+            // starts where the line does.
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(start: theme.inkExtent / 2),
+              child: Text(
+                labelText!,
+                style: kWiredFieldLabelStyle.merge(labelStyle),
+              ),
+            ),
+          ),
           const SizedBox(height: 8),
         ],
         Stack(
@@ -170,8 +187,8 @@ class WiredInput extends HookWidget {
                       ? theme.strokeWidth
                       : theme.controlStrokeWidth,
                 ),
-                seed: seed,
-                fillerType: RoughFilter.noFiller,
+                seed: seed ?? wiredTextSeed(labelText ?? hintText),
+                fillerType: RoughFilter.solidFiller,
               ),
             ),
             Semantics(
@@ -213,7 +230,7 @@ class WiredInput extends HookWidget {
                   // hand-drawn line.
                   counterText: '',
                   contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12,
+                    horizontal: 16,
                     vertical: 14,
                   ),
                 ),
@@ -224,7 +241,12 @@ class WiredInput extends HookWidget {
         ),
         if (hasError || maxLength != null)
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+            padding: EdgeInsets.fromLTRB(
+              hasError ? theme.inkExtent / 2 : 16,
+              6,
+              16,
+              0,
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -232,12 +254,31 @@ class WiredInput extends HookWidget {
                   child: hasError
                       ? Semantics(
                           liveRegion: true,
-                          child: Text(
-                            errorText!,
-                            style: TextStyle(
-                              color: theme.errorColor,
-                              fontSize: 12,
-                            ),
+                          // In the page's ink, which reads on every wash.
+                          // The field's outline carries the error colour.
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 6,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 1),
+                                child: WiredIcon(
+                                  icon: Icons.error_outline,
+                                  size: 17,
+                                  color: theme.textColor,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  errorText!,
+                                  style: TextStyle(
+                                    color: theme.textColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         )
                       : const SizedBox.shrink(),
@@ -246,7 +287,7 @@ class WiredInput extends HookWidget {
                   ValueListenableBuilder<TextEditingValue>(
                     valueListenable: effectiveController,
                     builder: (context, value, _) => Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 12),
+                      padding: const EdgeInsetsDirectional.only(start: 16),
                       child: Text(
                         '${value.text.characters.length}/$maxLength',
                         style: TextStyle(

@@ -3,23 +3,38 @@ import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_site/src/assets.dart';
 import 'package:skribble_site/src/config.dart';
+import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
-import 'package:skribble_site/src/sections/hero.dart';
+import 'package:skribble_site/src/install_command.dart';
+import 'package:skribble_site/src/meadow.dart';
+import 'package:skribble_site/src/section_art.dart';
 
 /// The lettering showcase: a type tester over the bundled families.
 class Lettering extends StatelessComponent {
   /// Creates the lettering section for [fonts].
-  const Lettering({required this.fonts, super.key});
+  const Lettering({
+    required this.fonts,
+    required this.fox,
+    required this.dog,
+    super.key,
+  });
 
   /// The families to show.
   final List<LetteringFamily> fonts;
+
+  /// The quick brown fox, as SVG.
+  final String fox;
+
+  /// The lazy dog, as SVG.
+  final String dog;
 
   @override
   Component build(BuildContext context) {
     return pageSection(
       id: 'fonts',
-      eyebrow: 'Lettering',
+      eyebrow: 'Fonts',
+      art: SectionArt.bunting,
       title: [
         t('Fonts with '),
         const WiredHighlight(
@@ -51,7 +66,8 @@ class Lettering extends StatelessComponent {
                       }),
                       el('span', [t(font.label)], 'font-pick-label'),
                       doodle(
-                        width: 120,
+                        // About as wide as the name, so the ends stay round.
+                        width: _pickWidth(font.label),
                         height: 44,
                         stretch: true,
                         classes: 'font-pick-ink',
@@ -60,14 +76,16 @@ class Lettering extends StatelessComponent {
                             roughBox(
                               // A solid marker wash: strokes would cross the
                               // font's name.
-                              Pen.playful.generator(
+                              Pen.gentle.generator(
                                 300 + index,
                                 fill: RoughFillStyle.solid,
                               ),
-                              120,
+                              _pickWidth(font.label),
                               44,
+                              radius: 18,
                             ),
                             fill: Tone.sun,
+                            width: 1.5,
                           ),
                         ],
                       ),
@@ -113,22 +131,34 @@ class Lettering extends StatelessComponent {
               el('p', [
                 t('Aa Bb Cc Dd Ee Ff Gg 0123456789 & ? ! @ ( )'),
               ], 'specimen-glyphs'),
+              const Meadow(seed: 33, clearing: (.83, .965)),
+              el(
+                'div',
+                [RawText(dog), const RawText(grassTuft)],
+                'dog',
+                const {'aria-hidden': 'true'},
+              ),
+              el(
+                'div',
+                [
+                  const RawText(leapingFoxBody),
+                  el('div', [RawText(fox)], 'fox-face'),
+                ],
+                'fox',
+                const {'aria-hidden': 'true'},
+              ),
             ]),
           ),
         ], 'font-lab reveal'),
         el('div', [
+          InstallCommand(
+            command: fonts.first.installCommand,
+            seed: 641,
+            followsFont: true,
+          ),
           anchor(
             SiteLinks.fontSource,
             [t('Download the font files')],
-          ),
-          el(
-            'code',
-            [t(fonts.first.installCommand)],
-            null,
-            {
-              'data-font-install': '',
-              'aria-live': 'polite',
-            },
           ),
           anchor('fonts/${licenceFile(recursivePackage)}', [
             t('Recursive licence'),
@@ -155,7 +185,9 @@ class ArtWall extends StatelessComponent {
   Component build(BuildContext context) {
     return pageSection(
       id: 'art',
+      classes: 'section--band section--band-pink',
       eyebrow: 'Icons and emoji',
+      art: SectionArt.palette,
       title: [t('A whole sketchbook of artwork')],
       lede:
           '${_count(assets.emojiCount)} emoji. '
@@ -176,19 +208,21 @@ class ArtWall extends StatelessComponent {
                 }),
               ],
               'emoji',
-              {'style': '--d:${index % 7}'},
+              {'style': '--d:${index % 8}'},
             ),
         ], 'emoji-wall reveal'),
         el('ul', [
           for (final icon in assets.icons)
             el('li', [
-              RawText(_iconSvg(icon)),
+              // A splash of marker sits a little off the lines, as it does
+              // behind a WiredIcon.
+              el('span', [RawText(_iconSvg(icon))], 'icon-art'),
               el('span', [t(icon.name)]),
             ], 'icon'),
         ], 'icon-wall reveal'),
         el('div', [
           anchor('docs/widgets/emoji', [t('Emoji guide')]),
-          anchor('docs/widgets/icons', [t('Icon catalogs')]),
+          anchor('docs/widgets/icons', [t('Icon catalogues')]),
         ], 'section-actions'),
       ],
     );
@@ -248,7 +282,7 @@ class CodeSample extends StatelessComponent {
     [
       ('a', '        body'),
       ('p', ': '),
-      ('t', 'Center'),
+      ('t', 'WiredMeadow'),
       ('p', '(child: '),
       ('t', 'WiredFilledButton'),
       ('p', '('),
@@ -275,6 +309,7 @@ class CodeSample extends StatelessComponent {
       id: 'code',
       classes: 'section--band section--band-sky',
       eyebrow: 'Start in minutes',
+      art: SectionArt.balloon,
       title: [t('A whole app in a handful of lines')],
       children: [
         el('div', [
@@ -312,7 +347,7 @@ class CodeSample extends StatelessComponent {
   }
 }
 
-/// What the code sample draws: an app bar and a button on sketch paper.
+/// What the code sample draws: an app bar, and a button in a meadow.
 class _AppPreview extends StatelessComponent {
   const _AppPreview();
 
@@ -325,24 +360,11 @@ class _AppPreview extends StatelessComponent {
         child: Component.fragment([
           el('div', [
             t('Hello'),
-            doodle(
-              width: 300,
-              height: 10,
-              stretch: true,
-              classes: 'app-preview-rule',
-              marks: [
-                Mark(
-                  roughCurve(Pen.playful.generator(416), [
-                    (2, 5),
-                    (150, 6),
-                    (298, 4),
-                  ]),
-                ),
-              ],
-            ),
+            ruledLine('app-preview-rule'),
           ], 'app-preview-bar'),
           el('div', [
             WiredButton(seed: 417, child: t('Press me')),
+            const Meadow(seed: 5, sun: true),
           ], 'app-preview-body'),
         ]),
       ),
@@ -366,6 +388,7 @@ class BeyondFlutter extends StatelessComponent {
         SiteLinks.jaspr,
         'Build with Jaspr',
         Tone.sun,
+        CardArt.butterfly,
       ),
       (
         'skribble_rough',
@@ -373,6 +396,7 @@ class BeyondFlutter extends StatelessComponent {
         SiteLinks.roughEngine,
         'Meet the engine',
         Tone.sky,
+        CardArt.pencil,
       ),
       (
         'Figma kit',
@@ -380,16 +404,18 @@ class BeyondFlutter extends StatelessComponent {
         SiteLinks.designKit,
         'Open the design kit',
         Tone.pink,
+        CardArt.daisy,
       ),
     ];
 
     return pageSection(
       id: 'beyond',
       eyebrow: 'Beyond Flutter',
+      art: SectionArt.kite,
       title: [t('The same hand, everywhere')],
       children: [
         el('div', [
-          for (final (index, (title, body, href, action, tone))
+          for (final (index, (title, body, href, action, tone, art))
               in cards.indexed)
             WiredCard(
               seed: 500 + index,
@@ -397,6 +423,7 @@ class BeyondFlutter extends StatelessComponent {
               fill: tone.paint,
               classes: 'beyond-card skribble-wobble reveal',
               child: Component.fragment([
+                art.component,
                 el('h3', [t(title)]),
                 para(body),
                 anchor(href, [t(action)], classes: 'arrow-link'),
@@ -408,7 +435,7 @@ class BeyondFlutter extends StatelessComponent {
   }
 }
 
-/// The closing call to action.
+/// The closing call to action, written in the sky over the footer's meadow.
 class Closing extends StatelessComponent {
   /// Creates the closing section.
   const Closing({super.key});
@@ -418,43 +445,31 @@ class Closing extends StatelessComponent {
     return el(
       'section',
       [
-        doodle(
-          width: 900,
-          height: 300,
-          stretch: true,
-          classes: 'closing-ink',
-          marks: [
-            Mark(
-              roughBox(
-                Pen.expressive.generator(600, fill: RoughFillStyle.solid),
-                900,
-                300,
-                inset: 8,
-              ),
-              fill: Tone.sun,
-              width: 2.6,
-              fillWidth: 2.2,
-            ),
-          ],
-        ),
-        const HeroConfetti(),
-        el('h2', [t('Grab a pen.')], null, {'id': 'closing-title'}),
+        const SkyScenery(classes: 'sky-scenery'),
         el('div', [
-          WiredButton(
-            href: SiteLinks.install,
-            seed: 610,
-            child: t('Install skribble'),
-          ),
-          WiredButton(
-            href: SiteLinks.github,
-            seed: 611,
-            variant: WiredButtonVariant.secondary,
-            child: t('Star on GitHub'),
-          ),
-        ], 'hero-actions'),
+          el('h2', [t('Grab a pen.')], null, {'id': 'closing-title'}),
+          para('It is a lovely day to draw something.'),
+          el('div', [
+            WiredButton(
+              href: SiteLinks.install,
+              seed: 610,
+              child: t('Install skribble'),
+            ),
+            WiredButton(
+              href: SiteLinks.github,
+              seed: 611,
+              variant: WiredButtonVariant.secondary,
+              child: t('Star on GitHub'),
+            ),
+          ], 'hero-actions'),
+        ], 'closing-copy reveal'),
       ],
-      'closing draw reveal',
+      'closing spring',
       {'aria-labelledby': 'closing-title'},
     );
   }
 }
+
+/// How wide to draw the outline of a font's pick before the page stretches it
+/// to fit.
+double _pickWidth(String label) => 36 + label.length * 9;

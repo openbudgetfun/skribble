@@ -42,20 +42,20 @@ let drawing = save.drawing();
 let svg = drawing.to_svg(Appearance::Light);
 ```
 
-| Recipe      | Draws                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------- |
-| `button`    | A rough rounded rectangle, filled with the accent for the primary action              |
-| `boxed`     | A rough rounded rectangle, optionally filled; the fill defaults to the marker         |
-| `card`      | A roomier rounded rectangle for grouped content, with a softened surface border       |
-| `circle`    | A rough ellipse, for stickers and step numbers                                        |
-| `badge`     | A small capsule filled with the accent                                                |
-| `input`     | A rounded frame around a text field in the idle control border tone                   |
-| `divider`   | A rough horizontal rule in the softened surface border tone                           |
-| `checkbox`  | A rough rounded square that fills with the active colour and gets a tick when checked |
-| `radio`     | A rough circle that fills with the active colour and gets a dot when selected         |
-| `switch`    | A capsule that fills with the active colour, and a knob that slides to the end        |
-| `progress`  | A 20 px rough track and a solid active filling as wide as the share done              |
-| `highlight` | An accent underline, circle, box, strike, or marker around text                       |
+| Recipe      | Draws                                                                                                 |
+| ----------- | ----------------------------------------------------------------------------------------------------- |
+| `button`    | A rough rounded rectangle, filled with the accent for the primary action and with paper for the rest  |
+| `boxed`     | A rough rounded rectangle, optionally filled; the fill defaults to the marker                         |
+| `card`      | A roomier rounded rectangle for grouped content, with a softened surface border                       |
+| `circle`    | A rough ellipse, for stickers and step numbers                                                        |
+| `badge`     | A small capsule filled with the accent                                                                |
+| `input`     | A rounded sheet of paper behind a text field, framed in the idle control border tone                  |
+| `divider`   | A rough horizontal rule in the softened surface border tone                                           |
+| `checkbox`  | A rough rounded square that fills with the active colour and gets a tick when checked; paper when not |
+| `radio`     | A rough circle that fills with the active colour and gets a dot when selected; paper when not         |
+| `switch`    | A capsule that fills with the active colour (paper when off), and a knob that slides to the end       |
+| `progress`  | A 20 px rough track with rounded ends and a solid active filling as wide as the share done            |
+| `highlight` | An accent underline, circle, box, strike, or marker around text                                       |
 
 Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build. An underline highlight defaults to the theme's accent colour and draws at twice `Theme::stroke_width` (4 px with Notebook's 2 px pen) as a slightly rising, bowed cubic, scaling with a custom pen; other pen marks default to ink at the base pen and marker highlights to the marker. A stretched underline does not know its final text height, so the recipe omits Flutter's 8%-of-height floor.
 

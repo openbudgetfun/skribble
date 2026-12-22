@@ -117,6 +117,11 @@ class WiredNavigationRail extends HookWidget {
   /// Ignored when the rail has no bounded height or is [scrollable].
   final double groupAlignment;
 
+  /// Whether to rule a line between the rail and the page beside it. Turn it
+  /// off where nothing is beside the rail, such as an open rail that fills a
+  /// phone.
+  final bool showDivider;
+
   /// The width of a compact rail, not counting its divider line.
   final double minWidth;
 
@@ -169,6 +174,7 @@ class WiredNavigationRail extends HookWidget {
     this.extended = false,
     this.labelType = WiredNavigationRailLabelType.all,
     this.groupAlignment = -1,
+    this.showDivider = true,
     this.minWidth = 72,
     this.minExtendedWidth = 256,
     this.backgroundColor,
@@ -211,7 +217,19 @@ class WiredNavigationRail extends HookWidget {
             children: [
               if (leading != null) ...[
                 const SizedBox(height: 8),
-                leading!,
+                // Beside labels, the leading widget starts above their
+                // icons instead of floating in the middle.
+                if (extended)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 16),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      heightFactor: 1,
+                      child: leading,
+                    ),
+                  )
+                else
+                  leading!,
                 const SizedBox(height: 8),
               ],
               const SizedBox(height: 8),
@@ -234,26 +252,28 @@ class WiredNavigationRail extends HookWidget {
       ),
     );
 
-    rail = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        rail,
-        SizedBox(
-          width: theme.inkExtent,
-          child: WiredCanvas(
-            painter: WiredLineBase(
-              x1: 0,
-              y1: 0,
-              x2: 0,
-              y2: double.infinity,
-              strokeWidth: theme.surfaceStrokeWidth,
-              borderColor: theme.surfaceBorderColor(),
+    if (showDivider) {
+      rail = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          rail,
+          SizedBox(
+            width: theme.inkExtent,
+            child: WiredCanvas(
+              painter: WiredLineBase(
+                x1: 0,
+                y1: 0,
+                x2: 0,
+                y2: double.infinity,
+                strokeWidth: theme.surfaceStrokeWidth,
+                borderColor: theme.surfaceBorderColor(),
+              ),
+              fillerType: RoughFilter.noFiller,
             ),
-            fillerType: RoughFilter.noFiller,
           ),
-        ),
-      ],
-    );
+        ],
+      );
+    }
 
     if (semanticLabel == null) return rail;
     return Semantics(container: true, label: semanticLabel, child: rail);
@@ -270,21 +290,17 @@ class WiredNavigationRail extends HookWidget {
         indicatorColor ??
         (colorCoded ? theme.accentAt(index) : theme.markerColor);
     final washed = selected && useIndicator;
-    final dimmed = theme.disabledTextColor.withValues(alpha: 0.5);
+    final dimmed = theme.disabledTextColor;
     final iconColor = dest.disabled
         ? dimmed
         : washed
         ? theme.onColor(wash)
-        : selected
-        ? theme.textColor
-        : theme.disabledTextColor;
-    final labelColor = dest.disabled
-        ? dimmed
-        : selected
-        ? theme.textColor
-        : theme.disabledTextColor;
+        : theme.textColor;
+    final labelColor = dest.disabled ? dimmed : theme.textColor;
+    final counted = dest.badge?.isNotEmpty ?? false;
+    final shownIcon = selected ? (dest.selectedIcon ?? dest.icon) : dest.icon;
     final icon = WiredNavigationIcon(
-      icon: selected ? (dest.selectedIcon ?? dest.icon) : dest.icon,
+      icon: shownIcon,
       color: iconColor,
       badge: dest.badge,
     );
@@ -326,16 +342,24 @@ class WiredNavigationRail extends HookWidget {
               radius: 24,
               duration: animationDuration,
               seed: index + 1,
-              padding: kWiredInkPadding.copyWith(left: 16, right: 16),
+              padding: kWiredInkPadding.copyWith(
+                left: 16,
+                right: constraints.maxWidth >= 200 ? 12 : 8,
+              ),
               child: Row(
                 children: [
-                  icon,
-                  // A count badge overhangs the icon's end, so the label
-                  // steps further away from it.
-                  SizedBox(
-                    width: dest.badge?.isNotEmpty ?? false ? 24 : 12,
-                  ),
-                  Flexible(child: label(14, onWash: true)),
+                  if (counted)
+                    WiredNavigationIcon(icon: shownIcon, color: iconColor)
+                  else
+                    icon,
+                  const SizedBox(width: 12),
+                  Expanded(child: label(15, onWash: true)),
+                  // A count sits at the end of the row, so every label starts
+                  // on one line.
+                  if (counted) ...[
+                    const SizedBox(width: 8),
+                    WiredNavigationCount(dest.badge),
+                  ],
                 ],
               ),
             ),
@@ -355,9 +379,9 @@ class WiredNavigationRail extends HookWidget {
                 WiredNavigationIndicator(
                   visible: washed,
                   color: wash,
-                  width: 56,
-                  height: 40,
-                  radius: 20,
+                  width: kWiredMarkerPill.width,
+                  height: kWiredMarkerPill.height,
+                  radius: kWiredMarkerPill.height / 2,
                   duration: animationDuration,
                   seed: index + 1,
                   child: icon,
@@ -366,7 +390,7 @@ class WiredNavigationRail extends HookWidget {
                   const SizedBox(height: 2),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: label(11),
+                    child: label(13),
                   ),
                 ],
               ],

@@ -319,11 +319,16 @@ class WiredSvgIcon extends HookWidget {
 
 /// Renders a hand-drawn version of a Flutter [IconData].
 ///
-/// Resolves the icon through the registered icon catalog (see
-/// `registerSkribbleIcons`). Without a catalog, about sixty common Material
-/// icons (home, search, check, close, the arrows and chevrons, and so on) are
-/// drawn with the matching `SkribbleGlyphs`. Anything else falls back to
-/// Flutter's [Icon] so the interface stays usable.
+/// Material icons that are line drawings already (arrows, chevrons, a tick, and
+/// the outlined home, search, mail, and so on) are drawn with the matching
+/// `SkribbleGlyphs`: one stroke of the pen for each line, whichever catalog is
+/// registered. Everything else, and any icon given a [fillStyle] or
+/// [markerColor] of its own, is resolved through the registered icon catalog
+/// (see `registerSkribbleIcons`).
+///
+/// Without a catalog, the solid versions of those icons take the glyphs too,
+/// and anything else falls back to Flutter's [Icon] so the interface stays
+/// usable.
 ///
 /// See [WiredSvgIcon] for [weight] and [fillStyle].
 class WiredIcon extends StatelessWidget {
@@ -384,11 +389,16 @@ class WiredIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final material = icon.fontFamily == 'MaterialIcons';
+    final line = material ? kSkribbleGlyphLines[icon.codePoint] : null;
+    // A catalog traces both edges of a line, which doubles it. Only its
+    // silhouettes can be coloured in, though.
+    final plain = fillStyle == WiredIconFillStyle.marker && markerColor == null;
     final data =
+        (plain ? line : null) ??
         lookupMaterialRoughIcon(icon) ??
-        (icon.fontFamily == 'MaterialIcons'
-            ? kSkribbleGlyphMaterialFallbacks[icon.codePoint]
-            : null);
+        line ??
+        (material ? kSkribbleGlyphMaterialFallbacks[icon.codePoint] : null);
     if (data == null) {
       return Icon(
         icon,

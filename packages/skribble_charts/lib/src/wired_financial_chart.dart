@@ -140,7 +140,7 @@ class WiredFinancialChart extends HookWidget {
                 child: Text(
                   description,
                   key: const ValueKey('chart-selection-details'),
-                  style: TextStyle(color: style.foreground, fontSize: 12),
+                  style: TextStyle(color: style.foreground, fontSize: 13),
                 ),
               ),
             ),

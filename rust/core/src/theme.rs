@@ -238,7 +238,7 @@ impl Theme {
 	///
 	/// In light mode this mixes 30% of the wash into paper in `OKLab`, matching
 	/// Flutter's `WiredThemeData.tintAt`. In dark mode this uses Flutter's
-	/// `WiredPalette.nightTint` (14% mix with 1.8× chroma lift and warm-hue
+	/// `WiredPalette.nightTint` (24% mix with 1.8× chroma lift and warm-hue
 	/// remapping) so tinted surfaces stay colourful on night paper while
 	/// keeping paper ink readable.
 	pub fn tint_at(&self, index: usize) -> Tone {
@@ -258,7 +258,8 @@ impl Theme {
 
 	/// Quiet ink for rules, cards, and other surfaces: 46% of the readable ink
 	/// mixed into `wash` (or paper when `wash` is `None`) in `OKLab`, matching
-	/// Flutter's `WiredThemeData.surfaceBorderColor`.
+	/// Flutter's `WiredThemeData.surfaceBorderColor`. In the dark appearance
+	/// the rim is always light, so a colourful card glows on night paper.
 	///
 	/// Custom ink colours (different from Notebook's default ink in that
 	/// appearance) stay at full strength.
@@ -275,7 +276,14 @@ impl Theme {
 				Some(wash) => alpha_blend(wash, palette.paper),
 				None => palette.paper,
 			};
-			mix(palette.on(base), base, weight)
+			// On night paper a coloured surface keeps a light rim. A darker
+			// one would melt into the page and leave the wash looking nibbled.
+			let ink = if appearance == Appearance::Dark {
+				palette.ink
+			} else {
+				palette.on(base)
+			};
+			mix(ink, base, weight)
 		};
 		Tone {
 			light: resolve(self.light, Appearance::Light, wash.map(|tone| tone.light)),
@@ -434,7 +442,7 @@ mod tests {
 
 		let sky_surface = theme.surface_border(Some(Tone::fixed(swatch::SKY)));
 		assert_eq!(sky_surface.light, Rgba::hex(0x4e_75_a0));
-		assert_eq!(sky_surface.dark, Rgba::hex(0x41_70_99));
+		assert_eq!(sky_surface.dark, Rgba::hex(0xb0_e4_fe));
 
 		let control = theme.control_border();
 		assert_eq!(control.light, Rgba::hex(0x63_58_76));
@@ -477,12 +485,12 @@ mod tests {
 	fn tint_at_matches_flutter_for_sunny_berry_and_quiet() {
 		let sunny = Theme::colorway(Colorway::Sunny);
 		let expected_sunny = [
-			(0xff_da_e8, 0x3a_12_56), // bubblegum
-			(0xd4_f0_ff, 0x1f_21_63), // sky
-			(0xfd_f5_cd, 0x4f_1d_4c), // sunshine (warm -> raspberry plum)
-			(0xd1_fb_e3, 0x16_2c_52), // mint
-			(0xe3_d8_ff, 0x2e_0a_65), // grape
-			(0xff_e4_d0, 0x54_14_33), // tangerine (warm -> wine)
+			(0xff_da_e8, 0x53_19_61), // bubblegum
+			(0xd4_f0_ff, 0x1f_34_78), // sky
+			(0xfd_f5_cd, 0x50_46_a7), // sunshine (warm -> dusky indigo)
+			(0xd1_fb_e3, 0x01_44_5a), // mint
+			(0xe3_d8_ff, 0x3c_0f_7c), // grape
+			(0xff_e4_d0, 0x7f_29_48), // tangerine (warm -> coral plum)
 		];
 		for (index, (light, dark)) in expected_sunny.into_iter().enumerate() {
 			let tint = sunny.tint_at(index);
@@ -503,12 +511,12 @@ mod tests {
 
 		let berry = Theme::colorway(Colorway::Berry);
 		let expected_berry = [
-			(0xff_cc_eb, 0x3d_00_58), // magenta
-			(0xe3_d8_ff, 0x2e_0a_65), // grape
-			(0xff_e4_d0, 0x54_14_33), // tangerine
-			(0xd2_fb_fd, 0x19_28_60), // aqua
-			(0xfd_f5_cd, 0x4f_1d_4c), // sunshine
-			(0xd1_fb_e3, 0x16_2c_52), // mint
+			(0xff_cc_eb, 0x57_00_66), // magenta
+			(0xe3_d8_ff, 0x3c_0f_7c), // grape
+			(0xff_e4_d0, 0x7f_29_48), // tangerine
+			(0xd2_fb_fd, 0x0b_40_74), // aqua
+			(0xfd_f5_cd, 0x50_46_a7), // sunshine
+			(0xd1_fb_e3, 0x01_44_5a), // mint
 		];
 		for (index, (light, dark)) in expected_berry.into_iter().enumerate() {
 			let tint = berry.tint_at(index);
@@ -527,7 +535,7 @@ mod tests {
 		}
 
 		let quiet = Theme::colorway(Colorway::Quiet);
-		assert_eq!(quiet.tint_at(0).dark, Rgba::hex(0x20_08_4d));
+		assert_eq!(quiet.tint_at(0).dark, Rgba::hex(0x24_0b_53));
 
 		// Running ink stays readable on every tint in every colourway.
 		for colorway in Colorway::ALL {

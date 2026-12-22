@@ -182,7 +182,7 @@ Widths are fractions of the stroke width, and lengths are measured in pen widths
 | `repeatWidth`        | `0.6`   | Width of repeat passes relative to the first          |
 | `repeatCoverage`     | `0.7`   | Share of each repeat pass that is inked               |
 | `closure`            | `2.5`   | How far a closed loop continues past its start        |
-| `closureDrift`       | `0.9`   | How far the closing stretch curls inward off the line |
+| `closureDrift`       | `0.45`  | How far the closing stretch curls inward off the line |
 
 `RoughPen.reach` is the furthest the ink extends outward from its centreline, in stroke widths. Painters reserve `strokeWidth * pen.reach` plus the rough displacement as bleed, which is why `WiredThemeData.inkExtent` grows with the pen.
 
@@ -749,7 +749,7 @@ Icons use a smaller runtime displacement so counters remain open at 24 pixels. S
 
 ### Solid polygon fills
 
-Solid fills preserve the shape's slightly perturbed polygon edges. They do not smooth rectangle corners into a spline: that would bulge past long button borders. Patterned fills still use their configured hachure strokes. Solid backgrounds remain opaque throughout ink animations.
+Solid fills preserve the shape's slightly perturbed polygon edges. They do not smooth rectangle corners into a spline: that would bulge past long button borders. The coat still lies a little loosely: the hand drifts somewhere new every 24 pixels and glides there in between, so corners get a nudge of their own while a curve stays round. Circles and ellipses fill along `ellipsePolygon`, whose points stray no more than a tenth of a pixel inside the curve, so the colour reaches the outline all the way round. Patterned fills still use their configured hachure strokes. Solid backgrounds remain opaque throughout ink animations.
 
 Icon rendering uses the same smooth displacement field for filled contours and authored SVG strokes. Theme-derived icon amplitude multiplies the base offset by `1 + 1.5 * lineWobble`, then by a size factor capped at 2. Gentle therefore keeps its earlier amplitude, while Playful and Expressive become visibly distinct. Explicit icon `drawConfig` values bypass this adjustment. The field removes its linear trend, anchors sampled corners and open-stroke endpoints, and adds opposing bends between anchors. This keeps interior stems upright as well as the whole silhouette. Wavelength grows with the contour's size so enlarged icons do not accumulate extra ripples. Displaced paths are cached for repeat paints.
 

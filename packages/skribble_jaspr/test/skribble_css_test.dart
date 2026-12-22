@@ -196,15 +196,15 @@ void main() {
       expect(root['--skribble-active'], '#60ccfc');
       expect(root['color-scheme'], 'light dark');
       expect(root['--skribble-tint-amount'], '30%');
-      expect(root['--skribble-night-tint-amount'], '14%');
+      expect(root['--skribble-night-tint-amount'], '24%');
       expect(root['--skribble-night-tint-lift'], '1.8');
       for (final (index, hex) in const [
-        (1, '#3a1256'),
-        (2, '#1f2163'),
-        (3, '#4f1d4c'),
-        (4, '#162c52'),
-        (5, '#2e0a65'),
-        (6, '#541433'),
+        (1, '#531961'),
+        (2, '#1f3478'),
+        (3, '#5046a7'),
+        (4, '#01445a'),
+        (5, '#3c0f7c'),
+        (6, '#7f2948'),
       ]) {
         expect(root['--skribble-night-tint-$index'], hex);
       }
@@ -348,7 +348,7 @@ void main() {
       expect(washed.atRules, contains('@supports selector(:has(*))'));
       expect(
         _squash(washed.declarations['stroke']!),
-        'color-mix(in oklab, var(--skribble-on-wash) 46%, '
+        'color-mix(in oklab, var(--skribble-ink) 46%, '
         'var(--skribble-fill, var(--skribble-accent)))',
       );
       final forced = rules.singleWhere(

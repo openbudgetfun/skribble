@@ -558,6 +558,11 @@ final Map<String, ExampleDefinition> examples = {
     source: "Builder(\n  builder: (context) {\n    final theme = WiredTheme.of(context);\n    return Text.rich(\n      TextSpan(\n        children: [\n          const TextSpan(text: 'Ink that '),\n          const WidgetSpan(\n            alignment: PlaceholderAlignment.middle,\n            child: WiredHighlight(child: Text('pops')),\n          ),\n          const TextSpan(text: ' off the '),\n          WidgetSpan(\n            alignment: PlaceholderAlignment.middle,\n            child: WiredHighlight(\n              style: WiredHighlightStyle.underline,\n              color: theme.accentAt(1),\n              delay: const Duration(milliseconds: 400),\n              child: const Text('page'),\n            ),\n          ),\n        ],\n      ),\n      style: const TextStyle(fontSize: 24),\n    );\n  },\n)",
     edits: [],
   ),
+  'meadow': ExampleDefinition(
+    builder: _meadow,
+    source: "WiredMeadow(\n  trees: 2,\n  child: Text(settings.label, style: const TextStyle(fontSize: 22)),\n)",
+    edits: [ExampleEdit(39, 53, ExampleParameter.label)],
+  ),
   'app-bar': ExampleDefinition(
     builder: _appBar,
     source: "WiredAppBar(title: Text(settings.label))",

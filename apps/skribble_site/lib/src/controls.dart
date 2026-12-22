@@ -1,3 +1,4 @@
+import 'package:jaspr/dom.dart' show RawText;
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 
@@ -32,7 +33,18 @@ Component sketchCheckbox(
         pens: pens,
         classes: 'check-box',
         marks: (pen) => [
-          Mark(roughBox(pen.generator(seed), 28, 28, inset: 2.5)),
+          // Idle, the box is bare paper in the lighter control pen.
+          Mark(
+            roughBox(
+              pen.generator(seed, fill: RoughFillStyle.solid),
+              28,
+              28,
+              inset: 2.5,
+              radius: 4,
+            ),
+            fill: Tone.paper,
+            width: 1.5,
+          ),
         ],
       ),
       penDoodle(
@@ -48,14 +60,15 @@ Component sketchCheckbox(
               pen.generator(seed + 41, fill: RoughFillStyle.solid),
               28,
               28,
-              inset: 3.5,
+              inset: 2.5,
+              radius: 4,
             ),
             fill: Tone.sky,
-            width: 0.01,
           ),
           Mark(
-            roughCurve(pen.generator(seed + 40), [(5, 15), (11, 22), (25, 3)]),
+            roughTick(),
             width: 3,
+            classes: 'tick',
           ),
         ],
       ),
@@ -77,7 +90,8 @@ Component sketchCheckbox(
   ], 'task');
 }
 
-/// A switch: a hatched track with a knob that slides across when on.
+/// A switch: a round-ended track with a knob inside it that slides across
+/// when on.
 Component sketchSwitch(
   String label, {
   required int seed,
@@ -94,17 +108,19 @@ Component sketchSwitch(
     }),
     el('span', [
       penDoodle(
-        width: 58,
-        height: 32,
+        width: 60,
+        height: 28,
         pens: pens,
         classes: 'switch-track',
         marks: (pen) => [
           Mark(
             pen
                 .generator(seed, fill: RoughFillStyle.solid)
-                .roundedRectangle(3, 3, 52, 26, 13, 13, 13, 13),
-            // Switched on, the track fills with the active colour.
+                .roundedRectangle(3, 5, 54, 18, 9, 9, 9, 9),
+            // Paper while off. Switched on, the track fills with the active
+            // colour.
             fill: Tone.sky,
+            width: 1.6,
           ),
         ],
       ),
@@ -115,15 +131,15 @@ Component sketchSwitch(
         classes: 'switch-knob',
         marks: (pen) => [
           Mark(
-            roughOval(
+            roughDisc(
               pen.generator(seed + 1, fill: RoughFillStyle.solid),
               24,
-              24,
-              inset: 2,
+              inset: 2.4,
             ),
-            // A paper knob, as in skribble's Flutter switch; the track
-            // carries the active colour.
+            // A paper knob a little taller than its track, as in skribble's
+            // Flutter switch; the track carries the active colour.
             fill: Tone.paper,
+            width: 1.6,
           ),
         ],
       ),
@@ -138,7 +154,7 @@ Component sketchRadio(
   required int seed,
   bool checked = false,
 }) {
-  final g = Pen.playful.generator(seed);
+  final g = Pen.gentle.generator(seed, fill: RoughFillStyle.solid);
 
   return el('label', [
     el('input', const [], 'control', {
@@ -152,7 +168,13 @@ Component sketchRadio(
         width: 28,
         height: 28,
         classes: 'check-box',
-        marks: [Mark(roughOval(g, 28, 28, inset: 2.5))],
+        marks: [
+          Mark(
+            roughDisc(g, 28, inset: 2),
+            fill: Tone.paper,
+            width: 1.5,
+          ),
+        ],
       ),
       doodle(
         width: 28,
@@ -162,18 +184,16 @@ Component sketchRadio(
         // colour, and an ink dot in the middle.
         marks: [
           Mark(
-            roughOval(
-              Pen.playful.generator(seed + 1, fill: RoughFillStyle.solid),
+            roughDisc(
+              Pen.gentle.generator(seed + 1, fill: RoughFillStyle.solid),
               28,
-              28,
-              inset: 2.5,
+              inset: 2,
             ),
             fill: Tone.sky,
           ),
           Mark(
-            roughOval(
-              Pen.playful.generator(seed + 2, fill: RoughFillStyle.solid),
-              28,
+            roughDisc(
+              Pen.gentle.generator(seed + 2, fill: RoughFillStyle.solid),
               28,
               inset: 9,
             ),
@@ -191,22 +211,27 @@ Component sketchRadio(
 /// A filter chip that fills with a solid marker wash when selected, so no
 /// stroke crosses its label.
 Component sketchChip(String label, {required int seed, bool checked = false}) {
+  // Drawn close to the size it is shown at, so stretching never squashes its
+  // round ends.
+  final width = 34.0 + label.length * 9 + (checked ? 22 : 0);
+
   return el('label', [
     el('input', const [], 'control', {
       'type': 'checkbox',
       if (checked) 'checked': '',
     }),
     doodle(
-      width: 120,
+      width: width,
       height: 40,
       stretch: true,
       classes: 'chip-fill',
       marks: [
         Mark(
           roughBox(
-            Pen.playful.generator(seed, fill: RoughFillStyle.solid),
-            120,
+            Pen.gentle.generator(seed, fill: RoughFillStyle.solid),
+            width,
             40,
+            radius: 17,
           ),
           stroke: Tone.paper,
           fill: Tone.sun,
@@ -215,15 +240,52 @@ Component sketchChip(String label, {required int seed, bool checked = false}) {
       ],
     ),
     doodle(
-      width: 120,
+      width: width,
       height: 40,
       stretch: true,
       classes: 'chip-line',
-      marks: [Mark(roughBox(Pen.playful.generator(seed + 1), 120, 40))],
+      marks: [
+        Mark(
+          // Bare paper until the marker wash is swiped over it.
+          roughBox(
+            Pen.gentle.generator(seed + 1, fill: RoughFillStyle.solid),
+            width,
+            40,
+            radius: 17,
+          ),
+          fill: Tone.paper,
+          width: 1.5,
+        ),
+      ],
     ),
-    el('span', [t(label)], 'chip-label'),
+    el('span', [
+      doodle(
+        width: 16,
+        height: 16,
+        classes: 'chip-tick',
+        marks: [
+          Mark(
+            // One tick for every chip, so none is ticked harder.
+            roughCurve(Pen.playful.generator(242), [
+              (2, 9),
+              (6, 13),
+              (14, 3),
+            ]),
+          ),
+        ],
+      ),
+      t(label),
+    ], 'chip-label'),
   ], 'chip');
 }
+
+/// One stroke of the finest pen from edge to edge, as WiredAppBar and
+/// WiredTabBar rule it.
+Component ruledLine(String classes) => RawText(
+  '<svg class="ruled-line $classes" viewBox="0 0 300 6" '
+  'preserveAspectRatio="none" aria-hidden="true" focusable="false"> '
+  '<path d="M0 3.2Q60 2 124 3T230 3.4 300 2.6"/></svg>',
+);
 
 /// A single-line text field with a rough frame that redraws on focus.
 Component sketchField(
@@ -240,7 +302,18 @@ Component sketchField(
         height: 48,
         stretch: true,
         classes: 'field-ink',
-        marks: [Mark(roughBox(Pen.playful.generator(seed), 260, 48))],
+        marks: [
+          // Paper inside, so the field stands off the card's wash.
+          Mark(
+            roughBox(
+              Pen.playful.generator(seed, fill: RoughFillStyle.solid),
+              260,
+              48,
+            ),
+            fill: Tone.paper,
+            width: 1.3,
+          ),
+        ],
       ),
       doodle(
         width: 260,
@@ -250,8 +323,6 @@ Component sketchField(
         marks: [
           Mark(
             roughBox(Pen.playful.generator(seed + 1), 260, 48),
-            stroke: Tone.coral,
-            width: 2.6,
           ),
         ],
       ),
@@ -277,47 +348,65 @@ Component sketchSlider(
       el('label', [t(label)], 'field-label', {'for': id}),
       el('output', [t('$value')], 'slider-value', {'for': id}),
     ], 'slider-head'),
-    el('div', [
-      doodle(
-        width: 260,
-        height: 20,
-        stretch: true,
-        classes: 'slider-track',
-        marks: [
-          Mark(
-            roughCurve(Pen.playful.generator(seed), [
-              (4, 11),
-              (90, 8),
-              (180, 12),
-              (256, 9),
-            ]),
-          ),
-        ],
-      ),
-      el('input', const [], 'range', {
-        'id': id,
-        'type': 'range',
-        'min': '0',
-        'max': '100',
-        'value': '$value',
-      }),
-    ], 'slider'),
+    el(
+      'div',
+      [
+        // One stroke, even to its far end, as skribble's Flutter sliders draw
+        // it.
+        const RawText(
+          '<svg class="ink ink--stretch slider-track" viewBox="0 0 260 20" '
+          'preserveAspectRatio="none" aria-hidden="true" focusable="false"> '
+          '<path d="M3 10c0-1.1 67-1.3 127-.9s100-.1 126-.2c1.6 .5 1.6 1.5 0 '
+          '2-26 .1-66 .2-126 .3s-127-.1-127-1.2z"/></svg>',
+        ),
+        el('input', const [], 'range', {
+          'id': id,
+          'type': 'range',
+          'min': '0',
+          'max': '100',
+          'value': '$value',
+        }),
+      ],
+      'slider',
+      {'style': '--v:$value'},
+    ),
   ], 'field');
 }
 
-/// The rough knob drawn on every range thumb, as a CSS `url()` value.
-String sliderThumbDataUri() {
+/// The rough knob drawn on every range thumb, as a CSS `url()` value: paper
+/// with an ink edge, as skribble's sliders draw it. An image cannot read the
+/// page's colours, so [night] paper has a knob of its own.
+String sliderThumbDataUri({bool night = false}) {
   final ink = RoughSvg.fromDrawable(
-    Pen.playful
-        .generator(91, fill: RoughFillStyle.solid)
-        .ellipse(14, 14, 22, 22),
+    roughDisc(Pen.gentle.generator(91, fill: RoughFillStyle.solid), 28),
   );
+  final (paper, line) = night ? ('#181232', '#ffffff') : ('#ffffff', '#2a1a40');
   final svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">',
-    // The knob takes the active colour, as skribble's sliders do.
-    '<path d="${ink.solid}" fill="#60ccfc"/>',
-    '<path d="${ink.outline}" fill="none" stroke="#2a1a40" ',
+    '<path d="${ink.solid}" fill="$paper"/>',
+    '<path d="${ink.outline}" fill="none" stroke="$line" ',
     'stroke-width="2" stroke-linecap="round"/></svg>',
+  ].join();
+
+  return 'url("data:image/svg+xml,${Uri.encodeComponent(svg)}")';
+}
+
+/// The outline of a large card, as a CSS `border-image` source.
+///
+/// A drawing stretched over a big card squashes its corners into ellipses,
+/// so this one is cut in nine: the corners keep their shape and only the
+/// sides stretch. [night] paper has a frame of its own, because an image
+/// cannot read the page's colours. Its corners are 40 units square.
+String sheetFrameDataUri({bool night = false}) {
+  final ink = RoughSvg.fromDrawable(
+    Pen.gentle.generator(96).roundedRectangle(3, 3, 394, 394, 18, 18, 18, 18),
+  ).compact(fractionDigits: 1);
+  final line = night ? '#8f87b8' : '#7b6f8c';
+  final svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" ',
+    'width="400" height="400">',
+    '<path d="${ink.outline}" fill="none" stroke="$line" ',
+    'stroke-width="1.4" stroke-linecap="round"/></svg>',
   ].join();
 
   return 'url("data:image/svg+xml,${Uri.encodeComponent(svg)}")';

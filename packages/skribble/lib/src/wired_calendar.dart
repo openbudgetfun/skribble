@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'wired_chevron.dart';
-import 'wired_highlight.dart';
+import 'wired_month_grid.dart';
 import 'wired_theme.dart';
 
 /// A full month calendar with hand-drawn cell borders.
 ///
-/// The currently [selected] date is marked with a highlighter swipe. Changing
+/// Today is underlined, and the currently [selected] date is marked with a
+/// highlighter swipe. Changing
 /// [selected] from the parent moves the mark, and the calendar shows that
 /// date's month. Tapping a day selects it and calls [onSelected] with the
 /// new value.
@@ -16,7 +16,7 @@ import 'wired_theme.dart';
 /// as `Monday, June 15, 2026`, and reporting whether it is selected.
 ///
 /// See also:
-///  * `WiredCalendarDatePicker`, which wraps Flutter's `CalendarDatePicker`.
+///  * `WiredCalendarDatePicker`, which adds bounds and a choice of years.
 ///  * `WiredDatePicker`, which shows a date picker dialog.
 class WiredCalendar extends HookWidget {
   /// The selected date, or null for none. Accepts any string
@@ -59,10 +59,9 @@ class WiredCalendar extends HookWidget {
       padding: const EdgeInsets.all(10),
       child: Column(
         children: [
-          _buildWeekdaysNav(
-            monthYear: '${_months[date.month - 1]} ${date.year}',
-            color: theme.textColor,
-            onPre: () {
+          WiredMonthHeader(
+            title: '${_months[date.month - 1]} ${date.year}',
+            onPrevious: () {
               final d = firstOfMonthDate.value;
               firstOfMonthDate.value = DateTime(d.year, d.month - 1, 1);
             },
@@ -71,12 +70,11 @@ class WiredCalendar extends HookWidget {
               firstOfMonthDate.value = DateTime(d.year, d.month + 1, 1);
             },
           ),
-          const SizedBox(height: 20.0),
-          _buildWeeksHeaderUI(theme: theme),
+          const SizedBox(height: 4),
+          const WiredWeekdayRow(initials: _weekdayInitials),
           Expanded(
             child: _buildWeekdaysUI(
               weeks: weeks,
-              theme: theme,
               onSelect: (cell) {
                 if (selectedDate.value == cell.value) return;
                 selectedDate.value = cell.value;
@@ -115,6 +113,8 @@ List<CalendarCell> _computeCalendar(
   final leading = firstDayInMonth.weekday % 7;
   final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
   final amountOfWeeks = ((leading + daysInMonth) / 7).ceil();
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
 
   return [
     for (var index = 0; index < amountOfWeeks * 7; index++)
@@ -128,7 +128,9 @@ List<CalendarCell> _computeCalendar(
           value: _format(day),
           text: day.day.toString(),
           selected: selected != null && day == selected,
+          today: day == today,
           dimmed: !inMonth,
+          // Quieter, but still a day to tap, so it stays legible.
           color: inMonth ? theme.textColor : theme.disabledTextColor,
           semanticLabel:
               '${_weekdays[day.weekday % 7]}, '
@@ -138,94 +140,9 @@ List<CalendarCell> _computeCalendar(
   ];
 }
 
-Widget _buildWeekdaysNav({
-  required String monthYear,
-  required Color color,
-  required VoidCallback onPre,
-  required VoidCallback onNext,
-}) {
-  Widget navButton(bool next, String label, VoidCallback onTap) {
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        // A pen-drawn chevron in a full 48-pixel tap target.
-        child: SizedBox.square(
-          dimension: 48,
-          child: CustomPaint(
-            painter: WiredChevronPainter(next: next, color: color),
-          ),
-        ),
-      ),
-    );
-  }
-
-  return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 10.0),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        navButton(false, 'Previous month', onPre),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Semantics(
-              liveRegion: true,
-              // The month shrinks to one line rather than stacking its words.
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  monthYear,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 22,
-                    color: color,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        navButton(true, 'Next month', onNext),
-      ],
-    ),
-  );
-}
-
-Widget _buildWeeksHeaderUI({required WiredThemeData theme}) {
-  return ExcludeSemantics(
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        for (final weekday in _weekdaysShort)
-          Expanded(
-            // A narrow screen or large text shrinks the name rather than
-            // breaking it over two lines.
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: _buildCell(
-                weekday,
-                fontWeight: FontWeight.bold,
-                fontSize: 14.0,
-                color: theme.textColor,
-                theme: theme,
-              ),
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
 Widget _buildWeekdaysUI({
   required List<CalendarCell> weeks,
   required void Function(CalendarCell) onSelect,
-  required WiredThemeData theme,
 }) {
   // Rows keep a day's height however wide the month is, so a wide calendar
   // spreads its days across rather than stretching each week into a tall
@@ -246,11 +163,11 @@ Widget _buildWeekdaysUI({
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onSelect(week),
-            child: _buildCell(
+            child: WiredDayCell(
               week.text,
               selected: week.selected,
-              color: week.selected ? theme.onMarkerColor : week.color,
-              theme: theme,
+              today: week.today,
+              color: week.color,
             ),
           ),
         ),
@@ -258,75 +175,12 @@ Widget _buildWeekdaysUI({
   );
 }
 
-Widget _buildCell(
-  String text, {
-  bool selected = false,
-  double width = 45.0,
-  double height = 50.0,
-  FontWeight fontWeight = FontWeight.w500,
-  // Smaller than a heading so the selection circle keeps its ink padding
-  // with tall typefaces.
-  double fontSize = 18.0,
-  Color? color,
-  required WiredThemeData theme,
-}) {
-  final label = SizedBox(
-    width: width,
-    height: height,
-    child: Center(
-      child: _wiredText(
-        text,
-        fontWeight: fontWeight,
-        fontSize: fontSize,
-        color: color,
-      ),
-    ),
-  );
-  if (!selected) return label;
-  // The selected day is marked with the highlighter, a swipe behind its
-  // number like every skribble selection. Unlike a circle it hugs the
-  // number, so a two-digit day still fits a phone-width cell.
-  return SizedBox(
-    width: width,
-    height: height,
-    child: Center(
-      child: WiredHighlight(
-        color: theme.markerColor,
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        seed: text.hashCode,
-        child: _wiredText(
-          text,
-          fontWeight: FontWeight.w700,
-          fontSize: fontSize,
-          color: color,
-        ),
-      ),
-    ),
-  );
-}
-
-Widget _wiredText(
-  String text, {
-  FontWeight fontWeight = FontWeight.w500,
-  double fontSize = 18.0,
-  Color? color,
-}) {
-  return Text(
-    text,
-    textAlign: TextAlign.center,
-    style: TextStyle(
-      fontWeight: fontWeight,
-      fontSize: fontSize,
-      color: color,
-    ),
-  );
-}
-
 String _format(DateTime d) {
   return '${d.year}${d.month.toString().padLeft(2, '0')}${d.day.toString().padLeft(2, '0')}';
 }
 
-const _weekdaysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/// As `WiredCalendarDatePicker` heads its columns in English.
+const _weekdayInitials = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const _weekdays = [
   'Sunday',
   'Monday',
@@ -368,6 +222,9 @@ class CalendarCell {
   /// Whether the cell belongs to a neighbouring month.
   final bool dimmed;
 
+  /// Whether the cell is the current date, which is underlined.
+  final bool today;
+
   /// Whether the cell cannot be selected.
   final bool disabled;
 
@@ -386,6 +243,7 @@ class CalendarCell {
     required this.dimmed,
     this.color,
     this.disabled = false,
+    this.today = false,
     this.semanticLabel,
   });
 }

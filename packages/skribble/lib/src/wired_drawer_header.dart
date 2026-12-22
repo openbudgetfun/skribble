@@ -2,9 +2,19 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
+
+/// The colour a header wears on its own: a splash of the second wash (sky in
+/// the sunny colourway), soft enough for the theme's ink on day and night
+/// paper. The drawer around it draws the outline.
+Color _splash(WiredThemeData theme) {
+  final wash = theme.accentAt(1);
+  return theme.fillColor.computeLuminance() < 0.2
+      ? WiredPalette.nightTint(wash, theme.fillColor)
+      : theme.tintAt(1, amount: 0.5);
+}
 
 /// A hand-drawn drawer header corresponding to Flutter's `DrawerHeader`.
 ///
@@ -54,11 +64,10 @@ class WiredDrawerHeader extends HookWidget {
                 child: WiredCanvas(
                   painter: WiredRectangleBase(
                     strokeWidth: theme.surfaceStrokeWidth,
-                    fillColor: theme.borderColor.withValues(alpha: 0.06),
-                    borderColor: theme.surfaceBorderColor(),
+                    fillColor: _splash(theme),
+                    borderColor: const Color(0x00000000),
                   ),
-                  fillerType: RoughFilter.hachureFiller,
-                  fillerConfig: FillerConfig.build(hachureGap: 4.0),
+                  fillerType: RoughFilter.solidFiller,
                 ),
               ),
             // Content
@@ -155,11 +164,10 @@ class WiredUserAccountsDrawerHeader extends HookWidget {
                 child: WiredCanvas(
                   painter: WiredRectangleBase(
                     strokeWidth: theme.surfaceStrokeWidth,
-                    fillColor: theme.borderColor.withValues(alpha: 0.08),
-                    borderColor: theme.surfaceBorderColor(),
+                    fillColor: _splash(theme),
+                    borderColor: const Color(0x00000000),
                   ),
-                  fillerType: RoughFilter.hachureFiller,
-                  fillerConfig: FillerConfig.build(hachureGap: 4.0),
+                  fillerType: RoughFilter.solidFiller,
                 ),
               ),
             // Content
@@ -191,7 +199,7 @@ class WiredUserAccountsDrawerHeader extends HookWidget {
                       DefaultTextStyle.merge(
                         style: TextStyle(
                           color: theme.textColor,
-                          fontSize: 14,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
                         ),
                         child: accountName!,
@@ -199,8 +207,8 @@ class WiredUserAccountsDrawerHeader extends HookWidget {
                     if (accountEmail != null)
                       DefaultTextStyle.merge(
                         style: TextStyle(
-                          color: theme.textColor.withValues(alpha: 0.7),
-                          fontSize: 12,
+                          color: theme.textColor,
+                          fontSize: 14,
                         ),
                         child: accountEmail!,
                       ),

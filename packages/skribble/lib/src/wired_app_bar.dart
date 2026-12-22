@@ -29,6 +29,11 @@ class WiredAppBar extends HookWidget implements PreferredSizeWidget {
   /// The bar's background. Defaults to transparent.
   final Color? backgroundColor;
 
+  /// The widest the leading control, title, and actions spread, centred over a
+  /// page whose content is held to a column. The ink line still runs from
+  /// edge to edge. Null spreads them to the bar's ends.
+  final double? contentWidth;
+
   /// Creates a hand-drawn app bar.
   const WiredAppBar({
     super.key,
@@ -37,6 +42,7 @@ class WiredAppBar extends HookWidget implements PreferredSizeWidget {
     this.actions,
     this.height = 56.0,
     this.backgroundColor,
+    this.contentWidth,
   });
 
   @override
@@ -57,35 +63,46 @@ class WiredAppBar extends HookWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             // Text in the fixed-height toolbar stops growing at the same
             // scale as Material's app bar title.
+            alignment: Alignment.center,
             child: MediaQuery.withClampedTextScaling(
               maxScaleFactor: _kMaxTitleTextScaleFactor,
-              child: Row(
-                children: [
-                  ?leading,
-                  if (title != null)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Semantics(
-                          header: true,
-                          child: DefaultTextStyle.merge(
-                            style: TextStyle(
-                              color: theme.textColor,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: contentWidth ?? double.infinity,
+                ),
+                child: Row(
+                  children: [
+                    ?leading,
+                    if (title != null)
+                      Expanded(
+                        child: Padding(
+                          // Without a leading control the title starts 16 from
+                          // the edge, in line with the page below.
+                          padding: EdgeInsetsDirectional.only(
+                            start: leading == null ? 8 : 16,
+                            end: 16,
+                          ),
+                          child: Semantics(
+                            header: true,
+                            child: DefaultTextStyle.merge(
+                              style: TextStyle(
+                                color: theme.textColor,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              child: title!,
                             ),
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.ellipsis,
-                            child: title!,
                           ),
                         ),
-                      ),
-                    )
-                  else
-                    const Spacer(),
-                  ...?actions,
-                ],
+                      )
+                    else
+                      const Spacer(),
+                    ...?actions,
+                  ],
+                ),
               ),
             ),
           ),

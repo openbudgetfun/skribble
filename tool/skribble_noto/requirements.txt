@@ -7,3 +7,4 @@ pillow==12.3.0
 pyclipper==1.4.0
 scikit-image==0.26.0
 scipy==1.18.1
+uharfbuzz==0.57.0

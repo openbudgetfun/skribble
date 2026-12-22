@@ -1,13 +1,23 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/day_leaf.dart';
+import 'package:skribble_storybook/components/picked_note.dart';
+import 'package:skribble_storybook/components/spring_day.dart';
 
 import '../support/skribble_fonts.dart';
 
 const _title = 'WiredFloatingActionButton';
 const _demo = Key('demo');
+
+double _contrast(Color a, Color b) {
+  final (one, other) = (a.computeLuminance(), b.computeLuminance());
+  return (math.max(one, other) + .05) / (math.min(one, other) + .05);
+}
 
 void main() {
   setUpAll(loadSkribbleFonts);
@@ -18,33 +28,36 @@ void main() {
   );
   final day = WiredThemeData.colorway(WiredColorway.sunny);
 
-  Future<void> pumpSection(
-    WidgetTester tester, {
+  /// Pumps [home] on a screen [width] by [height] in [theme].
+  Future<void> pump(
+    WidgetTester tester,
+    Widget home, {
     double width = 360,
+    double height = 800,
     double scale = 1,
     WiredThemeData? theme,
     TextDirection direction = TextDirection.ltr,
   }) async {
     tester.view
-      ..physicalSize = Size(width, 800)
+      ..physicalSize = Size(width, height)
       ..devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
+    final paper = theme ?? day;
     await tester.pumpWidget(
       WiredMaterialApp(
-        wiredTheme: theme ?? night,
+        wiredTheme: paper,
         home: Directionality(
           textDirection: direction,
-          child: const ShowcaseList(
-            children: [
-              ShowcaseSection(
-                title: _title,
-                index: 0,
-                children: [SizedBox(key: _demo, height: 48)],
-              ),
-            ],
+          child: DefaultTextStyle(
+            style: TextStyle(
+              fontFamily: paper.qualifiedFontFamily,
+              fontSize: 16,
+              color: paper.textColor,
+            ),
+            child: home,
           ),
         ),
       ),
@@ -53,106 +66,529 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
-  final card = find.byType(WiredCard);
-  final heading = find.text(_title);
-
-  testWidgets('night outline mixes the wash into the panel tint', (
+  Future<void> pumpSection(
+    WidgetTester tester, {
+    double width = 360,
+    double scale = 1,
+    WiredThemeData? theme,
+    TextDirection direction = TextDirection.ltr,
+    bool lead = false,
+  }) => pump(
     tester,
-  ) async {
-    await pumpSection(tester);
-    final wash = night.accentAt(0);
-    final panel = WiredPalette.nightTint(wash, night.fillColor);
-    expect(tester.widget<WiredCard>(card).color, panel);
-    expect(
-      WiredTheme.of(tester.element(card)).borderColor,
-      WiredPalette.mix(wash, panel, 0.4),
-    );
-    expect(
-      tester.widget<WiredHighlight>(find.byType(WiredHighlight)).color,
-      wash,
-    );
-  });
+    ShowcaseList(
+      seed: 1,
+      tagline: 'Hello, spring.',
+      children: [
+        ShowcaseSection(
+          title: _title,
+          index: 0,
+          lead: lead,
+          children: const [SizedBox(key: _demo, height: 48)],
+        ),
+      ],
+    ),
+    width: width,
+    scale: scale,
+    theme: theme ?? night,
+    direction: direction,
+  );
 
-  testWidgets('demo controls retain the page ink at night', (tester) async {
-    await pumpSection(tester);
-    expect(
-      WiredTheme.of(tester.element(find.byKey(_demo))).borderColor,
-      night.borderColor,
-    );
-  });
+  final card = find.byType(WiredCard);
+  final heading = find.byType(ShowcaseTitle);
+  final swipes = find.descendant(
+    of: heading,
+    matching: find.byType(WiredHighlight),
+  );
+  final lines = find.descendant(of: heading, matching: find.byType(Text));
 
-  testWidgets('day panel keeps its tint and normal outline', (tester) async {
-    await pumpSection(tester, theme: day);
-    expect(tester.widget<WiredCard>(card).color, day.tintAt(0, amount: 0.22));
-    expect(WiredTheme.of(tester.element(card)).borderColor, day.borderColor);
-  });
+  List<String> written(WidgetTester tester) => [
+    for (final line in tester.widgetList<Text>(lines)) line.data!,
+  ];
+  double lettering(WidgetTester tester) =>
+      tester.widget<Text>(lines.first).style!.fontSize!;
 
-  for (final (paper, theme) in [('day', day), ('night', night)]) {
-    testWidgets('enlarged heading uses page ink on $paper paper', (
-      tester,
-    ) async {
-      await pumpSection(tester, width: 320, scale: 2, theme: theme);
-      expect(find.byType(WiredHighlight), findsNothing);
-      final paragraph = tester.renderObject<RenderParagraph>(heading);
-      expect(paragraph.text.style?.color, theme.textColor);
-      expect(find.bySemanticsLabel(_title), findsOneWidget);
-    });
-  }
-
-  for (final width in [320.0, 360.0]) {
-    testWidgets('wraps whole words at $width pixels and 200% text', (
-      tester,
-    ) async {
-      await pumpSection(tester, width: width, scale: 2);
-      final paragraph = tester.renderObject<RenderParagraph>(heading);
-      expect(paragraph.didExceedMaxLines, isFalse);
-      final text = paragraph.text.toPlainText(includeSemanticsLabels: false);
-      expect(text.replaceAll('\u200B', ''), _title);
-      final rows = <int>{};
-      for (final word in ['Wired', 'Floating', 'Action', 'Button']) {
-        final start = text.indexOf(word);
-        final boxes = paragraph.getBoxesForSelection(
-          TextSelection(baseOffset: start, extentOffset: start + word.length),
-        );
-        expect(boxes, hasLength(1), reason: word);
-        rows.add(boxes.single.top.round());
-      }
-      expect(rows.length, greaterThan(1));
+  group('a section', () {
+    testWidgets('glows in its wash at night', (tester) async {
+      await pumpSection(tester);
+      final wash = night.accentAt(0);
+      final panel = WiredPalette.nightTint(wash, night.fillColor);
+      expect(tester.widget<WiredCard>(card).color, panel);
       expect(
-        tester.getRect(heading).bottom,
+        WiredTheme.of(tester.element(card)).borderColor,
+        WiredPalette.mix(wash, panel, .75),
+      );
+      expect(tester.widget<WiredHighlight>(swipes.first).color, wash);
+    });
+
+    testWidgets('leaves its demos the page ink at night', (tester) async {
+      await pumpSection(tester);
+      expect(
+        WiredTheme.of(tester.element(find.byKey(_demo))).borderColor,
+        night.borderColor,
+      );
+    });
+
+    testWidgets('keeps a soft tint and the usual outline by day', (
+      tester,
+    ) async {
+      await pumpSection(tester, theme: day);
+      expect(tester.widget<WiredCard>(card).color, day.tintAt(0));
+      expect(WiredTheme.of(tester.element(card)).borderColor, day.borderColor);
+    });
+
+    testWidgets('gives yellow and orange a stronger tint by day', (
+      tester,
+    ) async {
+      expect(showcaseTint(day, 1), day.tintAt(1));
+      expect(showcaseTint(day, 2), day.tintAt(2, amount: .3 * 1.4));
+      expect(showcaseTint(day, 5), day.tintAt(5, amount: .3 * 1.4));
+    });
+
+    testWidgets('that leads wears a band of the full wash', (tester) async {
+      await pumpSection(tester, theme: day, lead: true);
+      expect(find.byType(ShowcaseBand), findsOneWidget);
+      // The name is swiped in paper there, as the band is the wash itself.
+      expect(
+        tester.widget<WiredHighlight>(swipes.first).color,
+        isNot(day.accentAt(0)),
+      );
+      expect(
+        tester.getRect(find.byType(ShowcaseBand)).bottom,
         lessThanOrEqualTo(tester.getRect(find.byKey(_demo)).top),
       );
     });
-  }
-
-  testWidgets('wide heading fits on one line', (tester) async {
-    await pumpSection(tester, width: 768);
-    expect(
-      find.ancestor(of: heading, matching: find.byType(WiredHighlight)),
-      findsOneWidget,
-    );
-    final paragraph = tester.renderObject<RenderParagraph>(heading);
-    final boxes = paragraph.getBoxesForSelection(
-      TextSelection(
-        baseOffset: 0,
-        extentOffset: paragraph.text
-            .toPlainText(includeSemanticsLabels: false)
-            .length,
-      ),
-    );
-    expect({for (final box in boxes) box.top.round()}, hasLength(1));
   });
 
-  testWidgets('wrapped RTL heading exposes one continuous name', (
-    tester,
-  ) async {
-    await pumpSection(
+  group('ShowcaseTitle', () {
+    for (final (paper, theme) in [('day', day), ('night', night)]) {
+      testWidgets('reads against its swipe on $paper paper', (tester) async {
+        await pumpSection(tester, width: 320, scale: 2, theme: theme);
+        expect(swipes, findsAtLeast(2));
+        for (final line in lines.evaluate()) {
+          final paragraph = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: find.byElementPredicate((element) => element == line),
+              matching: find.byType(RichText),
+            ),
+          );
+          expect(
+            _contrast(
+              paragraph.text.style!.color!,
+              theme.accentAt(0),
+            ),
+            greaterThanOrEqualTo(4.5),
+          );
+        }
+        expect(find.bySemanticsLabel(_title), findsOneWidget);
+      });
+    }
+
+    for (final width in [320.0, 360.0]) {
+      testWidgets('wraps whole words at $width pixels and 200% text', (
+        tester,
+      ) async {
+        await pumpSection(tester, width: width, scale: 2);
+        final rows = written(tester);
+        expect(rows.length, greaterThan(1));
+        expect(rows.join(), _title);
+        for (final row in rows) {
+          expect(row, matches(r'^(Wired|Floating|Action|Button)+$'));
+        }
+        for (final line in lines.evaluate()) {
+          final paragraph = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: find.byElementPredicate((element) => element == line),
+              matching: find.byType(RichText),
+            ),
+          );
+          // Each part keeps to its own line and its own swipe.
+          expect(paragraph.didExceedMaxLines, isFalse);
+          expect(
+            paragraph.size.height,
+            lessThan(paragraph.getMaxIntrinsicHeight(double.infinity) * 1.5),
+          );
+        }
+        expect(
+          tester.getRect(heading).bottom,
+          lessThanOrEqualTo(tester.getRect(find.byKey(_demo)).top),
+        );
+      });
+    }
+
+    testWidgets('fits on one line where there is room', (tester) async {
+      await pumpSection(tester, width: 768);
+      expect(swipes, findsOneWidget);
+      expect(written(tester), [_title]);
+      expect(lettering(tester), 24);
+    });
+
+    testWidgets('is written a size smaller before it breaks', (tester) async {
+      Future<void> at(double width) => pump(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: width,
+            child: ShowcaseTitle(
+              _title,
+              mark: day.accentAt(0),
+              doodle: WiredDoodleKind.sun,
+              seed: 1,
+            ),
+          ),
+        ),
+        width: 600,
+      );
+      await at(500);
+      expect(written(tester), hasLength(1));
+      expect(lettering(tester), 20);
+
+      // Find the measure where the full size no longer fits.
+      final full = tester.getSize(lines.first).width + 12 * 2 + 38 + 4;
+      await at(full - 6);
+      expect(written(tester), hasLength(1));
+      expect(lettering(tester), lessThan(20));
+
+      // Past the smallest step it breaks, and goes back to the full size.
+      await at(full * .8);
+      expect(written(tester), hasLength(2));
+      expect(lettering(tester), 20);
+    });
+
+    testWidgets('leaves the corner to a drawing, or to nothing', (
       tester,
-      width: 320,
-      scale: 2,
-      direction: TextDirection.rtl,
-    );
-    expect(heading, findsOneWidget);
-    expect(find.bySemanticsLabel(_title), findsOneWidget);
+    ) async {
+      for (final doodle in [WiredDoodleKind.sun, null]) {
+        await pump(
+          tester,
+          Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 340,
+              child: ShowcaseTitle(
+                'WiredCard',
+                mark: day.accentAt(0),
+                doodle: doodle,
+                seed: 1,
+              ),
+            ),
+          ),
+        );
+        final drawing = find.byType(WiredDoodle);
+        expect(drawing, doodle == null ? findsNothing : findsOneWidget);
+        if (doodle != null) {
+          expect(tester.getRect(drawing).right, 338);
+          expect(
+            tester.getRect(drawing).overlaps(tester.getRect(lines.first)),
+            isFalse,
+          );
+        }
+      }
+    });
+
+    testWidgets('exposes one continuous name when wrapped right to left', (
+      tester,
+    ) async {
+      await pumpSection(
+        tester,
+        width: 320,
+        scale: 2,
+        direction: TextDirection.rtl,
+      );
+      expect(heading, findsOneWidget);
+      expect(find.bySemanticsLabel(_title), findsOneWidget);
+      expect(
+        tester.getRect(find.byType(WiredDoodle).last).left,
+        lessThan(tester.getRect(lines.first).left),
+      );
+    });
+  });
+
+  group('ComponentShowcase', () {
+    ShowcaseSection section(List<Widget> demos) =>
+        ShowcaseSection(title: 'WiredCheckbox', index: 0, children: demos);
+
+    testWidgets('drops a heading that only repeats the panel', (tester) async {
+      await pump(
+        tester,
+        ShowcasePage(
+          seed: 1,
+          children: [
+            section(const [
+              ComponentShowcase(
+                title: 'Checkbox',
+                description: 'Ticked by hand.',
+                child: SizedBox(height: 40),
+              ),
+              ComponentShowcase(title: 'Tristate', child: SizedBox(height: 40)),
+            ]),
+          ],
+        ),
+      );
+      expect(find.text('Checkbox'), findsNothing);
+      expect(find.text('Ticked by hand.'), findsOneWidget);
+      expect(find.text('Tristate'), findsOneWidget);
+    });
+
+    testWidgets('needs no heading as the only demo', (tester) async {
+      await pump(
+        tester,
+        ShowcasePage(
+          seed: 1,
+          children: [
+            section(const [
+              ComponentShowcase(
+                title: 'Something else',
+                child: SizedBox(height: 40),
+              ),
+            ]),
+          ],
+        ),
+      );
+      expect(find.text('Something else'), findsNothing);
+    });
+
+    testWidgets('steps its caption back at night only', (tester) async {
+      Color? ink() => tester
+          .widget<Text>(
+            find.descendant(
+              of: find.byType(ShowcaseCaption),
+              matching: find.byType(Text),
+            ),
+          )
+          .style
+          ?.color;
+      await pump(tester, const ShowcaseCaption('A quiet word.'));
+      expect(ink()?.a, 1);
+      await pump(tester, const ShowcaseCaption('A quiet word.'), theme: night);
+      expect(ink()?.a, closeTo(.82, .001));
+    });
+  });
+
+  group('BalancedText', () {
+    const words =
+        'Every spring the lane fills up with primroses, bluebells and one or '
+        'two very early bees';
+
+    List<double> widths(WidgetTester tester) {
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.byType(RichText),
+      );
+      final painter = TextPainter(
+        text: paragraph.text,
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: paragraph.constraints.maxWidth);
+      final found = [
+        for (final line in painter.computeLineMetrics()) line.width,
+      ];
+      painter.dispose();
+      return found;
+    }
+
+    Future<List<double>> lay(WidgetTester tester, Widget text) async {
+      await pump(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 300),
+            child: text,
+          ),
+        ),
+      );
+      return widths(tester);
+    }
+
+    testWidgets('evens its lines without adding one', (tester) async {
+      final plain = await lay(tester, const Text(words));
+      final even = await lay(tester, const BalancedText(words));
+      expect(even, hasLength(plain.length));
+      double spread(List<double> lines) =>
+          lines.reduce((a, b) => a > b ? a : b) - lines.last;
+      expect(spread(even), lessThan(spread(plain)));
+    });
+
+    testWidgets('that is pretty leaves no stranded last word', (tester) async {
+      final lines = await lay(tester, const BalancedText.pretty(words));
+      final longest = lines.reduce((a, b) => a > b ? a : b);
+      expect(lines.last, greaterThanOrEqualTo(longest * .55));
+    });
+
+    testWidgets('leaves a single line alone', (tester) async {
+      expect(await lay(tester, const BalancedText('Hello')), hasLength(1));
+    });
+
+    testWidgets('speaks the words as they were written', (tester) async {
+      await pump(tester, const BalancedText('A hand-drawn set of 6 pencils'));
+      // The page holds the hyphen and the count together with special
+      // characters, which a screen reader never hears.
+      expect(
+        find.bySemanticsLabel('A hand-drawn set of 6 pencils'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('hand\u2011drawn'), findsOneWidget);
+      expect(find.textContaining('6\u00a0pencils'), findsOneWidget);
+    });
+  });
+
+  group('ShowcaseList', () {
+    Widget page({List<double> heights = const [600, 60, 60, 60]}) =>
+        ShowcaseList(
+          seed: 2,
+          tagline: 'Hello, spring.',
+          children: [
+            for (final (i, height) in heights.indexed)
+              ShowcaseSection(
+                key: ValueKey('section-$i'),
+                title: 'WiredCard',
+                index: i,
+                lead: i == 0,
+                children: [SizedBox(height: height)],
+              ),
+          ],
+        );
+    Rect section(WidgetTester tester, int i) =>
+        tester.getRect(find.byKey(ValueKey('section-$i')));
+
+    testWidgets('stacks its sections on a phone', (tester) async {
+      await pump(tester, page(heights: const [60, 60, 60]), height: 1600);
+      expect(section(tester, 1).top, section(tester, 0).bottom);
+      expect(section(tester, 1).left, section(tester, 0).left);
+    });
+
+    testWidgets('sets two columns, then three, on a wide screen', (
+      tester,
+    ) async {
+      for (final (width, columns) in [(1040.0, 2), (1280.0, 3)]) {
+        await pump(
+          tester,
+          page(heights: const [60, 60, 60, 60, 60, 60]),
+          width: width,
+          height: 1600,
+        );
+        expect(
+          {
+            for (var i = 1; i < 6; i++) section(tester, i).left.round(),
+            section(tester, 0).left.round(),
+          },
+          hasLength(columns),
+        );
+        // The page's feature spans two of them.
+        expect(
+          section(tester, 0).width,
+          moreOrLessEquals(section(tester, 1).width * 2 + 24, epsilon: .01),
+        );
+        expect(
+          section(tester, 1).overlaps(section(tester, 0)),
+          isFalse,
+        );
+      }
+    });
+
+    testWidgets('plants a garden where a column ends early', (tester) async {
+      await pump(tester, page(), width: 1280, height: 2000);
+      final meadows = find.byType(WiredMeadow);
+      // The banner, the lawn at the foot, and one garden or more between.
+      expect(meadows, findsAtLeast(3));
+      await pump(
+        tester,
+        page(heights: const [60]),
+        width: 1040,
+        height: 2000,
+      );
+      expect(meadows, findsNWidgets(2));
+    });
+
+    testWidgets('ends in a lawn at the foot of the window', (tester) async {
+      await pump(tester, page(heights: const [60]), height: 1800);
+      expect(tester.getRect(find.byType(ShowcaseLawn)).bottom, 1800);
+    });
+
+    testWidgets('stands its feature beside its aside where there is room', (
+      tester,
+    ) async {
+      const aside = Key('aside');
+      Widget feature() => const ShowcaseList(
+        seed: 1,
+        tagline: 'Hello, spring.',
+        children: [
+          ShowcaseSection(
+            title: 'WiredCard',
+            index: 0,
+            lead: true,
+            aside: SizedBox(key: aside, height: 40),
+            children: [SizedBox(key: _demo, height: 48)],
+          ),
+        ],
+      );
+      await pump(tester, feature());
+      expect(find.byKey(aside), findsNothing);
+      await pump(tester, feature(), width: 1280);
+      expect(
+        tester.getRect(find.byKey(aside)).left,
+        greaterThanOrEqualTo(tester.getRect(find.byKey(_demo)).right),
+      );
+    });
+  });
+
+  group('the little props', () {
+    testWidgets('DemoPage grows with the reader’s text', (tester) async {
+      Widget page() => const Align(
+        alignment: Alignment.topLeft,
+        child: DemoPage(height: 100, child: SizedBox.expand(key: _demo)),
+      );
+      await pump(tester, page());
+      expect(tester.getSize(find.byType(DemoPage)).height, 100);
+      // The page stays inside its own outline.
+      expect(tester.getRect(find.byKey(_demo)).top, 2);
+      await pump(tester, page(), scale: 1.5);
+      expect(tester.getSize(find.byType(DemoPage)).height, 150);
+    });
+
+    testWidgets('PickedNote shows what was picked', (tester) async {
+      await pump(
+        tester,
+        const Center(
+          child: PickedNote(
+            heading: 'Thursday',
+            value: '22 April',
+            caption: 'A fine day for it.',
+            doodle: WiredDoodleKind.sun,
+            wash: 2,
+          ),
+        ),
+      );
+      for (final words in ['Thursday', '22 April', 'A fine day for it.']) {
+        expect(find.text(words), findsOneWidget);
+      }
+      expect(
+        tester.widget<WiredDoodle>(find.byType(WiredDoodle)).fillColor,
+        day.accentAt(2),
+      );
+    });
+
+    testWidgets('BesideNote gives the note only spare room', (tester) async {
+      const note = Key('note');
+      Widget demo() => const BesideNote(
+        width: 300,
+        note: SizedBox(key: note, height: 40),
+        child: SizedBox(key: _demo, height: 80),
+      );
+      await pump(tester, demo());
+      expect(find.byKey(note), findsNothing);
+      await pump(tester, demo(), width: 600);
+      expect(tester.getSize(find.byKey(_demo)).width, 300);
+      expect(tester.getRect(find.byKey(note)).left, 320);
+    });
+
+    testWidgets('DayLeaf reads out its whole date', (tester) async {
+      await pump(tester, Center(child: DayLeaf(day: springDay)));
+      expect(find.text('Apr'), findsOneWidget);
+      expect(find.text('22'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Thursday, April 22, 2027'),
+        findsOneWidget,
+      );
+    });
   });
 }

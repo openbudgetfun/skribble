@@ -40,9 +40,9 @@ WiredCard(
 
 ### Notes
 
-- The outline uses `theme.surfaceBorderColor(color)` to pick up the card's wash or the paper colour on a plain card.
+- The outline uses `theme.surfaceBorderColor(color)` to pick up the card's wash or the paper colour on a plain card. On night paper the rim stays light, so a coloured card glows on the page.
 - When `fill` is `true`, the card is coloured in with even hachure strokes 7 px apart, drawn with the theme's hand so they stay inside the outline. Pass `color` to tint them.
-- A card with a solid `color` inks its content with `theme.inkOn(color)`, so text and icons switch to paper when ink would not reach 4.5:1 contrast on the wash.
+- A card with a solid `color` inks its content with `theme.inkOn(color)`, so text and icons switch to paper when ink would not reach 4.5:1 contrast on the wash. Every card sets its own ink, so a paper card inside a coloured one reads in light and dark themes.
 - `child` sits `kWiredInkPadding` (8 pixels above and below, 12 at the sides) inside the outline, so plain text never touches the ink. Taller content grows the card past `height` instead of being squeezed; with `height: null`, the card is exactly as tall as its padded content. A card with a `height` spans the width it is given; with `height: null` it wraps its child's width, and in a horizontally scrolling list it always does.
 - The internal `Card` has transparent color and shadow so the hand-drawn border is the only visible chrome.
 
@@ -123,26 +123,27 @@ WiredListTile(
 
 ### Constructor parameters
 
-| Parameter     | Type            | Default | Description                                                      |
-| ------------- | --------------- | ------- | ---------------------------------------------------------------- |
-| `leading`     | `Widget?`       | `null`  | Widget before the title (e.g., avatar or icon).                  |
-| `title`       | `Widget?`       | `null`  | Primary text. Rendered at 16px with `theme.textColor`.           |
-| `subtitle`    | `Widget?`       | `null`  | Secondary text. Rendered at 14px with `theme.disabledTextColor`. |
-| `trailing`    | `Widget?`       | `null`  | Widget at the trailing edge.                                     |
-| `onTap`       | `VoidCallback?` | `null`  | Called when the tile is tapped.                                  |
-| `showDivider` | `bool`          | `true`  | Whether to show the bottom divider line.                         |
+| Parameter            | Type            | Default | Description                                                                                                   |
+| -------------------- | --------------- | ------- | ------------------------------------------------------------------------------------------------------------- |
+| `leading`            | `Widget?`       | `null`  | Widget before the title (e.g., avatar or icon).                                                               |
+| `title`              | `Widget?`       | `null`  | Primary text. Rendered at 16px with `theme.textColor`.                                                        |
+| `subtitle`           | `Widget?`       | `null`  | Secondary text. Rendered at 14px with `theme.secondaryTextColor`.                                             |
+| `trailing`           | `Widget?`       | `null`  | Widget at the trailing edge.                                                                                  |
+| `onTap`              | `VoidCallback?` | `null`  | Called when the tile is tapped.                                                                               |
+| `showDivider`        | `bool`          | `true`  | Whether to show the bottom divider line.                                                                      |
+| `minVerticalPadding` | `double`        | `12`    | Room above and below the content. A tile holding a control with room of its own, such as a radio, needs less. |
 
 ### Notes
 
-- Horizontal padding is 16px; vertical padding is 12px.
+- Horizontal padding is 16px; vertical padding is `minVerticalPadding`, 12px.
 - Uses `InkWell` for tap feedback.
-- The full-width divider uses `theme.strokeWidth` and `theme.surfaceBorderColor()`.
+- The divider uses the surface pen, and starts and ends with the content.
 
 ---
 
 ## WiredExpansionTile
 
-An expansion tile with a hand-drawn border that expands to reveal child content. The expand/collapse arrow animates on tap.
+An expansion tile that opens to reveal its children under a bold title. The arrow turns on tap. A hand-drawn rule under the tile starts and ends with the title; pass `showDivider: false` to the last tile of a card or a list, where the frame already closes the group.
 
 ```dart
 // Live example: expansion-tile
@@ -161,7 +162,7 @@ WiredExpansionTile(
 
 ## WiredDataTable
 
-A data table with hand-drawn column headers and row borders. Each cell is separated by sketchy lines.
+A data table on a sheet of paper with a hand-drawn, rounded outline. Its headers and rows are separated by sketchy lines.
 
 ```dart
 // Live example: data-table
@@ -197,7 +198,7 @@ Set `rowsPerPage` to control page size. The `onPageChanged` callback receives th
 
 A step-by-step wizard with hand-drawn circles for step indicators and sketchy connecting lines.
 
-Step circles are at least 36 pixels and grow with the text scale, keeping the ink's breathing room around the step number; the connecting line stays under the middle of the circle as it grows.
+Step circles are at least 36 pixels and grow with the text scale, keeping the ink's breathing room around the step number; one pen line joins each circle to the next, however tall a step's content makes the gap. Finished and current circles fill with the theme's `activeColor`; the steps to come are bare paper, with labels in `theme.secondaryTextColor`.
 
 ```dart
 // Live example: stepper
@@ -224,7 +225,7 @@ HookBuilder(
 
 ## WiredCalendar
 
-A standalone calendar widget with hand-drawn day cells and month navigation. The selected day is marked with a highlighter swipe in the theme's `markerColor`, like every skribble selection; the swipe hugs the number, so a two-digit day still fits a phone-width cell. Day numbers are 18 pixels. The month arrows are pen-drawn chevrons in 48-pixel tap targets, shared with `WiredDateRangePickerDialog`.
+A standalone calendar widget with hand-drawn day cells and month navigation. Today is underlined. The selected day is marked with a highlighter swipe in the theme's `markerColor`, like every skribble selection; the swipe hugs the number, so a two-digit day still fits a phone-width cell. Day numbers are 18 pixels. The month arrows are pen-drawn chevrons in 48-pixel tap targets, shared with `WiredDateRangePickerDialog` and `WiredCalendarDatePicker`, which adds bounds and a choice of years.
 
 ```dart
 // Live example: calendar
@@ -333,7 +334,7 @@ SizedBox(
 
 ## WiredReorderableListView
 
-A reorderable list with hand-drawn drag handles and separator lines. Items can be dragged to reorder.
+A reorderable list with hand-drawn drag handles. Each item is a sheet of paper outlined with the surface pen. Items can be dragged to reorder.
 
 Each item centres its row vertically and keeps 12 pixels between its content and the ink at the sides and 8 above and below. `itemHeight` is a minimum: items grow when their content or large text needs more room.
 
@@ -453,7 +454,7 @@ WiredFitText.wrap(
 
 ## WiredDrawerHeader
 
-A drawer header area with a hand-drawn bottom border. Typically placed at the top of a `WiredDrawer`.
+A drawer header on a splash of the theme's second wash (sky in the sunny colourway), soft enough for the theme's ink on day and night paper. Pass a `decoration` for a look of your own. Typically placed at the top of a `WiredDrawer`, which draws the outline.
 
 ```dart
 // Live example: drawer-header
@@ -467,7 +468,7 @@ SizedBox(
 
 ## WiredUserAccountsDrawerHeader
 
-A drawer header with account info: avatar, name, and email. Displays a hand-drawn border and themed background.
+A drawer header with account info: avatar, name, and email. It wears the same splash of colour as `WiredDrawerHeader`, with the name at 17 pixels and the email at 14.
 
 ```dart
 // Live example: user-accounts-drawer-header
@@ -539,7 +540,7 @@ SizedBox(
 
 ## WiredTabScaffold (Cupertino)
 
-A Cupertino tab scaffold with a hand-drawn tab bar and page switching. Mirrors the `CupertinoTabScaffold` API.
+A Cupertino tab scaffold that switches pages from a [`WiredCupertinoTabBar`](navigation#wiredcupertinotabbar), so the open tab sits on the same marker pill as in every skribble navigation bar. Mirrors the `CupertinoTabScaffold` API.
 
 ```dart
 // Live example: tab-scaffold
@@ -567,7 +568,7 @@ SizedBox(
 
 ## WiredGridTile
 
-A grid tile with hand-drawn borders and optional header/footer bars. Mirrors Material's `GridTile`: the child fills the tile while `header` and `footer` overlay its top and bottom edges. Tapping the tile plays a hand-drawn ink splash.
+A grid tile with a hand-drawn outline and optional header/footer bars. Mirrors Material's `GridTile`: the child fills the tile while `header` and `footer` overlay its top and bottom edges. All three are cut to the outline's rounded corners, like a photo in an inked frame. Tapping the tile plays a hand-drawn ink splash.
 
 ```dart
 // Live example: grid-tile
@@ -620,7 +621,7 @@ WiredGridTileBar(
 
 ### Notes
 
-- The bottom edge of the bar is closed with a rough `WiredLineBase` line so it reads as sketched, not machine-cut. The title and subtitle keep `kWiredInkPadding` from it, even when large text makes the bar grow.
+- A rough line parts the bar from the picture: under a header, over a footer. The title and subtitle keep `kWiredInkPadding` from it, even when large text makes the bar grow.
 - Use inside `WiredGridTile.header` or `.footer`; standalone usage also renders correctly.
 
 ---

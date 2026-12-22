@@ -112,7 +112,7 @@ void main() {
     await _open($, 'Buttons');
 
     // Verify the basic button is tappable.
-    await $('Click Me').tap();
+    await $('Press me').tap();
   });
 
   patrolTest('segmented button toggles selection', ($) async {

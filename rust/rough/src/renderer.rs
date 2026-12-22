@@ -307,6 +307,24 @@ pub(crate) fn ellipse_params(width: f64, height: f64, config: &mut DrawConfig) -
 	EllipseParams { rx, ry, increment }
 }
 
+/// Points around an ellipse for a filler to work on, close enough together
+/// that no edge between two of them strays more than a tenth of a pixel
+/// inside the curve. An ellipse without a finite size has none.
+pub(crate) fn ellipse_polygon(params: EllipseParams, center: Point) -> Vec<Point> {
+	let EllipseParams { rx, ry, .. } = params;
+	let radius = rx.abs().max(ry.abs());
+	if !radius.is_finite() || radius == 0.0 {
+		return Vec::new();
+	}
+	let steps = (PI * (radius * 5.0).sqrt()).ceil().clamp(12.0, 360.0);
+	(0..steps as u32)
+		.map(|i| {
+			let angle = PI * 2.0 * f64::from(i) / steps;
+			Point::new(center.x + rx * angle.cos(), center.y + ry * angle.sin())
+		})
+		.collect()
+}
+
 /// Jittered points around an ellipse, with the overlap that closes it.
 pub(crate) fn ellipse_points(
 	params: EllipseParams,

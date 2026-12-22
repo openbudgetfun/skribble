@@ -77,6 +77,16 @@ final class CrampedText {
   }
 }
 
+/// Calls [visit] for each child of [node] that can show: not for the pages an
+/// [IndexedStack] or an [Offstage] keeps out of sight.
+void _visitShown(RenderObject node, RenderObjectVisitor visit) {
+  if (node is RenderIndexedStack || node is RenderOffstage) {
+    node.visitChildrenForSemantics(visit);
+  } else {
+    node.visitChildren(visit);
+  }
+}
+
 /// The nearest skribble widget that built [node], for reports.
 String _owner(RenderObject node) {
   var name = '?';
@@ -139,7 +149,7 @@ List<_Border> _borders(RenderObject root) {
       final rect = _clipped(node, whole);
       if (!rect.isEmpty) borders.add((rect, _owner(node), whole, circle));
     }
-    node.visitChildren(visit);
+    _visitShown(node, visit);
   }
 
   visit(root);
@@ -211,7 +221,7 @@ List<_Line> _lines(RenderObject root) {
         }
       }
     }
-    node.visitChildren(visit);
+    _visitShown(node, visit);
   }
 
   visit(root);
@@ -313,7 +323,7 @@ List<_Icon> _icons(RenderObject root) {
         ));
       }
     }
-    node.visitChildren(visit);
+    _visitShown(node, visit);
   }
 
   visit(root);
@@ -344,11 +354,12 @@ Rect _clipped(RenderObject node, Rect bounds) {
   return visible;
 }
 
-/// The paragraphs on screen, the global bounds of their glyphs, and how much
+/// The paragraphs on screen, the global bounds of their glyphs, how much
 /// they are scaled (a FittedBox or a zoom scales padding with everything
-/// else, so gaps are compared in the content's own size).
-List<(String, Rect, Rect, double)> _texts(RenderObject root) {
-  final texts = <(String, Rect, Rect, double)>[];
+/// else, so gaps are compared in the content's own size), and how much the
+/// reader's text scale enlarges them.
+List<(String, Rect, Rect, double, double)> _texts(RenderObject root) {
+  final texts = <(String, Rect, Rect, double, double)>[];
   void visit(RenderObject node) {
     if (node is RenderParagraph && node.hasSize) {
       final text = node.text.toPlainText();
@@ -375,12 +386,13 @@ List<(String, Rect, Rect, double)> _texts(RenderObject root) {
                 transform.storage[0] * transform.storage[0] +
                     transform.storage[1] * transform.storage[1],
               ),
+              node.textScaler.scale(16) / 16,
             ));
           }
         }
       }
     }
-    node.visitChildren(visit);
+    _visitShown(node, visit);
   }
 
   visit(root);
@@ -422,11 +434,15 @@ List<CrampedText> crampedText(
   final borders = _borders(root);
   final texts = _texts(root);
   final cramped = <CrampedText>[];
-  for (final (text, bounds, uncut, scale) in texts) {
+  for (final (text, bounds, uncut, scale, textScale) in texts) {
     final enclosing = _enclosing(borders, bounds);
     // Badges and other micro labels keep their own tight pill; text that
-    // lives in one is not measured against the larger shape around it.
-    if (enclosing == null || enclosing.$1.shortestSide <= 24) continue;
+    // lives in one is not measured against the larger shape around it. The
+    // pill grows with the reader's text, so the limit does too.
+    if (enclosing == null ||
+        enclosing.$1.shortestSide <= 24 * math.max(1, textScale)) {
+      continue;
+    }
     final (border, owner, whole, _) = enclosing;
     // A side a clip has cut off, of the ink or of the text, shows nothing
     // to crowd.
@@ -461,7 +477,7 @@ List<CrampedText> crampedText(
 
   if (lines) {
     final drawn = _lines(root);
-    for (final (text, bounds, _, _) in texts) {
+    for (final (text, bounds, _, _, _) in texts) {
       for (final line in drawn) {
         final distance = _segmentToRect(line.start, line.end, bounds);
         if (distance < line.reach) {
@@ -558,7 +574,7 @@ List<String> squeezedText(
         );
       }
     }
-    node.visitChildren(visit);
+    _visitShown(node, visit);
   }
 
   visit(root);

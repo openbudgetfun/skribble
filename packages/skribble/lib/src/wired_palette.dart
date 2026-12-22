@@ -130,10 +130,10 @@ abstract final class WiredPalette {
   ///
   /// Warm washes (yellows and oranges, OKLCH hue 20° to 140°) cancel the
   /// night's blue and come out grey-mauve, and a dark yellow or orange is
-  /// olive or brown. They take a deep berry instead: sunshine a raspberry
-  /// plum, tangerine a wine, each in its own hue and as colourful as the
-  /// cool tints, so a yellow panel glows on the night rather than going
-  /// muddy.
+  /// olive or brown. They take the evening sky instead: sunshine the indigo
+  /// just after sunset, tangerine the last of the red, each as colourful as
+  /// the cool tints. A yellow outline and heading glow on that indigo, so the
+  /// panel still says which wash it is.
   ///
   /// Use it for panels, banners, and sections in a dark theme, with the full
   /// wash in the surface's outline or heading.
@@ -152,12 +152,13 @@ abstract final class WiredPalette {
     if (washHue >= kSkribbleNightTintWarmHueMin &&
         washHue <= kSkribbleNightTintWarmHueMax &&
         washChroma > kSkribbleNightTintWarmChromaMin) {
-      // Tangerine (about 58°) lands on wine (355°), sunshine (about 98°)
-      // on raspberry plum (330°); the strength follows the wash's own
-      // colourfulness and the amount, so a pastel stays gentle.
+      // Tangerine (about 58°) lands on a coral plum (2°) and sunshine (about
+      // 98°) on a dusky indigo (284°), and anything redder than tangerine
+      // stays plum. The strength follows the wash's own colourfulness and the
+      // amount, so a pastel stays gentle.
       final hue =
           (kSkribbleNightTintWarmHueTo -
-              (washHue - kSkribbleNightTintWarmHueFrom) *
+              math.max(0, washHue - kSkribbleNightTintWarmHueFrom) *
                   kSkribbleNightTintWarmHueScale) *
           math.pi /
           180;

@@ -10,15 +10,26 @@ const Key _chartKey = ValueKey<String>('storybook-financial-chart');
 const Key _scrollKey = ValueKey<String>('charts-page-scroll');
 
 /// A chart control's label, within the chart page's scroll view so the
-/// storybook toolbar's own choices (such as "Night") never match.
+/// storybook toolbar's own choices (such as "Night") never match. The key
+/// over the chart names the same indicators, but is not a control.
 Finder _label(String text) => find.descendant(
   of: find.byKey(_scrollKey),
-  matching: find.textContaining(
-    RegExp(
-      '^(?:✓ )?${RegExp.escape(text)}'
-      r'$',
-    ),
-  ),
+  matching: find.byElementPredicate((element) {
+    final widget = element.widget;
+    if (widget is! Text ||
+        !RegExp(
+          '^(?:✓ )?${RegExp.escape(text)}'
+          r'$',
+        ).hasMatch(widget.data ?? '')) {
+      return false;
+    }
+    var control = true;
+    element.visitAncestorElements((ancestor) {
+      if (ancestor.widget.key == const ValueKey('chart-key')) control = false;
+      return control;
+    });
+    return control;
+  }, description: 'control "$text"'),
 );
 Finder get _scrollable => find
     .descendant(
@@ -316,13 +327,13 @@ void main() {
     (tester) async {
       await _openCharts(tester);
       final controller = (await _chart(tester)).controller;
-      await _tap(tester, 'Stream demo');
+      await _tap(tester, 'Stream');
       await tester.pump(const Duration(seconds: 4));
       expect(controller.candles, hasLength(362));
-      await _tap(tester, 'Stream demo');
+      await _tap(tester, 'Stream');
       await tester.pump(const Duration(seconds: 4));
       expect(controller.candles, hasLength(362));
-      await _tap(tester, 'Stream demo');
+      await _tap(tester, 'Stream');
       await tester.tap(find.bySemanticsLabel('Back'));
       await tester.pumpAndSettle();
       await tester.pump(const Duration(seconds: 6));

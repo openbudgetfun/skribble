@@ -100,9 +100,7 @@ const Set<String> _migrationBacklog = <String>{
   'test/widgets/wired_about_dialog_test.dart', // LicensePage
   'test/widgets/wired_animated_icon_test.dart', // AnimatedIcon
   'test/widgets/wired_autocomplete_test.dart', // TextField
-  'test/widgets/wired_calendar_date_picker_test.dart', // CalendarDatePicker
   'test/widgets/wired_combo_test.dart', // DropdownButton
-  'test/widgets/wired_cupertino_date_picker_test.dart', // CupertinoDatePicker
   'test/widgets/wired_cupertino_picker_test.dart', // CupertinoPicker
   'test/widgets/wired_cupertino_text_field_test.dart', // TextField
   'test/widgets/wired_date_picker_test.dart', // Dialog

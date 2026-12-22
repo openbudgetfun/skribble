@@ -151,6 +151,7 @@ class _HighlightPainter extends CustomPainter {
   final WiredHighlightStyle style;
   final int seed;
   final double strokeWidth;
+
   final bool rtl;
 
   @override
@@ -161,16 +162,23 @@ class _HighlightPainter extends CustomPainter {
     double jitter(double amount) => (random.nextDouble() * 2 - 1) * amount;
 
     canvas.save();
-    final reveal = size.width * t + 8;
+    // The round ends of a broad marker run past the words they cover.
+    final overrun = math.max(8.0, size.height * .3);
+    final reveal = size.width * t + overrun;
     canvas.clipRect(
       rtl
           ? Rect.fromLTRB(
               size.width - reveal,
               -size.height,
-              size.width + 8,
+              size.width + overrun,
               size.height * 2,
             )
-          : Rect.fromLTRB(-8, -size.height, reveal, size.height * 2),
+          : Rect.fromLTRB(
+              -overrun,
+              -size.height,
+              reveal,
+              size.height * 2,
+            ),
     );
     final paint = Paint()
       ..color = color
@@ -181,9 +189,11 @@ class _HighlightPainter extends CustomPainter {
     if (style == WiredHighlightStyle.marker) {
       // Two overlapping passes of a broad chisel marker, each a little
       // tilted, cover the child the way a hurried highlighter does.
+      // They are opaque, whatever lies underneath: a marker that lets another
+      // wash or the night show through turns muddy.
       final band = size.height * 0.62;
       paint.strokeWidth = band;
-      for (final (index, centre) in [0.36, 0.64].indexed) {
+      for (final centre in const [0.36, 0.64]) {
         final y = size.height * centre;
         final tilt = jitter(size.height * 0.08);
         final path = Path()
@@ -196,7 +206,6 @@ class _HighlightPainter extends CustomPainter {
             y + tilt * (2 * i / steps - 1) + jitter(1.5),
           );
         }
-        paint.color = color.withValues(alpha: index == 0 ? 0.92 : 0.8);
         canvas.drawPath(path, paint);
       }
     } else {

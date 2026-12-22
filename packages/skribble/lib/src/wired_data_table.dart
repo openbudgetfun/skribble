@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
@@ -88,12 +89,13 @@ class WiredDataTable extends HookWidget {
           children: [
             Positioned.fill(
               child: WiredCanvas(
-                painter: WiredRectangleBase(
+                painter: WiredRoundedRectangleBase(
                   strokeWidth: theme.surfaceStrokeWidth,
+                  borderRadius: BorderRadius.circular(kSkribbleRadiusCard),
                   fillColor: theme.fillColor,
                   borderColor: theme.surfaceBorderColor(),
                 ),
-                fillerType: RoughFilter.noFiller,
+                fillerType: RoughFilter.solidFiller,
               ),
             ),
             Column(
@@ -117,7 +119,7 @@ class WiredDataTable extends HookWidget {
                 ),
                 // Data rows
                 for (int i = 0; i < rows.length; i++) ...[
-                  _buildDataRow(rows[i], theme),
+                  _buildDataRow(rows[i], theme, last: i == rows.length - 1),
                   if (i < rows.length - 1)
                     SizedBox(
                       height: theme.inkExtent,
@@ -179,13 +181,20 @@ class WiredDataTable extends HookWidget {
     );
   }
 
-  Widget _buildDataRow(WiredDataRow row, WiredThemeData theme) {
+  Widget _buildDataRow(
+    WiredDataRow row,
+    WiredThemeData theme, {
+    required bool last,
+  }) {
     return InkWell(
       onTap: row.onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 10,
-          horizontal: _rowPadding,
+        // The last row keeps clear of the table's rounded edge.
+        padding: EdgeInsets.fromLTRB(
+          _rowPadding,
+          10,
+          _rowPadding,
+          last ? 14 : 10,
         ),
         child: Row(
           children: [

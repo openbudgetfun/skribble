@@ -3,7 +3,7 @@ import { clamp } from "./math.js";
 import type { Filler } from "./filler.js";
 import {
   OpSetBuilder,
-  computeEllipseAllPoints,
+  ellipsePolygon,
   ellipseSet,
   generateEllipseParams,
 } from "./renderer.js";
@@ -50,17 +50,7 @@ export class Generator {
   ellipse(x: number, y: number, width: number, height: number): Drawable {
     const params = generateEllipseParams(width, height, this.drawConfig);
     const outline = ellipseSet(x, y, this.drawConfig, params);
-    const estimatedPoints = computeEllipseAllPoints({
-      increment: params.increment,
-      cx: x,
-      cy: y,
-      rx: params.rx,
-      ry: params.ry,
-      offset: 0,
-      overlap: 0,
-      config: this.drawConfig,
-    });
-    return this.build(outline, estimatedPoints, "ellipse");
+    return this.build(outline, ellipsePolygon(x, y, params.rx, params.ry), "ellipse");
   }
 
   /** A circle centred on ([x], [y]). */

@@ -19,57 +19,34 @@ class LayoutPage extends HookWidget {
 
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const Text('Layout'),
       ),
       body: ShowcaseList(
+        sky: 5,
+        seed: 7,
+        guest: '🦔',
+        rainbow: true,
+        tagline: 'Room for everything to grow.',
         children: [
           ShowcaseSection(
             index: 0,
-            title: 'WiredAvatar',
-            children: [
-              ComponentShowcase(
-                title: 'Initials',
-                description: 'Hand-drawn circle avatar with initials.',
-                child: Row(
-                  children: [
-                    const WiredAvatar(radius: 24, child: Text('AB')),
-                    const SizedBox(width: 12),
-                    WiredAvatar(
-                      radius: 24,
-                      backgroundColor: WiredTheme.of(context).accentAt(1),
-                      child: const Text('JD'),
-                    ),
-                    const SizedBox(width: 12),
-                    WiredAvatar(
-                      radius: 24,
-                      backgroundColor: WiredTheme.of(context).accentAt(0),
-                      child: const WiredIcon(icon: Icons.person),
-                    ),
-                  ],
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Large Avatar',
-                child: WiredAvatar(
-                  radius: 40,
-                  backgroundColor: WiredTheme.of(context).accentAt(3),
-                  child: const Text('SK'),
-                ),
-              ),
-            ],
-          ),
-          ShowcaseSection(
-            index: 1,
             title: 'WiredCard',
+            lead: true,
             children: [
               ComponentShowcase(
-                title: 'Basic Card',
-                description: 'Card with hand-drawn rectangle border.',
-                child: WiredCard(
-                  child: const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Column(
+                title: 'Basic card',
+                description: 'A sheet of paper with an inked edge.',
+                child: Container(
+                  width: double.infinity,
+                  // As tall as the colour-coded cards beside it.
+                  constraints: const BoxConstraints(minHeight: 92),
+                  child: WiredCard(
+                    height: null,
+                    color: WiredTheme.of(context).fillColor,
+                    padding: const EdgeInsets.all(16),
+                    child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -80,7 +57,9 @@ class LayoutPage extends HookWidget {
                           ),
                         ),
                         SizedBox(height: 4),
-                        Text('Meet at the park gates at ten. Bring a pencil.'),
+                        BalancedText(
+                          'Meet at the park gates at ten. Bring a pencil.',
+                        ),
                       ],
                     ),
                   ),
@@ -88,23 +67,20 @@ class LayoutPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Colour-coded cards',
-                description:
-                    'Each card takes its own wash with theme.accentAt(i); '
-                    'labels take the ink that reads on it.',
-                child: Wrap(
+                description: 'A wash of its own for every card.',
+                child: Row(
                   spacing: 12,
-                  runSpacing: 12,
                   children: [
                     for (final (i, (label, count)) in const [
                       ('Ideas', '4 notes'),
                       ('To do', '2 notes'),
                       ('Done', '9 notes'),
                     ].indexed)
-                      SizedBox(
-                        width: 140,
+                      Expanded(
                         child: WiredCard(
-                          color: WiredTheme.of(context).accentAt(i),
-                          height: 88,
+                          color: WiredTheme.of(context).accentAt(i + 1),
+                          height: 92,
+                          padding: const EdgeInsets.all(16),
                           seed: i + 1,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,41 +104,80 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
-            title: 'WiredDivider',
+            index: 3,
+            title: 'WiredAvatar',
             children: [
               ComponentShowcase(
-                title: 'Divider',
-                description: 'Hand-drawn horizontal line.',
-                child: const Column(
-                  children: [Text('Above'), WiredDivider(), Text('Below')],
+                title: 'Avatar',
+                description: 'Friends, by their initials, in any size.',
+                child: Row(
+                  children: [
+                    const WiredAvatar(radius: 24, child: Text('AB')),
+                    const SizedBox(width: 12),
+                    WiredAvatar(
+                      radius: 24,
+                      backgroundColor: WiredTheme.of(context).accentAt(1),
+                      child: const Text('JD'),
+                    ),
+                    const SizedBox(width: 12),
+                    WiredAvatar(
+                      radius: 24,
+                      backgroundColor: WiredTheme.of(context).accentAt(0),
+                      child: const WiredIcon(icon: Icons.person_outline),
+                    ),
+                    const SizedBox(width: 12),
+                    WiredAvatar(
+                      radius: 40,
+                      backgroundColor: WiredTheme.of(context).accentAt(3),
+                      child: const Text('SK'),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 3,
+            index: 2,
+            title: 'WiredDivider',
+            children: [
+              ComponentShowcase(
+                title: 'Divider',
+                description: 'One stroke of the pen.',
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HangingInk(by: -3, child: Text('Above')),
+                    WiredDivider(),
+                    HangingInk(by: -3, child: Text('Below')),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          ShowcaseSection(
+            index: 1,
             title: 'WiredListTile',
             children: [
               ComponentShowcase(
-                title: 'List Tiles',
-                description: 'Tiles with hand-drawn separator lines.',
+                title: 'List tiles',
+                edgeToEdge: true,
+                description: 'Rows with one ruled line between them.',
                 child: Column(
                   children: [
                     WiredListTile(
-                      leading: const WiredIcon(icon: Icons.inbox),
+                      leading: const WiredIcon(icon: Icons.inbox_outlined),
                       title: const Text('Inbox'),
                       subtitle: const Text('2 new messages'),
                       trailing: const WiredIcon(icon: Icons.chevron_right),
                       onTap: () {},
                     ),
                     WiredListTile(
-                      leading: const WiredIcon(icon: Icons.send),
+                      leading: const WiredIcon(icon: Icons.send_outlined),
                       title: const Text('Sent'),
                       onTap: () {},
                     ),
                     WiredListTile(
-                      leading: const WiredIcon(icon: Icons.drafts),
+                      leading: const WiredIcon(icon: Icons.drafts_outlined),
                       title: const Text('Drafts'),
                       showDivider: false,
                       onTap: () {},
@@ -177,9 +192,12 @@ class LayoutPage extends HookWidget {
             title: 'WiredCheckboxListTile',
             children: [
               ComponentShowcase(
-                title: 'Checkbox List Tile',
+                title: 'Checkbox list tile',
+                description: 'A whole row to tick.',
+                edgeToEdge: true,
                 child: WiredCheckboxListTile(
                   title: const Text('Enable notifications'),
+                  showDivider: false,
                   value: checkboxTileValue.value,
                   onChanged: (v) => checkboxTileValue.value = v ?? false,
                 ),
@@ -191,11 +209,13 @@ class LayoutPage extends HookWidget {
             title: 'WiredRadioListTile',
             children: [
               ComponentShowcase(
-                title: 'Radio List Tiles',
+                title: 'Radio list tile',
+                description: 'One row out of a few.',
+                edgeToEdge: true,
                 child: Column(
                   children: [
                     WiredRadioListTile<String>(
-                      title: const Text('Option A'),
+                      title: const Text('Tulips by the gate'),
                       value: 'a',
                       groupValue: radioTileValue.value,
                       onChanged: (v) {
@@ -204,7 +224,8 @@ class LayoutPage extends HookWidget {
                       },
                     ),
                     WiredRadioListTile<String>(
-                      title: const Text('Option B'),
+                      title: const Text('Daisies by the path'),
+                      showDivider: false,
                       value: 'b',
                       groupValue: radioTileValue.value,
                       onChanged: (v) {
@@ -222,9 +243,12 @@ class LayoutPage extends HookWidget {
             title: 'WiredSwitchListTile',
             children: [
               ComponentShowcase(
-                title: 'Switch List Tile',
+                title: 'Switch list tile',
+                description: 'A whole row to switch.',
+                edgeToEdge: true,
                 child: WiredSwitchListTile(
-                  title: const Text('Dark Mode'),
+                  title: const Text('Dark mode'),
+                  showDivider: false,
                   value: switchTileValue.value,
                   onChanged: (v) => switchTileValue.value = v,
                 ),
@@ -236,11 +260,12 @@ class LayoutPage extends HookWidget {
             title: 'WiredReorderableListView',
             children: [
               ComponentShowcase(
-                title: 'Reorderable List',
-                description: 'Drag handle items in a hand-drawn list.',
+                title: 'Reorderable list',
+                description: 'Drag a row by its handle.',
                 child: SizedBox(
-                  height: 200,
+                  height: 176,
                   child: WiredReorderableListView(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
                     onReorder: (oldIndex, newIndex) {
                       final items = [...reorderItems.value];
                       final adjustedIndex = newIndex > oldIndex
@@ -254,7 +279,7 @@ class LayoutPage extends HookWidget {
                       for (final item in reorderItems.value)
                         Padding(
                           key: ValueKey(item),
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Text(item),
@@ -271,14 +296,16 @@ class LayoutPage extends HookWidget {
             title: 'WiredExpansionTile',
             children: [
               ComponentShowcase(
-                title: 'Expansion Tile',
-                description: 'Expandable with hand-drawn border.',
+                title: 'Expansion tile',
+                edgeToEdge: true,
+                description: 'Tap to unfold it.',
                 child: const WiredExpansionTile(
-                  title: Text('Expand me'),
+                  title: Text('What to plant in April'),
+                  showDivider: false,
                   children: [
                     Padding(
                       padding: EdgeInsets.all(16),
-                      child: Text('Hidden content revealed!'),
+                      child: Text('Sweet peas, poppies and a row of radishes.'),
                     ),
                   ],
                 ),
@@ -290,26 +317,32 @@ class LayoutPage extends HookWidget {
             title: 'WiredScaffold',
             children: [
               ComponentShowcase(
-                title: 'Material Shell',
-                description: 'Paper-like Scaffold wrapper for app bars, drawers, and body content.',
-                child: SizedBox(
+                title: 'Material shell',
+                description: 'Paper for an app bar, a drawer and a page.',
+                child: DemoPage(
                   height: 260,
                   child: WiredScaffold(
-                    appBar: WiredAppBar(title: const Text('Sketch Shell')),
+                    appBar: WiredAppBar(title: const Text('Garden diary')),
                     bodyPadding: const EdgeInsets.all(16),
                     body: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
-                        Text('Use this as the default Material page shell.'),
-                        SizedBox(height: 12),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Text('Tuesday, after the rain'),
+                        const SizedBox(height: 12),
                         WiredCard(
                           height: null,
-                          child: Padding(
-                            padding: EdgeInsets.all(16),
-                            child: Text(
-                              'Body content keeps the light paper tone.',
-                            ),
+                          color: WiredTheme.of(context).accentAt(3),
+                          padding: const EdgeInsets.all(16),
+                          child: const Text(
+                            'The first crocus is out, by the gate.',
                           ),
+                        ),
+                        const SizedBox(height: 8),
+                        WiredCard(
+                          height: null,
+                          color: WiredTheme.of(context).accentAt(2),
+                          padding: const EdgeInsets.all(16),
+                          child: const Text('A blackbird sang until dusk.'),
                         ),
                       ],
                     ),
@@ -323,15 +356,27 @@ class LayoutPage extends HookWidget {
             title: 'WiredPageScaffold',
             children: [
               ComponentShowcase(
-                title: 'Page Scaffold',
-                description: 'Hand-drawn page scaffold with nav bar.',
-                child: SizedBox(
-                  height: 200,
+                title: 'Page scaffold',
+                description: 'A page under a navigation bar.',
+                child: DemoPage(
+                  height: 224,
                   child: WiredPageScaffold(
                     navigationBar: WiredAppBar(
-                      title: const Text('Sketch Page'),
+                      title: const Text('To plant'),
                     ),
-                    child: const Center(child: Text('Page content')),
+                    child: const Column(
+                      children: [
+                        WiredListTile(
+                          title: Text('Sweet peas'),
+                          subtitle: Text('By the south wall'),
+                        ),
+                        WiredListTile(
+                          title: Text('Foxgloves'),
+                          subtitle: Text('Under the cherry tree'),
+                          showDivider: false,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -342,23 +387,46 @@ class LayoutPage extends HookWidget {
             title: 'WiredTabScaffold',
             children: [
               ComponentShowcase(
-                title: 'Tab Scaffold',
-                description: 'Tabbed layout with hand-drawn tab bar.',
-                child: SizedBox(
+                title: 'Tab scaffold',
+                description: 'A page for every tab.',
+                child: DemoPage(
                   height: 240,
                   child: WiredTabScaffold(
                     tabs: const [
-                      WiredTabItem(icon: Icons.home, label: 'Home'),
+                      WiredTabItem(icon: Icons.home_outlined, label: 'Home'),
                       WiredTabItem(icon: Icons.search, label: 'Search'),
-                      WiredTabItem(icon: Icons.person, label: 'Profile'),
+                      WiredTabItem(
+                        icon: Icons.person_outline,
+                        label: 'Profile',
+                      ),
                     ],
                     tabBuilder: (_, i) {
-                      const labels = [
-                        'Home view',
-                        'Search view',
-                        'Profile view',
+                      const pages = [
+                        [
+                          ('Bluebells', 'Out in the wood since Friday'),
+                          ('Primroses', 'All along the lane'),
+                        ],
+                        [
+                          ('Try “daisy”', 'Search every page of the diary'),
+                          ('Try “April”', 'Or everything from one month'),
+                        ],
+                        [
+                          ('Robin Finch', 'Gardening since the spring'),
+                          ('12 pages', 'The last one on Tuesday'),
+                        ],
                       ];
-                      return Center(child: Text(labels[i]));
+                      return ListView(
+                        padding: EdgeInsets.zero,
+                        children: [
+                          for (final (row, (title, subtitle))
+                              in pages[i].indexed)
+                            WiredListTile(
+                              title: Text(title),
+                              subtitle: Text(subtitle),
+                              showDivider: row == 0,
+                            ),
+                        ],
+                      );
                     },
                   ),
                 ),
@@ -370,17 +438,24 @@ class LayoutPage extends HookWidget {
             title: 'WiredSliverAppBar',
             children: [
               ComponentShowcase(
-                title: 'Sliver App Bar',
-                description: 'Collapsible app bar with sketchy bottom border.',
-                child: SizedBox(
-                  height: 250,
+                title: 'Sliver app bar',
+                description: 'Scroll, and the bar folds away.',
+                child: DemoPage(
+                  height: 254,
                   child: CustomScrollView(
                     slivers: [
                       WiredSliverAppBar(
                         expandedHeight: 150,
                         pinned: true,
                         title: const Text('Collapsible'),
-                        flexibleSpace: Container(color: Colors.indigo.shade50),
+                        flexibleSpace: const WiredMeadow(
+                          height: 150,
+                          groundHeight: 72,
+                          seed: 4,
+                          clouds: false,
+                          visitors: false,
+                          borderRadius: BorderRadius.zero,
+                        ),
                       ),
                       SliverList(
                         delegate: SliverChildBuilderDelegate(
@@ -389,7 +464,7 @@ class LayoutPage extends HookWidget {
                               horizontal: 16,
                               vertical: 4,
                             ),
-                            child: Text('Scroll item $i'),
+                            child: Text(_planted[i % _planted.length]),
                           ),
                           childCount: 15,
                         ),
@@ -405,15 +480,19 @@ class LayoutPage extends HookWidget {
             title: 'WiredDismissible',
             children: [
               ComponentShowcase(
-                title: 'Swipe to Dismiss',
-                description: 'Swipe items left or right to dismiss with sketchy background.',
+                title: 'Swipe to dismiss',
+                edgeToEdge: true,
+                description: 'Swipe a row to the side to let it go.',
                 child: Column(
                   children: [
-                    for (final item in ['Apple', 'Banana', 'Cherry'])
+                    for (final item in const ['Apple', 'Banana', 'Cherry'])
                       WiredDismissible(
                         dismissKey: ValueKey(item),
                         onDismissed: (_) {},
-                        child: WiredListTile(title: Text(item)),
+                        child: WiredListTile(
+                          title: Text(item),
+                          showDivider: item != 'Cherry',
+                        ),
                       ),
                   ],
                 ),
@@ -425,28 +504,34 @@ class LayoutPage extends HookWidget {
             title: 'WiredCarouselView',
             children: [
               ComponentShowcase(
-                title: 'Basic Carousel',
-                description: 'Horizontally scrolling cards with rough borders.',
+                title: 'Basic carousel',
+                description: 'Flick through a row of cards.',
                 child: WiredCarouselView(
                   itemExtent: 200,
                   height: 150,
                   onTap: (index) {},
                   children: [
-                    for (final item in ['One', 'Two', 'Three', 'Four', 'Five'])
-                      Center(child: Text('Card $item')),
+                    for (final item in const [
+                      'Snowdrops',
+                      'Crocuses',
+                      'Daffodils',
+                      'Tulips',
+                      'Bluebells',
+                    ])
+                      Center(child: Text(item)),
                   ],
                 ),
               ),
               ComponentShowcase(
-                title: 'Filled Carousel',
-                description: 'Items with hachure background fill.',
+                title: 'Filled carousel',
+                description: 'The same cards, coloured in with pencil.',
                 child: WiredCarouselView(
                   itemExtent: 180,
                   height: 130,
                   fill: true,
                   children: [
-                    for (final item in ['A', 'B', 'C'])
-                      Center(child: Text('Filled $item')),
+                    for (final item in const ['March', 'April', 'May'])
+                      Center(child: Text(item)),
                   ],
                 ),
               ),
@@ -484,6 +569,15 @@ class LayoutPage extends HookWidget {
     );
   }
 }
+
+/// What grows in the garden under the sliver app bar.
+const List<String> _planted = [
+  'Sweet peas by the south wall',
+  'Foxgloves under the cherry tree',
+  'Poppies along the path',
+  'Radishes, a short row',
+  'Lavender for the bees',
+];
 
 /// Hand-drawn mergeable material demo (WiredMergeableMaterial).
 class _MergeableShowcase extends HookWidget {

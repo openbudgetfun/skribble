@@ -307,4 +307,46 @@ void main() {
       expect(squeezedText(_root(tester)), isEmpty);
     });
   });
+
+  testWidgets('skips the pages an IndexedStack or Offstage hides', (
+    tester,
+  ) async {
+    Widget page(String text) => WiredCard(
+      height: null,
+      padding: EdgeInsets.zero,
+      child: Text(text, style: const TextStyle(fontSize: 24)),
+    );
+    await pumpWired(
+      tester,
+      Column(
+        children: [
+          IndexedStack(
+            children: [const SizedBox(width: 60, height: 30), page('one')],
+          ),
+          Offstage(child: page('two')),
+        ],
+      ),
+    );
+    expect(crampedText(tester.binding.rootElement!.renderObject!), isEmpty);
+
+    await pumpWired(tester, page('one'));
+    expect(crampedText(tester.binding.rootElement!.renderObject!), isNotEmpty);
+  });
+
+  testWidgets('a counter pill may grow with the text scale', (tester) async {
+    Future<void> pumpBadge(double scale) => pumpWiredScaled(
+      tester,
+      const WiredBadge(label: '3', child: SizedBox.square(dimension: 80)),
+      scale: scale,
+    );
+    for (final scale in const [1.0, 1.3, 2.0]) {
+      await pumpBadge(scale);
+      await tester.pumpAndSettle();
+      expect(
+        crampedText(tester.binding.rootElement!.renderObject!),
+        isEmpty,
+        reason: 'at $scale×',
+      );
+    }
+  });
 }

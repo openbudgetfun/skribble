@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -178,6 +179,27 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Scrolling'), findsOneWidget);
+    });
+  });
+
+  group('WiredDialog paper', () {
+    testWidgets('draws its own paper with rounded corners', (tester) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        const ColoredBox(
+          color: WiredPalette.sky,
+          child: WiredDialog(child: SizedBox(width: 160, height: 80)),
+        ),
+        theme: theme,
+      );
+      final paper = pixels.boundsOf(theme.fillColor)!;
+      expect(pixels.at(paper.center), theme.fillColor);
+      expect(
+        pixels.at(paper.topLeft + const Offset(1, 1)),
+        isNot(theme.fillColor),
+        reason: 'The corner is cut round',
+      );
     });
   });
 }

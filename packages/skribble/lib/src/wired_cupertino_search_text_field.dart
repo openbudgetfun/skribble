@@ -137,9 +137,9 @@ class WiredCupertinoSearchTextField extends HookWidget {
                       strokeWidth: theme.controlStrokeWidth,
                       borderRadius: effectiveBorderRadius,
                       fillColor: theme.fillColor,
-                      borderColor: theme.borderColor,
+                      borderColor: theme.controlBorderColor,
                     ),
-                    fillerType: RoughFilter.noFiller,
+                    fillerType: RoughFilter.solidFiller,
                   ),
                 ),
                 Padding(

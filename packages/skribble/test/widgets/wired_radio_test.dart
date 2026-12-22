@@ -355,12 +355,14 @@ void main() {
               ring.borderColor,
               selected ? theme.borderColor : theme.controlBorderColor,
             );
+            // Idle, the circle is filled with paper, so it stands out on a
+            // tinted card.
+            expect(ringCanvas.fillerType, RoughFilter.solidFiller);
             expect(
-              ringCanvas.fillerType,
-              selected ? RoughFilter.solidFiller : RoughFilter.noFiller,
+              ring.fillColor,
+              selected ? theme.activeColor : theme.fillColor,
             );
             if (selected) {
-              expect(ring.fillColor, theme.activeColor);
               final dotCanvas = canvases.last;
               final dot = dotCanvas.painter as WiredCircleBase;
               expect(dot.fillColor, theme.onActiveColor);

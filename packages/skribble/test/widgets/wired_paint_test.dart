@@ -5,8 +5,8 @@ import 'package:skribble/skribble.dart';
 void main() {
   group('sizing constants', () {
     test('buttons and chips start at their least heights', () {
-      expect(kWiredButtonHeight, 42);
-      expect(kWiredChipHeight, 36);
+      expect(kWiredButtonHeight, 44);
+      expect(kWiredChipHeight, 40);
       expect(kWiredChipHeight, lessThan(kWiredButtonHeight));
     });
 

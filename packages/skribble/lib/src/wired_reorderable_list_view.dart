@@ -114,11 +114,12 @@ class _WiredReorderableItem extends HookWidget {
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
-                strokeWidth: theme.strokeWidth,
+                strokeWidth: theme.surfaceStrokeWidth,
                 borderRadius: BorderRadius.circular(borderRadius),
-                borderColor: theme.borderColor,
+                fillColor: theme.fillColor,
+                borderColor: theme.surfaceBorderColor(),
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           Padding(

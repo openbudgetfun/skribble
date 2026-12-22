@@ -39,7 +39,7 @@ Notebook is the default across skribble. Start with white paper, deep indigo tex
 - Each colour role takes its own colour, so a screen never collapses into one hue: the `markerColor` (sunshine yellow in sunny) marks selected chips, segments, and navigation; the `accentColor` (tomato) fills the primary action; and the `activeColor` (sky blue) fills switched-on switches, checked boxes, radios, sliders, and progress.
 - Colour-code content. Cards, chips, tags, and chart series take `theme.accentAt(index)`, as in `WiredCard(color: theme.accentAt(i), ...)`. Five cards should be five colours, not five beige boxes.
 - Give big surfaces, such as page sections, panels, and banners, a soft tint with `theme.tintAt(index)` (the wash mixed into the paper in OKLab, like CSS `color-mix(in oklab, …)`) instead of leaving a whole screen on bare paper.
-- Mark the words that matter with `WiredHighlight`, and fill empty space with a `WiredDoodle` (sun, sparkle, rainbow, confetti) in an accent colour.
+- Mark the words that matter with `WiredHighlight`, and fill empty space with a `WiredDoodle` (sun, sparkle, rainbow, confetti) in an accent colour. Give one focal place per screen, such as a header or an empty state, a `WiredMeadow`: a hand-drawn spring day that turns to moon and fireflies at night.
 - Keep indigo ink on paper for running text, and put the colour in fills, washes, highlights, and doodles. Labels on a wash use `theme.onColor(wash)`, or `theme.inkOn(wash)` for a whole subtree, which keeps 4.5:1 contrast in light and dark themes.
 - Don't reach for greys, beiges, or washed-out pastels to look tasteful, don't fade a wash with opacity (a translucent marker turns muddy on night paper), and don't hardcode hex colours: use the theme and `WiredPalette`.
 - Dark mode is a deep indigo night, not grey: the same vivid washes glow on it, with night-coloured labels.
@@ -210,7 +210,11 @@ The full list of washes is on the [theme system](/core/theme-system#colourways) 
 
 ### Tints on night paper
 
-A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 14% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Warm washes would come out grey-mauve or brown, so sunshine takes a raspberry plum and tangerine a wine instead. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`, and gives its sunshine and tangerine cards the same berries (`--sun-night`, `--tangerine-night`).
+A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 24% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Warm washes would come out grey-mauve or brown, so sunshine takes a dusky indigo and tangerine a coral plum instead, the colours of an evening sky. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`, and gives its sunshine and tangerine cards the same evening colours (`--sun-night`, `--tangerine-night`).
+
+### Set the scene
+
+`WiredMeadow` turns one focal place on a screen into a spring day: hills, flowers, and a rising sun in the colourway's own washes, and a moon with fireflies on night paper. Put a greeting in its sky at the top of a home page, use it for an empty state, or let `WiredMeadow(sky: false)` grow along the foot of a page. One on a screen is a treat; three are wallpaper. See [Flourishes](/widgets/flourishes#set-a-scene).
 
 ## Make it move
 

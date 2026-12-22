@@ -175,9 +175,9 @@ void main() {
       final expected = DrawableInk(
         Generator(theme.drawConfig, NoFiller()).roundedRectangle(
           bleed,
-          3 + bleed,
+          2 + bleed,
           160 - 2 * bleed,
-          42 - 2 * bleed,
+          44 - 2 * bleed,
           10,
           10,
           10,

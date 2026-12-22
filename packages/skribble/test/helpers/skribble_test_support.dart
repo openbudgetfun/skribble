@@ -15,6 +15,7 @@ library;
 
 export 'finders.dart';
 export 'interactions.dart';
+export 'pixels.dart';
 export 'pump_app.dart';
 export 'rendering.dart';
 export 'semantics.dart';

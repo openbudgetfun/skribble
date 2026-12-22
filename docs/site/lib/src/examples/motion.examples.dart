@@ -141,3 +141,9 @@ Widget _highlightMarker(ExampleSettings settings) => Builder(
     );
   },
 );
+
+/// @docs-example meadow
+Widget _meadow(ExampleSettings settings) => WiredMeadow(
+  trees: 2,
+  child: Text(settings.label, style: const TextStyle(fontSize: 22)),
+);

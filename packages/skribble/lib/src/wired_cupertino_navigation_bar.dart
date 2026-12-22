@@ -106,18 +106,30 @@ class WiredCupertinoNavigationBar extends HookWidget
               child: Padding(
                 padding:
                     padding ??
-                    const EdgeInsetsDirectional.only(start: 8, end: 8),
-                child: NavigationToolbar(
-                  leading:
-                      leading ??
-                      (automaticallyImplyLeading
-                          ? _buildBackButton(context)
-                          : null),
-                  middle:
-                      middle ??
-                      (automaticallyImplyMiddle ? _buildTitle(context) : null),
-                  trailing: trailing,
-                  middleSpacing: 8,
+                    // In line with the page's text. The back button's own
+                    // room takes up the difference.
+                    EdgeInsetsDirectional.only(
+                      start: leading == null ? 10 : 16,
+                      end: 16,
+                    ),
+                // The bar keeps its height, so its text stops growing where
+                // iOS stops it.
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.235,
+                  child: NavigationToolbar(
+                    leading:
+                        leading ??
+                        (automaticallyImplyLeading
+                            ? _buildBackButton(context)
+                            : null),
+                    middle:
+                        middle ??
+                        (automaticallyImplyMiddle
+                            ? _buildTitle(context)
+                            : null),
+                    trailing: trailing,
+                    middleSpacing: 8,
+                  ),
                 ),
               ),
             ),

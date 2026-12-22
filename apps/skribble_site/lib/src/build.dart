@@ -10,26 +10,26 @@ import 'package:skribble_site/src/sections/showcase.dart';
 /// Emoji shown on the landing page, by art file name.
 const featuredEmoji = [
   'star-struck',
-  'artist-palette',
-  'smiling-face-with-hearts',
   'rocket',
-  'cat-face',
-  'sunflower',
-  'party-popper',
-  'pencil',
-  'rainbow',
-  'avocado',
-  'partying-face',
+  'tulip',
+  'smiling-face-with-hearts',
   'butterfly',
-  'hot-beverage',
-  'ghost',
+  'cat-face',
+  'party-popper',
+  'sunflower',
+  'honeybee',
+  'rainbow',
+  'baby-chick',
   'dog-face',
-  'light-bulb',
   'doughnut',
-  'winking-face-with-tongue',
-  'cactus',
-  'sparkles',
+  'partying-face',
+  'hot-beverage',
+  'pencil',
   'robot',
+  'winking-face-with-tongue',
+  'sparkles',
+  'cactus',
+  'artist-palette',
 ];
 
 /// Lucide icons shown on the landing page.
@@ -132,6 +132,8 @@ SiteAssets loadSiteAssets(Directory root) {
     emojiCount: _emojiCount(root),
     icons: _lucideIcons(root, featuredIcons),
     iconCount: _lucideCount(root),
+    fox: resolveEmoji(root, 'fox'),
+    dog: resolveEmoji(root, 'dog'),
     // A family whose package is not in this checkout yet is left out, so
     // the page can ship before every font package lands.
     fonts: [

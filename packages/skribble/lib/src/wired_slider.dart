@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
+import 'wired_track_pen.dart';
 
 /// A hand-drawn slider, corresponding to Flutter's `Slider`.
 ///
@@ -17,6 +18,10 @@ import 'wired_theme.dart';
 ///  * `WiredRangeSlider`, for a dual-handle variant.
 ///  * `WiredCupertinoSlider`, for Cupertino styling.
 class WiredSlider extends HookWidget {
+  /// How far the ink runs past the middle of the thumb at each end, so the
+  /// track starts where a thumb at its lowest value does.
+  static const double _overhang = 9;
+
   /// The currently selected value, between [min] and [max].
   final double value;
 
@@ -122,38 +127,20 @@ class WiredSlider extends HookWidget {
             final fraction = max == min
                 ? 0.0
                 : (currentSliderValue.value - min) / (max - min);
-            final visualFraction =
-                Directionality.of(context) == TextDirection.rtl
-                ? 1 - fraction
-                : fraction;
+            final rtl = Directionality.of(context) == TextDirection.rtl;
+            final visualFraction = rtl ? 1 - fraction : fraction;
             return Stack(
               // The outer 12px padding reserves space for both endpoint thumbs.
               clipBehavior: Clip.none,
               alignment: Alignment.center,
               children: [
-                // The marker wash under the chosen part of the track.
+                // The rest of the track, one line of the pen from the thumb on.
                 Positioned(
-                  left: Directionality.of(context) == TextDirection.rtl
-                      ? constraints.maxWidth * visualFraction
-                      : 0,
-                  width: constraints.maxWidth * fraction,
-                  child: SizedBox(
-                    height: 18,
-                    child: WiredCanvas(
-                      painter: WiredRoundedRectangleBase(
-                        strokeWidth: theme.strokeWidth,
-                        borderRadius: BorderRadius.circular(9),
-                        fillColor: theme.activeColor,
-                        borderColor: theme.activeColor,
-                      ),
-                      fillerType: RoughFilter.solidFiller,
-                    ),
-                  ),
-                ),
-                SizedBox(
+                  left: rtl ? -_overhang : constraints.maxWidth * fraction,
+                  right: rtl ? constraints.maxWidth * fraction : -_overhang,
                   height: theme.inkExtent,
-                  width: double.infinity,
                   child: WiredCanvas(
+                    drawConfig: wiredTrackConfig(theme),
                     painter: WiredLineBase(
                       x1: 0,
                       y1: theme.inkExtent / 2,
@@ -165,6 +152,20 @@ class WiredSlider extends HookWidget {
                     fillerType: RoughFilter.hatchFiller,
                   ),
                 ),
+                // The chosen part, coloured in between two lines, so its end
+                // shows against any panel.
+                Positioned(
+                  left: rtl
+                      ? constraints.maxWidth * visualFraction
+                      : -_overhang,
+                  width: constraints.maxWidth * fraction + _overhang,
+                  height: kWiredTrackBar,
+                  child: WiredCanvas(
+                    drawConfig: wiredTrackConfig(theme),
+                    painter: wiredTrackBar(theme),
+                    fillerType: RoughFilter.solidFiller,
+                  ),
+                ),
                 Positioned(
                   left: constraints.maxWidth * visualFraction - 12,
                   child: SizedBox(
@@ -173,7 +174,7 @@ class WiredSlider extends HookWidget {
                     child: WiredCanvas(
                       painter: WiredCircleBase(
                         strokeWidth: theme.strokeWidth,
-                        diameterRatio: .8,
+                        diameterRatio: .98,
                         fillColor: theme.fillColor,
                         borderColor: theme.borderColor,
                       ),

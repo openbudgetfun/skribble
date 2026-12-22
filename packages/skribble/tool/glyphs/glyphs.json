@@ -1,37 +1,47 @@
 {
   "glyphs": [
     {
+      "name": "archive",
+      "description": "Lidded box with an arrow into it",
+      "material": [
+        "0xe091"
+      ],
+      "lines": [
+        "0xee82"
+      ]
+    },
+    {
       "name": "arrow_down",
       "description": "Arrow pointing down",
-      "material": [
+      "lines": [
         "0xe097"
       ]
     },
     {
       "name": "arrow_left",
       "description": "Arrow pointing left",
-      "material": [
+      "lines": [
         "0xe092"
       ]
     },
     {
       "name": "arrow_right",
       "description": "Arrow pointing right",
-      "material": [
+      "lines": [
         "0xe09b"
       ]
     },
     {
       "name": "arrow_up",
       "description": "Arrow pointing up",
-      "material": [
+      "lines": [
         "0xe0a0"
       ]
     },
     {
       "name": "bookmark",
       "description": "Bookmark ribbon",
-      "material": [
+      "lines": [
         "0xe0f4"
       ]
     },
@@ -40,6 +50,9 @@
       "description": "Calendar with a circled day",
       "material": [
         "0xe122"
+      ],
+      "lines": [
+        "0xef11"
       ]
     },
     {
@@ -47,19 +60,24 @@
       "description": "Camera",
       "material": [
         "0xe130"
+      ],
+      "lines": [
+        "0xef1e",
+        "0xf29b"
       ]
     },
     {
       "name": "check",
       "description": "Tick",
-      "material": [
-        "0xe156"
+      "lines": [
+        "0xe156",
+        "0xef49"
       ]
     },
     {
       "name": "chevron_down",
       "description": "Chevron pointing down",
-      "material": [
+      "lines": [
         "0xe246",
         "0xe353"
       ]
@@ -67,15 +85,16 @@
     {
       "name": "chevron_left",
       "description": "Chevron pointing left",
-      "material": [
+      "lines": [
         "0xe15e",
-        "0xe354"
+        "0xe354",
+        "0xe093"
       ]
     },
     {
       "name": "chevron_right",
       "description": "Chevron pointing right",
-      "material": [
+      "lines": [
         "0xe15f",
         "0xe355"
       ]
@@ -83,7 +102,7 @@
     {
       "name": "chevron_up",
       "description": "Chevron pointing up",
-      "material": [
+      "lines": [
         "0xe245",
         "0xe356"
       ]
@@ -91,15 +110,28 @@
     {
       "name": "clock",
       "description": "Clock face",
-      "material": [
-        "0xe03a"
+      "lines": [
+        "0xe03a",
+        "0xee2d",
+        "0xf339"
       ]
     },
     {
       "name": "close",
       "description": "Cross",
+      "lines": [
+        "0xe16a",
+        "0xef5a"
+      ]
+    },
+    {
+      "name": "compass",
+      "description": "Compass with its needle",
       "material": [
-        "0xe16a"
+        "0xe248"
+      ],
+      "lines": [
+        "0xf037"
       ]
     },
     {
@@ -107,14 +139,20 @@
       "description": "Two overlapping cards",
       "material": [
         "0xe190"
+      ],
+      "lines": [
+        "0xef7f"
       ]
     },
     {
       "name": "delete",
       "description": "Bin with a lid",
       "material": [
-        "0xe1b9",
-        "0xe1bb"
+        "0xe1b9"
+      ],
+      "lines": [
+        "0xe1bb",
+        "0xefaa"
       ]
     },
     {
@@ -122,6 +160,19 @@
       "description": "Arrow into a tray",
       "material": [
         "0xe201"
+      ],
+      "lines": [
+        "0xeff2"
+      ]
+    },
+    {
+      "name": "drafts",
+      "description": "Open envelope",
+      "material": [
+        "0xe205"
+      ],
+      "lines": [
+        "0xeff4"
       ]
     },
     {
@@ -129,6 +180,9 @@
       "description": "Pencil",
       "material": [
         "0xe21a"
+      ],
+      "lines": [
+        "0xf00d"
       ]
     },
     {
@@ -136,6 +190,9 @@
       "description": "Open eye",
       "material": [
         "0xe6bd"
+      ],
+      "lines": [
+        "0xf4a1"
       ]
     },
     {
@@ -143,13 +200,24 @@
       "description": "Eye with a line through it",
       "material": [
         "0xe6be"
+      ],
+      "lines": [
+        "0xf4a0"
+      ]
+    },
+    {
+      "name": "file_plus",
+      "description": "Sheet of paper with a plus",
+      "lines": [
+        "0xf22e"
       ]
     },
     {
       "name": "filter",
       "description": "Funnel",
-      "material": [
-        "0xe280"
+      "lines": [
+        "0xe280",
+        "0xf06e"
       ]
     },
     {
@@ -157,12 +225,26 @@
       "description": "Waving flag",
       "material": [
         "0xe28e"
+      ],
+      "lines": [
+        "0xf07b"
+      ]
+    },
+    {
+      "name": "folder",
+      "description": "Folder",
+      "material": [
+        "0xe2a3"
+      ],
+      "lines": [
+        "0xe2a4",
+        "0xf091"
       ]
     },
     {
       "name": "grip",
       "description": "Two lines to drag by",
-      "material": [
+      "lines": [
         "0xe206"
       ]
     },
@@ -170,8 +252,11 @@
       "name": "heart",
       "description": "Heart",
       "material": [
-        "0xe25b",
-        "0xe25c"
+        "0xe25b"
+      ],
+      "lines": [
+        "0xe25c",
+        "0xf04a"
       ]
     },
     {
@@ -179,6 +264,9 @@
       "description": "House with a chimney",
       "material": [
         "0xe318"
+      ],
+      "lines": [
+        "0xf107"
       ]
     },
     {
@@ -186,21 +274,38 @@
       "description": "Landscape with a sun",
       "material": [
         "0xe332"
+      ],
+      "lines": [
+        "0xf120"
+      ]
+    },
+    {
+      "name": "inbox",
+      "description": "Tray for incoming mail",
+      "material": [
+        "0xe33a"
+      ],
+      "lines": [
+        "0xf126"
       ]
     },
     {
       "name": "info",
       "description": "Letter i in a circle",
       "material": [
-        "0xe33c",
-        "0xe33d"
+        "0xe33c"
+      ],
+      "lines": [
+        "0xe33d",
+        "0xf128"
       ]
     },
     {
       "name": "link",
       "description": "Two chain links",
-      "material": [
-        "0xe380"
+      "lines": [
+        "0xe380",
+        "0xf169"
       ]
     },
     {
@@ -208,28 +313,38 @@
       "description": "Closed padlock",
       "material": [
         "0xe3ae"
+      ],
+      "lines": [
+        "0xe3b1",
+        "0xf197"
       ]
     },
     {
       "name": "mail",
       "description": "Envelope",
       "material": [
-        "0xe3c3",
-        "0xe3c4"
+        "0xe3c3"
+      ],
+      "lines": [
+        "0xe3c4",
+        "0xf1aa",
+        "0xf018"
       ]
     },
     {
       "name": "menu",
       "description": "Three lines, the last one short",
-      "material": [
-        "0xe3dc"
+      "lines": [
+        "0xe3dc",
+        "0xf1c4"
       ]
     },
     {
       "name": "minus",
       "description": "Minus",
-      "material": [
-        "0xe516"
+      "lines": [
+        "0xe516",
+        "0xf2fe"
       ]
     },
     {
@@ -237,19 +352,22 @@
       "description": "Crescent moon",
       "material": [
         "0xe1b0"
+      ],
+      "lines": [
+        "0xef9f"
       ]
     },
     {
       "name": "more_horizontal",
       "description": "Three dots in a row",
-      "material": [
+      "lines": [
         "0xe402"
       ]
     },
     {
       "name": "more_vertical",
       "description": "Three dots in a column",
-      "material": [
+      "lines": [
         "0xe404"
       ]
     },
@@ -257,8 +375,12 @@
       "name": "notification",
       "description": "Bell",
       "material": [
-        "0xe44f",
-        "0xe451"
+        "0xe44f"
+      ],
+      "lines": [
+        "0xe451",
+        "0xf237",
+        "0xf235"
       ]
     },
     {
@@ -266,6 +388,9 @@
       "description": "Handset",
       "material": [
         "0xe4a2"
+      ],
+      "lines": [
+        "0xf290"
       ]
     },
     {
@@ -273,27 +398,44 @@
       "description": "Map pin",
       "material": [
         "0xe4c9"
+      ],
+      "lines": [
+        "0xf2ac",
+        "0xf193"
       ]
     },
     {
       "name": "plus",
       "description": "Plus",
-      "material": [
-        "0xe047"
+      "lines": [
+        "0xe047",
+        "0xee47"
       ]
     },
     {
       "name": "refresh",
       "description": "Circular arrow",
+      "lines": [
+        "0xe514",
+        "0xf2f7"
+      ]
+    },
+    {
+      "name": "save",
+      "description": "Floppy disk",
       "material": [
-        "0xe514"
+        "0xe550"
+      ],
+      "lines": [
+        "0xf334"
       ]
     },
     {
       "name": "search",
       "description": "Magnifying glass with a glint",
-      "material": [
-        "0xe567"
+      "lines": [
+        "0xe567",
+        "0xf34b"
       ]
     },
     {
@@ -301,6 +443,9 @@
       "description": "Paper plane",
       "material": [
         "0xe571"
+      ],
+      "lines": [
+        "0xf355"
       ]
     },
     {
@@ -308,6 +453,9 @@
       "description": "Eight-tooth gear",
       "material": [
         "0xe57f"
+      ],
+      "lines": [
+        "0xf36e"
       ]
     },
     {
@@ -315,6 +463,9 @@
       "description": "Three connected dots",
       "material": [
         "0xe593"
+      ],
+      "lines": [
+        "0xf378"
       ]
     },
     {
@@ -322,14 +473,21 @@
       "description": "Four-point sparkle",
       "material": [
         "0xe0b7"
+      ],
+      "lines": [
+        "0xeea9"
       ]
     },
     {
       "name": "star",
       "description": "Five-point star",
       "material": [
-        "0xe5f9",
-        "0xe5fa"
+        "0xe5f9"
+      ],
+      "lines": [
+        "0xe5fa",
+        "0xe5fd",
+        "0xf3dc"
       ]
     },
     {
@@ -337,6 +495,29 @@
       "description": "Sun with rays",
       "material": [
         "0xe6d9"
+      ],
+      "lines": [
+        "0xf4bc"
+      ]
+    },
+    {
+      "name": "tree",
+      "description": "Fir tree",
+      "material": [
+        "0xe478"
+      ],
+      "lines": [
+        "0xf25c"
+      ]
+    },
+    {
+      "name": "umbrella",
+      "description": "Open umbrella",
+      "material": [
+        "0xe68a"
+      ],
+      "lines": [
+        "0xf46d"
       ]
     },
     {
@@ -344,6 +525,9 @@
       "description": "Open padlock",
       "material": [
         "0xe3b0"
+      ],
+      "lines": [
+        "0xf196"
       ]
     },
     {
@@ -351,6 +535,9 @@
       "description": "Arrow out of a tray",
       "material": [
         "0xe695"
+      ],
+      "lines": [
+        "0xf479"
       ]
     },
     {
@@ -358,12 +545,18 @@
       "description": "Head and shoulders",
       "material": [
         "0xe491"
+      ],
+      "lines": [
+        "0xe497",
+        "0xf27a",
+        "0xf27b"
       ]
     },
     {
       "name": "warning",
       "description": "Exclamation mark in a triangle",
-      "material": [
+      "lines": [
+        "0xf4ae",
         "0xe6cc"
       ]
     }

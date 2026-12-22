@@ -122,7 +122,7 @@ class WiredCupertinoButton extends HookWidget {
                               ? theme.borderColor
                               : theme.controlBorderColor,
                         ),
-                        fillerType: hasFill
+                        fillerType: hasFill || enabled
                             ? RoughFilter.solidFiller
                             : RoughFilter.noFiller,
                       ),

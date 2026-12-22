@@ -373,7 +373,9 @@ class WiredThemeData {
 
   /// Quiet ink for rules and cards. The line picks up the card's [wash],
   /// or the paper colour when bare. Softened outlines use whichever of
-  /// [borderColor] and [fillColor] contrasts more with that surface.
+  /// [borderColor] and [fillColor] contrasts more with that surface, except
+  /// on night paper, where the rim stays light so a colourful card glows on
+  /// the page instead of fraying into it.
   Color surfaceBorderColor([Color? wash]) =>
       _softenedBorder(wash, kSkribbleOutlineSurface);
 
@@ -385,8 +387,12 @@ class WiredThemeData {
             wash.withValues(colorSpace: fillColor.colorSpace),
             fillColor,
           );
+    // On night paper a coloured surface keeps a light rim. A darker one would
+    // melt into the page and leave the wash looking nibbled at its edges.
+    final night = borderColor.computeLuminance() > fillColor.computeLuminance();
     final ink =
-        _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
+        night ||
+            _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
         ? borderColor
         : fillColor;
     return WiredPalette.mix(ink, base, weight);
@@ -430,16 +436,80 @@ class WiredThemeData {
   /// [fillColor]: indigo ink on any vivid wash in light themes. On night paper,
   /// where the ink is light, it swaps ink and paper, so text, icons, and
   /// outlines inside a sunshine card turn dark.
+  ///
+  /// The quieter inks follow: on a deep wash such as grape they darken until
+  /// [secondaryTextColor] keeps 5:1 contrast, or as near as the ink itself
+  /// comes to it, because thin handwriting reads lighter than it measures.
   WiredThemeData inkOn(Color wash) {
-    if (onColor(wash) == textColor) return this;
-    return copyWith(
-      borderColor: fillColor,
+    final theme = onColor(wash) == textColor
+        ? this
+        : copyWith(
+            borderColor: fillColor,
+            softenBorders: softenBorders,
+            textColor: fillColor,
+            fillColor: textColor,
+            disabledTextColor: fillColor.withValues(alpha: 0.7),
+            errorColor: _errorOn(textColor),
+          );
+    for (final strength in const [0.0, .25, .5, .75]) {
+      final quiet = strength == 0
+          ? theme
+          : theme.copyWith(
+              softenBorders: softenBorders,
+              disabledTextColor: WiredPalette.mix(
+                theme.textColor,
+                theme.disabledTextColor,
+                strength,
+              ),
+            );
+      final caption = Color.alphaBlend(quiet.secondaryTextColor, wash);
+      if (_contrastRatio(wash, caption) >= 5) return quiet;
+    }
+    return theme.copyWith(
       softenBorders: softenBorders,
-      textColor: fillColor,
-      fillColor: textColor,
-      disabledTextColor: fillColor.withValues(alpha: 0.7),
+      disabledTextColor: theme.textColor,
     );
   }
+
+  /// [errorColor] as deep, or as bright, as it needs to be to show on [paper].
+  ///
+  /// It keeps its hue and strength, so a warning stays red instead of fading
+  /// towards the ink.
+  Color _errorOn(Color paper) {
+    final error = HSLColor.fromColor(errorColor);
+    final step = paper.computeLuminance() > .2 ? -.02 : .02;
+    var lightness = error.lightness;
+    var color = errorColor;
+    while (_contrastRatio(paper, color) < 4.5 &&
+        lightness + step > 0 &&
+        lightness + step < 1) {
+      lightness += step;
+      color = error.withLightness(lightness).toColor();
+    }
+    return color;
+  }
+
+  /// Quieter ink for writing that supports something else: a caption, a
+  /// subtitle, or the label of a tab that is not selected.
+  ///
+  /// It sits halfway between [textColor] and [disabledTextColor], so it stays
+  /// easy to read and never looks switched off.
+  late final Color secondaryTextColor = WiredPalette.mix(
+    disabledTextColor,
+    textColor,
+    .5,
+  );
+
+  /// The ink for the label of a choice that is not picked, such as an idle
+  /// chip or segment.
+  ///
+  /// It is [textColor] by day. White ink on night paper glows, so it reads a
+  /// step heavier than the same pen by day; there an idle label steps back to
+  /// [secondaryTextColor], and the picked one still looks the boldest.
+  Color get idleLabelColor =>
+      textColor.computeLuminance() > fillColor.computeLuminance()
+      ? secondaryTextColor
+      : textColor;
 
   /// The ink for labels and icons on [markerColor].
   Color get onMarkerColor => onColor(markerColor);
@@ -497,6 +567,30 @@ class WiredThemeData {
     );
   }
 
+  /// [theme] with [tracking] on every style that doesn't set its own.
+  static TextTheme _withTracking(TextTheme theme, double tracking) {
+    TextStyle track(TextStyle? style) => (style ?? const TextStyle()).copyWith(
+      letterSpacing: style?.letterSpacing ?? tracking,
+    );
+    return TextTheme(
+      displayLarge: track(theme.displayLarge),
+      displayMedium: track(theme.displayMedium),
+      displaySmall: track(theme.displaySmall),
+      headlineLarge: track(theme.headlineLarge),
+      headlineMedium: track(theme.headlineMedium),
+      headlineSmall: track(theme.headlineSmall),
+      titleLarge: track(theme.titleLarge),
+      titleMedium: track(theme.titleMedium),
+      titleSmall: track(theme.titleSmall),
+      bodyLarge: track(theme.bodyLarge),
+      bodyMedium: track(theme.bodyMedium),
+      bodySmall: track(theme.bodySmall),
+      labelLarge: track(theme.labelLarge),
+      labelMedium: track(theme.labelMedium),
+      labelSmall: track(theme.labelSmall),
+    );
+  }
+
   /// Builds a Material [ThemeData] aligned with the active skribble palette.
   ThemeData toThemeData({
     Brightness brightness = Brightness.light,
@@ -523,7 +617,11 @@ class WiredThemeData {
       scaffoldBackgroundColor: paperBackgroundColor,
       canvasColor: fillColor,
       dividerColor: surfaceBorderColor(),
-      textTheme: themedTextTheme,
+      // The Noto hands are lettered with room of their own, so Material's
+      // extra tracking would set them too loose to read as words.
+      textTheme: fontPackage == null
+          ? themedTextTheme
+          : _withTracking(themedTextTheme, -.2),
       iconTheme: IconThemeData(color: textColor),
       primaryIconTheme: IconThemeData(color: colorScheme.onPrimary),
       appBarTheme: AppBarTheme(
@@ -561,27 +659,32 @@ class WiredThemeData {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: fillColor,
+        // As tall as a WiredInput.
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 12,
+        ),
         // Labels and hints in the theme's secondary ink, which keeps 4.5:1
         // on the paper in light and dark themes.
         labelStyle: TextStyle(color: disabledTextColor),
         hintStyle: TextStyle(color: disabledTextColor),
         floatingLabelStyle: TextStyle(color: textColor),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(kSkribbleRadiusInput),
           borderSide: BorderSide(
             color: controlBorderColor,
             width: controlStrokeWidth,
           ),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(kSkribbleRadiusInput),
           borderSide: BorderSide(
             color: controlBorderColor,
             width: controlStrokeWidth,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(kSkribbleRadiusInput),
           borderSide: BorderSide(color: borderColor, width: strokeWidth),
         ),
       ),

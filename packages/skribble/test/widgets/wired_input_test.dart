@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -279,6 +280,57 @@ void main() {
 
       final field = tester.widget<TextField>(find.byType(TextField));
       expect(field.autofocus, isTrue);
+    });
+  });
+
+  group('WiredInput label and error', () {
+    testWidgets('writes its label in the shared field style', (tester) async {
+      await pumpWired(tester, WiredInput(labelText: 'Name'));
+      final style = tester.widget<Text>(find.text('Name')).style!;
+      expect(style.fontWeight, kWiredFieldLabelStyle.fontWeight);
+      expect(style.fontSize, kWiredFieldLabelStyle.fontSize);
+    });
+
+    testWidgets('says an error in ink that reads, beside an icon', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        WiredInput(labelText: 'Name', errorText: 'Add a name'),
+        theme: theme,
+      );
+      final message = tester.widget<Text>(find.text('Add a name'));
+      expect(message.style?.color, theme.textColor);
+      expect(message.style?.fontWeight, FontWeight.bold);
+      final icon = tester.widget<WiredIcon>(
+        find.descendant(
+          of: find.byType(WiredInput),
+          matching: find.byType(WiredIcon),
+        ),
+      );
+      expect(icon.icon, Icons.error_outline);
+    });
+
+    testWidgets('fills the field with paper, so it shows on a tint', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        ColoredBox(
+          color: WiredPalette.sky,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: WiredInput(hintText: 'Name'),
+          ),
+        ),
+      );
+      final field = tester.getRect(find.byType(WiredInput));
+      expect(
+        pixels.at(field.centerRight - const Offset(30, 0)),
+        theme.fillColor,
+      );
     });
   });
 }

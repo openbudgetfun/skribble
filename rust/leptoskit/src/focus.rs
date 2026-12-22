@@ -137,7 +137,9 @@ pub fn focus_width(stroke_width: f32) -> f32 {
 /// let ink = components::input(1, Theme::SKRIBBLE);
 /// let focus = focus_drawing(&ink, FOCUS);
 /// assert_eq!(focus.paths.len(), 1);
-/// assert_eq!(focus.paths[0].data, ink.drawing().paths[0].data);
+/// // The frame's paper comes first, then its outline.
+/// let outline = ink.drawing().paths.pop().expect("an outline");
+/// assert_eq!(focus.paths[0].data, outline.data);
 /// assert!(matches!(focus.paths[0].paint, InkPaint::Stroke { width, .. } if width == focus_width(ink.theme.stroke_width)));
 /// ```
 pub fn focus_drawing(ink: &Ink, tone: Tone) -> InkDrawing {
