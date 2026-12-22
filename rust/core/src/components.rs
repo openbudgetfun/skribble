@@ -48,8 +48,8 @@ pub const DOT_CANVAS: Canvas = Canvas::new(24.0, 24.0).inset(7.0);
 pub const TRACK_CANVAS: Canvas = Canvas::new(52.0, 28.0).inset(2.5).gap(5.0);
 /// The canvas a switch's knob is drawn on.
 pub const KNOB_CANVAS: Canvas = Canvas::new(20.0, 20.0).inset(2.0);
-/// The canvas a progress bar's track is drawn on.
-pub const PROGRESS_CANVAS: Canvas = Canvas::new(240.0, 24.0).inset(2.5).gap(6.0);
+/// The canvas a 20 px progress bar's track is drawn on.
+pub const PROGRESS_CANVAS: Canvas = Canvas::new(240.0, 20.0).inset(2.5).gap(6.0);
 /// The canvas an underline or strike is drawn on.
 pub const LINE_CANVAS: Canvas = Canvas::new(100.0, 10.0).inset(2.0);
 /// The canvas a circle, box, or marker around text is drawn on.
@@ -136,10 +136,12 @@ pub fn boxed(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme)
 
 /// A card's border, optionally filled; the fill defaults to the marker.
 ///
-/// Colour-code a run of cards with [`Theme::accent_at`].
+/// Colour-code a run of cards with [`Theme::accent_at`]. The outline softens
+/// into the wash whether the card is solid or hatched; a bare card keeps the
+/// plain paper outline.
 pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
 	let wash = fill.unwrap_or(theme.marker());
-	let solid_wash = (fill_style == FillStyle::Solid).then_some(wash);
+	let bordered_wash = (fill_style != FillStyle::None).then_some(wash);
 	Ink::outline(
 		InkShape::RoundedRectangle {
 			radius: CARD_RADIUS,
@@ -148,7 +150,7 @@ pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) 
 		seed,
 		surface(theme),
 	)
-	.outlined(theme.surface_border(solid_wash))
+	.outlined(theme.surface_border(bordered_wash))
 	.filled(fill_style, wash)
 }
 
@@ -304,7 +306,7 @@ pub struct ProgressInk {
 	pub percent: f64,
 }
 
-/// A progress bar at `value`, clamped to 0 through 1.
+/// A 20 px progress bar at `value`, clamped to 0 through 1.
 pub fn progress(value: f64, seed: i64, theme: Theme) -> ProgressInk {
 	let done = if value.is_nan() {
 		0.0
@@ -358,23 +360,35 @@ pub struct HighlightInk {
 	pub over_text: bool,
 }
 
-/// A pen mark around text. `color` defaults to the ink for pen marks and the
-/// marker for [`HighlightKind::Marker`].
+/// A pen mark around text. `color` defaults to the accent for an underline,
+/// the ink for the other pen marks, and the marker for [`HighlightKind::Marker`].
 pub fn highlight(
 	kind: HighlightKind,
 	color: Option<Tone>,
 	seed: i64,
 	theme: Theme,
 ) -> HighlightInk {
-	let pen = color.unwrap_or(theme.ink());
-	let outline = |shape, canvas| Ink::outline(shape, canvas, seed, theme).outlined(pen);
+	let pen = |default: Tone| color.unwrap_or(default);
+	let outline = |shape, canvas, tone| Ink::outline(shape, canvas, seed, theme).outlined(tone);
 	let (ink, text) = match kind {
-		HighlightKind::Underline => (outline(InkShape::Underline, LINE_CANVAS), theme.ink()),
-		HighlightKind::Strikethrough => (outline(InkShape::Rule, LINE_CANVAS), theme.ink()),
-		HighlightKind::Circle => (outline(InkShape::Ellipse, LOOP_CANVAS), theme.ink()),
-		HighlightKind::Box => (outline(InkShape::Rectangle, LOOP_CANVAS), theme.ink()),
+		HighlightKind::Underline => (
+			outline(InkShape::Underline, LINE_CANVAS, pen(theme.accent())),
+			theme.ink(),
+		),
+		HighlightKind::Strikethrough => (
+			outline(InkShape::Rule, LINE_CANVAS, pen(theme.ink())),
+			theme.ink(),
+		),
+		HighlightKind::Circle => (
+			outline(InkShape::Ellipse, LOOP_CANVAS, pen(theme.ink())),
+			theme.ink(),
+		),
+		HighlightKind::Box => (
+			outline(InkShape::Rectangle, LOOP_CANVAS, pen(theme.ink())),
+			theme.ink(),
+		),
 		HighlightKind::Marker => {
-			let wash = color.unwrap_or(theme.marker());
+			let wash = pen(theme.marker());
 			(
 				Ink::outline(InkShape::Rectangle, LOOP_CANVAS, seed, theme)
 					.without_outline()
@@ -446,7 +460,15 @@ mod tests {
 		let bare_card = card(2, FillStyle::None, None, THEME);
 		assert_eq!(bare_card.outline, Some(THEME.surface_border(None)));
 		let hatched_card = card(2, FillStyle::Hachure, Some(THEME.accent_at(1)), THEME);
-		assert_eq!(hatched_card.outline, Some(THEME.surface_border(None)));
+		assert_eq!(
+			hatched_card.outline,
+			Some(THEME.surface_border(Some(THEME.accent_at(1))))
+		);
+		let marker_hatched = card(2, FillStyle::Hachure, None, THEME);
+		assert_eq!(
+			marker_hatched.outline,
+			Some(THEME.surface_border(Some(THEME.marker())))
+		);
 		assert_eq!(
 			circle(3, FillStyle::None, None, THEME).shape,
 			InkShape::Ellipse
@@ -536,6 +558,8 @@ mod tests {
 		assert!(progress(f64::NAN, 1, THEME).filling.is_none());
 		let full = progress(4.0, 1, THEME);
 		assert_eq!(full.done, 1.0);
+		assert_eq!(full.track.canvas.height, 20.0);
+		assert_eq!(full.track.canvas.width, PROGRESS_CANVAS.width);
 		let half = progress(0.5, 1, THEME).filling.expect("a filling");
 		assert_eq!(half.canvas.width, PROGRESS_CANVAS.width / 2.0);
 		assert!(half.outline.is_none());
@@ -559,12 +583,14 @@ mod tests {
 		assert_eq!(marker.text, THEME.on_marker());
 		let drawing = marker.ink.drawing();
 		assert_eq!(drawing.paths[0].paint, InkPaint::Fill(THEME.marker()));
+		let underline = highlight(HighlightKind::Underline, None, 1, THEME);
+		assert_eq!(underline.ink.shape, InkShape::Underline);
+		assert_eq!(underline.ink.outline, Some(THEME.accent()));
 		assert_eq!(
-			highlight(HighlightKind::Underline, None, 1, THEME)
-				.ink
-				.shape,
-			InkShape::Underline
+			underline.ink.outline.expect("an accent").light,
+			crate::colorway::swatch::TOMATO
 		);
+		assert_eq!(underline.text, THEME.ink());
 		assert_eq!(
 			highlight(HighlightKind::Box, None, 1, THEME).ink.shape,
 			InkShape::Rectangle

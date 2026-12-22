@@ -40,8 +40,9 @@ pub fn WiredHighlight(
 	/// The mark to draw.
 	#[prop(optional)]
 	kind: HighlightKind,
-	/// The mark's colour. Defaults to the ink for pen marks and the theme's
-	/// marker for [`HighlightKind::Marker`]; pass `theme.accent_at(i)` for a
+	/// The mark's colour. Defaults to the theme's accent for
+	/// [`HighlightKind::Underline`], its marker for [`HighlightKind::Marker`],
+	/// and its ink for the other pen marks; pass `theme.accent_at(i)` for a
 	/// run of colourful highlights.
 	#[prop(optional, into)]
 	color: Option<Tone>,

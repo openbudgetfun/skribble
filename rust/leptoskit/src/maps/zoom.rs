@@ -11,9 +11,7 @@ use skribble_core::maps::zoom_button_drawing;
 use skribble_core::maps::zoom_steps;
 
 use crate::Theme;
-use crate::focus::FOCUS;
 use crate::focus::FocusOutline;
-use crate::focus::focus_width;
 use crate::focus::outline_focus;
 use crate::ink::layer;
 use crate::ink::tone_class;
@@ -24,7 +22,8 @@ use crate::ink::with_class;
 /// Like every leptoskit control it holds no state: it shows `zoom` and
 /// proposes `zoom + step` or `zoom - step` through `on_zoom`. Keep the zoom in
 /// your own state, build the [`Camera`](super::Camera) from it, and rebuild
-/// with the value you accept.
+/// with the value you accept. A keyboard-focused button thickens its
+/// hand-drawn border in the theme's full ink, matching Flutter's map controls.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -95,7 +94,9 @@ fn button(
 	on_press: impl Fn() + Send + Sync + 'static,
 ) -> Element {
 	let drawing = zoom_button_drawing(seed, theme);
-	let focus = outline_focus(&drawing, FOCUS, focus_width(theme.stroke_width));
+	// Flutter's map zoom buttons thicken their own outline from the base pen
+	// to `strokeWidth * 2 + 1` in full ink on keyboard focus.
+	let focus = outline_focus(&drawing, theme.ink(), theme.stroke_width * 2.0 + 1.0);
 	let outline = FocusOutline::drawn(focus, FocusIndicator::WhileFocusVisible, label);
 	let button = Pressable(label.to_owned())
 		.class("items-center justify-center")

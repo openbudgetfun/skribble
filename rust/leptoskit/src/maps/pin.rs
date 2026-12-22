@@ -22,10 +22,9 @@ use skribble_core::maps::pin_drawing;
 use skribble_core::maps::pin_origin;
 
 use crate::Theme;
-use crate::focus::FOCUS;
+use crate::focus::CONTROL_RING_RADIUS;
 use crate::focus::FocusOutline;
-use crate::focus::focus_width;
-use crate::focus::outline_focus;
+use crate::focus::ring_drawing;
 use crate::ink::tone_class;
 use crate::ink::vectors;
 
@@ -33,7 +32,8 @@ use crate::ink::vectors;
 ///
 /// The point is the tip of the pin: the rounded head sits above it, so a pin
 /// never covers the place it marks. A short label can sit under the tip. With
-/// an `on_press` the pin is a real button named by its label; without one it
+/// an `on_press` the pin is a real button named by its label that draws a
+/// hand-drawn focus ring 4 px outside in the theme's full ink; without one it
 /// is a decorative image.
 ///
 /// ```
@@ -132,11 +132,20 @@ pub(crate) fn elements(
 				} else {
 					pin.label.as_str()
 				};
-				// A pressable pin is a control, so keyboard focus redraws its
-				// outline in the focus pen.
-				let focus = outline_focus(&drawing, FOCUS, focus_width(theme.stroke_width));
-				let outline =
-					FocusOutline::drawn(focus, FocusIndicator::WhileFocusVisible, (name, index));
+				// A pressable pin is a control, so keyboard focus draws a
+				// separate ring 4 pixels outside in the theme's full ink.
+				let ring = ring_drawing(
+					drawing.width,
+					drawing.height,
+					theme,
+					theme.ink(),
+					CONTROL_RING_RADIUS,
+				);
+				let outline = FocusOutline::ring_drawn(
+					ring,
+					FocusIndicator::WhileFocusVisible,
+					(name, index),
+				);
 				children.push(outline.indicator());
 				outline.control(
 					Pressable(name.to_owned())

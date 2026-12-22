@@ -7,7 +7,6 @@ use skribble_core::Tone;
 use skribble_core::components;
 
 use crate::Theme;
-use crate::focus::FOCUS;
 use crate::focus::FocusOutline;
 use crate::ink::cached_ink;
 use crate::ink::tone_class;
@@ -16,8 +15,8 @@ use crate::ink::with_class;
 /// A single-line text field inside a hand-drawn box.
 ///
 /// The field is the platform's own, so typing, selection, and keyboards work
-/// as users expect; only its frame is drawn. While the field has focus, the
-/// frame is redrawn in the focus pen with a heavier line, and the platform
+/// as users expect; only its frame is drawn. While the field has focus, its
+/// outline steps up to the theme's full ink at the base pen, and the platform
 /// draws no focus ring or field chrome of its own. Like every leptoskit control,
 /// it shows `value` and proposes changes through `on_change`: keep the text
 /// in your state and rebuild with it.
@@ -57,17 +56,25 @@ pub fn WiredInput(
 	/// The colours to draw with.
 	#[prop(default = Theme::SKRIBBLE)]
 	theme: Theme,
-	/// The pen the frame is redrawn with while the field has focus.
-	#[prop(default = FOCUS)]
-	focus: Tone,
+	/// The ink the frame steps up to while the field has focus. Defaults to
+	/// the theme's ink.
+	#[prop(optional, into)]
+	focus: Option<Tone>,
 	/// Extra Tailwind classes for the frame, such as a width.
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
 	let ink = components::input(seed, theme);
 	let (drawing, border) = cached_ink(&ink);
-	let outline =
-		FocusOutline::from_ink_drawing(&ink, &drawing, focus, FocusIndicator::WhileFocused, &label);
+	let focus = focus.unwrap_or_else(|| theme.ink());
+	let outline = FocusOutline::from_ink_drawing(
+		&ink,
+		&drawing,
+		focus,
+		theme.stroke_width,
+		FocusIndicator::WhileFocused,
+		&label,
+	);
 	let field = if secret { PasswordInput() } else { TextInput() };
 	// A transparent background replaces the platform's own frame, so only the
 	// drawn one shows.

@@ -33,8 +33,8 @@ pub enum GlassVariant {
 	Regular,
 	/// Barely frosted, for panes over photos and other rich content.
 	Clear,
-	/// Frost washed with a colour and a light hachure, for a pane that
-	/// belongs to one colour-coded section.
+	/// Frost washed evenly with a colour, for a pane that belongs to one
+	/// colour-coded section.
 	Tinted,
 	/// Filled with a strong colour: the one loud action floating on glass.
 	Prominent,
@@ -42,12 +42,19 @@ pub enum GlassVariant {
 
 /// How opaque each kind of frost is, as an alpha channel.
 const REGULAR_FROST_LIGHT: u8 = 0x42; // 26 %
-const REGULAR_FROST_DARK: u8 = 0x6b; // 42 %
+const REGULAR_FROST_DARK: u8 = 0x8c; // 55 %
 const CLEAR_FROST: u8 = 0x0a; // 4 %
-const TINTED_WASH: u8 = 0x5c; // 36 %
 const PROMINENT_FILL: u8 = 0xe6; // 90 %
+/// The rim sits at Flutter's `WiredGlassStyle.rimStrength`.
+const RIM_ALPHA: u8 = 0x9e; // 62 %
 /// The glints are paper, nearly opaque.
 const GLINT: u8 = 0xeb; // 92 %
+
+/// Flutter's light and dark frost fractions for regular and tinted glass.
+const FROST_LIGHT: f64 = 0.26;
+const FROST_DARK: f64 = 0.55;
+/// A tinted pane never lets the wash drop below this alpha.
+const TINTED_MIN_WASH_ALPHA: f64 = 0.45;
 
 const fn with_alpha(rgba: Rgba, alpha: u8) -> Rgba {
 	Rgba { alpha, ..rgba }
@@ -57,6 +64,29 @@ const fn tone_alpha(tone: Tone, light: u8, dark: u8) -> Tone {
 	Tone {
 		light: with_alpha(tone.light, light),
 		dark: with_alpha(tone.dark, dark),
+	}
+}
+
+/// `WiredGlass`'s tinted surface: half paper frosted at `frost` and half the
+/// wash at `max(frost, 0.45)`, interpolated in straight sRGB channels like
+/// Flutter's `Color.lerp`.
+fn tinted_surface(wash: Tone, theme: Theme) -> Tone {
+	fn lerp(paper: Rgba, wash: Rgba, frost: f64) -> Rgba {
+		let wash_alpha = frost.max(TINTED_MIN_WASH_ALPHA);
+		let channel = |from: u8, to: u8| {
+			(f64::from(from) + (f64::from(to) - f64::from(from)) * 0.5).round() as u8
+		};
+		Rgba::new(
+			channel(paper.red, wash.red),
+			channel(paper.green, wash.green),
+			channel(paper.blue, wash.blue),
+			((frost + wash_alpha) * 0.5 * 255.0).round() as u8,
+		)
+	}
+
+	Tone {
+		light: lerp(theme.light.paper, wash.light, FROST_LIGHT),
+		dark: lerp(theme.dark.paper, wash.dark, FROST_DARK),
 	}
 }
 
@@ -123,10 +153,12 @@ fn glints(seed: i64, theme: Theme) -> [Element; 2] {
 /// in the spirit of Apple's Liquid Glass.
 ///
 /// What is behind the pane shows through it, blurred and brightened; a
-/// rough ink rim edges it, and two brush strokes catch the light. Use it on
-/// the navigation layer only, over colourful content that scrolls beneath,
-/// and never put glass on glass: mark a selected row inside a glass sidebar
-/// with a marker wash instead.
+/// rough ink rim at 62% alpha edges it (or its fill's on-colour for prominent
+/// panes), and two brush strokes catch the light. Dark frost is 55%, and
+/// tinted glass washes its frost evenly with no hachure strokes. Use it on the
+/// navigation layer only, over colourful content that scrolls beneath, and
+/// never put glass on glass: mark a selected row inside a glass sidebar with a
+/// marker wash instead.
 ///
 /// | Platform | Behind the ink |
 /// | -------- | -------------- |
@@ -194,7 +226,7 @@ pub fn WiredGlass(
 		GlassVariant::Clear => (tone_alpha(theme.paper(), CLEAR_FROST, CLEAR_FROST), None),
 		GlassVariant::Tinted => {
 			let wash = tint.unwrap_or(theme.marker());
-			(tone_alpha(wash, TINTED_WASH, TINTED_WASH), Some(wash))
+			(tinted_surface(wash, theme), Some(wash))
 		}
 		GlassVariant::Prominent => {
 			let fill = tint.unwrap_or(theme.accent());
@@ -224,12 +256,12 @@ pub fn WiredGlass(
 	} else {
 		(InkShape::Capsule, Canvas::new(160.0, 44.0))
 	};
-	let rim = Ink::outline(shape, canvas.gap(6.0), seed, theme)
-		.outlined(theme.surface_border(Some(surface)));
-	let rim = match (variant, wash) {
-		(GlassVariant::Tinted, Some(wash)) => rim.filled(FillStyle::Hachure, wash),
-		_ => rim,
+	let rim_tone = match variant {
+		GlassVariant::Prominent => theme.on(wash.unwrap_or(theme.accent())),
+		_ => theme.ink(),
 	};
+	let rim = Ink::outline(shape, canvas.gap(6.0), seed, theme)
+		.outlined(tone_alpha(rim_tone, RIM_ALPHA, RIM_ALPHA));
 
 	// A capsule lays its content out in a row, like a bar or a button; a
 	// panel in a column, like a sidebar. Both keep the ink padding.

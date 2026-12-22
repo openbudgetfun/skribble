@@ -514,10 +514,10 @@ fn progress_fills_solid_at_its_share_of_the_track() {
 	assert_eq!(svgs.len(), 2, "a filling and a track");
 	// The filling's canvas is a quarter of the 240-unit track, so it stretches
 	// by the same factor as the track does.
-	assert!(svgs[0].contains("viewBox=\"0 0 60 24\""), "{}", svgs[0]);
+	assert!(svgs[0].contains("viewBox=\"0 0 60 20\""), "{}", svgs[0]);
 	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
 	assert!(!svgs[0].contains("stroke=\"currentColor\""), "{}", svgs[0]);
-	assert!(svgs[1].contains("viewBox=\"0 0 240 24\""), "{}", svgs[1]);
+	assert!(svgs[1].contains("viewBox=\"0 0 240 20\""), "{}", svgs[1]);
 }
 
 #[test]

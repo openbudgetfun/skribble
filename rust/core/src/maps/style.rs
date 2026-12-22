@@ -15,6 +15,7 @@ use crate::Palette;
 use crate::Theme;
 use crate::Tone;
 use crate::colorway::Rgba;
+use crate::colorway::swatch;
 use crate::maps::Camera;
 use crate::maps::LatLng;
 use crate::maps::MAX_LATITUDE;
@@ -22,9 +23,9 @@ use crate::maps::MAX_LATITUDE;
 /// The paper a map is drawn on, and the grid sketched over it.
 ///
 /// A map has no tiles and no network, so its background is ink on paper. The
-/// presets cover warm paper, charcoal, and plain paper, and a map with no
-/// named style uses [`MapStyle::PAPER`]. Build your own when a product has
-/// its own colour:
+/// presets follow Notebook's paper and night colours, and a map with no named
+/// style uses [`MapStyle::PAPER`]. Build your own when a product has its own
+/// colour:
 ///
 /// ```
 /// use skribble_core::Palette;
@@ -51,37 +52,35 @@ pub struct MapStyle {
 }
 
 impl MapStyle {
-	/// Warm paper with a faint graticule, in both light and dark appearances.
+	/// Notebook paper with a faint ink graticule, in both light and dark
+	/// appearances: white by day and deep indigo night after dark.
 	pub const PAPER: Self = Self {
 		paper: Tone {
-			light: Rgba::new(0xfb, 0xf7, 0xec, 0xff),
-			dark: Rgba::new(0x20, 0x1f, 0x1b, 0xff),
+			light: swatch::PAPER,
+			dark: swatch::NIGHT,
 		},
 		graticule: Some(Tone {
-			light: Rgba::new(0x1f, 0x1d, 0x1a, 0x24),
-			dark: Rgba::new(0xf2, 0xef, 0xe6, 0x28),
+			light: Rgba::new(0x2a, 0x1a, 0x40, 0x24),
+			dark: Rgba::new(0xff, 0xff, 0xff, 0x28),
 		}),
 		ink: None,
 	};
 
-	/// Charcoal paper with a chalk graticule, the low-light preset.
+	/// Notebook night paper with a paper graticule, the low-light preset.
 	pub const DARK: Self = Self {
-		paper: Tone {
-			light: Rgba::new(0x2e, 0x2c, 0x27, 0xff),
-			dark: Rgba::new(0x14, 0x13, 0x0f, 0xff),
-		},
+		paper: Tone::fixed(swatch::NIGHT),
 		graticule: Some(Tone {
-			light: Rgba::new(0xf2, 0xef, 0xe6, 0x38),
-			dark: Rgba::new(0xf2, 0xef, 0xe6, 0x30),
+			light: Rgba::new(0xff, 0xff, 0xff, 0x38),
+			dark: Rgba::new(0xff, 0xff, 0xff, 0x30),
 		}),
-		ink: Some(Tone::fixed(Rgba::new(0xf2, 0xef, 0xe6, 0xff))),
+		ink: Some(Tone::fixed(swatch::PAPER)),
 	};
 
-	/// Paper with nothing sketched over it.
+	/// Notebook paper with nothing sketched over it.
 	pub const PLAIN: Self = Self {
 		paper: Tone {
-			light: Rgba::new(0xfd, 0xfb, 0xf5, 0xff),
-			dark: Rgba::new(0x1b, 0x1a, 0x17, 0xff),
+			light: swatch::PAPER,
+			dark: swatch::NIGHT,
 		},
 		graticule: None,
 		ink: None,
@@ -272,6 +271,49 @@ mod tests {
 		assert!(MapStyle::PAPER.graticule.is_some());
 		assert!(MapStyle::DARK.graticule.is_some());
 		assert_eq!(MapStyle::default(), MapStyle::PAPER);
+	}
+
+	/// Notebook's map paper and ink are what `packages/skribble_maps` draws
+	/// under the Notebook theme: `theme.fillColor` (#ffffff / #181232) behind
+	/// the map and `theme.borderColor` (#2a1a40 / #ffffff) for its ink.
+	#[test]
+	fn the_map_defaults_use_notebook_paper_and_ink() {
+		let theme = Theme::SKRIBBLE;
+		assert_eq!(MapStyle::PAPER.paper, theme.paper());
+		assert_eq!(MapStyle::PLAIN.paper, theme.paper());
+		assert_eq!(MapStyle::PAPER.paper.light, Rgba::hex(0xff_ff_ff));
+		assert_eq!(
+			MapStyle::PAPER.paper.dark,
+			Rgba::new(0x18, 0x12, 0x32, 0xff)
+		);
+		assert_eq!(MapStyle::PLAIN.paper.light, Rgba::hex(0xff_ff_ff));
+		assert_eq!(
+			MapStyle::PLAIN.paper.dark,
+			Rgba::new(0x18, 0x12, 0x32, 0xff)
+		);
+		assert_eq!(MapStyle::PAPER.ink, None);
+		assert_eq!(MapStyle::PLAIN.ink, None);
+		assert_eq!(
+			MapStyle::PAPER.graticule.expect("a grid").light,
+			Rgba::new(0x2a, 0x1a, 0x40, 0x24)
+		);
+		assert_eq!(
+			MapStyle::PAPER.graticule.expect("a grid").dark,
+			Rgba::new(0xff, 0xff, 0xff, 0x28)
+		);
+
+		assert_eq!(MapStyle::DARK.paper, Tone::fixed(swatch::NIGHT));
+		assert_eq!(
+			MapStyle::DARK.paper.light,
+			Rgba::new(0x18, 0x12, 0x32, 0xff)
+		);
+		assert_eq!(MapStyle::DARK.paper.dark, Rgba::new(0x18, 0x12, 0x32, 0xff));
+		assert_eq!(MapStyle::DARK.ink, Some(Tone::fixed(theme.ink().dark)));
+		assert_eq!(MapStyle::DARK.ink, Some(Tone::fixed(Rgba::hex(0xff_ff_ff))));
+		assert_eq!(
+			MapStyle::DARK.inked(theme).ink(),
+			Tone::fixed(theme.ink().dark)
+		);
 	}
 }
 

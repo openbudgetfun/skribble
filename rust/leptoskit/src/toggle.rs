@@ -2,8 +2,9 @@
 //!
 //! Each is one accessible control containing its drawing and its label, so
 //! the whole row responds to a press and assistive technology announces the
-//! label with the state. Keyboard focus redraws the mark's outline (the
-//! square, the circle, or the track) in the focus pen with a heavier line.
+//! label with the state. Keyboard focus draws a separate hand-drawn ring 4
+//! pixels outside the mark in the theme's full ink at the base pen, so focus
+//! stays visible even when the mark is already checked, selected, or on.
 
 use leptoskit::native::Element;
 use leptoskit::native::FocusIndicator;
@@ -11,24 +12,23 @@ use leptoskit::native::Role;
 use leptoskit::prelude::*;
 use skribble_core::FillStyle;
 use skribble_core::Ink;
-use skribble_core::InkDrawing;
 use skribble_core::Tone;
 use skribble_core::components;
 
 use crate::Theme;
-use crate::focus::FOCUS;
+use crate::focus::CONTROL_RING_RADIUS;
 use crate::focus::FocusOutline;
-use crate::ink::cached_ink;
 use crate::ink::ink_layer;
 use crate::ink::tone_class;
 use crate::ink::with_class;
 
-/// The focus outline of a toggle whose mark is outlined by `ink`.
-fn mark_focus(ink: &Ink, drawing: &InkDrawing, focus: Tone, label: &str) -> FocusOutline {
-	FocusOutline::from_ink_drawing(
+/// The focus ring of a toggle whose mark is drawn with `ink`.
+fn mark_focus(ink: &Ink, focus: Tone, base_width: f32, label: &str) -> FocusOutline {
+	FocusOutline::ring_at_base_pen(
 		ink,
-		drawing,
 		focus,
+		CONTROL_RING_RADIUS,
+		base_width,
 		FocusIndicator::WhileFocusVisible,
 		label,
 	)
@@ -103,10 +103,9 @@ pub fn WiredCheckbox(
 	/// The colours to draw with.
 	#[prop(default = Theme::SKRIBBLE)]
 	theme: Theme,
-	/// The pen the mark's outline is redrawn with while it has keyboard
-	/// focus.
-	#[prop(default = FOCUS)]
-	focus: Tone,
+	/// The ink the focus ring draws with. Defaults to the theme's ink.
+	#[prop(optional, into)]
+	focus: Option<Tone>,
 	/// Extra Tailwind classes for the row.
 	#[prop(optional, into)]
 	class: Option<String>,
@@ -119,8 +118,9 @@ pub fn WiredCheckbox(
 			.outlined(theme.muted_ink());
 		ink.tick = ink.tick.map(|tick| tick.outlined(theme.muted_ink()));
 	}
-	let (square_drawing, square_layer) = cached_ink(&ink.square);
-	let outline = mark_focus(&ink.square, &square_drawing, focus, &label);
+	let square_layer = ink_layer(&ink.square);
+	let focus = focus.unwrap_or_else(|| theme.ink());
+	let outline = mark_focus(&ink.square, focus, theme.stroke_width, &label);
 	let drawing = View()
 		.class("w-6 h-6")
 		.child(square_layer)
@@ -191,10 +191,9 @@ pub fn WiredRadio(
 	/// The colours to draw with.
 	#[prop(default = Theme::SKRIBBLE)]
 	theme: Theme,
-	/// The pen the mark's outline is redrawn with while it has keyboard
-	/// focus.
-	#[prop(default = FOCUS)]
-	focus: Tone,
+	/// The ink the focus ring draws with. Defaults to the theme's ink.
+	#[prop(optional, into)]
+	focus: Option<Tone>,
 	/// Extra Tailwind classes for the row.
 	#[prop(optional, into)]
 	class: Option<String>,
@@ -209,8 +208,9 @@ pub fn WiredRadio(
 			.dot
 			.map(|dot| dot.filled(FillStyle::Solid, theme.muted_ink()));
 	}
-	let (ring_drawing, ring_layer) = cached_ink(&ink.ring);
-	let outline = mark_focus(&ink.ring, &ring_drawing, focus, &label);
+	let ring_layer = ink_layer(&ink.ring);
+	let focus = focus.unwrap_or_else(|| theme.ink());
+	let outline = mark_focus(&ink.ring, focus, theme.stroke_width, &label);
 	let drawing = View()
 		.class("w-6 h-6")
 		.child(ring_layer)
@@ -261,10 +261,9 @@ pub fn WiredSwitch(
 	/// The colours to draw with.
 	#[prop(default = Theme::SKRIBBLE)]
 	theme: Theme,
-	/// The pen the mark's outline is redrawn with while it has keyboard
-	/// focus.
-	#[prop(default = FOCUS)]
-	focus: Tone,
+	/// The ink the focus ring draws with. Defaults to the theme's ink.
+	#[prop(optional, into)]
+	focus: Option<Tone>,
 	/// Extra Tailwind classes for the row.
 	#[prop(optional, into)]
 	class: Option<String>,
@@ -279,8 +278,9 @@ pub fn WiredSwitch(
 			.outlined(theme.muted_ink());
 		ink.knob = ink.knob.outlined(theme.muted_ink());
 	}
-	let (track_drawing, track_layer) = cached_ink(&ink.track);
-	let outline = mark_focus(&ink.track, &track_drawing, focus, &label);
+	let track_layer = ink_layer(&ink.track);
+	let focus = focus.unwrap_or_else(|| theme.ink());
+	let outline = mark_focus(&ink.track, focus, theme.stroke_width, &label);
 	let drawing = View()
 		.class("w-[52px] h-7")
 		.child(track_layer)

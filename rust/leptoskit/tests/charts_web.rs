@@ -68,12 +68,16 @@ fn ink_follows_dark_mode_through_its_text_colour() {
 			.height(140.0)
 			.build(),
 	);
-	assert!(html.contains("text-[#267755]"), "rising ink: {html}");
+	assert!(html.contains("text-[#0e9f6e]"), "rising ink: {html}");
 	assert!(
-		html.contains("dark:text-[#85c7a0]"),
+		html.contains("dark:text-[#2feda1]"),
 		"rising dark ink: {html}"
 	);
-	assert!(html.contains("text-[#fffcf5]"), "paper: {html}");
+	assert!(html.contains("text-[#ffffff]"), "notebook paper: {html}");
+	assert!(
+		html.contains("dark:text-[#181232]"),
+		"notebook night paper: {html}"
+	);
 }
 
 #[test]
