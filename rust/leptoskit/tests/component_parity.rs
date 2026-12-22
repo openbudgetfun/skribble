@@ -66,12 +66,56 @@ struct KnownDifference {
 	reason: &'static str,
 }
 
-const KNOWN_DIFFERENCES: &[KnownDifference] = &[KnownDifference {
-	case: "focus_ring",
-	property: "geometry",
-	current: "hand-drawn",
-	reason: "Flutter's button focus ring is a crisp rounded rectangle while Rust's is hand-drawn; geometry is out of scope (tone, width, gap and radius are in).",
-}];
+const KNOWN_DIFFERENCES: &[KnownDifference] = &[
+	KnownDifference {
+		case: "focus_ring",
+		property: "geometry",
+		current: "hand-drawn",
+		reason: "Flutter's button focus ring is a crisp rounded rectangle while Rust's is hand-drawn; geometry is out of scope (tone, width, gap and radius are in).",
+	},
+	KnownDifference {
+		case: "switch_on",
+		property: "radius",
+		current: "11.5",
+		reason: "Rust draws the switch track as a Capsule (radius 11.5 on its 52x28 canvas); Flutter uses radius 12 on its 60x24 track. Component sizes are out of scope.",
+	},
+	KnownDifference {
+		case: "switch_disabled",
+		property: "radius",
+		current: "11.5",
+		reason: "Rust draws the switch track as a Capsule (radius 11.5 on its 52x28 canvas); Flutter uses radius 12 on its 60x24 track. Component sizes are out of scope.",
+	},
+];
+
+/// Fixture cases this platform has no component for, with the reason.
+const UNSUPPORTED: &[(&str, &str)] = &[(
+	"input_disabled",
+	"Rust has no disabled input: WiredInput exposes no disabled prop and components::input has no disabled recipe.",
+)];
+
+/// Fixture cases checked by `skribble_core`, naming where they are checked.
+const CHECKED_ELSEWHERE: &[(&str, &str)] = &[
+	(
+		"divider",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"radio_off",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"switch_off",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"highlight_underline",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"highlight_marker",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+];
 
 struct Checker {
 	fixture: Value,
@@ -237,6 +281,70 @@ impl Checker {
 				known.property,
 			);
 		}
+		let fixture_cases: HashSet<String> = self.fixture["cases"]
+			.as_object()
+			.expect("fixture cases")
+			.keys()
+			.cloned()
+			.collect();
+		for known in KNOWN_DIFFERENCES {
+			assert!(
+				fixture_cases.contains(known.case),
+				"known difference names unknown case {}",
+				known.case,
+			);
+		}
+		for (case, _) in UNSUPPORTED {
+			assert!(
+				fixture_cases.contains(*case),
+				"unsupported entry names unknown case {case}",
+			);
+			assert!(
+				!self.checked_cases.contains(*case),
+				"case {case} is both checked and unsupported",
+			);
+		}
+		for (case, _) in CHECKED_ELSEWHERE {
+			assert!(
+				fixture_cases.contains(*case),
+				"checked-elsewhere entry names unknown case {case}",
+			);
+			assert!(
+				!self.checked_cases.contains(*case),
+				"case {case} is checked here and also listed as checked elsewhere",
+			);
+		}
+		let mut accounted: HashSet<&str> = HashSet::new();
+		for case in &self.checked_cases {
+			if fixture_cases.contains(case) {
+				accounted.insert(case.as_str());
+			}
+		}
+		for known in KNOWN_DIFFERENCES {
+			if fixture_cases.contains(known.case) {
+				accounted.insert(known.case);
+			}
+		}
+		for (case, _) in UNSUPPORTED {
+			accounted.insert(case);
+		}
+		for (case, _) in CHECKED_ELSEWHERE {
+			accounted.insert(case);
+		}
+		let mut missing: Vec<&String> = fixture_cases
+			.iter()
+			.filter(|case| !accounted.contains(case.as_str()))
+			.collect();
+		missing.sort();
+		assert!(
+			missing.is_empty(),
+			"component parity fixture cases are not accounted for as checked, known difference, unsupported, or checked elsewhere: {}",
+			missing
+				.iter()
+				.map(|case| case.as_str())
+				.collect::<Vec<_>>()
+				.join(", "),
+		);
 		assert!(
 			self.failures.is_empty(),
 			"component parity failures:\n{}",
@@ -401,6 +509,124 @@ fn rectangle_outline(canvas: Canvas, seed: i64) -> PathData {
 	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
 }
 
+fn ellipse_outline(canvas: Canvas, seed: i64) -> PathData {
+	let ink = Ink::outline(InkShape::Ellipse, canvas, seed, Theme::SKRIBBLE);
+	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
+}
+
+fn capsule_outline(canvas: Canvas, seed: i64) -> PathData {
+	let ink = Ink::outline(InkShape::Capsule, canvas, seed, Theme::SKRIBBLE);
+	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
+}
+
+fn capsule_radius(canvas: Canvas) -> f64 {
+	(canvas.height - canvas.inset * 2.0) / 2.0
+}
+
+fn drawing_layers(tester: &WidgetTester, root: NodeId) -> Vec<NodeId> {
+	let surface = tester.surface();
+	let drawing = surface.children(root)[0];
+	surface.children(drawing).to_vec()
+}
+
+fn check_button_case(
+	fixture: &Value,
+	checker: &mut Checker,
+	appearance: Appearance,
+	case: &str,
+	render: impl FnMut() -> Element + 'static,
+) {
+	let key = appearance_name(appearance);
+	let radius = fixture_radius(fixture, case, key);
+	let tester = mount(render, appearance);
+	let root = component_root(&tester);
+	let content = color_hex(
+		tester
+			.surface()
+			.props(root)
+			.color
+			.expect("button label colour"),
+	);
+	let vectors = collect_vectors(&tester, root);
+	let expected = rounded_outline(components::BUTTON_CANVAS, 1, radius);
+	let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+	checker.check_recipe(case, key, &recipe);
+}
+
+fn check_checkbox_case(
+	fixture: &Value,
+	checker: &mut Checker,
+	appearance: Appearance,
+	case: &str,
+	render: impl FnMut() -> Element + 'static,
+) {
+	let key = appearance_name(appearance);
+	let radius = fixture_radius(fixture, case, key);
+	let tester = mount(render, appearance);
+	let root = component_root(&tester);
+	let layers = drawing_layers(&tester, root);
+	let main = collect_vectors(&tester, layers[0]);
+	let mark = layers.get(2).map(|node| collect_vectors(&tester, *node));
+	let content = mark.and_then(|vectors| {
+		vectors
+			.into_iter()
+			.find(|vector| vector.paths.iter().any(|path| path.stroke.is_some()))
+			.map(|vector| vector.color)
+	});
+	let expected = rounded_outline(components::MARK_CANVAS, 1, radius);
+	let recipe = recipe_from_vectors(&main, content, &expected, &number(radius));
+	checker.check_recipe(case, key, &recipe);
+}
+
+fn check_radio_case(
+	fixture: &Value,
+	checker: &mut Checker,
+	appearance: Appearance,
+	case: &str,
+	render: impl FnMut() -> Element + 'static,
+) {
+	let key = appearance_name(appearance);
+	let radius = fixture_radius(fixture, case, key);
+	let tester = mount(render, appearance);
+	let root = component_root(&tester);
+	let layers = drawing_layers(&tester, root);
+	let main = collect_vectors(&tester, layers[0]);
+	let mark = layers.get(2).map(|node| collect_vectors(&tester, *node));
+	let content = mark.and_then(|vectors| {
+		vectors
+			.into_iter()
+			.find(|vector| vector.paths.iter().any(|path| path.fill))
+			.map(|vector| vector.color)
+	});
+	let expected = ellipse_outline(components::MARK_CANVAS, 1);
+	let recipe = recipe_from_vectors(&main, content, &expected, &number(radius));
+	checker.check_recipe(case, key, &recipe);
+}
+
+fn check_switch_case(
+	checker: &mut Checker,
+	appearance: Appearance,
+	case: &str,
+	render: impl FnMut() -> Element + 'static,
+) {
+	let key = appearance_name(appearance);
+	let tester = mount(render, appearance);
+	let root = component_root(&tester);
+	let layers = drawing_layers(&tester, root);
+	let main = collect_vectors(&tester, layers[0]);
+	let knob = layers.get(2).map(|node| collect_vectors(&tester, *node));
+	let content = knob.and_then(|vectors| {
+		vectors
+			.into_iter()
+			.find(|vector| vector.paths.iter().any(|path| path.fill))
+			.map(|vector| vector.color)
+	});
+	let expected = capsule_outline(components::TRACK_CANVAS, 1);
+	let radius = number(capsule_radius(components::TRACK_CANVAS));
+	let recipe = recipe_from_vectors(&main, content, &expected, &radius);
+	checker.check_recipe(case, key, &recipe);
+}
+
 fn fixture_radius(fixture: &Value, case: &str, appearance: &str) -> f64 {
 	fixture["cases"][case][appearance]["radius"]
 		.as_f64()
@@ -504,57 +730,107 @@ fn rendered_components_match_flutter() {
 			checker.check_recipe(case, key, &recipe);
 		}
 
-		// Primary button.
-		{
-			let case = "button_primary";
-			let radius = fixture_radius(&fixture, case, key);
-			let tester = mount(
-				|| {
-					WiredButton::builder()
-						.label("Save")
-						.variant(ButtonVariant::Primary)
-						.on_press(|| {})
-						.build()
-				},
-				appearance,
-			);
-			let root = component_root(&tester);
-			let content = color_hex(
-				tester
-					.surface()
-					.props(root)
-					.color
-					.expect("button label colour"),
-			);
-			let vectors = collect_vectors(&tester, root);
-			let expected = rounded_outline(components::BUTTON_CANVAS, 1, radius);
-			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
-			checker.check_recipe(case, key, &recipe);
-		}
+		// Buttons: primary, outlined, and disabled.
+		check_button_case(&fixture, &mut checker, appearance, "button_primary", || {
+			WiredButton::builder()
+				.label("Save")
+				.variant(ButtonVariant::Primary)
+				.on_press(|| {})
+				.build()
+		});
+		check_button_case(
+			&fixture,
+			&mut checker,
+			appearance,
+			"button_outlined",
+			|| {
+				WiredButton::builder()
+					.label("Cancel")
+					.variant(ButtonVariant::Secondary)
+					.on_press(|| {})
+					.build()
+			},
+		);
+		check_button_case(
+			&fixture,
+			&mut checker,
+			appearance,
+			"button_disabled",
+			|| {
+				WiredButton::builder()
+					.label("Save")
+					.variant(ButtonVariant::Primary)
+					.disabled(true)
+					.on_press(|| {})
+					.build()
+			},
+		);
 
-		// Checked checkbox.
-		{
-			let case = "checkbox_on";
-			let radius = fixture_radius(&fixture, case, key);
-			let tester = mount(
-				|| {
-					WiredCheckbox::builder()
-						.label("Check")
-						.checked(true)
-						.on_toggle(|_: bool| {})
-						.build()
-				},
-				appearance,
-			);
-			let root = component_root(&tester);
-			let vectors = collect_vectors(&tester, root);
-			let tick = vectors.last().expect("checkbox tick").color.clone();
-			let expected = rounded_outline(components::MARK_CANVAS, 1, radius);
-			let recipe = recipe_from_vectors(&vectors, Some(tick), &expected, &number(radius));
-			checker.check_recipe(case, key, &recipe);
-		}
+		// Checkboxes: off, on, and disabled.
+		check_checkbox_case(&fixture, &mut checker, appearance, "checkbox_off", || {
+			WiredCheckbox::builder()
+				.label("Check")
+				.checked(false)
+				.on_toggle(|_: bool| {})
+				.build()
+		});
+		check_checkbox_case(&fixture, &mut checker, appearance, "checkbox_on", || {
+			WiredCheckbox::builder()
+				.label("Check")
+				.checked(true)
+				.on_toggle(|_: bool| {})
+				.build()
+		});
+		check_checkbox_case(
+			&fixture,
+			&mut checker,
+			appearance,
+			"checkbox_disabled",
+			|| {
+				WiredCheckbox::builder()
+					.label("Check")
+					.checked(true)
+					.disabled(true)
+					.on_toggle(|_: bool| {})
+					.build()
+			},
+		);
 
-		// Input.
+		// Radios: on and disabled.
+		check_radio_case(&fixture, &mut checker, appearance, "radio_on", || {
+			WiredRadio::builder()
+				.label("Radio")
+				.selected(true)
+				.on_select(|| {})
+				.build()
+		});
+		check_radio_case(&fixture, &mut checker, appearance, "radio_disabled", || {
+			WiredRadio::builder()
+				.label("Radio")
+				.selected(true)
+				.disabled(true)
+				.on_select(|| {})
+				.build()
+		});
+
+		// Switches: on and disabled.
+		check_switch_case(&mut checker, appearance, "switch_on", || {
+			WiredSwitch::builder()
+				.label("Switch")
+				.on(true)
+				.on_toggle(|_: bool| {})
+				.build()
+		});
+		check_switch_case(&mut checker, appearance, "switch_disabled", || {
+			WiredSwitch::builder()
+				.label("Switch")
+				.on(true)
+				.disabled(true)
+				.on_toggle(|_: bool| {})
+				.build()
+		});
+
+		// Input: idle.
 		{
 			let case = "input_idle";
 			let radius = fixture_radius(&fixture, case, key);
@@ -582,6 +858,58 @@ fn rendered_components_match_flutter() {
 			let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
 			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
 			checker.check_recipe(case, key, &recipe);
+		}
+
+		// Input: focused. Focus uses a reactive Show, so mount it with the app
+		// state a running app keeps between builds.
+		{
+			let case = "input_focused";
+			let radius = fixture_radius(&fixture, case, key);
+			Owner::new().with(|| {
+				let state = ScreenState::new();
+				state.provide();
+				let mut tester = WidgetTester::new(
+					move || {
+						state.build(|| {
+							View()
+								.class("w-full h-full")
+								.with_props(move |props| props.appearance = Some(appearance))
+								.child(
+									WiredInput::builder()
+										.label("Name")
+										.value("Ada")
+										.on_change(|_: &str| {})
+										.build(),
+								)
+						})
+					},
+					390.0,
+					844.0,
+				)
+				.expect("the screen mounts");
+				let root = component_root(&tester);
+				let field = find_node(&tester, root, |_, kind| kind == NativeKind::TextInput)
+					.expect("text input");
+				tester.surface().dispatch_event(field, &NativeEvent::Focus);
+				tester.pump();
+				let field = find_node(&tester, root, |_, kind| kind == NativeKind::TextInput)
+					.expect("text input");
+				let content = color_hex(
+					tester
+						.surface()
+						.props(field)
+						.color
+						.expect("input text colour"),
+				);
+				let indicator =
+					find_node(&tester, root, |props, _| props.focus_indicator().is_some())
+						.expect("focus indicator");
+				let vectors = collect_vectors(&tester, indicator);
+				let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
+				let recipe =
+					recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+				checker.check_recipe(case, key, &recipe);
+			});
 		}
 
 		// Progress.

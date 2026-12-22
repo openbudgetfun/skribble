@@ -16,14 +16,10 @@ use skribble_core::Theme;
 use skribble_core::Tone;
 use skribble_core::colorway::Appearance;
 use skribble_core::colorway::Colorway;
-use skribble_core::colorway::Rgba;
 use skribble_core::colorway::mix;
 use skribble_core::components;
 use skribble_core::components::ButtonVariant;
 use skribble_core::components::HighlightKind;
-use skribble_core::components::{
-	BOX_RADIUS, BUTTON_RADIUS, CARD_RADIUS, CHECKBOX_RADIUS, INPUT_RADIUS,
-};
 
 /// One component recipe in the fixture's shape.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -89,12 +85,6 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 	},
 	KnownDifference {
 		case: "switch_on",
-		property: "radius",
-		current: "11.5",
-		reason: "Rust draws the switch track as a Capsule (radius 11.5 on its 52x28 canvas); Flutter uses radius 12 on its 60x24 track. Component sizes are out of scope.",
-	},
-	KnownDifference {
-		case: "switch_disabled",
 		property: "radius",
 		current: "11.5",
 		reason: "Rust draws the switch track as a Capsule (radius 11.5 on its 52x28 canvas); Flutter uses radius 12 on its 60x24 track. Component sizes are out of scope.",
@@ -213,6 +203,40 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 		current: "#20084d",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
 	},
+];
+
+/// Fixture cases this platform has no component for, with the reason.
+const UNSUPPORTED: &[(&str, &str)] = &[(
+	"input_disabled",
+	"Rust has no disabled input: WiredInput exposes no disabled prop and components::input has no disabled recipe.",
+)];
+
+/// Fixture cases checked by the other Rust crate, naming where they are checked.
+const CHECKED_ELSEWHERE: &[(&str, &str)] = &[
+	(
+		"button_disabled",
+		"checked by leptoskit_skribble rendered output in rust/leptoskit/tests/component_parity.rs",
+	),
+	(
+		"checkbox_disabled",
+		"checked by leptoskit_skribble rendered output in rust/leptoskit/tests/component_parity.rs",
+	),
+	(
+		"radio_disabled",
+		"checked by leptoskit_skribble rendered output in rust/leptoskit/tests/component_parity.rs",
+	),
+	(
+		"switch_disabled",
+		"checked by leptoskit_skribble rendered output in rust/leptoskit/tests/component_parity.rs",
+	),
+	(
+		"input_focused",
+		"checked by leptoskit_skribble rendered output in rust/leptoskit/tests/component_parity.rs",
+	),
+	(
+		"focus_ring",
+		"checked by leptoskit_skribble rendered output in rust/leptoskit/tests/component_parity.rs",
+	),
 ];
 
 struct Checker {
@@ -403,6 +427,82 @@ impl Checker {
 				known.property,
 			);
 		}
+		let fixture_cases: HashSet<String> = self.fixture["cases"]
+			.as_object()
+			.expect("fixture cases")
+			.keys()
+			.cloned()
+			.collect();
+		let colorway_cases: HashSet<String> = self.fixture["colorways"]
+			.as_object()
+			.expect("fixture colorways")
+			.iter()
+			.flat_map(|(name, value)| {
+				value
+					.as_object()
+					.expect("colorway appearances")
+					.keys()
+					.map(move |mode| format!("{name}.{mode}"))
+			})
+			.collect();
+		for known in KNOWN_DIFFERENCES {
+			assert!(
+				fixture_cases.contains(known.case) || colorway_cases.contains(known.case),
+				"known difference names unknown case {}",
+				known.case,
+			);
+		}
+		for (case, _) in UNSUPPORTED {
+			assert!(
+				fixture_cases.contains(*case),
+				"unsupported entry names unknown case {case}",
+			);
+			assert!(
+				!self.checked_cases.contains(*case),
+				"case {case} is both checked and unsupported",
+			);
+		}
+		for (case, _) in CHECKED_ELSEWHERE {
+			assert!(
+				fixture_cases.contains(*case),
+				"checked-elsewhere entry names unknown case {case}",
+			);
+			assert!(
+				!self.checked_cases.contains(*case),
+				"case {case} is checked here and also listed as checked elsewhere",
+			);
+		}
+		let mut accounted: HashSet<&str> = HashSet::new();
+		for case in &self.checked_cases {
+			if fixture_cases.contains(case) {
+				accounted.insert(case.as_str());
+			}
+		}
+		for known in KNOWN_DIFFERENCES {
+			if fixture_cases.contains(known.case) {
+				accounted.insert(known.case);
+			}
+		}
+		for (case, _) in UNSUPPORTED {
+			accounted.insert(case);
+		}
+		for (case, _) in CHECKED_ELSEWHERE {
+			accounted.insert(case);
+		}
+		let mut missing: Vec<&String> = fixture_cases
+			.iter()
+			.filter(|case| !accounted.contains(case.as_str()))
+			.collect();
+		missing.sort();
+		assert!(
+			missing.is_empty(),
+			"component parity fixture cases are not accounted for as checked, known difference, unsupported, or checked elsewhere: {}",
+			missing
+				.iter()
+				.map(|case| case.as_str())
+				.collect::<Vec<_>>()
+				.join(", "),
+		);
 		assert!(
 			self.failures.is_empty(),
 			"component parity failures:\n{}",
@@ -457,9 +557,6 @@ fn component_recipes_and_theme_match_flutter() {
 			appearance,
 			&Recipe::from_ink(&hatched, appearance, Some(hatched.content_tone())),
 		);
-		assert_eq!(CARD_RADIUS, 16.0);
-		assert_eq!(BOX_RADIUS, 12.0);
-
 		// Divider.
 		let divider = components::divider(1, theme);
 		checker.check_recipe(
@@ -481,9 +578,6 @@ fn component_recipes_and_theme_match_flutter() {
 			appearance,
 			&Recipe::from_ink(&outlined, appearance, Some(outlined.content_tone())),
 		);
-		assert_eq!(BUTTON_RADIUS, 10.0);
-		check_disabled_button(&mut checker, appearance, theme);
-
 		// Input.
 		let input = components::input(1, theme);
 		checker.check_recipe(
@@ -491,9 +585,6 @@ fn component_recipes_and_theme_match_flutter() {
 			appearance,
 			&Recipe::from_ink(&input, appearance, Some(input.content_tone())),
 		);
-		assert_eq!(INPUT_RADIUS, 12.0);
-		check_input_focus_and_disabled(&mut checker, appearance, theme);
-
 		// Checkbox.
 		let off = components::checkbox(false, 1, theme);
 		checker.check_recipe(
@@ -508,17 +599,6 @@ fn component_recipes_and_theme_match_flutter() {
 			appearance,
 			&Recipe::from_ink(&on.square, appearance, tick.outline),
 		);
-		assert_eq!(CHECKBOX_RADIUS, 6.0);
-		check_disabled_toggle(
-			&mut checker,
-			appearance,
-			"checkbox_disabled",
-			theme.muted_ink(),
-			Some(theme.muted_ink()),
-			&on.square,
-			theme,
-		);
-
 		// Radio.
 		let unselected = components::radio(false, 1, theme);
 		checker.check_recipe(
@@ -533,16 +613,6 @@ fn component_recipes_and_theme_match_flutter() {
 			appearance,
 			&Recipe::from_ink(&selected.ring, appearance, dot.fill.map(|fill| fill.tone)),
 		);
-		check_disabled_toggle(
-			&mut checker,
-			appearance,
-			"radio_disabled",
-			theme.muted_ink(),
-			Some(theme.muted_ink()),
-			&selected.ring,
-			theme,
-		);
-
 		// Switch.
 		let switch_off = components::switch(false, 1, theme);
 		checker.check_recipe(
@@ -564,21 +634,13 @@ fn component_recipes_and_theme_match_flutter() {
 				switch_on.knob.fill.map(|fill| fill.tone),
 			),
 		);
-		check_disabled_toggle(
-			&mut checker,
-			appearance,
-			"switch_disabled",
-			theme.muted_ink(),
-			Some(theme.paper()),
-			&switch_on.track,
-			theme,
-		);
-
 		// Progress.
 		let progress = components::progress(0.5, 1, theme);
 		let filling = progress.filling.expect("a filling");
 		let mut progress_recipe = Recipe::from_ink(&progress.track, appearance, None);
-		progress_recipe.fill_style = "solid".to_owned();
+		progress_recipe.fill_style = filling
+			.fill
+			.map_or_else(|| "none".to_owned(), |fill| fill.style.name().to_owned());
 		progress_recipe.fill = filling.fill.map(|fill| fill.tone.get(appearance).css_hex());
 		checker.check_recipe("progress", appearance, &progress_recipe);
 
@@ -662,85 +724,6 @@ fn component_recipes_and_theme_match_flutter() {
 	}
 
 	checker.finish();
-}
-
-fn check_disabled_button(checker: &mut Checker, appearance: Appearance, theme: Theme) {
-	let paper = theme.paper();
-	let accent = theme.accent();
-	let fill = Tone {
-		light: mix(accent.light, paper.light, 0.3),
-		dark: mix(accent.dark, paper.dark, 0.3),
-	};
-	let label = theme.on(fill);
-	let label = Tone {
-		light: Rgba {
-			alpha: 0xbf,
-			..label.light
-		},
-		dark: Rgba {
-			alpha: 0xbf,
-			..label.dark
-		},
-	};
-	let recipe = Recipe {
-		outline: Some(theme.disabled_border().get(appearance).css_hex()),
-		outline_width: number(f64::from(theme.stroke_width)),
-		fill_style: "solid".to_owned(),
-		fill: Some(fill.get(appearance).css_hex()),
-		radius: number(BUTTON_RADIUS),
-		content: Some(label.get(appearance).css_hex()),
-		gap: None,
-	};
-	checker.check_recipe("button_disabled", appearance, &recipe);
-}
-
-fn check_input_focus_and_disabled(checker: &mut Checker, appearance: Appearance, theme: Theme) {
-	let control_width = components::input(1, theme).theme.stroke_width;
-	let focused = Recipe {
-		outline: Some(theme.ink().get(appearance).css_hex()),
-		outline_width: number(f64::from(theme.stroke_width)),
-		fill_style: "none".to_owned(),
-		fill: None,
-		radius: number(INPUT_RADIUS),
-		content: Some(theme.ink().get(appearance).css_hex()),
-		gap: None,
-	};
-	checker.check_recipe("input_focused", appearance, &focused);
-	let disabled = Recipe {
-		outline: Some(theme.disabled_border().get(appearance).css_hex()),
-		outline_width: number(f64::from(control_width)),
-		fill_style: "none".to_owned(),
-		fill: None,
-		radius: number(INPUT_RADIUS),
-		content: Some(theme.ink().get(appearance).css_hex()),
-		gap: None,
-	};
-	checker.check_recipe("input_disabled", appearance, &disabled);
-}
-
-fn check_disabled_toggle(
-	checker: &mut Checker,
-	appearance: Appearance,
-	case: &str,
-	outline: Tone,
-	content: Option<Tone>,
-	base: &Ink,
-	_theme: Theme,
-) {
-	let recipe = Recipe {
-		outline: Some(outline.get(appearance).css_hex()),
-		outline_width: number(f64::from(base.theme.stroke_width)),
-		fill_style: "none".to_owned(),
-		fill: None,
-		radius: match base.shape {
-			InkShape::RoundedRectangle { radius } => number(radius),
-			InkShape::Capsule => number((base.canvas.height - base.canvas.inset * 2.0) / 2.0),
-			_ => "0".to_owned(),
-		},
-		content: content.map(|tone| tone.get(appearance).css_hex()),
-		gap: None,
-	};
-	checker.check_recipe(case, appearance, &recipe);
 }
 
 fn appearance_name(appearance: Appearance) -> &'static str {

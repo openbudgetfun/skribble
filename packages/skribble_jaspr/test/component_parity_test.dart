@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:html/dom.dart' as html;
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/server_test.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
@@ -150,6 +151,23 @@ const List<_KnownDifference> _knownDifferences = [
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
 ];
+
+/// Fixture cases Jaspr has no component for, with the reason.
+const Map<String, String> _unsupported = {
+  'checkbox_off': 'Jaspr has no checkbox component.',
+  'checkbox_on': 'Jaspr has no checkbox component.',
+  'checkbox_disabled': 'Jaspr has no checkbox component.',
+  'radio_off': 'Jaspr has no radio component.',
+  'radio_on': 'Jaspr has no radio component.',
+  'radio_disabled': 'Jaspr has no radio component.',
+  'switch_off': 'Jaspr has no switch component.',
+  'switch_on': 'Jaspr has no switch component.',
+  'switch_disabled': 'Jaspr has no switch component.',
+  'input_idle': 'Jaspr has no text input component.',
+  'input_focused': 'Jaspr has no text input component.',
+  'input_disabled': 'Jaspr has no text input component.',
+  'progress': 'Jaspr has no progress component.',
+};
 
 class _Checker {
   _Checker(this.fixture);
@@ -327,11 +345,30 @@ class _Checker {
   }
 
   void finish() {
+    final fixtureCases = (fixture['cases'] as Map<String, dynamic>).keys
+        .toSet();
+    final colorwayCases = <String>{
+      for (final entry
+          in (fixture['colorways'] as Map<String, dynamic>).entries)
+        for (final mode in (entry.value as Map<String, dynamic>).keys)
+          '${entry.key}.$mode',
+    };
+    final allowedCases = {...fixtureCases, ...colorwayCases};
+    expect(
+      _checkedCases.difference(allowedCases),
+      isEmpty,
+      reason: 'Checked cases missing from the fixture',
+    );
     for (final known in _knownDifferences) {
+      expect(
+        allowedCases,
+        contains(known.caseName),
+        reason: 'Known difference names unknown case ${known.caseName}',
+      );
       expect(
         _checkedCases,
         contains(known.caseName),
-        reason: 'Known difference names unknown case ${known.caseName}',
+        reason: 'Known difference names unchecked case ${known.caseName}',
       );
       expect(
         _used,
@@ -340,6 +377,33 @@ class _Checker {
             'Known difference ${known.caseName}.${known.property} was never checked',
       );
     }
+    for (final entry in _unsupported.entries) {
+      expect(
+        fixtureCases,
+        contains(entry.key),
+        reason: 'Unsupported entry names unknown case ${entry.key}',
+      );
+      expect(
+        _checkedCases,
+        isNot(contains(entry.key)),
+        reason: 'Case ${entry.key} is both checked and unsupported',
+      );
+    }
+    final accounted = <String>{
+      ..._checkedCases.where(fixtureCases.contains),
+      ..._knownDifferences
+          .map((difference) => difference.caseName)
+          .where(fixtureCases.contains),
+      ..._unsupported.keys,
+    };
+    final missing = fixtureCases.difference(accounted).toList()..sort();
+    expect(
+      missing,
+      isEmpty,
+      reason:
+          'Fixture cases not accounted for as checked, known difference, or '
+          'unsupported: ${missing.join(', ')}',
+    );
     expect(failures, isEmpty, reason: failures.join('\n'));
   }
 }
@@ -413,6 +477,7 @@ void main() {
             .isNotEmpty;
         expect(hasSolid, fillStyle == RoughFillStyle.solid);
         expect(hasHatch, fillStyle == RoughFillStyle.hachure);
+        final markupFillStyle = _markupFillStyle(card);
         final outline = _declaration(
           '.skribble-card:has(> .skribble-ink > :is(.skribble-ink-solid, .skribble-ink-hatch)) > .skribble-ink > .skribble-ink-outline',
           'stroke',
@@ -437,13 +502,12 @@ void main() {
           caseName,
           mode,
           _Recipe(
-            outline: _resolve(
-              outline,
-              {...vars, '--skribble-fill': fill},
-              mode,
-            ),
+            outline: _resolve(outline, {
+              ...vars,
+              '--skribble-fill': fill,
+            }, mode),
             outlineWidth: _lengthPx(width, vars, mode),
-            fillStyle: fillStyle == RoughFillStyle.solid ? 'solid' : 'hachure',
+            fillStyle: markupFillStyle,
             fill: fill,
             radius: WiredCard.cardCanvas.radius,
             content: _resolve(content, vars, mode),
@@ -476,9 +540,9 @@ void main() {
               vars,
               mode,
             ),
-            fillStyle: 'none',
+            fillStyle: _markupFillStyle(divider),
             fill: null,
-            radius: 0,
+            radius: WiredDivider.dividerCanvas.radius,
             content: null,
           ),
         );
@@ -507,7 +571,7 @@ void main() {
               vars,
               mode,
             ),
-            fillStyle: 'solid',
+            fillStyle: _markupFillStyle(button),
             fill: _resolve(
               _declaration('.skribble-ink-solid', 'fill'),
               vars,
@@ -555,7 +619,7 @@ void main() {
               vars,
               mode,
             ),
-            fillStyle: 'none',
+            fillStyle: _markupFillStyle(button),
             fill: null,
             radius: WiredButton.buttonCanvas.radius,
             content: _resolve(
@@ -597,7 +661,7 @@ void main() {
               vars,
               mode,
             ),
-            fillStyle: 'solid',
+            fillStyle: _markupFillStyle(button),
             fill: _resolve(
               _declaration('.skribble-ink-solid', 'fill'),
               vars,
@@ -649,7 +713,7 @@ void main() {
               vars,
               mode,
             ),
-            fillStyle: 'none',
+            fillStyle: _markupFillStyle(highlight),
             fill: null,
             radius: 0,
             content: _resolve(
@@ -679,7 +743,7 @@ void main() {
           _Recipe(
             outline: null,
             outlineWidth: 0,
-            fillStyle: 'solid',
+            fillStyle: _markupFillStyle(highlight),
             fill: _resolve(
               _declaration('.skribble-highlight .skribble-ink-solid', 'fill'),
               vars,
@@ -718,8 +782,6 @@ void main() {
           vars,
           mode,
         );
-        // CSS outlines have no corner radius unless a border-radius is set;
-        // the stylesheet sets none on .skribble-button.
         checker.checkRecipe(
           'focus_ring',
           mode,
@@ -728,7 +790,7 @@ void main() {
             outlineWidth: width,
             fillStyle: 'none',
             fill: null,
-            radius: 0,
+            radius: _cssBorderRadius('.skribble-button', vars, mode),
             content: null,
             gap: gap,
           ),
@@ -859,6 +921,30 @@ String _declaration(
     throw StateError('No CSS rule $selector { $property }');
   }
   return rules.first.declarations[property]!;
+}
+
+String _markupFillStyle(html.Element element) {
+  if (element.querySelectorAll('.skribble-ink-solid').isNotEmpty) {
+    return 'solid';
+  }
+  if (element.querySelectorAll('.skribble-ink-hatch').isNotEmpty) {
+    return 'hachure';
+  }
+  return 'none';
+}
+
+double _cssBorderRadius(
+  String selector,
+  Map<String, String> vars,
+  String mode,
+) {
+  final rules = cssRules(skribbleCss).where(
+    (rule) =>
+        _selectors(rule.selector).contains(selector) &&
+        rule.declarations.containsKey('border-radius'),
+  );
+  if (rules.isEmpty) return 0;
+  return _lengthPx(rules.first.declarations['border-radius']!, vars, mode);
 }
 
 List<String> _selectors(String selector) =>

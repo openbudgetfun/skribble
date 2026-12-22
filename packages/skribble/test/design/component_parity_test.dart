@@ -84,6 +84,10 @@ const List<_KnownDifference> _knownDifferences = [
   ),
 ];
 
+/// Fixture cases Flutter has no widget for, with the reason. Flutter is the
+/// reference, so every fixture case is checked here.
+const Map<String, String> _unsupported = {};
+
 bool get _updateFixture =>
     const bool.fromEnvironment('UPDATE_COMPONENT_PARITY') ||
     Platform.environment['UPDATE_COMPONENT_PARITY'] == '1';
@@ -375,11 +379,12 @@ void main() {
       );
       final trackPainter = track.painter as WiredRectangleBase;
       final markerPainter = marker.painter as WiredRectangleBase;
+      final fillStyle = _fillStyleOfFilter(marker.fillerType);
       return _Recipe(
         outline: _hex(trackPainter.borderColor),
         outlineWidth: trackPainter.strokeWidth,
-        fillStyle: 'solid',
-        fill: _hex(markerPainter.fillColor),
+        fillStyle: fillStyle,
+        fill: fillStyle == 'none' ? null : _hex(markerPainter.fillColor),
         radius: 0,
         content: null,
       );
@@ -396,7 +401,7 @@ void main() {
         theme: theme,
       );
       await _settle(tester);
-      return _highlightRecipe(tester, WiredHighlightStyle.underline);
+      return _highlightRecipe(tester);
     });
 
     await record('highlight_marker', (theme) async {
@@ -410,7 +415,7 @@ void main() {
         theme: theme,
       );
       await _settle(tester);
-      return _highlightRecipe(tester, WiredHighlightStyle.marker);
+      return _highlightRecipe(tester);
     });
 
     await record('focus_ring', (theme) async {
@@ -525,15 +530,35 @@ void main() {
     final expected =
         jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
     final failures = _compare(expected, recorded);
+    final fixtureCases = (expected['cases'] as Map<String, dynamic>).keys
+        .toSet();
+    final colorwayCases = <String>{
+      for (final entry
+          in (expected['colorways'] as Map<String, dynamic>).entries)
+        for (final mode in (entry.value as Map<String, dynamic>).keys)
+          '${entry.key}.$mode',
+    };
+    final allowedCases = {...fixtureCases, ...colorwayCases};
+    final checkedCases = cases.keys.toSet();
+    expect(
+      checkedCases.difference(allowedCases),
+      isEmpty,
+      reason: 'Checked cases missing from the fixture',
+    );
 
     // Known differences must name real cases, still carry the documented
     // current value, and fail once the platform matches Flutter.
     for (final difference in _knownDifferences) {
       expect(
-        cases.containsKey(difference.caseName) ||
-            colorways.containsKey(difference.caseName),
-        isTrue,
+        allowedCases,
+        contains(difference.caseName),
         reason: 'Known difference names unknown case "${difference.caseName}"',
+      );
+      expect(
+        checkedCases,
+        contains(difference.caseName),
+        reason:
+            'Known difference names unchecked case "${difference.caseName}"',
       );
       final key = '${difference.caseName}.${difference.property}';
       expect(
@@ -550,6 +575,33 @@ void main() {
             '(${difference.reason})',
       );
     }
+    for (final caseName in _unsupported.keys) {
+      expect(
+        fixtureCases,
+        contains(caseName),
+        reason: 'Unsupported entry names unknown case "$caseName"',
+      );
+      expect(
+        checkedCases,
+        isNot(contains(caseName)),
+        reason: 'Case "$caseName" is both checked and unsupported',
+      );
+    }
+    final accounted = <String>{
+      ...checkedCases.where(fixtureCases.contains),
+      ..._knownDifferences
+          .map((difference) => difference.caseName)
+          .where(fixtureCases.contains),
+      ..._unsupported.keys,
+    };
+    final missing = fixtureCases.difference(accounted).toList()..sort();
+    expect(
+      missing,
+      isEmpty,
+      reason:
+          'Fixture cases not accounted for as checked, known difference, or '
+          'unsupported: ${missing.join(', ')}',
+    );
 
     expect(
       failures,
@@ -662,7 +714,10 @@ _Recipe _switchRecipe(WidgetTester tester) {
   );
 }
 
-_Recipe _highlightRecipe(WidgetTester tester, WiredHighlightStyle style) {
+_Recipe _highlightRecipe(WidgetTester tester) {
+  final style = tester
+      .widget<WiredHighlight>(findWired<WiredHighlight>())
+      .style;
   final paintFinder = find.descendant(
     of: findWired<WiredHighlight>(),
     matching: find.byWidgetPredicate(
