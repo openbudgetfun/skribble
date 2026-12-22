@@ -630,6 +630,38 @@ fn highlights_keep_their_text_readable() {
 }
 
 #[test]
+fn underline_highlights_use_twice_the_pen() {
+	let custom = Theme {
+		stroke_width: 3.0,
+		..Theme::SKRIBBLE
+	};
+	for (theme, expected_width) in [(Theme::SKRIBBLE, 4.0_f32), (custom, 6.0)] {
+		let tester = mount(move || {
+			WiredHighlight::builder()
+				.kind(HighlightKind::Underline)
+				.theme(theme)
+				.children(Fragment::new().with(Text("marked")))
+				.build()
+		});
+		let surface = tester.surface();
+		let root = surface.root().expect("a committed root");
+		let mut pending = vec![root];
+		let mut width = None;
+		while let Some(id) = pending.pop() {
+			if surface.kind(id) == NativeKind::Vector
+				&& let Some(drawing) = surface.props(id).drawing.as_ref()
+				&& let Some(stroke) = drawing.paths().iter().find_map(|path| path.stroke_style())
+			{
+				width = Some(stroke.width());
+				break;
+			}
+			pending.extend(surface.children(id).iter().copied());
+		}
+		assert_eq!(width, Some(expected_width));
+	}
+}
+
+#[test]
 fn a_labelled_sketch_is_an_image_at_its_size() {
 	let tester = mount(|| {
 		View().class("items-start").child(

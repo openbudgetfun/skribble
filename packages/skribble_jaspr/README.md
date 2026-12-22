@@ -88,7 +88,7 @@ Give neighbouring components different seeds so their wobbles differ. Shapes def
 
 ## Help people find the next step
 
-Notebook is the default. Cards and dividers use half the pen width, secondary buttons use three quarters and primary actions use full ink. A washed card softens its outline into its own wash, mixing 46% of the contrasting ink like Flutter's `surfaceBorderColor(wash)`. Keyboard focus adds a separate solid ring. Place a `WiredGuide.butterfly()` beside a current step or use `WiredGuide.trail()` between related steps. Include `skribbleGuideScript` once to call `moveSkribbleGuide(svg, target)` when the current step changes. It moves the same SVG and respects reduced motion.
+Notebook is the default. Cards and dividers use half the pen width, secondary buttons use three quarters and primary actions use full ink. Underline highlights use twice the base pen (4px at the default 2px), scaling with `--skribble-stroke-width`; the other pen marks keep the base pen. A washed card softens its outline into its own wash, mixing 46% of the contrasting ink like Flutter's `surfaceBorderColor(wash)`. Keyboard focus adds a separate solid 2px ring with 12px corners, offset by 4px. Disabled buttons swap colours like Flutter instead of fading the whole control: primary fills keep a 30% accent wash mixed into the paper with a 75%-alpha label, secondary buttons keep their outline, both soften their outline to the 46% disabled tone, and outlined labels use muted ink. Under `forced-colors: active` a disabled button uses `GrayText`. Place a `WiredGuide.butterfly()` beside a current step or use `WiredGuide.trail()` between related steps. Include `skribbleGuideScript` once to call `moveSkribbleGuide(svg, target)` when the current step changes. It moves the same SVG and respects reduced motion.
 
 Place `const WiredGuide.butterfly()` beside the visible next task and `const WiredGuide.trail()` in the gap leading to the next step. The app supplies the order and labels. The guides are decorative, ignore pointer events and settle immediately with reduced motion. See [the guide and layout example](https://openbudgetfun.github.io/skribble/guides/jaspr#guide-the-next-step).
 
@@ -97,6 +97,7 @@ Place `const WiredGuide.butterfly()` beside the visible next task and `const Wir
 | Property                       | Default (light / dark)                           | Used for                                     |
 | ------------------------------ | ------------------------------------------------ | -------------------------------------------- |
 | `--skribble-ink`               | `#2a1a40` / `#ffffff`                            | Outlines, pen highlights, button labels      |
+| `--skribble-muted-ink`         | `#6c5984` / `#bcb1d3`                            | Disabled outlined button labels              |
 | `--skribble-paper`             | `#ffffff` / `#181232`                            | The `.skribble-page` background              |
 | `--skribble-accent`            | `#fb6a50`                                        | Default fills and primary buttons            |
 | `--skribble-on-accent`         | `#2a1a40` / `#181232`                            | Text on accent fills                         |
@@ -107,7 +108,7 @@ Place `const WiredGuide.butterfly()` beside the visible next task and `const Wir
 | `--skribble-tint-amount`       | `30%`                                            | How much wash `skribble-tint-N` mixes by day |
 | `--skribble-night-tint-amount` | `14%`                                            | How much wash it mixes into night paper      |
 | `--skribble-night-tint-lift`   | `1.8`                                            | How much a night tint lifts its chroma       |
-| `--skribble-stroke-width`      | `2px`                                            | Outline width at every size                  |
+| `--skribble-stroke-width`      | `2px`                                            | Outline width; underlines draw at twice this |
 | `--skribble-font`              | `"SkribbleNoto"`, then system faces              | Button labels and `.skribble-page`           |
 
 The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes mix 30% of a wash into the paper by day with `color-mix(in oklab, …)`. On night paper they match Flutter's `WiredPalette.nightTint`: 14% of the wash into night paper, chroma lifted 1.8 times, and warm washes remapped to deep berries. Browsers without `light-dark()` follow `prefers-color-scheme`, and browsers without relative colour syntax use the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values.
@@ -118,7 +119,7 @@ Defaults use `:where(:root)`, so any rule of yours wins. The `fill` and `color` 
 
 The server cannot know an element's size, so each component draws into a nominal `viewBox` and an absolutely positioned `<svg>` stretches to fit with `preserveAspectRatio="none"`. `vector-effect="non-scaling-stroke"` keeps strokes at their CSS width at any size. Very wide or very tall elements stretch the wobble with them.
 
-The ink is decorative (`aria-hidden="true"`): accessible names come from the content. Buttons and links keep native semantics and show a solid focus ring. Hover tilts the ink, and buttons flip between two drawings (the "line boil" of hand-drawn animation); both stop under `prefers-reduced-motion`. Outline draw-on runs in 650ms and highlights swipe in 560ms, matching Flutter.
+The ink is decorative (`aria-hidden="true"`): accessible names come from the content. Buttons and links keep native semantics and show a solid focus ring. Hover tilts the ink, and buttons flip between two drawings (the "line boil" of hand-drawn animation); both stop under `prefers-reduced-motion`. Outline draw-on runs in 650ms and highlights swipe in 560ms, matching Flutter. Disabled buttons keep their shape and switch to Flutter's disabled colours instead of reducing opacity.
 
 ## Documentation
 

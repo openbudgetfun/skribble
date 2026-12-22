@@ -72,8 +72,8 @@ class WiredButton extends StatelessComponent {
   /// Give an icon-only button an `aria-label` so it keeps an accessible
   /// name. A `class` entry is added to the component's classes and a
   /// `style` entry is kept as is, rather than repeating either attribute.
-  /// Set `aria-disabled="true"` (or `disabled` on a `<button>`) to dim the
-  /// button and stop its hover motion.
+  /// Set `aria-disabled="true"` (or `disabled` on a `<button>`) to switch
+  /// the button to its disabled colours and stop its hover motion.
   final Map<String, String>? attributes;
 
   @override

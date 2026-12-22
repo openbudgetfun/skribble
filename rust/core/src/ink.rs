@@ -250,8 +250,12 @@ impl Ink {
 				generator.line(inset, middle + 0.5, width - inset, middle - 0.5)
 			}
 			InkShape::Underline => {
+				// Keep the underline's ends near the sides, as the strike does,
+				// while its own canvas reserves room above and below for the
+				// doubled pen stroke and the hand's wobble.
 				let bottom = height - inset;
-				generator.line(inset, bottom, width - inset, bottom - 1.0)
+				let side = inset.min(2.0);
+				generator.line(side, bottom, width - side, bottom - 1.0)
 			}
 			InkShape::Check => generator.linear_path(
 				&[

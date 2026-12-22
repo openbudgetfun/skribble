@@ -10,10 +10,10 @@ import 'package:skribble_rough/skribble_rough.dart';
 /// the landing page draws with the same hand as the widgets it advertises.
 enum Pen {
   /// Calm lines for dense, readable screens.
-  gentle(roughness: 1.25, maxRandomnessOffset: 1.2, lineWobble: 0),
+  gentle(roughness: 0.9, maxRandomnessOffset: 1, lineWobble: 0),
 
   /// The default: lively but tidy.
-  playful(roughness: 1.5, maxRandomnessOffset: 1.6, lineWobble: 0.65),
+  playful(roughness: 1.1, maxRandomnessOffset: 1.2, lineWobble: 0.35),
 
   /// Loose, energetic lines for splash screens and games.
   expressive(roughness: 1.8, maxRandomnessOffset: 2, lineWobble: 1);

@@ -23,9 +23,10 @@ enum WiredHighlightKind {
 /// Marks a word or phrase inside running text with hand-drawn ink.
 ///
 /// Renders an inline `<span>` around [child], with the ink in a decorative
-/// overlay that sizes itself to the text through `skribbleCss`. The
-/// highlight is visual only: wrap [child] in `<em>`, `<strong>`, `<mark>`,
-/// or `<del>` when the emphasis carries meaning.
+/// overlay that sizes itself to the text through `skribbleCss`. An underline
+/// draws at twice `--skribble-stroke-width`, like Flutter's underline
+/// highlight. The highlight is visual only: wrap [child] in `<em>`,
+/// `<strong>`, `<mark>`, or `<del>` when the emphasis carries meaning.
 ///
 /// ```dart
 /// Component.element(tag: 'h1', children: [

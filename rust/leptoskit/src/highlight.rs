@@ -14,8 +14,10 @@ use crate::ink::with_class;
 /// Marks text the way a pen would: underlined, circled, boxed, struck
 /// through, or highlighted.
 ///
-/// The mark is decorative, so it adds nothing for screen readers. When it
-/// carries meaning, such as a struck-out price, say so in the text.
+/// An underline draws at twice the theme pen (4 px at the 2 px default) and
+/// scales with a custom `Theme::stroke_width`. The mark is decorative, so it
+/// adds nothing for screen readers. When it carries meaning, such as a
+/// struck-out price, say so in the text.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -60,7 +62,7 @@ pub fn WiredHighlight(
 ) -> Element {
 	let mark = components::highlight(kind, color, seed, theme);
 	let padding = match kind {
-		HighlightKind::Underline => "pb-1.5",
+		HighlightKind::Underline => "pb-2",
 		HighlightKind::Strikethrough => "px-0.5",
 		// Enough room that the corners of the text stay inside the ellipse.
 		HighlightKind::Circle => "px-4 py-2.5",

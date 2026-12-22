@@ -90,12 +90,6 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 		reason: "Rust draws the switch track as a Capsule (radius 11.5 on its 52x28 canvas); Flutter uses radius 12 on its 60x24 track. Component sizes are out of scope.",
 	},
 	KnownDifference {
-		case: "highlight_underline",
-		property: "outlineWidth",
-		current: "2",
-		reason: "Flutter paints underline highlights at twice the theme pen (4 px for the 2 px base pen); Rust draws the underline at the 2 px base pen.",
-	},
-	KnownDifference {
 		case: "sunny.dark",
 		property: "tintAt[0]",
 		current: "#3a1256",

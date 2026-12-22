@@ -4,6 +4,8 @@
 
 // Notebook swatches and the sunny colourway.
 const String kSkribbleInk = '#2a1a40';
+const String kSkribbleMutedInk = '#6c5984';
+const String kSkribbleMutedPaper = '#bcb1d3';
 const String kSkribblePaper = '#ffffff';
 const String kSkribbleNight = '#181232';
 const String kSkribbleAccent = '#fb6a50';
@@ -45,6 +47,7 @@ const double kSkribblePenSurface = 0.5;
 const double kSkribblePenControl = 0.75;
 const String kSkribbleOutlineSurface = '46%';
 const String kSkribbleOutlineOutlinedButton = '85%';
+const String kSkribbleOutlineDisabled = '46%';
 
 // Roughness and lettering.
 const double kSkribbleRoughnessPlayfulAmplitude = 1.1;

@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:html/dom.dart' as html;
 import 'package:html/parser.dart' as parser;
 import 'package:jaspr/server.dart';
 import 'package:skribble_site/skribble_site.dart';
+import 'package:skribble_site/src/ink.dart';
 import 'package:test/test.dart';
 
 final Directory _root = findWorkspaceRoot();
@@ -193,6 +195,27 @@ void main() {
       }
     });
 
+    test('shows the Flutter pen roughness and wobble values', () {
+      final cards = page.querySelectorAll('.pen-card');
+      expect(cards, hasLength(3));
+      final roughness =
+          (jsonDecode(
+                File('${_root.path}/design/tokens.json').readAsStringSync(),
+              ) as Map<String, dynamic>)['roughness']
+              as Map<String, dynamic>;
+      for (final (index, pen) in Pen.values.indexed) {
+        final values = cards[index]
+            .querySelectorAll('.pen-stats dd')
+            .map((element) => element.text)
+            .toList();
+        final expected = roughness[pen.name] as Map<String, dynamic>;
+        expect(values, [
+          '${(expected['roughness'] as num).toDouble()}',
+          '${(expected['lineWobble'] as num).toDouble()}',
+        ], reason: pen.name);
+      }
+    });
+
     test('only loads its own scripts and styles', () {
       final scripts = page
           .querySelectorAll('script[src]')
@@ -362,6 +385,76 @@ void main() {
     });
   });
 
+  group('design tokens', () {
+    late Map<String, dynamic> tokens;
+    late String css;
+
+    setUpAll(() {
+      tokens = jsonDecode(
+        File('${_root.path}/design/tokens.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      css = File('${_root.path}/apps/skribble_site/web/site.css')
+          .readAsStringSync();
+    });
+
+    String rootVariable(String name) =>
+        RegExp('--$name:\\s*([^;]+);').firstMatch(css)!.group(1)!.trim();
+
+    test('uses the Flutter pen presets from design/tokens.json', () {
+      final presets = tokens['roughness'] as Map<String, dynamic>;
+      for (final pen in Pen.values) {
+        final preset = presets[pen.name] as Map<String, dynamic>;
+        expect(
+          pen.roughness,
+          (preset['roughness'] as num).toDouble(),
+          reason: '${pen.name}.roughness',
+        );
+        expect(
+          pen.maxRandomnessOffset,
+          (preset['maxRandomnessOffset'] as num).toDouble(),
+          reason: '${pen.name}.maxRandomnessOffset',
+        );
+        expect(
+          pen.lineWobble,
+          (preset['lineWobble'] as num).toDouble(),
+          reason: '${pen.name}.lineWobble',
+        );
+      }
+    });
+
+    test('uses the design swatches and night tints in site.css', () {
+      final swatches = tokens['swatches'] as Map<String, dynamic>;
+      for (final (variable, swatch) in [
+        ('ink', 'ink'),
+        ('paper', 'paper'),
+        ('coral', 'tomato'),
+        ('sun', 'sunshine'),
+        ('tangerine', 'tangerine'),
+        ('sky', 'sky'),
+        ('mint', 'mint'),
+        ('pink', 'bubblegum'),
+        ('magenta', 'magenta'),
+        ('lilac', 'grape'),
+      ]) {
+        expect(
+          rootVariable(variable),
+          (swatches[swatch] as Map<String, dynamic>)['hex'],
+          reason: '--$variable',
+        );
+      }
+      expect(
+        rootVariable('sun-night'),
+        _nightTint(tokens, 'sunshine'),
+        reason: '--sun-night',
+      );
+      expect(
+        rootVariable('tangerine-night'),
+        _nightTint(tokens, 'tangerine'),
+        reason: '--tangerine-night',
+      );
+    });
+  });
+
   group('workspace assets', () {
     test('resolves every emoji colour token', () {
       expect(_assets.emoji, hasLength(featuredEmoji.length));
@@ -528,6 +621,112 @@ void main() {
       );
     });
   });
+}
+
+/// The night tint of [wash] into night paper, matching Flutter's
+/// `WiredPalette.nightTint` and `tool/sync_design_tokens.dart`.
+String _nightTint(Map<String, dynamic> tokens, String wash) {
+  final tint = tokens['tint'] as Map<String, dynamic>;
+  final night = tint['night'] as Map<String, dynamic>;
+  final swatches = tokens['swatches'] as Map<String, dynamic>;
+  String hex(String name) =>
+      (swatches[name] as Map<String, dynamic>)['hex'] as String;
+  final amount = (night['amount'] as num).toDouble().clamp(0.0, 1.0);
+  final a = _toOklab(hex(wash));
+  final b = _toOklab(hex('night'));
+  final lightness = b.$1 + (a.$1 - b.$1) * amount;
+  final washChroma = math.sqrt(a.$2 * a.$2 + a.$3 * a.$3);
+  final washHue = (math.atan2(a.$3, a.$2) * 180 / math.pi) % 360;
+  final warmHueMin = (night['warmHueMin'] as num).toDouble();
+  final warmHueMax = (night['warmHueMax'] as num).toDouble();
+  final warmChromaMin = (night['warmChromaMin'] as num).toDouble();
+  int channel(double value) => (value * 255).round().clamp(0, 255);
+  String toHex((double, double, double) lab, [double alpha = 1]) {
+    final l = math.pow(
+      lab.$1 + 0.3963377774 * lab.$2 + 0.2158037573 * lab.$3,
+      3,
+    );
+    final m = math.pow(
+      lab.$1 - 0.1055613458 * lab.$2 - 0.0638541728 * lab.$3,
+      3,
+    );
+    final s = math.pow(
+      lab.$1 - 0.0894841775 * lab.$2 - 1.2914855480 * lab.$3,
+      3,
+    );
+    final r = channel(
+      _toGamma(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+    );
+    final g = channel(
+      _toGamma(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+    );
+    final bl = channel(
+      _toGamma(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s),
+    );
+    final rgb =
+        '#${r.toRadixString(16).padLeft(2, '0')}${g.toRadixString(16).padLeft(2, '0')}${bl.toRadixString(16).padLeft(2, '0')}';
+    return alpha == 1
+        ? rgb
+        : '$rgb${channel(alpha).toRadixString(16).padLeft(2, '0')}';
+  }
+
+  if (washHue >= warmHueMin &&
+      washHue <= warmHueMax &&
+      washChroma > warmChromaMin) {
+    final hue =
+        ((night['warmHueTo'] as num).toDouble() -
+            (washHue - (night['warmHueFrom'] as num).toDouble()) *
+                (night['warmHueScale'] as num).toDouble()) *
+        math.pi /
+        180;
+    final strength =
+        math.min(
+          1,
+          washChroma / (night['warmChromaDivisor'] as num).toDouble(),
+        ) *
+        math.min(1, amount / (night['amount'] as num).toDouble());
+    final chroma = (night['warmChroma'] as num).toDouble() * strength;
+    return toHex((
+      lightness + (night['warmLightnessLift'] as num).toDouble() * strength,
+      chroma * math.cos(hue),
+      chroma * math.sin(hue),
+    ));
+  }
+  final lift = (night['lift'] as num).toDouble();
+  return toHex((
+    lightness,
+    (b.$2 + (a.$2 - b.$2) * amount) * lift,
+    (b.$3 + (a.$3 - b.$3) * amount) * lift,
+  ));
+}
+
+(double, double, double) _toOklab(String hex) {
+  double linear(int channel) {
+    final c = channel / 255;
+    return c <= 0.04045
+        ? c / 12.92
+        : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+  }
+
+  final value = int.parse(hex.substring(1), radix: 16);
+  final r = linear((value >> 16) & 0xff);
+  final g = linear((value >> 8) & 0xff);
+  final b = linear(value & 0xff);
+  double cbrt(double x) =>
+      x < 0 ? -math.pow(-x, 1 / 3).toDouble() : math.pow(x, 1 / 3).toDouble();
+  final l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  final m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  final s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return (
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  );
+}
+
+double _toGamma(double c) {
+  final v = c <= 0.0031308 ? 12.92 * c : 1.055 * math.pow(c, 1 / 2.4) - 0.055;
+  return v.clamp(0.0, 1.0);
 }
 
 bool _hasAncestor(html.Element element, String tag) {

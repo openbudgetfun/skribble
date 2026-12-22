@@ -169,6 +169,7 @@ Every colour and width is a custom property, so theming needs no Dart:
 | Property                       | Used for                                             |
 | ------------------------------ | ---------------------------------------------------- |
 | `--skribble-ink`               | Outlines, pen highlights, button labels              |
+| `--skribble-muted-ink`         | Disabled outlined button labels                      |
 | `--skribble-paper`             | The `.skribble-page` background                      |
 | `--skribble-accent`            | Default fills and primary buttons                    |
 | `--skribble-on-accent`         | Text on accent fills                                 |
@@ -180,7 +181,7 @@ Every colour and width is a custom property, so theming needs no Dart:
 | `--skribble-tint-amount`       | How much wash a `skribble-tint-*` mixes by day (30%) |
 | `--skribble-night-tint-amount` | How much wash it mixes into night paper (14%)        |
 | `--skribble-night-tint-lift`   | How much a night tint lifts its chroma (1.8)         |
-| `--skribble-stroke-width`      | Outline width at every size                          |
+| `--skribble-stroke-width`      | Outline width; underlines draw at twice this         |
 | `--skribble-font`              | Button labels and `.skribble-page`                   |
 | `--skribble-fill`              | Set by a component's `fill` argument                 |
 | `--skribble-highlight`         | Set by `WiredHighlight.color`                        |
@@ -195,7 +196,7 @@ The stylesheet is written in modern CSS colour:
 
 ### Guide the next step
 
-Notebook weights are built in. At the default 2px, a `WiredCard` or `WiredDivider` gets 1px of softened ink, a secondary `WiredButton` gets 1.5px and a primary button keeps 2px. Those weights scale with `--skribble-stroke-width`. A washed card mixes 46% of the contrasting ink into its own `--skribble-fill` wash; a bare card mixes ink into the paper, like Flutter's `surfaceBorderColor(wash)`. A pressed toggle with `aria-pressed="true"` gets full ink. Keyboard focus adds a separate solid 2px ring, offset by 4px. The button's hover redraw runs once. Ordinary `WiredBox` outlines, highlights, hatching and lettering keep their existing styles.
+Notebook weights are built in. At the default 2px, a `WiredCard` or `WiredDivider` gets 1px of softened ink, a secondary `WiredButton` gets 1.5px and a primary button keeps 2px. Those weights scale with `--skribble-stroke-width`. A washed card mixes 46% of the contrasting ink into its own `--skribble-fill` wash; a bare card mixes ink into the paper, like Flutter's `surfaceBorderColor(wash)`. A pressed toggle with `aria-pressed="true"` gets full ink. Keyboard focus adds a separate solid 2px ring with 12px corners, offset by 4px. Underline highlights draw at twice the base pen (4px by default) in the accent colour, scaling with `--skribble-stroke-width`; the other highlight kinds keep the base pen. Disabled buttons swap colours rather than fading the control: a disabled primary keeps 30% of its accent mixed into the paper and a 75%-alpha label, a disabled secondary becomes an outline with muted ink for its label, and both use the 46% disabled outline. Under `forced-colors: active` a disabled button uses `GrayText`. The button's hover redraw runs once. Ordinary `WiredBox` outlines, hatching and lettering keep their existing styles.
 
 ```dart
 // Static example: api
@@ -263,7 +264,7 @@ Component.element(
 
 See [Vivid and alive](/guides/vivid-design) for the design rules behind these classes.
 
-Under `forced-colors: active` (Windows High Contrast, for example) the stylesheet draws outlines in `CanvasText` (`ButtonText` on buttons), hatching in `GrayText`, and the marker in `Highlight` with `HighlightText` text, and drops solid fills so forced text never lands on the accent colour.
+Under `forced-colors: active` (Windows High Contrast, for example) the stylesheet draws outlines in `CanvasText` (`ButtonText` on buttons, `GrayText` on disabled ones), disabled button labels in `GrayText`, hatching in `GrayText`, and the marker in `Highlight` with `HighlightText` text, and drops solid fills so forced text never lands on the accent colour.
 
 ## 5. The skribble webfont
 
@@ -292,7 +293,7 @@ Paths carry `currentColor` presentation attributes, so the shapes still draw wit
 Accessibility comes from the HTML, not the ink:
 
 - Ink overlays are `aria-hidden="true"` and `focusable="false"`.
-- `WiredButton` renders a native `<a>` or `<button>`, labelled by its child, with a solid `:focus-visible` ring outside the ink. Give an icon-only button `attributes: {'aria-label': '…'}`. `disabled` or `aria-disabled="true"` dims it and stops its hover and press motion.
+- `WiredButton` renders a native `<a>` or `<button>`, labelled by its child, with a solid `:focus-visible` ring outside the ink. Give an icon-only button `attributes: {'aria-label': '…'}`. `disabled` or `aria-disabled="true"` switches it to the disabled colours and stops its hover and press motion.
 - `WiredDivider` is `role="separator"`. `WiredHighlight` is visual only: wrap its child in `<em>`, `<strong>`, `<mark>`, or `<del>` when the emphasis carries meaning.
 - Hover tilts the ink, and buttons flip between two drawings from neighbouring seeds, the "line boil" of hand-drawn animation. Both effects are pure CSS, only apply to hover-capable pointers, and live behind `prefers-reduced-motion: no-preference`, so they never run when the reader asks for reduced motion.
 
