@@ -57,9 +57,10 @@ class WiredHighlight extends StatelessComponent {
 
   /// The ink colour, as any CSS colour.
   ///
-  /// Sets `--skribble-highlight` on the span. When null, pen marks use
-  /// `--skribble-ink` and the marker uses `--skribble-accent`. Rendering
-  /// throws an [ArgumentError] when the value contains `;`, `{`, or `}`.
+  /// Sets `--skribble-highlight` on the span. When null, underlines use
+  /// `--skribble-accent`, the marker uses `--skribble-marker`, and other pen
+  /// marks use `--skribble-ink`. Rendering throws an [ArgumentError] when
+  /// the value contains `;`, `{`, or `}`.
   final String? color;
 
   @override
@@ -83,9 +84,7 @@ class WiredHighlight extends StatelessComponent {
     return switch (kind) {
       WiredHighlightKind.underline ||
       WiredHighlightKind.strikethrough => inkSvg(
-        RoughSvg.fromDrawable(
-          inkGenerator(seed: seed).line(2, 5.5, 98, 4.5),
-        ),
+        RoughSvg.fromDrawable(inkGenerator(seed: seed).line(2, 5.5, 98, 4.5)),
         lineCanvas,
       ),
       WiredHighlightKind.circle => inkSvg(
@@ -96,10 +95,7 @@ class WiredHighlight extends StatelessComponent {
         drawInkShape(InkShape.rectangle, loopCanvas, seed: seed),
         loopCanvas,
       ),
-      WiredHighlightKind.marker => inkSvg(
-        _marker(),
-        loopCanvas,
-      ),
+      WiredHighlightKind.marker => inkSvg(_marker(), loopCanvas),
     };
   }
 

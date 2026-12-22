@@ -21,7 +21,7 @@ enum WiredButtonVariant {
 /// The outline is drawn twice from neighbouring seeds. On hover `skribbleCss`
 /// flips between the two drawings, the "line boil" of hand-drawn animation,
 /// and tilts the ink slightly. Both effects are pure CSS and switch off under
-/// `prefers-reduced-motion`. Keyboard focus draws a dashed ring outside the
+/// `prefers-reduced-motion`. Keyboard focus draws a solid ring outside the
 /// ink.
 ///
 /// ```dart

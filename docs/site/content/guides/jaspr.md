@@ -94,13 +94,15 @@ Component.fragment([
 
 Closed shapes accept a `RoughFillStyle`: `none`, `hachure`, `crossHatch`, `zigzag`, `dashed`, `dots`, or `solid`. Give neighbouring components different seeds so their wobbles differ.
 
+By default an underline draws in the accent colour, the marker in the marker colour, and `circle`, `strikethrough`, and `box` in ink. Pass `color` to any highlight to choose its ink.
+
 `WiredButton.attributes`, `WiredBox.attributes`, and `WiredCircle.attributes` pass through extras such as `id`, `type="submit"`, `target`, or `aria-label`. A `class` entry is added to the component's own classes and a `style` entry follows its `--skribble-fill`, so the element never repeats either attribute. The `fill` and `color` arguments take one CSS value, such as `#ffe08a` or `var(--brand)`; a value containing `;`, `{`, or `}` fails the build (Jaspr answers with status 500 and logs an `ArgumentError`) rather than injecting other declarations.
 
 ### Room around the content
 
-Content keeps at least 8px above and below and 12px at the sides from the drawn line, the same rule the Flutter widgets follow with `kWiredInkPadding`. `WiredBox` pads `0.8rem 1.25rem` through a zero-specificity `:where(.skribble-box)` rule, so any class of yours replaces it. `WiredCard` pads `1.25rem 1.5rem`, `WiredCircle` `1em 1.25em`, and `WiredButton` `0.7em 1.3em` with a `2.75rem` minimum height that grows with the label and text scaling.
+Content keeps at least 8px above and below and 12px at the sides from the drawn line, the same rule the Flutter widgets follow with `kWiredInkPadding`. `WiredBox` pads `0.8rem 1.25rem` through a zero-specificity `:where(.skribble-box)` rule, so any class of yours replaces it. `WiredCard` pads `1.25rem 1.5rem`, `WiredCircle` `1em 1.25em`, and `WiredButton` `0.75em 1.3em` with a `2.75rem` (44px) minimum height that grows with the label and text scaling. Button labels are 16px, weighted 600 on primary actions and 500 on secondary ones.
 
-`WiredButton`, `WiredBox`, and `WiredCard` draw rounded rectangles (radii 10, 12, and 14), like the Flutter widgets. In your own `InkCanvas`, pass `shape: InkShape.roundedRectangle` with a `radius`.
+Shapes default to Flutter's playful roughness (1.1); pass `roughness` to `WiredBox`, `WiredCircle`, `WiredSketch`, or a `SketchLayer` to vary it. `WiredButton`, `WiredBox`, and `WiredCard` draw rounded rectangles (radii 10, 12, and 16), like the Flutter widgets. In your own `InkCanvas`, pass `shape: InkShape.roundedRectangle` with a `radius`.
 
 ### Doodles
 
@@ -164,22 +166,24 @@ Every colour and width is a custom property, so theming needs no Dart:
 }
 ```
 
-| Property                  | Used for                                |
-| ------------------------- | --------------------------------------- |
-| `--skribble-ink`          | Outlines, pen highlights, button labels |
-| `--skribble-paper`        | The `.skribble-page` background         |
-| `--skribble-accent`       | Default fills and primary buttons       |
-| `--skribble-on-accent`    | Text on accent fills                    |
-| `--skribble-marker`       | Marker highlights                       |
-| `--skribble-on-marker`    | Text on a marker highlight              |
-| `--skribble-active`       | Switched-on and filled controls         |
-| `--skribble-wash-1` … `6` | Vivid washes for colour-coding content  |
-| `--skribble-on-wash`      | Text on a solid wash                    |
-| `--skribble-tint-amount`  | How much wash a `skribble-tint-*` mixes |
-| `--skribble-stroke-width` | Outline width at every size             |
-| `--skribble-font`         | Button labels and `.skribble-page`      |
-| `--skribble-fill`         | Set by a component's `fill` argument    |
-| `--skribble-highlight`    | Set by `WiredHighlight.color`           |
+| Property                       | Used for                                             |
+| ------------------------------ | ---------------------------------------------------- |
+| `--skribble-ink`               | Outlines, pen highlights, button labels              |
+| `--skribble-paper`             | The `.skribble-page` background                      |
+| `--skribble-accent`            | Default fills and primary buttons                    |
+| `--skribble-on-accent`         | Text on accent fills                                 |
+| `--skribble-marker`            | Marker highlights                                    |
+| `--skribble-on-marker`         | Text on a marker highlight                           |
+| `--skribble-active`            | Switched-on and filled controls                      |
+| `--skribble-wash-1` … `6`      | Vivid washes for colour-coding content               |
+| `--skribble-on-wash`           | Text on a solid wash                                 |
+| `--skribble-tint-amount`       | How much wash a `skribble-tint-*` mixes by day (30%) |
+| `--skribble-night-tint-amount` | How much wash it mixes into night paper (14%)        |
+| `--skribble-night-tint-lift`   | How much a night tint lifts its chroma (1.8)         |
+| `--skribble-stroke-width`      | Outline width at every size                          |
+| `--skribble-font`              | Button labels and `.skribble-page`                   |
+| `--skribble-fill`              | Set by a component's `fill` argument                 |
+| `--skribble-highlight`         | Set by `WiredHighlight.color`                        |
 
 The defaults are skribble's sunny colourway, the same colours as `WiredColorway.sunny` in Flutter: deep indigo ink on clean paper, a tomato accent, a highlighter-yellow marker, a sky-blue active colour, and bubblegum, sky, sunshine, mint, grape, and tangerine washes. Every wash reads with indigo text in light mode and night text on the deep indigo night of dark mode. Defaults are declared with `:where(:root)`, so any rule of yours overrides them.
 
@@ -187,11 +191,11 @@ The stylesheet is written in modern CSS colour:
 
 - Every colour is an sRGB hex value that every browser understands. On Display P3 screens (`@media (color-gamut: p3)`) the vivid colours upgrade to [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) values with the same lightness and hue and more chroma, so the washes glow as brightly as the screen allows.
 - Light and dark values are paired with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), which follows `color-scheme`. Set `color-scheme: dark` on any element to pin its subtree to night paper, or `color-scheme: light` to keep a panel on day paper. Browsers without `light-dark()` follow `prefers-color-scheme` instead.
-- The `skribble-tint-1` to `skribble-tint-6` classes give a section or panel a soft tint with [`color-mix(in oklab, …)`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix): 30% of the wash mixed into the paper, or `--skribble-tint-amount`. It is the same mix as Flutter's `theme.tintAt(i)`. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
+- The `skribble-tint-1` to `skribble-tint-6` classes give a section or panel a soft tint with [`color-mix(in oklab, …)`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix): by day, 30% of the wash mixed into the paper, or `--skribble-tint-amount`, the same mix as Flutter's `theme.tintAt(i)`. On night paper a plain mix greys out and warm washes turn olive, so they match Flutter's `WiredPalette.nightTint`: 14% of the wash mixed into night paper, chroma lifted 1.8 times, and warm washes remapped to deep berries (sunshine to a raspberry plum, tangerine to a wine). Modern browsers compute the night value from the live `--skribble-wash-*` properties; others fall back to the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
 
 ### Guide the next step
 
-Notebook weights are built in. At the default 2px, a `WiredCard` or `WiredDivider` gets 1px of softened ink, a secondary `WiredButton` gets 1.5px and a primary button keeps 2px. Those weights scale with `--skribble-stroke-width`. A pressed toggle with `aria-pressed="true"` gets full ink. Keyboard focus adds a separate solid 2px ring, offset by 4px. The button's hover redraw runs once. Ordinary `WiredBox` outlines, highlights, hatching and lettering keep their existing styles.
+Notebook weights are built in. At the default 2px, a `WiredCard` or `WiredDivider` gets 1px of softened ink, a secondary `WiredButton` gets 1.5px and a primary button keeps 2px. Those weights scale with `--skribble-stroke-width`. A washed card mixes 46% of the contrasting ink into its own `--skribble-fill` wash; a bare card mixes ink into the paper, like Flutter's `surfaceBorderColor(wash)`. A pressed toggle with `aria-pressed="true"` gets full ink. Keyboard focus adds a separate solid 2px ring, offset by 4px. The button's hover redraw runs once. Ordinary `WiredBox` outlines, highlights, hatching and lettering keep their existing styles.
 
 ```dart
 // Static example: api
@@ -236,7 +240,7 @@ Colour-code a set of boxes with `skribble-wash-1` to `skribble-wash-6`, which se
 | `skribble-pop`  | Springs up into place, small and tilted, like a sticker                                   |
 | `skribble-lift` | Lifts and tilts on hover with a spring                                                    |
 
-Stagger `skribble-draw` and `skribble-pop` with an inline `--i` (the item's index, 70ms apart) or `--skribble-delay`, and add the classes when an element scrolls into view to play them there. All three stay still under `prefers-reduced-motion: reduce`, and `skribble-lift` skips disabled elements.
+Stagger `skribble-draw` and `skribble-pop` with an inline `--i` (the item's index, 70ms apart) or `--skribble-delay`, and add the classes when an element scrolls into view to play them there. Outlines draw on in 650ms and highlight swipes run 560ms, matching Flutter's `WiredDraw` and `WiredHighlight` defaults. All three stay still under `prefers-reduced-motion: reduce`, and `skribble-lift` skips disabled elements.
 
 ```dart
 // Static example: api
@@ -288,7 +292,7 @@ Paths carry `currentColor` presentation attributes, so the shapes still draw wit
 Accessibility comes from the HTML, not the ink:
 
 - Ink overlays are `aria-hidden="true"` and `focusable="false"`.
-- `WiredButton` renders a native `<a>` or `<button>`, labelled by its child, with a dashed `:focus-visible` ring outside the ink. Give an icon-only button `attributes: {'aria-label': '…'}`. `disabled` or `aria-disabled="true"` dims it and stops its hover and press motion.
+- `WiredButton` renders a native `<a>` or `<button>`, labelled by its child, with a solid `:focus-visible` ring outside the ink. Give an icon-only button `attributes: {'aria-label': '…'}`. `disabled` or `aria-disabled="true"` dims it and stops its hover and press motion.
 - `WiredDivider` is `role="separator"`. `WiredHighlight` is visual only: wrap its child in `<em>`, `<strong>`, `<mark>`, or `<del>` when the emphasis carries meaning.
 - Hover tilts the ink, and buttons flip between two drawings from neighbouring seeds, the "line boil" of hand-drawn animation. Both effects are pure CSS, only apply to hover-capable pointers, and live behind `prefers-reduced-motion: no-preference`, so they never run when the reader asks for reduced motion.
 

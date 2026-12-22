@@ -1,8 +1,11 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/server_test.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
+import 'package:skribble_jaspr/src/ink.dart';
 
 import 'helpers/render.dart';
+
+double _playfulRoughness() => 1.1;
 
 void main() {
   group('WiredBox', () {
@@ -74,9 +77,7 @@ void main() {
       }
     });
 
-    testServer('gives stroked paths a unit length for draw-on', (
-      tester,
-    ) async {
+    testServer('gives stroked paths a unit length for draw-on', (tester) async {
       final body = await renderBody(
         tester,
         const WiredBox(child: Component.text('Drawn')),
@@ -150,9 +151,7 @@ void main() {
       expect(tag, contains('style="--skribble-fill: pink; max-width: 20rem"'));
     });
 
-    testServer('rejects a fill that would inject declarations', (
-      tester,
-    ) async {
+    testServer('rejects a fill that would inject declarations', (tester) async {
       for (final fill in ['red; background: url(x)', 'red} a {', '{']) {
         await expectBuildError(
           tester,
@@ -192,6 +191,37 @@ void main() {
       );
     });
 
+    testServer('defaults to playful 1.1 roughness', (tester) async {
+      final defaultBox = await renderBody(
+        tester,
+        const WiredBox(child: Component.text('Box')),
+      );
+      final playful = await renderBody(
+        tester,
+        WiredBox(
+          roughness: _playfulRoughness(),
+          child: const Component.text('Box'),
+        ),
+      );
+      final flat = await renderBody(
+        tester,
+        const WiredBox(roughness: 1, child: Component.text('Box')),
+      );
+      final defaultOutline = single(
+        defaultBox,
+        '.skribble-ink-outline',
+      ).attributes['d'];
+
+      expect(
+        defaultOutline,
+        single(playful, '.skribble-ink-outline').attributes['d'],
+      );
+      expect(
+        defaultOutline,
+        isNot(single(flat, '.skribble-ink-outline').attributes['d']),
+      );
+    });
+
     testServer('draws straighter lines with less roughness', (tester) async {
       final calm = await renderBody(
         tester,
@@ -214,6 +244,10 @@ void main() {
   });
 
   group('WiredCard', () {
+    test('uses the Flutter card corner radius', () {
+      expect(WiredCard.cardCanvas.radius, 16);
+    });
+
     testServer('renders a padded card box', (tester) async {
       final body = await renderBody(
         tester,
@@ -249,9 +283,63 @@ void main() {
         '--skribble-fill: pink',
       );
     });
+
+    testServer('defaults to playful 1.1 roughness', (tester) async {
+      final body = await renderBody(
+        tester,
+        const WiredCard(child: Component.text('Card')),
+      );
+      final expected = drawInkShape(
+        InkShape.roundedRectangle,
+        WiredCard.cardCanvas,
+        seed: 1,
+        roughness: _playfulRoughness(),
+      );
+      final flat = drawInkShape(
+        InkShape.roundedRectangle,
+        const InkCanvas(320, 200, gap: 10, radius: 16),
+        seed: 1,
+        roughness: 1,
+      );
+      final outline = single(body, '.skribble-ink-outline').attributes['d'];
+
+      expect(outline, expected.compact().outline);
+      expect(outline, isNot(flat.compact().outline));
+    });
   });
 
   group('WiredCircle', () {
+    testServer('defaults to playful 1.1 roughness', (tester) async {
+      final defaultCircle = await renderBody(
+        tester,
+        const WiredCircle(child: Component.text('1')),
+      );
+      final playful = await renderBody(
+        tester,
+        WiredCircle(
+          roughness: _playfulRoughness(),
+          child: const Component.text('1'),
+        ),
+      );
+      final flat = await renderBody(
+        tester,
+        const WiredCircle(roughness: 1, child: Component.text('1')),
+      );
+      final defaultOutline = single(
+        defaultCircle,
+        '.skribble-ink-outline',
+      ).attributes['d'];
+
+      expect(
+        defaultOutline,
+        single(playful, '.skribble-ink-outline').attributes['d'],
+      );
+      expect(
+        defaultOutline,
+        isNot(single(flat, '.skribble-ink-outline').attributes['d']),
+      );
+    });
+
     testServer('wraps its child in a rough ellipse', (tester) async {
       final body = await renderBody(
         tester,
@@ -262,10 +350,7 @@ void main() {
       expect(circle.localName, 'span');
       expect(circle.text, contains('1'));
       expectInkOverlay(single(circle, 'svg'));
-      expect(
-        single(circle, 'svg').attributes['viewBox'],
-        '0 0 120 120',
-      );
+      expect(single(circle, 'svg').attributes['viewBox'], '0 0 120 120');
     });
 
     testServer('draws curves rather than straight edges', (tester) async {

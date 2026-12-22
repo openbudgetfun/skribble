@@ -79,36 +79,38 @@ WiredCard(
 | `WiredCard`      | A padded `WiredBox` for grouped content                                                                                                                           |
 | `WiredCircle`    | A rough ellipse around content, for badges and step numbers                                                                                                       |
 | `WiredButton`    | `<a>` with `href`, otherwise `<button type="button">`; `primary` (accent fill) or `secondary` (outline)                                                           |
-| `WiredHighlight` | An inline `underline`, `circle`, `marker`, `strikethrough`, or `box` around text                                                                                  |
+| `WiredHighlight` | An inline `underline` (accent ink by default), `circle`, `marker`, `strikethrough`, or `box` around text                                                          |
 | `WiredDivider`   | A rough horizontal rule (`role="separator"`)                                                                                                                      |
 | `WiredGuide`     | A butterfly beside the current task or a downward trail between related steps                                                                                     |
 | `WiredSketch`    | A standalone doodle: `.rectangle`, `.ellipse`, `.line`, `.polygon`, or `.curve`, with optional arrowheads; `.layers` with `SketchLayer`s for a multi-colour scene |
 
-Give neighbouring components different seeds so their wobbles differ.
+Give neighbouring components different seeds so their wobbles differ. Shapes default to Flutter's playful roughness (1.1), and a `WiredCard` has the Flutter card radius of 16. Button labels are 16px, weighted 600 on primary actions and 500 on secondary ones, over a 44px minimum tap target.
 
 ## Help people find the next step
 
-Notebook is the default. Cards and dividers use half the pen width, secondary buttons use three quarters and primary actions use full ink. Keyboard focus adds a separate ring. Place a `WiredGuide.butterfly()` beside a current step or use `WiredGuide.trail()` between related steps. Include `skribbleGuideScript` once to call `moveSkribbleGuide(svg, target)` when the current step changes. It moves the same SVG and respects reduced motion.
+Notebook is the default. Cards and dividers use half the pen width, secondary buttons use three quarters and primary actions use full ink. A washed card softens its outline into its own wash, mixing 46% of the contrasting ink like Flutter's `surfaceBorderColor(wash)`. Keyboard focus adds a separate solid ring. Place a `WiredGuide.butterfly()` beside a current step or use `WiredGuide.trail()` between related steps. Include `skribbleGuideScript` once to call `moveSkribbleGuide(svg, target)` when the current step changes. It moves the same SVG and respects reduced motion.
 
 Place `const WiredGuide.butterfly()` beside the visible next task and `const WiredGuide.trail()` in the gap leading to the next step. The app supplies the order and labels. The guides are decorative, ignore pointer events and settle immediately with reduced motion. See [the guide and layout example](https://openbudgetfun.github.io/skribble/guides/jaspr#guide-the-next-step).
 
 ## Theming
 
-| Property                  | Default (light / dark)                           | Used for                                 |
-| ------------------------- | ------------------------------------------------ | ---------------------------------------- |
-| `--skribble-ink`          | `#2a1a40` / `#ffffff`                            | Outlines, pen highlights, button labels  |
-| `--skribble-paper`        | `#ffffff` / `#181232`                            | The `.skribble-page` background          |
-| `--skribble-accent`       | `#fb6a50`                                        | Default fills and primary buttons        |
-| `--skribble-on-accent`    | `#2a1a40` / `#181232`                            | Text on accent fills                     |
-| `--skribble-marker`       | `#fadb2c`                                        | Marker highlights                        |
-| `--skribble-active`       | `#60ccfc`                                        | Switched-on and filled controls          |
-| `--skribble-wash-1` … `6` | bubblegum, sky, sunshine, mint, grape, tangerine | Colour-coding, with `skribble-wash-N`    |
-| `--skribble-on-wash`      | `#2a1a40` / `#181232`                            | Text on a solid wash                     |
-| `--skribble-tint-amount`  | `30%`                                            | How much wash `skribble-tint-N` mixes in |
-| `--skribble-stroke-width` | `2px`                                            | Outline width at every size              |
-| `--skribble-font`         | `"SkribbleNoto"`, then system faces              | Button labels and `.skribble-page`       |
+| Property                       | Default (light / dark)                           | Used for                                     |
+| ------------------------------ | ------------------------------------------------ | -------------------------------------------- |
+| `--skribble-ink`               | `#2a1a40` / `#ffffff`                            | Outlines, pen highlights, button labels      |
+| `--skribble-paper`             | `#ffffff` / `#181232`                            | The `.skribble-page` background              |
+| `--skribble-accent`            | `#fb6a50`                                        | Default fills and primary buttons            |
+| `--skribble-on-accent`         | `#2a1a40` / `#181232`                            | Text on accent fills                         |
+| `--skribble-marker`            | `#fadb2c`                                        | Marker highlights                            |
+| `--skribble-active`            | `#60ccfc`                                        | Switched-on and filled controls              |
+| `--skribble-wash-1` … `6`      | bubblegum, sky, sunshine, mint, grape, tangerine | Colour-coding, with `skribble-wash-N`        |
+| `--skribble-on-wash`           | `#2a1a40` / `#181232`                            | Text on a solid wash                         |
+| `--skribble-tint-amount`       | `30%`                                            | How much wash `skribble-tint-N` mixes by day |
+| `--skribble-night-tint-amount` | `14%`                                            | How much wash it mixes into night paper      |
+| `--skribble-night-tint-lift`   | `1.8`                                            | How much a night tint lifts its chroma       |
+| `--skribble-stroke-width`      | `2px`                                            | Outline width at every size                  |
+| `--skribble-font`              | `"SkribbleNoto"`, then system faces              | Button labels and `.skribble-page`           |
 
-The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes tint a section with `color-mix(in oklab, …)`.
+The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes mix 30% of a wash into the paper by day with `color-mix(in oklab, …)`. On night paper they match Flutter's `WiredPalette.nightTint`: 14% of the wash into night paper, chroma lifted 1.8 times, and warm washes remapped to deep berries. Browsers without `light-dark()` follow `prefers-color-scheme`, and browsers without relative colour syntax use the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values.
 
 Defaults use `:where(:root)`, so any rule of yours wins. The `fill` and `color` arguments set `--skribble-fill` and `--skribble-highlight` on the element.
 
@@ -116,7 +118,7 @@ Defaults use `:where(:root)`, so any rule of yours wins. The `fill` and `color` 
 
 The server cannot know an element's size, so each component draws into a nominal `viewBox` and an absolutely positioned `<svg>` stretches to fit with `preserveAspectRatio="none"`. `vector-effect="non-scaling-stroke"` keeps strokes at their CSS width at any size. Very wide or very tall elements stretch the wobble with them.
 
-The ink is decorative (`aria-hidden="true"`): accessible names come from the content. Buttons and links keep native semantics and show a dashed focus ring. Hover tilts the ink, and buttons flip between two drawings (the "line boil" of hand-drawn animation); both stop under `prefers-reduced-motion`.
+The ink is decorative (`aria-hidden="true"`): accessible names come from the content. Buttons and links keep native semantics and show a solid focus ring. Hover tilts the ink, and buttons flip between two drawings (the "line boil" of hand-drawn animation); both stop under `prefers-reduced-motion`. Outline draw-on runs in 650ms and highlights swipe in 560ms, matching Flutter.
 
 ## Documentation
 
