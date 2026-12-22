@@ -53,11 +53,11 @@ pub const KNOB_CANVAS: Canvas = Canvas::new(20.0, 20.0).inset(2.0);
 pub const PROGRESS_CANVAS: Canvas = Canvas::new(240.0, 20.0).inset(2.5).gap(6.0);
 /// The canvas an underline or strike is drawn on.
 pub const LINE_CANVAS: Canvas = Canvas::new(100.0, 10.0).inset(2.0);
-/// The canvas an underline highlight is drawn on.
+/// The short strip an underline highlight is drawn on, near its box bottom.
 ///
-/// Taller than [`LINE_CANVAS`] so the twice-the-pen stroke and its wobble fit
-/// inside the box, and so stretching it to a text line keeps the hand steady.
-const UNDERLINE_CANVAS: Canvas = Canvas::new(100.0, 100.0).inset(10.0);
+/// Its height matches a 16 px text line's highlight box, so stretching it to
+/// typical text keeps the cubic's rise, bow and jitter near their real size.
+const UNDERLINE_CANVAS: Canvas = Canvas::new(100.0, 32.0).inset(2.0);
 /// The canvas a circle, box, or marker around text is drawn on.
 pub const LOOP_CANVAS: Canvas = Canvas::new(100.0, 40.0).inset(2.0);
 
@@ -370,11 +370,12 @@ pub struct HighlightInk {
 /// the ink for the other pen marks, and the marker for [`HighlightKind::Marker`].
 ///
 /// An underline draws at twice [`Theme::stroke_width`], matching Flutter's
-/// `WiredHighlight`, and scales with a custom pen. It uses a taller canvas so
-/// the thicker stroke and its wobble fit inside the box; the strike and the
-/// other pen marks keep the base pen. The 8%-of-height floor Flutter applies
-/// to an underline is not available here because an [`Ink`] stretches to a
-/// box whose final height the recipe does not know.
+/// `WiredHighlight`, and scales with a custom pen. Its cubic rises and bows
+/// through a short canvas near the box bottom, keeping the hand visible at
+/// typical text sizes without clipping; the strike and the other pen marks
+/// keep the base pen. The 8%-of-height floor Flutter applies to an underline
+/// is not available here because an [`Ink`] stretches to a box whose final
+/// height the recipe does not know.
 pub fn highlight(
 	kind: HighlightKind,
 	color: Option<Tone>,
@@ -651,6 +652,10 @@ mod tests {
 			Some(Tone::fixed(swatch::GRAPE))
 		);
 
+		// Scale each 50-seed underline to a 200x32 highlight box, matching a
+		// 16 px text line and the 8 px bottom padding. It must keep the hand's
+		// rise and bow and stay inside the box after stroke width is added.
+		let mut lines = std::collections::HashSet::new();
 		for seed in 1..=50 {
 			let drawing = highlight(HighlightKind::Underline, None, seed, THEME)
 				.ink
@@ -659,28 +664,66 @@ mod tests {
 				panic!("an underline is a stroke");
 			};
 			let half = f64::from(width) / 2.0;
-			let mut ys = Vec::new();
+			let mut values = Vec::new();
 			let mut value = String::new();
 			for character in drawing.paths[0].data.chars().chain([' ']) {
 				if character.is_ascii_digit() || character == '.' || character == '-' {
 					value.push(character);
 				} else if !value.is_empty() {
-					ys.push(value.parse::<f64>().expect("a path number"));
+					values.push(value.parse::<f64>().expect("a path number"));
 					value.clear();
 				}
 			}
-			assert_eq!(ys.len() % 2, 0);
-			let (min_y, max_y) = ys
+			assert_eq!(values.len(), 8, "seed {seed}: one move and one cubic");
+			let scale_x = 200.0 / drawing.width;
+			let scale_y = 32.0 / drawing.height;
+			let points: Vec<(f64, f64)> = values
 				.chunks_exact(2)
-				.fold((f64::MAX, f64::MIN), |(min, max), point| {
-					(min.min(point[1]), max.max(point[1]))
-				});
-			assert!(min_y - half >= 2.0, "seed {seed}: top {min_y} at {width}");
+				.map(|point| (point[0] * scale_x, point[1] * scale_y))
+				.collect();
+			let rise = points[0].1 - points[3].1;
 			assert!(
-				max_y + half <= drawing.height - 2.0,
-				"seed {seed}: bottom {max_y} at {width}"
+				(2.0..=4.0).contains(&rise),
+				"seed {seed}: rise {rise:.2} is outside 2..4 px"
 			);
+			let (mut min_y, mut max_y) = (f64::MAX, f64::MIN);
+			let (mut min_x, mut max_x) = (f64::MAX, f64::MIN);
+			for step in 0..=200 {
+				let t = f64::from(step) / 200.0;
+				let u = 1.0 - t;
+				let y = u * u * u * points[0].1
+					+ 3.0 * u * u * t * points[1].1
+					+ 3.0 * u * t * t * points[2].1
+					+ t * t * t * points[3].1;
+				let x = u * u * u * points[0].0
+					+ 3.0 * u * u * t * points[1].0
+					+ 3.0 * u * t * t * points[2].0
+					+ t * t * t * points[3].0;
+				min_y = min_y.min(y);
+				max_y = max_y.max(y);
+				min_x = min_x.min(x);
+				max_x = max_x.max(x);
+			}
+			let range = max_y - min_y;
+			assert!(
+				(2.0..=8.0).contains(&range),
+				"seed {seed}: vertical range {range:.2} is not hand-drawn"
+			);
+			assert!(
+				min_y - half >= 0.0 && max_y + half <= 32.0,
+				"seed {seed}: stroke {min_y}..{max_y} clips the 32 px box"
+			);
+			assert!(
+				min_x - half >= 0.0 && max_x + half <= 200.0,
+				"seed {seed}: stroke {min_x}..{max_x} clips the 200 px box"
+			);
+			lines.insert(drawing.paths[0].data.clone());
 		}
+		assert!(
+			lines.len() >= 45,
+			"seeds should draw visibly different underlines, got {}",
+			lines.len()
+		);
 	}
 
 	#[test]

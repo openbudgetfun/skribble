@@ -14,8 +14,8 @@ use crate::ink::with_class;
 /// Marks text the way a pen would: underlined, circled, boxed, struck
 /// through, or highlighted.
 ///
-/// An underline draws at twice the theme pen (4 px at the 2 px default) and
-/// scales with a custom `Theme::stroke_width`. The mark is decorative, so it
+/// An underline draws at twice the theme pen (4 px at the 2 px default) in a
+/// slightly rising, bowed cubic and scales with a custom `Theme::stroke_width`. The mark is decorative, so it
 /// adds nothing for screen readers. When it carries meaning, such as a
 /// struck-out price, say so in the text.
 ///

@@ -14,7 +14,10 @@ use skribble_rough::FillOptions;
 use skribble_rough::FillStyle;
 use skribble_rough::Filler;
 use skribble_rough::Generator;
+use skribble_rough::Op;
+use skribble_rough::OpSet;
 use skribble_rough::Point;
+use skribble_rough::Randomizer;
 use skribble_rough::RoughPen;
 use skribble_rough::RoughSvgPaths;
 
@@ -43,7 +46,7 @@ pub enum InkShape {
 	Ellipse,
 	/// A rough horizontal line across the middle.
 	Rule,
-	/// A rough horizontal line along the bottom.
+	/// A rough pen stroke under text, bowing and rising toward the right.
 	Underline,
 	/// A rough tick.
 	Check,
@@ -204,8 +207,53 @@ impl Ink {
 		drawing
 	}
 
+	/// The underline's own hand-drawn cubic, in a short strip anchored near the
+	/// bottom of the box.
+	///
+	/// The geometry mirrors Flutter's `WiredHighlight` underline at a 200×32
+	/// reference box: it starts 2 px in, bows up 2 px at 30%, lifts 1 px at 65%,
+	/// and rises 3 px to the right. Jitter is taken from the same Dart-seeded
+	/// stream Flutter uses, with the two endpoints sharing their vertical shift
+	/// so the net rise stays close to 3 px across seeds.
+	fn underline_drawable(&self) -> Drawable {
+		let canvas = self.canvas;
+		let mut random = Randomizer::new(self.seed);
+		let mut jitter = |amount: f64| (random.next_double() * 2.0 - 1.0) * amount;
+		let y_unit = canvas.height / 32.0;
+		let x_unit = canvas.width / 200.0;
+		let baseline = canvas.height * 0.88;
+		let start_x = jitter(2.0 * x_unit);
+		let shift_y = jitter(1.5 * y_unit);
+		let control1_y = jitter(2.0 * y_unit);
+		let control2_y = jitter(2.0 * y_unit);
+		let end_x = jitter(2.0 * x_unit);
+		let side = canvas.inset;
+		let path = OpSet::path(vec![
+			Op::Move {
+				to: Point::new(side + start_x, baseline + shift_y),
+				pass: 0,
+			},
+			Op::CurveTo {
+				control1: Point::new(canvas.width * 0.3, baseline - 2.0 * y_unit + control1_y),
+				control2: Point::new(canvas.width * 0.65, baseline + y_unit + control2_y),
+				end: Point::new(
+					canvas.width - side + end_x,
+					baseline - 3.0 * y_unit + shift_y,
+				),
+			},
+		]);
+		Drawable {
+			sets: vec![path],
+			pen: RoughPen::UNIFORM,
+			seed: self.seed,
+		}
+	}
+
 	/// Draws this ink with the rough engine.
 	fn drawable(&self) -> Drawable {
+		if self.shape == InkShape::Underline {
+			return self.underline_drawable();
+		}
 		let canvas = self.canvas;
 		let options = DrawOptions {
 			seed: self.seed,
@@ -249,14 +297,7 @@ impl Ink {
 				let middle = height / 2.0;
 				generator.line(inset, middle + 0.5, width - inset, middle - 0.5)
 			}
-			InkShape::Underline => {
-				// Keep the underline's ends near the sides, as the strike does,
-				// while its own canvas reserves room above and below for the
-				// doubled pen stroke and the hand's wobble.
-				let bottom = height - inset;
-				let side = inset.min(2.0);
-				generator.line(side, bottom, width - side, bottom - 1.0)
-			}
+			InkShape::Underline => unreachable!("underline has its own cubic drawable"),
 			InkShape::Check => generator.linear_path(
 				&[
 					Point::new(width * 0.2, height * 0.52),

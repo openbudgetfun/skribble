@@ -80,10 +80,11 @@ class WiredHighlight extends StatelessComponent {
 
   Component _ink() {
     const lineCanvas = InkCanvas(100, 10);
+    const underlineCanvas = InkCanvas(100, 20);
     const loopCanvas = InkCanvas(100, 40, inset: 2);
 
     return switch (kind) {
-      WiredHighlightKind.underline ||
+      WiredHighlightKind.underline => inkSvg(_underline(), underlineCanvas),
       WiredHighlightKind.strikethrough => inkSvg(
         RoughSvg.fromDrawable(inkGenerator(seed: seed).line(2, 5.5, 98, 4.5)),
         lineCanvas,
@@ -98,6 +99,40 @@ class WiredHighlight extends StatelessComponent {
       ),
       WiredHighlightKind.marker => inkSvg(_marker(), loopCanvas),
     };
+  }
+
+  /// A single cubic under the text, rising and bowing like Flutter's
+  /// `WiredHighlight` pen while the 0.5em overlay stretches it across the
+  /// word. The 20-unit canvas maps to 8px at 16px text and 12px at 24px, so
+  /// the nominal rise of 6.25 units lands at 2.5px and 3.75px respectively.
+  RoughSvg _underline() {
+    final random = Randomizer(seed: seed);
+    double jitter(double amount) => (random.next() * 2 - 1) * amount;
+    final startX = jitter(1);
+    final shiftY = jitter(3.75);
+    final control1Y = jitter(5);
+    final control2Y = jitter(5);
+    final endX = jitter(1);
+    const baseline = 16.0;
+    const side = 1.0;
+    final path = OpSet(
+      type: OpSetType.path,
+      ops: [
+        Op.move(PointD(side + startX, baseline + shiftY)),
+        Op.curveTo(
+          PointD(30, baseline - 5 + control1Y),
+          PointD(65, baseline + 2.5 + control2Y),
+          PointD(100 - side + endX, baseline - 6.25 + shiftY),
+        ),
+      ],
+    );
+
+    return RoughSvg.fromDrawable(
+      Drawable(
+        options: DrawConfig.build(seed: seed),
+        sets: [path],
+      ),
+    );
   }
 
   /// A solid swipe with no outline, like a highlighter's flat nib.
