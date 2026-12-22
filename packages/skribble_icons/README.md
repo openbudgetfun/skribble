@@ -6,7 +6,7 @@ The third-party sets live in separate packages so an app only pays for the artwo
 
 | Set            | Package                   | Names  | Style                   | License    |
 | -------------- | ------------------------- | ------ | ----------------------- | ---------- |
-| Glyphs         | `skribble` (core)         | 51     | hand-drawn strokes      | MIT        |
+| Glyphs         | `skribble` (core)         | 60     | hand-drawn strokes      | MIT        |
 | Simple Icons   | `skribble_icons_simple`   | 3,472  | brand marks             | CC0-1.0    |
 | Material       | `skribble_icons_material` | 8,600+ | Flutter's `Icons`       | Apache-2.0 |
 | Lucide         | `skribble_icons_lucide`   | 2,056  | 2px open outlines       | ISC        |
@@ -64,7 +64,7 @@ The Iconify sets and the simple set need no registration — they are looked up 
 Every set regenerates in pure Dart — no headless browser involved:
 
 ```bash
-melos run glyphs          # skribble's 51 built-in glyphs
+melos run glyphs          # skribble's 60 built-in glyphs
 melos run icons-iconify   # simple, lucide, bxs, cib from pinned sources
 melos run icons-check     # verify the committed catalogs are current
 ```

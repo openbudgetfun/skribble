@@ -237,4 +237,46 @@ void main() {
       expect(find.text('Details page'), findsOneWidget);
     });
   });
+
+  group('WiredCupertinoNavigationBar text', () {
+    testWidgets('stops growing where the bar has no more room', (
+      tester,
+    ) async {
+      Future<double> titleAt(double scale) async {
+        await pumpWiredScaled(
+          tester,
+          const SizedBox(
+            height: 44,
+            child: WiredCupertinoNavigationBar(middle: Text('Garden')),
+          ),
+          scale: scale,
+        );
+        return tester.getSize(find.text('Garden')).height;
+      }
+
+      final plain = await titleAt(1);
+      final large = await titleAt(3);
+      expect(large, greaterThan(plain));
+      expect(large, lessThan(44));
+      expect(large / plain, lessThan(1.3));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('keeps its controls 16 from the edges', (tester) async {
+      await pumpWired(
+        tester,
+        const SizedBox(
+          height: 44,
+          child: WiredCupertinoNavigationBar(
+            leading: Text('Edit'),
+            middle: Text('Garden'),
+            trailing: Text('Done'),
+          ),
+        ),
+      );
+      final bar = tester.getRect(find.byType(WiredCupertinoNavigationBar));
+      expect(tester.getRect(find.text('Edit')).left - bar.left, 16);
+      expect(bar.right - tester.getRect(find.text('Done')).right, 16);
+    });
+  });
 }

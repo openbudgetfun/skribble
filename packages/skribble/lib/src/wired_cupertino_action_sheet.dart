@@ -56,8 +56,8 @@ class WiredCupertinoActionSheet extends HookWidget {
                 children: [
                   ..._paperAndInk(
                     theme.fillColor,
-                    theme.surfaceBorderColor(),
-                    theme.surfaceStrokeWidth,
+                    theme.borderColor,
+                    theme.controlStrokeWidth,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -74,10 +74,8 @@ class WiredCupertinoActionSheet extends HookWidget {
                                 if (title != null)
                                   DefaultTextStyle.merge(
                                     style: TextStyle(
-                                      color: theme.textColor.withValues(
-                                        alpha: 0.6,
-                                      ),
-                                      fontSize: 13,
+                                      color: theme.secondaryTextColor,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
                                     textAlign: TextAlign.center,
@@ -88,10 +86,8 @@ class WiredCupertinoActionSheet extends HookWidget {
                                 if (message != null)
                                   DefaultTextStyle.merge(
                                     style: TextStyle(
-                                      color: theme.textColor.withValues(
-                                        alpha: 0.6,
-                                      ),
-                                      fontSize: 13,
+                                      color: theme.secondaryTextColor,
+                                      fontSize: 15,
                                     ),
                                     textAlign: TextAlign.center,
                                     child: message!,
@@ -147,8 +143,8 @@ class WiredCupertinoActionSheet extends HookWidget {
                   children: [
                     ..._paperAndInk(
                       theme.fillColor,
-                      theme.surfaceBorderColor(),
-                      theme.surfaceStrokeWidth,
+                      theme.borderColor,
+                      theme.controlStrokeWidth,
                     ),
                     SizedBox(width: double.infinity, child: cancelButton),
                   ],

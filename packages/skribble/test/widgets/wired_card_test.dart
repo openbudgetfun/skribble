@@ -51,9 +51,13 @@ void main() {
           expect(painter.strokeWidth, theme.surfaceStrokeWidth);
           expect(painter.borderColor, theme.surfaceBorderColor(wash));
           expect(painter.borderColor, isNot(theme.surfaceBorderColor()));
+          // By day the ink is darker than its wash. On night paper the rim is
+          // a lighter one, so the card glows.
           expect(
             painter.borderColor.computeLuminance(),
-            lessThan(wash.computeLuminance()),
+            brightness == Brightness.light
+                ? lessThan(wash.computeLuminance())
+                : greaterThan(wash.computeLuminance()),
           );
         }
       }
@@ -263,6 +267,34 @@ void main() {
       );
       final style = DefaultTextStyle.of(tester.element(find.text('Glow')));
       expect(style.style.color, WiredPalette.night);
+    });
+  });
+
+  group('WiredCard ink', () {
+    testWidgets('a paper card on a vivid one writes in its own ink', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.colorway(
+        WiredColorway.sunny,
+        brightness: Brightness.dark,
+      );
+      await pumpWired(
+        tester,
+        WiredCard(
+          color: theme.accentAt(1),
+          height: null,
+          child: const WiredCard(height: null, child: Text('Inside')),
+        ),
+        theme: theme,
+      );
+      final text = tester.element(find.text('Inside'));
+      final ink = DefaultTextStyle.of(text).style.color!;
+      final paper = WiredTheme.of(text).fillColor;
+      final (a, b) = (
+        ink.computeLuminance() + .05,
+        paper.computeLuminance() + .05,
+      );
+      expect(a > b ? a / b : b / a, greaterThan(7));
     });
   });
 }

@@ -46,6 +46,8 @@ class WiredControlListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WiredListTile(
+      // The control brings the room around it for a finger.
+      minVerticalPadding: 4,
       semanticLabel: semanticLabel,
       title: title,
       subtitle: subtitle,

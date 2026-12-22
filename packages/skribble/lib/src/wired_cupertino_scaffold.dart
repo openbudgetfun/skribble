@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_bottom_nav.dart';
+import 'wired_cupertino_tab_bar.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn page scaffold, corresponding to `CupertinoPageScaffold`.
@@ -47,8 +48,9 @@ class WiredPageScaffold extends HookWidget {
 
 /// A hand-drawn tab scaffold, corresponding to `CupertinoTabScaffold`.
 ///
-/// Provides a tabbed layout with a hand-drawn bottom tab bar and
-/// page content that switches based on the selected tab.
+/// Provides a tabbed layout with a [WiredCupertinoTabBar] at its foot and
+/// page content that switches with the selected tab. The open tab's icon sits
+/// on a marker pill, as in every skribble navigation bar.
 class WiredTabScaffold extends HookWidget {
   /// Tab bar items. Each needs an icon and label.
   final List<WiredTabItem> tabs;
@@ -81,56 +83,14 @@ class WiredTabScaffold extends HookWidget {
             for (var i = 0; i < tabs.length; i++) tabBuilder(context, i),
           ],
         ),
-        bottomNavigationBar: SizedBox(
-          height: 64,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: WiredCanvas(
-                  painter: WiredRectangleBase(
-                    strokeWidth: theme.surfaceStrokeWidth,
-                    fillColor: theme.fillColor,
-                    borderColor: theme.surfaceBorderColor(),
-                  ),
-                  fillerType: RoughFilter.noFiller,
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  for (var i = 0; i < tabs.length; i++)
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => currentIndex.value = i,
-                        behavior: HitTestBehavior.opaque,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              tabs[i].icon,
-                              color: currentIndex.value == i
-                                  ? theme.borderColor
-                                  : theme.textColor.withValues(alpha: 0.5),
-                              size: 22,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              tabs[i].label,
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: currentIndex.value == i
-                                    ? theme.borderColor
-                                    : theme.textColor.withValues(alpha: 0.5),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          ),
+        bottomNavigationBar: WiredCupertinoTabBar.destinations(
+          items: [
+            for (final tab in tabs)
+              WiredBottomNavItem(icon: tab.icon, label: tab.label),
+          ],
+          currentIndex: currentIndex.value,
+          onTap: (index) => currentIndex.value = index,
+          iconSize: 22,
         ),
       ),
     );

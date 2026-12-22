@@ -59,10 +59,9 @@ class WiredFilledButton extends WiredButtonBase {
 
     return buildWiredButton(
       decorationBuilder: (context) => RoughBoxDecoration(
-        seed: seed ?? 1,
         progress: WiredDrawTransition.progressOf(context),
         pressure: WiredInkResponse.pressureOf(context),
-        drawConfig: theme.drawConfig,
+        drawConfig: inkConfig(theme),
         shape: borderRadius == BorderRadius.zero
             ? RoughBoxShape.rectangle
             : RoughBoxShape.roundedRectangle,
@@ -77,11 +76,11 @@ class WiredFilledButton extends WiredButtonBase {
       textStyle: TextButton.styleFrom(
         foregroundColor: fg,
         // The label is picked for the pale disabled fill, then softened.
-        disabledForegroundColor: fg.withValues(alpha: 0.75),
+        disabledForegroundColor: fg.withValues(alpha: 0.66),
       ),
       // The one loud action's label is set a step heavier, so it keeps its
-      // contrast on the accent wash at small sizes.
-      labelWeight: FontWeight.w600,
+      // contrast on the accent wash at small sizes. Switched off, it whispers.
+      labelWeight: enabled ? FontWeight.bold : FontWeight.w500,
     );
   }
 }

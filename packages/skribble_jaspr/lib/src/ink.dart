@@ -68,11 +68,19 @@ Generator inkGenerator({
   RoughFillStyle fillStyle = RoughFillStyle.none,
   double gap = 8,
 }) {
+  // Flutter's playful hand: without its small offset, the two passes of an
+  // outline drift apart and the pen looks heavier on one side than the other.
+  final config = DrawConfig.build(
+    seed: seed,
+    roughness: roughness,
+    maxRandomnessOffset: kSkribbleRoughnessPlayfulOffset,
+    lineWobble: kSkribbleRoughnessPlayfulLineWobble,
+  );
   return Generator(
-    DrawConfig.build(seed: seed, roughness: roughness),
+    config,
     fillStyle.filler(
       FillerConfig.build(
-        drawConfig: DrawConfig.build(seed: seed, roughness: roughness),
+        drawConfig: config.copyWith(),
         hachureGap: gap,
       ),
     ),

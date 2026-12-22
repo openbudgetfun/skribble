@@ -27,7 +27,7 @@ class DrawerMenu extends HookWidget {
                 children: [
                   const WiredAvatar(
                     radius: 28,
-                    child: WiredIcon(icon: Icons.edit, size: 24),
+                    child: WiredIcon(icon: Icons.edit_outlined, size: 24),
                   ),
                   const SizedBox(width: 16),
                   Flexible(
@@ -57,7 +57,7 @@ class DrawerMenu extends HookWidget {
           ),
           const WiredDivider(),
           WiredListTile(
-            leading: const WiredIcon(icon: Icons.settings, size: 22),
+            leading: const WiredIcon(icon: Icons.settings_outlined, size: 22),
             title: const Text('Settings'),
             onTap: () async {
               Navigator.pop(context);

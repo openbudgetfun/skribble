@@ -11,7 +11,7 @@ void main() {
       ($) async {
         await $.platform.web.resizeWindow(size: Size(width, 1000));
         await $.pumpWidget(const SkribbleStorybookApp());
-        await $(ChartDemoKeys.category).scrollTo();
+        await $(ChartDemoKeys.category).scrollTo(maxScrolls: 40);
         await $(ChartDemoKeys.category).tap();
         await $(ChartDemoKeys.choice('Line')).tap();
         await $(ChartDemoKeys.choice('Night')).tap();

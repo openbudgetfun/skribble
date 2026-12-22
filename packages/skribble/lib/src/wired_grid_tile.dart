@@ -3,13 +3,16 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'canvas/wired_ink_splash.dart';
+import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
-/// A grid tile with hand-drawn borders and optional header/footer bars.
+/// A grid tile with a hand-drawn outline and optional header/footer bars.
 ///
 /// Mirrors Material's [GridTile]: the [child] fills the tile, while [header]
-/// and [footer] are stacked on top of it (top and bottom respectively).
+/// and [footer] are stacked on top of it (top and bottom respectively). All
+/// three are cut to the outline's rounded corners, like a photo with an inked
+/// frame.
 /// Tapping the tile triggers a hand-drawn ink splash
 /// (see [WiredInkSplashFactory]).
 ///
@@ -23,7 +26,8 @@ import 'wired_theme.dart';
 /// )
 /// ```
 class WiredGridTile extends HookWidget {
-  /// The tile content, painted edge-to-edge beneath the bars.
+  /// The tile content, painted edge-to-edge beneath the bars and cut to the
+  /// outline.
   final Widget child;
 
   /// Optional widget shown above the child, anchored to the top edge.
@@ -52,6 +56,7 @@ class WiredGridTile extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     return Semantics(
       label: semanticLabel,
       button: onTap != null,
@@ -60,30 +65,69 @@ class WiredGridTile extends HookWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Positioned.fill(
-              child: InkWell(
-                splashFactory: WiredInkSplashFactory(),
-                onTap: onTap,
-                child: child,
+            Padding(
+              // Under the line wherever the hand wanders.
+              padding: const EdgeInsets.all(2),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(_radius - 1),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    InkWell(
+                      splashFactory: WiredInkSplashFactory(),
+                      onTap: onTap,
+                      child: child,
+                    ),
+                    if (header != null)
+                      Positioned(top: 0, left: 0, right: 0, child: header!),
+                    if (footer != null)
+                      Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: _GridTileFoot(child: footer!),
+                      ),
+                  ],
+                ),
               ),
             ),
-            if (header != null)
-              Positioned(top: 0, left: 0, right: 0, child: header!),
-            if (footer != null)
-              Positioned(bottom: 0, left: 0, right: 0, child: footer!),
+            IgnorePointer(
+              child: WiredCanvas(
+                painter: WiredRoundedRectangleBase(
+                  borderRadius: BorderRadius.circular(_radius),
+                  strokeWidth: theme.surfaceStrokeWidth,
+                  borderColor: theme.surfaceBorderColor(),
+                ),
+                fillerType: RoughFilter.noFiller,
+              ),
+            ),
           ],
         ),
       ),
     );
   }
+
+  static const double _radius = kSkribbleRadiusInput;
+}
+
+/// Tells a [WiredGridTileBar] that it stands at the foot of its tile, so its
+/// line goes along the top, against the picture.
+class _GridTileFoot extends InheritedWidget {
+  const _GridTileFoot({required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_GridTileFoot>() != null;
+
+  @override
+  bool updateShouldNotify(_GridTileFoot oldWidget) => false;
 }
 
 /// A bar for use as [WiredGridTile.header] or [WiredGridTile.footer].
 ///
 /// Mirrors Material's [GridTileBar]: a translucent horizontal strip
 /// containing a [leading] widget, the [title] (with optional [subtitle])
-/// and a [trailing] widget. The bar is closed off with a hand-drawn
-/// line so it stays consistent with the sketchy aesthetic.
+/// and a [trailing] widget. A hand-drawn line parts the bar from the picture:
+/// under a header, over a footer.
 class WiredGridTileBar extends HookWidget {
   /// Foreground color for text and icons.
   final Color? color;
@@ -127,6 +171,7 @@ class WiredGridTileBar extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final barColor = backgroundColor ?? theme.fillColor.withValues(alpha: 0.85);
+    final foot = _GridTileFoot.of(context);
 
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: height),
@@ -136,7 +181,8 @@ class WiredGridTileBar extends HookWidget {
           Positioned.fill(child: ColoredBox(color: barColor)),
           // Hand-drawn edge so the bar reads as sketched, not machine-cut.
           PositionedDirectional(
-            bottom: 0,
+            top: foot ? 0 : null,
+            bottom: foot ? null : 0,
             start: 0,
             end: 0,
             child: SizedBox(
@@ -145,9 +191,9 @@ class WiredGridTileBar extends HookWidget {
                 painter: WiredLineBase(
                   strokeWidth: theme.surfaceStrokeWidth,
                   x1: 0,
-                  y1: 1,
+                  y1: foot ? 1 : theme.inkExtent - 1,
                   x2: double.infinity,
-                  y2: 1,
+                  y2: foot ? 1 : theme.inkExtent - 1,
                   borderColor: theme.surfaceBorderColor(),
                 ),
                 fillerType: RoughFilter.noFiller,

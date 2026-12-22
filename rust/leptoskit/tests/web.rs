@@ -123,8 +123,8 @@ fn buttons_keep_primary_ink_and_use_softened_disabled_styling() {
 		"30% accent wash on paper: {disabled_primary}"
 	);
 	assert!(
-		has_tone(&disabled_primary, "#2a1a40bf", "#ffffffbf"),
-		"75% label: {disabled_primary}"
+		has_tone(&disabled_primary, "#2a1a40a8", "#ffffffa8"),
+		"66% label: {disabled_primary}"
 	);
 	assert!(
 		!disabled_primary.contains("opacity-50"),
@@ -409,7 +409,11 @@ fn a_ticked_checkbox_draws_the_active_fill_and_tick_as_ink() {
 			.on_toggle(|_: bool| {})
 			.build(),
 	);
-	assert_eq!(ink_svgs(&unticked).len(), 1);
+	assert_eq!(
+		ink_svgs(&unticked).len(),
+		2,
+		"paper and square outline: {unticked}"
+	);
 	let svgs = ink_svgs(&ticked);
 	assert_eq!(
 		svgs.len(),
@@ -441,7 +445,11 @@ fn a_selected_radio_fills_active_with_an_on_active_dot() {
 			.on_select(|| {})
 			.build(),
 	);
-	assert_eq!(ink_svgs(&unselected).len(), 1);
+	assert_eq!(
+		ink_svgs(&unselected).len(),
+		2,
+		"paper and ring outline: {unselected}"
+	);
 	let svgs = ink_svgs(&selected);
 	assert_eq!(
 		svgs.len(),

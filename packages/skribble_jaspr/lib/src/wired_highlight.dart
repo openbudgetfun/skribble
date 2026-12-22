@@ -135,16 +135,52 @@ class WiredHighlight extends StatelessComponent {
     );
   }
 
-  /// A solid swipe with no outline, like a highlighter's flat nib.
+  /// Two overlapping passes of a broad chisel marker, each a little tilted
+  /// and starting and stopping where it likes, as Flutter's `WiredHighlight`
+  /// draws it.
   RoughSvg _marker() {
-    final drawable = inkGenerator(
-      seed: seed,
-      fillStyle: RoughFillStyle.solid,
-    ).rectangle(2, 6, 96, 30);
-    final solid = drawable.sets.where((set) => set.type == OpSetType.fillPath);
+    final random = Randomizer(seed: seed);
+    double near(double at, double reach) =>
+        at + (random.next() * 2 - 1) * reach;
+
+    List<Op> pass(double top, double foot) {
+      final tilt = near(0, 1.6);
+      final (start, end) = (near(1.4, 1.2), near(98.6, 1.2));
+      final (left, right) = (top + tilt, top - tilt);
+      final tall = foot - top;
+      return [
+        Op.move(PointD(start + 6, left)),
+        Op.curveTo(
+          PointD(34, near(left, .8)),
+          PointD(66, near(right, .8)),
+          PointD(end - 6, right),
+        ),
+        Op.curveTo(
+          PointD(end + 1, right),
+          PointD(end + 1, right + tall),
+          PointD(end - 6, right + tall),
+        ),
+        Op.curveTo(
+          PointD(66, near(right + tall, .8)),
+          PointD(34, near(left + tall, .8)),
+          PointD(start + 6, left + tall),
+        ),
+        Op.curveTo(
+          PointD(start - 1, left + tall),
+          PointD(start - 1, left),
+          PointD(start + 6, left),
+        ),
+      ];
+    }
 
     return RoughSvg.fromDrawable(
-      Drawable(options: drawable.options, sets: solid.toList()),
+      Drawable(
+        options: DrawConfig.build(seed: seed),
+        sets: [
+          OpSet(type: OpSetType.fillPath, ops: pass(2, 26)),
+          OpSet(type: OpSetType.fillPath, ops: pass(14, 38)),
+        ],
+      ),
     );
   }
 }

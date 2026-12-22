@@ -105,8 +105,8 @@ void main() {
         await $('All components').tap();
         await $('Buttons').scrollTo();
         await $('Buttons').tap();
-        await $('Click Me').waitUntilVisible();
-        final buttonTheme = WiredTheme.of($.tester.element($('Click Me')));
+        await $('Press me').waitUntilVisible();
+        final buttonTheme = WiredTheme.of($.tester.element($('Press me')));
         if (buttonTheme.roughnessLevel != WiredRoughness.gentle) {
           throw StateError('The selected level did not follow navigation.');
         }

@@ -55,37 +55,37 @@ const List<_KnownDifference> _knownDifferences = [
   _KnownDifference(
     'sunny.dark',
     'tintAt[0]',
-    '#3a1256',
+    '#531961',
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[1]',
-    '#1f2163',
+    '#1f3478',
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[2]',
-    '#4f1d4c',
+    '#5046a7',
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[3]',
-    '#162c52',
+    '#01445a',
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[4]',
-    '#2e0a65',
+    '#3c0f7c',
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[5]',
-    '#541433',
+    '#7f2948',
     "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
   ),
 ];
@@ -506,7 +506,7 @@ void main() {
         );
         final button = single(body, '.skribble-button');
         expect(button.classes, contains('skribble-button--secondary'));
-        expect(button.querySelectorAll('.skribble-ink-solid'), isEmpty);
+        expect(button.querySelectorAll('.skribble-ink-solid'), isNotEmpty);
         checker.checkRecipe(
           'button_outlined',
           mode,
@@ -528,7 +528,14 @@ void main() {
               mode,
             ),
             fillStyle: _markupFillStyle(button),
-            fill: null,
+            fill: _resolve(
+              _declaration(
+                '.skribble-button--secondary > .skribble-ink > .skribble-ink-solid',
+                'fill',
+              ),
+              vars,
+              mode,
+            ),
             radius: WiredButton.buttonCanvas.radius,
             content: _resolve(
               _declaration('.skribble-button', 'color'),
@@ -773,7 +780,14 @@ void main() {
       );
       final button = single(body, '.skribble-button');
       expect(button.classes, contains('skribble-button--secondary'));
-      expect(body.querySelectorAll('.skribble-ink-solid'), isEmpty);
+      // The paper in the markup is not painted while the button is disabled.
+      expect(
+        _declaration(
+          '.skribble-button--secondary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+          'fill',
+        ),
+        'none',
+      );
       final light = _rootVariables('light');
       final dark = _rootVariables('dark');
       final outline = _declaration(
@@ -839,7 +853,7 @@ void main() {
           custom,
           'light',
         ),
-        '#112233bf',
+        '#112233a8',
       );
       expect(
         _resolve(

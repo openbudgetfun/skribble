@@ -1,7 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND.
 // ignore_for_file: lines_longer_than_80_chars
 //
-// Source: packages/skribble/tool/glyphs (51 glyphs).
+// Source: packages/skribble/tool/glyphs (60 glyphs).
 // Regenerate with: melos run glyphs
 
 import '../wired_svg_icon_data.dart';
@@ -12,6 +12,38 @@ import '../wired_svg_icon_data.dart';
 /// it and `weight` makes it thinner or bolder. Draw one with
 /// `SkribbleIcon(data: SkribbleGlyphs.home)` or `WiredSvgIcon`.
 abstract final class SkribbleGlyphs {
+  /// Lidded box with an arrow into it.
+  static const WiredSvgIconData archive = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M4.600 4.500C9.533 5.200 14.467 3.800 19.400 4.500C20.042 4.592 20.592 4.775 20.500 5.600C20.075 6.733 20.925 7.867 20.500 9.000C14.833 8.300 9.167 9.700 3.500 9.000C3.925 7.867 3.075 6.733 3.500 5.600C3.592 4.958 3.775 4.408 4.600 4.500Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M5.000 9.000C4.300 12.000 5.700 15.000 5.000 18.000C4.875 19.125 5.625 19.375 6.500 19.500C10.167 20.200 13.833 18.800 17.500 19.500C18.625 19.625 18.875 18.875 19.000 18.000C19.700 15.000 18.300 12.000 19.000 9.000',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M12.000 11.600C11.400 13.200 12.600 14.800 12.000 16.400',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M9.800 14.400C10.258 15.408 11.542 15.592 12.000 16.600C13.008 16.142 13.192 14.858 14.200 14.400',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
   /// Arrow pointing down.
   static const WiredSvgIconData arrowDown = WiredSvgIconData(
     width: 24,
@@ -280,6 +312,26 @@ abstract final class SkribbleGlyphs {
     ],
   );
 
+  /// Compass with its needle.
+  static const WiredSvgIconData compass = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M3.500 12.000C3.217 16.977 7.588 20.217 12.000 20.500C16.977 20.783 20.217 16.412 20.500 12.000C20.783 7.023 16.412 3.783 12.000 3.500C7.023 3.217 3.783 7.588 3.500 12.000C3.500 12.000 3.500 12.000 3.500 12.000Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M15.600 8.400C14.262 9.838 14.838 12.063 13.500 13.500C11.537 13.563 10.363 15.537 8.400 15.600C9.738 14.162 9.162 11.938 10.500 10.500C12.463 10.438 13.637 8.463 15.600 8.400Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
   /// Two overlapping cards.
   static const WiredSvgIconData copy = WiredSvgIconData(
     width: 24,
@@ -364,6 +416,26 @@ abstract final class SkribbleGlyphs {
     ],
   );
 
+  /// Open envelope.
+  static const WiredSvgIconData drafts = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M3.500 9.600C6.728 8.245 8.772 5.155 12.000 3.800C14.439 6.312 18.061 7.088 20.500 9.600C19.800 12.467 21.200 15.333 20.500 18.200C20.375 19.075 20.125 19.825 19.000 19.700C14.333 19.000 9.667 20.400 5.000 19.700C4.125 19.575 3.375 19.325 3.500 18.200C4.200 15.333 2.800 12.467 3.500 9.600Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M3.900 10.000C6.232 12.262 9.668 12.738 12.000 15.000C15.068 13.929 17.032 11.071 20.100 10.000',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
   /// Pencil.
   static const WiredSvgIconData edit = WiredSvgIconData(
     width: 24,
@@ -430,6 +502,32 @@ abstract final class SkribbleGlyphs {
     ],
   );
 
+  /// Sheet of paper with a plus.
+  static const WiredSvgIconData filePlus = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M7.200 3.500C9.400 4.200 11.600 2.800 13.800 3.500C14.872 5.562 17.428 6.138 18.500 8.200C17.800 11.867 19.200 15.533 18.500 19.200C18.392 19.958 18.175 20.608 17.200 20.500C13.867 19.800 10.533 21.200 7.200 20.500C6.442 20.392 5.792 20.175 5.900 19.200C6.600 14.400 5.200 9.600 5.900 4.800C6.008 4.042 6.225 3.392 7.200 3.500Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M12.200 10.600C11.500 12.600 12.900 14.600 12.200 16.600',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M9.200 13.600C11.200 14.300 13.200 12.900 15.200 13.600',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
   /// Funnel.
   static const WiredSvgIconData filter = WiredSvgIconData(
     width: 24,
@@ -457,6 +555,20 @@ abstract final class SkribbleGlyphs {
       ),
       WiredSvgPrimitive.path(
         'M5.000 4.500C8.000 3.400 10.500 5.600 13.500 4.500C15.500 3.900 17.500 3.400 19.500 4.500C18.800 7.500 20.200 10.500 19.500 13.500C17.500 12.400 15.500 12.900 13.500 13.500C10.500 14.600 8.000 12.400 5.000 13.500',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
+  /// Folder.
+  static const WiredSvgIconData folder = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M3.500 17.500C4.200 13.933 2.800 10.367 3.500 6.800C3.608 6.042 3.825 5.392 4.800 5.500C6.300 6.063 7.800 4.938 9.300 5.500C9.721 6.608 11.079 6.892 11.500 8.000C14.067 8.700 16.633 7.300 19.200 8.000C19.958 8.108 20.608 8.325 20.500 9.300C19.800 12.033 21.200 14.767 20.500 17.500C20.392 18.258 20.175 18.908 19.200 18.800C14.400 18.100 9.600 19.500 4.800 18.800C4.042 18.692 3.392 18.475 3.500 17.500Z',
         fillRule: WiredSvgFillRule.nonZero,
         strokeColor: 'currentColor',
         strokeWidth: 2,
@@ -549,6 +661,26 @@ abstract final class SkribbleGlyphs {
       ),
       WiredSvgPrimitive.path(
         'M14.400 8.800C14.267 9.817 15.250 10.267 16.000 10.400C17.017 10.533 17.467 9.550 17.600 8.800C17.733 7.783 16.750 7.333 16.000 7.200C14.983 7.067 14.533 8.050 14.400 8.800C14.400 8.800 14.400 8.800 14.400 8.800Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
+  /// Tray for incoming mail.
+  static const WiredSvgIconData inbox = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M6.000 4.500C10.000 5.200 14.000 3.800 18.000 4.500C18.875 4.625 19.625 4.875 19.500 6.000C18.800 10.000 20.200 14.000 19.500 18.000C19.375 18.875 19.125 19.625 18.000 19.500C14.000 18.800 10.000 20.200 6.000 19.500C5.125 19.375 4.375 19.125 4.500 18.000C5.200 14.000 3.800 10.000 4.500 6.000C4.625 5.125 4.875 4.375 6.000 4.500Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M4.500 13.500C5.767 13.975 7.033 13.025 8.300 13.500C8.710 15.873 10.457 16.293 12.000 16.600C14.057 16.907 14.776 15.260 15.700 13.500C16.967 13.975 18.233 13.025 19.500 13.500',
         fillRule: WiredSvgFillRule.nonZero,
         strokeColor: 'currentColor',
         strokeWidth: 2,
@@ -860,6 +992,32 @@ abstract final class SkribbleGlyphs {
     ],
   );
 
+  /// Floppy disk.
+  static const WiredSvgIconData save = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M5.300 4.000C8.800 4.700 12.300 3.300 15.800 4.000C16.705 5.895 19.095 6.305 20.000 8.200C19.300 11.700 20.700 15.200 20.000 18.700C19.892 19.458 19.675 20.108 18.700 20.000C14.233 19.300 9.767 20.700 5.300 20.000C4.542 19.892 3.892 19.675 4.000 18.700C4.700 14.233 3.300 9.767 4.000 5.300C4.108 4.542 4.325 3.892 5.300 4.000Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M8.000 4.000C7.450 5.467 8.550 6.933 8.000 8.400C10.200 9.100 12.400 7.700 14.600 8.400C15.150 6.933 14.050 5.467 14.600 4.000',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M7.600 20.000C8.300 17.867 6.900 15.733 7.600 13.600C10.533 14.300 13.467 12.900 16.400 13.600C15.700 15.733 17.100 17.867 16.400 20.000',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
   /// Magnifying glass with a glint.
   static const WiredSvgIconData search = WiredSvgIconData(
     width: 24,
@@ -1066,6 +1224,52 @@ abstract final class SkribbleGlyphs {
     ],
   );
 
+  /// Fir tree.
+  static const WiredSvgIconData tree = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M12.000 3.500C13.112 6.093 15.888 7.407 17.000 10.000C16.267 9.725 15.533 10.275 14.800 10.000C15.627 12.401 18.173 13.599 19.000 16.000C14.333 15.300 9.667 16.700 5.000 16.000C6.973 14.401 7.227 11.599 9.200 10.000C8.467 9.725 7.733 10.275 7.000 10.000C9.222 8.260 9.778 5.240 12.000 3.500Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M12.000 16.000C11.438 17.500 12.563 19.000 12.000 20.500',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
+  /// Open umbrella.
+  static const WiredSvgIconData umbrella = WiredSvgIconData(
+    width: 24,
+    height: 24,
+    primitives: <WiredSvgPrimitive>[
+      WiredSvgPrimitive.path(
+        'M3.500 12.400C4.500 7.632 6.800 4.502 12.000 4.800C16.667 5.098 20.033 7.035 20.500 12.400C14.833 11.700 9.167 13.100 3.500 12.400Z',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M12.000 3.000C11.775 3.600 12.225 4.200 12.000 4.800',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+      WiredSvgPrimitive.path(
+        'M12.000 12.400C11.300 14.267 12.700 16.133 12.000 18.000C11.817 19.633 12.850 20.033 14.000 20.200C15.350 20.350 15.650 19.450 15.800 18.400',
+        fillRule: WiredSvgFillRule.nonZero,
+        strokeColor: 'currentColor',
+        strokeWidth: 2,
+      ),
+    ],
+  );
+
   /// Open padlock.
   static const WiredSvgIconData unlock = WiredSvgIconData(
     width: 24,
@@ -1166,6 +1370,7 @@ abstract final class SkribbleGlyphs {
 
   /// Every glyph by its identifier, such as `'arrow_left'`.
   static const Map<String, WiredSvgIconData> all = {
+    'archive': archive,
     'arrow_down': arrowDown,
     'arrow_left': arrowLeft,
     'arrow_right': arrowRight,
@@ -1180,18 +1385,23 @@ abstract final class SkribbleGlyphs {
     'chevron_up': chevronUp,
     'clock': clock,
     'close': close,
+    'compass': compass,
     'copy': copy,
     'delete': delete,
     'download': download,
+    'drafts': drafts,
     'edit': edit,
     'eye': eye,
     'eye_off': eyeOff,
+    'file_plus': filePlus,
     'filter': filter,
     'flag': flag,
+    'folder': folder,
     'grip': grip,
     'heart': heart,
     'home': home,
     'image': image,
+    'inbox': inbox,
     'info': info,
     'link': link,
     'lock': lock,
@@ -1206,6 +1416,7 @@ abstract final class SkribbleGlyphs {
     'pin': pin,
     'plus': plus,
     'refresh': refresh,
+    'save': save,
     'search': search,
     'send': send,
     'settings': settings,
@@ -1213,6 +1424,8 @@ abstract final class SkribbleGlyphs {
     'sparkle': sparkle,
     'star': star,
     'sun': sun,
+    'tree': tree,
+    'umbrella': umbrella,
     'unlock': unlock,
     'upload': upload,
     'user': user,
@@ -1223,65 +1436,138 @@ abstract final class SkribbleGlyphs {
 /// Glyphs that stand in for common Material icons, keyed by the
 /// `MaterialIcons` codepoint, when no icon catalog is registered.
 const Map<int, WiredSvgIconData> kSkribbleGlyphMaterialFallbacks = {
-  0xe097: SkribbleGlyphs.arrowDown,
-  0xe092: SkribbleGlyphs.arrowLeft,
-  0xe09b: SkribbleGlyphs.arrowRight,
-  0xe0a0: SkribbleGlyphs.arrowUp,
-  0xe0f4: SkribbleGlyphs.bookmark,
+  0xe091: SkribbleGlyphs.archive,
   0xe122: SkribbleGlyphs.calendar,
   0xe130: SkribbleGlyphs.camera,
-  0xe156: SkribbleGlyphs.check,
-  0xe246: SkribbleGlyphs.chevronDown,
-  0xe353: SkribbleGlyphs.chevronDown,
-  0xe15e: SkribbleGlyphs.chevronLeft,
-  0xe354: SkribbleGlyphs.chevronLeft,
-  0xe15f: SkribbleGlyphs.chevronRight,
-  0xe355: SkribbleGlyphs.chevronRight,
-  0xe245: SkribbleGlyphs.chevronUp,
-  0xe356: SkribbleGlyphs.chevronUp,
-  0xe03a: SkribbleGlyphs.clock,
-  0xe16a: SkribbleGlyphs.close,
+  0xe248: SkribbleGlyphs.compass,
   0xe190: SkribbleGlyphs.copy,
   0xe1b9: SkribbleGlyphs.delete,
-  0xe1bb: SkribbleGlyphs.delete,
   0xe201: SkribbleGlyphs.download,
+  0xe205: SkribbleGlyphs.drafts,
   0xe21a: SkribbleGlyphs.edit,
   0xe6bd: SkribbleGlyphs.eye,
   0xe6be: SkribbleGlyphs.eyeOff,
-  0xe280: SkribbleGlyphs.filter,
   0xe28e: SkribbleGlyphs.flag,
-  0xe206: SkribbleGlyphs.grip,
+  0xe2a3: SkribbleGlyphs.folder,
   0xe25b: SkribbleGlyphs.heart,
-  0xe25c: SkribbleGlyphs.heart,
   0xe318: SkribbleGlyphs.home,
   0xe332: SkribbleGlyphs.image,
+  0xe33a: SkribbleGlyphs.inbox,
   0xe33c: SkribbleGlyphs.info,
-  0xe33d: SkribbleGlyphs.info,
-  0xe380: SkribbleGlyphs.link,
   0xe3ae: SkribbleGlyphs.lock,
   0xe3c3: SkribbleGlyphs.mail,
-  0xe3c4: SkribbleGlyphs.mail,
-  0xe3dc: SkribbleGlyphs.menu,
-  0xe516: SkribbleGlyphs.minus,
   0xe1b0: SkribbleGlyphs.moon,
-  0xe402: SkribbleGlyphs.moreHorizontal,
-  0xe404: SkribbleGlyphs.moreVertical,
   0xe44f: SkribbleGlyphs.notification,
-  0xe451: SkribbleGlyphs.notification,
   0xe4a2: SkribbleGlyphs.phone,
   0xe4c9: SkribbleGlyphs.pin,
-  0xe047: SkribbleGlyphs.plus,
-  0xe514: SkribbleGlyphs.refresh,
-  0xe567: SkribbleGlyphs.search,
+  0xe550: SkribbleGlyphs.save,
   0xe571: SkribbleGlyphs.send,
   0xe57f: SkribbleGlyphs.settings,
   0xe593: SkribbleGlyphs.share,
   0xe0b7: SkribbleGlyphs.sparkle,
   0xe5f9: SkribbleGlyphs.star,
-  0xe5fa: SkribbleGlyphs.star,
   0xe6d9: SkribbleGlyphs.sun,
+  0xe478: SkribbleGlyphs.tree,
+  0xe68a: SkribbleGlyphs.umbrella,
   0xe3b0: SkribbleGlyphs.unlock,
   0xe695: SkribbleGlyphs.upload,
   0xe491: SkribbleGlyphs.user,
+};
+
+/// Glyphs for Material icons that are line drawings already, such as
+/// arrows and the outlined icons, keyed by the `MaterialIcons`
+/// codepoint. One pen stroke draws each line, whatever is registered.
+const Map<int, WiredSvgIconData> kSkribbleGlyphLines = {
+  0xee82: SkribbleGlyphs.archive,
+  0xe097: SkribbleGlyphs.arrowDown,
+  0xe092: SkribbleGlyphs.arrowLeft,
+  0xe09b: SkribbleGlyphs.arrowRight,
+  0xe0a0: SkribbleGlyphs.arrowUp,
+  0xe0f4: SkribbleGlyphs.bookmark,
+  0xef11: SkribbleGlyphs.calendar,
+  0xef1e: SkribbleGlyphs.camera,
+  0xf29b: SkribbleGlyphs.camera,
+  0xe156: SkribbleGlyphs.check,
+  0xef49: SkribbleGlyphs.check,
+  0xe246: SkribbleGlyphs.chevronDown,
+  0xe353: SkribbleGlyphs.chevronDown,
+  0xe15e: SkribbleGlyphs.chevronLeft,
+  0xe354: SkribbleGlyphs.chevronLeft,
+  0xe093: SkribbleGlyphs.chevronLeft,
+  0xe15f: SkribbleGlyphs.chevronRight,
+  0xe355: SkribbleGlyphs.chevronRight,
+  0xe245: SkribbleGlyphs.chevronUp,
+  0xe356: SkribbleGlyphs.chevronUp,
+  0xe03a: SkribbleGlyphs.clock,
+  0xee2d: SkribbleGlyphs.clock,
+  0xf339: SkribbleGlyphs.clock,
+  0xe16a: SkribbleGlyphs.close,
+  0xef5a: SkribbleGlyphs.close,
+  0xf037: SkribbleGlyphs.compass,
+  0xef7f: SkribbleGlyphs.copy,
+  0xe1bb: SkribbleGlyphs.delete,
+  0xefaa: SkribbleGlyphs.delete,
+  0xeff2: SkribbleGlyphs.download,
+  0xeff4: SkribbleGlyphs.drafts,
+  0xf00d: SkribbleGlyphs.edit,
+  0xf4a1: SkribbleGlyphs.eye,
+  0xf4a0: SkribbleGlyphs.eyeOff,
+  0xf22e: SkribbleGlyphs.filePlus,
+  0xe280: SkribbleGlyphs.filter,
+  0xf06e: SkribbleGlyphs.filter,
+  0xf07b: SkribbleGlyphs.flag,
+  0xe2a4: SkribbleGlyphs.folder,
+  0xf091: SkribbleGlyphs.folder,
+  0xe206: SkribbleGlyphs.grip,
+  0xe25c: SkribbleGlyphs.heart,
+  0xf04a: SkribbleGlyphs.heart,
+  0xf107: SkribbleGlyphs.home,
+  0xf120: SkribbleGlyphs.image,
+  0xf126: SkribbleGlyphs.inbox,
+  0xe33d: SkribbleGlyphs.info,
+  0xf128: SkribbleGlyphs.info,
+  0xe380: SkribbleGlyphs.link,
+  0xf169: SkribbleGlyphs.link,
+  0xe3b1: SkribbleGlyphs.lock,
+  0xf197: SkribbleGlyphs.lock,
+  0xe3c4: SkribbleGlyphs.mail,
+  0xf1aa: SkribbleGlyphs.mail,
+  0xf018: SkribbleGlyphs.mail,
+  0xe3dc: SkribbleGlyphs.menu,
+  0xf1c4: SkribbleGlyphs.menu,
+  0xe516: SkribbleGlyphs.minus,
+  0xf2fe: SkribbleGlyphs.minus,
+  0xef9f: SkribbleGlyphs.moon,
+  0xe402: SkribbleGlyphs.moreHorizontal,
+  0xe404: SkribbleGlyphs.moreVertical,
+  0xe451: SkribbleGlyphs.notification,
+  0xf237: SkribbleGlyphs.notification,
+  0xf235: SkribbleGlyphs.notification,
+  0xf290: SkribbleGlyphs.phone,
+  0xf2ac: SkribbleGlyphs.pin,
+  0xf193: SkribbleGlyphs.pin,
+  0xe047: SkribbleGlyphs.plus,
+  0xee47: SkribbleGlyphs.plus,
+  0xe514: SkribbleGlyphs.refresh,
+  0xf2f7: SkribbleGlyphs.refresh,
+  0xf334: SkribbleGlyphs.save,
+  0xe567: SkribbleGlyphs.search,
+  0xf34b: SkribbleGlyphs.search,
+  0xf355: SkribbleGlyphs.send,
+  0xf36e: SkribbleGlyphs.settings,
+  0xf378: SkribbleGlyphs.share,
+  0xeea9: SkribbleGlyphs.sparkle,
+  0xe5fa: SkribbleGlyphs.star,
+  0xe5fd: SkribbleGlyphs.star,
+  0xf3dc: SkribbleGlyphs.star,
+  0xf4bc: SkribbleGlyphs.sun,
+  0xf25c: SkribbleGlyphs.tree,
+  0xf46d: SkribbleGlyphs.umbrella,
+  0xf196: SkribbleGlyphs.unlock,
+  0xf479: SkribbleGlyphs.upload,
+  0xe497: SkribbleGlyphs.user,
+  0xf27a: SkribbleGlyphs.user,
+  0xf27b: SkribbleGlyphs.user,
+  0xf4ae: SkribbleGlyphs.warning,
   0xe6cc: SkribbleGlyphs.warning,
 };

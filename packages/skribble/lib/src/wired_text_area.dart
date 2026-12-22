@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
 import 'wired_base.dart';
+import 'wired_ink_seed.dart';
+import 'wired_input.dart';
 import 'wired_theme.dart';
 
 /// A multi-line text input with a hand-drawn border.
@@ -17,6 +19,13 @@ class WiredTextArea extends HookWidget {
 
   /// Text style for the value, merged over the theme's text colour.
   final TextStyle? style;
+
+  /// A label written above the area. It stays in place while the user types,
+  /// and names the field for screen readers unless [semanticLabel] does.
+  final String? labelText;
+
+  /// Style for the label.
+  final TextStyle? labelStyle;
 
   /// Hint displayed while the area is empty.
   final String? hintText;
@@ -43,6 +52,8 @@ class WiredTextArea extends HookWidget {
     super.key,
     this.controller,
     this.style,
+    this.labelText,
+    this.labelStyle,
     this.hintText,
     this.hintStyle,
     this.onChanged,
@@ -56,8 +67,8 @@ class WiredTextArea extends HookWidget {
     final theme = WiredTheme.of(context);
     final focus = useFocusNode();
     useListenable(focus);
-    return Semantics(
-      label: semanticLabel,
+    final area = Semantics(
+      label: semanticLabel ?? labelText,
       textField: true,
       child: Stack(
         children: [
@@ -76,7 +87,8 @@ class WiredTextArea extends HookWidget {
                     ? theme.borderColor
                     : theme.controlBorderColor,
               ),
-              fillerType: RoughFilter.noFiller,
+              seed: wiredTextSeed(labelText ?? hintText),
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           TextField(
@@ -101,7 +113,7 @@ class WiredTextArea extends HookWidget {
                 color: theme.disabledTextColor,
               ).merge(hintStyle),
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
+                horizontal: 16,
                 vertical: 10,
               ),
             ),
@@ -109,6 +121,27 @@ class WiredTextArea extends HookWidget {
           ),
         ],
       ),
+    );
+    if (labelText == null) return area;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ExcludeSemantics(
+          // The field's ink is drawn a little inside its box; the label
+          // starts where the line does.
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(start: theme.inkExtent / 2),
+            child: Text(
+              labelText!,
+              style: kWiredFieldLabelStyle.merge(labelStyle),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        area,
+      ],
     );
   }
 }

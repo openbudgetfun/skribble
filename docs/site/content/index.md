@@ -74,7 +74,7 @@ Use `WiredPainterBase` for the rough shape, `WiredCanvas` to compose painters wi
 
 ### Use hand-drawn icons
 
-`WiredIcon` draws a Flutter `IconData` by hand, and the core package ships 51 of its own glyphs (`SkribbleGlyphs`). Add `skribble_icons` for the full Material, Lucide, Boxicons, and brand catalogs. See [Icons](/widgets/icons) for details.
+`WiredIcon` draws a Flutter `IconData` by hand, and the core package ships 60 of its own glyphs (`SkribbleGlyphs`). Add `skribble_icons` for the full Material, Lucide, Boxicons, and brand catalogs. See [Icons](/widgets/icons) for details.
 
 ## Widget catalog
 

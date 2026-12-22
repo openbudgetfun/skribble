@@ -144,6 +144,29 @@ void main() {
       expect(findWiredCanvas, findsWidgets);
     });
   });
+
+  group('WiredAutocomplete label', () {
+    testWidgets('sits above the field and names it once', (tester) async {
+      await pumpApp(
+        tester,
+        SizedBox(
+          width: 320,
+          child: WiredAutocomplete<String>(
+            labelText: 'Fruit',
+            options: const ['Apple', 'Banana'],
+            displayStringForOption: _display,
+          ),
+        ),
+      );
+      final label = find.text('Fruit');
+      expect(
+        tester.getBottomLeft(label).dy,
+        lessThan(tester.getTopLeft(find.byType(EditableText)).dy),
+      );
+      expect(tester.widget<Text>(label).style?.fontWeight, FontWeight.bold);
+      expect(find.bySemanticsLabel(RegExp('Fruit')), findsOneWidget);
+    });
+  });
 }
 
 String _display(String option) => option;

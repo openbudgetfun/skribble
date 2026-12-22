@@ -54,7 +54,7 @@ class WiredDatePicker extends HookWidget {
                     fillColor: theme.fillColor,
                     borderColor: theme.surfaceBorderColor(),
                   ),
-                  fillerType: RoughFilter.noFiller,
+                  fillerType: RoughFilter.solidFiller,
                 ),
               ),
               WiredCalendar(

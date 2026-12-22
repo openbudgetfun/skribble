@@ -2,32 +2,84 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
-  testWidgets(
-    'menuClose forwards progress, direction, colour, size, and semantics',
-    (tester) async {
-      const progress = AlwaysStoppedAnimation<double>(.5);
-      await pumpApp(
+  testWidgets('menuClose draws its strokes at the size, colour, and label '
+      'given', (tester) async {
+    const purple = Color(0xff663399);
+    final semantics = tester.ensureSemantics();
+    final pixels = await paintWired(
+      tester,
+      const WiredAnimatedIcon.menuClose(
+        progress: AlwaysStoppedAnimation<double>(0),
+        color: purple,
+        size: 36,
+        semanticLabel: 'Close menu',
+      ),
+    );
+    final box = tester.getRect(findWired<WiredAnimatedIcon>());
+    expect(box.size, const Size.square(36));
+    expect(pixels.count(purple, within: box), greaterThan(30));
+    expect(find.bySemanticsLabel('Close menu'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('a menu crosses into a close mark', (tester) async {
+    Future<int> middle(double progress) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
         tester,
-        const WiredAnimatedIcon.menuClose(
-          progress: progress,
-          textDirection: TextDirection.rtl,
-          color: Color(0xff663399),
-          size: 36,
-          semanticLabel: 'Close menu',
+        WiredAnimatedIcon.menuClose(
+          progress: AlwaysStoppedAnimation(progress),
+          size: 96,
+        ),
+        theme: theme,
+      );
+      final box = tester.getRect(findWired<WiredAnimatedIcon>());
+      // The start of the middle stroke, which a cross does without.
+      return pixels.count(
+        theme.textColor,
+        within: Rect.fromLTRB(
+          box.left + 14,
+          box.center.dy - 8,
+          box.left + 26,
+          box.center.dy + 8,
         ),
       );
-      final icon = tester.widget<AnimatedIcon>(find.byType(AnimatedIcon));
-      expect(icon.icon, AnimatedIcons.menu_close);
-      expect(icon.progress, same(progress));
-      expect(icon.color, const Color(0xff663399));
-      expect(icon.size, 36);
-      expect(icon.textDirection, TextDirection.rtl);
-      expect(icon.semanticLabel, 'Close menu');
-    },
-  );
+    }
+
+    expect(await middle(0), greaterThan(0));
+    expect(await middle(1), 0);
+  });
+
+  testWidgets('an arrow points the way the text runs from', (tester) async {
+    Future<(double, double)> weight(TextDirection direction) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        WiredAnimatedIcon(
+          icon: AnimatedIcons.menu_arrow,
+          progress: const AlwaysStoppedAnimation(1),
+          size: 96,
+          textDirection: direction,
+        ),
+        theme: theme,
+      );
+      final box = tester.getRect(findWired<WiredAnimatedIcon>());
+      final half = Size(box.width / 2, box.height);
+      return (
+        pixels.count(theme.textColor, within: box.topLeft & half) / 1,
+        pixels.count(theme.textColor, within: box.topCenter & half) / 1,
+      );
+    }
+
+    // The head has two more strokes than the tail.
+    final (left, right) = await weight(TextDirection.ltr);
+    expect(left, greaterThan(right));
+    final (leftRtl, rightRtl) = await weight(TextDirection.rtl);
+    expect(rightRtl, greaterThan(leftRtl));
+  });
 
   group('WiredAnimatedIcon', () {
     testWidgets('renders without error', (tester) async {
@@ -64,16 +116,16 @@ void main() {
     });
 
     testWidgets('respects custom color', (tester) async {
-      await pumpApp(
+      final pixels = await paintWired(
         tester,
         WiredAnimatedIcon(
           icon: AnimatedIcons.menu_close,
           progress: const AlwaysStoppedAnimation(0.0),
-          color: Colors.red,
+          color: const Color(0xffff0000),
+          size: 48,
         ),
       );
-      final animIcon = tester.widget<AnimatedIcon>(find.byType(AnimatedIcon));
-      expect(animIcon.color, Colors.red);
+      expect(pixels.count(const Color(0xffff0000)), greaterThan(30));
     });
 
     testWidgets('respects custom size', (tester) async {
@@ -85,8 +137,10 @@ void main() {
           size: 48,
         ),
       );
-      final animIcon = tester.widget<AnimatedIcon>(find.byType(AnimatedIcon));
-      expect(animIcon.size, 48);
+      expect(
+        tester.getSize(findWired<WiredAnimatedIcon>()),
+        const Size.square(48),
+      );
     });
 
     testWidgets('animates with controller', (tester) async {
@@ -112,8 +166,7 @@ void main() {
           semanticLabel: 'Menu icon',
         ),
       );
-      final animIcon = tester.widget<AnimatedIcon>(find.byType(AnimatedIcon));
-      expect(animIcon.semanticLabel, 'Menu icon');
+      expect(find.bySemanticsLabel('Menu icon'), findsOneWidget);
     });
   });
 }

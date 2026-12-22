@@ -105,7 +105,7 @@ final night = WiredThemeData.colorway(
 );
 ```
 
-Every vivid wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you.
+Every vivid wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you. It darkens the quieter inks too, so a caption keeps 5:1 on a deep wash wherever the ink itself can, and it keeps `errorColor` red while making it dark or bright enough to read.
 
 `WiredThemeData.cuddly(brightness: ...)` is the sunny colourway at either brightness. `WiredPalette` exposes every colour by name: the paper, night, ink, and muted inks, the vivid sunshine, tomato, tangerine, sky, aqua, mint, lime, bubblegum, magenta, grape, cobalt, and cherry, and the quiet lilac, peach, sage, butter, and dusk washes from the Figma kit. See [Vivid and alive](/guides/vivid-design) for how to use them.
 
@@ -128,7 +128,7 @@ final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
 
 `WiredPalette.mix` blends in the OKLab colour space, the same as CSS `color-mix(in oklab, grape 15%, paper)`, so a tint keeps its hue instead of greying out the way an sRGB blend does. Indigo ink reads on every tint in light and dark themes.
 
-On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 14% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a deep berry instead: sunshine a raspberry plum and tangerine a wine.
+On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a dusky indigo and tangerine a coral plum. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one.
 
 ```dart
 // Static example: configuration
@@ -140,6 +140,19 @@ final panel = night
 ```
 
 `paperBackgroundColor` lifts light paper softly toward white and leaves dark paper as it is: mixing white into the night would grey it out.
+
+### Quieter inks
+
+These inks write everything on the page:
+
+| Ink                  | Use it for                                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `textColor`          | Titles, running text, labels, and icons.                                                                                         |
+| `secondaryTextColor` | Captions, subtitles, and the label of a tab that is not selected. It sits halfway between the other two.                         |
+| `disabledTextColor`  | Placeholders and controls that are switched off. Don't use it for text people need to read.                                      |
+| `idleLabelColor`     | The label of a chip or segment that is not picked: `textColor` by day, and `secondaryTextColor` at night, where white ink glows. |
+
+`secondaryTextColor` and `idleLabelColor` are worked out from the other two, so they follow `copyWith` and `inkOn`.
 
 ### copyWith
 

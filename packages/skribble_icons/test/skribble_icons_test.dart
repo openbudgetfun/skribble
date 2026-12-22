@@ -39,7 +39,7 @@ void main() {
 
   group('aggregate counts', () {
     test('reports every bundled set', () {
-      expect(SkribbleGlyphs.all, hasLength(51));
+      expect(SkribbleGlyphs.all, hasLength(60));
       expect(simpleIconCount, greaterThan(3400));
       expect(lucideIconCount, greaterThan(2000));
       expect(bxsIconCount, greaterThan(600));

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/semantics.dart';
 
@@ -541,6 +542,36 @@ void main() {
 
       await pumpApp(tester, build(2, motion: false));
       expect(tester.hasRunningAnimations, isFalse);
+    });
+  });
+
+  group('WiredNavigationBar marks', () {
+    testWidgets('a primary action stands on a disc proud of the bar', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        WiredNavigationBar(
+          destinations: const [
+            WiredNavigationDestination(icon: Icons.home, label: 'Home'),
+            WiredNavigationDestination(
+              icon: Icons.add,
+              label: 'New',
+              isPrimaryAction: true,
+            ),
+          ],
+          onDestinationSelected: (_) {},
+        ),
+        theme: theme,
+      );
+      final bar = tester.getRect(find.byType(WiredNavigationBar));
+      final chosen = pixels.boundsOf(theme.markerColor, within: bar)!;
+      final action = pixels.boundsOf(theme.accentColor, within: bar)!;
+      expect(chosen.width, greaterThan(chosen.height * 1.3));
+      expect(action.width, closeTo(action.height, 4));
+      expect(action.height, greaterThan(chosen.height));
+      expect(action.top, lessThan(chosen.top));
     });
   });
 }

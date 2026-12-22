@@ -184,6 +184,7 @@ class WiredIconButton extends HookWidget {
       _Variant.filled || _Variant.filledTonal => isSelected ?? true,
       _Variant.standard || _Variant.outlined => selected,
     };
+    final loud = enabled && washed && _variant == _Variant.filled;
     final Color? wash = washed
         ? fillColor ??
               (_variant == _Variant.filled
@@ -191,9 +192,10 @@ class WiredIconButton extends HookWidget {
                   : theme.markerColor)
         : null;
     // A disabled wash fades, so the button still reads as its variant.
-    final paintedWash = wash == null || enabled
-        ? wash
-        : wash.withValues(alpha: 0.35);
+    // Without a wash, bare paper lifts it off a coloured card.
+    final paintedWash = enabled
+        ? wash ?? theme.fillColor
+        : wash?.withValues(alpha: 0.35);
 
     final effectiveIconColor =
         color ??
@@ -231,12 +233,14 @@ class WiredIconButton extends HookWidget {
                         Positioned.fill(
                           child: WiredCanvas(
                             painter: WiredCircleBase(
-                              strokeWidth: selected
+                              // The loud button and a toggled one take the
+                              // full pen, as a filled button does.
+                              strokeWidth: selected || loud
                                   ? theme.strokeWidth
                                   : theme.controlStrokeWidth,
                               diameterRatio: 0.85,
                               fillColor: paintedWash ?? const Color(0x00000000),
-                              borderColor: selected
+                              borderColor: selected || loud
                                   ? theme.borderColor
                                   : enabled
                                   ? theme.controlBorderColor

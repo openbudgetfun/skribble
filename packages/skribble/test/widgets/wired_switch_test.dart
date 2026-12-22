@@ -333,11 +333,13 @@ void main() {
               track.borderColor,
               on ? theme.borderColor : theme.controlBorderColor,
             );
+            // Off, the track is filled with paper, so it stands out on a
+            // tinted card.
+            expect(trackCanvas.fillerType, RoughFilter.solidFiller);
             expect(
-              trackCanvas.fillerType,
-              on ? RoughFilter.solidFiller : RoughFilter.noFiller,
+              track.fillColor,
+              on ? theme.activeColor : theme.fillColor,
             );
-            if (on) expect(track.fillColor, theme.activeColor);
 
             final knobCanvas = canvases.firstWhere(
               (canvas) => canvas.painter is WiredCircleBase,

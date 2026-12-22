@@ -17,37 +17,17 @@ class GlassPage extends HookWidget {
     final frosted = useState(false);
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const Text('Glass'),
       ),
       body: WiredGlassTheme(
         data: WiredGlassStyle(reduceTransparency: frosted.value),
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            const Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: 'Glass floats '),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    // The marker bleeds past the word, so it keeps a little
-                    // room from its neighbours.
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4),
-                      child: WiredHighlight(child: Text('over')),
-                    ),
-                  ),
-                  TextSpan(
-                    text:
-                        ' the page: bars, sidebars, and floating controls. '
-                        'Content stays colourful stickers underneath.',
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = constraints.maxWidth >= 768;
+            final toggle = Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 WiredSwitch(
                   value: frosted.value,
@@ -55,26 +35,168 @@ class GlassPage extends HookWidget {
                   onChanged: (value) => frosted.value = value,
                 ),
                 const SizedBox(width: 12),
-                const Flexible(child: Text('Reduce transparency')),
+                const Flexible(
+                  child: Text(
+                    'Reduce transparency',
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ),
+                // Ends over the window's own edge.
+                if (wide) const SizedBox(width: 5),
               ],
-            ),
-            const SizedBox(height: 16),
-            const _GlassWindow(),
-            const SizedBox(height: 32),
-            const Text('Variants', style: TextStyle(fontSize: 20)),
-            const SizedBox(height: 12),
-            const _Variants(),
-          ],
+            );
+            return ShowcasePage(
+              seed: 12,
+              padding: EdgeInsets.all(wide ? 24 : 16),
+              children: [
+                const ShowcaseMeadow(
+                  tagline: 'Glass for the brightest days.',
+                  seed: 11,
+                  guest: '🫧',
+                ),
+                SizedBox(height: wide ? 24 : 20),
+                _GlassPanel(
+                  title: 'WiredGlass',
+                  lead: true,
+                  wash: 0,
+                  trailing: wide ? toggle : null,
+                  words: const Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: 'Glass floats '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          // The marker bleeds past the word, so it keeps a
+                          // little room from its neighbours.
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 4),
+                            child: WiredHighlight(
+                              child: Text(
+                                'over',
+                                style: TextStyle(fontSize: 16),
+                              ),
+                            ),
+                          ),
+                        ),
+                        TextSpan(
+                          text:
+                              ' the page: bars, sidebars, and floating '
+                              'controls. The page stays bright underneath.',
+                        ),
+                      ],
+                    ),
+                    style: TextStyle(fontSize: 16),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!wide) ...[toggle, const SizedBox(height: 16)],
+                      DefaultTextStyle.merge(
+                        style: _label,
+                        child: const _GlassWindow(),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const _GlassPanel(
+                  title: 'Variants',
+                  wash: 4,
+                  words: Text(
+                    'Four ways to let the sun through.',
+                    style: TextStyle(fontSize: 16),
+                  ),
+                  child: _Variants(),
+                ),
+                const SizedBox(height: 24),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 }
 
+/// A panel headed and inset as every other page's sections are.
+class _GlassPanel extends HookWidget {
+  const _GlassPanel({
+    required this.title,
+    required this.wash,
+    required this.words,
+    required this.child,
+    this.trailing,
+    this.lead = false,
+  });
+
+  final String title;
+
+  /// Whether it is the page's feature, under a band of its full wash.
+  final bool lead;
+
+  /// Which of the theme's washes colours it.
+  final int wash;
+
+  /// A line or two under the title.
+  final Widget words;
+
+  /// A control at the far end of the [words].
+  final Widget? trailing;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final mark = WiredTheme.of(context).accentAt(wash);
+    return ShowcasePanel(
+      index: wash,
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (lead)
+            ShowcaseBand(title: title, index: wash)
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(19, 16, 19, 0),
+              child: ShowcaseTitle(
+                title,
+                mark: mark,
+                doodle: WiredDoodleKind.butterfly,
+                seed: wash,
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(23, 12, 19, 16),
+            child: Row(
+              children: [
+                Expanded(child: words),
+                ?trailing,
+              ],
+            ),
+          ),
+          // The scenes' frames start where the words over them do.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
+            child: child,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Words on glass are a touch heavier than words on paper, so they hold
+/// their own against the scene behind.
+const _label = TextStyle(fontSize: 15, fontWeight: FontWeight.w500);
+
 /// A desktop-style window: a sketched hero and colour-coded cards, with
 /// glass floating above them.
 class _GlassWindow extends HookWidget {
   const _GlassWindow();
+
+  /// How far the hills reach up the window.
+  static const double _ground = 148;
 
   static const _plans = [
     ('Farmers market', 'Sat 9:00'),
@@ -82,7 +204,7 @@ class _GlassWindow extends HookWidget {
     ('Pottery class', 'Sat 4:00'),
     ('Picnic in the park', 'Sat 1:00'),
     ('Gig at the Roundhouse', 'Sun 8:00'),
-    ("Brunch at Lina's", 'Sun 11:00'),
+    ('Brunch at Lina’s', 'Sun 11:00'),
   ];
 
   @override
@@ -96,134 +218,97 @@ class _GlassWindow extends HookWidget {
         final cardWidth =
             (constraints.maxWidth - left - 12 - (columns - 1) * 12) / columns;
         // A phone shows fewer plans. The window is tall enough that the
-        // plans end above the floating action bar, even with larger text.
+        // plans hang in the sky, above the hills and the action bar, with
+        // the moon between them.
         final plans = wide ? _plans : _plans.take(4).toList();
         final rows = (plans.length / columns).ceil();
-        final height = max(600, 240 + rows * 120 + 96).toDouble();
-        return ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(24)),
-          child: SizedBox(
-            height: height,
-            child: Stack(
-              children: [
-                // A meadow tint below the hero, so the sidebar's glass has
-                // colour behind it all the way down, not bare paper.
-                Positioned.fill(
-                  child: ColoredBox(color: showcaseTint(theme, 3)),
+        final height = max(
+          560,
+          84 + rows * 112 + _ground * (wide ? 1.05 : 1.7),
+        ).toDouble();
+        return SizedBox(
+          height: height,
+          child: Stack(
+            children: [
+              // One spring morning: the sky holds the plans, and the
+              // hills roll along the foot of the window.
+              Positioned.fill(
+                child: WiredMeadow(
+                  height: height,
+                  groundHeight: _ground,
+                  seed: 12,
+                  sunPosition: .86,
+                  clouds: false,
+                  trees: wide ? 2 : 1,
+                  borderRadius: const BorderRadius.all(Radius.circular(24)),
                 ),
-                // The hero runs under the sidebar and the toolbar, so the
-                // glass has colour to show through.
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: 220,
-                  child: ColoredBox(
-                    color: theme.accentAt(1),
-                    child: Stack(
-                      children: [
-                        Positioned(
-                          right: wide ? 120 : 24,
-                          top: 64,
-                          child: WiredBoil(
-                            child: WiredDoodle(
-                              kind: WiredDoodleKind.sun,
-                              size: 96,
-                              color: theme.borderColor,
-                              fillColor: theme.accentAt(0),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          left: wide ? 560 : 16,
-                          top: 96,
-                          child: WiredDoodle(
-                            kind: WiredDoodleKind.rainbow,
-                            size: 120,
-                            color: theme.borderColor,
-                            fillColor: theme.accentAt(2),
-                          ),
-                        ),
-                        Positioned(
-                          left: wide ? 420 : 150,
-                          top: 70,
-                          child: WiredDoodle(
-                            kind: WiredDoodleKind.cloud,
-                            size: 80,
-                            color: WiredPalette.ink,
-                            fillColor: WiredPalette.paper,
-                          ),
-                        ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          height: 44,
-                          child: ColoredBox(color: theme.accentAt(3)),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: left,
-                  right: 12,
-                  top: 240,
-                  child: Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      for (final (i, (title, time)) in plans.indexed)
-                        SizedBox(
-                          width: cardWidth,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 96),
-                            child: WiredCard(
-                              height: null,
-                              color: theme.accentAt(i),
-                              seed: i + 3,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    title,
-                                    style: const TextStyle(fontSize: 18),
+              ),
+              Positioned(
+                left: left,
+                right: 12,
+                top: 84,
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final (i, (title, time)) in plans.indexed)
+                      SizedBox(
+                        width: cardWidth,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 96),
+                          child: WiredCard(
+                            height: null,
+                            color: theme.accentAt(i),
+                            seed: i + 3,
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  title,
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                  Text(time),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  time,
+                                  style: const TextStyle(fontSize: 16),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
-                if (wide)
-                  const Positioned(
-                    left: 10,
-                    top: 10,
-                    bottom: 10,
-                    width: 240,
-                    child: _Sidebar(),
-                  ),
-                Positioned(
-                  left: left,
-                  right: 12,
-                  top: 12,
-                  child: _Toolbar(
-                    wide: wide,
-                    roomy: constraints.maxWidth >= 1000,
-                  ),
-                ),
+              ),
+              if (wide)
                 const Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 16,
-                  child: Center(child: _ActionBar()),
+                  left: 12,
+                  top: 12,
+                  bottom: 12,
+                  width: 238,
+                  child: _Sidebar(),
                 ),
-              ],
-            ),
+              Positioned(
+                left: left,
+                right: 12,
+                top: 12,
+                child: _Toolbar(
+                  wide: wide,
+                  roomy: constraints.maxWidth >= 1000,
+                ),
+              ),
+              Positioned(
+                left: left,
+                right: 12,
+                bottom: 16,
+                child: const Center(child: _ActionBar()),
+              ),
+            ],
           ),
         );
       },
@@ -237,13 +322,26 @@ class _Sidebar extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    Widget row(WiredSvgIconData icon, String label) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    Widget row(
+      WiredSvgIconData icon,
+      String label, {
+      bool selected = false,
+    }) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
           WiredSvgIcon(data: icon, size: 18),
           const SizedBox(width: 12),
-          Flexible(child: Text(label)),
+          Flexible(
+            child: Text(
+              label,
+              // On its solid marker the chosen name needs no halo, and takes
+              // the bold every selected label has.
+              style: selected
+                  ? const TextStyle(shadows: [], fontWeight: FontWeight.bold)
+                  : null,
+            ),
+          ),
         ],
       ),
     );
@@ -257,18 +355,55 @@ class _Sidebar extends HookWidget {
           row(SkribbleGlyphs.sun, 'Today'),
           // The selection is a marker wash inside the glass, never a second
           // pane of glass.
-          WiredCard(
-            height: null,
-            color: theme.markerColor,
-            padding: EdgeInsets.zero,
-            child: row(SkribbleGlyphs.calendar, 'Weekend'),
+          Stack(
+            children: [
+              Positioned.fill(
+                child: WiredCanvas(
+                  painter: WiredRoundedRectangleBase(
+                    strokeWidth: theme.strokeWidth,
+                    borderRadius: BorderRadius.circular(20),
+                    fillColor: theme.markerColor,
+                    borderColor: theme.borderColor,
+                  ),
+                  fillerType: RoughFilter.solidFiller,
+                ),
+              ),
+              WiredTheme(
+                data: theme.inkOn(theme.markerColor),
+                child: row(
+                  SkribbleGlyphs.calendar,
+                  'Weekend',
+                  selected: true,
+                ),
+              ),
+            ],
           ),
           row(SkribbleGlyphs.send, 'Trips'),
           row(SkribbleGlyphs.bookmark, 'Someday'),
+          const Spacer(),
+          row(SkribbleGlyphs.settings, 'Settings'),
         ],
       ),
     );
   }
+}
+
+/// The least height of everything in the toolbar, enough to tap.
+const double _barHeight = 44;
+
+const _barPadding = EdgeInsets.symmetric(horizontal: 16);
+
+/// Centres a label in a toolbar control at least [_barHeight] tall.
+class _BarContent extends StatelessWidget {
+  const _BarContent({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: _barHeight),
+    child: Align(widthFactor: 1, heightFactor: 1, child: child),
+  );
 }
 
 class _Toolbar extends HookWidget {
@@ -285,19 +420,29 @@ class _Toolbar extends HookWidget {
       child: Row(
         children: [
           const WiredGlass(
+            padding: EdgeInsets.zero,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                WiredSvgIcon(
-                  data: SkribbleGlyphs.chevronLeft,
-                  size: 18,
-                  semanticLabel: 'Back',
+                SizedBox.square(
+                  dimension: _barHeight,
+                  child: Center(
+                    child: WiredSvgIcon(
+                      data: SkribbleGlyphs.chevronLeft,
+                      size: 20,
+                      semanticLabel: 'Back',
+                    ),
+                  ),
                 ),
-                SizedBox(width: 12),
-                WiredSvgIcon(
-                  data: SkribbleGlyphs.chevronRight,
-                  size: 18,
-                  semanticLabel: 'Forward',
+                SizedBox.square(
+                  dimension: _barHeight,
+                  child: Center(
+                    child: WiredSvgIcon(
+                      data: SkribbleGlyphs.chevronRight,
+                      size: 20,
+                      semanticLabel: 'Forward',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -305,52 +450,66 @@ class _Toolbar extends HookWidget {
           if (wide) ...[
             const SizedBox(width: 12),
             const WiredGlass(
-              padding: kWiredButtonPadding,
-              child: Text('Weekend'),
+              padding: _barPadding,
+              child: _BarContent(child: Text('Weekend')),
             ),
           ],
           const Spacer(),
           if (roomy) ...[
-            const Flexible(
-              child: WiredGlass(
-                padding: kWiredButtonPadding,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    WiredSvgIcon(data: SkribbleGlyphs.search, size: 18),
-                    SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        'Search plans',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 240),
+              child: const WiredGlass(
+                padding: _barPadding,
+                child: _BarContent(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      WiredSvgIcon(data: SkribbleGlyphs.search, size: 18),
+                      SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          'Search plans',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
             const SizedBox(width: 12),
           ] else if (wide) ...[
             const WiredGlass(
-              child: WiredSvgIcon(
-                data: SkribbleGlyphs.search,
-                size: 18,
-                semanticLabel: 'Search plans',
+              padding: EdgeInsets.zero,
+              child: SizedBox.square(
+                dimension: _barHeight,
+                child: Center(
+                  child: WiredSvgIcon(
+                    data: SkribbleGlyphs.search,
+                    size: 20,
+                    semanticLabel: 'Search plans',
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 12),
           ],
           const WiredGlass(
             variant: WiredGlassVariant.prominent,
-            padding: kWiredButtonPadding,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                WiredSvgIcon(data: SkribbleGlyphs.plus, size: 18),
-                SizedBox(width: 8),
-                Text('New plan'),
-              ],
+            padding: _barPadding,
+            child: _BarContent(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  WiredSvgIcon(data: SkribbleGlyphs.plus, size: 18),
+                  SizedBox(width: 8),
+                  Text(
+                    'New plan',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -366,8 +525,8 @@ class _ActionBar extends HookWidget {
   Widget build(BuildContext context) {
     return WiredGlass(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Wrap(
+        alignment: WrapAlignment.center,
         children: [
           WiredTextButton(onPressed: () {}, child: const Text('Move')),
           WiredTextButton(onPressed: () {}, child: const Text('Share')),
@@ -394,8 +553,6 @@ class _Variants extends HookWidget {
       (WiredGlassVariant.tinted, 'Tinted', theme.accentAt(2)),
       (WiredGlassVariant.prominent, 'Prominent', null),
     ];
-    // Sky, bubblegum, grape and sky again behind each pane; mint meadows.
-    const skies = [1, 0, 4, 1];
     return LayoutBuilder(
       builder: (context, box) {
         final columns = box.maxWidth >= 900 ? 4 : 2;
@@ -407,39 +564,44 @@ class _Variants extends HookWidget {
             for (final (i, (variant, label, tint)) in variants.indexed)
               SizedBox(
                 width: width,
-                height: 132,
+                height: 168,
                 child: ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(18)),
                   child: Stack(
                     children: [
                       Positioned.fill(
-                        child: ColoredBox(color: theme.accentAt(skies[i])),
-                      ),
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        height: 40,
-                        child: ColoredBox(color: theme.accentAt(3)),
-                      ),
-                      Positioned(
-                        right: 10,
-                        top: 8,
-                        child: WiredDoodle(
-                          kind: WiredDoodleKind.sun,
-                          size: 48,
-                          seed: i + 1,
-                          color: theme.borderColor,
-                          fillColor: theme.accentAt(i == 1 ? 5 : 2),
+                        child: WiredMeadow(
+                          height: 168,
+                          groundHeight: 92,
+                          seed: 20 + i,
+                          // The same sun behind each, so the glass is what
+                          // differs.
+                          sunPosition: .5,
+                          clouds: false,
+                          visitors: false,
+                          flowerDensity: .8,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(18),
+                          ),
                         ),
                       ),
-                      Center(
+                      Align(
+                        // Over the foot of the sun.
+                        alignment: const Alignment(0, .1),
                         child: WiredGlass(
                           variant: variant,
                           tint: tint,
                           seed: i + 1,
-                          padding: kWiredButtonPadding,
-                          child: Text(label),
+                          padding: _barPadding,
+                          child: _BarContent(
+                            child: Text(
+                              label,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],

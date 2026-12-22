@@ -28,6 +28,7 @@ class _ButtonsGallery extends HookWidget {
     final segmentSelected = useState<Set<String>>({'day'});
     final toggleSelected = useState([true, false, false]);
     final bookmarked = useState(false);
+    final liked = useState(true);
     final fabExtended = useState(true);
 
     VoidCallback demo(String label) => () {
@@ -59,14 +60,20 @@ class _ButtonsGallery extends HookWidget {
 
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const Text('Buttons'),
       ),
       body: ShowcaseList(
+        sky: 1,
+        seed: 2,
+        guest: '🐇',
+        tagline: 'Big, friendly buttons that love a press.',
         children: [
           ShowcaseSection(
-            index: 0,
+            index: 1,
             title: 'WiredFilledButton',
+            lead: true,
             children: [
               ComponentShowcase(
                 title: 'The one loud action',
@@ -97,7 +104,7 @@ class _ButtonsGallery extends HookWidget {
                   runSpacing: 12,
                   children: [
                     for (final (wash, label) in const [
-                      (1, 'Sky'),
+                      (2, 'Sunshine'),
                       (3, 'Mint'),
                       (4, 'Grape'),
                     ])
@@ -113,15 +120,31 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 1,
+            index: 0,
             title: 'WiredButton',
             children: [
               ComponentShowcase(
                 title: 'Basic',
-                description: 'A standard hand-drawn button.',
+                description: 'Paper, ink and a word.',
                 child: WiredButton(
-                  onPressed: demo('Click Me'),
-                  child: const Text('Click Me'),
+                  onPressed: demo('Press me'),
+                  child: const Text('Press me'),
+                ),
+              ),
+              ComponentShowcase(
+                title: 'Keyboard focus',
+                description:
+                    'A ring shows which button the keyboard is on. Press Tab '
+                    'to move it along.',
+                child: Padding(
+                  // The ring stands four pixels outside the button.
+                  padding: const EdgeInsets.all(4),
+                  child: _FocusSpecimen(
+                    child: WiredButton(
+                      onPressed: demo('In focus'),
+                      child: const Text('In focus'),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -132,7 +155,7 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Elevated',
-                description: 'A paper face over a pencilled offset shadow.',
+                description: 'Stands off the page on a block of ink.',
                 child: WiredElevatedButton(
                   onPressed: demo('Elevated'),
                   child: const Text('Elevated'),
@@ -151,7 +174,7 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Outlined',
-                description: 'A secondary action with a lighter outline.',
+                description: 'A second choice, on bare paper.',
                 child: WiredOutlinedButton(
                   onPressed: demo('Outlined'),
                   child: const Text('Outlined'),
@@ -165,10 +188,13 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Text',
-                description: 'No border, hand-drawn underline.',
-                child: WiredTextButton(
-                  onPressed: demo('Text Button'),
-                  child: const Text('Text Button'),
+                description: 'Just a word and a line under it.',
+                child: HangingInk(
+                  by: 10,
+                  child: WiredTextButton(
+                    onPressed: demo('Text button'),
+                    child: const Text('Text button'),
+                  ),
                 ),
               ),
             ],
@@ -177,54 +203,46 @@ class _ButtonsGallery extends HookWidget {
             index: 5,
             title: 'WiredIcon',
             children: [
-              for (final (fill, label) in [
-                (WiredIconFillStyle.marker, 'coloured in with marker'),
-                (WiredIconFillStyle.solid, 'solid ink'),
-                (WiredIconFillStyle.hachure, 'pencil shading'),
+              for (final (fill, title, description) in [
+                (
+                  WiredIconFillStyle.marker,
+                  'Coloured in',
+                  'A swipe of marker inside each outline.',
+                ),
+                (
+                  WiredIconFillStyle.solid,
+                  'Solid ink',
+                  'Filled to the edges, for the smallest sizes.',
+                ),
+                (
+                  WiredIconFillStyle.hachure,
+                  'Pencil shading',
+                  'Quick strokes, for a sketchbook feel.',
+                ),
               ])
                 ComponentShowcase(
-                  title: 'Material Icons · $label',
-                  description: 'Smoothly wandering contours at everyday sizes.',
+                  title: title,
+                  description: description,
                   child: Wrap(
-                    spacing: 20,
-                    runSpacing: 16,
+                    spacing: 16,
+                    runSpacing: 14,
                     children: [
-                      WiredIcon(
-                        icon: Icons.search,
-                        size: 28,
-                        fillStyle: fill,
-                        markerColor: theme.accentAt(0),
-                        semanticLabel: 'Search',
-                      ),
-                      WiredIcon(
-                        icon: Icons.favorite,
-                        size: 28,
-                        fillStyle: fill,
-                        markerColor: theme.accentAt(1),
-                        semanticLabel: 'Favourite',
-                      ),
-                      WiredIcon(
-                        icon: Icons.share,
-                        size: 28,
-                        fillStyle: fill,
-                        markerColor: theme.accentAt(2),
-                        semanticLabel: 'Share',
-                      ),
-                      WiredIcon(
-                        icon: Icons.delete,
-                        size: 28,
-                        fillStyle: fill,
-                        markerColor: theme.accentAt(3),
-                        semanticLabel: 'Delete',
-                      ),
+                      for (final (i, (icon, name)) in _icons.indexed)
+                        WiredIcon(
+                          icon: icon,
+                          size: 32,
+                          fillStyle: fill,
+                          markerColor: theme.accentAt(i),
+                          semanticLabel: name,
+                        ),
                     ],
                   ),
                 ),
               ComponentShowcase(
-                title: 'Simple Icons · brand marks',
+                title: 'Brand marks',
                 description:
-                    'GitHub, Dart, Flutter, and Figma coloured in with marker, '
-                    'in solid ink, and in pencil shading.',
+                    'GitHub, Dart, Flutter, and Figma, '
+                    'coloured in all three ways.',
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -261,24 +279,24 @@ class _ButtonsGallery extends HookWidget {
             title: 'WiredIconButton',
             children: [
               ComponentShowcase(
-                title: 'Icon Button',
-                description: 'Icon in a hand-drawn circle.',
+                title: 'Icon button',
+                description: 'One icon in one loop of ink.',
                 child: Row(
                   children: [
                     WiredIconButton(
-                      icon: Icons.favorite,
+                      icon: Icons.favorite_border,
                       tooltip: 'Favourite',
                       onPressed: demo('Favourite'),
                     ),
                     const SizedBox(width: 16),
                     WiredIconButton(
-                      icon: Icons.share,
+                      icon: Icons.share_outlined,
                       tooltip: 'Share',
                       onPressed: demo('Share'),
                     ),
                     const SizedBox(width: 16),
                     WiredIconButton(
-                      icon: Icons.delete,
+                      icon: Icons.delete_outline,
                       tooltip: 'Delete',
                       onPressed: demo('Delete'),
                     ),
@@ -295,28 +313,28 @@ class _ButtonsGallery extends HookWidget {
                   runSpacing: 12,
                   children: [
                     WiredIconButton.filled(
-                      icon: Icons.send,
+                      icon: Icons.send_outlined,
                       tooltip: 'Send',
                       onPressed: demo('Send'),
                     ),
                     WiredIconButton.filledTonal(
-                      icon: Icons.share,
+                      icon: Icons.share_outlined,
                       tooltip: 'Share',
                       onPressed: demo('Share'),
                     ),
                     WiredIconButton.outlined(
-                      icon: Icons.edit,
+                      icon: Icons.edit_outlined,
                       tooltip: 'Edit',
                       onPressed: demo('Edit'),
                     ),
                     WiredIconButton.filled(
-                      icon: Icons.palette,
+                      icon: Icons.palette_outlined,
                       fillColor: WiredTheme.of(context).accentAt(3),
                       tooltip: 'Colour',
                       onPressed: demo('Colour'),
                     ),
                     const WiredIconButton.filled(
-                      icon: Icons.delete,
+                      icon: Icons.delete_outline,
                       tooltip: 'Delete',
                     ),
                   ],
@@ -324,13 +342,27 @@ class _ButtonsGallery extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Toggle',
-                description: 'isSelected swaps the icon and adds a wash.',
-                child: WiredIconButton(
-                  icon: Icons.bookmark_border,
-                  selectedIcon: Icons.bookmark,
-                  isSelected: bookmarked.value,
-                  tooltip: bookmarked.value ? 'Remove bookmark' : 'Bookmark',
-                  onPressed: () => bookmarked.value = !bookmarked.value,
+                description: 'Tap to keep one, and it colours in.',
+                child: Wrap(
+                  spacing: 16,
+                  children: [
+                    WiredIconButton(
+                      icon: Icons.bookmark_border,
+                      selectedIcon: Icons.bookmark,
+                      isSelected: bookmarked.value,
+                      tooltip: bookmarked.value
+                          ? 'Remove bookmark'
+                          : 'Bookmark',
+                      onPressed: () => bookmarked.value = !bookmarked.value,
+                    ),
+                    WiredIconButton(
+                      icon: Icons.favorite_border,
+                      selectedIcon: Icons.favorite,
+                      isSelected: liked.value,
+                      tooltip: liked.value ? 'Unlike' : 'Like',
+                      onPressed: () => liked.value = !liked.value,
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -341,7 +373,7 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'FAB',
-                description: 'Circle with icon, filled with hachure.',
+                description: 'The screen’s main action, always in reach.',
                 child: WiredFloatingActionButton(
                   icon: Icons.add,
                   tooltip: 'Add',
@@ -380,7 +412,7 @@ class _ButtonsGallery extends HookWidget {
                     'A pill with an icon and label. Tap it to spring back '
                     'to a circle.',
                 child: WiredFloatingActionButton.extended(
-                  icon: Icons.edit,
+                  icon: Icons.edit_outlined,
                   label: const Text('Compose'),
                   isExtended: fabExtended.value,
                   onPressed: () => fabExtended.value = !fabExtended.value,
@@ -393,8 +425,8 @@ class _ButtonsGallery extends HookWidget {
             title: 'WiredToggleButtons',
             children: [
               ComponentShowcase(
-                title: 'Toggle Buttons',
-                description: 'Multi-toggle with hand-drawn borders.',
+                title: 'Toggle buttons',
+                description: 'Switch on as many as you like.',
                 child: WiredToggleButtons(
                   isSelected: toggleSelected.value,
                   onPressed: (i) {
@@ -416,15 +448,15 @@ class _ButtonsGallery extends HookWidget {
             title: 'WiredCupertinoButton',
             children: [
               ComponentShowcase(
-                title: 'Cupertino Button',
-                description: 'iOS-style hand-drawn button with press opacity.',
+                title: 'Cupertino button',
+                description: 'Fades a little while you press it, as on iOS.',
                 child: WiredCupertinoButton(
                   onPressed: demo('Cupertino'),
                   child: const Text('Cupertino'),
                 ),
               ),
               ComponentShowcase(
-                title: 'Filled Variant',
+                title: 'Filled variant',
                 child: WiredCupertinoButton.filled(
                   onPressed: demo('Filled'),
                   child: const Text('Filled'),
@@ -445,7 +477,7 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Segmented',
-                description: 'Connected rounded rectangles.',
+                description: 'One choice from a row, marked in yellow.',
                 child: WiredSegmentedButton<String>(
                   segments: const [
                     WiredButtonSegment(value: 'day', label: Text('Day')),
@@ -463,3 +495,52 @@ class _ButtonsGallery extends HookWidget {
     );
   }
 }
+
+/// Draws the ring of a focused button round [child], so the page shows it
+/// without a keyboard.
+class _FocusSpecimen extends StatelessWidget {
+  const _FocusSpecimen({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned.fill(
+          left: -4,
+          top: -4,
+          right: -4,
+          bottom: -4,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: theme.borderColor, width: 2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A garden's worth of Material icons.
+const List<(IconData, String)> _icons = [
+  (Icons.favorite, 'Favourite'),
+  (Icons.wb_sunny, 'Sunny'),
+  (Icons.star, 'Star'),
+  (Icons.park, 'Tree'),
+  (Icons.umbrella, 'Umbrella'),
+  (Icons.cake, 'Cake'),
+  (Icons.camera_alt, 'Camera'),
+  (Icons.home, 'Home'),
+  (Icons.delete, 'Delete'),
+  (Icons.cloud, 'Cloud'),
+  (Icons.lightbulb, 'Idea'),
+  (Icons.bookmark, 'Bookmark'),
+];

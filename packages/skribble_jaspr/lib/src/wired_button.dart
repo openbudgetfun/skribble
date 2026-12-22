@@ -8,7 +8,8 @@ enum WiredButtonVariant {
   /// A solid accent fill inside the outline, for the main call to action.
   primary,
 
-  /// An outline only, for secondary actions beside a primary one.
+  /// Bare paper with an inked outline, for secondary actions beside a
+  /// primary one.
   secondary,
 }
 
@@ -79,10 +80,6 @@ class WiredButton extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final href = this.href;
-    final fillStyle = switch (variant) {
-      WiredButtonVariant.primary => RoughFillStyle.solid,
-      WiredButtonVariant.secondary => RoughFillStyle.none,
-    };
     final frames = [
       for (final frameSeed in [seed, seed + 1])
         inkSvg(
@@ -90,7 +87,9 @@ class WiredButton extends StatelessComponent {
             InkShape.roundedRectangle,
             buttonCanvas,
             seed: frameSeed,
-            fillStyle: fillStyle,
+            // Accent under a primary action, bare paper under a secondary
+            // one, so both stand off a tinted page.
+            fillStyle: RoughFillStyle.solid,
           ),
           buttonCanvas,
         ),

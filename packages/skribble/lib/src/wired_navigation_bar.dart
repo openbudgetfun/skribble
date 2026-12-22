@@ -225,15 +225,11 @@ class WiredNavigationBar extends HookWidget {
     };
     final dim = !dest.enabled;
     final iconColor = dim
-        ? theme.disabledTextColor.withValues(alpha: 0.5)
+        ? theme.disabledTextColor
         : washed
         ? theme.onColor(wash)
-        : theme.disabledTextColor;
-    final labelColor = dim
-        ? theme.disabledTextColor.withValues(alpha: 0.5)
-        : selected
-        ? theme.textColor
-        : theme.disabledTextColor;
+        : theme.textColor;
+    final labelColor = dim ? theme.disabledTextColor : theme.textColor;
 
     return Semantics(
       container: true,
@@ -255,20 +251,7 @@ class WiredNavigationBar extends HookWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              WiredNavigationIndicator(
-                visible: washed,
-                color: wash,
-                width: 64,
-                height: 34,
-                radius: 17,
-                duration: animationDuration,
-                seed: index + 1,
-                child: WiredNavigationIcon(
-                  icon: selected ? (dest.selectedIcon ?? dest.icon) : dest.icon,
-                  color: iconColor,
-                  badge: dest.badge,
-                ),
-              ),
+              _buildIcon(dest, index, selected, iconColor, wash),
               if (showLabel) ...[
                 const SizedBox(height: 4),
                 Padding(
@@ -276,7 +259,7 @@ class WiredNavigationBar extends HookWidget {
                   child: WiredFitText(
                     dest.label,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       color: labelColor,
                       fontWeight: selected
                           ? FontWeight.bold
@@ -292,4 +275,45 @@ class WiredNavigationBar extends HookWidget {
       ),
     );
   }
+
+  /// The destination's icon on its wash: a pill for a selected destination,
+  /// and a disc standing a little proud of the bar for a primary action, so
+  /// something to do never looks like somewhere you are.
+  Widget _buildIcon(
+    WiredNavigationDestination dest,
+    int index,
+    bool selected,
+    Color iconColor,
+    Color wash,
+  ) {
+    final action = dest.isPrimaryAction;
+    final indicator = WiredNavigationIndicator(
+      visible: selected || action,
+      color: wash,
+      width: action ? _discSize : kWiredMarkerPill.width,
+      height: action ? _discSize : _pillHeight,
+      radius: (action ? _discSize : _pillHeight) / 2,
+      duration: animationDuration,
+      seed: index + 1,
+      child: WiredNavigationIcon(
+        icon: selected ? (dest.selectedIcon ?? dest.icon) : dest.icon,
+        color: iconColor,
+        badge: dest.badge,
+      ),
+    );
+    if (!action) return indicator;
+    return SizedBox(
+      width: _discSize,
+      height: _pillHeight,
+      child: OverflowBox(
+        minHeight: _discSize,
+        maxHeight: _discSize,
+        alignment: Alignment.bottomCenter,
+        child: indicator,
+      ),
+    );
+  }
+
+  static double get _pillHeight => kWiredMarkerPill.height;
+  static const double _discSize = 42;
 }

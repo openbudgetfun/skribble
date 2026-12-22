@@ -57,17 +57,10 @@ class Generator {
       drawConfig,
     );
     final OpSet ellipseOp = ellipseSet(x, y, drawConfig, ellipseParams);
-    final List<PointD> estimatedPoints = computeEllipseAllPoints(
-      increment: ellipseParams.increment,
-      cx: x,
-      cy: y,
-      rx: ellipseParams.rx,
-      ry: ellipseParams.ry,
-      offset: 0,
-      overlap: 0,
-      config: drawConfig,
+    return _buildDrawable(
+      ellipseOp,
+      ellipsePolygon(x, y, ellipseParams.rx, ellipseParams.ry),
     );
-    return _buildDrawable(ellipseOp, estimatedPoints);
   }
 
   /// Draws a rough circle centred on ([x], [y]) with the given [diameter],

@@ -58,7 +58,7 @@ class NoteCard extends HookWidget {
               showDivider: false,
               title: Padding(
                 padding: EdgeInsetsDirectional.only(
-                  end: onDelete == null ? 0 : 40,
+                  end: onDelete == null ? 0 : 44,
                 ),
                 child: ConstrainedBox(
                   // The tile adds 12 above the title and 6 before the preview.
@@ -83,16 +83,28 @@ class NoteCard extends HookWidget {
                       note.content,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: ink, fontSize: 15),
+                      // A thin hand needs a little weight on a vivid wash.
+                      style: TextStyle(
+                        color: ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
-                  const SizedBox(height: 7),
+                  const SizedBox(height: 8),
                   Wrap(
                     spacing: 12,
                     runSpacing: 6,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Text(date, style: TextStyle(fontSize: 13, color: ink)),
+                      Text(
+                        date,
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: ink,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                       if (isUpdatedToday)
                         WiredHighlight(
                           color: theme.markerColor,
@@ -100,7 +112,7 @@ class NoteCard extends HookWidget {
                             'new',
                             style: TextStyle(
                               color: theme.onMarkerColor,
-                              fontSize: 13,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -112,20 +124,13 @@ class NoteCard extends HookWidget {
             ),
           ),
           if (onDelete != null)
-            SizedBox.square(
-              dimension: kWiredMinTapTarget,
-              child: MergeSemantics(
-                child: Semantics(
-                  label: 'Delete $title',
-                  child: IconButton(
-                    icon: WiredIcon(
-                      icon: Icons.delete_outline,
-                      size: 20,
-                      color: ink,
-                    ),
-                    onPressed: onDelete,
-                  ),
-                ),
+            // Drawn straight onto the note, so the title leads.
+            WiredTheme(
+              data: theme.inkOn(wash).copyWith(fillColor: wash),
+              child: WiredIconButton(
+                icon: Icons.delete_outline,
+                semanticLabel: 'Delete $title',
+                onPressed: onDelete,
               ),
             ),
         ],

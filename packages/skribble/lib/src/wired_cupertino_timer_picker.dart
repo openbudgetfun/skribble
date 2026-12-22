@@ -99,6 +99,8 @@ class WiredCupertinoTimerPicker extends HookWidget {
     return SizedBox(
       height: height,
       child: Row(
+        // Room between the wheels, so each reads as a sheet of its own.
+        spacing: 6,
         children: [
           if (mode != WiredCupertinoTimerPickerMode.ms)
             Expanded(

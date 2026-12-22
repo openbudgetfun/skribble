@@ -1,4 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+
+import 'design_tokens.g.dart';
 
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
@@ -37,7 +40,8 @@ class WiredChipDeleteButton extends StatelessWidget {
       enabled: true,
       label: semanticLabel ?? 'Delete',
       // Its own 32-pixel target inside the chip, so the small mark is easy
-      // to hit without growing the chip past its height.
+      // to hit. [WiredChipContent] keeps it out of the chip's padding, so
+      // a deletable chip is as tall as any other.
       child: WiredTapTarget(
         minSize: const Size.square(32),
         child: WiredActivatable(
@@ -50,6 +54,66 @@ class WiredChipDeleteButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The row inside a chip's ink: an optional avatar, the label, and an
+/// optional close mark.
+///
+/// Internal to the library. The close mark's touch area runs to the ink
+/// instead of adding to the padding, so chips with and without one share a
+/// height and line up in a row.
+class WiredChipContent extends HookWidget {
+  /// Creates a chip's content.
+  const WiredChipContent({
+    super.key,
+    required this.label,
+    this.avatar,
+    this.delete,
+  });
+
+  /// The chip's label.
+  final Widget label;
+
+  /// A widget shown before the label.
+  final Widget? avatar;
+
+  /// The close mark, a [WiredChipDeleteButton].
+  final Widget? delete;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasDelete = delete != null;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              // An avatar is round, so it sits closer to the chip's end.
+              avatar == null
+                  ? kSkribbleButtonPaddingHorizontal
+                  : kSkribbleInkPaddingHorizontal,
+              kSkribbleButtonPaddingVertical,
+              hasDelete ? 0 : kSkribbleButtonPaddingHorizontal,
+              kSkribbleButtonPaddingVertical,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (avatar != null) ...[avatar!, const SizedBox(width: 8)],
+                Flexible(child: label),
+              ],
+            ),
+          ),
+        ),
+        if (hasDelete)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 6),
+            child: delete,
+          ),
+      ],
     );
   }
 }

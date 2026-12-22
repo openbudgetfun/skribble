@@ -3,6 +3,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/day_leaf.dart';
+import 'package:skribble_storybook/components/picked_note.dart';
+import 'package:skribble_storybook/components/spring_day.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of calendars, pickers, steppers, tables and other data display widgets.
@@ -13,58 +16,74 @@ class DataDisplayPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final stepperIndex = useState(0);
-    final calendarSelected = useState<String?>(_today());
+    final calendarSelected = useState<String?>(_opened());
     final selectedRange = useState<DateTimeRange<DateTime>?>(null);
     final tableSource = useMemoized(_NotebookRows.new);
     useEffect(() => tableSource.dispose, [tableSource]);
 
+    final pickedDay = useState(springDay);
+    final dialogDay = useState(springDay);
+    final pickedTime = useState(TimeOfDay.fromDateTime(springDay));
+
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const Text('Data display'),
       ),
       body: ShowcaseList(
+        seed: 8,
+        guest: '🐑',
+        sky: 4,
+        tagline: 'Dates, steps and tables, all in bloom.',
         children: [
           ShowcaseSection(
-            index: 0,
+            index: 1,
             title: 'WiredCalendar',
+            lead: true,
+            aside: Padding(
+              // Level with the calendar's own card.
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 50, 19, 12),
+              child: _DayAhead(day: calendarSelected.value),
+            ),
             children: [
               ComponentShowcase(
                 title: 'Calendar',
-                description: 'Month calendar with hand-drawn day cells.',
-                child: SizedBox(
-                  height: 420,
-                  child: WiredCalendar(
-                    selected: calendarSelected.value,
-                    onSelected: (s) => calendarSelected.value = s,
+                description: 'A month at a glance. Tap a day to mark it.',
+                // On paper, like the date picker beside it.
+                child: Builder(
+                  builder: (context) => WiredCard(
+                    height: null,
+                    color: WiredTheme.of(context).fillColor,
+                    padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+                    child: SizedBox(
+                      height: 364,
+                      child: WiredCalendar(
+                        selected: calendarSelected.value,
+                        onSelected: (s) => calendarSelected.value = s,
+                      ),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 1,
+            index: 0,
             title: 'WiredCalendarDatePicker',
             children: [
               ComponentShowcase(
-                title: 'Calendar Date Picker',
-                description:
-                    'A month to pick from, in a hand-drawn frame; the picked '
-                    'day is marked with the highlighter.',
-                child: SizedBox(
+                title: 'Calendar date picker',
+                description: 'Pick a day and the highlighter marks it.',
+                child: BesideNote(
+                  width: 360,
                   height: 360,
-                  // A month reads best at a phone's width, even on a wide
-                  // screen, centred in the card.
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 360),
-                      child: WiredCalendarDatePicker(
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(2020),
-                        lastDate: DateTime(2030),
-                        onDateChanged: (_) {},
-                      ),
-                    ),
+                  note: _dayNote(pickedDay.value),
+                  child: WiredCalendarDatePicker(
+                    initialDate: pickedDay.value,
+                    firstDate: DateTime(2020),
+                    lastDate: DateTime(2030),
+                    onDateChanged: (day) => pickedDay.value = day,
                   ),
                 ),
               ),
@@ -75,22 +94,26 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredDatePicker',
             children: [
               ComponentShowcase(
-                title: 'Date Picker',
-                description: 'Date picker dialog extending the calendar.',
-                child: WiredButton(
-                  onPressed: () async {
-                    final date = await showWiredDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                    );
-                    if (date != null && context.mounted) {
-                      showWiredSnackBar(
-                        context,
-                        content: Text('Selected: ${date.toLocal()}'),
+                title: 'Date picker',
+                description: 'The same calendar, in a dialog.',
+                child: _BesideLeaves(
+                  days: [dialogDay.value],
+                  child: WiredButton(
+                    onPressed: () async {
+                      final date = await showWiredDatePicker(
+                        context: context,
+                        initialDate: dialogDay.value,
                       );
-                    }
-                  },
-                  child: const Text('Pick Date'),
+                      if (date != null) dialogDay.value = date;
+                      if (date != null && context.mounted) {
+                        showWiredSnackBar(
+                          context,
+                          content: Text('Selected: ${date.toLocal()}'),
+                        );
+                      }
+                    },
+                    child: const Text('Pick date'),
+                  ),
                 ),
               ),
             ],
@@ -100,13 +123,15 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredTimePicker',
             children: [
               ComponentShowcase(
-                title: 'Time Picker',
-                description: 'Clock face with hour/minute hands.',
-                child: const Center(
-                  child: SizedBox(
-                    height: 340,
-                    width: 280,
-                    child: WiredTimePicker(),
+                title: 'Time picker',
+                description: 'Drag the hands to any hour.',
+                child: BesideNote(
+                  width: 360,
+                  height: 340,
+                  note: _timeNote(pickedTime.value),
+                  child: WiredTimePicker(
+                    initialTime: pickedTime.value,
+                    onTimeSelected: (time) => pickedTime.value = time,
                   ),
                 ),
               ),
@@ -118,25 +143,27 @@ class DataDisplayPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Stepper',
-                description: 'Connected circles with lines.',
+                description: 'One pen line joins the steps.',
                 child: WiredStepper(
                   currentStep: stepperIndex.value,
                   onStepTapped: (i) => stepperIndex.value = i,
                   steps: const [
                     WiredStep(
-                      title: Text('Step 1'),
-                      subtitle: Text('Basic info'),
-                      content: Text('Enter your name and email.'),
+                      title: Text('Sow'),
+                      subtitle: Text('A finger deep'),
+                      content: BalancedText(
+                        'Scatter the seeds and cover them lightly.',
+                      ),
                     ),
                     WiredStep(
-                      title: Text('Step 2'),
-                      subtitle: Text('Details'),
-                      content: Text('Provide additional details.'),
+                      title: Text('Water'),
+                      subtitle: Text('Every other morning'),
+                      content: Text('Keep the soil damp, not soaked.'),
                     ),
                     WiredStep(
-                      title: Text('Step 3'),
-                      subtitle: Text('Confirm'),
-                      content: Text('Review and submit.'),
+                      title: Text('Pick'),
+                      subtitle: Text('Late spring'),
+                      content: Text('Cut the stems at an angle.'),
                     ),
                   ],
                 ),
@@ -148,23 +175,23 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredDataTable',
             children: [
               ComponentShowcase(
-                title: 'Data Table',
-                description: 'Table with hand-drawn grid lines.',
+                title: 'Data table',
+                description: 'Ruled by hand, easy to scan.',
                 child: WiredDataTable(
                   columns: const [
-                    WiredDataColumn(label: Text('Name')),
-                    WiredDataColumn(label: Text('Role')),
-                    WiredDataColumn(label: Text('Score')),
+                    WiredDataColumn(label: Text('Flower')),
+                    WiredDataColumn(label: Text('Blooms')),
+                    WiredDataColumn(label: Text('Height')),
                   ],
                   rows: const [
                     WiredDataRow(
-                      cells: [Text('Alice'), Text('Engineer'), Text('95')],
+                      cells: [Text('Tulip'), Text('April'), Text('45 cm')],
                     ),
                     WiredDataRow(
-                      cells: [Text('Bob'), Text('Designer'), Text('88')],
+                      cells: [Text('Bluebell'), Text('May'), Text('30 cm')],
                     ),
                     WiredDataRow(
-                      cells: [Text('Carol'), Text('Manager'), Text('92')],
+                      cells: [Text('Daisy'), Text('June'), Text('20 cm')],
                     ),
                   ],
                 ),
@@ -176,8 +203,8 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredRangeSlider',
             children: [
               ComponentShowcase(
-                title: 'Range Slider',
-                description: 'Dual-handle slider with hand-drawn track.',
+                title: 'Range slider',
+                description: 'Two thumbs mark a range.',
                 child: WiredRangeSlider(
                   values: const RangeValues(0.2, 0.8),
                   onChanged: (v) => true,
@@ -190,8 +217,9 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredSelectableText',
             children: [
               ComponentShowcase(
-                title: 'Selectable Text',
+                title: 'Selectable text',
                 description: 'Text that can be selected and copied.',
+                prose: true,
                 child: const WiredSelectableText(
                   'Long press to select this text. '
                   'You can copy it to your clipboard.',
@@ -199,6 +227,7 @@ class DataDisplayPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Styled',
+                prose: true,
                 child: const WiredSelectableText(
                   'Bold and blue selectable text',
                   style: TextStyle(
@@ -215,30 +244,35 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredDateRangePickerDialog',
             children: [
               ComponentShowcase(
-                title: 'Date Range Picker',
-                description:
-                    'Dialog for picking start and end dates, analogous to '
-                    'showDateRangePicker.',
-                child: WiredButton(
-                  onPressed: () async {
-                    final range = await showWiredDateRangePicker(
-                      context: context,
-                      initialDateRange: DateTimeRange<DateTime>(
-                        start: DateTime.now(),
-                        end: DateTime.now().add(const Duration(days: 6)),
-                      ),
-                    );
-                    if (range != null) {
-                      selectedRange.value = range;
-                    }
-                  },
-                  child: Text(
-                    selectedRange.value == null
-                        ? 'Pick Date Range'
-                        : '${selectedRange.value!.start.day}/'
-                              '${selectedRange.value!.start.month} – '
-                              '${selectedRange.value!.end.day}/'
-                              '${selectedRange.value!.end.month}',
+                title: 'Date range picker',
+                description: 'A first day and a last day, in one dialog.',
+                child: _BesideLeaves(
+                  days: [
+                    selectedRange.value?.start ?? springDay,
+                    selectedRange.value?.end ??
+                        springDay.add(const Duration(days: 6)),
+                  ],
+                  child: WiredButton(
+                    onPressed: () async {
+                      final range = await showWiredDateRangePicker(
+                        context: context,
+                        initialDateRange: DateTimeRange<DateTime>(
+                          start: springDay,
+                          end: springDay.add(const Duration(days: 6)),
+                        ),
+                      );
+                      if (range != null) {
+                        selectedRange.value = range;
+                      }
+                    },
+                    child: Text(
+                      selectedRange.value == null
+                          ? 'Pick a date range'
+                          : '${selectedRange.value!.start.day}/'
+                                '${selectedRange.value!.start.month} – '
+                                '${selectedRange.value!.end.day}/'
+                                '${selectedRange.value!.end.month}',
+                    ),
                   ),
                 ),
               ),
@@ -251,30 +285,35 @@ class DataDisplayPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Grid tiles with bars',
-                description: 'Hand-drawn grid tiles with header/footer bars and an ink splash on tap.',
+                description:
+                    'Pictures with a caption bar, and a splash of ink on tap.',
                 child: GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   physics: const NeverScrollableScrollPhysics(),
-                  childAspectRatio: 1.4,
                   children: [
                     WiredGridTile(
                       onTap: () {},
                       header: const WiredGridTileBar(
-                        title: Text('Header only'),
+                        height: 40,
+                        title: Text('First light'),
                       ),
-                      child: ColoredBox(color: Colors.indigo.shade100),
+                      child: const _Picture(seed: 6, sunPosition: .55),
                     ),
                     WiredGridTile(
                       onTap: () {},
                       footer: const WiredGridTileBar(
-                        title: Text('Mountain'),
-                        subtitle: Text('Footer with subtitle'),
-                        leading: WiredIcon(icon: Icons.terrain),
+                        title: Text('Cherry hill'),
+                        subtitle: Text('In blossom'),
                       ),
-                      child: ColoredBox(color: Colors.teal.shade100),
+                      child: const _Picture(
+                        seed: 3,
+                        sunPosition: .16,
+                        trees: 2,
+                        lift: 48,
+                      ),
                     ),
                   ],
                 ),
@@ -288,9 +327,10 @@ class DataDisplayPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'About tile',
-                description: 'Opens a hand-drawn about dialog when tapped (via WiredListTile).',
+                description: 'Tap it for the name, the version and the thanks.',
+                edgeToEdge: true,
                 child: WiredAboutListTile(
-                  icon: const WiredIcon(icon: Icons.info_outline),
+                  icon: const WiredSvgIcon(data: SkribbleGlyphs.info),
                   applicationName: 'Skribble Storybook',
                   applicationVersion: '1.0.0',
                   applicationLegalese: 'Hand-drawn with care.',
@@ -304,10 +344,8 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredCupertinoListSection',
             children: [
               ComponentShowcase(
-                title: 'Inset-Grouped List',
-                description:
-                    'iOS-style grouped list with hand-drawn card, '
-                    'separators, header, and footer.',
+                title: 'Inset-grouped list',
+                description: 'Rows in a card, with a word above and below.',
                 child: WiredCupertinoListSection(
                   header: const Text('Documents'),
                   footer: const Text('Files shared with your team.'),
@@ -388,10 +426,143 @@ class _NotebookRows extends DataTableSource {
   int get selectedRowCount => 0;
 }
 
-/// Today as the calendar's `YYYYMMDD` value, so the demo opens with a day
-/// marked.
-String _today() {
-  final now = DateTime.now();
+/// What the calendar is set to.
+Widget _dayNote(DateTime day) {
+  final idea = monthIdea(day.month);
+  return PickedNote(
+    heading: weekdayName(day),
+    value: '${day.day} ${monthName(day.month).substring(0, 3)}',
+    caption: idea.caption,
+    doodle: idea.doodle,
+    wash: idea.wash,
+  );
+}
+
+/// What the clock is set to.
+Widget _timeNote(TimeOfDay time) {
+  final idea = hourIdea(time.hour);
+  String two(int n) => n.toString().padLeft(2, '0');
+  return PickedNote(
+    value: '${two(time.hour)}:${two(time.minute)}',
+    caption: idea.caption,
+    doodle: idea.doodle,
+    wash: idea.wash,
+  );
+}
+
+/// [springDay] as the calendar's `YYYYMMDD` value.
+String _opened() {
+  final now = springDay;
   String two(int n) => n.toString().padLeft(2, '0');
   return '${now.year}${two(now.month)}${two(now.day)}';
+}
+
+/// The day picked on the calendar, torn off and stood in the meadow.
+class _DayAhead extends StatelessWidget {
+  const _DayAhead({required this.day});
+
+  /// The day as the calendar's `YYYYMMDD` value.
+  final String? day;
+
+  static const List<String> _plans = [
+    'Sow the sweet peas.',
+    'Picnic by the brook.',
+    'Paint the garden gate.',
+    'Pick strawberries.',
+    'Fly the kite.',
+    'Pancakes for breakfast.',
+    'Nap under the blossom.',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final date = DateTime.tryParse(day ?? '') ?? springDay;
+    return WiredMeadow(
+      height: 378,
+      groundHeight: 128,
+      seed: 4,
+      sunPosition: .8,
+      trees: 2,
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 18,
+        children: [
+          DayLeaf(day: date),
+          Text(
+            _plans[date.day % _plans.length],
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The days a dialog is set to, torn off a calendar, over the button that
+/// opens it.
+class _BesideLeaves extends StatelessWidget {
+  const _BesideLeaves({required this.days, required this.child});
+
+  final List<DateTime> days;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        children: [
+          for (final (i, day) in days.indexed) ...[
+            if (i > 0)
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: Text('to'),
+              ),
+            DayLeaf(day: day),
+          ],
+        ],
+      ),
+      const SizedBox(height: 16),
+      child,
+    ],
+  );
+}
+
+/// A little landscape for a grid tile, painted past the tile's edges.
+class _Picture extends StatelessWidget {
+  const _Picture({
+    required this.seed,
+    required this.sunPosition,
+    this.trees = 0,
+    this.lift = 0,
+  });
+
+  final int seed;
+  final double sunPosition;
+  final int trees;
+
+  /// The room the tile's footer takes, which the hills stand clear of.
+  final double lift;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned(
+        left: -6,
+        right: -6,
+        top: -6,
+        bottom: -6,
+        child: WiredMeadow(
+          groundHeight: 70 + lift,
+          seed: seed,
+          sunPosition: sunPosition,
+          trees: trees,
+          clouds: false,
+          visitors: false,
+          borderRadius: BorderRadius.zero,
+        ),
+      ),
+    ],
+  );
 }

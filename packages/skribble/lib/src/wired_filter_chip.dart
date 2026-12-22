@@ -8,6 +8,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
 import 'wired_icon.dart';
+import 'wired_ink_seed.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
@@ -71,7 +72,9 @@ class WiredFilterChip extends HookWidget {
                           strokeWidth: selected
                               ? theme.strokeWidth
                               : theme.controlStrokeWidth,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(
+                            kWiredChipHeight / 2,
+                          ),
                           fillColor: selected
                               ? theme.markerColor
                               : theme.fillColor,
@@ -81,7 +84,10 @@ class WiredFilterChip extends HookWidget {
                               ? theme.disabledBorderColor
                               : theme.controlBorderColor,
                         ),
-                        fillerType: selected
+                        seed: wiredLabelSeed(label),
+                        // Bare paper keeps an unpicked chip clear of a
+                        // tinted panel; a switched-off one lets it through.
+                        fillerType: selected || onActivate != null
                             ? RoughFilter.solidFiller
                             : RoughFilter.noFiller,
                         fillerConfig: FillerConfig.build(hachureGap: 3.0),
@@ -97,7 +103,7 @@ class WiredFilterChip extends HookWidget {
                               data: SkribbleGlyphs.check,
                               size: 16,
                               color: theme.onMarkerColor,
-                              weight: 300,
+                              weight: 600,
                             ),
                             const SizedBox(width: 4),
                           ],
@@ -106,9 +112,9 @@ class WiredFilterChip extends HookWidget {
                               style: TextStyle(
                                 color: selected
                                     ? theme.onMarkerColor
-                                    : theme.textColor,
+                                    : theme.idleLabelColor,
                                 fontSize: 14,
-                                fontWeight: selected ? FontWeight.w600 : null,
+                                fontWeight: selected ? FontWeight.bold : null,
                               ),
                               // A semantic label replaces the label's own text, not joins it.
                               child: semanticLabel == null

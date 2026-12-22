@@ -89,13 +89,14 @@ class WiredRadio<T> extends HookWidget {
                     strokeWidth: isSelected
                         ? theme.strokeWidth
                         : theme.controlStrokeWidth,
-                    diameterRatio: .7,
-                    // A selected radio fills with the active wash.
-                    fillColor: theme.activeColor,
+                    diameterRatio: .62,
+                    // A selected radio fills with the active wash, an idle
+                    // one with bare paper.
+                    fillColor: isSelected ? theme.activeColor : theme.fillColor,
                     borderColor: ink,
                   ),
                   seed: seed,
-                  fillerType: isSelected && enabled
+                  fillerType: enabled
                       ? RoughFilter.solidFiller
                       : RoughFilter.noFiller,
                 ),
@@ -107,7 +108,7 @@ class WiredRadio<T> extends HookWidget {
                   child: WiredCanvas(
                     painter: WiredCircleBase(
                       strokeWidth: theme.strokeWidth,
-                      diameterRatio: .6,
+                      diameterRatio: .52,
                       fillColor: dotInk,
                       borderColor: dotInk,
                     ),

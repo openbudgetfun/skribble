@@ -176,7 +176,7 @@ void main() {
         expect(brand.bottom, lessThan(maker.top));
         expect(
           maker.bottom,
-          lessThan(tester.getTopLeft(find.text('Explore')).dy),
+          lessThan(tester.getTopLeft(find.text('Start here')).dy),
         );
       },
     );

@@ -204,4 +204,44 @@ void main() {
       );
     });
   });
+
+  group('WiredAppBar content', () {
+    testWidgets('contentWidth holds the title and actions to a column', (
+      tester,
+    ) async {
+      Future<(Rect, Rect)> spread(double? width) async {
+        await pumpApp(
+          tester,
+          WiredAppBar(
+            contentWidth: width,
+            title: const Text('Notes'),
+            actions: const [SizedBox(key: Key('end'), width: 40, height: 40)],
+          ),
+          asAppBar: true,
+        );
+        return (
+          tester.getRect(find.text('Notes')),
+          tester.getRect(find.byKey(const Key('end'))),
+        );
+      }
+
+      final (_, open) = await spread(null);
+      final (title, end) = await spread(400);
+      expect(end.right, lessThan(open.right));
+      expect(end.right - 400, lessThan(title.left));
+      final middle = tester.getCenter(find.byType(WiredAppBar)).dx;
+      expect(end.right, lessThanOrEqualTo(middle + 200));
+    });
+
+    testWidgets('a title without a leading control starts 16 from the edge', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        WiredAppBar(title: const Text('Notes')),
+        asAppBar: true,
+      );
+      expect(tester.getTopLeft(find.text('Notes')).dx, 16);
+    });
+  });
 }

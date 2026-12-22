@@ -171,4 +171,34 @@ void main() {
       expect(find.byType(WiredMaterialBanner), findsNothing);
     });
   });
+
+  group('WiredMaterialBanner long actions', () {
+    testWidgets('move to a second line instead of overflowing', (
+      tester,
+    ) async {
+      await pumpWired(
+        tester,
+        WiredMaterialBanner(
+          content: const Text('You are offline.'),
+          forceActionsBelow: true,
+          actions: [
+            WiredTextButton(
+              onPressed: () {},
+              child: const Text('Keep working offline'),
+            ),
+            WiredTextButton(
+              onPressed: () {},
+              child: const Text('Try again now'),
+            ),
+          ],
+        ),
+        surfaceSize: const Size(260, 400),
+      );
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getCenter(find.text('Try again now')).dy,
+        greaterThan(tester.getCenter(find.text('Keep working offline')).dy),
+      );
+    });
+  });
 }

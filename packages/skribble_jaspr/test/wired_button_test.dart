@@ -58,7 +58,7 @@ void main() {
       );
     });
 
-    testServer('fills the primary variant and outlines the secondary', (
+    testServer('fills the primary variant and puts paper under the secondary', (
       tester,
     ) async {
       final primary = await renderBody(
@@ -86,7 +86,7 @@ void main() {
         single(secondary, '.skribble-button').classes,
         contains('skribble-button--secondary'),
       );
-      expect(secondary.querySelectorAll('.skribble-ink-solid'), isEmpty);
+      expect(secondary.querySelectorAll('.skribble-ink-solid'), hasLength(2));
     });
 
     testServer('lets attributes override the defaults', (tester) async {

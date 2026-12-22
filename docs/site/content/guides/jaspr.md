@@ -179,7 +179,7 @@ Every colour and width is a custom property, so theming needs no Dart:
 | `--skribble-wash-1` … `6`      | Vivid washes for colour-coding content               |
 | `--skribble-on-wash`           | Text on a solid wash                                 |
 | `--skribble-tint-amount`       | How much wash a `skribble-tint-*` mixes by day (30%) |
-| `--skribble-night-tint-amount` | How much wash it mixes into night paper (14%)        |
+| `--skribble-night-tint-amount` | How much wash it mixes into night paper (24%)        |
 | `--skribble-night-tint-lift`   | How much a night tint lifts its chroma (1.8)         |
 | `--skribble-stroke-width`      | Outline width; underlines draw at twice this         |
 | `--skribble-font`              | Button labels and `.skribble-page`                   |
@@ -192,7 +192,7 @@ The stylesheet is written in modern CSS colour:
 
 - Every colour is an sRGB hex value that every browser understands. On Display P3 screens (`@media (color-gamut: p3)`) the vivid colours upgrade to [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) values with the same lightness and hue and more chroma, so the washes glow as brightly as the screen allows.
 - Light and dark values are paired with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), which follows `color-scheme`. Set `color-scheme: dark` on any element to pin its subtree to night paper, or `color-scheme: light` to keep a panel on day paper. Browsers without `light-dark()` follow `prefers-color-scheme` instead.
-- The `skribble-tint-1` to `skribble-tint-6` classes give a section or panel a soft tint with [`color-mix(in oklab, …)`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix): by day, 30% of the wash mixed into the paper, or `--skribble-tint-amount`, the same mix as Flutter's `theme.tintAt(i)`. On night paper a plain mix greys out and warm washes turn olive, so they match Flutter's `WiredPalette.nightTint`: 14% of the wash mixed into night paper, chroma lifted 1.8 times, and warm washes remapped to deep berries (sunshine to a raspberry plum, tangerine to a wine). Modern browsers compute the night value from the live `--skribble-wash-*` properties; others fall back to the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
+- The `skribble-tint-1` to `skribble-tint-6` classes give a section or panel a soft tint with [`color-mix(in oklab, …)`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix): by day, 30% of the wash mixed into the paper, or `--skribble-tint-amount`, the same mix as Flutter's `theme.tintAt(i)`. On night paper a plain mix greys out and warm washes turn olive, so they match Flutter's `WiredPalette.nightTint`: 24% of the wash mixed into night paper, chroma lifted 1.8 times, and warm washes turned to the evening sky (sunshine to a dusky indigo, tangerine to a coral plum). Modern browsers compute the night value from the live `--skribble-wash-*` properties; others fall back to the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values. Add the `skribble-wobble` class to a `WiredBox` or `WiredCard` to give it the button's hover tilt.
 
 ### Guide the next step
 

@@ -609,6 +609,25 @@ OpSet ellipseSet(
   return OpSet(type: OpSetType.path, ops: o1 + o2);
 }
 
+/// Returns points around an ellipse centred on ([cx], [cy]) with radii [rx]
+/// and [ry] for a filler to work on.
+///
+/// They sit close enough together that no straight edge between two of them
+/// strays more than a tenth of a pixel inside the curve, so a fill reaches
+/// the outline all the way round. An ellipse without a finite size has none.
+List<PointD> ellipsePolygon(double cx, double cy, double rx, double ry) {
+  final double radius = max(rx.abs(), ry.abs());
+  if (!radius.isFinite || radius == 0) return const [];
+  final int steps = (pi * sqrt(radius * 5)).ceil().clamp(12, 360);
+  return [
+    for (var i = 0; i < steps; i++)
+      PointD(
+        cx + rx * cos(pi * 2 * i / steps),
+        cy + ry * sin(pi * 2 * i / steps),
+      ),
+  ];
+}
+
 /// Returns jittered points around an ellipse centred on ([cx], [cy]) with
 /// radii [rx] and [ry], spaced [increment] radians apart.
 ///

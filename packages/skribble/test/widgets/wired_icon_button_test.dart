@@ -321,13 +321,15 @@ void main() {
       expect(glyphColor(tester), theme.onMarkerColor);
     });
 
-    testWidgets('standard and outlined draw a bare ring', (tester) async {
+    testWidgets('standard and outlined are a ring filled with paper', (
+      tester,
+    ) async {
       await pumpWired(
         tester,
         WiredIconButton.outlined(icon: roughIconFor('add'), onPressed: () {}),
         theme: theme,
       );
-      expect(washOf(tester), isNull);
+      expect(washOf(tester), theme.fillColor);
       expect(glyphColor(tester), theme.textColor);
 
       await pumpWired(
@@ -335,7 +337,7 @@ void main() {
         WiredIconButton(icon: roughIconFor('add'), onPressed: () {}),
         theme: theme,
       );
-      expect(washOf(tester), isNull);
+      expect(washOf(tester), theme.fillColor);
     });
 
     testWidgets('fillColor colour-codes the wash', (tester) async {
@@ -367,7 +369,7 @@ void main() {
 
       await pumpWired(tester, build(selected: false), theme: theme);
       expect(tester.widget<WiredIcon>(findWired<WiredIcon>()).icon, heart);
-      expect(washOf(tester), isNull);
+      expect(washOf(tester), theme.fillColor);
       expectSemantics(
         tester,
         findWired<WiredIconButton>(),
@@ -390,7 +392,7 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('an unselected filled toggle keeps only its ring', (
+    testWidgets('an unselected filled toggle is a ring filled with paper', (
       tester,
     ) async {
       await pumpWired(
@@ -403,7 +405,7 @@ void main() {
         theme: theme,
       );
 
-      expect(washOf(tester), isNull);
+      expect(washOf(tester), theme.fillColor);
       expect(glyphColor(tester), theme.textColor);
     });
 
@@ -484,6 +486,33 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(tester.hasRunningAnimations, isFalse);
+    });
+  });
+
+  group('WiredIconButton paper', () {
+    testWidgets('an unwashed button lifts off a coloured card', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        ColoredBox(
+          color: WiredPalette.mint,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: WiredIconButton(
+              icon: const IconData(0xe800),
+              onPressed: () {},
+            ),
+          ),
+        ),
+        theme: theme,
+      );
+      final button = tester.getRect(find.byType(WiredIconButton));
+      expect(
+        pixels.count(theme.fillColor, within: button),
+        greaterThan(button.width * button.height / 5),
+      );
     });
   });
 }

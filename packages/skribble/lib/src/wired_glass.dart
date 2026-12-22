@@ -62,6 +62,7 @@ class WiredGlassStyle {
        );
 
   /// How far the backdrop is blurred, in logical pixels. Zero keeps it sharp.
+  /// [WiredGlassVariant.clear] blurs only a little of this.
   final double blurSigma;
 
   /// How much the backdrop's colour is boosted, so content stays vivid
@@ -69,7 +70,7 @@ class WiredGlassStyle {
   final double saturation;
 
   /// How much paper is mixed into the glass, from 0 (clear) to 1 (opaque).
-  /// Null picks 0.26 on light paper and 0.42 on dark paper.
+  /// Null picks 0.58 on light paper and 0.55 on dark paper.
   final double? frost;
 
   /// The opacity of the hand-drawn rim relative to a card's outline. The
@@ -253,7 +254,7 @@ class WiredGlass extends HookWidget {
     final dark = theme.fillColor.computeLuminance() < 0.2;
     final frosted = style.reduceTransparency;
 
-    final frost = frosted ? 0.94 : style.frost ?? (dark ? 0.55 : 0.26);
+    final frost = frosted ? 0.94 : style.frost ?? (dark ? 0.55 : 0.58);
     final paper = theme.fillColor;
     final Color surface;
     Color? wash;
@@ -261,17 +262,18 @@ class WiredGlass extends HookWidget {
       case WiredGlassVariant.regular:
         surface = paper.withValues(alpha: frost);
       case WiredGlassVariant.clear:
-        surface = paper.withValues(alpha: frosted ? frost : 0.04);
+        // White ink needs more of the night behind it than ink needs of day.
+        surface = paper.withValues(alpha: frosted ? frost : (dark ? .5 : .12));
       case WiredGlassVariant.tinted:
-        wash = tint ?? theme.markerColor;
-        surface = Color.lerp(
-          paper.withValues(alpha: frost),
-          wash.withValues(alpha: math.max(frost, 0.45)),
-          0.5,
-        )!;
+        // A clean tint of the wash, mixed as pigment before the page shows
+        // through. On night paper a mix would go muddy, so the wash stays
+        // whole.
+        final colour = tint ?? theme.markerColor;
+        wash = dark ? colour : WiredPalette.mix(colour, paper, 0.84);
+        surface = wash.withValues(alpha: math.max(frost, 0.92));
       case WiredGlassVariant.prominent:
         surface = (tint ?? theme.accentColor).withValues(
-          alpha: frosted ? 1 : 0.9,
+          alpha: frosted ? 1 : 0.97,
         );
     }
 
@@ -284,30 +286,31 @@ class WiredGlass extends HookWidget {
     final rimAlpha = highContrast ? 1.0 : style.rimStrength;
 
     final groupKey = BackdropGroup.of(context)?.backdropKey;
+    // Clear glass only softens what is behind it, so shapes stay shapes.
+    final blur =
+        style.blurSigma *
+        (highContrast
+            ? 2
+            : variant == WiredGlassVariant.clear
+            ? (dark ? .5 : .3)
+            : 1);
     final filter = ui.ImageFilter.compose(
       outer: ColorFilter.matrix(_saturation(style.saturation)),
       inner: ui.ImageFilter.blur(
-        sigmaX: highContrast ? style.blurSigma * 2 : style.blurSigma,
-        sigmaY: highContrast ? style.blurSigma * 2 : style.blurSigma,
+        sigmaX: blur,
+        sigmaY: blur,
         tileMode: TileMode.mirror,
       ),
     );
 
     // The label is inked for what it sits on: the prominent fill, the tint
-    // the glass shows, or the paper that frosts it. Clear glass shows the
-    // vivid colour behind it, so its label takes the darker ink of the
-    // theme, which reads on bright washes, inside a light halo.
+    // the glass shows, or the paper that frosts it. Clear glass sits on the
+    // page's own scenery, so its label keeps the page's ink inside a denser
+    // halo of its paper.
     final clear = variant == WiredGlassVariant.clear && !frosted;
-    final lighter =
-        theme.textColor.computeLuminance() > paper.computeLuminance()
-        ? theme.textColor
-        : paper;
     final ink = switch (variant) {
       WiredGlassVariant.prominent => theme.inkOn(surface.withValues(alpha: 1)),
-      WiredGlassVariant.tinted when !frosted => theme.inkOn(
-        Color.lerp(paper, wash, 0.5)!,
-      ),
-      _ when clear => theme.inkOn(lighter),
+      WiredGlassVariant.tinted => theme.inkOn(wash!),
       _ => theme,
     };
     Widget content = Padding(padding: padding, child: child);
@@ -556,20 +559,26 @@ class WiredGlassInkBase extends WiredPainterBase {
     if (glint && size.height >= 24 && size.width >= 32) {
       final w = size.width;
       final h = size.height;
-      final k = math.min(radii[0], h / 2);
-      final sy = math.min(h * 0.62, k * 1.5 + 14);
+      // The strokes run just inside the rim and turn with its corners, so
+      // the ink outside them stays whole.
+      final inset = strokeWidth * 1.4 + 3.4;
+      final k = math.max(math.min(radii[0], h / 2), inset + 3);
+      final turn = k - (k - inset) * math.sqrt1_2;
       final top = [
-        PointD(5, sy),
-        PointD(6.2, math.max(math.min(k * 0.55, sy - 4), 8)),
-        PointD(math.max(k * 0.62, 10), 5.2),
-        PointD(math.min(w * 0.42, k + 60), 4),
+        PointD(inset + .4, math.min(h * 0.62, k * 1.5 + 10)),
+        PointD(inset, k),
+        PointD(turn, turn),
+        PointD(k, inset),
+        PointD(math.max(math.min(w * 0.36, k + 56), k + 4), inset + .6),
       ];
-      final kb = math.min(radii[2], h / 2);
-      final ey = h - math.min(h * 0.4, kb * 1.2 + 8);
+      final kb = math.max(math.min(radii[2], h / 2), inset + 3);
+      final turnB = kb - (kb - inset) * math.sqrt1_2;
       final bottom = [
-        PointD(w - math.min(w * 0.2, 40), h - 4.6),
-        PointD(w - math.max(math.min(kb * 0.55, 20), 9), h - 6),
-        PointD(w - 5.6, ey),
+        PointD(w - math.max(math.min(w * 0.2, kb + 24), kb + 4), h - inset),
+        PointD(w - kb, h - inset),
+        PointD(w - turnB, h - turnB),
+        PointD(w - inset, h - kb),
+        PointD(w - inset - .4, h - math.min(h * 0.45, kb * 1.2 + 8)),
       ];
       final glintConfig = drawConfig.copyWith(
         pen: RoughPen.brush,
@@ -577,7 +586,7 @@ class WiredGlassInkBase extends WiredPainterBase {
         seed: drawConfig.seed + 23,
       );
       final glintPaint = WiredBase.pathPainter(
-        strokeWidth * 1.4,
+        strokeWidth * 1.2,
         color: WiredPalette.paper.withValues(alpha: 0.92),
       );
       final transparentFill = WiredBase.fillPainter(const Color(0x00000000));

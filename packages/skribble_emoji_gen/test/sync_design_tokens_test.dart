@@ -47,7 +47,7 @@ void main() {
       jaspr,
       contains("const String kSkribbleAccentP3 = 'oklch(70% 0.232 32)';"),
     );
-    expect(jaspr, contains("const String kSkribbleNightTint3 = '#4f1d4c';"));
+    expect(jaspr, contains("const String kSkribbleNightTint3 = '#5046a7';"));
     expect(jaspr, contains("const String kSkribbleMutedInk = '#6c5984';"));
     expect(jaspr, contains("const String kSkribbleMutedPaper = '#bcb1d3';"));
     expect(jaspr, contains("const String kSkribbleOutlineDisabled = '46%';"));

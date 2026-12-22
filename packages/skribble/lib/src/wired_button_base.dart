@@ -5,6 +5,7 @@ import 'motion/wired_ink_interaction.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_element.dart';
+import 'wired_ink_seed.dart';
 import 'wired_paint.dart';
 import 'wired_theme.dart';
 
@@ -82,10 +83,16 @@ abstract class WiredButtonBase extends HookWidget {
   final WiredInkInteraction? inkInteraction;
 
   /// Varies the hand behind this button's ink. The same seed always draws
-  /// the same wobble, so a row of same-sized buttons needs different seeds to
-  /// stop them reading as copies of each other. Null uses the decoration
-  /// default.
+  /// the same wobble. When null, the hand follows the letters of a text
+  /// label, so neighbouring buttons differ on their own, and a label that
+  /// only counts ("3 left", "2 left") keeps its ink still.
   final int? seed;
+
+  /// The pen settings for this button: the theme's, in the hand picked by
+  /// [seed] or by the label.
+  DrawConfig inkConfig(WiredThemeData theme) => theme.drawConfig.copyWith(
+    seed: theme.drawConfig.seed + (seed ?? wiredLabelSeed(child) ?? 1) - 1,
+  );
 
   /// Builds the shared button chrome around [decorationBuilder].
   ///

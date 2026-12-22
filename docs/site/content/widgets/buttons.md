@@ -5,11 +5,11 @@ description: Hand-drawn button widgets for actions, toggles, and segmented contr
 
 # Buttons
 
-skribble provides a full set of button widgets that replace their Material and Cupertino counterparts with sketchy, hand-drawn borders, hachure fills, and wobbly outlines. Every button reads its palette from `WiredTheme.of(context)` and extends `HookWidget`.
+skribble provides a full set of button widgets that replace their Material and Cupertino counterparts with sketchy, hand-drawn borders, solid washes, and wobbly outlines. Every button reads its palette from `WiredTheme.of(context)` and extends `HookWidget`.
 
 ---
 
-Notebook draws an outlined action with the 1.5px control pen and gives the primary action the 2px pen. Keyboard focus adds a separate solid ring. Changing focus leaves the button’s size and the label’s position unchanged.
+Notebook draws an outlined action with the 1.5px control pen and gives the primary action the 2px pen. An idle button sits on the theme's paper, so it stands out from a tinted panel or a coloured card; a disabled one lets the panel show through. Keyboard focus adds a separate solid ring. Changing focus leaves the button’s size and the label’s position unchanged.
 
 ## WiredButton
 
@@ -31,20 +31,20 @@ WiredButton(
 
 ### Constructor parameters
 
-| Parameter       | Type               | Default                                 | Description                                                      |
-| --------------- | ------------------ | --------------------------------------- | ---------------------------------------------------------------- |
-| `borderRadius`  | `BorderRadius`     | `BorderRadius.all(Radius.circular(10))` | Rough corner radii; use zero for square corners.                 |
-| `child`         | `Widget`           | **required**                            | The button label.                                                |
-| `onPressed`     | `void Function()?` | `null`                                  | Callback when the button is tapped; `null` disables the button.  |
-| `semanticLabel` | `String?`          | `null`                                  | Accessibility label exposed to screen readers.                   |
-| `seed`          | `int?`             | `null`                                  | Varies the hand behind the ink; give neighbours different seeds. |
+| Parameter       | Type               | Default                                 | Description                                                       |
+| --------------- | ------------------ | --------------------------------------- | ----------------------------------------------------------------- |
+| `borderRadius`  | `BorderRadius`     | `BorderRadius.all(Radius.circular(10))` | Rough corner radii; use zero for square corners.                  |
+| `child`         | `Widget`           | **required**                            | The button label.                                                 |
+| `onPressed`     | `void Function()?` | `null`                                  | Callback when the button is tapped; `null` disables the button.   |
+| `semanticLabel` | `String?`          | `null`                                  | Accessibility label exposed to screen readers.                    |
+| `seed`          | `int?`             | `null`                                  | Varies the hand behind the ink. Null follows the label's letters. |
 
 ### Notes
 
-- Rectangular buttons are at least `kWiredButtonHeight` (42) tall and grow with their label, keeping `kWiredButtonPadding` (16 at the sides, 8 above and below) between the ink and the text at any font size or text scale. The padding is the same on every platform: Material's compact desktop density no longer takes 8 pixels off it on macOS, Windows, and Linux.
+- Rectangular buttons are at least `kWiredButtonHeight` (44) tall and grow with their label, keeping `kWiredButtonPadding` (16 at the sides, 8 above and below) between the ink and the text at any font size or text scale. The padding is the same on every platform: Material's compact desktop density no longer takes 8 pixels off it on macOS, Windows, and Linux.
 - Labels are 16 pixels at medium weight (`labelWeight` overrides the weight), so a button's words read at a glance on a phone. A label's own `TextStyle` still wins.
 - Every button is one semantics node: a button with its enabled state, tap and focus actions, and a label. `semanticLabel` replaces the label text rather than being read alongside it.
-- `WiredElevatedButton` and `WiredFilledButton` take the same `seed`, as `WiredOutlinedButton` already did.
+- With `seed` left out, the hand follows the letters of a text label, so neighbouring buttons differ without any help from you. Digits don't count: a label such as "3 left" keeps its ink still as it counts down. `WiredElevatedButton`, `WiredFilledButton`, and `WiredOutlinedButton` work the same way.
 - `WiredButton` uses `theme.controlBorderColor` at rest and `theme.disabledBorderColor` when disabled.
 - Text color inherits from `theme.textColor`.
 - Pass `onPressed: null` to disable the button. Taps are ignored and the label renders with `theme.disabledTextColor`, matching `WiredFilledButton` and the other rectangular button variants.
@@ -53,7 +53,7 @@ WiredButton(
 
 ## WiredElevatedButton
 
-An elevated variant: a solid paper face over a lightly pencilled offset shadow. The shadow's hachure is drawn at 40% of the border colour, so the button lifts without a heavy dark slab.
+An elevated variant: a paper face that stands off the page on a block of ink.
 
 ```dart
 // Live example: elevated-button
@@ -76,8 +76,8 @@ WiredElevatedButton(
 
 ### Notes
 
-- The shadow offset is 2 logical pixels down and right.
-- Both shadow and face use `HachureFiller` with different gap values for depth.
+- The block is solid ink in `theme.controlBorderColor`, 3 logical pixels down and right of the face.
+- A disabled button lies flat: no block, a faded outline, and no paper.
 
 ---
 
@@ -204,7 +204,7 @@ HookBuilder(
 
 ### Notes
 
-- The circular forms use `WiredCircleBase` with a 0.9 diameter ratio; the extended form uses a pill-shaped `RoughBoxDecoration` at least 56px tall, which grows with larger text.
+- The circular forms reach out to the size they promise, in the full pen, with an icon half as wide drawn at weight 600; the extended form uses a pill-shaped `RoughBoxDecoration` at least 56px tall, which grows with larger text.
 - Taps, hover, keyboard focus, and Enter or Space activation are handled without a Material ancestor, and pressing presses the ink like the other buttons.
 - Typically placed in `WiredScaffold.floatingActionButton`, or as the `leading` widget of a `WiredNavigationRail`.
 
@@ -212,7 +212,7 @@ HookBuilder(
 
 ## WiredIconButton
 
-An icon button enclosed in a hand-drawn circle border with no fill. Ideal for toolbar actions and compact controls. Mirrors Material's `IconButton`, including its filled, tonal, and outlined forms and its toggle behaviour.
+An icon button in a hand-drawn circle on the theme's paper. Ideal for toolbar actions and compact controls. Mirrors Material's `IconButton`, including its filled, tonal, and outlined forms and its toggle behaviour.
 
 ```dart
 // Live example: icon-button
@@ -300,8 +300,8 @@ HookBuilder(
 
 - The inner icon renders at `iconSize`, which defaults to 50% of `size`.
 - A button drawn smaller than 48 pixels still takes taps across 48x48 (`kWiredMinTapTarget`), with the circle centred in a `WiredTapTarget`. Toolbars in the storybook and example app draw it at 48.
-- The standard and outlined circles use `RoughFilter.noFiller` so only the hand-drawn border is visible.
-- With `onPressed: null` and no explicit `color` or `iconColor`, the glyph uses `theme.disabledTextColor`, and a filled or tonal wash fades to 35%.
+- The standard and outlined circles are filled with the theme's paper, so they lift off a coloured card. The filled button, and any toggled one, takes the full pen.
+- With `onPressed: null` and no explicit `color` or `iconColor`, the glyph uses `theme.disabledTextColor`, and a filled or tonal wash fades to 35%. A disabled button without a wash has no paper either.
 - Built on `package:flutter/widgets.dart` alone: no Material `IconButton` underneath, so it works in a `SkribbleApp` without a Material ancestor.
 
 ---
@@ -358,17 +358,17 @@ WiredTextButton(
 
 ### Notes
 
-- A hand-drawn underline in the theme's ink runs 5 pixels under the label and as wide as it, inside the tap target, so it stays with the words at every text scale without touching them. It ignores pointer events, so taps go to the button.
-- The underline is drawn with `WiredLineBase` spanning the intrinsic width of the child.
+- A hand-drawn underline in the control pen runs close under the label and as wide as it, clear of the tails of letters such as g and y, and stays with the words at every text scale. It ignores pointer events, so taps go to the button.
+- The label takes the same size and weight as every other button's: 16 pixels, medium.
 - Good for inline-style links within paragraphs of text.
 - There is deliberately no `borderRadius`: the text button draws a line, not a box.
-- The label keeps `kWiredInkPadding` (12 at the sides, 8 above and below) at every text scale and on every platform, so the underline never touches it. A disabled label uses `theme.disabledTextColor`.
+- The label keeps `kWiredInkPadding` (12 at the sides, 8 above and below) at every text scale and on every platform, so nothing beside the button crowds it. A disabled label uses `theme.disabledTextColor`.
 
 ---
 
 ## WiredToggleButtons
 
-A multi-toggle button group where each button gets a sketchy rectangle border. Selected buttons receive the theme's `markerColor` wash; unselected buttons remain transparent.
+A row of buttons that toggle on their own, joined inside one rounded outline like a `WiredSegmentedButton`. Selected buttons are washed with the theme's `markerColor` and inked all the way round in the full pen; the rest are bare paper.
 
 ```dart
 // Live example: toggle-buttons
@@ -397,7 +397,7 @@ HookBuilder(
 | `children`          | `List<Widget>`       | **required** | Button labels.                                                 |
 | `isSelected`        | `List<bool>`         | **required** | Selection state per button. Must match `children` length.      |
 | `onPressed`         | `ValueChanged<int>?` | `null`       | Called with the tapped index.                                  |
-| `height`            | `double`             | `42`         | Least height of each toggle button; it grows with larger text. |
+| `height`            | `double`             | `44`         | Least height of each toggle button; it grows with larger text. |
 | `horizontalPadding` | `double`             | `16`         | Horizontal padding inside each button.                         |
 
 ### Notes
@@ -443,19 +443,20 @@ HookBuilder(
 
 ### WiredSegmentedButton parameters
 
-| Parameter               | Type                          | Default      | Description                                       |
-| ----------------------- | ----------------------------- | ------------ | ------------------------------------------------- |
-| `segments`              | `List<WiredButtonSegment<T>>` | **required** | The available segments.                           |
-| `selected`              | `Set<T>`                      | **required** | Currently selected values.                        |
-| `onSelectionChanged`    | `void Function(Set<T>)?`      | `null`       | Called when selection changes.                    |
-| `multiSelectionEnabled` | `bool`                        | `false`      | Allow selecting multiple segments simultaneously. |
+| Parameter               | Type                          | Default      | Description                                                                        |
+| ----------------------- | ----------------------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `segments`              | `List<WiredButtonSegment<T>>` | **required** | The available segments.                                                            |
+| `selected`              | `Set<T>`                      | **required** | Currently selected values.                                                         |
+| `onSelectionChanged`    | `void Function(Set<T>)?`      | `null`       | Called when selection changes.                                                     |
+| `multiSelectionEnabled` | `bool`                        | `false`      | Allow selecting multiple segments simultaneously.                                  |
+| `expanded`              | `bool`                        | `false`      | Share the full width equally instead of hugging each label. Needs a bounded width. |
 
 ### Notes
 
 - The outer container uses `WiredRoundedRectangleBase` with 8px border radius.
 - The outer border and vertical dividers use `theme.controlBorderColor` when enabled.
-- Selected segments are washed with the theme's `markerColor` via `RoughBoxDecoration`. (They used a hachure fill, whose lines ran through the label.)
-- Segment labels use `theme.textColor`.
+- A selected segment is washed with the theme's `markerColor`, inside the outline and round its corners, and inked all the way round in the full pen, with a bold label in `theme.onMarkerColor`.
+- The other segments are bare paper, with labels in `theme.idleLabelColor`: the full ink by day, and a step quieter on night paper, where white ink glows.
 - Each segment is focusable, activates with Enter or Space, and reports a button with its selected state. `onSelectionChanged: null` disables every segment.
 
 ---

@@ -7,6 +7,18 @@ import 'package:skribble/skribble.dart';
 
 import '../helpers/skribble_test_support.dart';
 
+/// The ink a button's outline and wash are drawn with.
+RoughBoxDecoration _inkOf(WidgetTester tester, Finder button) {
+  final surface = find.descendant(
+    of: button,
+    matching: find.byWidgetPredicate(
+      (w) => w is Container && w.decoration is RoughBoxDecoration,
+    ),
+  );
+  return tester.widget<Container>(surface.first).decoration!
+      as RoughBoxDecoration;
+}
+
 /// Keyboard, focus, and semantics contracts shared by skribble's leaf
 /// controls: every control can be reached with Tab and activated with Enter
 /// or Space, a disabled control can be neither, and assistive technology
@@ -131,8 +143,8 @@ void main() {
         );
         final color = paragraph.text.style?.color;
         if (entry.key == 'WiredFilledButton') {
-          // Filled buttons keep their contrast-picked label at 75% opacity.
-          expect(color?.a, closeTo(0.75, 0.01));
+          // Filled buttons keep their contrast-picked label, softened.
+          expect(color?.a, closeTo(0.66, 0.01));
         } else {
           expect(color, disabled);
         }
@@ -213,17 +225,25 @@ void main() {
         WiredButton(onPressed: () {}, seed: 42, child: const Text('Save')),
       );
 
-      final decorated = tester.widget<Container>(
-        find
-            .descendant(
-              of: findWired<WiredButton>(),
-              matching: find.byWidgetPredicate(
-                (w) => w is Container && w.decoration is RoughBoxDecoration,
-              ),
-            )
-            .first,
-      );
-      expect((decorated.decoration! as RoughBoxDecoration).seed, 42);
+      expect(_inkOf(tester, findWired<WiredButton>()).drawConfig?.seed, 42);
+    });
+
+    testWidgets('a button without a seed takes its hand from its label', (
+      tester,
+    ) async {
+      Future<int?> seedOf(String label) async {
+        await pumpWired(
+          tester,
+          WiredButton(onPressed: () {}, child: Text(label)),
+        );
+        return _inkOf(tester, findWired<WiredButton>()).drawConfig?.seed;
+      }
+
+      final save = await seedOf('Save');
+      expect(await seedOf('Share'), isNot(save));
+      expect(await seedOf('Save'), save);
+      // Counting down does not redraw the ink.
+      expect(await seedOf('3 left'), await seedOf('2 left'));
     });
   });
 
@@ -664,16 +684,22 @@ void main() {
           theme: WiredThemeData(fillColor: paper),
         );
 
-        final paperBoxes = find.descendant(
+        final paperSheets = find.descendant(
           of: find.byWidget(surface),
           matching: find.byWidgetPredicate(
-            (w) =>
-                w is DecoratedBox &&
-                w.decoration is BoxDecoration &&
-                (w.decoration as BoxDecoration).color == paper,
+            (w) => switch (w) {
+              WiredCanvas(
+                fillerType: RoughFilter.solidFiller,
+                painter: WiredRoundedRectangleBase(:final fillColor),
+              ) =>
+                fillColor == paper,
+              DecoratedBox(decoration: BoxDecoration(:final color)) =>
+                color == paper,
+              _ => false,
+            },
           ),
         );
-        expect(paperBoxes, findsWidgets, reason: '${surface.runtimeType}');
+        expect(paperSheets, findsWidgets, reason: '${surface.runtimeType}');
         final white = find.descendant(
           of: find.byWidget(surface),
           matching: find.byWidgetPredicate(
@@ -774,7 +800,7 @@ void main() {
         ),
       );
 
-      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 70);
+      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 74);
     });
   });
 
@@ -840,14 +866,24 @@ void main() {
       theme: theme,
     );
 
-    final decorated = tester.widget<Container>(
-      find
-          .ancestor(of: find.text('Day'), matching: find.byType(Container))
-          .first,
+    final pixels = await paintWired(
+      tester,
+      WiredSegmentedButton<int>(
+        segments: const [
+          WiredButtonSegment(value: 1, label: Text('Day')),
+          WiredButtonSegment(value: 2, label: Text('Week')),
+        ],
+        selected: const {1},
+        onSelectionChanged: (_) {},
+      ),
+      theme: theme,
     );
-    final decoration = decorated.decoration! as RoughBoxDecoration;
-    expect(decoration.filler, isA<SolidFiller>());
-    expect(decoration.fillStyle?.color, theme.markerColor);
+    final day = tester.getRect(find.text('Day'));
+    final week = tester.getRect(find.text('Week'));
+    // The wash runs under the word without a gap between strokes.
+    expect(pixels.at(day.topLeft - const Offset(4, 0)), theme.markerColor);
+    expect(pixels.at(day.bottomRight + const Offset(4, 0)), theme.markerColor);
+    expect(pixels.count(theme.markerColor, within: week), 0);
   });
 
   testWidgets('WiredSwitch paints a supplied inactive colour', (tester) async {

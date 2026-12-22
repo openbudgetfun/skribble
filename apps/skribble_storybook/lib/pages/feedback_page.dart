@@ -22,54 +22,58 @@ class FeedbackPage extends HookWidget {
 
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const Text('Feedback'),
       ),
       body: ShowcaseList(
+        sky: 3,
+        seed: 6,
+        guest: '🐤',
+        tagline: 'Little notes that say how it’s going.',
         children: [
-          ShowcaseSection(
-            index: 0,
-            title: 'WiredAnimatedIcon',
-            children: [
-              ComponentShowcase(
-                title: 'Animated Icon',
-                description: 'Morphing icon with hand-drawn styling.',
-                child: _AnimatedIconDemo(),
-              ),
-            ],
-          ),
           ShowcaseSection(
             index: 1,
             title: 'WiredMaterialBanner',
+            lead: true,
             children: [
               ComponentShowcase(
                 title: 'Banner',
-                description: 'Persistent top-of-screen message.',
+                description: 'A message that stays until you answer it.',
                 child: WiredMaterialBanner(
-                  leading: const WiredIcon(icon: Icons.warning_amber),
-                  content: const Text('Your account is about to expire.'),
+                  leading: WiredDoodle(
+                    kind: WiredDoodleKind.cloud,
+                    size: 40,
+                    fillColor: WiredTheme.of(context).accentAt(1),
+                  ),
+                  content: const Text('It might rain on the picnic.'),
                   actions: [
                     WiredOutlinedButton(
                       onPressed: () {},
-                      child: const Text('Dismiss'),
+                      child: const Text('Not now'),
                     ),
                     WiredFilledButton(
                       onPressed: () {},
-                      child: const Text('Renew'),
+                      child: const Text('Pack a brolly'),
                     ),
                   ],
                 ),
               ),
               ComponentShowcase(
-                title: 'Actions Below',
+                title: 'Actions below',
+                description: 'What to do next, on a line of its own.',
                 child: WiredMaterialBanner(
                   forceActionsBelow: true,
-                  leading: const WiredIcon(icon: Icons.info_outline),
-                  content: const Text('A new update is available.'),
+                  leading: WiredDoodle(
+                    kind: WiredDoodleKind.sprout,
+                    size: 40,
+                    fillColor: WiredTheme.of(context).accentAt(3),
+                  ),
+                  content: const Text('The seedlings are thirsty.'),
                   actions: [
                     WiredOutlinedButton(
                       onPressed: () {},
-                      child: const Text('Update now'),
+                      child: const Text('Water them'),
                     ),
                   ],
                 ),
@@ -81,11 +85,12 @@ class FeedbackPage extends HookWidget {
             title: 'WiredProgress',
             children: [
               ComponentShowcase(
-                title: 'Linear Progress',
+                title: 'Linear progress',
                 description:
                     'A sky-blue fill that glides to each new value. Without a '
                     'value it sweeps, for work of unknown length.',
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     WiredProgress(
                       value: progress.value,
@@ -98,10 +103,10 @@ class FeedbackPage extends HookWidget {
                           : progress.value + .25,
                       child: const Text('Make progress'),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 32),
                     // An indeterminate bar sweeps until the work is done.
                     WiredProgress(
-                      value: working.value ? null : 1,
+                      value: working.value ? null : 0,
                       semanticLabel: 'Working',
                     ),
                     const SizedBox(height: 12),
@@ -115,14 +120,25 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
+            index: 0,
+            title: 'WiredAnimatedIcon',
+            children: [
+              ComponentShowcase(
+                title: 'Animated icon',
+                description: 'One icon turns into another.',
+                child: _AnimatedIconDemo(),
+              ),
+            ],
+          ),
+          ShowcaseSection(
             index: 3,
             title: 'WiredCircularProgress',
             children: [
               ComponentShowcase(
-                title: 'Circular Progress',
-                description: 'Hand-drawn arc animation.',
+                title: 'Circular progress',
+                description: 'A ring, coloured in as the work gets done.',
                 child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     WiredCircularProgress(value: 0.25, size: 60),
                     WiredCircularProgress(value: 0.5, size: 60),
@@ -138,25 +154,20 @@ class FeedbackPage extends HookWidget {
             title: 'WiredCupertinoActivityIndicator',
             children: [
               ComponentShowcase(
-                title: 'Activity Indicator',
-                description:
-                    'iOS-style sunburst spinner with hand-drawn strokes. '
-                    'Flip the animation toggle to watch it spin.',
+                title: 'Activity indicator',
+                description: 'A sunburst that spins while you wait.',
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     WiredCupertinoActivityIndicator(
+                      radius: 22,
                       animating: indicatorAnimating.value,
                     ),
-                    const SizedBox(height: 12),
-                    TextButton.icon(
+                    const SizedBox(height: 16),
+                    WiredOutlinedButton(
                       onPressed: () =>
                           indicatorAnimating.value = !indicatorAnimating.value,
-                      icon: WiredIcon(
-                        icon: indicatorAnimating.value
-                            ? Icons.pause
-                            : Icons.play_arrow,
-                      ),
-                      label: Text(
+                      child: Text(
                         indicatorAnimating.value
                             ? 'Stop animation'
                             : 'Start animation',
@@ -168,21 +179,19 @@ class FeedbackPage extends HookWidget {
               ComponentShowcase(
                 title: 'Sizes',
                 child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  spacing: 28,
                   children: [
+                    WiredCupertinoActivityIndicator(animating: false),
                     WiredCupertinoActivityIndicator(
-                      radius: 7,
+                      radius: 14,
                       animating: false,
                     ),
                     WiredCupertinoActivityIndicator(
+                      radius: 20,
                       animating: false,
                     ),
                     WiredCupertinoActivityIndicator(
-                      radius: 16,
-                      animating: false,
-                    ),
-                    WiredCupertinoActivityIndicator(
-                      radius: 22,
+                      radius: 28,
                       animating: false,
                     ),
                   ],
@@ -196,37 +205,57 @@ class FeedbackPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Dialog',
-                description: 'Hand-drawn rectangle dialog.',
-                child: WiredButton(
-                  onPressed: () {
-                    unawaited(
-                      showDialog<void>(
-                        context: context,
-                        builder: (ctx) => WiredDialog(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                'Hello!',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
+                description: 'A note that needs an answer.',
+                child: _Preview(
+                  stage: const _Stage(
+                    seed: 31,
+                    child: _Slip(
+                      title: 'The daisies are out',
+                      line: 'Shall we pick a bunch?',
+                      answers: ['Leave them', 'Pick some'],
+                    ),
+                  ),
+                  child: WiredButton(
+                    onPressed: () {
+                      unawaited(
+                        showDialog<void>(
+                          context: context,
+                          builder: (ctx) => WiredDialog(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Text(
+                                  'The daisies are out',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 12),
-                              const Text('This is a hand-drawn dialog.'),
-                              const SizedBox(height: 16),
-                              WiredButton(
-                                onPressed: () => Navigator.pop(ctx),
-                                child: const Text('Close'),
-                              ),
-                            ],
+                                const SizedBox(height: 12),
+                                const Text('Shall we pick a bunch?'),
+                                const SizedBox(height: 16),
+                                Wrap(
+                                  spacing: 12,
+                                  runSpacing: 8,
+                                  children: [
+                                    WiredOutlinedButton(
+                                      onPressed: () => Navigator.pop(ctx),
+                                      child: const Text('Leave them'),
+                                    ),
+                                    WiredFilledButton(
+                                      onPressed: () => Navigator.pop(ctx),
+                                      child: const Text('Pick some'),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                  child: const Text('Show Dialog'),
+                      );
+                    },
+                    child: const Text('Show dialog'),
+                  ),
                 ),
               ),
             ],
@@ -236,16 +265,24 @@ class FeedbackPage extends HookWidget {
             title: 'WiredSnackBar',
             children: [
               ComponentShowcase(
-                title: 'Snack Bar',
-                description: 'Hand-drawn snack bar content.',
-                child: WiredButton(
-                  onPressed: () {
-                    showWiredSnackBar(
-                      context,
-                      content: const Text('This is a wired snack bar!'),
-                    );
-                  },
-                  child: const Text('Show Snack Bar'),
+                title: 'Snack bar',
+                description: 'A quick word at the foot of the page.',
+                child: _Preview(
+                  stage: const _Stage(
+                    seed: 32,
+                    room: 76,
+                    alignment: Alignment.bottomCenter,
+                    child: _Slip(line: 'Picnic saved for Saturday.'),
+                  ),
+                  child: WiredButton(
+                    onPressed: () {
+                      showWiredSnackBar(
+                        context,
+                        content: const Text('Picnic saved for Saturday.'),
+                      );
+                    },
+                    child: const Text('Show snack bar'),
+                  ),
                 ),
               ),
             ],
@@ -255,39 +292,51 @@ class FeedbackPage extends HookWidget {
             title: 'WiredBottomSheet',
             children: [
               ComponentShowcase(
-                title: 'Bottom Sheet',
-                description: 'Hand-drawn top border bottom sheet.',
-                child: WiredButton(
-                  onPressed: () {
-                    unawaited(
-                      showWiredBottomSheet<void>(
-                        context: context,
-                        builder: (ctx) => SizedBox(
-                          height: 200,
-                          child: Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Text(
-                                  'Bottom Sheet',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
+                title: 'Bottom sheet',
+                description: 'A sheet of paper that slides up.',
+                child: _Preview(
+                  stage: const _Stage(
+                    seed: 33,
+                    alignment: Alignment.bottomCenter,
+                    bleeds: true,
+                    child: _Slip(
+                      handle: true,
+                      title: 'What shall we pack?',
+                      line: 'Buns, lemonade and a kite.',
+                    ),
+                  ),
+                  child: WiredButton(
+                    onPressed: () {
+                      unawaited(
+                        showWiredBottomSheet<void>(
+                          context: context,
+                          builder: (ctx) => SizedBox(
+                            height: 200,
+                            child: Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Text(
+                                    'Bottom sheet',
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 12),
-                                WiredButton(
-                                  onPressed: () => Navigator.pop(ctx),
-                                  child: const Text('Close'),
-                                ),
-                              ],
+                                  const SizedBox(height: 12),
+                                  WiredButton(
+                                    onPressed: () => Navigator.pop(ctx),
+                                    child: const Text('Close'),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                  child: const Text('Show Bottom Sheet'),
+                      );
+                    },
+                    child: const Text('Show bottom sheet'),
+                  ),
                 ),
               ),
             ],
@@ -298,10 +347,26 @@ class FeedbackPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Tooltip',
-                description: 'Tooltip with hand-drawn decoration.',
-                child: const WiredTooltip(
-                  message: 'This is a tooltip!',
-                  child: Text('Hover or long-press me'),
+                description: 'A label that appears on hover or long press.',
+                child: Wrap(
+                  spacing: 12,
+                  children: [
+                    WiredIconButton(
+                      icon: Icons.wb_sunny_outlined,
+                      tooltip: 'Hello, sunshine!',
+                      onPressed: () {},
+                    ),
+                    WiredIconButton(
+                      icon: Icons.umbrella_outlined,
+                      tooltip: 'Just in case',
+                      onPressed: () {},
+                    ),
+                    WiredIconButton(
+                      icon: Icons.park_outlined,
+                      tooltip: 'Meet by the big oak',
+                      onPressed: () {},
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -312,16 +377,19 @@ class FeedbackPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Badge',
-                description: 'Small circle overlay on child.',
+                description: 'A count or a dot on the corner of an icon.',
                 child: const Row(
                   children: [
                     WiredBadge(
                       label: '3',
-                      child: WiredIcon(icon: Icons.mail, size: 32),
+                      child: WiredIcon(icon: Icons.mail_outline, size: 32),
                     ),
                     SizedBox(width: 24),
                     WiredBadge(
-                      child: WiredIcon(icon: Icons.notifications, size: 32),
+                      child: WiredIcon(
+                        icon: Icons.notifications_none,
+                        size: 32,
+                      ),
                     ),
                   ],
                 ),
@@ -333,30 +401,50 @@ class FeedbackPage extends HookWidget {
             title: 'WiredCupertinoAlertDialog',
             children: [
               ComponentShowcase(
-                title: 'Cupertino Alert Dialog',
-                description: 'iOS-style alert with sketchy borders.',
-                child: WiredButton(
-                  onPressed: () {
-                    unawaited(
-                      showWiredCupertinoDialog<void>(
-                        context: context,
-                        title: const Text('Delete Photo'),
-                        content: const Text('This action cannot be undone.'),
-                        actions: [
-                          WiredCupertinoDialogAction(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Cancel'),
-                          ),
-                          WiredCupertinoDialogAction(
-                            onPressed: () => Navigator.pop(context),
-                            isDestructiveAction: true,
-                            child: const Text('Delete'),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                  child: const Text('Show Alert Dialog'),
+                title: 'Cupertino alert dialog',
+                description: 'An alert in the iOS layout.',
+                child: _Preview(
+                  stage: _Stage(
+                    seed: 33,
+                    child: WiredCupertinoAlertDialog(
+                      title: const Text('Rain by teatime'),
+                      content: const Text('Shall we bring the picnic in?'),
+                      actions: [
+                        WiredCupertinoDialogAction(
+                          onPressed: () {},
+                          child: const Text('Stay out'),
+                        ),
+                        WiredCupertinoDialogAction(
+                          onPressed: () {},
+                          isDefaultAction: true,
+                          child: const Text('Bring it in'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  child: WiredButton(
+                    onPressed: () {
+                      unawaited(
+                        showWiredCupertinoDialog<void>(
+                          context: context,
+                          title: const Text('Delete photo?'),
+                          content: const Text('This action cannot be undone.'),
+                          actions: [
+                            WiredCupertinoDialogAction(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Cancel'),
+                            ),
+                            WiredCupertinoDialogAction(
+                              onPressed: () => Navigator.pop(context),
+                              isDestructiveAction: true,
+                              child: const Text('Delete'),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                    child: const Text('Show alert dialog'),
+                  ),
                 ),
               ),
             ],
@@ -366,39 +454,63 @@ class FeedbackPage extends HookWidget {
             title: 'WiredCupertinoActionSheet',
             children: [
               ComponentShowcase(
-                title: 'Cupertino Action Sheet',
-                description: 'iOS-style action sheet with sketchy borders.',
-                child: WiredButton(
-                  onPressed: () {
-                    unawaited(
-                      showWiredCupertinoActionSheet<void>(
-                        context: context,
-                        title: const Text('Share Photo'),
-                        message: const Text('Choose how to share'),
-                        actions: [
-                          WiredCupertinoActionSheetAction(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('AirDrop'),
-                          ),
-                          WiredCupertinoActionSheetAction(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Messages'),
-                          ),
-                          WiredCupertinoActionSheetAction(
-                            onPressed: () => Navigator.pop(context),
-                            isDestructiveAction: true,
-                            child: const Text('Delete'),
-                          ),
-                        ],
-                        cancelButton: WiredCupertinoActionSheetAction(
-                          onPressed: () => Navigator.pop(context),
-                          isDefaultAction: true,
-                          child: const Text('Cancel'),
+                title: 'Cupertino action sheet',
+                description: 'Choices from the foot of the screen.',
+                child: _Preview(
+                  stage: _Stage(
+                    seed: 35,
+                    room: 36,
+                    child: WiredCupertinoActionSheet(
+                      message: const Text('Send a postcard from the meadow'),
+                      actions: [
+                        WiredCupertinoActionSheetAction(
+                          onPressed: () {},
+                          child: const Text('To Grandma'),
                         ),
+                        WiredCupertinoActionSheetAction(
+                          onPressed: () {},
+                          child: const Text('To the snail'),
+                        ),
+                      ],
+                      cancelButton: WiredCupertinoActionSheetAction(
+                        onPressed: () {},
+                        isDefaultAction: true,
+                        child: const Text('Not today'),
                       ),
-                    );
-                  },
-                  child: const Text('Show Action Sheet'),
+                    ),
+                  ),
+                  child: WiredButton(
+                    onPressed: () {
+                      unawaited(
+                        showWiredCupertinoActionSheet<void>(
+                          context: context,
+                          title: const Text('Share photo'),
+                          message: const Text('Choose how to share'),
+                          actions: [
+                            WiredCupertinoActionSheetAction(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('AirDrop'),
+                            ),
+                            WiredCupertinoActionSheetAction(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Messages'),
+                            ),
+                            WiredCupertinoActionSheetAction(
+                              onPressed: () => Navigator.pop(context),
+                              isDestructiveAction: true,
+                              child: const Text('Delete'),
+                            ),
+                          ],
+                          cancelButton: WiredCupertinoActionSheetAction(
+                            onPressed: () => Navigator.pop(context),
+                            isDefaultAction: true,
+                            child: const Text('Cancel'),
+                          ),
+                        ),
+                      );
+                    },
+                    child: const Text('Show action sheet'),
+                  ),
                 ),
               ),
             ],
@@ -408,23 +520,29 @@ class FeedbackPage extends HookWidget {
             title: 'WiredContextMenu',
             children: [
               ComponentShowcase(
-                title: 'Context Menu',
-                description: 'Long press to show hand-drawn menu overlay.',
+                title: 'Context menu',
+                description: 'Press and hold for a menu of actions.',
                 child: WiredContextMenu(
                   actions: const [
-                    WiredContextMenuAction(label: 'Copy', icon: Icons.copy),
-                    WiredContextMenuAction(label: 'Share', icon: Icons.share),
+                    WiredContextMenuAction(
+                      label: 'Copy',
+                      icon: Icons.copy_outlined,
+                    ),
+                    WiredContextMenuAction(
+                      label: 'Share',
+                      icon: Icons.share_outlined,
+                    ),
                     WiredContextMenuAction(
                       label: 'Delete',
-                      icon: Icons.delete,
+                      icon: Icons.delete_outline,
                       isDestructive: true,
                     ),
                   ],
                   child: WiredCard(
-                    child: const Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text('Long press this card'),
-                    ),
+                    height: null,
+                    color: WiredTheme.of(context).accentAt(4),
+                    padding: const EdgeInsets.all(16),
+                    child: const Text('Press and hold this card'),
                   ),
                 ),
               ),
@@ -436,7 +554,7 @@ class FeedbackPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Scrollbar',
-                description: 'Styled scrollbar with sketchy thumb.',
+                description: 'A pencilled thumb that keeps your place.',
                 child: SizedBox(
                   height: 120,
                   child: WiredScrollbar(
@@ -463,8 +581,8 @@ class FeedbackPage extends HookWidget {
             title: 'WiredAboutDialog',
             children: [
               ComponentShowcase(
-                title: 'About Dialog',
-                description: 'Hand-drawn about dialog with app info.',
+                title: 'About dialog',
+                description: 'The name, the version and the thanks.',
                 child: WiredButton(
                   onPressed: () {
                     unawaited(
@@ -477,7 +595,7 @@ class FeedbackPage extends HookWidget {
                       ),
                     );
                   },
-                  child: const Text('Show About'),
+                  child: const Text('Show about'),
                 ),
               ),
             ],
@@ -487,9 +605,8 @@ class FeedbackPage extends HookWidget {
             title: 'WiredLicensePage',
             children: [
               ComponentShowcase(
-                title: 'License Page',
-                description:
-                    'Full-screen page listing packages from LicenseRegistry.',
+                title: 'Licence page',
+                description: 'Every package that helped, on one page.',
                 child: WiredButton(
                   onPressed: () {
                     unawaited(
@@ -500,7 +617,7 @@ class FeedbackPage extends HookWidget {
                       ),
                     );
                   },
-                  child: const Text('Show Licenses'),
+                  child: const Text('Show licences'),
                 ),
               ),
             ],
@@ -511,9 +628,7 @@ class FeedbackPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Getting the pens ready',
-                description:
-                    'Full-screen wait for app startup. The default mark style '
-                    'sketches the brand mark, then hands over to WiredLogo.',
+                description: 'The logo draws itself while your app wakes up.',
                 child: Column(
                   children: [
                     SizedBox(
@@ -543,6 +658,209 @@ class FeedbackPage extends HookWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A button that opens something, beside a small picture of what opens.
+class _Preview extends HookWidget {
+  const _Preview({required this.stage, required this.child});
+
+  final Widget stage;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // The button already says what it opens. The picture's frame starts where
+    // the words over it do.
+    final picture = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: ExcludeSemantics(child: IgnorePointer(child: stage)),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxWidth >= 480
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                child,
+                const SizedBox(width: 24),
+                Expanded(child: picture),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [picture, const SizedBox(height: 16), child],
+            ),
+    );
+  }
+}
+
+/// A small screen looking out on a meadow, with a slip of paper on it.
+class _Stage extends HookWidget {
+  const _Stage({
+    required this.seed,
+    required this.child,
+    this.room = 20,
+    this.alignment = Alignment.center,
+    this.bleeds = false,
+  });
+
+  /// Which meadow lies behind the paper.
+  final int seed;
+
+  /// How much of the view shows above the paper.
+  final double room;
+
+  final Alignment alignment;
+
+  /// Whether the paper runs off the bottom of the screen, as a sheet does.
+  final bool bleeds;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: alignment,
+      children: [
+        Positioned.fill(
+          child: WiredMeadow(
+            height: 0,
+            groundHeight: 64,
+            seed: seed,
+            sunPosition: .8,
+            clouds: true,
+            visitors: false,
+            // Open grass: a panel in front would cut every flower in half.
+            flowerDensity: 0,
+            duration: Duration.zero,
+          ),
+        ),
+        if (bleeds) ...[
+          ClipRect(
+            clipper: const _Screen(),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 48, 12, 0),
+              // Its foot is past the bottom of the screen.
+              child: Transform.translate(
+                offset: const Offset(0, 14),
+                child: child,
+              ),
+            ),
+          ),
+          // The sheet covers the screen's own edge, so it is inked again.
+          Positioned(
+            left: 13,
+            right: 13,
+            bottom: 1,
+            height: 1,
+            child: ColoredBox(color: WiredTheme.of(context).borderColor),
+          ),
+        ] else
+          Padding(padding: EdgeInsets.fromLTRB(12, room, 12, 20), child: child),
+      ],
+    );
+  }
+}
+
+/// The part of a [_Stage] inside its frame.
+class _Screen extends CustomClipper<Rect> {
+  const _Screen();
+
+  @override
+  Rect getClip(Size size) => Offset.zero & Size(size.width, size.height - 1);
+
+  @override
+  bool shouldReclip(_Screen oldClipper) => false;
+}
+
+/// The slip of paper on a [_Stage].
+class _Slip extends HookWidget {
+  const _Slip({
+    required this.line,
+    this.title,
+    this.answers = const [],
+    this.handle = false,
+  });
+
+  final String line;
+  final String? title;
+
+  /// The choices at its foot, the last of them the loud one.
+  final List<String> answers;
+
+  /// Whether it shows the grip a sheet is dragged by.
+  final bool handle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    // Paper that floats over the page is outlined with the control pen, as
+    // WiredDialog and WiredSnackBarContent draw it.
+    return WiredTheme(
+      data: theme.copyWith(
+        strokeWidth: theme.controlStrokeWidth,
+        softenBorders: false,
+      ),
+      child: WiredCard(
+        height: null,
+        color: theme.fillColor,
+        seed: line.length,
+        padding: EdgeInsets.fromLTRB(12, 12, 12, handle ? 30 : 12),
+        child: WiredTheme(
+          data: theme,
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (handle) ...[
+                  Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: theme.surfaceBorderColor(),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (title case final title?)
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                Text(line, textAlign: TextAlign.center),
+                if (answers.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final (i, answer) in answers.indexed)
+                        if (i == answers.length - 1)
+                          WiredFilledButton(
+                            onPressed: () {},
+                            child: Text(answer),
+                          )
+                        else
+                          WiredOutlinedButton(
+                            onPressed: () {},
+                            child: Text(answer),
+                          ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

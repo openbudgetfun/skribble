@@ -44,32 +44,25 @@ class WiredCupertinoAlertDialog extends HookWidget {
     final theme = WiredTheme.of(context);
     final stackActions =
         actions.length > 2 ||
-        MediaQuery.textScalerOf(context).scale(17) > 17 * 1.5;
+        MediaQuery.textScalerOf(context).scale(17) > 17 * 1.2;
     return buildWiredElement(
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 270, minWidth: 270),
           child: Stack(
             children: [
-              // The theme's paper sits under the ink, so the whole line shows
-              // and the text keeps its contrast in dark themes.
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: theme.fillColor,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-              ),
-              // Sketchy border
+              // The theme's paper inside a sketchy border, which it follows,
+              // so no paper shows outside the line and the text keeps its
+              // contrast in dark themes.
               Positioned.fill(
                 child: WiredCanvas(
                   painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.surfaceStrokeWidth,
+                    strokeWidth: theme.controlStrokeWidth,
                     borderRadius: BorderRadius.circular(14),
-                    borderColor: theme.surfaceBorderColor(),
+                    fillColor: theme.fillColor,
+                    borderColor: theme.borderColor,
                   ),
-                  fillerType: RoughFilter.noFiller,
+                  fillerType: RoughFilter.solidFiller,
                 ),
               ),
               // Content
@@ -97,8 +90,8 @@ class WiredCupertinoAlertDialog extends HookWidget {
                         if (content != null)
                           DefaultTextStyle.merge(
                             style: TextStyle(
-                              color: theme.textColor.withValues(alpha: 0.7),
-                              fontSize: 13,
+                              color: theme.secondaryTextColor,
+                              fontSize: 15,
                             ),
                             textAlign: TextAlign.center,
                             child: content!,

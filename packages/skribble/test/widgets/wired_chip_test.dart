@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -162,6 +163,31 @@ void main() {
       expect(
         chip.right - tester.getRect(label).right,
         greaterThanOrEqualTo(kWiredButtonPadding.right - 0.01),
+      );
+    });
+  });
+
+  group('WiredChip paper', () {
+    testWidgets('stands on paper of its own, at the shared chip height', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        const ColoredBox(
+          color: WiredPalette.mint,
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: WiredChip(label: Text('Tulip')),
+          ),
+        ),
+        theme: theme,
+      );
+      final chip = tester.getRect(find.byType(WiredChip));
+      expect(chip.height, greaterThanOrEqualTo(kWiredChipHeight));
+      expect(
+        pixels.at(tester.getTopLeft(find.text('Tulip')) - const Offset(4, 2)),
+        theme.fillColor,
       );
     });
   });

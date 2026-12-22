@@ -189,14 +189,14 @@ class _LicenseHeader extends StatelessWidget {
             Text(
               'Version $applicationVersion',
               style: TextStyle(
-                color: theme.disabledTextColor,
+                color: theme.secondaryTextColor,
               ),
             ),
           if (packageCount != null)
             Text(
               'Built with $packageCount open source packages',
               style: TextStyle(
-                color: theme.disabledTextColor,
+                color: theme.secondaryTextColor,
               ),
             ),
         ],

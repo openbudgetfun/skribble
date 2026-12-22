@@ -200,4 +200,58 @@ void main() {
       expect(item.child, isA<Text>());
     });
   });
+
+  group('WiredPopupMenuButton current choice', () {
+    Future<void> open(WidgetTester tester, {String? initialValue}) async {
+      await pumpWired(
+        tester,
+        WiredPopupMenuButton<String>(
+          initialValue: initialValue,
+          items: const [
+            WiredPopupMenuItem(value: 'a', child: Text('Newest')),
+            WiredPopupMenuItem(value: 'b', child: Text('Oldest')),
+          ],
+        ),
+      );
+      await tester.tap(find.byType(WiredPopupMenuButton<String>));
+      await tester.pumpAndSettle();
+    }
+
+    FontWeight? weightOf(WidgetTester tester, String label) =>
+        DefaultTextStyle.of(tester.element(find.text(label))).style.fontWeight;
+
+    testWidgets('marks the item with initialValue', (tester) async {
+      await open(tester, initialValue: 'b');
+      expect(weightOf(tester, 'Oldest'), FontWeight.bold);
+      expect(weightOf(tester, 'Newest'), isNot(FontWeight.bold));
+    });
+
+    testWidgets('marks nothing without one', (tester) async {
+      await open(tester);
+      expect(weightOf(tester, 'Oldest'), isNot(FontWeight.bold));
+      expect(weightOf(tester, 'Newest'), isNot(FontWeight.bold));
+    });
+
+    testWidgets('writes in the theme ink on its own paper at night', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.colorway(
+        WiredColorway.sunny,
+        brightness: Brightness.dark,
+      );
+      await pumpWired(
+        tester,
+        WiredPopupMenuButton<String>(
+          items: const [WiredPopupMenuItem(value: 'a', child: Text('Newest'))],
+        ),
+        theme: theme,
+      );
+      await tester.tap(find.byType(WiredPopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      expect(
+        DefaultTextStyle.of(tester.element(find.text('Newest'))).style.color,
+        theme.textColor,
+      );
+    });
+  });
 }

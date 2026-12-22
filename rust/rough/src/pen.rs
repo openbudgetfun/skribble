@@ -88,7 +88,7 @@ impl RoughPen {
 		repeat_width: 0.5,
 		repeat_coverage: 0.45,
 		closure: 2.5,
-		closure_drift: 0.9,
+		closure_drift: 0.45,
 	};
 	/// Constant width, round caps, and no closure. Painted as a plain stroke.
 	pub const UNIFORM: Self = Self {

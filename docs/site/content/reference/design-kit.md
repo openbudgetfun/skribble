@@ -88,7 +88,7 @@ Import SVGs from `specimens/`. Each file has an `ink` group containing editable 
 
 | Specimen            | Layout frame   | Ink box before bleed     | Meaning                                                                          |
 | ------------------- | -------------- | ------------------------ | -------------------------------------------------------------------------------- |
-| Button              | 160 × 48       | 160 × 42, y = 3          | Current 42 px button ink height and 6 px corners inside a suggested 48 px target |
+| Button              | 160 × 48       | 160 × 44, y = 2          | Current 44 px button ink height and 6 px corners inside a suggested 48 px target |
 | Button pressed      | Same as button | Same geometry and seed   | Pen width reaches 3 px, or 125 percent                                           |
 | Field               | 280 × 56       | Full frame               | Square field outline; actual input height depends on content                     |
 | Card                | 280 × 130      | Full frame               | Unfilled card outline at its current default height                              |

@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
+import 'generated/skribble_glyphs.g.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_icon.dart';
+import 'wired_menu_paper.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn menu bar with sketchy borders.
@@ -36,12 +40,15 @@ class WiredMenuBar extends HookWidget {
           children: [
             Positioned.fill(
               child: WiredCanvas(
-                painter: WiredRectangleBase(
+                painter: WiredRoundedRectangleBase(
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(kSkribbleRadiusInput),
+                  ),
                   strokeWidth: theme.surfaceStrokeWidth,
                   fillColor: theme.fillColor,
                   borderColor: theme.surfaceBorderColor(),
                 ),
-                fillerType: RoughFilter.noFiller,
+                fillerType: RoughFilter.solidFiller,
               ),
             ),
             Row(
@@ -90,6 +97,7 @@ class WiredSubmenuButton extends HookWidget {
       style: ButtonStyle(
         foregroundColor: WidgetStateProperty.all(theme.textColor),
       ),
+      menuStyle: _menuPaper(theme),
       menuChildren: menuChildren,
       child: child,
     );
@@ -441,17 +449,24 @@ class WiredDropdownMenu<T> extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final chevron = WiredSvgIcon(
+      data: SkribbleGlyphs.chevronDown,
+      color: theme.textColor,
+    );
     return buildWiredElement(
       child: Stack(
         children: [
           Positioned.fill(
             child: WiredCanvas(
-              painter: WiredRectangleBase(
-                strokeWidth: theme.surfaceStrokeWidth,
+              painter: WiredRoundedRectangleBase(
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(kSkribbleRadiusInput),
+                ),
+                strokeWidth: theme.controlStrokeWidth,
                 fillColor: theme.fillColor,
-                borderColor: theme.surfaceBorderColor(),
+                borderColor: theme.controlBorderColor,
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           DropdownMenu<T>(
@@ -461,13 +476,18 @@ class WiredDropdownMenu<T> extends HookWidget {
             hintText: hintText,
             label: label != null ? Text(label!) : null,
             width: width,
-            inputDecorationTheme: const InputDecorationTheme(
+            trailingIcon: chevron,
+            selectedTrailingIcon: Transform.flip(flipY: true, child: chevron),
+            menuStyle: _menuPaper(theme),
+            inputDecorationTheme: InputDecorationTheme(
               filled: false,
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12),
+              hintStyle: TextStyle(color: theme.disabledTextColor),
+              // The text starts where a WiredInput's and a WiredCombo's does.
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
             ),
           ),
         ],
@@ -475,3 +495,12 @@ class WiredDropdownMenu<T> extends HookWidget {
     );
   }
 }
+
+/// The sheet of paper a menu opens on.
+MenuStyle _menuPaper(WiredThemeData theme) => MenuStyle(
+  backgroundColor: WidgetStatePropertyAll(theme.fillColor),
+  surfaceTintColor: const WidgetStatePropertyAll(Color(0x00000000)),
+  elevation: const WidgetStatePropertyAll(0),
+  shape: WidgetStatePropertyAll(wiredMenuShape(theme)),
+  padding: const WidgetStatePropertyAll(kWiredMenuPadding),
+);

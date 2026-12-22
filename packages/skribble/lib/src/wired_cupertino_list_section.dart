@@ -72,7 +72,7 @@ class WiredCupertinoListSection extends HookWidget {
               padding: const EdgeInsetsDirectional.only(start: 16, bottom: 6),
               child: DefaultTextStyle.merge(
                 style: TextStyle(
-                  color: theme.disabledTextColor,
+                  color: theme.secondaryTextColor,
                   fontSize: 13,
                 ),
                 child: header!,
@@ -107,7 +107,7 @@ class WiredCupertinoListSection extends HookWidget {
               padding: const EdgeInsetsDirectional.only(start: 16, top: 6),
               child: DefaultTextStyle.merge(
                 style: TextStyle(
-                  color: theme.disabledTextColor,
+                  color: theme.secondaryTextColor,
                   fontSize: 13,
                 ),
                 child: footer!,

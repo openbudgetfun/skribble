@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -5,6 +7,7 @@ import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_bottom_nav.dart';
+import 'wired_icon.dart';
 import 'wired_navigation_indicator.dart';
 import 'wired_theme.dart';
 
@@ -30,7 +33,7 @@ class WiredCupertinoTabBar extends HookWidget {
   final Color? activeColor;
 
   /// The colour of unselected icons and labels. Null uses the theme's
-  /// `disabledTextColor`, a softer ink.
+  /// `secondaryTextColor`, a softer ink.
   final Color? inactiveColor;
 
   /// The wash behind the selected icon. Null uses the theme's `markerColor`.
@@ -39,7 +42,7 @@ class WiredCupertinoTabBar extends HookWidget {
   /// Background color of the tab bar.
   final Color? backgroundColor;
 
-  /// The least height of the tab bar, above the bottom safe area: 70 by
+  /// The least height of the tab bar, above the bottom safe area: 74 by
   /// default, room for the selected tab's marker pill and its label. The bar
   /// grows past it when larger text needs the room.
   final double height;
@@ -57,7 +60,7 @@ class WiredCupertinoTabBar extends HookWidget {
     this.inactiveColor,
     this.indicatorColor,
     this.backgroundColor,
-    this.height = 70,
+    this.height = 74,
     this.iconSize = 26,
   });
 
@@ -72,13 +75,16 @@ class WiredCupertinoTabBar extends HookWidget {
     Color? inactiveColor,
     Color? indicatorColor,
     Color? backgroundColor,
-    double height = 70,
+    double height = 74,
     double iconSize = 26,
   }) => WiredCupertinoTabBar(
     key: key,
     items: [
       for (final item in items)
-        BottomNavigationBarItem(icon: Icon(item.icon), label: item.label),
+        BottomNavigationBarItem(
+          icon: WiredIcon(icon: item.icon),
+          label: item.label,
+        ),
     ],
     currentIndex: currentIndex,
     onTap: onTap,
@@ -166,24 +172,30 @@ class WiredCupertinoTabBar extends HookWidget {
     final wash = indicatorColor ?? theme.markerColor;
     final labelColor = selected
         ? (activeColor ?? theme.textColor)
-        : (inactiveColor ?? theme.disabledTextColor);
+        : (inactiveColor ?? theme.secondaryTextColor);
     final iconColor = selected
         ? theme.onColor(wash)
-        : (inactiveColor ?? theme.disabledTextColor);
+        : (inactiveColor ?? theme.textColor);
     final item = items[index];
     final icon = selected ? item.activeIcon : item.icon;
+    final pill = Size(
+      kWiredMarkerPill.width,
+      math.max(kWiredMarkerPill.height, iconSize + 10),
+    );
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(height: 4),
-        // The pill keeps the ink padding around the icon: 8 above and below.
+        // Within a pixel of the room WiredNavigationBar leaves under its line.
+        const SizedBox(height: 11),
+        // The same marker pill as WiredNavigationBar's, or a taller one round
+        // a larger icon.
         WiredNavigationIndicator(
           visible: selected,
           color: wash,
-          width: iconSize + 30,
-          height: iconSize + 2 * kWiredInkPadding.top,
-          radius: (iconSize + 2 * kWiredInkPadding.top) / 2,
+          width: pill.width,
+          height: pill.height,
+          radius: pill.height / 2,
           seed: index + 1,
           child: IconTheme(
             data: IconThemeData(color: iconColor, size: iconSize),
@@ -196,7 +208,7 @@ class WiredCupertinoTabBar extends HookWidget {
             child: Text(
               item.label!,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 color: labelColor,
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -204,7 +216,7 @@ class WiredCupertinoTabBar extends HookWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
       ],
     );
   }

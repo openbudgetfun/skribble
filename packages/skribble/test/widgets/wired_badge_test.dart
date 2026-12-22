@@ -125,7 +125,7 @@ void main() {
       );
     });
 
-    testWidgets('Positioned has right:-6 and top:-6 offsets', (tester) async {
+    testWidgets('a dot tucks two pixels over the corner', (tester) async {
       await pumpApp(
         tester,
         Center(child: WiredBadge(child: const SizedBox(width: 48, height: 48))),
@@ -137,8 +137,8 @@ void main() {
           matching: find.byType(Positioned),
         ),
       );
-      expect(positioned.right, -6);
-      expect(positioned.top, -6);
+      expect(positioned.right, -2);
+      expect(positioned.top, -2);
     });
 
     testWidgets('dot badge uses SizedBox with 16x16 dimensions', (

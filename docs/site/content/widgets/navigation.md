@@ -22,17 +22,19 @@ WiredAppBar(title: Text('Make something lovely'))
 
 ### Constructor parameters
 
-| Parameter         | Type            | Default | Description                                  |
-| ----------------- | --------------- | ------- | -------------------------------------------- |
-| `title`           | `Widget?`       | `null`  | Title widget, rendered with bold 20px text.  |
-| `leading`         | `Widget?`       | `null`  | Widget before the title (e.g., menu button). |
-| `actions`         | `List<Widget>?` | `null`  | Action widgets at the trailing edge.         |
-| `height`          | `double`        | `56.0`  | App bar height.                              |
-| `backgroundColor` | `Color?`        | `null`  | Background color. Defaults to transparent.   |
+| Parameter         | Type            | Default | Description                                                                                                                             |
+| ----------------- | --------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`           | `Widget?`       | `null`  | Title widget, rendered with bold 20px text.                                                                                             |
+| `leading`         | `Widget?`       | `null`  | Widget before the title (e.g., menu button).                                                                                            |
+| `actions`         | `List<Widget>?` | `null`  | Action widgets at the trailing edge.                                                                                                    |
+| `height`          | `double`        | `56.0`  | App bar height.                                                                                                                         |
+| `backgroundColor` | `Color?`        | `null`  | Background color. Defaults to transparent.                                                                                              |
+| `contentWidth`    | `double?`       | `null`  | The widest the leading control, title, and actions spread, centred over a page held to a column. The line still runs from edge to edge. |
 
 ### Notes
 
 - The full-width bottom line uses `theme.strokeWidth` and `theme.surfaceBorderColor()`. `WiredBottomAppBar` and `WiredSliverAppBar` use the same quiet ink.
+- Without a `leading` control the title starts 16 pixels from the edge, in line with the page below.
 - Title text uses `theme.textColor` at 20px bold, stays on one line, and ends with an ellipsis when it does not fit.
 - Like Material's `AppBar`, the title follows the platform's text scaling up to 1.34 times, so a large setting cannot push it out of the bar's fixed height. `leading` and `actions` share the limit, so a text button there keeps its ink padding.
 - Screen readers hear the title as a header.
@@ -87,8 +89,8 @@ HookBuilder(
 - Icons sit in a row of one fixed height, so every label shares a baseline whether or not its item is selected or has a badge.
 - At least 60px tall plus the top border line, and taller when large text needs it.
 - Pads itself above the home indicator and other bottom insets of notched phones.
-- Selected items show a 32px `WiredCircleBase` behind the icon.
-- Unselected items use `theme.disabledTextColor`.
+- The selected icon sits on a pill of the theme's `markerColor`, the same size (`kWiredMarkerPill`, 60 by 36) in every skribble bar and rail, with a bold label.
+- Unselected icons and labels use the full `theme.textColor`; the pill and the weight mark the selection.
 - Each item takes keyboard focus (Enter or Space selects it) and is announced as a selectable button with its label.
 
 ---
@@ -171,7 +173,7 @@ HookBuilder(
 | `enabled`         | `bool`      | `true`       | A disabled destination dims, ignores taps, and leaves focus traversal.             |
 | `badge`           | `String?`   | `null`       | A hand-drawn badge on the icon: `'3'` for a count, `''` for a dot.                 |
 | `color`           | `Color?`    | `null`       | This destination's wash when selected, such as `theme.accentAt(i)`.                |
-| `isPrimaryAction` | `bool`      | `false`      | Keeps the icon on a wash of `color` or the theme's `accentColor`, selected or not. |
+| `isPrimaryAction` | `bool`      | `false`      | Keeps the icon on a disc of `color` or the theme's `accentColor`, selected or not. |
 
 ### WiredNavigationBar parameters
 
@@ -193,8 +195,9 @@ HookBuilder(
 - At least `height` (80px) tall plus the top border line, and taller when large text needs it.
 - Destinations share the bar's width equally, as Material's do.
 - Pads itself above the home indicator and other bottom insets of notched phones.
-- The selection indicator is a 64x34 rounded rectangle washed with `markerColor` (or the destination's colour), with the icon in `theme.onColor(wash)` on top. It pops in on a spring while its ink draws on, and appears at once when motion is off.
-- Selected labels use bold weight; unselected labels use `theme.disabledTextColor`.
+- The selection indicator is a 60x36 pill (`kWiredMarkerPill`) washed with `markerColor` (or the destination's colour), with the icon in `theme.onColor(wash)` on top. It pops in on a spring while its ink draws on, and appears at once when motion is off.
+- A primary action stands on a round disc a little proud of the bar, so something to do never looks like somewhere you are.
+- Labels are 13 pixels in the full `theme.textColor`, bold when selected.
 - Each destination takes keyboard focus and is announced as a selectable button with its label. A hidden label is still announced, with the label as its tooltip.
 
 ---
@@ -288,30 +291,31 @@ HookBuilder(
 
 ### WiredNavigationRail parameters
 
-| Parameter               | Type                                   | Default      | Description                                                                    |
-| ----------------------- | -------------------------------------- | ------------ | ------------------------------------------------------------------------------ |
-| `destinations`          | `List<WiredNavigationRailDestination>` | **required** | Rail destinations.                                                             |
-| `selectedIndex`         | `int?`                                 | `0`          | Currently selected destination index, or `null` for none.                      |
-| `onDestinationSelected` | `ValueChanged<int>?`                   | `null`       | Called when a destination is tapped.                                           |
-| `leading`               | `Widget?`                              | `null`       | Widget above the destinations (e.g., a FAB or menu button).                    |
-| `trailing`              | `Widget?`                              | `null`       | Widget below the destinations, pushed to the bottom.                           |
-| `extended`              | `bool`                                 | `false`      | Springs the rail to `minExtendedWidth` with labels beside the icons.           |
-| `labelType`             | `WiredNavigationRailLabelType`         | `all`        | `none`, `selected`, or `all` labels under the icons of a compact rail.         |
-| `groupAlignment`        | `double`                               | `-1`         | Where the destinations sit: -1 top, 0 centre, 1 bottom.                        |
-| `minWidth`              | `double`                               | `72`         | Width of a compact rail.                                                       |
-| `minExtendedWidth`      | `double`                               | `256`        | Width of an extended rail.                                                     |
-| `backgroundColor`       | `Color?`                               | `null`       | Paper behind the rail. Defaults to transparent.                                |
-| `indicatorColor`        | `Color?`                               | `null`       | Wash behind the selected destination. Defaults to `markerColor`.               |
-| `useIndicator`          | `bool`                                 | `true`       | When false, only the ink and bold label mark the selection.                    |
-| `colorCoded`            | `bool`                                 | `false`      | Washes each destination with `theme.accentAt(index)` when it is selected.      |
-| `animationDuration`     | `Duration`                             | `420ms`      | How long the wash and the width change take. `Duration.zero` switches at once. |
-| `scrollable`            | `bool`                                 | `false`      | Scrolls the destinations when they do not fit, instead of overflowing.         |
-| `semanticLabel`         | `String?`                              | `null`       | Label for the rail as a whole.                                                 |
+| Parameter               | Type                                   | Default      | Description                                                                                         |
+| ----------------------- | -------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| `destinations`          | `List<WiredNavigationRailDestination>` | **required** | Rail destinations.                                                                                  |
+| `selectedIndex`         | `int?`                                 | `0`          | Currently selected destination index, or `null` for none.                                           |
+| `onDestinationSelected` | `ValueChanged<int>?`                   | `null`       | Called when a destination is tapped.                                                                |
+| `leading`               | `Widget?`                              | `null`       | Widget above the destinations (e.g., a FAB or menu button).                                         |
+| `trailing`              | `Widget?`                              | `null`       | Widget below the destinations, pushed to the bottom.                                                |
+| `extended`              | `bool`                                 | `false`      | Springs the rail to `minExtendedWidth` with labels beside the icons.                                |
+| `labelType`             | `WiredNavigationRailLabelType`         | `all`        | `none`, `selected`, or `all` labels under the icons of a compact rail.                              |
+| `groupAlignment`        | `double`                               | `-1`         | Where the destinations sit: -1 top, 0 centre, 1 bottom.                                             |
+| `showDivider`           | `bool`                                 | `true`       | Whether to rule a line between the rail and the page. Turn it off where nothing is beside the rail. |
+| `minWidth`              | `double`                               | `72`         | Width of a compact rail.                                                                            |
+| `minExtendedWidth`      | `double`                               | `256`        | Width of an extended rail.                                                                          |
+| `backgroundColor`       | `Color?`                               | `null`       | Paper behind the rail. Defaults to transparent.                                                     |
+| `indicatorColor`        | `Color?`                               | `null`       | Wash behind the selected destination. Defaults to `markerColor`.                                    |
+| `useIndicator`          | `bool`                                 | `true`       | When false, only the ink and bold label mark the selection.                                         |
+| `colorCoded`            | `bool`                                 | `false`      | Washes each destination with `theme.accentAt(index)` when it is selected.                           |
+| `animationDuration`     | `Duration`                             | `420ms`      | How long the wash and the width change take. `Duration.zero` switches at once.                      |
+| `scrollable`            | `bool`                                 | `false`      | Scrolls the destinations when they do not fit, instead of overflowing.                              |
+| `semanticLabel`         | `String?`                              | `null`       | Label for the rail as a whole.                                                                      |
 
 ### Notes
 
 - A compact rail is `minWidth` (72px) wide with a hand-drawn vertical divider line on the right edge.
-- The compact selection indicator is a 56x40 rounded rectangle washed with `markerColor` (or the destination's colour), with the icon in `theme.onColor(wash)`. An extended rail washes the whole row, label included.
+- The compact selection indicator is a 60x36 pill (`kWiredMarkerPill`) washed with `markerColor` (or the destination's colour), with the icon in `theme.onColor(wash)`. An extended rail washes the whole row, label included, moves a count badge to the end of the row, and starts `leading` above its icons.
 - Each compact destination is at least 56px tall with 4px vertical spacing.
 - While the rail springs open it keeps the compact layout until there is room for a label beside the icon, so nothing overflows mid-animation.
 - Destinations take keyboard focus: the arrow keys move between them and Enter or Space selects one. Screen readers hear each as a selectable button, including hidden labels.
@@ -378,7 +382,7 @@ HookBuilder(
 ### Notes
 
 - `WiredTabBar` is controlled: pass `selectedIndex` and update it from `onTap`. Pair it with an `IndexedStack` or a `PageView` for the content.
-- The active tab indicator is a hand-drawn line using `WiredLineBase`, drawn below the label so it never crosses its letters.
+- The line under the bar uses the surface pen, and the labels of the other tabs use `theme.secondaryTextColor`.
 - Labels stay on one line. When narrow screens or large text leave too little room, a label shrinks to fit and ends with an ellipsis only past its floor.
 - The bar is at least `height` tall and grows with large text, keeping 8 pixels between each label and its underline. In a fixed slot, such as an app bar's `bottom`, it is exactly `height` tall.
 - Tabs take keyboard focus: the arrow keys move between them and Enter or Space selects one. Screen readers hear each tab as a selectable button with its position, such as `Sketches, tab 2 of 3`.
@@ -406,7 +410,7 @@ SizedBox(
 
 ## WiredPopupMenuButton
 
-A popup menu triggered by a button press. Menu items appear in a hand-drawn bordered overlay.
+A popup menu triggered by a button press. The menu opens on one sheet of paper with a hand-drawn, rounded edge.
 
 ```dart
 // Live example: popup-menu-button
@@ -432,13 +436,14 @@ HookBuilder(
 
 ### Notes
 
-- The menu's outline uses the theme's `strokeWidth`, and each item keeps `kWiredInkPadding` inside its hand-drawn box.
+- Pass `initialValue` for the current choice, as Material's `PopupMenuButton` takes it. The item with that value is washed with the theme's `markerColor`, set in bold, and announced as selected.
+- The menu's edge uses the surface pen. Items are at least 40 pixels tall in 16 pixel type, with no boxes of their own. `WiredSubmenuButton` and `WiredDropdownMenu` open on the same paper.
 
 ---
 
 ## WiredMenuBar
 
-A horizontal menu bar with hand-drawn borders, suitable for desktop-style navigation.
+A horizontal menu bar on paper with a hand-drawn, rounded border, suitable for desktop-style navigation.
 
 ```dart
 // Live example: menu-bar
@@ -522,6 +527,7 @@ WiredCupertinoNavigationBar(middle: Text('Make something lovely'))
 
 ### Notes
 
+- `leading` and `trailing` start 16 pixels from the edges, in line with the page's text; the back button's own room takes up the difference. The bar keeps its height, so its text stops growing at 1.235 times its size, where iOS stops it.
 - With `middle` unset and `automaticallyImplyMiddle` on (the default), the bar shows a `CupertinoPageRoute`'s `title`, as `CupertinoNavigationBar` does. It never shows a route's name, such as `/settings`.
 
 ---
@@ -553,7 +559,7 @@ HookBuilder(
 )
 ```
 
-The selected tab's icon sits on a marker pill (`indicatorColor`, the theme's `markerColor` by default) in its contrasting ink, the same selection mark as the other navigation controls, and its label is set in bold. `activeColor` and `inactiveColor` default to the theme's ink and `disabledTextColor`, and the bar sits on `paperBackgroundColor`. Its least `height` is 70 pixels, room for the pill (8 pixels of paper above and below the icon) and a label, and it still grows with larger text.
+The selected tab's icon sits on a marker pill (`indicatorColor`, the theme's `markerColor` by default) in its contrasting ink, the same selection mark as the other navigation controls, and its label is set in bold. `activeColor` defaults to the theme's ink. Without an `inactiveColor`, the other tabs keep full-ink icons over labels in `secondaryTextColor`, and the bar sits on `paperBackgroundColor`. Its least `height` is 74 pixels, room for the shared marker pill (`kWiredMarkerPill`) and a label, and it still grows with larger text.
 
 ---
 

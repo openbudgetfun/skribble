@@ -32,6 +32,7 @@ Key types:
 - `DrawableInk`, `DrawableInkSet`, `InkSvgPath` — a whole drawable's ink, prepared for painting or SVG export
 - `RoughDrawing` — cached Flutter ink snapshot (including `RoughDrawing.layers` for multi-layer painters) with sub-pixel outline simplification and fast centreline sketch fills
 - `Generator` — creates `Drawable` shapes (rectangle, circle, polygon, arc, etc.)
+- `ellipsePolygon` — the points of a circle or ellipse fill, no more than a tenth of a pixel inside the curve
 - `Filler` — abstract fill pattern (`HachureFiller`, `DotFiller`, `SolidFiller`, etc.) with value equality on type and config
 - `FillerConfig` — gap, angle, dash settings for fillers
 - `RoughFilter` — enum mapping to filler types
@@ -72,8 +73,10 @@ Key types:
 - `WiredRepaintMixin` — mixin for RepaintBoundary wrapping
 - `buildWiredElement()` — standalone helper function
 - `WiredRectangleBase`, `WiredCircleBase`, `WiredLineBase`, `WiredRoundedRectangleBase`, `WiredInvertedTriangleBase` — concrete painters
-- `kWiredButtonHeight` — the least height of a button (42.0); buttons grow with their label
-- `kWiredChipHeight` — the least height of a chip (36.0)
+- `kWiredButtonHeight` — the least height of a button (44.0); buttons grow with their label
+- `kWiredChipHeight` — the least height of a chip (40.0)
+- `kWiredMarkerPill` — the size of the marker pill behind the selected icon in every navigation bar and rail: 60 by 36
+- `kWiredFieldLabelStyle` — how `WiredInput`, `WiredTextArea`, and `WiredAutocomplete` write their labels: 16 pixels, bold
 - `kWiredInkPadding` — the least space between the ink and the content inside it: 8 above and below, 12 at the sides
 - `kWiredStrokeWidth` — the default pen width, 2 logical pixels: what `WiredThemeData.strokeWidth` and the painter bases start from
 - `kWiredButtonPadding` — the space inside buttons and chips: 8 above and below, 16 at the sides
@@ -91,7 +94,7 @@ Colors, roughness, and the widgets-based application root.
 
 Key types:
 
-- `WiredThemeData` — [outline colours](../core/theme-system#outline-colours) (`borderColor`, `surfaceBorderColor([wash])`, `controlBorderColor`, `disabledBorderColor`, `softenBorders`), textColor, fillColor, strokeWidth, roughness, drawConfig
+- `WiredThemeData` — [outline colours](../core/theme-system#outline-colours) (`borderColor`, `surfaceBorderColor([wash])`, `controlBorderColor`, `disabledBorderColor`, `softenBorders`), textColor, `secondaryTextColor`, `idleLabelColor`, fillColor, strokeWidth, roughness, drawConfig
 - `WiredTheme` — inherited theme and typography scope, accessed via `WiredTheme.of(context)`; also syncs Material text styles
 - `WiredThemeScope` — the Material-free half of `WiredTheme`; what `SkribbleApp` installs
 - `SkribbleApp` — widgets-based app shell (home/routes, router, theme, localization, shortcuts); see [App shell](../core/app-shell)
@@ -269,7 +272,7 @@ The navigation bar and rail take `WiredNavigationDestination` and `WiredNavigati
 | `WiredSvgIconData`                            | `wired_svg_icon_data.dart`         |
 | `WiredAnimatedIcon`                           | `wired_animated_icon.dart`         |
 
-Every icon widget takes a `weight` from 100 to 700 (falling back to `IconTheme.weight`), and scales with the theme's `strokeWidth`. `SkribbleGlyphs` holds skribble's 51 hand-drawn stroke glyphs as named constants plus `SkribbleGlyphs.all`; `WiredIcon` uses them for common Material icons when no catalog is registered.
+Every icon widget takes a `weight` from 100 to 700 (falling back to `IconTheme.weight`), and scales with the theme's `strokeWidth`. `SkribbleGlyphs` holds skribble's 60 hand-drawn stroke glyphs as named constants plus `SkribbleGlyphs.all`; `WiredIcon` draws the arrows, chevrons, and outlined Material icons with them, and other common icons when no catalog is registered.
 
 ## Testing library
 
@@ -498,6 +501,7 @@ SVG path primitives also accept `strokeDashArray`, `strokeDashOffset`, `strokeCa
 - `WiredCascade`: a column or row whose children spring in one after another.
 - `WiredBoil`: redraws its subtree's seeded ink a few times a second, like hand-drawn animation.
 - `WiredCurves` (`springy`, `snappy`, `bouncy`, `pen`) and `WiredSpringCurve`: motion curves that overshoot and settle exactly on 1.
+- `WiredMeadow`: a hand-drawn spring meadow that grows in once, for a header, an empty state, or the foot of a page. See [Flourishes](../widgets/flourishes#set-a-scene).
 - `WiredHighlight` and `WiredHighlightStyle`: a marker swipe or underline that draws itself on behind a phrase.
 
 See [Ink motion](../core/motion) for examples and supported components.

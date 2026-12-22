@@ -95,8 +95,8 @@ impl Generator {
 		let center = Point::new(x, y);
 		let params = renderer::ellipse_params(width, height, &mut self.draw);
 		let outline = renderer::ellipse_set(center, params, &mut self.draw);
-		let estimate = renderer::ellipse_points(params, center, 0.0, 0.0, &mut self.draw);
-		self.build(outline, Some(&estimate))
+		let fill = renderer::ellipse_polygon(params, center);
+		self.build(outline, Some(&fill))
 	}
 
 	/// A circle centred on (`x`, `y`).

@@ -12,6 +12,10 @@ import 'wired_theme.dart';
 /// How long a navigation indicator takes to pop in and draw its ink.
 const Duration kWiredNavigationIndicatorDuration = Duration(milliseconds: 420);
 
+/// The marker pill behind the selected icon of every navigation bar and rail,
+/// so a chosen place looks the same wherever it is chosen.
+const Size kWiredMarkerPill = Size(60, 36);
+
 /// The hand-drawn wash behind a selected navigation destination.
 ///
 /// Internal to the library. When [visible] turns on, the wash pops in on a
@@ -151,7 +155,7 @@ class WiredNavigationIcon extends HookWidget {
           // it hangs past the glyph instead of covering it.
           start: dot ? size - 10 : size * 0.8,
           top: dot ? -4 : -10,
-          child: _NavigationBadge(label: dot ? null : badge),
+          child: WiredNavigationCount(dot ? null : badge),
         ),
       ],
     );
@@ -160,9 +164,14 @@ class WiredNavigationIcon extends HookWidget {
 
 /// The hand-drawn dot or pill of a destination badge, washed with the
 /// theme's `accentColor` like `WiredBadge`.
-class _NavigationBadge extends HookWidget {
-  const _NavigationBadge({required this.label});
+///
+/// Internal to the library. [WiredNavigationIcon] hangs it from the glyph,
+/// and an extended rail sets it at the end of the row.
+class WiredNavigationCount extends HookWidget {
+  /// Creates a badge reading [label], or a dot when it is null.
+  const WiredNavigationCount(this.label, {super.key});
 
+  /// The text in the pill, or null for a dot.
   final String? label;
 
   @override
@@ -192,20 +201,20 @@ class _NavigationBadge extends HookWidget {
               strokeWidth: theme.strokeWidth,
               fillColor: fill,
               borderColor: theme.borderColor,
-              borderRadius: const BorderRadius.all(Radius.circular(9)),
+              borderRadius: const BorderRadius.all(Radius.circular(11)),
             ),
             fillerType: RoughFilter.solidFiller,
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: Text(
             label,
             maxLines: 1,
             style: TextStyle(
               color: theme.onColor(fill),
-              // Readable numerals: 11 pixels, bold.
-              fontSize: 11,
+              // Readable numerals: 12 pixels, bold.
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               height: 1.2,
             ),

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:skribble_rough/skribble_rough.dart';
 import 'package:test/test.dart';
 
@@ -85,6 +87,35 @@ void main() {
       final rGen = Generator(rough, filler);
       final drawable = rGen.rectangle(0, 0, 50, 30);
       expect(drawable.sets, isNotEmpty);
+    });
+  });
+
+  group('ellipsePolygon', () {
+    test('follows the curve to within a tenth of a pixel', () {
+      for (final radius in [4.0, 24.0, 300.0]) {
+        final points = ellipsePolygon(10, 20, radius, radius);
+        for (final (i, point) in points.indexed) {
+          final next = points[(i + 1) % points.length];
+          final middle = PointD(
+            (point.x + next.x) / 2 - 10,
+            (point.y + next.y) / 2 - 20,
+          );
+          final reach = sqrt(middle.x * middle.x + middle.y * middle.y);
+          expect(radius - reach, inInclusiveRange(0, .11));
+        }
+      }
+    });
+
+    test('keeps each radius to its own axis', () {
+      final points = ellipsePolygon(0, 0, 30, 10);
+      expect(points.map((point) => point.x).reduce(max), closeTo(30, 1e-9));
+      expect(points.map((point) => point.y).reduce(max), closeTo(10, .1));
+    });
+
+    test('has no points without a finite size', () {
+      expect(ellipsePolygon(0, 0, 0, 0), isEmpty);
+      expect(ellipsePolygon(0, 0, double.nan, 1), isEmpty);
+      expect(ellipsePolygon(0, 0, double.infinity, 1), isEmpty);
     });
   });
 }

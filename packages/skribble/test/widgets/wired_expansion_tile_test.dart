@@ -230,4 +230,43 @@ void main() {
       );
     });
   });
+
+  group('WiredExpansionTile header', () {
+    testWidgets('writes its title bold', (tester) async {
+      await pumpWired(
+        tester,
+        WiredExpansionTile(
+          title: const Text('Seeds'),
+          children: const [Text('Sweet pea')],
+        ),
+      );
+      expect(
+        DefaultTextStyle.of(tester.element(find.text('Seeds')))
+            .style
+            .fontWeight,
+        FontWeight.bold,
+      );
+    });
+
+    testWidgets('showDivider false leaves the rule out', (tester) async {
+      Future<double> heightWith({required bool divider}) async {
+        await pumpWired(
+          tester,
+          WiredExpansionTile(
+            title: const Text('Seeds'),
+            showDivider: divider,
+            children: const [Text('Sweet pea')],
+          ),
+        );
+        await tester.pumpAndSettle();
+        return tester.getSize(find.byType(WiredExpansionTile)).height;
+      }
+
+      final ruled = await heightWith(divider: true);
+      final canvases = findWiredCanvas.evaluate().length;
+      final bare = await heightWith(divider: false);
+      expect(bare, lessThan(ruled));
+      expect(findWiredCanvas.evaluate().length, canvases - 1);
+    });
+  });
 }

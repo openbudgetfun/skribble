@@ -484,7 +484,71 @@ fn dots(points: &[Point], options: FillOptions, draw: &DrawConfig) -> Vec<Op> {
 	ops
 }
 
-/// The polygon with each corner nudged by up to the fill weight.
+/// How far the pen travels around a shape before the hand drifts again.
+const DRIFT: f64 = 24.0;
+
+/// Nudges `points` off the outline by up to the fill weight, the way one loose
+/// coat of ink would lie.
+///
+/// The hand drifts somewhere new every [`DRIFT`] pixels and glides there in
+/// between, so the closely spaced points of a curve move together and it stays
+/// round. Corners further apart than that each get their own nudge.
+fn loosen(points: &[Point], weight: f64, draw: &mut DrawConfig) -> Vec<Point> {
+	let mut nudge = || {
+		let x = draw.offset_symmetric(weight, 1.0);
+		let y = draw.offset_symmetric(weight, 1.0);
+		Point::new(x, y)
+	};
+	let between = |a: Point, b: Point| {
+		let (dx, dy) = (b.x - a.x, b.y - a.y);
+		(dx * dx + dy * dy).sqrt()
+	};
+
+	let mut along = Vec::with_capacity(points.len());
+	let mut travelled = 0.0;
+	along.push(travelled);
+	for pair in points.windows(2) {
+		travelled += between(pair[0], pair[1]);
+		along.push(travelled);
+	}
+	let start = nudge();
+	let mut stops = vec![(0.0, start)];
+	for &at in &along[1..] {
+		if at - stops[stops.len() - 1].0 >= DRIFT {
+			stops.push((at, nudge()));
+		}
+	}
+	// Back to where it began, so the coat closes without a step.
+	stops.push((
+		travelled + between(points[points.len() - 1], points[0]),
+		start,
+	));
+
+	let mut stop = 0;
+	points
+		.iter()
+		.zip(&along)
+		.map(|(point, &at)| {
+			while stop + 2 < stops.len() && at >= stops[stop + 1].0 {
+				stop += 1;
+			}
+			let (from_at, from) = stops[stop];
+			let (to_at, to) = stops[stop + 1];
+			let span = to_at - from_at;
+			let t = if span > 0.0 {
+				(at - from_at) / span
+			} else {
+				0.0
+			};
+			Point::new(
+				point.x + from.x + (to.x - from.x) * t,
+				point.y + from.y + (to.y - from.y) * t,
+			)
+		})
+		.collect()
+}
+
+/// The polygon with its edge nudged by up to the fill weight.
 ///
 /// Smoothing a polygon as a spline rounds its corners and overshoots long
 /// edges, so solid ink keeps the perturbed polygon and stays in its shape.
@@ -493,16 +557,7 @@ fn solid(points: &[Point], options: FillOptions, draw: &mut DrawConfig) -> Vec<O
 		return Vec::new();
 	}
 
-	let weight = options.fill_weight;
-	let corners: Vec<Point> = points
-		.iter()
-		.map(|p| {
-			Point::new(
-				p.x + draw.offset_symmetric(weight, 1.0),
-				p.y + draw.offset_symmetric(weight, 1.0),
-			)
-		})
-		.collect();
+	let corners = loosen(points, options.fill_weight, draw);
 
 	let mut ops = Vec::with_capacity(corners.len() + 1);
 	ops.push(Op::move_to(corners[0]));

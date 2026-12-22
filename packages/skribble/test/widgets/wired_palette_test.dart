@@ -354,4 +354,35 @@ void main() {
       expect(tint.a, night.a);
     });
   });
+
+  group('WiredPalette.nightTint', () {
+    Color tint(Color wash) => WiredPalette.nightTint(wash, WiredPalette.night);
+
+    test('stays close to the night, whatever the wash', () {
+      for (final wash in WiredColorway.sunny.accents) {
+        final color = tint(wash);
+        expect(color.computeLuminance(), lessThan(.12), reason: '$wash');
+        expect(color, isNot(WiredPalette.night), reason: '$wash');
+      }
+    });
+
+    test('turns yellow to indigo and orange to plum, never to olive', () {
+      final yellow = HSVColor.fromColor(tint(WiredPalette.sunshine)).hue;
+      expect(yellow, inInclusiveRange(230, 270));
+      final orange = HSVColor.fromColor(tint(WiredPalette.tangerine)).hue;
+      expect(orange, greaterThan(300));
+    });
+
+    test('grows stronger with its amount', () {
+      final weak = WiredPalette.nightTint(
+        WiredPalette.sky,
+        WiredPalette.night,
+        amount: .1,
+      );
+      expect(
+        tint(WiredPalette.sky).computeLuminance(),
+        greaterThan(weak.computeLuminance()),
+      );
+    });
+  });
 }

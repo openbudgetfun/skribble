@@ -6,6 +6,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_chip_delete_button.dart';
 import 'wired_fit_text.dart';
+import 'wired_ink_seed.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
@@ -79,7 +80,7 @@ class WiredInputChip extends HookWidget {
         : null;
     // Selected chips use the same marker wash as choice and filter chips,
     // with a label that keeps its contrast in light and dark themes.
-    final foreground = selected ? theme.onMarkerColor : theme.textColor;
+    final foreground = selected ? theme.onMarkerColor : theme.idleLabelColor;
 
     return Semantics(
       label: semanticLabel,
@@ -92,7 +93,7 @@ class WiredInputChip extends HookWidget {
           child: WiredActivatable(
             onActivate: onActivate,
             child: Opacity(
-              opacity: enabled ? 1.0 : 0.5,
+              opacity: enabled ? 1.0 : 0.65,
               child: IntrinsicWidth(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
@@ -107,7 +108,9 @@ class WiredInputChip extends HookWidget {
                             strokeWidth: selected
                                 ? theme.strokeWidth
                                 : theme.controlStrokeWidth,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(
+                              kWiredChipHeight / 2,
+                            ),
                             fillColor: selected
                                 ? theme.markerColor
                                 : theme.fillColor,
@@ -115,35 +118,28 @@ class WiredInputChip extends HookWidget {
                                 ? theme.borderColor
                                 : theme.controlBorderColor,
                           ),
-                          fillerType: selected
+                          seed: wiredLabelSeed(label),
+                          fillerType: selected || enabled
                               ? RoughFilter.solidFiller
                               : RoughFilter.noFiller,
                         ),
                       ),
-                      Padding(
-                        padding: kWiredButtonPadding,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (avatar != null) ...[
-                              avatar!,
-                              const SizedBox(width: 6),
-                            ],
-                            Flexible(
-                              child: WiredFitText.wrap(
-                                style: TextStyle(
-                                  color: foreground,
-                                  fontSize: 14,
-                                ),
-                                // A semantic label replaces the label's own text, not joins it.
-                                child: semanticLabel == null
-                                    ? label
-                                    : ExcludeSemantics(child: label),
-                              ),
-                            ),
-                            if (onDeleted != null) ...[
-                              const SizedBox(width: 4),
-                              IgnorePointer(
+                      WiredChipContent(
+                        avatar: avatar,
+                        label: WiredFitText.wrap(
+                          style: TextStyle(
+                            color: foreground,
+                            fontSize: 14,
+                            fontWeight: selected ? FontWeight.bold : null,
+                          ),
+                          // A semantic label replaces the label's own text, not joins it.
+                          child: semanticLabel == null
+                              ? label
+                              : ExcludeSemantics(child: label),
+                        ),
+                        delete: onDeleted == null
+                            ? null
+                            : IgnorePointer(
                                 ignoring: !enabled,
                                 child: ExcludeFocus(
                                   excluding: !enabled,
@@ -154,9 +150,6 @@ class WiredInputChip extends HookWidget {
                                   ),
                                 ),
                               ),
-                            ],
-                          ],
-                        ),
                       ),
                     ],
                   ),
@@ -225,36 +218,31 @@ class WiredActionChip extends HookWidget {
                       child: WiredCanvas(
                         painter: WiredRoundedRectangleBase(
                           strokeWidth: theme.controlStrokeWidth,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(
+                            kWiredChipHeight / 2,
+                          ),
+                          fillColor: theme.fillColor,
                           borderColor: onPressed == null
                               ? theme.disabledBorderColor
                               : theme.controlBorderColor,
                         ),
-                        fillerType: RoughFilter.noFiller,
+                        seed: wiredLabelSeed(label),
+                        fillerType: onPressed == null
+                            ? RoughFilter.noFiller
+                            : RoughFilter.solidFiller,
                       ),
                     ),
-                    Padding(
-                      padding: kWiredButtonPadding,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (avatar != null) ...[
-                            avatar!,
-                            const SizedBox(width: 6),
-                          ],
-                          Flexible(
-                            child: WiredFitText.wrap(
-                              style: TextStyle(
-                                color: theme.textColor,
-                                fontSize: 14,
-                              ),
-                              // A semantic label replaces the label's own text, not joins it.
-                              child: semanticLabel == null
-                                  ? label
-                                  : ExcludeSemantics(child: label),
-                            ),
-                          ),
-                        ],
+                    WiredChipContent(
+                      avatar: avatar,
+                      label: WiredFitText.wrap(
+                        style: TextStyle(
+                          color: theme.textColor,
+                          fontSize: 14,
+                        ),
+                        // A semantic label replaces the label's own text, not joins it.
+                        child: semanticLabel == null
+                            ? label
+                            : ExcludeSemantics(child: label),
                       ),
                     ),
                   ],

@@ -57,25 +57,28 @@ class WiredProgress extends HookWidget {
     );
     final indeterminate = value == null;
     useEffect(() {
-      if (indeterminate) {
+      if (indeterminate && motion) {
         sweep.repeat();
       } else {
         sweep.stop();
       }
       return null;
-    }, [indeterminate]);
+    }, [indeterminate, motion]);
 
-    final track = WiredCanvas(
-      painter: WiredRectangleBase(
+    // The track is bare paper with the marker over it and the ink on top.
+    Widget track({required bool filled}) => WiredCanvas(
+      painter: WiredRoundedRectangleBase(
         strokeWidth: theme.strokeWidth,
+        borderRadius: _corners,
         fillColor: theme.fillColor,
         borderColor: theme.borderColor,
       ),
-      fillerType: RoughFilter.noFiller,
+      fillerType: filled ? RoughFilter.solidFiller : RoughFilter.noFiller,
     );
     final marker = WiredCanvas(
-      painter: WiredRectangleBase(
+      painter: WiredRoundedRectangleBase(
         strokeWidth: theme.strokeWidth,
+        borderRadius: _corners,
         fillColor: theme.activeColor,
         borderColor: theme.activeColor,
       ),
@@ -99,7 +102,15 @@ class WiredProgress extends HookWidget {
               final interior = math.max(0.0, constraints.maxWidth - inkExtent);
               final rtl = Directionality.of(context) == TextDirection.rtl;
               Widget fill(double start, double fraction) {
-                if (fraction <= 0) return const SizedBox.shrink();
+                // Still positioned, so the track keeps its size with nothing
+                // to fill it.
+                if (fraction <= 0) {
+                  return const Positioned(
+                    width: 0,
+                    height: 0,
+                    child: SizedBox.shrink(),
+                  );
+                }
                 return Positioned(
                   left: rtl ? null : interior * start,
                   right: rtl ? interior * start : null,
@@ -108,14 +119,25 @@ class WiredProgress extends HookWidget {
                   // The marker insets itself by the same ink, so its box is
                   // widened by one extent to paint exactly `fraction`.
                   width: interior * fraction + inkExtent,
-                  child: marker,
+                  child: _InkedEdge(
+                    ink: theme.borderColor,
+                    width: theme.controlStrokeWidth,
+                    inset: inkExtent / 2,
+                    rtl: rtl,
+                    child: marker,
+                  ),
                 );
               }
 
               return ClipRect(
                 child: Stack(
                   children: [
-                    if (indeterminate)
+                    Positioned.fill(child: track(filled: true)),
+                    if (indeterminate && !motion)
+                      // Resting in the middle, it cannot be read as an
+                      // amount done.
+                      Stack(children: [fill(.3, .4)])
+                    else if (indeterminate)
                       AnimatedBuilder(
                         animation: sweep,
                         builder: (context, _) {
@@ -135,7 +157,7 @@ class WiredProgress extends HookWidget {
                         builder: (context, fraction, _) =>
                             Stack(children: [fill(0, fraction)]),
                       ),
-                    Positioned.fill(child: track),
+                    Positioned.fill(child: track(filled: false)),
                   ],
                 ),
               );
@@ -146,6 +168,74 @@ class WiredProgress extends HookWidget {
     );
   }
 }
+
+/// Cuts a bar's fill off square at the value and rules a stroke down it, so
+/// how far it has come never rests on the colour alone.
+class _InkedEdge extends HookWidget {
+  const _InkedEdge({
+    required this.ink,
+    required this.width,
+    required this.inset,
+    required this.rtl,
+    required this.child,
+  });
+
+  final Color ink;
+  final double width;
+
+  /// How far inside its box the fill is painted.
+  final double inset;
+  final bool rtl;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final end = rtl ? Alignment.centerRight : Alignment.centerLeft;
+      return Stack(
+        children: [
+          ClipRect(
+            clipper: _EdgeClip(inset: inset, rtl: rtl),
+            child: OverflowBox(
+              alignment: end,
+              // The fill's own round end runs on past the cut.
+              minWidth: box.maxWidth + 8,
+              maxWidth: box.maxWidth + 8,
+              child: child,
+            ),
+          ),
+          Positioned(
+            top: inset,
+            bottom: inset,
+            left: rtl ? inset : null,
+            right: rtl ? null : inset,
+            width: width,
+            child: ColoredBox(color: ink),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+class _EdgeClip extends CustomClipper<Rect> {
+  const _EdgeClip({required this.inset, required this.rtl});
+
+  final double inset;
+  final bool rtl;
+
+  @override
+  Rect getClip(Size size) => rtl
+      ? Rect.fromLTRB(inset, 0, size.width, size.height)
+      : Rect.fromLTRB(0, 0, math.max(0, size.width - inset), size.height);
+
+  @override
+  bool shouldReclip(_EdgeClip oldClipper) =>
+      oldClipper.inset != inset || oldClipper.rtl != rtl;
+}
+
+/// The rounded ends of the track and its fill, like the tip of a marker.
+const _corners = BorderRadius.all(Radius.circular(6));
 
 /// The thinnest band of fill a bar keeps visible inside its ink.
 const double _minimumBand = 6;

@@ -16,6 +16,23 @@ void main() {
       expect(style.grid, isNot(style.foreground));
     });
 
+    test('candles take mint, bubblegum, and the theme ink', () {
+      final theme = WiredThemeData();
+      final style = WiredChartStyle.fromTheme(theme);
+      expect(style.riseWash, WiredPalette.mint);
+      expect(style.fallWash, WiredPalette.bubblegum);
+      expect(style.outline, theme.textColor);
+      expect(style, isNot(WiredChartStyle.fromTheme(theme, handDrawn: false)));
+      const plain = WiredChartStyle();
+      for (final changed in const [
+        WiredChartStyle(riseWash: Color(0xff112233)),
+        WiredChartStyle(fallWash: Color(0xff112233)),
+        WiredChartStyle(outline: Color(0xff112233)),
+      ]) {
+        expect(changed, isNot(plain));
+      }
+    });
+
     test('fromTheme keeps rise, fall, and indicator ink readable', () {
       for (final brightness in Brightness.values) {
         final theme = WiredThemeData.cuddly(brightness: brightness);

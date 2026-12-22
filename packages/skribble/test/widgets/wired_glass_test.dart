@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 Finder get _glass => find.byType(WiredGlass);
@@ -248,6 +249,37 @@ void main() {
       expect(frosted.frost, 0.5);
       expect(frosted.blurSigma, style.blurSigma);
       expect(frosted, isNot(style));
+    });
+  });
+
+  group('WiredGlass frost', () {
+    testWidgets('tinted glass is mostly its own colour, day and night', (
+      tester,
+    ) async {
+      for (final theme in [
+        WiredThemeData(),
+        WiredThemeData.colorway(
+          WiredColorway.sunny,
+          brightness: Brightness.dark,
+        ),
+      ]) {
+        final pixels = await paintWired(
+          tester,
+          const WiredGlass(
+            variant: WiredGlassVariant.tinted,
+            tint: WiredPalette.sky,
+            child: SizedBox(width: 100, height: 40),
+          ),
+          theme: theme,
+        );
+        final colour = pixels.at(tester.getCenter(_glass));
+        final hue = HSVColor.fromColor(colour).hue;
+        expect(
+          hue,
+          closeTo(HSVColor.fromColor(WiredPalette.sky).hue, 15),
+        );
+        expect(colour.computeLuminance(), greaterThan(.4));
+      }
     });
   });
 }

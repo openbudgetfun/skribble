@@ -95,17 +95,17 @@ const double kSkribbleOutlineDisabled = 0.46;
 
 // Tint amounts and night-tint parameters.
 const double kSkribbleTintAmount = 0.3;
-const double kSkribbleNightTintAmount = 0.14;
+const double kSkribbleNightTintAmount = 0.24;
 const double kSkribbleNightTintLift = 1.8;
 const double kSkribbleNightTintWarmHueMin = 20.0;
 const double kSkribbleNightTintWarmHueMax = 140.0;
 const double kSkribbleNightTintWarmChromaMin = 0.02;
 const double kSkribbleNightTintWarmHueFrom = 58.0;
-const double kSkribbleNightTintWarmHueTo = 355.0;
-const double kSkribbleNightTintWarmHueScale = 0.625;
-const double kSkribbleNightTintWarmChromaDivisor = 0.12;
-const double kSkribbleNightTintWarmChroma = 0.1;
-const double kSkribbleNightTintWarmLightnessLift = 0.02;
+const double kSkribbleNightTintWarmHueTo = 362.0;
+const double kSkribbleNightTintWarmHueScale = 1.95;
+const double kSkribbleNightTintWarmChromaDivisor = 0.17;
+const double kSkribbleNightTintWarmChroma = 0.15;
+const double kSkribbleNightTintWarmLightnessLift = 0.085;
 
 // Roughness presets.
 const String kSkribbleRoughnessGentleFontFamily = 'SkribbleGentle';

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredStepper', () {
@@ -176,16 +175,20 @@ void main() {
       await tester.pumpWidget(buildStepper());
       await tester.pumpAndSettle();
 
-      // Between N steps there are N-1 connector lines. Each connector is
-      // a SizedBox(width: 2, height: 24) containing a WiredCanvas.
-      // We verify there are 2 connector line containers for 3 steps.
-      final connectors = find.descendant(
-        of: find.byType(WiredStepper),
-        matching: find.byWidgetPredicate(
-          (w) => w is SizedBox && w.width == 2 && w.height == 24,
-        ),
-      );
-      expect(connectors, findsNWidgets(2));
+      // Between N steps there are N-1 connector lines.
+      Finder connector(int index) =>
+          find.byKey(ValueKey('wired-step-connector-$index'));
+      expect(connector(0), findsOneWidget);
+      expect(connector(1), findsOneWidget);
+      expect(connector(2), findsNothing);
+
+      // One pen line runs from each circle to the next, however tall the
+      // open step's content makes the gap.
+      final first = tester.getRect(connector(0));
+      final second = tester.getRect(connector(1));
+      expect(first.height, greaterThan(second.height));
+      expect(second.height, greaterThan(0));
+      expect(first.center.dx, closeTo(second.center.dx, .01));
     });
 
     testWidgets('renders steps without subtitles', (tester) async {

@@ -35,10 +35,10 @@ void main() {
     final headerButton = tester.getRect(create);
     expect(headerButton.bottom, lessThan(title.top));
 
-    await tester.ensureVisible(find.text('Weekend Plans'));
+    await tester.ensureVisible(find.text('Weekend plans'));
     await tester.pumpAndSettle();
     expect(tester.getRect(create), headerButton);
-    expect(find.text('Weekend Plans').hitTestable(), findsOneWidget);
+    expect(find.text('Weekend plans').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -64,7 +64,7 @@ export class RoughPen {
     this.repeatWidth = options.repeatWidth ?? 0.5;
     this.repeatCoverage = options.repeatCoverage ?? 0.45;
     this.closure = options.closure ?? 2.5;
-    this.closureDrift = options.closureDrift ?? 0.9;
+    this.closureDrift = options.closureDrift ?? 0.45;
   }
 
   /** Constant width, round caps, and no closure. Painted as a plain stroke. */

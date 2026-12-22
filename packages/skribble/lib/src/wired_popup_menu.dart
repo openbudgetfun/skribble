@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'generated/skribble_glyphs.g.dart';
-import 'motion/wired_draw.dart';
-import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_menu_paper.dart';
 import 'wired_theme.dart';
 
 /// A popup menu item for [WiredPopupMenuButton].
@@ -27,6 +26,11 @@ class WiredPopupMenuButton<T> extends HookWidget {
   /// The items shown in the menu, in order.
   final List<WiredPopupMenuItem<T>> items;
 
+  /// The current choice. The item with this value is marked with the theme's
+  /// highlighter when the menu opens. Mirrors Material's
+  /// `PopupMenuButton.initialValue`.
+  final T? initialValue;
+
   /// Called with the chosen item's [WiredPopupMenuItem.value].
   final void Function(T)? onSelected;
 
@@ -37,6 +41,7 @@ class WiredPopupMenuButton<T> extends HookWidget {
   const WiredPopupMenuButton({
     super.key,
     required this.items,
+    this.initialValue,
     this.onSelected,
     this.icon,
   });
@@ -54,32 +59,78 @@ class WiredPopupMenuButton<T> extends HookWidget {
             ),
         onSelected: onSelected,
         color: theme.fillColor,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color: theme.surfaceBorderColor(),
-            width: theme.surfaceStrokeWidth,
-          ),
-        ),
-        itemBuilder: (context) => items.map((item) {
-          return PopupMenuItem<T>(
-            value: item.value,
-            child: Container(
-              decoration: RoughBoxDecoration(
-                progress: WiredDrawTransition.progressOf(context),
-                pressure: WiredInkResponse.pressureOf(context),
-                drawConfig: theme.drawConfig,
-                shape: RoughBoxShape.rectangle,
-                borderStyle: RoughDrawingStyle(
-                  width: theme.surfaceStrokeWidth,
-                  color: theme.surfaceBorderColor(),
-                ),
+        surfaceTintColor: const Color(0x00000000),
+        elevation: 0,
+        shape: wiredMenuShape(theme),
+        menuPadding: kWiredMenuPadding,
+        itemBuilder: (context) => [
+          for (final item in items)
+            PopupMenuItem<T>(
+              value: item.value,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              labelTextStyle: WidgetStatePropertyAll(
+                DefaultTextStyle.of(
+                  context,
+                ).style.copyWith(color: theme.textColor, fontSize: 16),
               ),
-              // The ink padding inside each item's hand-drawn box.
-              padding: kWiredInkPadding,
-              child: item.child,
+              child: _MenuRow(
+                theme: theme,
+                picked: initialValue != null && item.value == initialValue,
+                child: item.child,
+              ),
             ),
-          );
-        }).toList(),
+        ],
+      ),
+    );
+  }
+}
+
+/// One item of an open menu, washed with the marker while it is [picked].
+class _MenuRow extends HookWidget {
+  const _MenuRow({
+    required this.theme,
+    required this.picked,
+    required this.child,
+  });
+
+  /// The theme round the button. The menu opens above it, in the navigator.
+  final WiredThemeData theme;
+  final bool picked;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: picked ? true : null,
+      child: Container(
+        width: double.infinity,
+        constraints: const BoxConstraints(minHeight: 40),
+        alignment: AlignmentDirectional.centerStart,
+        padding: kWiredInkPadding,
+        decoration: picked
+            ? RoughBoxDecoration(
+                drawConfig: theme.drawConfig,
+                shape: RoughBoxShape.roundedRectangle,
+                borderRadius: BorderRadius.circular(10),
+                borderStyle: RoughDrawingStyle(
+                  width: theme.strokeWidth,
+                  color: theme.borderColor,
+                ),
+                fillStyle: RoughDrawingStyle(color: theme.markerColor),
+                filler: SolidFiller(
+                  FillerConfig.build(drawConfig: theme.drawConfig),
+                ),
+              )
+            : null,
+        child: DefaultTextStyle.merge(
+          style: picked
+              ? TextStyle(
+                  color: theme.onMarkerColor,
+                  fontWeight: FontWeight.bold,
+                )
+              : null,
+          child: child,
+        ),
       ),
     );
   }

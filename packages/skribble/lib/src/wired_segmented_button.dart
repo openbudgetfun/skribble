@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
-import 'motion/wired_draw.dart';
-import 'motion/wired_ink_response.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_segment_wash.dart';
 import 'wired_theme.dart';
 
 /// A segment in a segmented button.
@@ -48,6 +46,11 @@ class WiredSegmentedButton<T> extends HookWidget {
   /// activating a segment selects only that segment.
   final bool multiSelectionEnabled;
 
+  /// Whether the segments share the full width equally. By default each is
+  /// as wide as its label. An expanded button needs a bounded width, and
+  /// shrinks a label that is too long for its share.
+  final bool expanded;
+
   /// Creates a segmented button.
   const WiredSegmentedButton({
     super.key,
@@ -55,6 +58,7 @@ class WiredSegmentedButton<T> extends HookWidget {
     required this.selected,
     this.onSelectionChanged,
     this.multiSelectionEnabled = false,
+    this.expanded = false,
   });
 
   @override
@@ -70,41 +74,39 @@ class WiredSegmentedButton<T> extends HookWidget {
         child: IntrinsicHeight(
           child: Stack(
             children: [
-              Positioned.fill(
-                child: WiredCanvas(
-                  painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.controlStrokeWidth,
-                    borderRadius: BorderRadius.circular(8),
-                    borderColor: outline,
-                  ),
-                  fillerType: RoughFilter.noFiller,
-                ),
-              ),
+              if (onSelectionChanged != null)
+                const Positioned.fill(child: WiredSegmentPaper()),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (int i = 0; i < segments.length; i++) ...[
-                    if (i > 0)
-                      SizedBox(
-                        width: 2,
-                        // The line clamps to its box, so it spans whatever
-                        // height the labels give the button.
-                        child: WiredCanvas(
-                          painter: WiredLineBase(
-                            strokeWidth: theme.controlStrokeWidth,
-                            x1: 0,
-                            y1: 0,
-                            x2: 0,
-                            y2: double.infinity,
-                            borderColor: outline,
-                          ),
-                          fillerType: RoughFilter.noFiller,
+                  for (final (i, segment) in segments.indexed)
+                    if (expanded)
+                      Expanded(
+                        child: _buildSegment(
+                          context,
+                          segment,
+                          theme,
+                          i,
+                          outline,
                         ),
-                      ),
-                    _buildSegment(context, segments[i], theme),
-                  ],
+                      )
+                    else
+                      _buildSegment(context, segment, theme, i, outline),
                 ],
+              ),
+              // The outline goes on last, over the edge of any marker wash.
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: WiredCanvas(
+                    painter: WiredRoundedRectangleBase(
+                      strokeWidth: theme.controlStrokeWidth,
+                      borderRadius: BorderRadius.circular(8),
+                      borderColor: outline,
+                    ),
+                    fillerType: RoughFilter.noFiller,
+                  ),
+                ),
               ),
             ],
           ),
@@ -117,6 +119,8 @@ class WiredSegmentedButton<T> extends HookWidget {
     BuildContext context,
     WiredButtonSegment<T> segment,
     WiredThemeData theme,
+    int index,
+    Color outline,
   ) {
     final isSelected = selected.contains(segment.value);
     final onChanged = onSelectionChanged;
@@ -145,46 +149,80 @@ class WiredSegmentedButton<T> extends HookWidget {
       enabled: onActivate != null,
       child: WiredActivatable(
         onActivate: onActivate,
-        child: Container(
-          padding: kWiredButtonPadding,
-          decoration: isSelected
-              ? RoughBoxDecoration(
-                  progress: WiredDrawTransition.progressOf(context),
-                  pressure: WiredInkResponse.pressureOf(context),
-                  drawConfig: theme.drawConfig,
-                  shape: RoughBoxShape.rectangle,
-                  borderStyle: RoughDrawingStyle(
-                    width: theme.controlStrokeWidth,
-                    color: theme.borderColor,
-                  ),
-                  // A marker wash, like a selected toggle button: hachure
-                  // lines ran straight through the label and hid it.
-                  fillStyle: RoughDrawingStyle(color: theme.markerColor),
-                  filler: SolidFiller(
-                    FillerConfig.build(drawConfig: theme.drawConfig),
-                  ),
-                )
-              : null,
+        child: Stack(
           alignment: Alignment.center,
-          child: DefaultTextStyle.merge(
-            style: TextStyle(
-              color: isSelected ? theme.onMarkerColor : theme.textColor,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (segment.icon != null) ...[
-                  WiredIcon(
-                    icon: segment.icon!,
-                    size: 18,
-                    color: isSelected ? theme.onMarkerColor : theme.textColor,
+          children: [
+            if (isSelected)
+              // A marker wash, like a selected toggle button: hachure lines
+              // ran straight through the label and hid it.
+              Positioned.fill(
+                child: WiredSegmentWash(
+                  color: theme.markerColor,
+                  isFirst: index == 0,
+                  isLast: index == segments.length - 1,
+                  outline: onActivate == null ? null : theme.borderColor,
+                ),
+              ),
+            // A selected segment's own outline takes the join's place.
+            if (index > 0 &&
+                (onActivate == null ||
+                    !isSelected &&
+                        !selected.contains(segments[index - 1].value)))
+              PositionedDirectional(
+                // Centred on the join between this segment and the last.
+                start: -4,
+                top: 3,
+                bottom: 3,
+                width: 8,
+                child: WiredCanvas(
+                  painter: WiredLineBase(
+                    strokeWidth: theme.controlStrokeWidth,
+                    x1: 4,
+                    y1: 0,
+                    x2: 4,
+                    y2: double.infinity,
+                    borderColor: outline,
                   ),
-                  const SizedBox(width: 8),
-                ],
-                segment.label,
-              ],
+                  fillerType: RoughFilter.noFiller,
+                ),
+              ),
+            Padding(
+              padding: kWiredButtonPadding,
+              child: DefaultTextStyle.merge(
+                style: TextStyle(
+                  color: isSelected
+                      ? theme.onMarkerColor
+                      : theme.idleLabelColor,
+                  fontWeight: isSelected ? FontWeight.bold : null,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (segment.icon != null) ...[
+                      WiredIcon(
+                        icon: segment.icon!,
+                        size: 18,
+                        color: isSelected
+                            ? theme.onMarkerColor
+                            : theme.textColor,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    if (expanded)
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: segment.label,
+                        ),
+                      )
+                    else
+                      segment.label,
+                  ],
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

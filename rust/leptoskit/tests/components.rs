@@ -181,7 +181,7 @@ fn disabled_controls_report_disabled_and_use_muted_tones_without_opacity() {
 	let theme = Theme::SKRIBBLE;
 	let muted = ink::color(theme.muted_ink().light);
 	let mut primary_label = theme.ink().light;
-	primary_label.alpha = 0xbf;
+	primary_label.alpha = 0xa8;
 	let primary_label = ink::color(primary_label);
 
 	for (role, name, expected) in [

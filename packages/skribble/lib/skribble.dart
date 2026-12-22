@@ -169,6 +169,7 @@ export 'src/wired_loading_indicator.dart';
 export 'src/wired_loading_screen.dart';
 export 'src/wired_logo.dart';
 export 'src/wired_material_banner.dart';
+export 'src/wired_meadow.dart';
 export 'src/wired_menu_bar.dart';
 export 'src/wired_mergeable_material.dart';
 export 'src/wired_navigation_bar.dart';

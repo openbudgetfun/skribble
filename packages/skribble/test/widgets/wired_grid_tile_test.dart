@@ -4,6 +4,7 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble/testing.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -370,6 +371,28 @@ void main() {
       expect(bar.bottom - subtitle.bottom, greaterThanOrEqualTo(8));
       final root = tester.binding.renderViews.first;
       expect(crampedText(root, lines: true), isEmpty);
+    });
+  });
+
+  group('WiredGridTile outline', () {
+    testWidgets('cuts its picture to the rounded corners', (tester) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        SizedBox.square(
+          dimension: 120,
+          child: WiredGridTile(
+            child: const ColoredBox(color: WiredPalette.sky),
+          ),
+        ),
+        theme: theme,
+      );
+      final tile = tester.getRect(find.byType(WiredGridTile));
+      expect(pixels.at(tile.topLeft + const Offset(1, 1)), theme.fillColor);
+      expect(pixels.at(tile.center), WiredPalette.sky);
+      final picture = pixels.boundsOf(WiredPalette.sky)!;
+      expect(tile.contains(picture.topLeft), isTrue);
+      expect(tile.contains(picture.bottomRight), isTrue);
     });
   });
 }

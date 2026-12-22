@@ -63,10 +63,10 @@ Glass is the navigation layer that floats over content, as Apple describes in [A
 From the bottom up:
 
 1. **Backdrop**: what is behind the pane, blurred by `blurSigma` and saturated by `saturation` so colour stays vivid through the glass.
-2. **Frost**: a little paper mixed into the glass (`frost`), more on dark paper than on light.
-3. **Wash**: for `tinted` glass, a hachure of the tint colour, like a highlighter on glass.
+2. **Frost**: paper mixed into the glass (`frost`), enough for a label to read over anything. `clear` glass takes far less and blurs less, so shapes behind it stay shapes.
+3. **Wash**: for `tinted` glass, a clean tint of the wash, mixed as pigment before the page shows through, so it never turns muddy.
 4. **Rim**: a rough outline at `rimStrength` of the theme's ink, lighter than a card's outline so the pane reads as glass.
-5. **Glint**: two white brush strokes, top left and bottom right.
+5. **Glint**: two white brush strokes, top left and bottom right, that run just inside the rim and turn with its corners.
 6. **Label**: the child, with a soft paper halo behind text (`labelHalo`).
 
 The drop shadow is drawn only outside the pane, so it never greys the backdrop.
@@ -143,7 +143,7 @@ WiredGlassTheme(
 | -------------------- | --------- | ------- | ------------------------------------------------------------------------------ |
 | `blurSigma`          | `double`  | `3.2`   | How far the backdrop is blurred. Zero keeps it sharp.                          |
 | `saturation`         | `double`  | `1.7`   | How much the backdrop's colour is boosted. One leaves it as it is.             |
-| `frost`              | `double?` | `null`  | Paper mixed into the glass, 0 to 1. Null picks 0.26 on light and 0.42 on dark. |
+| `frost`              | `double?` | `null`  | Paper mixed into the glass, 0 to 1. Null picks 0.58 on light and 0.55 on dark. |
 | `rimStrength`        | `double`  | `0.62`  | The rim's opacity relative to a card's outline.                                |
 | `glint`              | `bool`    | `true`  | Whether to draw the two white glint strokes.                                   |
 | `labelHalo`          | `bool`    | `true`  | Whether text gets a soft paper halo so it reads over any colour.               |
@@ -153,7 +153,7 @@ WiredGlassTheme(
 
 - **Reduce transparency.** Flutter's `MediaQuery` has no reduce-transparency setting yet, so pass it yourself: read macOS's [`accessibilityDisplayShouldReduceTransparency`](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldreducetransparency) or the web's [`prefers-reduced-transparency`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency), and install `WiredGlassStyle(reduceTransparency: true)`.
 - **High contrast.** When `MediaQuery.highContrastOf(context)` is true, the rim is drawn solid and wider, and the frost doubles its blur.
-- **Label contrast.** Each variant picks its label ink for what shows through it: `prominent` reads against its solid surface, `tinted` against the wash half-mixed into the paper, and `clear` against the lighter of ink and paper, with a denser paper halo because a busy backdrop shows through. The halo is always the opposite of the label ink.
+- **Label contrast.** Each variant picks its label ink for what shows through it: `prominent` reads against its solid surface, `tinted` against its wash, and `clear` keeps the page's own ink inside a denser paper halo, because a busy backdrop shows through. The halo is always the opposite of the label ink.
 - **Semantics.** The rim and glint are excluded from semantics and ignore pointers; the child's semantics and taps pass straight through.
 
 ## Rendering and native Liquid Glass

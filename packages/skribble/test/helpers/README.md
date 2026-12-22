@@ -10,7 +10,7 @@ Skribble's endgame is a standalone design system (`AGENTS.md`, "Material decoupl
 2. **Import `package:flutter/material.dart` only when a test genuinely needs a Material-only value** (for example driving a Material dialog route). If you need it, that is a finding: report it instead of reaching through Material. Converted tests import `package:flutter/widgets.dart` at most — usually nothing, because the helper barrel covers what they need.
 3. **Assert behaviour, not plumbing.** "When tapped, `onChanged` receives `true`" and "the semantics node is a disabled button with label Save" are behaviour. "A `Checkbox` exists with `value: true`" is plumbing.
 4. **Add the dimension tests Material was masking.** Disabled state, RTL, text scaling, semantics, and large/zero/small constraints. These are where the inherited Material behaviour currently papers over gaps.
-5. **Do not assert pixels or painter classes.** Use `expectRenders`, `expectPaints`, and `expectRepaintIsolation` for "it laid out and painted". Exact ink output belongs to the screenshot harnesses in `apps/skribble_storybook`.
+5. **Do not assert exact pixels or painter classes.** Use `expectRenders`, `expectPaints`, and `expectRepaintIsolation` for "it laid out and painted". Exact ink output belongs to the screenshot harnesses in `apps/skribble_storybook`.
 
 ## Helpers
 
@@ -29,6 +29,7 @@ Skribble's endgame is a standalone design system (`AGENTS.md`, "Material decoupl
 | `expectRenders(tester, finder, {size, minSize})` | Laid out with non-zero (or exact/minimum) size.                                                            |
 | `expectPaints(finder)`                           | Reaches rough paint (a painter or a `RoughBoxDecoration`).                                                 |
 | `expectRepaintIsolation(finder)`                 | Subtree contains a `RepaintBoundary`.                                                                      |
+| `paintWired(tester, widget, {...})`              | Pumps a widget and reads its pixels back, for flat areas of colour a finder cannot see.                    |
 | `tapWired(tester, finder)`                       | Pointer tap plus pump.                                                                                     |
 | `semanticTapWired(tester, finder)`               | Performs the semantics tap action (accessibility path).                                                    |
 | `enterWiredText(tester, finder, text)`           | Types into the text field at a public finder.                                                              |

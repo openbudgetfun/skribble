@@ -6,6 +6,7 @@ import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
+import 'wired_ink_seed.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
@@ -44,12 +45,9 @@ class WiredChoiceChip extends HookWidget {
     this.seed,
   });
 
-  /// <!-- {=dartInkSeed|trim|linePrefix:"  /// "} -->
-  /// Varies the hand behind this widget's ink. The same seed always draws
-  /// the same wobble, so neighbouring shapes of the same size need different
-  /// seeds to stop them reading as copies of each other. Null keeps the
-  /// theme's seed.
-  /// <!-- {/dartInkSeed} -->
+  /// Varies the hand behind this chip's ink. The same seed always draws the
+  /// same wobble. When null, the hand follows the letters of a text [label],
+  /// so neighbouring chips differ on their own.
   final int? seed;
 
   @override
@@ -78,7 +76,9 @@ class WiredChoiceChip extends HookWidget {
                           strokeWidth: selected
                               ? theme.strokeWidth
                               : theme.controlStrokeWidth,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(
+                            kWiredChipHeight / 2,
+                          ),
                           fillColor: selected
                               ? theme.markerColor
                               : theme.fillColor,
@@ -88,8 +88,10 @@ class WiredChoiceChip extends HookWidget {
                               ? theme.disabledBorderColor
                               : theme.controlBorderColor,
                         ),
-                        seed: seed,
-                        fillerType: selected
+                        seed: seed ?? wiredLabelSeed(label),
+                        // Bare paper keeps an unpicked chip clear of a
+                        // tinted panel; a switched-off one lets it through.
+                        fillerType: selected || onActivate != null
                             ? RoughFilter.solidFiller
                             : RoughFilter.noFiller,
                         fillerConfig: FillerConfig.build(hachureGap: 3.0),
@@ -101,9 +103,9 @@ class WiredChoiceChip extends HookWidget {
                         style: TextStyle(
                           color: selected
                               ? theme.onMarkerColor
-                              : theme.textColor,
+                              : theme.idleLabelColor,
                           fontSize: 14,
-                          fontWeight: selected ? FontWeight.w600 : null,
+                          fontWeight: selected ? FontWeight.bold : null,
                         ),
                         // A semantic label replaces the label's own text, not joins it.
                         child: semanticLabel == null

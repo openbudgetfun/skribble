@@ -245,6 +245,30 @@ void main() {
       hasDecreaseAction: false,
     );
   });
+
+  group('WiredSlider bar', () {
+    testWidgets('colours the chosen part from the start edge', (tester) async {
+      final theme = WiredThemeData();
+      Future<(Rect, Rect)> barIn(TextDirection direction) async {
+        final pixels = await paintWired(
+          tester,
+          WiredSlider(value: 0.25, onChanged: (_) => true),
+          theme: theme,
+          textDirection: direction,
+        );
+        final slider = tester.getRect(findWired<WiredSlider>());
+        return (slider, pixels.boundsOf(theme.activeColor, within: slider)!);
+      }
+
+      final (slider, ltr) = await barIn(TextDirection.ltr);
+      expect(ltr.left, lessThan(slider.left + 30));
+      expect(ltr.right, lessThan(slider.center.dx));
+
+      final (_, rtl) = await barIn(TextDirection.rtl);
+      expect(rtl.right, greaterThan(slider.right - 30));
+      expect(rtl.left, greaterThan(slider.center.dx));
+    });
+  });
 }
 
 /// Horizontal centre of the square thumb canvas, in global coordinates.

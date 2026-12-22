@@ -390,15 +390,14 @@ export class DotFiller extends Filler {
   }
 }
 
-/** Fills a polygon with a solid path whose corners wander slightly. */
+/** How far the pen travels around a shape before the hand drifts again. */
+const DRIFT = 24;
+
+/** Fills a polygon with a solid path whose edge wanders slightly. */
 export class SolidFiller extends Filler {
   fill(points: readonly Point[]): OpSet {
     if (points.length <= 2) return { type: "fillPath", ops: [] };
-    const { drawConfig, fillWeight } = this.config;
-    const result = points.map((p) => ({
-      x: p.x + drawConfig.offsetSymmetric(fillWeight),
-      y: p.y + drawConfig.offsetSymmetric(fillWeight),
-    }));
+    const result = this.loosen(points);
     // Smoothing a polygon as a spline rounds its corners and overshoots long
     // edges. Keep the perturbed polygon so solid ink stays in its shape.
     const first = result[0] as Point;
@@ -406,6 +405,57 @@ export class SolidFiller extends Filler {
       type: "fillPath",
       ops: [moveOp(first), ...result.slice(1).map((p) => lineToOp(p)), lineToOp(first)],
     };
+  }
+
+  /**
+   * Nudges points off the outline the way one loose coat of ink would lie.
+   *
+   * The hand drifts somewhere new every {@link DRIFT} pixels and glides there
+   * in between, so the closely spaced points of a curve move together and it
+   * stays round. Corners further apart than that each get their own nudge.
+   */
+  private loosen(points: readonly Point[]): Point[] {
+    const { drawConfig, fillWeight } = this.config;
+    const nudge = (): Point => ({
+      x: drawConfig.offsetSymmetric(fillWeight),
+      y: drawConfig.offsetSymmetric(fillWeight),
+    });
+    const between = (a: Point, b: Point): number => {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    };
+
+    const along: number[] = [];
+    let travelled = 0;
+    points.forEach((point, i) => {
+      if (i > 0) travelled += between(points[i - 1] as Point, point);
+      along.push(travelled);
+    });
+    const stops = [{ at: 0, by: nudge() }];
+    for (const at of along.slice(1)) {
+      if (at - (stops[stops.length - 1] as { at: number }).at >= DRIFT) stops.push({ at, by: nudge() });
+    }
+    // Back to where it began, so the coat closes without a step.
+    const start = stops[0] as { at: number; by: Point };
+    stops.push({
+      at: travelled + between(points[points.length - 1] as Point, points[0] as Point),
+      by: start.by,
+    });
+
+    let stop = 0;
+    return points.map((point, i) => {
+      const at = along[i] as number;
+      while (stop < stops.length - 2 && at >= (stops[stop + 1] as { at: number }).at) stop++;
+      const from = stops[stop] as { at: number; by: Point };
+      const to = stops[stop + 1] as { at: number; by: Point };
+      const span = to.at - from.at;
+      const t = span > 0 ? (at - from.at) / span : 0;
+      return {
+        x: point.x + from.by.x + (to.by.x - from.by.x) * t,
+        y: point.y + from.by.y + (to.by.y - from.by.y) * t,
+      };
+    });
   }
 }
 

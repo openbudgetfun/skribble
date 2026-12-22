@@ -211,4 +211,43 @@ void main() {
       expect(find.byType(WiredListTile), findsOneWidget);
     });
   });
+
+  group('WiredListTile padding', () {
+    testWidgets('minVerticalPadding sets the room above and below', (
+      tester,
+    ) async {
+      Future<double> heightWith(double padding) async {
+        await pumpWired(
+          tester,
+          WiredListTile(
+            title: const SizedBox(height: 60, child: Text('Tall')),
+            minVerticalPadding: padding,
+            showDivider: false,
+          ),
+        );
+        return tester.getSize(find.byType(WiredListTile)).height;
+      }
+
+      expect(await heightWith(12) - await heightWith(4), 16);
+      expect(
+        () => WiredListTile(minVerticalPadding: -1),
+        throwsAssertionError,
+      );
+    });
+
+    testWidgets('its subtitle is written in the secondary ink', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        WiredListTile(title: const Text('A'), subtitle: const Text('B')),
+        theme: theme,
+      );
+      expect(
+        DefaultTextStyle.of(tester.element(find.text('B'))).style.color,
+        theme.secondaryTextColor,
+      );
+    });
+  });
 }

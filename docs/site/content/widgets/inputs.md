@@ -19,7 +19,7 @@ skribble replaces standard form controls with sketchy, hand-drawn equivalents. A
 
 The default ink corners have a 12 px radius. Set `borderRadius: BorderRadius.zero` for square corners or supply another `BorderRadius`. Focus adds 0.6 px to the pen without adding a second field border.
 
-A single-line text field wrapped in a hand-drawn rounded border. Supports labels, hints, error text, a length counter, and password masking.
+A single-line text field on a sheet of the theme's paper with a hand-drawn rounded border, so it stands out from a tinted panel. Supports labels, hints, error text, a length counter, and password masking.
 
 ```dart
 // Live example: input
@@ -46,8 +46,9 @@ WiredInput(
 
 - The text keeps the same padding from the ink on every platform: like the buttons, skribble's fields opt out of Material's compact desktop density, which would take 4 pixels off each side on macOS, Windows, and Linux. The same holds for `WiredTextArea`, `WiredAutocomplete`, `WiredSearchBar`, and `WiredCupertinoTextField`.
 - The border is a `WiredRoundedRectangleBase` around the editable line only.
-- When `labelText` is set, the label sits 8px above the field.
-- `errorText` and the `maxLength` counter are written below the ink, 6px clear of it and 12px in from the side, so they never touch the hand-drawn line. The error is announced as a live region.
+- When `labelText` is set, the label sits 8px above the field, in line with its ink, in `kWiredFieldLabelStyle`: 16 pixels and bold, so a form scans by its labels. `labelStyle` merges over it.
+- With `seed` left out, the hand follows the letters of `labelText`, or else `hintText`, so neighbouring fields differ on their own.
+- `errorText` and the `maxLength` counter are written below the ink, 6px clear of it, so they never touch the hand-drawn line. The field's outline takes `theme.errorColor`, and the message is bold, in `theme.textColor`, beside an error icon, so it reads on every wash and never rests on colour alone. The error is announced as a live region.
 - The value is written in `theme.textColor` and the cursor in `theme.borderColor`, so the field reads on dark paper.
 - Uses `InputBorder.none` internally since the sketchy border replaces the standard decoration.
 
@@ -57,7 +58,7 @@ WiredInput(
 
 A multi-line text input with a hand-drawn rounded border, using the same 12 px corners as `WiredInput`. The border fills behind the text area using `Positioned.fill`.
 
-Text sits 12 pixels from the side ink and 10 from the top.
+Text sits 16 pixels from the side ink and 10 from the top, on the theme's paper.
 
 ```dart
 // Live example: text-area
@@ -68,19 +69,21 @@ WiredTextArea(
 
 ### Constructor parameters
 
-| Parameter    | Type                     | Default | Description               |
-| ------------ | ------------------------ | ------- | ------------------------- |
-| `controller` | `TextEditingController?` | `null`  | External text controller. |
-| `style`      | `TextStyle?`             | `null`  | Text style.               |
-| `hintText`   | `String?`                | `null`  | Placeholder text.         |
-| `hintStyle`  | `TextStyle?`             | `null`  | Hint text style.          |
-| `onChanged`  | `void Function(String)?` | `null`  | Called on text changes.   |
-| `maxLines`   | `int`                    | `5`     | Maximum visible lines.    |
-| `minLines`   | `int`                    | `3`     | Minimum visible lines.    |
+| Parameter    | Type                     | Default | Description                                                              |
+| ------------ | ------------------------ | ------- | ------------------------------------------------------------------------ |
+| `controller` | `TextEditingController?` | `null`  | External text controller.                                                |
+| `style`      | `TextStyle?`             | `null`  | Text style.                                                              |
+| `labelText`  | `String?`                | `null`  | Label written above the area. It names the field for screen readers too. |
+| `labelStyle` | `TextStyle?`             | `null`  | Style for the label, over `kWiredFieldLabelStyle`.                       |
+| `hintText`   | `String?`                | `null`  | Placeholder text.                                                        |
+| `hintStyle`  | `TextStyle?`             | `null`  | Hint text style.                                                         |
+| `onChanged`  | `void Function(String)?` | `null`  | Called on text changes.                                                  |
+| `maxLines`   | `int`                    | `5`     | Maximum visible lines.                                                   |
+| `minLines`   | `int`                    | `3`     | Minimum visible lines.                                                   |
 
 ### Notes
 
-- Content padding is 12px at the sides and 10px above and below.
+- Content padding is 16px at the sides and 10px above and below.
 - The sketchy border scales automatically with the text area height.
 - The value uses `theme.textColor`, the hint `theme.disabledTextColor`, and the cursor `theme.borderColor`.
 
@@ -202,8 +205,8 @@ HookBuilder(
 
 ### Notes
 
-- The checkbox draws 27x27 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it.
-- A checked box fills with the theme's `activeColor`, and its check is drawn in `theme.onActiveColor`, so it reads on the wash in light and dark themes. An unchecked box shows the paper.
+- The checkbox draws 30x30 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it.
+- A checked box fills with the theme's `activeColor`, and its check is drawn in `theme.onActiveColor`, so it reads on the wash in light and dark themes. An unchecked box is filled with the theme's paper, so it stands out from a tinted panel.
 - The checkbox is controlled, like Material's: it always shows `value`, and a tap only reports the new value through `onChanged`. Rebuild it with that value to check it; a parent that ignores the change keeps it as it was.
 - Passing `null` for `onChanged` disables the checkbox the Material way: the box and its check are drawn in `theme.disabledTextColor`, and no tap action is advertised to assistive technology.
 
@@ -266,15 +269,15 @@ HookBuilder(
 
 ### Notes
 
-- The outer circle is 48x48px using `WiredCircleBase` with a 0.7 diameter ratio.
-- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot in a 24x24px box with a 0.6 diameter ratio, is drawn in `theme.onActiveColor`. A disabled radio draws its ring and selected dot in `theme.disabledTextColor` on bare paper, with no active wash.
+- The ring is drawn about 30 pixels across, inside a 48x48 tap target. An unpicked radio is filled with the theme's paper.
+- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot, is drawn in `theme.onActiveColor`. A disabled radio draws its ring and selected dot in `theme.disabledTextColor` on bare paper, with no active wash.
 - An underlying `Radio` with transparent fill handles hit testing and keyboard focus. The radio is one semantics node in a mutually exclusive group. With `onChanged: null` it is disabled: it leaves focus traversal and offers no tap action. `WiredRadioListTile` and `WiredSwitchListTile` likewise disable the whole row when `onChanged` is null.
 
 ---
 
 ## WiredRadioListTile
 
-Combines `WiredRadio` with a list tile layout. Follows the `RadioListTile` API pattern.
+Combines `WiredRadio` with a list tile layout. Follows the `RadioListTile` API pattern. The ring lines up with the rest of the column: the empty part of its tap target hangs into the margin.
 
 ```dart
 // Live example: radio-list-tile
@@ -339,7 +342,7 @@ HookBuilder(
 - Track dimensions: 60x24 logical pixels. The switch lays out 60x48, with the track centred in its tap target; `WiredTapTargetSize.shrinkWrap` makes it 60x24.
 - Thumb diameter: 24px.
 - Animation duration: 200ms with `Curves.easeInOut`.
-- The active track is washed with the theme's `activeColor`; the inactive track has no fill unless `inactiveColor` is set, which is then painted.
+- The active track is washed with the theme's `activeColor`; the inactive track is bare paper unless `inactiveColor` is set.
 - A disabled switch draws its track outline and knob outline in `theme.disabledTextColor`, keeps the knob's paper fill, and paints no track wash, even when `activeColor` or `inactiveColor` is set.
 
 ---
@@ -392,8 +395,8 @@ WiredSlider(
 
 ### Notes
 
-- The track is drawn with `WiredLineBase` at full width, over an `activeColor` wash up to the value.
-- The thumb is a 24px paper `WiredCircleBase` with a 0.8 diameter ratio.
+- The chosen part of the track is a bar in the theme's `activeColor` between two lines of ink, like a progress bar, so its end shows against any panel. The rest is one even line of the pen, which starts and ends where the thumb's middle does.
+- The thumb is a paper circle in the full pen.
 - The `onChanged` callback returns a `bool` -- return `true` to accept the value and update the thumb position.
 - Omitting `onChanged` renders a disabled slider; previously the parameter was `required`, so callers passed `null` explicitly.
 
@@ -423,7 +426,7 @@ HookBuilder(
 )
 ```
 
-The chosen range between the two thumbs is washed in the theme's `activeColor`, as `WiredSlider` washes its value, on an 18-pixel hand-drawn track.
+The chosen range between the two thumbs is a bar in the theme's `activeColor` between two lines of ink, over one line of the pen from end to end, as `WiredSlider` draws its value.
 
 ---
 
@@ -497,7 +500,7 @@ WiredForm(
 
 A hand-drawn autocomplete field that displays suggestions in a sketchy dropdown as the user types. Wraps Flutter's `Autocomplete` widget.
 
-The field is at least 48 pixels tall and keeps 12 pixels between the ink and the text. The value is written in `theme.textColor`, and the suggestions sit on the theme's paper so the page beneath does not show through them.
+`labelText` sits above the field in the same bold style as `WiredInput`'s. The field is at least 48 pixels tall and keeps 16 pixels between the ink and the text. The value is written in `theme.textColor`, and the suggestions sit on the theme's paper so the page beneath does not show through them.
 
 ```dart
 // Live example: autocomplete
@@ -513,7 +516,7 @@ WiredAutocomplete<String>(
 
 ## WiredCupertinoTextField
 
-A Cupertino-styled text field with a hand-drawn rounded rectangle border. Mirrors the `CupertinoTextField` API. The `prefix` and `suffix` keep 12px from the ink at the start and end, mirrored under right-to-left text.
+A Cupertino-styled text field with a hand-drawn rounded rectangle border. Mirrors the `CupertinoTextField` API. The field is filled with the theme's paper, and the `prefix` and `suffix` keep 12px from the ink at the start and end, mirrored under right-to-left text.
 
 ```dart
 // Live example: cupertino-text-field
@@ -607,7 +610,7 @@ Give `WiredCalendar` a bounded height, for example `SizedBox(height: 360, child:
 
 ## WiredInput parameters
 
-`WiredInput` wraps the common `TextField` surface: `controller`, `style`, `labelText`/`labelStyle`, `hintText`/`hintStyle`, `onChanged`, `onSubmitted`, `inputFormatters`, `keyboardType`, `textInputAction`, `maxLength`, `enabled`, `autofocus`, `obscureText`, `prefix`/`suffix`, `prefixIcon`/`suffixIcon`, `errorText`, `borderRadius`, and `semanticLabel`. While `errorText` is set the ink border and the message draw in the theme's `errorColor`; a disabled input draws dimmed ink.
+`WiredInput` wraps the common `TextField` surface: `controller`, `style`, `labelText`/`labelStyle`, `hintText`/`hintStyle`, `onChanged`, `onSubmitted`, `inputFormatters`, `keyboardType`, `textInputAction`, `maxLength`, `enabled`, `autofocus`, `obscureText`, `prefix`/`suffix`, `prefixIcon`/`suffixIcon`, `errorText`, `borderRadius`, and `semanticLabel`. While `errorText` is set the ink border draws in the theme's `errorColor`, with the message in ink beside an error icon; a disabled input draws dimmed ink.
 
 ---
 
@@ -625,7 +628,7 @@ Deliberate deviations, documented rather than silently changed because fixing th
 
 ## Varying the hand-drawn wobble
 
-Every widget that paints its own rough shape takes a `seed`: `WiredCard`, `WiredChip`, `WiredChoiceChip`, `WiredBadge`, `WiredInput`, `WiredToggle`, `WiredRadio`, and `WiredOutlinedButton`. The same seed always draws the same wobble, so a column of same-sized controls needs different seeds to stop them reading as photocopies of each other; null keeps the theme's seed.
+Every widget that paints its own rough shape takes a `seed`: `WiredCard`, `WiredChip`, `WiredChoiceChip`, `WiredBadge`, `WiredInput`, `WiredToggle`, `WiredRadio`, and `WiredOutlinedButton`. The same seed always draws the same wobble, so a column of same-sized cards needs different seeds to stop them reading as photocopies of each other; null keeps the theme's seed. Buttons, chips, and labelled fields look after themselves: without a `seed`, their hand follows the letters of their own label.
 
 ```dart
 // Static example: api

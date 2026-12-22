@@ -215,8 +215,8 @@ void main() {
 
       final roughIcon = tester.widget<WiredIcon>(find.byType(WiredIcon));
 
-      // Icon size is size * 0.43 = 100.0 * 0.43 = 43.0
-      expect(roughIcon.size, 43.0);
+      // The glyph is half as wide as the button.
+      expect(roughIcon.size, 50.0);
     });
 
     testWidgets('tracks multiple rapid taps', (tester) async {
@@ -337,7 +337,7 @@ void main() {
         tester.getSize(find.byType(WiredFloatingActionButton)),
         const Size(96, 96),
       );
-      expect(tester.widget<WiredIcon>(find.byType(WiredIcon)).size, 36);
+      expect(tester.widget<WiredIcon>(find.byType(WiredIcon)).size, 48);
       expectPaints(find.byType(WiredFloatingActionButton));
     });
 

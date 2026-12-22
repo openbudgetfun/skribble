@@ -1,8 +1,8 @@
 import 'package:skribble_jaspr/src/design_tokens.g.dart';
 
-/// Flutter's filled button draws its disabled label at 75% alpha. It is a
+/// Flutter's filled button draws its disabled label at 66% alpha. It is a
 /// button recipe value rather than a shared design token.
-const String _kDisabledLabelAlpha = '75%';
+const String _kDisabledLabelAlpha = '66%';
 
 /// The base stylesheet for skribble's Jaspr components.
 ///
@@ -35,7 +35,7 @@ const String _kDisabledLabelAlpha = '75%';
 /// | `--skribble-wash-1` … `6` | Vivid washes for colour-coding content     |
 /// | `--skribble-on-wash`      | Text on a solid wash                       |
 /// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in by day (30%) |
-/// | `--skribble-night-tint-amount` | How much wash they mix into night paper (14%) |
+/// | `--skribble-night-tint-amount` | How much wash they mix into night paper (24%) |
 /// | `--skribble-night-tint-lift` | Night tint chroma lift (1.8)                 |
 /// | `--skribble-stroke-width` | Full pen for primary actions and focus                |
 /// | `--skribble-font`         | Button labels and `.skribble-page`         |
@@ -49,7 +49,8 @@ const String _kDisabledLabelAlpha = '75%';
 /// `skribble-tint-6` give any element a soft tint of a wash as its
 /// background, for sections and panels that carry colour without shouting.
 /// By day they mix 30% of the wash into the paper; on night paper they mix
-/// 14%, lift the chroma 1.8 times, and remap warm washes to deep berries,
+/// 24%, lift the chroma 1.8 times, and turn warm washes to the evening sky
+/// (a dusky indigo for sunshine, a coral plum for tangerine),
 /// matching Flutter's `WiredPalette.nightTint`.
 ///
 /// The defaults are skribble's sunny colourway: indigo ink on clean paper,
@@ -265,6 +266,11 @@ const String skribbleCss =
   font-weight: 500;
 }
 
+/* Bare paper under a secondary action, so it stands off a tinted page. */
+.skribble-button--secondary > .skribble-ink > .skribble-ink-solid {
+  fill: var(--skribble-paper);
+}
+
 .skribble-button > .skribble-ink + .skribble-ink {
   visibility: hidden;
 }
@@ -276,8 +282,8 @@ const String skribbleCss =
 
 /* Flutter's disabled recipes swap colours instead of fading the whole
    control: a filled button keeps a pale accent wash and its contrasting
-   label at 75% alpha, an outlined button empties, and both take the disabled
-   outline tone. */
+   label at 66% alpha, an outlined button loses its paper, and both take the
+   disabled outline tone. */
 .skribble-button:disabled > .skribble-ink > .skribble-ink-outline,
 .skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline {
   stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineDisabled, var(--skribble-paper));
@@ -296,6 +302,11 @@ const String skribbleCss =
 .skribble-button--secondary:disabled,
 .skribble-button--secondary[aria-disabled="true"] {
   color: var(--skribble-muted-ink);
+}
+
+.skribble-button--secondary:disabled > .skribble-ink > .skribble-ink-solid,
+.skribble-button--secondary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid {
+  fill: none;
 }
 
 .skribble-wobble > .skribble-ink {
@@ -539,9 +550,9 @@ const String skribbleCss =
   }
 }
 
-/* Compute night tints from the live washes: mix 14% into night paper and
+/* Compute night tints from the live washes: mix 24% into night paper and
    lift chroma 1.8 times, like Flutter's WiredPalette.nightTint. Warm washes
-   (sunshine and tangerine) use the remapped deep berries in
+   (sunshine and tangerine) use the remapped evening colours in
    --skribble-night-tint-3 and --skribble-night-tint-6. */
 @supports (color: light-dark(#000, #fff)) and (color: oklch(from red l c h)) {
   .skribble-tint-1 {
@@ -631,11 +642,12 @@ const String skribbleCss =
   stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineSurface, var(--skribble-paper));
 }
 
-/* A washed card softens its outline with the contrasting ink mixed into its
-   own wash, like Flutter's surfaceBorderColor(wash). */
+/* A washed card softens its outline into its own wash, like Flutter's
+   surfaceBorderColor(wash). The ink is dark by day and light by night, so a
+   card glows on night paper instead of fraying into it. */
 @supports selector(:has(*)) {
   .skribble-card:has(> .skribble-ink > :is(.skribble-ink-solid, .skribble-ink-hatch)) > .skribble-ink > .skribble-ink-outline {
-    stroke: color-mix(in oklab, var(--skribble-on-wash) $kSkribbleOutlineSurface, var(--skribble-fill, var(--skribble-accent)));
+    stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineSurface, var(--skribble-fill, var(--skribble-accent)));
   }
 }
 

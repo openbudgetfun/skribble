@@ -646,7 +646,7 @@ void main() {
       );
       expect(
         tester.widget<Text>(find.text('Sent')).style!.color,
-        dark.disabledTextColor,
+        dark.textColor,
       );
     });
 
@@ -662,6 +662,78 @@ void main() {
         tester.getSize(find.byType(WiredNavigationRail)).width,
         88 + theme.inkExtent,
       );
+    });
+  });
+
+  group('WiredNavigationRail layout', () {
+    Future<void> pumpRail(
+      WidgetTester tester, {
+      bool extended = false,
+      bool showDivider = true,
+      Widget? leading,
+      String? badge,
+    }) async {
+      await pumpWired(
+        tester,
+        Row(
+          children: [
+            WiredNavigationRail(
+              extended: extended,
+              showDivider: showDivider,
+              leading: leading,
+              destinations: [
+                WiredNavigationRailDestination(
+                  icon: Icons.home,
+                  label: 'Home',
+                  badge: badge,
+                ),
+                const WiredNavigationRailDestination(
+                  icon: Icons.search,
+                  label: 'Search',
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('showDivider false leaves the line out', (tester) async {
+      await pumpRail(tester);
+      final ruled = tester.getSize(find.byType(WiredNavigationRail)).width;
+      await pumpRail(tester, showDivider: false);
+      expect(
+        tester.getSize(find.byType(WiredNavigationRail)).width,
+        lessThan(ruled),
+      );
+    });
+
+    testWidgets('an extended rail counts at the end of the row', (
+      tester,
+    ) async {
+      await pumpRail(tester, extended: true, badge: '3');
+      final count = tester.getRect(find.text('3'));
+      final label = tester.getRect(find.text('Home'));
+      expect(count.left, greaterThan(label.right));
+      expect((count.center.dy - label.center.dy).abs(), lessThan(4));
+
+      await pumpRail(tester, badge: '3');
+      expect(
+        tester.getRect(find.text('3')).bottom,
+        lessThan(tester.getRect(find.text('Home')).top),
+      );
+    });
+
+    testWidgets('an extended rail starts its leading widget at the side', (
+      tester,
+    ) async {
+      const logo = SizedBox(key: Key('logo'), width: 40, height: 40);
+      await pumpRail(tester, extended: true, leading: logo);
+      final rail = tester.getRect(find.byType(WiredNavigationRail));
+      final box = tester.getRect(find.byKey(const Key('logo')));
+      expect(box.left - rail.left, 16);
+      expect(box.height, 40);
     });
   });
 }

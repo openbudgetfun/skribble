@@ -17,7 +17,7 @@ class WiredChevronPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    final d = size.shortestSide * 0.16;
+    final d = size.shortestSide * 0.13;
     final dir = next ? 1.0 : -1.0;
     final path = Path()
       ..moveTo(c.dx - d * 0.6 * dir, c.dy - d * 1.1)
@@ -39,7 +39,7 @@ class WiredChevronPainter extends CustomPainter {
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
+        ..strokeWidth = 2.2
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round,
     );

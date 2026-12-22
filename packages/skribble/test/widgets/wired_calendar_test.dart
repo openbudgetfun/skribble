@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredCalendar', () {
@@ -35,6 +35,20 @@ void main() {
       'November',
       'December',
     ];
+
+    /// The days with the marker swiped over them.
+    Finder markedDay(WidgetTester tester, {WiredThemeData? theme}) {
+      final marker =
+          (theme ?? WiredTheme.of(tester.element(findWired<WiredCalendar>())))
+              .markerColor;
+      return find.byWidgetPredicate(
+        (widget) => switch (widget) {
+          DecoratedBox(decoration: ShapeDecoration(:final color)) =>
+            color == marker,
+          _ => false,
+        },
+      );
+    }
 
     // Set a large viewport so hand-drawn font text doesn't overflow.
     void useLargeViewport(WidgetTester tester) {
@@ -70,13 +84,16 @@ void main() {
       await pumpSubject(tester);
       await tester.pumpAndSettle();
 
-      expect(find.text('Sun'), findsOneWidget);
-      expect(find.text('Mon'), findsOneWidget);
-      expect(find.text('Tue'), findsOneWidget);
-      expect(find.text('Wed'), findsOneWidget);
-      expect(find.text('Thu'), findsOneWidget);
-      expect(find.text('Fri'), findsOneWidget);
-      expect(find.text('Sat'), findsOneWidget);
+      // One initial over each column, Sunday first.
+      expect(find.text('S'), findsNWidgets(2));
+      expect(find.text('M'), findsOneWidget);
+      expect(find.text('T'), findsNWidgets(2));
+      expect(find.text('W'), findsOneWidget);
+      expect(find.text('F'), findsOneWidget);
+      expect(
+        tester.getCenter(find.text('M')).dx,
+        lessThan(tester.getCenter(find.text('W')).dx),
+      );
     });
 
     testWidgets('navigate to previous month with << button', (tester) async {
@@ -144,16 +161,12 @@ void main() {
       await pumpSubject(tester, selected: selectedStr);
       await tester.pumpAndSettle();
 
+      expect(markedDay(tester), findsOneWidget);
       expect(
-        find.descendant(
-          of: find.byType(WiredCalendar),
-          matching: find.byType(WiredHighlight),
-        ),
+        find.descendant(of: markedDay(tester), matching: find.text('15')),
         findsOneWidget,
       );
     });
-
-    Finder selectionCircles() => find.byType(WiredHighlight);
 
     // Run with TZ=America/New_York (or any zone with daylight saving) to
     // exercise the clock changes; the expectations hold in every zone.
@@ -179,7 +192,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('March 2026'), findsOneWidget);
-      expect(selectionCircles(), findsOneWidget);
+      expect(markedDay(tester), findsOneWidget);
     });
 
     testWidgets('follows a new selected value from its parent', (
@@ -194,7 +207,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('April 2026'), findsOneWidget);
-      expect(selectionCircles(), findsOneWidget);
+      expect(markedDay(tester), findsOneWidget);
     });
 
     testWidgets('names each day and its selection for screen readers', (
@@ -215,13 +228,13 @@ void main() {
           hasTapAction: true,
         ),
       );
-      expect(
-        tester.getSemantics(find.bySemanticsLabel('Previous month')),
-        matchesSemantics(
-          label: 'Previous month',
-          isButton: true,
-          hasTapAction: true,
-        ),
+      expectSemantics(
+        tester,
+        find.bySemanticsLabel('Previous month'),
+        label: 'Previous month',
+        isButton: true,
+        isEnabled: true,
+        hasTapAction: true,
       );
       semantics.dispose();
     });
@@ -250,13 +263,44 @@ void main() {
         dark.textColor,
       );
       expect(
-        tester.widget<Text>(find.text('Mon')).style?.color,
+        tester.widget<Text>(find.text('M')).style?.color,
         dark.textColor,
       );
+      expect(markedDay(tester, theme: dark), findsOneWidget);
       expect(
-        tester.widget<WiredHighlight>(selectionCircles()).color,
-        dark.markerColor,
+        tester.widget<Text>(find.text('15')).style?.color,
+        dark.onMarkerColor,
       );
+    });
+
+    testWidgets('underlines today until it is picked', (tester) async {
+      useLargeViewport(tester);
+      final now = DateTime.now();
+      // Another day this month is picked, so today keeps its line.
+      final other = now.day == 15 ? 16 : 15;
+      final month = '${now.year}${now.month.toString().padLeft(2, '0')}';
+      Finder today() => find.byWidgetPredicate((widget) {
+        final shape = switch (widget) {
+          DecoratedBox(decoration: ShapeDecoration(:final shape)) => shape,
+          _ => null,
+        };
+        return shape is OutlinedBorder && shape.side.style == BorderStyle.solid;
+      });
+
+      await pumpSubject(tester, selected: '$month$other');
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: today(), matching: find.text('${now.day}')),
+        findsOneWidget,
+      );
+
+      await pumpSubject(
+        tester,
+        selected: '$month${now.day.toString().padLeft(2, '0')}',
+      );
+      await tester.pumpAndSettle();
+      expect(today(), findsNothing);
+      expect(markedDay(tester), findsOneWidget);
     });
   });
 }

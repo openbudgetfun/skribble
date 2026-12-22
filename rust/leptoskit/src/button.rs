@@ -13,7 +13,7 @@ use skribble_core::components::ButtonVariant;
 /// How much of a disabled filled button's accent stays in its paper wash.
 const DISABLED_FILL_WEIGHT: f64 = 0.3;
 /// How opaque a disabled filled button's label is.
-const DISABLED_LABEL_ALPHA: u8 = 0xbf; // (0.75 * 255.0).round()
+const DISABLED_LABEL_ALPHA: u8 = 0xa8; // (0.66 * 255.0).round()
 
 use crate::Theme;
 use crate::focus::BUTTON_RING_RADIUS;
@@ -64,7 +64,7 @@ pub fn WiredButton(
 	label: String,
 	/// Runs when the button is activated by pointer, touch, or keyboard.
 	on_press: impl Fn() + Send + Sync + 'static,
-	/// Filled with the accent, or an outline only.
+	/// Filled with the accent, or an outline round bare paper.
 	#[prop(optional)]
 	variant: ButtonVariant,
 	/// Shows the button but ignores activation.
@@ -107,7 +107,11 @@ pub fn WiredButton(
 					},
 				}
 			}
-			ButtonVariant::Secondary => theme.muted_ink(),
+			ButtonVariant::Secondary => {
+				// A disabled outlined button gives up its paper.
+				ink = ink.filled(FillStyle::None, theme.paper());
+				theme.muted_ink()
+			}
 		}
 	} else {
 		ink.content_tone()

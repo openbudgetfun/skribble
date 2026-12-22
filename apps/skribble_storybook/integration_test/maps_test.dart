@@ -11,7 +11,7 @@ void main() {
     ) async {
       await $.platform.web.resizeWindow(size: Size(width, 1000));
       await $.pumpWidget(const SkribbleStorybookApp());
-      await $(MapDemoKeys.category).scrollTo();
+      await $(MapDemoKeys.category).scrollTo(maxScrolls: 40);
       await $(MapDemoKeys.category).tap();
       await $(MapDemoKeys.choice('dubai')).tap();
       await $(MapDemoKeys.pin('Dubai Mall'))

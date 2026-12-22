@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredCircularProgress', () {
@@ -64,7 +63,7 @@ void main() {
       expect(progress.value, isNull);
     });
 
-    testWidgets('strokeWidth defaults to 6', (tester) async {
+    testWidgets('strokeWidth defaults to 8', (tester) async {
       await tester.pumpWidget(
         MaterialApp(home: Scaffold(body: WiredCircularProgress(value: 0.5))),
       );
@@ -72,7 +71,7 @@ void main() {
       final progress = tester.widget<WiredCircularProgress>(
         find.byType(WiredCircularProgress),
       );
-      expect(progress.strokeWidth, 6.0);
+      expect(progress.strokeWidth, 8.0);
     });
 
     testWidgets('accepts custom strokeWidth', (tester) async {
@@ -101,32 +100,39 @@ void main() {
       );
     });
 
-    testWidgets('contains Stack for layering', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: WiredCircularProgress(value: 0.5))),
-      );
-
-      expect(
-        find.descendant(
-          of: find.byType(WiredCircularProgress),
-          matching: find.byType(Stack),
-        ),
-        findsOneWidget,
-      );
+    testWidgets('isolates its spin from the page', (tester) async {
+      await pumpWired(tester, const WiredCircularProgress());
+      expectRepaintIsolation(findWired<WiredCircularProgress>());
+      expectPaints(findWired<WiredCircularProgress>());
     });
 
-    testWidgets('contains WiredCanvas for background circle', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: WiredCircularProgress(value: 0.5))),
-      );
+    testWidgets('colours the ring in as far as the value', (tester) async {
+      final theme = WiredThemeData();
+      Future<int> filled(double value) async {
+        final pixels = await paintWired(
+          tester,
+          WiredCircularProgress(value: value, size: 96),
+          theme: theme,
+        );
+        return pixels.count(theme.activeColor);
+      }
 
-      expect(
-        find.descendant(
-          of: find.byType(WiredCircularProgress),
-          matching: findWiredCanvas,
-        ),
-        findsOneWidget,
+      expect(await filled(0), 0);
+      final quarter = await filled(.25);
+      final whole = await filled(1);
+      expect(quarter, greaterThan(0));
+      expect(quarter / whole, closeTo(.25, .04));
+    });
+
+    testWidgets('leaves bare paper in the middle of the ring', (tester) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        const WiredCircularProgress(value: 1, size: 96),
+        theme: theme,
       );
+      final centre = tester.getCenter(findWired<WiredCircularProgress>());
+      expect(pixels.at(centre), theme.fillColor);
     });
 
     testWidgets('contains CustomPaint for arc', (tester) async {

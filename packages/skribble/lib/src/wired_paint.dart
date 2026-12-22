@@ -25,10 +25,10 @@ const double kWiredStrokeWidth = NotebookPen.base;
 
 /// The least height of a skribble button. Buttons grow past it when their
 /// label does, such as with a larger font or the platform's text scaling.
-const double kWiredButtonHeight = 42.0;
+const double kWiredButtonHeight = 44.0;
 
 /// The least height of a skribble chip. Chips grow past it with their label.
-const double kWiredChipHeight = 36.0;
+const double kWiredChipHeight = 40.0;
 
 /// The least space between a hand-drawn line and the content inside it.
 ///

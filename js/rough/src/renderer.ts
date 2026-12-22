@@ -406,6 +406,21 @@ export function ellipseSet(x: number, y: number, config: DrawConfig, params: Ell
   return { type: "path", ops: [...o1, ...o2] };
 }
 
+/**
+ * Points around an ellipse for a filler to work on, close enough together
+ * that no edge between two of them strays more than a tenth of a pixel inside
+ * the curve. An ellipse without a finite size has none.
+ */
+export function ellipsePolygon(cx: number, cy: number, rx: number, ry: number): Point[] {
+  const radius = Math.max(Math.abs(rx), Math.abs(ry));
+  if (!Number.isFinite(radius) || radius === 0) return [];
+  const steps = Math.min(360, Math.max(12, Math.ceil(Math.PI * Math.sqrt(radius * 5))));
+  return Array.from({ length: steps }, (_, i) => ({
+    x: cx + rx * Math.cos((Math.PI * 2 * i) / steps),
+    y: cy + ry * Math.sin((Math.PI * 2 * i) / steps),
+  }));
+}
+
 /** Jittered points around an ellipse, with the overlap that closes it. */
 export function computeEllipseAllPoints(args: {
   increment: number;

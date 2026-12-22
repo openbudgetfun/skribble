@@ -28,6 +28,10 @@ import 'wired_theme.dart';
 /// See also:
 ///  * `WiredCheckboxListTile`, which combines this with a label.
 class WiredCheckbox extends HookWidget {
+  /// The box with the room its wobble needs. The ink itself is about as wide
+  /// as a radio's.
+  static const double _side = 30;
+
   /// Whether the box is checked. A `null` value is treated as unchecked.
   final bool? value;
 
@@ -50,7 +54,7 @@ class WiredCheckbox extends HookWidget {
   /// drawing; [WiredTapTargetSize.shrinkWrap] claims only the drawing.
   final WiredTapTargetSize tapTargetSize;
 
-  /// Creates a hand-drawn checkbox. It draws 27 by 27 logical pixels and, by
+  /// Creates a hand-drawn checkbox. It draws 30 by 30 logical pixels and, by
   /// default, takes taps across a 48 by 48 area.
   const WiredCheckbox({
     super.key,
@@ -90,15 +94,19 @@ class WiredCheckbox extends HookWidget {
         child: buildWiredElement(
           child: Container(
             padding: EdgeInsets.zero,
-            height: 27.0,
-            width: 27.0,
+            height: _side,
+            width: _side,
             decoration: RoughBoxDecoration(
               progress: WiredDrawTransition.progressOf(context),
               pressure: WiredInkResponse.pressureOf(context),
               drawConfig: theme.drawConfig,
               shape: RoughBoxShape.roundedRectangle,
               borderRadius: borderRadius,
-              color: washed ? theme.activeColor : null,
+              color: washed
+                  ? theme.activeColor
+                  : enabled
+                  ? theme.fillColor
+                  : null,
               borderStyle: RoughDrawingStyle(
                 width: checked ? theme.strokeWidth : theme.controlStrokeWidth,
                 color: ink,
@@ -107,7 +115,7 @@ class WiredCheckbox extends HookWidget {
             child: SizedBox(
               height: double.infinity,
               child: Transform.scale(
-                scale: 1.5,
+                scale: 1.6,
                 child: Checkbox(
                   side: BorderSide.none,
                   fillColor: WidgetStateProperty.all(Colors.transparent),

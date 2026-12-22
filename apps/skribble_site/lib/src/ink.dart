@@ -10,18 +10,34 @@ import 'package:skribble_rough/skribble_rough.dart';
 /// the landing page draws with the same hand as the widgets it advertises.
 enum Pen {
   /// Calm lines for dense, readable screens.
-  gentle(roughness: 0.9, maxRandomnessOffset: 1, lineWobble: 0),
+  gentle(
+    roughness: 0.9,
+    maxRandomnessOffset: 1,
+    lineWobble: 0,
+    nib: RoughPen.fineliner,
+  ),
 
   /// The default: lively but tidy.
-  playful(roughness: 1.1, maxRandomnessOffset: 1.2, lineWobble: 0.35),
+  playful(
+    roughness: 1.1,
+    maxRandomnessOffset: 1.2,
+    lineWobble: 0.35,
+    nib: RoughPen.ink,
+  ),
 
   /// Loose, energetic lines for splash screens and games.
-  expressive(roughness: 1.8, maxRandomnessOffset: 2, lineWobble: 1);
+  expressive(
+    roughness: 1.8,
+    maxRandomnessOffset: 2,
+    lineWobble: 1,
+    nib: RoughPen.brush,
+  );
 
   const Pen({
     required this.roughness,
     required this.maxRandomnessOffset,
     required this.lineWobble,
+    required this.nib,
   });
 
   /// How far the hand wanders from the ideal line.
@@ -33,23 +49,33 @@ enum Pen {
   /// Low-frequency drift along long strokes.
   final double lineWobble;
 
+  /// The tip that lays down the ink, for a [Mark] drawn with its nib.
+  final RoughPen nib;
+
   /// A draw configuration for this pen that replays from [seed].
-  DrawConfig config(int seed) => DrawConfig.build(
+  ///
+  /// The hand wanders [magnify] times as far, for a drawing of its line held
+  /// under a lens.
+  DrawConfig config(int seed, {double magnify = 1}) => DrawConfig.build(
     seed: seed,
     roughness: roughness,
-    maxRandomnessOffset: maxRandomnessOffset,
+    maxRandomnessOffset: maxRandomnessOffset * magnify,
     lineWobble: lineWobble,
+    pen: nib,
   );
 
   /// A generator for this pen whose outline and fill both replay from [seed].
+  ///
+  /// [magnify] draws the outline as a lens would show it (see [config]).
   Generator generator(
     int seed, {
     RoughFillStyle fill = RoughFillStyle.none,
     double gap = 8,
     double angle = 320,
+    double magnify = 1,
   }) {
     return Generator(
-      config(seed),
+      config(seed, magnify: magnify),
       fill.filler(
         FillerConfig.build(
           drawConfig: config(seed),
@@ -92,14 +118,14 @@ enum Tone {
   /// The page's paper colour.
   paper,
 
-  /// Quiet rules: chart grids and volume bars.
+  /// Quiet rules, such as chart grids.
   rule,
 
-  /// A rising candle's green.
-  rise,
+  /// Deep purple, for fine lines over a chart or a map.
+  grape,
 
-  /// A falling candle's red.
-  fall;
+  /// Deep green, for pencil strokes over mint.
+  leaf;
 
   /// The CSS custom property holding this tone.
   String get paint => 'var(--$name)';
@@ -114,6 +140,7 @@ final class Mark {
     this.fill = Tone.coral,
     this.width = 2,
     this.fillWidth = 1.4,
+    this.nib = false,
     this.classes,
   });
 
@@ -131,6 +158,11 @@ final class Mark {
 
   /// Width of sketched fill lines.
   final double fillWidth;
+
+  /// Whether the outline swells and tapers as its pen's nib would, the way
+  /// skribble's Flutter widgets draw it, rather than keeping one [width]. It
+  /// is a filled shape, so it fades in instead of drawing itself on.
+  final bool nib;
 
   /// Extra classes on this mark's `<g>`, for targeted animation.
   final String? classes;
@@ -203,7 +235,21 @@ Component doodle({
       );
     }
 
-    if (outline.isNotEmpty) {
+    if (mark.nib) {
+      final strokes = [
+        for (final path in DrawableInk(
+          mark.drawable,
+          outlineWidth: mark.width,
+          sketchWidth: 0,
+          inkSketch: false,
+        ).svgPaths())
+          if (path.type == OpSetType.path) compactSvgPath(path.data),
+      ];
+      svg.write(
+        '<path class="ink-solid" d="${strokes.join()}" '
+        'fill="${mark.stroke.paint}" stroke="none"/>',
+      );
+    } else if (outline.isNotEmpty) {
       svg.write(
         '<path class="ink-line" d="$outline" pathLength="1" '
         'fill="none" stroke="${mark.stroke.paint}" '
@@ -281,6 +327,36 @@ Drawable roughOval(
   double height, {
   double inset = 3,
 }) => g.ellipse(width / 2, height / 2, width - inset * 2, height - inset * 2);
+
+/// A small circle inset by [inset] inside a [size] square, such as a radio's
+/// ring or a switch's knob.
+///
+/// Drawn in one pass like a round-cornered box. At this size [roughOval]'s
+/// two loose passes pull a circle out of shape.
+Drawable roughDisc(Generator g, double size, {double inset = 3}) {
+  final side = size - inset * 2;
+  final r = side / 2;
+  return g.roundedRectangle(inset, inset, side, side, r, r, r, r);
+}
+
+/// The tick of a checked box [size] wide: two strokes that meet in a point,
+/// as `WiredCheckbox` draws it.
+Drawable roughTick({double size = 28}) {
+  final config = DrawConfig.build(roughness: 0, maxRandomnessOffset: 0);
+  return Drawable(
+    sets: [
+      OpSet(
+        type: OpSetType.path,
+        ops: [
+          Op.move(PointD(size * .23, size * .52)),
+          Op.lineTo(PointD(size * .42, size * .71)),
+          Op.lineTo(PointD(size * .79, size * .29)),
+        ],
+      ),
+    ],
+    options: config,
+  );
+}
 
 /// A smooth rough curve through [points].
 Drawable roughCurve(Generator g, List<(num, num)> points) => g.curvePath([

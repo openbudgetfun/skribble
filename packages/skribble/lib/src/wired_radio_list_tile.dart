@@ -56,13 +56,19 @@ class WiredRadioListTile<T> extends HookWidget {
       title: title,
       subtitle: subtitle,
       showDivider: showDivider,
+      // The room round the radio's ink hangs into the margin, so the ring
+      // lines up with everything else in the column.
       leading: SizedBox(
-        width: 48,
+        width: 39,
         height: 48,
-        child: WiredRadio<T>(
-          value: value,
-          groupValue: groupValue,
-          onChanged: onChanged,
+        child: OverflowBox(
+          alignment: AlignmentDirectional.centerEnd,
+          maxWidth: 48,
+          child: WiredRadio<T>(
+            value: value,
+            groupValue: groupValue,
+            onChanged: onChanged,
+          ),
         ),
       ),
       onTap: onChanged == null ? null : () => onChanged!(value),

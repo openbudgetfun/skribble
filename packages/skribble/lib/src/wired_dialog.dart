@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
-/// A dialog with a hand-drawn rectangle border.
+/// A dialog on a sheet of paper with a hand-drawn, rounded border.
 ///
 /// Reads fill color from the nearest [WiredTheme] ancestor. The dialog hugs
 /// its [child]: the border is drawn around the content, never stretched to
@@ -25,6 +26,9 @@ class WiredDialog extends HookWidget {
     final theme = WiredTheme.of(context);
 
     return Dialog(
+      // The paper is drawn with the ink, so the two share their corners.
+      backgroundColor: const Color(0x00000000),
+      elevation: 0,
       child: Stack(
         children: [
           // The border follows the content's size. As a sizing child, a
@@ -34,12 +38,15 @@ class WiredDialog extends HookWidget {
             child: Padding(
               padding: const EdgeInsets.all(5.0),
               child: WiredCanvas(
-                painter: WiredRectangleBase(
-                  strokeWidth: theme.surfaceStrokeWidth,
+                painter: WiredRoundedRectangleBase(
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(kSkribbleRadiusCard),
+                  ),
+                  strokeWidth: theme.controlStrokeWidth,
                   fillColor: theme.fillColor,
-                  borderColor: theme.surfaceBorderColor(),
+                  borderColor: theme.borderColor,
                 ),
-                fillerType: RoughFilter.noFiller,
+                fillerType: RoughFilter.solidFiller,
               ),
             ),
           ),

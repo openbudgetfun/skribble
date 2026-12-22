@@ -441,4 +441,40 @@ void main() {
       expect(points, equals(before));
     });
   });
+
+  group('SolidFiller', () {
+    test('loosens a curve without denting it', () {
+      final config = FillerConfig.build(
+        drawConfig: DrawConfig.build(roughness: 1.5, seed: 7),
+      );
+      final curve = ellipsePolygon(50, 50, 40, 40);
+      final ops = SolidFiller(config).fill(curve).ops;
+      final points = [
+        for (final op in ops)
+          if (op.data.isNotEmpty) op.data.last,
+      ];
+      expect(points.length, greaterThanOrEqualTo(curve.length));
+
+      // The hand drifts, so the coat moves, but neighbours move together.
+      var moved = 0.0;
+      for (final (i, point) in curve.indexed) {
+        final by = (x: points[i].x - point.x, y: points[i].y - point.y);
+        moved = max(moved, by.x.abs() + by.y.abs());
+        if (i == 0) continue;
+        final before = (
+          x: points[i - 1].x - curve[i - 1].x,
+          y: points[i - 1].y - curve[i - 1].y,
+        );
+        expect((by.x - before.x).abs(), lessThan(1));
+        expect((by.y - before.y).abs(), lessThan(1));
+      }
+      expect(moved, greaterThan(.05));
+    });
+
+    test('has nothing to fill without three points', () {
+      final filler = SolidFiller();
+      expect(filler.fill([]).ops, isEmpty);
+      expect(filler.fill([PointD(0, 0), PointD(1, 1)]).ops, isEmpty);
+    });
+  });
 }

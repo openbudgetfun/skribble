@@ -170,7 +170,8 @@ class _TimeField extends HookWidget {
               children: [
                 Positioned.fill(
                   child: WiredCanvas(
-                    painter: WiredRectangleBase(
+                    painter: WiredRoundedRectangleBase(
+                      borderRadius: BorderRadius.circular(10),
                       // A keyboard focus shows as a heavier pen.
                       strokeWidth: focused.value
                           ? theme.strokeWidth
@@ -180,7 +181,7 @@ class _TimeField extends HookWidget {
                           ? theme.borderColor
                           : theme.controlBorderColor,
                     ),
-                    fillerType: RoughFilter.noFiller,
+                    fillerType: RoughFilter.solidFiller,
                   ),
                 ),
                 // The digits keep the ink's breathing room as text grows.
@@ -257,8 +258,8 @@ class _ClockFace extends HookWidget {
               ])
                 Align(
                   alignment: Alignment(
-                    sin(hour * pi / 6) * 0.7,
-                    -cos(hour * pi / 6) * 0.7,
+                    sin(hour * pi / 6) * 0.76,
+                    -cos(hour * pi / 6) * 0.76,
                   ),
                   child: ExcludeSemantics(
                     child: Text(
@@ -276,19 +277,21 @@ class _ClockFace extends HookWidget {
                 size: Size(size, size),
                 painter: _HandPainter(
                   angle: (time.hour % 12 + time.minute / 60) * 30 * pi / 180,
-                  length: size * 0.25,
-                  strokeWidth: 3,
+                  length: size * 0.18,
+                  strokeWidth: 4,
                   color: theme.borderColor,
                 ),
               ),
-              // Minute hand
+              // Minute hand, with a bright knob to drag that stops short of
+              // the numerals.
               CustomPaint(
                 size: Size(size, size),
                 painter: _HandPainter(
                   angle: time.minute * 6 * pi / 180,
-                  length: size * 0.35,
-                  strokeWidth: 2.5,
-                  color: theme.accentColor,
+                  length: size * 0.3,
+                  strokeWidth: 3,
+                  color: theme.borderColor,
+                  knob: theme.accentColor,
                 ),
               ),
               // Center dot
@@ -352,11 +355,15 @@ class _HandPainter extends CustomPainter {
 
   final Color color;
 
+  /// The colour of the round handle at the hand's end, or null for none.
+  final Color? knob;
+
   _HandPainter({
     required this.angle,
     required this.length,
     required this.strokeWidth,
     required this.color,
+    this.knob,
   });
 
   @override
@@ -374,13 +381,20 @@ class _HandPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
     canvas.drawLine(center, end, paint);
+    if (knob case final knob?) {
+      final radius = size.shortestSide * .026;
+      canvas
+        ..drawCircle(end, radius, Paint()..color = knob)
+        ..drawCircle(end, radius, paint..strokeWidth = strokeWidth * .6);
+    }
   }
 
   @override
   bool shouldRepaint(_HandPainter oldDelegate) =>
       angle != oldDelegate.angle ||
       length != oldDelegate.length ||
-      color != oldDelegate.color;
+      color != oldDelegate.color ||
+      knob != oldDelegate.knob;
 }
 
 /// A hand-drawn time picker dialog with Cancel/Confirm actions.

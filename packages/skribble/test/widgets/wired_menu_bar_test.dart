@@ -533,4 +533,19 @@ void main() {
       );
     });
   });
+
+  group('WiredDropdownMenu field', () {
+    testWidgets('opens from a pen chevron', (tester) async {
+      await pumpApp(
+        tester,
+        WiredDropdownMenu<int>(
+          dropdownMenuEntries: const [
+            DropdownMenuEntry(value: 1, label: 'Spring'),
+          ],
+        ),
+      );
+      // One shows while the menu is closed, and its flip while it is open.
+      expect(findWiredGlyph(SkribbleGlyphs.chevronDown), findsWidgets);
+    });
+  });
 }

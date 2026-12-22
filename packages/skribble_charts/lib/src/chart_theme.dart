@@ -34,6 +34,9 @@ final class WiredChartStyle {
     this.grid = const Color(0xFFDCD8CF),
     this.rise = const Color(0xFF267755),
     this.fall = const Color(0xFFBA4945),
+    this.riseWash,
+    this.fallWash,
+    this.outline,
     this.indicatorColors = const [
       Color(0xFF4864A4),
       Color(0xFFB47627),
@@ -53,6 +56,8 @@ final class WiredChartStyle {
   /// blends the two. On a dark theme, rising, falling, and indicator inks
   /// glow in skribble's vivid washes, and on day paper they take deeper tones
   /// of the same hues, keeping at least 3:1 against the paper either way.
+  /// Roomy candles are coloured in with mint and bubblegum marker and
+  /// outlined in the theme's ink.
   factory WiredChartStyle.fromTheme(
     WiredThemeData theme, {
     bool handDrawn = true,
@@ -63,7 +68,8 @@ final class WiredChartStyle {
     return WiredChartStyle(
       background: theme.fillColor,
       foreground: theme.textColor,
-      grid: Color.lerp(theme.fillColor, theme.textColor, 0.16)!,
+      // Ruled in lilac, like the lines of a notebook.
+      grid: WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.26),
       // Vivid inks from skribble's palette: on night paper the washes
       // themselves glow; on day paper deeper tones of the same hues keep at
       // least 3:1 against the paper.
@@ -71,6 +77,10 @@ final class WiredChartStyle {
       // A berry rather than a stock-ticker red, so falling candles sit in
       // skribble's palette next to the tomato accent instead of fighting it.
       fall: dark ? WiredPalette.cherryGlow : const Color(0xFFD81B60),
+      // Leaf and blossom, coloured in between ink outlines.
+      riseWash: WiredPalette.mint,
+      fallWash: WiredPalette.bubblegum,
+      outline: theme.textColor,
       indicatorColors: dark
           ? const [
               WiredPalette.grape,
@@ -104,6 +114,20 @@ final class WiredChartStyle {
   /// Ink for candles closing below their open.
   final Color fall;
 
+  /// Marker wash inside rising candles and volume bars that are roomy enough
+  /// for an [outline]. Null uses [rise].
+  final Color? riseWash;
+
+  /// Marker wash inside falling candles and volume bars that are roomy
+  /// enough for an [outline]. Null uses [fall].
+  final Color? fallWash;
+
+  /// Ink around candles and volume bars at least six pixels wide, so they
+  /// read as coloured-in drawings like every other skribble surface.
+  /// Narrower ones, and every candle when this is null, draw their lines in
+  /// [rise] and [fall] instead.
+  final Color? outline;
+
   /// Immutable colors assigned successively to indicator lines.
   final List<Color> indicatorColors;
 
@@ -129,6 +153,9 @@ final class WiredChartStyle {
           grid == other.grid &&
           rise == other.rise &&
           fall == other.fall &&
+          riseWash == other.riseWash &&
+          fallWash == other.fallWash &&
+          outline == other.outline &&
           listEquals(indicatorColors, other.indicatorColors) &&
           handDrawn == other.handDrawn &&
           roughness == other.roughness;
@@ -140,6 +167,9 @@ final class WiredChartStyle {
     grid,
     rise,
     fall,
+    riseWash,
+    fallWash,
+    outline,
     Object.hashAll(indicatorColors),
     handDrawn,
     roughness,

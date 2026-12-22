@@ -43,7 +43,7 @@ void main() {
       expectRenders(
         tester,
         findWired<WiredCheckbox>(),
-        size: const Size(27, 27),
+        size: const Size(30, 30),
       );
     });
     testWidgets('renders without error', (tester) async {

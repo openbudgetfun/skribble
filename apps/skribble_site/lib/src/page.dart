@@ -7,6 +7,7 @@ import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
+import 'package:skribble_site/src/meadow.dart';
 import 'package:skribble_site/src/sections/companions.dart';
 import 'package:skribble_site/src/sections/craft.dart';
 import 'package:skribble_site/src/sections/hero.dart';
@@ -120,7 +121,12 @@ class SitePage extends StatelessComponent {
         el('script', [RawText(_inkReadyScript)]),
         el('style', [RawText(_skribbleCss)]),
         el('style', [
-          RawText(':root{--slider-thumb:${sliderThumbDataUri()}}'),
+          RawText(
+            ':root{--slider-thumb:${sliderThumbDataUri()};'
+            '--slider-thumb-night:${sliderThumbDataUri(night: true)};'
+            '--sheet-frame:${sheetFrameDataUri()};'
+            '--sheet-frame-night:${sheetFrameDataUri(night: true)}}',
+          ),
         ]),
         el('style', [RawText(assets.css)]),
         el('script', const [RawText(skribbleGuideScript)]),
@@ -335,65 +341,38 @@ class SiteFooter extends StatelessComponent {
     ]);
 
     return el('footer', [
-      const WiredDivider(seed: 800),
+      // Every page ends in the meadow, and the links stand on its grass.
+      const Meadow(seed: 8, sun: true),
       el('div', [
-        column('Learn', const [
-          (SiteLinks.install, 'Installation'),
-          (SiteLinks.quickStart, 'Quick start'),
-          (SiteLinks.widgets, 'Widget catalog'),
-          (SiteLinks.storybook, 'Storybook'),
-        ]),
-        column('Build', const [
-          (SiteLinks.theming, 'Theming'),
-          (SiteLinks.roughEngine, 'Rough engine'),
-          (SiteLinks.jaspr, 'skribble on Jaspr'),
-          (SiteLinks.designKit, 'Design kit'),
-        ]),
-        column('Project', const [
-          (SiteLinks.github, 'GitHub'),
-          (SiteLinks.pub, 'pub.dev'),
-          (SiteLinks.figma, 'Figma'),
-          (SiteLinks.whatsNew, "What's new"),
-          ('${SiteLinks.github}/issues', 'Report an issue'),
-        ]),
         el('div', [
-          para(
-            'Code under the MIT licence. Fonts under the SIL Open Font '
-            'License. Drawn on the server with skribble_jaspr.',
-            classes: 'muted',
-          ),
-          doodle(
-            width: 160,
-            height: 60,
-            classes: 'draw footer-doodle',
-            marks: [
-              Mark(
-                roughHeart(
-                  Pen.playful.generator(
-                    810,
-                    fill: RoughFillStyle.hachure,
-                    gap: 4,
-                  ),
-                  4,
-                  6,
-                  50,
-                ),
-                stroke: Tone.coral,
-                fill: Tone.pink,
-              ),
-              Mark(
-                roughStar(
-                  Pen.playful.generator(811, fill: RoughFillStyle.solid),
-                  100,
-                  30,
-                  18,
-                ),
-                fill: Tone.sun,
-              ),
-            ],
-          ),
-        ], 'footer-note'),
-      ], 'footer-grid'),
+          column('Learn', const [
+            (SiteLinks.install, 'Installation'),
+            (SiteLinks.quickStart, 'Quick start'),
+            (SiteLinks.widgets, 'Widget catalogue'),
+            (SiteLinks.storybook, 'Storybook'),
+          ]),
+          column('Build', const [
+            (SiteLinks.theming, 'Theming'),
+            (SiteLinks.roughEngine, 'Rough engine'),
+            (SiteLinks.jaspr, 'skribble on Jaspr'),
+            (SiteLinks.designKit, 'Design kit'),
+          ]),
+          column('Project', const [
+            (SiteLinks.github, 'GitHub'),
+            (SiteLinks.pub, 'pub.dev'),
+            (SiteLinks.figma, 'Figma'),
+            (SiteLinks.whatsNew, 'What’s new'),
+            ('${SiteLinks.github}/issues', 'Report an issue'),
+          ]),
+          el('div', [
+            para(
+              'Code under the MIT licence. Fonts under the SIL Open Font '
+              'License. Drawn on the server with skribble_jaspr.',
+              classes: 'muted',
+            ),
+          ], 'footer-note'),
+        ], 'footer-grid'),
+      ], 'footer-ground'),
     ], 'site-footer');
   }
 }
@@ -417,13 +396,23 @@ class LandingPage extends StatelessComponent {
       title: 'skribble: a hand-drawn design system for Flutter',
       path: '',
       body: [
-        const Hero(),
+        // The page opens on a spring morning, with the marquee strung along
+        // the foot of the meadow like a paper chain.
+        el('div', const [
+          SkyScenery(classes: 'sky-scenery'),
+          Hero(),
+          Meadow(seed: 21),
+        ], 'spring spring--hero'),
         const Marquee(),
         const FillGallery(),
         const PenComparison(),
         const Playground(),
         const ChartsAndMaps(),
-        Lettering(fonts: assets.fonts),
+        Lettering(
+          fonts: assets.fonts,
+          fox: assets.fox,
+          dog: assets.dog,
+        ),
         ArtWall(assets: assets),
         const CodeSample(),
         const BeyondFlutter(),

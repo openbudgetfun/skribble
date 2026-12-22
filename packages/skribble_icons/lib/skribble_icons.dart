@@ -6,7 +6,7 @@
 ///
 /// | Set | Package | Names | Style |
 /// | --- | --- | --- | --- |
-/// | Glyphs | `skribble` (`SkribbleGlyphs`) | 51 | hand-drawn strokes |
+/// | Glyphs | `skribble` (`SkribbleGlyphs`) | 60 | hand-drawn strokes |
 /// | Simple Icons | `skribble_icons_simple` | 3,472 | brand marks |
 /// | Material | `skribble_icons_material` | 8,600+ | Flutter's `Icons` |
 /// | Lucide | `skribble_icons_lucide` | 2,056 | 2px outline |

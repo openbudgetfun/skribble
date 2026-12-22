@@ -369,23 +369,28 @@ void main() {
       await _settle(tester);
       final canvases = tester
           .widgetList<WiredCanvas>(findWiredCanvas)
-          .where((canvas) => canvas.painter is WiredRectangleBase)
+          .where((canvas) => canvas.painter is WiredRoundedRectangleBase)
           .toList();
+      // The ink over the fill, then the fill itself. A sheet of paper lies
+      // under them both.
       final track = canvases.firstWhere(
         (canvas) => canvas.fillerType == RoughFilter.noFiller,
       );
       final marker = canvases.firstWhere(
-        (canvas) => canvas.fillerType == RoughFilter.solidFiller,
+        (canvas) =>
+            canvas.fillerType == RoughFilter.solidFiller &&
+            (canvas.painter as WiredRoundedRectangleBase).fillColor !=
+                theme.fillColor,
       );
-      final trackPainter = track.painter as WiredRectangleBase;
-      final markerPainter = marker.painter as WiredRectangleBase;
+      final trackPainter = track.painter as WiredRoundedRectangleBase;
+      final markerPainter = marker.painter as WiredRoundedRectangleBase;
       final fillStyle = _fillStyleOfFilter(marker.fillerType);
       return _Recipe(
         outline: _hex(trackPainter.borderColor),
         outlineWidth: trackPainter.strokeWidth,
         fillStyle: fillStyle,
         fill: fillStyle == 'none' ? null : _hex(markerPainter.fillColor),
-        radius: 0,
+        radius: trackPainter.borderRadius.topLeft.x,
         content: null,
       );
     });

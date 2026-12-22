@@ -201,4 +201,40 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('WiredTextButton underline', () {
+    testWidgets('spans the whole word, just under it', (tester) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        WiredTextButton(
+          onPressed: () {},
+          child: const SizedBox(key: Key('word'), width: 100, height: 20),
+        ),
+        theme: theme,
+      );
+      final word = tester.getRect(find.byKey(const Key('word')));
+      bool inkedAt(double x) => [
+        for (var y = word.bottom; y < word.bottom + 14; y++)
+          pixels.at(Offset(x, y)),
+      ].any((color) => color != theme.fillColor);
+
+      expect(inkedAt(word.left + 4), isTrue);
+      expect(inkedAt(word.center.dx), isTrue);
+      expect(inkedAt(word.right - 4), isTrue);
+      expect(pixels.at(word.center), theme.fillColor);
+    });
+
+    testWidgets('writes its label like every other button', (tester) async {
+      await pumpWired(
+        tester,
+        WiredTextButton(onPressed: () {}, child: const Text('Undo')),
+      );
+      final style = DefaultTextStyle.of(
+        tester.element(find.text('Undo')),
+      ).style;
+      expect(style.fontSize, 16);
+      expect(style.fontWeight, FontWeight.w500);
+    });
+  });
 }

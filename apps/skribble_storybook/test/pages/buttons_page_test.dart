@@ -29,6 +29,8 @@ void main() {
     ) async {
       await navigateToButtons(tester);
       final ship = find.text('Ship it');
+      await tester.ensureVisible(ship);
+      await tester.pumpAndSettle();
       final position = tester.getCenter(ship);
       await tester.tap(ship);
       await tester.pumpAndSettle();

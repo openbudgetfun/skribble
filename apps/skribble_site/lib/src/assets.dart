@@ -255,6 +255,8 @@ final class SiteAssets {
     required this.icons,
     required this.iconCount,
     required this.fonts,
+    required this.fox,
+    required this.dog,
     this.css = '',
   });
 
@@ -279,4 +281,10 @@ final class SiteAssets {
 
   /// The lettering families.
   final List<LetteringFamily> fonts;
+
+  /// The fox emoji's SVG, for the pangram in the lettering section.
+  final String fox;
+
+  /// The dog emoji's SVG, which the fox leaps over.
+  final String dog;
 }

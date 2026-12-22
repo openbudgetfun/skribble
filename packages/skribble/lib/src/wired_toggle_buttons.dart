@@ -4,13 +4,16 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_segment_wash.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn multi-toggle button group, corresponding to Flutter's
 /// [ToggleButtons].
 ///
-/// Each button in the group gets a sketchy border. Selected buttons are
-/// washed with the theme's `markerColor`.
+/// The buttons join into one row with a single rounded outline, like a
+/// `WiredSegmentedButton`, and a line between neighbours. Selected buttons are
+/// washed with the theme's `markerColor` and inked all the way round in the
+/// full pen.
 ///
 /// Each button is its own focusable control that reports its toggled state
 /// to assistive technology and activates with a tap, Enter, or Space.
@@ -33,14 +36,14 @@ class WiredToggleButtons extends HookWidget {
   final double horizontalPadding;
 
   /// Creates a toggle button group. [children] and [isSelected] must have
-  /// the same length. [height] defaults to 42 and [horizontalPadding] to 16
+  /// the same length. [height] defaults to 44 and [horizontalPadding] to 16
   /// logical pixels.
   const WiredToggleButtons({
     super.key,
     required this.children,
     required this.isSelected,
     this.onPressed,
-    this.height = 42,
+    this.height = kWiredButtonHeight,
     this.horizontalPadding = 16,
   }) : assert(
          children.length == isSelected.length,
@@ -49,21 +52,53 @@ class WiredToggleButtons extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final outline = onPressed == null
+        ? theme.disabledBorderColor
+        : theme.controlBorderColor;
     return buildWiredElement(
       // Every button in the row matches the tallest label.
       child: IntrinsicHeight(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Stack(
           children: [
-            for (var i = 0; i < children.length; i++)
-              _WiredToggleButton(
-                selected: isSelected[i],
-                height: height,
-                horizontalPadding: horizontalPadding,
-                onPressed: onPressed != null ? () => onPressed!(i) : null,
-                child: children[i],
+            if (onPressed != null)
+              const Positioned.fill(child: WiredSegmentPaper()),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < children.length; i++)
+                  _WiredToggleButton(
+                    selected: isSelected[i],
+                    isFirst: i == 0,
+                    isLast: i == children.length - 1,
+                    // A selected button's own outline takes the join's place.
+                    join:
+                        i == 0 ||
+                            onPressed != null &&
+                                (isSelected[i] || isSelected[i - 1])
+                        ? null
+                        : outline,
+                    height: height,
+                    horizontalPadding: horizontalPadding,
+                    onPressed: onPressed != null ? () => onPressed!(i) : null,
+                    child: children[i],
+                  ),
+              ],
+            ),
+            // The outline goes on last, over the edge of any marker wash.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: WiredCanvas(
+                  painter: WiredRoundedRectangleBase(
+                    strokeWidth: theme.controlStrokeWidth,
+                    borderRadius: BorderRadius.circular(8),
+                    borderColor: outline,
+                  ),
+                  fillerType: RoughFilter.noFiller,
+                ),
               ),
+            ),
           ],
         ),
       ),
@@ -74,6 +109,11 @@ class WiredToggleButtons extends HookWidget {
 class _WiredToggleButton extends HookWidget {
   final Widget child;
   final bool selected;
+  final bool isFirst;
+  final bool isLast;
+
+  /// The line between this button and the one before it, or null for none.
+  final Color? join;
   final double height;
   final double horizontalPadding;
   final VoidCallback? onPressed;
@@ -81,6 +121,9 @@ class _WiredToggleButton extends HookWidget {
   const _WiredToggleButton({
     required this.child,
     required this.selected,
+    required this.isFirst,
+    required this.isLast,
+    required this.join,
     required this.height,
     required this.horizontalPadding,
     this.onPressed,
@@ -102,25 +145,36 @@ class _WiredToggleButton extends HookWidget {
           constraints: BoxConstraints(minHeight: height),
           child: Stack(
             alignment: Alignment.center,
+            clipBehavior: Clip.none,
             children: [
-              Positioned.fill(
-                child: WiredCanvas(
-                  painter: WiredRectangleBase(
-                    strokeWidth: selected
-                        ? theme.strokeWidth
-                        : theme.controlStrokeWidth,
-                    fillColor: theme.markerColor,
-                    borderColor: selected
-                        ? theme.borderColor
-                        : onPressed == null
-                        ? theme.disabledBorderColor
-                        : theme.controlBorderColor,
+              if (selected)
+                Positioned.fill(
+                  child: WiredSegmentWash(
+                    color: theme.markerColor,
+                    isFirst: isFirst,
+                    isLast: isLast,
+                    outline: onPressed == null ? null : theme.borderColor,
                   ),
-                  fillerType: selected
-                      ? RoughFilter.solidFiller
-                      : RoughFilter.noFiller,
                 ),
-              ),
+              if (join case final join?)
+                PositionedDirectional(
+                  // Centred on the join between this button and the last.
+                  start: -4,
+                  top: 3,
+                  bottom: 3,
+                  width: 8,
+                  child: WiredCanvas(
+                    painter: WiredLineBase(
+                      strokeWidth: theme.controlStrokeWidth,
+                      x1: 4,
+                      y1: 0,
+                      x2: 4,
+                      y2: double.infinity,
+                      borderColor: join,
+                    ),
+                    fillerType: RoughFilter.noFiller,
+                  ),
+                ),
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: horizontalPadding,
@@ -128,7 +182,9 @@ class _WiredToggleButton extends HookWidget {
                 ),
                 child: DefaultTextStyle.merge(
                   style: TextStyle(
-                    color: selected ? theme.onMarkerColor : theme.textColor,
+                    color: selected
+                        ? theme.onMarkerColor
+                        : theme.idleLabelColor,
                     fontSize: 14,
                     fontWeight: selected ? FontWeight.w600 : null,
                   ),

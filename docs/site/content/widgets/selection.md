@@ -13,9 +13,9 @@ skribble provides selection widgets for choices, filtering, date/time picking, a
 
 ## WiredChip
 
-A chip with a hand-drawn pill-shaped border (16px radius). Supports an optional avatar and delete action.
+A chip with a hand-drawn pill-shaped border on the theme's paper. Supports an optional avatar and delete action.
 
-Every chip (`WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, `WiredActionChip`) is at least `kWiredChipHeight` (36) tall and grows with its label, keeping 8 pixels above and below it.
+Every chip (`WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, `WiredActionChip`) is at least `kWiredChipHeight` (40) tall and grows with its label, keeping 8 pixels above and below it. An idle chip is filled with paper, so it stands out from a tinted panel; a disabled one lets the panel through.
 
 ```dart
 // Live example: chip
@@ -33,22 +33,22 @@ WiredChip(label: Text('Make something lovely'))
 
 ### Notes
 
-- At least `kWiredChipHeight` (36) tall, growing with the label.
+- At least `kWiredChipHeight` (40) tall, growing with the label.
+- With `seed` left out, the hand follows the letters of a text label, so neighbouring chips differ on their own.
 - The label keeps `kWiredButtonPadding` (16 at the sides, 8 above and below) from the ink, like every chip.
-- The border uses `WiredRoundedRectangleBase` with `RoughFilter.noFiller`.
 - The delete icon is a 16px hand-drawn close glyph (`SkribbleGlyphs.close`).
-- Text uses `theme.textColor` at 13px. A label too wide for the chip shrinks to fit before it ends in an ellipsis; see [`WiredFitText`](layout#wiredfittext).
+- Text uses `theme.textColor` at 14px. A label too wide for the chip shrinks to fit before it ends in an ellipsis; see [`WiredFitText`](layout#wiredfittext).
 - The chip itself is not a button. Its close icon is a separate, labelled button that can be focused and activated with Enter or Space.
 
 ### Keyboard and semantics for every chip
 
-Chips use `theme.controlBorderColor` at rest. Selected choice, filter and input chips draw the full `theme.borderColor` around their marker wash.
+Chips use `theme.controlBorderColor` at rest. Selected choice, filter and input chips draw the full `theme.borderColor` around their marker wash and set their label in bold. The label of an unpicked one uses `theme.idleLabelColor`: the full ink by day, and a step quieter on night paper, where white ink glows.
 
 `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, and `WiredActionChip` join focus traversal while they can be activated, toggle or fire with a tap, Enter, or Space, and draw a sketchy focus outline in the theme's `borderColor` just outside their own ink. Each reports a button with its selected and enabled state.
 
 A chip without a callback (`onSelected: null`, `onPressed: null`, or `enabled: false` on an input chip) is disabled: it ignores taps and keys, leaves focus traversal, and offers no tap action to assistive technology.
 
-Every chip draws at least `kWiredChipHeight` (36) tall but lays out at least 48 pixels tall (`kWiredMinTapTarget`), inside a `WiredTapTarget`, so a tap a little above or below the ink still lands; its semantics cover the whole target. The close button on an input chip draws an 18-pixel cross and takes taps across 32x32 beside the label.
+Every chip draws at least `kWiredChipHeight` (40) tall but lays out at least 48 pixels tall (`kWiredMinTapTarget`), inside a `WiredTapTarget`, so a tap a little above or below the ink still lands; its semantics cover the whole target. The close button on an input chip draws an 18-pixel cross and takes taps across 32x32 beside the label.
 
 ---
 
@@ -119,7 +119,7 @@ HookBuilder(
 )
 ```
 
-Chip labels across `WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, and `WiredInputChip` are 14 pixels; a selected choice or filter chip sets its label a step heavier.
+Chip labels across `WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, and `WiredInputChip` are 14 pixels; a selected chip sets its label in bold.
 
 ---
 
@@ -150,7 +150,7 @@ HookBuilder(
 
 ## WiredCombo
 
-A hand-drawn dropdown selector wrapping Flutter's `DropdownButton`. Its rounded field border surrounds a centered label with 16 px side padding and a small outlined triangle. The example uses a compact 320 px width; the widget fills the width supplied by its parent.
+A hand-drawn dropdown selector wrapping Flutter's `DropdownButton`. Its rounded field of paper holds a label with 16 px side padding and a pen chevron, and matches a `WiredInput` beside it. The example uses a compact 320 px width; the widget fills the width supplied by its parent.
 
 ```dart
 // Live example: combo
@@ -174,11 +174,12 @@ SizedBox(
 | `value`     | `T?`                        | `null`       | Currently selected value.                                                 |
 | `items`     | `List<DropdownMenuItem<T>>` | **required** | Dropdown items.                                                           |
 | `onChanged` | `bool? Function(T?)?`       | `null`       | Called on selection. Return `true` to indicate external state management. |
+| `hint`      | `String?`                   | `null`       | Shown in the field while `value` is null, such as "Choose one…".          |
 
 ### Notes
 
-- Field and item height starts at 60 px and grows with text scaling. Labels are vertically centered; long selected labels use an ellipsis and leave space for the indicator.
-- The outlined triangle follows the trailing edge, including in right-to-left layouts. Its restrained roughness keeps it readable at a small size.
+- Field and item height starts at 48 px, as tall as a `WiredInput`, and grows with text scaling. Labels are vertically centered; long selected labels use an ellipsis and leave space for the indicator.
+- The chevron follows the trailing edge, including in right-to-left layouts.
 - The field retains its own rounded border when selection is null or the options are empty. Menu rows have separate rounded borders and padded labels.
 - Menu items preserve their `enabled`, `onTap`, and `alignment` values.
 - The `onChanged` callback uses a `bool` return pattern: return `true` if managing state externally, `false` (or `null`) to let `WiredCombo` update its internal state.
@@ -273,7 +274,7 @@ Builder(
 
 ### Notes
 
-- The clock face is a soft sky tint (`theme.tintAt(1)`) with pen ticks at the hours and numerals at 12, 3, 6, and 9. The hour hand is ink, and the minute hand is the theme's `accentColor`, so the two read apart at a glance.
+- The clock face is a soft sky tint (`theme.tintAt(1)`) with pen ticks at the hours and numerals at 12, 3, 6, and 9. Both hands are ink; the long minute hand ends in a knob in the theme's `accentColor`, the part to drag, so the two read apart at a glance.
 - `showWiredTimePicker` opens a dialog containing `WiredTimePicker` plus hand-drawn Cancel/OK buttons; it returns the selected `TimeOfDay`, or `null` when cancelled or dismissed.
 - Hours wrap modulo 24 (23 → 00) and minutes modulo 60 (00 → 59) when dragged.
 - Each field can also be focused with Tab and changed with the up and down arrow keys; a focused field draws a heavier pen.
@@ -284,7 +285,9 @@ Builder(
 
 ## WiredCalendarDatePicker
 
-An inline calendar date picker widget (not a dialog) with hand-drawn day cells and month navigation arrows. It matches `WiredCalendar`: the picked day and year get the same highlighter swipe in the theme's `markerColor` (not a circle), the month name, arrows, and weekday initials are in full ink, and days are 16 pixels. Today is not ringed, as in `WiredCalendar`; screen readers still announce it.
+An inline calendar date picker (not a dialog) with the parameters of Flutter's `CalendarDatePicker`, drawn entirely by skribble. It looks exactly like `WiredCalendar`: the same month header and day cells, today underlined, and a swipe of the theme's `markerColor` over the picked day. Tap the month's name to pick a year.
+
+The days are one stop for the Tab key. The arrow keys move between them and across months, and Enter or Space picks one. Days before `firstDate`, after `lastDate`, or refused by `selectableDayPredicate` are faded. `onDisplayedMonthChanged` reports the first day of the month that comes into view.
 
 ```dart
 // Live example: calendar-date-picker
@@ -300,7 +303,7 @@ WiredCalendarDatePicker(
 
 ## WiredColorPicker
 
-A color picker with a hand-drawn grid of color swatches. Each swatch is a sketchy circle that fills with hachure when selected.
+A color picker with a hand-drawn grid of color swatches. Each swatch is a sketchy circle painted solid in its colour, and the picked one is ticked in the ink that reads on it.
 
 ```dart
 // Live example: color-picker
@@ -326,7 +329,7 @@ HookBuilder(
 
 Mouse and touch dragging both scroll the wheel. The picker adds mouse support to the surrounding scroll configuration without replacing its other settings. Labels inherit the active Wired theme's font family and roughness variant, including the asset package for bundled fonts. An explicit child text style still overrides those defaults.
 
-Rows default to 40 pixels, and the hand-drawn band is drawn a little taller than a row so its lines sit around the selection. The wheel holds its text at the size it was designed for, as iOS pickers do, since rows cannot grow.
+Rows default to 40 pixels. The selected row sits on a swipe of the theme's `markerColor`, written in `onMarkerColor`, and the outermost rows fade into the paper instead of being cut by the frame. The wheel holds its text at the size it was designed for, as iOS pickers do, since rows cannot grow.
 
 A Cupertino-style scrolling picker wheel with hand-drawn selection highlight. Mirrors the `CupertinoPicker` API.
 
@@ -347,7 +350,7 @@ SizedBox(
 
 A Cupertino-style date picker with hand-drawn wheel columns. Mirrors the `CupertinoDatePicker` API.
 
-The wheels write in the theme's typeface, with one hand-drawn band in place of Cupertino's grey one. Rows default to 40 pixels. Cupertino needs a minimum width for its columns (about 370 pixels for date and time), so a narrower picker scales its wheels down to fit instead of failing.
+skribble draws these wheels itself. They write in the theme's typeface at 18 pixels, with one swipe of the theme's `markerColor` across the selected row and the rest fading out towards the paper's edge. Rows are 40 pixels tall, and `mode`, `use24hFormat`, `minimumDate`, `maximumDate`, and `minuteInterval` work as Cupertino's do. The picker is `height` tall (216), or as tall as a shorter slot allows, and narrower slots scale the wheels down to fit.
 
 ```dart
 // Live example: cupertino-date-picker
@@ -364,7 +367,7 @@ SizedBox(
 
 ## WiredCupertinoSegmentedControl
 
-A Cupertino-style segmented control with hand-drawn segment borders. The selected segment is washed with the theme's `markerColor`. Each segment, here and in `WiredSlidingSegmentedControl`, is a focusable button that reports whether it is selected and activates with a tap, Enter, or Space; `onValueChanged: null` disables them.
+A Cupertino-style segmented control whose segments join inside one hand-drawn outline on the theme's paper. The selected segment is washed with the theme's `markerColor` and inked in the full pen. Each segment, here and in `WiredSlidingSegmentedControl`, is a focusable button that reports whether it is selected and activates with a tap, Enter, or Space; `onValueChanged: null` disables them.
 
 ```dart
 // Live example: cupertino-segmented-control

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 Finder findWiredIcon(IconData icon) {
@@ -274,6 +275,77 @@ void main() {
           matching: findWiredCanvas,
         ),
         findsAtLeast(3),
+      );
+    });
+  });
+
+  group('WiredSegmentedButton widths', () {
+    const segments = [
+      WiredButtonSegment(value: 1, label: Text('Day')),
+      WiredButtonSegment(value: 2, label: Text('Fortnight')),
+    ];
+
+    testWidgets('expanded shares the full width equally', (tester) async {
+      await pumpWired(
+        tester,
+        WiredSegmentedButton<int>(
+          segments: segments,
+          selected: const {1},
+          expanded: true,
+          onSelectionChanged: (_) {},
+        ),
+        surfaceSize: const Size(300, 100),
+      );
+      final box = tester.getRect(find.byType(WiredSegmentedButton<int>));
+      expect(box.width, 300);
+      expect(
+        tester.getCenter(find.text('Day')).dx - box.left,
+        closeTo(75, 1),
+      );
+      expect(
+        tester.getCenter(find.text('Fortnight')).dx - box.left,
+        closeTo(225, 1),
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('by default it is as wide as its labels', (tester) async {
+      await pumpWired(
+        tester,
+        WiredSegmentedButton<int>(
+          segments: segments,
+          selected: const {1},
+          onSelectionChanged: (_) {},
+        ),
+        surfaceSize: const Size(300, 100),
+      );
+      expect(
+        tester.getSize(find.byType(WiredSegmentedButton<int>)).width,
+        lessThan(300),
+      );
+    });
+
+    testWidgets('the marker fills only the selected segment', (tester) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        WiredSegmentedButton<int>(
+          segments: segments,
+          selected: const {1},
+          expanded: true,
+          onSelectionChanged: (_) {},
+        ),
+        theme: theme,
+      );
+      final box = tester.getRect(find.byType(WiredSegmentedButton<int>));
+      final wash = pixels.boundsOf(theme.markerColor)!;
+      expect(wash.left, greaterThanOrEqualTo(box.left));
+      expect(wash.right, lessThan(box.center.dx + 4));
+      expect(
+        pixels.at(
+          tester.getTopRight(find.text('Fortnight')) + const Offset(8, 4),
+        ),
+        theme.fillColor,
       );
     });
   });

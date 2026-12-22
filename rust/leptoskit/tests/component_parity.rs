@@ -504,11 +504,6 @@ fn rounded_outline(canvas: Canvas, seed: i64, radius: f64) -> PathData {
 	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
 }
 
-fn rectangle_outline(canvas: Canvas, seed: i64) -> PathData {
-	let ink = Ink::outline(InkShape::Rectangle, canvas, seed, Theme::SKRIBBLE);
-	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
-}
-
 fn ellipse_outline(canvas: Canvas, seed: i64) -> PathData {
 	let ink = Ink::outline(InkShape::Ellipse, canvas, seed, Theme::SKRIBBLE);
 	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
@@ -906,8 +901,18 @@ fn rendered_components_match_flutter() {
 						.expect("focus indicator");
 				let vectors = collect_vectors(&tester, indicator);
 				let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
-				let recipe =
+				let mut recipe =
 					recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+				// The focused outline goes over the idle frame, which keeps its
+				// paper.
+				let frame = recipe_from_vectors(
+					&collect_vectors(&tester, root),
+					None,
+					&expected,
+					&number(radius),
+				);
+				recipe.fill_style = frame.fill_style;
+				recipe.fill = frame.fill;
 				checker.check_recipe(case, key, &recipe);
 			});
 		}
@@ -922,7 +927,7 @@ fn rendered_components_match_flutter() {
 			);
 			let root = component_root(&tester);
 			let vectors = collect_vectors(&tester, root);
-			let expected = rectangle_outline(components::PROGRESS_CANVAS, 1);
+			let expected = rounded_outline(components::PROGRESS_CANVAS, 1, radius);
 			let recipe = recipe_from_vectors(&vectors, None, &expected, &number(radius));
 			checker.check_recipe(case, key, &recipe);
 		}

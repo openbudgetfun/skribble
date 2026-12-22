@@ -13,7 +13,7 @@ skribble provides feedback widgets that communicate status, confirmations, and p
 
 ## WiredDialog
 
-A dialog with a hand-drawn rectangle border drawn behind the content. Uses Flutter's `Dialog` widget internally.
+A dialog on a sheet of the theme's paper with a hand-drawn, rounded border. Uses Flutter's `Dialog` widget internally.
 
 ```dart
 // Live example: dialog
@@ -50,9 +50,7 @@ Builder(
 
 ### Notes
 
-- The background uses `WiredRectangleBase` with `theme.fillColor` and `theme.borderColor`.
-- The border is drawn with 5px inset from the dialog edge for a natural offset.
-- No fill is applied (uses `RoughFilter.noFiller`), keeping a clean background.
+- The paper is drawn with the ink, so the two share their corners. The outline takes the control pen in the full `theme.borderColor`, so it holds its own against the page beneath.
 - The dialog hugs its content: the border is drawn around the child, so a short message gets a short dialog rather than one as tall as the screen.
 
 ---
@@ -87,7 +85,7 @@ WiredSnackBarContent(
 ### Notes
 
 - The content uses a `SolidFiller` for an opaque background with `theme.fillColor`.
-- The border is 1.5px using `theme.borderColor`.
+- The border takes the control pen in the full `theme.borderColor`, so its edge holds against whatever it floats over.
 - The snack bar uses `SnackBarBehavior.floating` with transparent background so the hand-drawn border is visible.
 
 ---
@@ -149,7 +147,8 @@ const WiredProgress(semanticLabel: 'Working');
 
 ### Notes
 
-- The fill is the theme's `activeColor` under an ink outline.
+- The fill is the theme's `activeColor` over paper, under an ink outline. It is cut off square at the value with a stroke of ink, so the amount never rests on colour alone.
+- With motion off, a bar without a value rests its marker in the middle of the track, where it cannot be read as an amount done.
 - The glide is decorative and settles immediately when `WiredMotion` or the platform turns motion off. The indeterminate sweep keeps moving, like Flutter's own indicators, because it tells people work is happening.
 - Values outside 0 to 1 are clamped. Right-to-left text fills from the right.
 - The fill is laid out inside the track's ink, so its painted edge lands exactly on the value and even a small value shows.
@@ -159,7 +158,7 @@ const WiredProgress(semanticLabel: 'Working');
 
 ## WiredCircularProgress
 
-A circular progress indicator with a hand-drawn arc and background circle. Supports both determinate and indeterminate modes.
+A circular progress indicator: a hand-drawn ring coloured in as far as the work has come, like `WiredProgress` bent round. Supports both determinate and indeterminate modes.
 
 ```dart
 // Live example: circular-progress
@@ -172,16 +171,14 @@ WiredCircularProgress(value: .6)
 | --------------- | --------- | ------- | -------------------------------------------------------- |
 | `value`         | `double?` | `null`  | Progress from 0.0 to 1.0. `null` for indeterminate mode. |
 | `size`          | `double`  | `48.0`  | Diameter of the indicator.                               |
-| `strokeWidth`   | `double`  | `6`     | Width of the progress arc.                               |
+| `strokeWidth`   | `double`  | `8`     | Width of the ring, ink included.                         |
 | `semanticLabel` | `String?` | `null`  | Accessible description, such as "Uploading photos".      |
 
 ### Notes
 
-- The arc is a broad 6-pixel stroke in the theme's `activeColor` (sky blue in sunny) around the hand-drawn ring, so progress reads as a switched-on colour rather than a thin pencil line.
+- The finished part is filled with the theme's `activeColor` (sky blue in sunny) between the ring's two outlines, and the rest is paper. The ring's edges wander a little, as a circle drawn by hand does, and the colour follows them.
 - In indeterminate mode, the arc rotates continuously with a 2-second cycle. It stops as soon as `value` is set, so a finished indicator no longer schedules frames.
 - Screen readers hear `semanticLabel` and, when determinate, the percentage, like `WiredProgress`. `WiredCircularProgressIndicator` takes the same `semanticLabel` and also stops its sweep once it has a value.
-- The background circle uses `WiredCircleBase` with 0.9 diameter ratio.
-- The progress arc is rendered by a custom `_ArcPainter` with `StrokeCap.round`.
 
 ---
 
@@ -230,10 +227,9 @@ WiredBadge(
 
 ### Notes
 
-- A badge's label is 11 pixels and bold. A badge with a label is a pill pinned to the child's top-end corner and nudged out past it, so the count sits on the corner instead of covering the icon. A dot badge stays where it was.
-- The badge is positioned at `right: -6, top: -6`.
-- Dot badges are a 16px circle; labeled badges are a rounded pill that grows with the label, so the text never spills past the ink.
-- Both are washed solid with the background colour, and labels use bold 10px text in `theme.textColor`.
+- A badge's label is 12 pixels and bold. A badge with a label is a pill pinned to the child's top-end corner and nudged out past it, so the count sits on the corner instead of covering the icon. A dot sits on the corner itself, touching what it marks.
+- Dot badges are a 16px circle; labeled badges are a rounded pill, at least 24px wide so a single digit sits in a round one, that grows with the label, so the text never spills past the ink.
+- Both are washed solid with the background colour, and labels use the ink that reads on it.
 
 ---
 
@@ -367,7 +363,7 @@ WiredContextMenu(
 
 ## WiredAnimatedIcon
 
-A hand-drawn wrapper around Flutter's `AnimatedIcon`. Applies skribble theming to animated icon transitions.
+An icon that morphs between two shapes as an animation runs. `WiredAnimatedIcon.menuClose` and `AnimatedIcons.menu_arrow` are drawn with skribble's own pen: three strokes, a little uneven, that swing into a cross or an arrow. The other `AnimatedIcons` keep Material's smooth morph in skribble's text colour.
 
 ```dart
 // Live example: animated-icon
@@ -414,7 +410,7 @@ HookBuilder(
 
 A banner with a hand-drawn border displayed at the top of the scaffold. Contains a message and action buttons.
 
-Under 480 pixels wide the actions move below the message, so it keeps room to read instead of wrapping into a narrow column. `forceActionsBelow` puts them below at any width.
+Under 480 pixels wide the actions move below the message, so it keeps room to read instead of wrapping into a narrow column. `forceActionsBelow` puts them below at any width. Long labels there move to a second line instead of running off the banner.
 
 `showWiredMaterialBanner(context, content: ..., leading: ..., actions: [...])` shows the banner at the top of the nearest `Scaffold` through `ScaffoldMessenger` and returns its controller. `onVisible` runs once the banner has slid in.
 
@@ -448,7 +444,7 @@ By default the banner sits on a soft tint of the theme's `markerColor`. On night
 
 ## WiredCupertinoAlertDialog
 
-A Cupertino-style alert dialog with hand-drawn borders. Mirrors the `CupertinoAlertDialog` API with sketchy styling.
+A Cupertino-style alert dialog on a sheet of paper with a hand-drawn border. Mirrors the `CupertinoAlertDialog` API with sketchy styling. Two actions sit side by side, and stack once the reader's text is larger than 1.2 times its usual size.
 
 ```dart
 // Live example: cupertino-alert-dialog

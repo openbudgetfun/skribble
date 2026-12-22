@@ -35,10 +35,9 @@ class WiredOutlinedButton extends WiredButtonBase {
 
     return buildWiredButton(
       decorationBuilder: (context) => RoughBoxDecoration(
-        seed: seed ?? 1,
         progress: WiredDrawTransition.progressOf(context),
         pressure: WiredInkResponse.pressureOf(context),
-        drawConfig: theme.drawConfig,
+        drawConfig: inkConfig(theme),
         shape: borderRadius == BorderRadius.zero
             ? RoughBoxShape.rectangle
             : RoughBoxShape.roundedRectangle,
@@ -49,6 +48,13 @@ class WiredOutlinedButton extends WiredButtonBase {
               ? theme.disabledBorderColor
               : theme.outlinedButtonBorderColor,
         ),
+        // Bare paper, so the button stands out from a tinted panel.
+        fillStyle: onPressed == null
+            ? null
+            : RoughDrawingStyle(color: theme.fillColor),
+        filler: onPressed == null
+            ? null
+            : SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       ),
       textStyle: TextButton.styleFrom(
         foregroundColor: theme.textColor,

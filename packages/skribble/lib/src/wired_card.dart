@@ -75,10 +75,13 @@ class WiredCard extends HookWidget {
     final wash = color;
     final solid = wash != null && !fill;
     final ink = solid ? theme.inkOn(wash) : theme;
-    Widget content = Padding(padding: padding, child: child);
-    if (!identical(ink, theme)) {
-      content = WiredThemeScope(data: ink, child: content);
-    }
+    // The Material surface below writes in the app's page ink, so the card
+    // always sets its own. Without it, a paper card on a vivid one is white
+    // on white at night.
+    final content = WiredThemeScope(
+      data: ink,
+      child: Padding(padding: padding, child: child),
+    );
     final card = Stack(
       // The card's constraints, its least height included, reach the
       // content, which the outline then frames.

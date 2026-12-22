@@ -37,6 +37,10 @@ class WiredListTile extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
+  /// The room above and below the content. Defaults to 12; a tile that holds
+  /// a control with room of its own, such as a radio button, needs less.
+  final double minVerticalPadding;
+
   /// Creates a list tile with a hand-drawn separator line.
   const WiredListTile({
     super.key,
@@ -47,7 +51,8 @@ class WiredListTile extends HookWidget {
     this.onTap,
     this.showDivider = true,
     this.semanticLabel,
-  });
+    this.minVerticalPadding = 12,
+  }) : assert(minVerticalPadding >= 0);
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +67,10 @@ class WiredListTile extends HookWidget {
           InkWell(
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: minVerticalPadding,
+              ),
               child: Row(
                 children: [
                   if (leading != null) ...[leading!, const SizedBox(width: 16)],
@@ -83,7 +91,7 @@ class WiredListTile extends HookWidget {
                           const SizedBox(height: 2),
                           DefaultTextStyle.merge(
                             style: TextStyle(
-                              color: theme.disabledTextColor,
+                              color: theme.secondaryTextColor,
                               fontSize: 14,
                             ),
                             child: subtitle!,
@@ -101,8 +109,10 @@ class WiredListTile extends HookWidget {
             ),
           ),
           if (showDivider)
-            SizedBox(
+            // The rule starts and ends with the content.
+            Container(
               height: theme.inkExtent,
+              margin: const EdgeInsets.symmetric(horizontal: 16),
               child: WiredCanvas(
                 painter: WiredLineBase(
                   strokeWidth: theme.surfaceStrokeWidth,

@@ -61,7 +61,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Project Ideas'), findsNothing);
+      expect(find.text('Project ideas'), findsNothing);
     });
 
     testWidgets('the drawer opens', (tester) async {
@@ -100,7 +100,7 @@ void main() {
       'swiping a note away offers undo',
       (tester) async {
         await _pumpUnderSkribbleApp(tester);
-        await tester.drag(find.text('Shopping List'), const Offset(-600, 0));
+        await tester.drag(find.text('Shopping list'), const Offset(-600, 0));
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);

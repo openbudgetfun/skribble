@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -109,6 +110,39 @@ void main() {
       );
 
       expect(find.text('Custom bg'), findsOneWidget);
+    });
+  });
+
+  group('WiredTabScaffold marker', () {
+    testWidgets('puts the open tab on the shared marker pill', (tester) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        RepaintBoundary(
+          key: const Key('page'),
+          child: WiredTabScaffold(
+            tabs: const [
+              WiredTabItem(icon: Icons.home, label: 'Home'),
+              WiredTabItem(icon: Icons.settings, label: 'Settings'),
+            ],
+            tabBuilder: (_, _) => const SizedBox.expand(),
+          ),
+        ),
+        theme: theme,
+      );
+      await tester.pumpAndSettle();
+      Future<Rect> pill() async => (await repaintedPixels(
+        tester,
+        find.byKey(const Key('page')),
+      )).boundsOf(theme.markerColor)!;
+
+      final middle = tester.getCenter(find.byType(WiredTabScaffold)).dx;
+      expect((await pill()).center.dx, lessThan(middle));
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      final moved = await pill();
+      expect(moved.center.dx, greaterThan(middle));
+      expect(moved.width, greaterThan(moved.height));
     });
   });
 }

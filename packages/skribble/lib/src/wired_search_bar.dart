@@ -66,11 +66,12 @@ class WiredSearchBar extends HookWidget {
                     ? theme.strokeWidth
                     : theme.controlStrokeWidth,
                 borderRadius: BorderRadius.circular(24),
+                fillColor: theme.fillColor,
                 borderColor: focus.hasFocus
                     ? theme.borderColor
                     : theme.controlBorderColor,
               ),
-              fillerType: RoughFilter.noFiller,
+              fillerType: RoughFilter.solidFiller,
             ),
           ),
           Padding(

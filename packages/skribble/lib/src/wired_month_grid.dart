@@ -1,0 +1,344 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+
+import 'generated/skribble_glyphs.g.dart';
+import 'wired_activatable.dart';
+import 'wired_chevron.dart';
+import 'wired_day_mark.dart';
+import 'wired_icon.dart';
+import 'wired_theme.dart';
+
+/// The head of a month: its name at the start and both arrows at the end.
+///
+/// Internal to the library. Every calendar heads its month with it.
+class WiredMonthHeader extends HookWidget {
+  /// Creates a header reading [title].
+  const WiredMonthHeader({
+    super.key,
+    required this.title,
+    required this.onPrevious,
+    required this.onNext,
+    this.onTitle,
+    this.titleHint,
+    this.open = false,
+    this.showArrows = true,
+    this.previousLabel = 'Previous month',
+    this.nextLabel = 'Next month',
+  });
+
+  /// The month and year, such as `June 2026`.
+  final String title;
+
+  /// Turns back a month. Null draws a faded arrow.
+  final VoidCallback? onPrevious;
+
+  /// Turns to the next month. Null draws a faded arrow.
+  final VoidCallback? onNext;
+
+  /// Opens the years, with a chevron beside [title]. Null writes the title
+  /// alone.
+  final VoidCallback? onTitle;
+
+  /// What [onTitle] does, for a screen reader.
+  final String? titleHint;
+
+  /// Whether the years are open, which turns the chevron up.
+  final bool open;
+
+  /// Whether to draw the arrows.
+  final bool showArrows;
+
+  /// The previous arrow's name for a screen reader.
+  final String previousLabel;
+
+  /// The next arrow's name for a screen reader.
+  final String nextLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final onTitle = this.onTitle;
+    // The month shrinks to one line rather than stacking its words.
+    Widget name = FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+              color: theme.textColor,
+            ),
+          ),
+          if (onTitle != null) ...[
+            const SizedBox(width: 4),
+            RotatedBox(
+              quarterTurns: open ? 2 : 0,
+              child: WiredSvgIcon(
+                data: SkribbleGlyphs.chevronDown,
+                size: 20,
+                color: theme.textColor,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+    name = Semantics(liveRegion: true, child: name);
+    if (onTitle != null) {
+      name = Semantics(
+        button: true,
+        expanded: open,
+        hint: titleHint,
+        onTap: onTitle,
+        child: WiredActivatable(
+          onActivate: onTitle,
+          child: ColoredBox(
+            // A full touch target around the name.
+            color: const Color(0x00000000),
+            child: SizedBox(
+              height: 48,
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: 1,
+                child: name,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 12),
+      child: SizedBox(
+        height: 48,
+        child: Row(
+          children: [
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: name,
+              ),
+            ),
+            if (showArrows) ...[
+              const SizedBox(width: 8),
+              _MonthArrow(next: false, label: previousLabel, onTap: onPrevious),
+              _MonthArrow(next: true, label: nextLabel, onTap: onNext),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A pen-drawn chevron in a full 48-pixel tap target.
+class _MonthArrow extends HookWidget {
+  const _MonthArrow({
+    required this.next,
+    required this.label,
+    required this.onTap,
+  });
+
+  final bool next;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: WiredActivatable(
+        onActivate: onTap,
+        child: ColoredBox(
+          color: const Color(0x00000000),
+          child: SizedBox.square(
+            dimension: 48,
+            child: CustomPaint(
+              painter: WiredChevronPainter(
+                next: next != rtl,
+                color: onTap == null
+                    ? theme.disabledBorderColor
+                    : theme.textColor,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The weekday initials over the columns of a month.
+///
+/// Internal to the library. Every calendar heads its columns with it.
+class WiredWeekdayRow extends HookWidget {
+  /// Creates a row of seven [initials], in the order the weeks run.
+  const WiredWeekdayRow({super.key, required this.initials});
+
+  /// The seven initials.
+  final List<String> initials;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Row(
+      children: [
+        for (final initial in initials)
+          Expanded(
+            // A narrow screen or large text shrinks the name rather than
+            // breaking it over two lines.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: WiredDayCell(initial, bold: true, width: 30, height: 40),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// One day of a month, with the marker swiped over it when it is picked.
+///
+/// Internal to the library. Every calendar writes its days with it.
+class WiredDayCell extends HookWidget {
+  /// Creates a cell reading [text].
+  const WiredDayCell(
+    this.text, {
+    super.key,
+    this.selected = false,
+    this.today = false,
+    this.focused = false,
+    this.bold = false,
+    this.color,
+    this.width = 45,
+    this.height = 50,
+  });
+
+  /// The number of the day.
+  final String text;
+
+  /// Whether the marker is swiped over it.
+  final bool selected;
+
+  /// Whether it is underlined as today.
+  final bool today;
+
+  /// Whether the keyboard is on it.
+  final bool focused;
+
+  /// Whether it is written in bold, as the weekday initials are.
+  final bool bold;
+
+  /// The ink of [text]. Null writes it in the theme's.
+  final Color? color;
+
+  /// The width of the cell.
+  final double width;
+
+  /// The height of the cell.
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final label = SizedBox(
+      width: width,
+      height: height,
+      child: Center(
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontWeight: bold || selected ? FontWeight.bold : FontWeight.w500,
+            fontSize: bold ? 14 : 16,
+            color: selected ? theme.onMarkerColor : color ?? theme.textColor,
+          ),
+        ),
+      ),
+    );
+    if (!selected && !today && !focused) return label;
+    return Center(
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: selected ? theme.markerColor : null,
+          shape: WiredDayMark(
+            // The picked day is an inked swipe of the marker. The keyboard's
+            // own place is ringed with the finer pen.
+            ring: selected || focused
+                ? BorderSide(
+                    color: theme.borderColor,
+                    width: selected
+                        ? theme.strokeWidth
+                        : theme.controlStrokeWidth,
+                  )
+                : BorderSide.none,
+            side: today && !selected
+                ? BorderSide(
+                    color: theme.textColor,
+                    width: theme.controlStrokeWidth,
+                  )
+                : BorderSide.none,
+          ),
+        ),
+        child: label,
+      ),
+    );
+  }
+}
+
+/// One year in a grid of years, marked like a [WiredDayCell].
+///
+/// Internal to the library.
+class WiredYearCell extends HookWidget {
+  /// Creates a cell reading [text].
+  const WiredYearCell(
+    this.text, {
+    super.key,
+    required this.onTap,
+    this.selected = false,
+    this.today = false,
+    this.color,
+  });
+
+  /// The year.
+  final String text;
+
+  /// Picks the year.
+  final VoidCallback onTap;
+
+  /// Whether the marker is swiped over it.
+  final bool selected;
+
+  /// Whether it is underlined as this year.
+  final bool today;
+
+  /// The ink of [text]. Null writes it in the theme's.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: WiredActivatable(
+      onActivate: onTap,
+      child: ColoredBox(
+        color: const Color(0x00000000),
+        child: WiredDayCell(
+          text,
+          width: 72,
+          height: 48,
+          selected: selected,
+          today: today,
+          color: color,
+        ),
+      ),
+    ),
+  );
+}

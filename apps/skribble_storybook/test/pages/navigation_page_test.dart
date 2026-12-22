@@ -6,6 +6,8 @@ import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/pages/navigation_page.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
+import '../support/showcase_sections.dart';
+
 void main() {
   group('NavigationPage', () {
     Future<void> navigateToNavigation(WidgetTester tester) async {
@@ -28,7 +30,7 @@ void main() {
 
     testWidgets('shows WiredAppBar section', (tester) async {
       await navigateToNavigation(tester);
-      expect(find.text('WiredAppBar'), findsOneWidget);
+      expect(await scrollToSection(tester, 'WiredAppBar'), findsOneWidget);
     });
 
     testWidgets('has back button', (tester) async {
@@ -41,41 +43,30 @@ void main() {
     ) async {
       await navigateToNavigation(tester);
 
-      await tester.scrollUntilVisible(
-        find.text('WiredPopupMenuButton'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await scrollToSection(tester, 'WiredPopupMenuButton');
+
+      final button = find.byType(WiredPopupMenuButton<String>);
+      WiredPopupMenuButton<String> menu() => tester.widget(button);
+      final before = menu().initialValue;
+      expect(before, isNot('Sign out'));
+      final shown = find.text('Sign out').evaluate().length;
+
+      await tester.tap(button);
       await tester.pumpAndSettle();
+      // The menu itself opens over the drawing of one beside the button.
+      expect(find.text('Sign out'), findsNWidgets(shown + 1));
 
-      expect(find.text('WiredPopupMenuButton'), findsOneWidget);
-      expect(find.text('Selected: None'), findsOneWidget);
-
-      await tester.tap(
-        find
-            .byWidgetPredicate(
-              (widget) =>
-                  widget is WiredSvgIcon &&
-                  identical(widget.data, SkribbleGlyphs.moreVertical),
-            )
-            .last,
-      );
+      await tester.tap(find.text('Sign out').last);
       await tester.pumpAndSettle();
-
-      expect(find.text('Profile'), findsWidgets);
-      expect(find.text('Sign out'), findsOneWidget);
-
-      // Tap 'Settings' in the popup — use .last to target the popup entry
-      // (other 'Settings' texts exist in WiredCupertinoTabBar and nav bar)
-      await tester.tap(find.text('Settings').last);
-      await tester.pumpAndSettle();
-
-      expect(find.text('Selected: Settings'), findsOneWidget);
+      expect(find.text('Sign out'), findsNWidgets(shown));
+      expect(menu().initialValue, 'Sign out');
     });
 
-    testWidgets('contains ListView', (tester) async {
+    testWidgets('page contains multiple showcase sections', (tester) async {
       await navigateToNavigation(tester);
-      expect(find.byType(ListView), findsOneWidget);
+      for (final name in ['WiredTabBar', 'WiredNavigationRail']) {
+        expect(await scrollToSection(tester, name), findsOneWidget);
+      }
     });
 
     testWidgets('navigates back to home', (tester) async {

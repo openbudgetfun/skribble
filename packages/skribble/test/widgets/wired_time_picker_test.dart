@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -493,6 +494,33 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(await pending, isNull);
+    });
+  });
+
+  group('WiredTimePicker hands', () {
+    testWidgets('the minute hand carries a knob in the accent', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      Future<Offset> knobAt(int minute) async {
+        final pixels = await paintWired(
+          tester,
+          WiredTimePicker(
+            key: ValueKey(minute),
+            initialTime: TimeOfDay(hour: 12, minute: minute),
+          ),
+          theme: theme,
+          surfaceSize: const Size(320, 420),
+        );
+        final bounds = pixels.boundsOf(theme.accentColor);
+        expect(bounds, isNotNull, reason: 'minute $minute');
+        return bounds!.center;
+      }
+
+      final quarterPast = await knobAt(15);
+      final quarterTo = await knobAt(45);
+      expect(quarterPast.dx, greaterThan(quarterTo.dx + 40));
+      expect(quarterPast.dy, closeTo(quarterTo.dy, 6));
     });
   });
 }

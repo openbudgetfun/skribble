@@ -47,24 +47,47 @@ class WiredTextButton extends WiredButtonBase {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  label,
-                  const SizedBox(height: 5),
+                  // The same size and weight as every other button's label.
+                  DefaultTextStyle.merge(
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: 0,
+                    ),
+                    textAlign: TextAlign.center,
+                    child: label,
+                  ),
+                  // The line keeps a little room at each end for its pen, so
+                  // it starts that much early and still underlines the
+                  // whole word.
                   SizedBox(
                     height: theme.inkExtent,
-                    child: IgnorePointer(
-                      child: WiredCanvas(
-                        painter: WiredLineBase(
-                          strokeWidth: theme.controlStrokeWidth,
-                          x1: 0,
-                          y1: 0,
-                          x2: double.infinity,
-                          y2: 0,
-                          borderColor: onPressed == null
-                              ? theme.disabledBorderColor
-                              : theme.controlBorderColor,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          left: -4,
+                          right: -4,
+                          // Close under the letters, but clear of their tails.
+                          top: 2.5,
+                          bottom: -2.5,
+                          child: IgnorePointer(
+                            child: WiredCanvas(
+                              painter: WiredLineBase(
+                                strokeWidth: theme.controlStrokeWidth,
+                                x1: 0,
+                                y1: 0,
+                                x2: double.infinity,
+                                y2: 0,
+                                borderColor: onPressed == null
+                                    ? theme.disabledBorderColor
+                                    : theme.controlBorderColor,
+                              ),
+                              fillerType: RoughFilter.noFiller,
+                            ),
+                          ),
                         ),
-                        fillerType: RoughFilter.noFiller,
-                      ),
+                      ],
                     ),
                   ),
                 ],

@@ -77,8 +77,8 @@ void main() {
 
       expect(find.text('Sketch Notes'), findsOneWidget);
       expect(find.text('Welcome to Sketch Notes'), findsOneWidget);
-      expect(find.text('Shopping List'), findsOneWidget);
-      expect(find.text('Project Ideas'), findsOneWidget);
+      expect(find.text('Shopping list'), findsOneWidget);
+      expect(find.text('Project ideas'), findsOneWidget);
       expect(find.bySemanticsLabel('Create new note'), findsOneWidget);
     });
 
@@ -104,7 +104,7 @@ void main() {
     testWidgets('tapping a note edits it in place', (tester) async {
       await _pumpAppAt(tester, '/');
 
-      await tester.tap(find.text('Shopping List'));
+      await tester.tap(find.text('Shopping list'));
       await tester.pumpAndSettle();
       expect(find.text('Edit note'), findsOneWidget);
 
@@ -118,28 +118,28 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Groceries'), findsOneWidget);
-      expect(find.text('Shopping List'), findsNothing);
+      expect(find.text('Shopping list'), findsNothing);
     });
 
     testWidgets('delete and undo are independent screen reader actions', (
       tester,
     ) async {
       await _pumpAppAt(tester, '/');
-      final delete = find.bySemanticsLabel('Delete Shopping List');
+      final delete = find.bySemanticsLabel('Delete Shopping list');
       expect(tester.getSize(delete), const Size.square(48));
       expect(tester.getSemantics(delete), isSemantics(isButton: true));
-      final edit = tester.getSemantics(find.text('Shopping List'));
+      final edit = tester.getSemantics(find.text('Shopping list'));
       expect(edit, isSemantics(isButton: true));
       expect(edit.label, isNot(contains('Delete')));
 
-      tester.semantics.tap(find.semantics.byLabel('Delete Shopping List'));
+      tester.semantics.tap(find.semantics.byLabel('Delete Shopping list'));
       await tester.pumpAndSettle();
-      expect(find.text('Shopping List'), findsNothing);
+      expect(find.text('Shopping list'), findsNothing);
       expect(find.text('Edit note'), findsNothing);
 
       tester.semantics.tap(find.semantics.byLabel('Undo'));
       await tester.pumpAndSettle();
-      expect(find.text('Shopping List'), findsOneWidget);
+      expect(find.text('Shopping list'), findsOneWidget);
     });
 
     testWidgets('Tab from a note reaches delete and Enter removes it', (
@@ -150,22 +150,22 @@ void main() {
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await _pumpAppAt(tester, '/');
-      Focus.of(tester.element(find.text('Shopping List'))).requestFocus();
+      Focus.of(tester.element(find.text('Shopping list'))).requestFocus();
       await tester.pumpAndSettle();
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pumpAndSettle();
       expect(
-        tester.getSemantics(find.bySemanticsLabel('Delete Shopping List')),
+        tester.getSemantics(find.bySemanticsLabel('Delete Shopping list')),
         isSemantics(isFocused: true),
       );
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
-      expect(find.text('Shopping List'), findsNothing);
+      expect(find.text('Shopping list'), findsNothing);
 
       await tester.tap(find.text('Undo'));
       await tester.tap(find.text('Undo'));
       await tester.pumpAndSettle();
-      expect(find.text('Shopping List'), findsOneWidget);
+      expect(find.text('Shopping list'), findsOneWidget);
       expect(find.text('5 notes'), findsOneWidget);
     });
 
@@ -178,21 +178,21 @@ void main() {
       addTearDown(tester.view.reset);
       await _pumpAppAt(tester, '/');
 
-      await tester.drag(find.text('Shopping List'), const Offset(-600, 0));
+      await tester.drag(find.text('Shopping list'), const Offset(-600, 0));
       await tester.pumpAndSettle();
-      expect(find.text('Shopping List'), findsNothing);
+      expect(find.text('Shopping list'), findsNothing);
       expect(find.text('Note deleted'), findsOneWidget);
 
       await tester.tap(find.text('Undo'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Shopping List'), findsOneWidget);
+      expect(find.text('Shopping list'), findsOneWidget);
       // It returns to its old place, between the other two.
       final welcome = tester.getTopLeft(find.text('Welcome to Sketch Notes'));
-      final shopping = tester.getTopLeft(find.text('Shopping List'));
-      final ideas = tester.getTopLeft(find.text('Project Ideas'));
-      expect(welcome.dy, lessThan(shopping.dy));
-      expect(shopping.dy, lessThan(ideas.dy));
+      final shopping = tester.getTopLeft(find.text('Shopping list'));
+      final ideas = tester.getTopLeft(find.text('Project ideas'));
+      expect(ideas.dy, lessThan(shopping.dy));
+      expect(shopping.dy, lessThan(welcome.dy));
     });
   });
 
@@ -267,9 +267,9 @@ void main() {
       await tester.enterText(find.byType(TextField).first, 'Shopping');
       await tester.pumpAndSettle();
 
-      expect(find.text('Shopping List'), findsOneWidget);
+      expect(find.text('Shopping list'), findsOneWidget);
       expect(find.text('Welcome to Sketch Notes'), findsNothing);
-      expect(find.text('Project Ideas'), findsNothing);
+      expect(find.text('Project ideas'), findsNothing);
     });
 
     testWidgets('search filters notes by content', (tester) async {
@@ -278,9 +278,9 @@ void main() {
       await tester.enterText(find.byType(TextField).first, 'coffee beans');
       await tester.pumpAndSettle();
 
-      expect(find.text('Shopping List'), findsOneWidget);
+      expect(find.text('Shopping list'), findsOneWidget);
       expect(find.text('Welcome to Sketch Notes'), findsNothing);
-      expect(find.text('Project Ideas'), findsNothing);
+      expect(find.text('Project ideas'), findsNothing);
     });
 
     testWidgets('a search that matches nothing says so', (tester) async {
@@ -354,8 +354,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('New note'), findsOneWidget);
-      expect(find.text('Note title...'), findsOneWidget);
-      expect(find.text('Write your thoughts...'), findsOneWidget);
+      expect(find.text('Name your note'), findsOneWidget);
+      expect(find.text('What is on your mind?'), findsOneWidget);
       expect(find.text('Create note'), findsOneWidget);
       expect(find.bySemanticsLabel('Go back'), findsOneWidget);
     });
@@ -391,12 +391,12 @@ void main() {
           matching: find.byType(WiredChoiceChip),
         ),
       );
-      expect(chip('Bubblegum'), isSemantics(isSelected: true));
+      expect(chip('Mint'), isSemantics(isSelected: true));
 
       await tester.tap(find.text('Sky'));
       await tester.pump();
       expect(chip('Sky'), isSemantics(isSelected: true));
-      expect(chip('Bubblegum'), isSemantics(isSelected: false));
+      expect(chip('Mint'), isSemantics(isSelected: false));
 
       await tester.enterText(find.byType(TextField).first, 'Blue sky');
       await tester.tap(find.text('Create note'));
@@ -449,10 +449,10 @@ void main() {
       expect(find.text('Appearance'), findsOneWidget);
       expect(find.text('Information'), findsOneWidget);
       expect(find.text('Dark mode'), findsOneWidget);
-      expect(find.text('Indigo ink on clean paper'), findsOneWidget);
+      expect(find.text('Indigo ink in the sunshine'), findsOneWidget);
       expect(find.text('Roughness: 1.2'), findsOneWidget);
       expect(
-        find.text('Adjust the sketchiness of drawn elements'),
+        find.text('How much every line wobbles'),
         findsOneWidget,
       );
       expect(find.byType(WiredSlider), findsOneWidget);
@@ -485,7 +485,7 @@ void main() {
       final night = WiredTheme.of(tester.element(find.text('Dark mode')));
       expect(night.fillColor, isNot(day.fillColor));
       expect(night.fillColor, nightPaper(roughness: 1.2).fillColor);
-      expect(find.text('Paper ink on a deep indigo night'), findsOneWidget);
+      expect(find.text('White ink under the moon'), findsOneWidget);
 
       // The home page underneath is on night paper too.
       navigator.pop();
