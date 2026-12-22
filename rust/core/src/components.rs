@@ -136,10 +136,12 @@ pub fn boxed(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme)
 
 /// A card's border, optionally filled; the fill defaults to the marker.
 ///
-/// Colour-code a run of cards with [`Theme::accent_at`].
+/// Colour-code a run of cards with [`Theme::accent_at`]. The outline softens
+/// into the wash whether the card is solid or hatched; a bare card keeps the
+/// plain paper outline.
 pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
 	let wash = fill.unwrap_or(theme.marker());
-	let solid_wash = (fill_style == FillStyle::Solid).then_some(wash);
+	let bordered_wash = (fill_style != FillStyle::None).then_some(wash);
 	Ink::outline(
 		InkShape::RoundedRectangle {
 			radius: CARD_RADIUS,
@@ -148,7 +150,7 @@ pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) 
 		seed,
 		surface(theme),
 	)
-	.outlined(theme.surface_border(solid_wash))
+	.outlined(theme.surface_border(bordered_wash))
 	.filled(fill_style, wash)
 }
 
@@ -458,7 +460,15 @@ mod tests {
 		let bare_card = card(2, FillStyle::None, None, THEME);
 		assert_eq!(bare_card.outline, Some(THEME.surface_border(None)));
 		let hatched_card = card(2, FillStyle::Hachure, Some(THEME.accent_at(1)), THEME);
-		assert_eq!(hatched_card.outline, Some(THEME.surface_border(None)));
+		assert_eq!(
+			hatched_card.outline,
+			Some(THEME.surface_border(Some(THEME.accent_at(1))))
+		);
+		let marker_hatched = card(2, FillStyle::Hachure, None, THEME);
+		assert_eq!(
+			marker_hatched.outline,
+			Some(THEME.surface_border(Some(THEME.marker())))
+		);
 		assert_eq!(
 			circle(3, FillStyle::None, None, THEME).shape,
 			InkShape::Ellipse
