@@ -563,6 +563,11 @@ final Map<String, ExampleDefinition> examples = {
     source: "WiredMeadow(\n  trees: 2,\n  child: Text(settings.label, style: const TextStyle(fontSize: 22)),\n)",
     edits: [ExampleEdit(39, 53, ExampleParameter.label)],
   ),
+  'meadow-landmark': ExampleDefinition(
+    builder: _meadowLandmark,
+    source: "const WiredMeadow(\n  landmark: WiredMeadowLandmark.windmill,\n  landmarkPosition: .4,\n  child: Text('Room to grow', style: TextStyle(fontSize: 22)),\n)",
+    edits: [],
+  ),
   'app-bar': ExampleDefinition(
     builder: _appBar,
     source: "WiredAppBar(title: Text(settings.label))",

@@ -196,7 +196,7 @@ final class ChartScene {
             textScaler,
           ).width,
       ].reduce(math.max);
-      final gutter = (labelWidth.ceilToDouble() + _labelGap + 2).clamp(
+      final gutter = (labelWidth.ceilToDouble() + _labelGap + _labelEdge).clamp(
         48.0,
         math.max(48.0, size.width * 0.4),
       );
@@ -1038,7 +1038,7 @@ final class ChartPainter extends CustomPainter {
         rect.bottom - 1 - content.top >= labelHeight * 2 + 2) {
       final maxWidth = math.max<double>(
         0,
-        scene.size.width - rect.right - _labelGap - 2,
+        scene.size.width - rect.right - _labelGap - _labelEdge,
       );
       _text(
         canvas,
@@ -1274,7 +1274,7 @@ final class ChartPainter extends CustomPainter {
     final spacing = (scene.transform.bottom - scene.transform.top) / 4;
     final labelWidth = math.max<double>(
       0,
-      scene.size.width - scene.priceRect.right - _labelGap - 2,
+      scene.size.width - scene.priceRect.right - _labelGap - _labelEdge,
     );
     // Thin out the five price ticks until neighbouring labels have room.
     var stride = 1;
@@ -1417,6 +1417,10 @@ const double _timeFontSize = 14;
 
 /// Gap between the plot's right edge and its axis labels.
 const double _labelGap = 7;
+
+/// The paper a price label keeps between itself and the chart's end edge, so a
+/// frame drawn around the chart never crowds it.
+const double _labelEdge = 8;
 
 const int _textSizeCacheLimit = 256;
 final _textSizeCache = <(String, TextStyle, TextScaler), Size>{};

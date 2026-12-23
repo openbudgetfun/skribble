@@ -163,7 +163,7 @@ class WiredNavigationIcon extends HookWidget {
 }
 
 /// The hand-drawn dot or pill of a destination badge, washed with the
-/// theme's `accentColor` like `WiredBadge`.
+/// theme's first accent like `WiredBadge`.
 ///
 /// Internal to the library. [WiredNavigationIcon] hangs it from the glyph,
 /// and an extended rail sets it at the end of the row.
@@ -177,7 +177,7 @@ class WiredNavigationCount extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final fill = theme.accentColor;
+    final fill = theme.accentAt(0);
     final label = this.label;
     if (label == null) {
       return SizedBox.square(

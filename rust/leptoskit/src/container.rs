@@ -163,9 +163,9 @@ pub fn WiredCircle(
 	)
 }
 
-/// A small hand-drawn capsule for a status or count, filled with the accent
-/// like a sticker. Its text takes whichever of the ink and paper reads on the
-/// fill.
+/// A small hand-drawn capsule for a status or count, filled like a sticker
+/// with the first of the theme's content accents. Its text takes whichever of
+/// the ink and paper reads on the fill.
 ///
 /// Screen readers read its text where it appears, so keep it meaningful on its
 /// own, such as "3 new" rather than "3".
@@ -177,7 +177,7 @@ pub fn WiredBadge(
 	/// The pattern drawn inside the capsule.
 	#[prop(default = FillStyle::Solid)]
 	fill_style: FillStyle,
-	/// The fill colour. Defaults to the theme's accent.
+	/// The fill colour. Defaults to the first of the theme's content accents.
 	#[prop(optional, into)]
 	fill: Option<Tone>,
 	/// The colours to draw with.

@@ -147,3 +147,10 @@ Widget _meadow(ExampleSettings settings) => WiredMeadow(
   trees: 2,
   child: Text(settings.label, style: const TextStyle(fontSize: 22)),
 );
+
+/// @docs-example meadow-landmark
+Widget _meadowLandmark(ExampleSettings settings) => const WiredMeadow(
+  landmark: WiredMeadowLandmark.windmill,
+  landmarkPosition: .4,
+  child: Text('Room to grow', style: TextStyle(fontSize: 22)),
+);

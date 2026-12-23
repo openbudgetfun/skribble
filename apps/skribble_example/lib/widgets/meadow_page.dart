@@ -56,12 +56,15 @@ class MeadowPage extends HookWidget {
         hasScrollBody: false,
         child: WiredMeadow(
           sky: false,
-          height: banner ? 84 : 116,
+          height: banner ? 84 : 152,
           // What is left of the window above it is open air: clouds by day,
           // stars by night.
           clouds: !banner,
           flowerDensity: banner ? .3 : .6,
           visitors: !banner,
+          // A page without a banner has a sight of its own to scroll down to.
+          landmark: banner ? null : WiredMeadowLandmark.windmill,
+          landmarkPosition: .74,
           groundHeight: banner ? 48 : 76,
           borderRadius: BorderRadius.zero,
           seed: seed,

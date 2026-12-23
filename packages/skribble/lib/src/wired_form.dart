@@ -50,7 +50,7 @@ class WiredForm extends HookWidget {
               painter: WiredRoundedRectangleBase(
                 strokeWidth: theme.surfaceStrokeWidth,
                 borderRadius: borderRadius,
-                borderColor: theme.surfaceBorderColor(),
+                borderColor: theme.controlBorderColor,
               ),
               fillerType: RoughFilter.noFiller,
             ),

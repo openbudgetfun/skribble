@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of the button family, from [WiredButton] to [WiredSegmentedButton].
@@ -63,12 +63,13 @@ class _ButtonsGallery extends HookWidget {
       appBar: WiredAppBar(
         contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
-        title: const Text('Buttons'),
+        title: const PageTitle('Buttons'),
       ),
       body: ShowcaseList(
         sky: 1,
         seed: 2,
         guest: MeadowFriend.rabbit,
+        rainbow: true,
         tagline: 'Big, friendly buttons that love a press.',
         children: [
           ShowcaseSection(

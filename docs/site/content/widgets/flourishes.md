@@ -75,31 +75,59 @@ Use it as the scenery of one focal place on a screen, such as a home page's head
 const WiredMeadow(sky: false, height: 160, groundHeight: 56)
 ```
 
-| Parameter       | Type           | Default              | Description                                                                                                   |
-| --------------- | -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `child`         | `Widget?`      | `null`               | Content in the sky, above the hills.                                                                          |
-| `height`        | `double`       | `180`                | The least height. The meadow grows to keep `child` above the hills.                                           |
-| `groundHeight`  | `double`       | `84`                 | How tall the hills are. The flowers, sun, and clouds scale with them.                                         |
-| `hills`         | `bool`         | `true`               | Whether hills roll behind the front lawn. With `sky: false` too, the scene is one strip of grass and flowers. |
-| `sky`           | `bool`         | `true`               | Whether to draw the sun or moon and the frame. Without them the sky fades into the paper.                     |
-| `sunPosition`   | `double`       | `.82`                | Where the sun or moon stands, as a fraction of the width from the start edge.                                 |
-| `flowerDensity` | `double`       | `1`                  | How thickly the flowers grow, from 0 for bare hills to 4.                                                     |
-| `trees`         | `int`          | `0`                  | How many blossom trees to grow, up to 12. A narrow scene grows only those with room.                          |
-| `clouds`        | `bool?`        | `null`               | Whether clouds and birds drift by. Null draws them only without a `child`.                                    |
-| `visitors`      | `bool`         | `true`               | Whether a butterfly visits by day and fireflies by night. Turn them off in one of several small scenes.       |
-| `rainbow`       | `bool`         | `false`              | Whether a rainbow of the theme's washes stands behind the hills by day, where the sky has room for one.       |
-| `skyWash`       | `Color?`       | `null`               | The wash that colours the sky, such as `theme.accentAt(0)` for a pink dawn.                                   |
-| `guest`         | `Widget?`      | `null`               | Something of your own on the middle hill, such as an emoji. The flowers and trees leave it room.              |
-| `guestPosition` | `double`       | `.55`                | Where the guest stands, as a fraction of the width from the start edge.                                       |
-| `seed`          | `int`          | `1`                  | Which meadow to draw. The same seed always grows the same flowers.                                            |
-| `borderRadius`  | `BorderRadius` | 16 on every corner   | The corners of the framed sky. `BorderRadius.zero` leaves the frame off, for a scene that fills a header.     |
-| `padding`       | `EdgeInsets`   | `EdgeInsets.all(16)` | The space between the frame and `child`.                                                                      |
-| `duration`      | `Duration`     | `1400ms`             | How long the sunrise and the flowers take. Zero draws them at rest.                                           |
-| `semanticLabel` | `String?`      | `null`               | A description for scenery that means something. Null keeps it silent.                                         |
+| Parameter          | Type                   | Default              | Description                                                                                                                                        |
+| ------------------ | ---------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `child`            | `Widget?`              | `null`               | Content in the sky, above the hills.                                                                                                               |
+| `height`           | `double`               | `180`                | The least height. The meadow grows to keep `child` above the hills.                                                                                |
+| `groundHeight`     | `double`               | `84`                 | How tall the hills are. The flowers, sun, and clouds scale with them.                                                                              |
+| `hills`            | `bool`                 | `true`               | Whether hills roll behind the front lawn. With `sky: false` too, the scene is one strip of grass and flowers.                                      |
+| `sky`              | `bool`                 | `true`               | Whether to draw the sun or moon and the frame. Without them the sky fades into the paper.                                                          |
+| `sunPosition`      | `double`               | `.82`                | Where the sun or moon stands, as a fraction of the width from the start edge.                                                                      |
+| `flowerDensity`    | `double`               | `1`                  | How thickly the flowers grow, from 0 for bare hills to 4.                                                                                          |
+| `trees`            | `int`                  | `0`                  | How many blossom trees to grow, up to 12. A narrow scene grows only those with room.                                                               |
+| `landmark`         | `WiredMeadowLandmark?` | `null`               | Something that makes this meadow a place of its own, such as a cottage. See [Give each scene its own landmark](#give-each-scene-its-own-landmark). |
+| `landmarkPosition` | `double`               | `.7`                 | Where the landmark stands, as a fraction of the width from the start edge.                                                                         |
+| `clouds`           | `bool?`                | `null`               | Whether clouds and birds drift by. Null draws them only without a `child`.                                                                         |
+| `visitors`         | `bool`                 | `true`               | Whether a butterfly visits by day and fireflies by night. Turn them off in one of several small scenes.                                            |
+| `rainbow`          | `bool`                 | `false`              | Whether a rainbow of the theme's washes stands behind the hills by day, where the sky has room for one.                                            |
+| `skyWash`          | `Color?`               | `null`               | The wash that colours the sky, such as `theme.accentAt(0)` for a pink dawn.                                                                        |
+| `guest`            | `Widget?`              | `null`               | Something of your own on the middle hill, such as an emoji. The flowers and trees leave it room.                                                   |
+| `guestPosition`    | `double`               | `.55`                | Where the guest stands, as a fraction of the width from the start edge.                                                                            |
+| `seed`             | `int`                  | `1`                  | Which meadow to draw. The same seed always grows the same flowers.                                                                                 |
+| `borderRadius`     | `BorderRadius`         | 16 on every corner   | The corners of the framed sky. `BorderRadius.zero` leaves the frame off, for a scene that fills a header.                                          |
+| `padding`          | `EdgeInsets`           | `EdgeInsets.all(16)` | The space between the frame and `child`.                                                                                                           |
+| `duration`         | `Duration`             | `1400ms`             | How long the sunrise and the flowers take. Zero draws them at rest.                                                                                |
+| `semanticLabel`    | `String?`              | `null`               | A description for scenery that means something. Null keeps it silent.                                                                              |
 
 The sun rises and the flowers spring up once when the meadow first appears, then nothing moves. With motion off, or the platform's reduced-motion setting, the scene is simply there. It mirrors in right-to-left layouts, and its scenery never takes a tap.
 
 Keep it to one meadow on a screen. Several side by side, or one behind running text, stop being a treat.
+
+### Give each scene its own landmark
+
+An app with a meadow on several pages can put something different in each with `landmark`, so every page feels like another stop on the same walk.
+
+```dart
+// Live example: meadow-landmark
+const WiredMeadow(
+  landmark: WiredMeadowLandmark.windmill,
+  landmarkPosition: .4,
+  child: Text('Room to grow', style: TextStyle(fontSize: 22)),
+)
+```
+
+| Landmark   | What it draws                                               |
+| ---------- | ----------------------------------------------------------- |
+| `cottage`  | A cottage with a smoking chimney and a light in the window. |
+| `windmill` | A windmill with four sails.                                 |
+| `pond`     | A pond on the front lawn, with lily pads and bulrushes.     |
+| `fence`    | A picket fence that follows the hill.                       |
+| `path`     | A path that winds up over the hills, past a signpost.       |
+| `balloon`  | A hot-air balloon, low in the sky.                          |
+| `stall`    | A market stall under a striped awning.                      |
+| `pines`    | Three pines on the hill.                                    |
+
+A landmark is drawn with the scene's own pen in the theme's washes, and it grows up with the flowers. Trees, clouds, and tall flowers leave it room, and it mirrors in right-to-left layouts. Beside a `child` that fills the width, such as a headline on a phone, it is drawn small enough to stay under the last line, and the `balloon`, which needs open sky, is left out. A scene without `hills` has ground for the `pond` and the `path` only, and a scene too low for a landmark goes without.
 
 ## Reveal the ink
 

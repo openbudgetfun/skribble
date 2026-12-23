@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_maps/skribble_maps.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/testing/map_keys.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -70,7 +71,7 @@ class MapsPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('A little wander'),
+        title: const PageTitle('A little wander'),
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),

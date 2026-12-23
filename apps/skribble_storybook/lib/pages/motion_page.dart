@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 import '../testing/motion_keys.dart';
@@ -43,7 +44,7 @@ class _WiredMotionPageState extends State<WiredMotionPage>
       child: WiredScaffold(
         appBar: WiredAppBar(
           leading: const StorybookBackButton(),
-          title: const Text('Ink in motion'),
+          title: const PageTitle('Ink in motion'),
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),

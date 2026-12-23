@@ -237,7 +237,8 @@ void main() {
 
       final canvas = tester.widget<WiredCanvas>(findWiredCanvas);
       final pill = canvas.painter as WiredRoundedRectangleBase;
-      expect(pill.fillColor, theme.accentColor);
+      expect(pill.fillColor, theme.accentAt(0));
+      expect(pill.fillColor, isNot(theme.accentColor));
       expect(canvas.fillerType, RoughFilter.solidFiller);
 
       final label = tester.getRect(find.text('new'));
@@ -263,7 +264,7 @@ void main() {
       );
 
       final canvas = tester.widget<WiredCanvas>(findWiredCanvas);
-      expect((canvas.painter as WiredCircleBase).fillColor, theme.accentColor);
+      expect((canvas.painter as WiredCircleBase).fillColor, theme.accentAt(0));
       expect(tester.getSize(findWiredCanvas), const Size.square(16));
     });
 

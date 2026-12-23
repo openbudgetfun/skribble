@@ -272,7 +272,9 @@ class _NotesHeading extends HookWidget {
           // Notes come first: only as tall as the view needs.
           groundHeight: wide ? 72 : 48,
           clouds: wide,
-          trees: wide ? 2 : 0,
+          trees: wide ? 1 : 0,
+          landmark: wide ? WiredMeadowLandmark.cottage : null,
+          landmarkPosition: .62,
           padding: EdgeInsets.fromLTRB(16, wide ? 16 : 12, 16, 0),
           child: Align(
             alignment: AlignmentDirectional.topStart,

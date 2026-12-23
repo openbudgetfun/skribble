@@ -214,7 +214,7 @@ A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tanger
 
 ### Set the scene
 
-`WiredMeadow` turns one focal place on a screen into a spring day: hills, flowers, and a rising sun in the colourway's own washes, and a moon with fireflies on night paper. Put a greeting in its sky at the top of a home page, use it for an empty state, or let `WiredMeadow(sky: false)` grow along the foot of a page. One on a screen is a treat; three are wallpaper. See [Flourishes](/widgets/flourishes#set-a-scene).
+`WiredMeadow` turns one focal place on a screen into a spring day: hills, flowers, and a rising sun in the colourway's own washes, and a moon with fireflies on night paper. Put a greeting in its sky at the top of a home page, use it for an empty state, or let `WiredMeadow(sky: false)` grow along the foot of a page. When several pages have one, give each a `landmark` of its own, such as a cottage, a windmill, or a pond. One on a screen is a treat; three are wallpaper. See [Flourishes](/widgets/flourishes#set-a-scene).
 
 ## Make it move
 

@@ -7,6 +7,7 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -106,7 +107,7 @@ class ChartsPage extends HookWidget {
       appBar: WiredAppBar(
         contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
-        title: const Text('Financial charts'),
+        title: const PageTitle('Financial charts'),
       ),
       body: _ScrollToLawn(
         // The same gutter as the other storybook pages.
@@ -119,6 +120,7 @@ class ChartsPage extends HookWidget {
               caption: 'Sample SOL / USDC prices',
               seed: 9,
               guest: MeadowFriend.bull,
+              landmark: WiredMeadowLandmark.stall,
               sky: 4,
             ),
             SizedBox(height: gutter >= 24 ? 24 : 20),

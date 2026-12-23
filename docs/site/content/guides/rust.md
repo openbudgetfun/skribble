@@ -48,7 +48,7 @@ let svg = drawing.to_svg(Appearance::Light);
 | `boxed`     | A rough rounded rectangle, optionally filled; the fill defaults to the marker                         |
 | `card`      | A roomier rounded rectangle for grouped content, with a softened surface border                       |
 | `circle`    | A rough ellipse, for stickers and step numbers                                                        |
-| `badge`     | A small capsule filled with the accent                                                                |
+| `badge`     | A small capsule filled with the first content accent                                                  |
 | `input`     | A rounded sheet of paper behind a text field, framed in the idle control border tone                  |
 | `divider`   | A rough horizontal rule in the softened surface border tone                                           |
 | `checkbox`  | A rough rounded square that fills with the active colour and gets a tick when checked; paper when not |
@@ -74,7 +74,7 @@ The [Notebook patterns](vivid-design#choose-a-pattern) apply to Rust too. Use on
 | `ink`       | Outlines, running text, pen marks                                                              |
 | `paper`     | The page behind everything                                                                     |
 | `marker`    | Marker highlights and the default fill of boxes, cards, and circles                            |
-| `accent`    | The primary button and badges: the one loud action on a screen                                 |
+| `accent`    | The primary button: the one loud action on a screen                                            |
 | `active`    | Switched-on and filled controls: switch tracks, checked checkboxes, selected radios, progress  |
 | `error`     | Errors: cherry red on light paper and glowing cherry on night (`theme.error()`)                |
 | `washes`    | Colour-coding with `theme.accent_at(index)` and soft surface tints with `theme.tint_at(index)` |
