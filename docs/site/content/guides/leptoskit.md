@@ -47,18 +47,15 @@ pub fn welcome(on_start: impl Fn() + Send + Sync + 'static) -> Element {
 
 ## Letter the first frame
 
-A server-rendered page can carry skribble Noto's letters with it, so the first frame is already hand-lettered and nothing moves afterwards. Add this where your app sets the document's title:
+Declare skribble Noto in `leptoskit.toml`, and leptoskit's build puts its letters in every page. The first frame is already hand-lettered, nothing moves afterwards, and the native apps get the same font:
 
-```rust
-use leptoskit::web::{MetaContext, RawHtml};
-use leptoskit_skribble::web_font;
-
-if let Some(meta) = MetaContext::current() {
-	meta.add_head_node(RawHtml::trusted(web_font::head_html(None, None)));
-}
+```toml
+[theme.fonts.hand]
+family = "SkribbleNoto"
+faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
 ```
 
-[No flash on first load](first-paint#rust-and-leptoskit) shows how to declare the same font for the native apps.
+Draw text in it with `font-[var(--hand)]`. This needs a leptoskit release after 0.5.1. [No flash on first load](first-paint#rust-and-leptoskit) shows the lines to add on an earlier one.
 
 ## Moving from `skribble_leptoskit`
 
