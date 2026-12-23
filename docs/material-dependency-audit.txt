@@ -1,9 +1,9 @@
-Material dependency audit — 71 core files and 5 compat files import material/cupertino
+Material dependency audit — 69 core files and 5 compat files import material/cupertino
 
-  skin     (wraps a Material/Cupertino widget): 61
+  skin     (wraps a Material/Cupertino widget): 59
   helpers  (constants/theme only):              10
   compat   (sanctioned interop layer):          5
-  core total (target: 0):                       71
+  core total (target: 0):                       69
 
 skin      material         packages/skribble/lib/src/canvas/wired_ink_splash.dart
 compat    material         packages/skribble/lib/src/compat/rough_input_border.dart
@@ -38,7 +38,6 @@ skin      material         packages/skribble/lib/src/wired_cupertino_scaffold.da
 skin      cupertino        packages/skribble/lib/src/wired_cupertino_tab_bar.dart
 skin      material+cupertino packages/skribble/lib/src/wired_cupertino_text_field.dart
 skin      material         packages/skribble/lib/src/wired_data_table.dart
-skin      material         packages/skribble/lib/src/wired_date_picker.dart
 skin      material         packages/skribble/lib/src/wired_date_range_picker.dart
 skin      material         packages/skribble/lib/src/wired_dialog.dart
 skin      material         packages/skribble/lib/src/wired_dismissible.dart
@@ -59,7 +58,6 @@ skin      material         packages/skribble/lib/src/wired_mergeable_material.da
 helpers   material         packages/skribble/lib/src/wired_navigation_drawer.dart
 skin      material         packages/skribble/lib/src/wired_outlined_button.dart
 skin      material         packages/skribble/lib/src/wired_paginated_data_table.dart
-skin      material         packages/skribble/lib/src/wired_popup_menu.dart
 skin      material         packages/skribble/lib/src/wired_radio.dart
 skin      material         packages/skribble/lib/src/wired_range_slider.dart
 skin      material         packages/skribble/lib/src/wired_refresh_indicator.dart

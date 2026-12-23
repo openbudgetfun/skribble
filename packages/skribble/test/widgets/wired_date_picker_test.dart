@@ -59,21 +59,16 @@ void main() {
       );
     });
 
-    testWidgets('has correct dimensions (320x400)', (tester) async {
+    testWidgets('has room for a month that takes six weeks', (tester) async {
       useLargeViewport(tester);
 
-      await tester.pumpWidget(buildDatePicker());
+      // May 2026 starts on a Friday, so its last day is on a sixth row.
+      await tester.pumpWidget(buildDatePicker(initialDate: DateTime(2026, 5)));
       await tester.pumpAndSettle();
 
-      // The WiredDatePicker wraps content in a SizedBox(320, 400) inside a
-      // RepaintBoundary. We look for the inner SizedBox.
-      final sizedBoxFinder = find.descendant(
-        of: find.byType(WiredDatePicker),
-        matching: find.byWidgetPredicate(
-          (w) => w is SizedBox && w.width == 320 && w.height == 400,
-        ),
-      );
-      expect(sizedBoxFinder, findsOneWidget);
+      final paper = tester.getRect(findPaper(WiredDatePicker));
+      final last = tester.getRect(find.text('31'));
+      expect(last.bottom, lessThan(paper.bottom - 8));
     });
 
     testWidgets('contains RepaintBoundary wrapper', (tester) async {

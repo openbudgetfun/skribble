@@ -111,3 +111,21 @@ Finder findWiredGlyph(WiredSvgIconData glyph, {bool skipOffstage = true}) =>
       description: 'WiredSvgIcon(glyph)',
       skipOffstage: skipOffstage,
     );
+
+/// Finds the sheet of paper that the widget of type [owner] opens on: the first
+/// rounded rectangle it draws, under everything else.
+Finder findPaper(Type owner) => find
+    .descendant(
+      of: find.byType(owner),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is WiredCanvas &&
+            widget.painter is WiredRoundedRectangleBase,
+      ),
+    )
+    .first;
+
+/// The painter of the paper found by [findPaper].
+WiredRoundedRectangleBase paperOf(WidgetTester tester, Type owner) =>
+    tester.widget<WiredCanvas>(findPaper(owner)).painter
+        as WiredRoundedRectangleBase;

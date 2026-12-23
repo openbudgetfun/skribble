@@ -34,4 +34,6 @@ Flutter concatenates selected text widgets verbatim. Include paragraph separator
 
 Wrap interactive examples in `SelectionContainer.disabled` to keep their labels out of a document selection. An optional `focusNode` stays owned by the caller. `onSelectionChanged` reports the current `SelectedContent`, or null after clearing the selection.
 
+Selected words are washed with a thin layer of the ink around them, so they stay readable on paper and on any coloured card. A finger gets a slim pin at each end of the selection, with its dot over the start and under the end, clear of the next line, and the actions on a small slip of paper. A mouse gets a menu at the pointer. The skribble text fields and `WiredSelectableText` use the same pins and menus.
+
 For long documents, remember that unmounted text cannot participate in selection. This docs app caches its Markdown syntax trees, keeps the current article mounted, and isolates blocks with repaint boundaries. The explicit Copy code and Copy page actions complement ordinary selection.

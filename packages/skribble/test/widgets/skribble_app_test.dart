@@ -469,7 +469,7 @@ void main() {
       expect(selection.cursorColor, theme.borderColor);
       expect(
         selection.selectionColor,
-        theme.textColor.withValues(alpha: 0.25),
+        theme.textColor.withValues(alpha: .2),
       );
     });
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,31 @@ void main() {
       expect(find.text('30'), findsOneWidget);
       expect(find.text('31'), findsNothing);
       expect(marked('15'), findsOneWidget);
+    });
+
+    testWidgets('names the weekdays in the language of the app', (
+      tester,
+    ) async {
+      await pumpWired(tester, subject(), theme: theme);
+      expect(find.text('Sun'), findsOneWidget);
+      expect(find.text('Sat'), findsOneWidget);
+
+      await pumpWired(
+        tester,
+        Builder(
+          builder: (context) => Localizations.override(
+            context: context,
+            locale: const Locale('fr'),
+            delegates: const [_FrenchDays()],
+            child: subject(),
+          ),
+        ),
+        theme: theme,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Sun'), findsNothing);
+      // Dimanche.
+      expect(find.text('D'), findsOneWidget);
     });
 
     testWidgets('a tap picks a day and moves the marker', (tester) async {
@@ -273,4 +299,25 @@ void main() {
       );
     });
   });
+}
+
+class _FrenchDays extends LocalizationsDelegate<MaterialLocalizations> {
+  const _FrenchDays();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) =>
+      SynchronousFuture(const _FrenchWords());
+
+  @override
+  bool shouldReload(_FrenchDays old) => false;
+}
+
+class _FrenchWords extends DefaultMaterialLocalizations {
+  const _FrenchWords();
+
+  @override
+  List<String> get narrowWeekdays => const ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 }

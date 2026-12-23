@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_selection_handles.dart';
+import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn text field corresponding to Flutter's [CupertinoTextField].
@@ -125,6 +127,8 @@ class WiredCupertinoTextField extends HookWidget {
                   ),
                 Expanded(
                   child: TextField(
+                    contextMenuBuilder: wiredFieldMenu(context),
+                    selectionControls: wiredSelectionHandles(theme.borderColor),
                     controller: controller,
                     focusNode: focusNode,
                     autofocus: autofocus,

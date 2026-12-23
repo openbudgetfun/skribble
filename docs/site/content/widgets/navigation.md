@@ -424,6 +424,11 @@ HookBuilder(
           items: const [
             WiredPopupMenuItem(value: 'Saved', child: Text('Save')),
             WiredPopupMenuItem(value: 'Shared', child: Text('Share')),
+            WiredPopupMenuItem(
+              value: 'Binned',
+              isDestructive: true,
+              child: Text('Throw away'),
+            ),
           ],
           onSelected: (value) => selected.value = value,
         ),
@@ -437,7 +442,9 @@ HookBuilder(
 ### Notes
 
 - Pass `initialValue` for the current choice, as Material's `PopupMenuButton` takes it. The item with that value is washed with the theme's `markerColor`, set in bold, and announced as selected.
-- The menu's edge uses the surface pen. Items are at least 40 pixels tall in 16 pixel type, with no boxes of their own. `WiredSubmenuButton` and `WiredDropdownMenu` open on the same paper.
+- Set `isDestructive` on an item that destroys something. It is written in the theme's `errorColor`, under a line that keeps it apart from the items before it.
+- The menu's edge uses the control pen. Items are at least 48 pixels tall in 16 pixel type, with no boxes of their own. `WiredContextMenu`, `WiredSubmenuButton`, and `WiredDropdownMenu` open on the same paper.
+- The menu opens under its button and lines up with it. The arrow keys move between items, Enter picks one, and Escape closes the menu.
 
 ---
 

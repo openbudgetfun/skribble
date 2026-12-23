@@ -5,7 +5,7 @@ description: Hand-drawn dialogs, snack bars, tooltips, progress indicators, and 
 
 # Feedback
 
-Paper that floats over the page, such as a dialog, a sheet, a tooltip or an open menu, is outlined with the control pen in full ink. Banners and snack bars use the finer surface pen. A primary action inside the panel keeps its full outline.
+Paper that floats over the page, such as a dialog, a sheet, a tooltip or an open menu, is outlined with the control pen in full ink. So is a snack bar; banners, which lie in the page, use the finer surface pen. A primary action inside the panel keeps its full outline.
 
 skribble provides feedback widgets that communicate status, confirmations, and progress using sketchy hand-drawn visuals. All feedback widgets read their palette from `WiredTheme.of(context)`.
 
@@ -13,28 +13,25 @@ skribble provides feedback widgets that communicate status, confirmations, and p
 
 ## WiredDialog
 
-A dialog on a sheet of the theme's paper with a hand-drawn, rounded border. Uses Flutter's `Dialog` widget internally.
+A dialog on a sheet of the theme's paper with a hand-drawn, rounded border. Give it a `title` and `actions` and it lays out a whole note, with a small picture across the top if you pass `art`. Open it with `showWiredDialog`.
 
 ```dart
 // Live example: dialog
 Builder(
   builder: (context) => WiredButton(
     child: const Text('Open a little dialog'),
-    onPressed: () => showGeneralDialog<void>(
+    onPressed: () => showWiredDialog<void>(
       context: context,
-      barrierDismissible: true,
-      barrierLabel: 'Close dialog',
-      pageBuilder: (context, animation, secondaryAnimation) => WiredDialog(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Make something lovely'),
-            WiredTextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Lovely'),
-            ),
-          ],
-        ),
+      builder: (context) => WiredDialog(
+        art: const WiredMeadow(height: 116, groundHeight: 60, seed: 31),
+        title: const Text('The daisies are out'),
+        actions: [
+          WiredFilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Lovely'),
+          ),
+        ],
+        child: Text('Make something lovely'),
       ),
     ),
   ),
@@ -43,15 +40,33 @@ Builder(
 
 ### Constructor parameters
 
-| Parameter | Type                  | Default      | Description                                                |
-| --------- | --------------------- | ------------ | ---------------------------------------------------------- |
-| `child`   | `Widget`              | **required** | The dialog content.                                        |
-| `padding` | `EdgeInsetsGeometry?` | `null`       | Padding around the content. Defaults to 20px on all sides. |
+| Parameter      | Type                  | Default         | Description                                                                              |
+| -------------- | --------------------- | --------------- | ---------------------------------------------------------------------------------------- |
+| `child`        | `Widget`              | **required**    | The dialog content.                                                                      |
+| `art`          | `Widget?`             | `null`          | A picture across the top, such as a small `WiredMeadow`.                                 |
+| `title`        | `Widget?`             | `null`          | What the dialog is about, at 20 pixels in bold. Screen readers announce it as a heading. |
+| `actions`      | `List<Widget>`        | `const []`      | The answers at the foot. Put the loud one last.                                          |
+| `padding`      | `EdgeInsetsGeometry?` | `null`          | Padding around the content. Defaults to 24 pixels on all sides.                          |
+| `insetPadding` | `EdgeInsets`          | 24 on all sides | The least space kept between the paper and the edges of the screen.                      |
+
+### showWiredDialog parameters
+
+| Parameter            | Type             | Default      | Description                                                                             |
+| -------------------- | ---------------- | ------------ | --------------------------------------------------------------------------------------- |
+| `context`            | `BuildContext`   | **required** | Where the dialog is opened from. It carries this theme along.                           |
+| `builder`            | `WidgetBuilder`  | **required** | Builds the dialog, usually a `WiredDialog`.                                             |
+| `barrierDismissible` | `bool`           | `true`       | Whether a tap outside closes it. Set it to `false` for a question that needs an answer. |
+| `barrierLabel`       | `String`         | `'Dismiss'`  | What screen readers call the dimmed page.                                               |
+| `useRootNavigator`   | `bool`           | `true`       | Whether it covers the whole app rather than the nearest navigator.                      |
+| `routeSettings`      | `RouteSettings?` | `null`       | The settings of the route it opens.                                                     |
 
 ### Notes
 
 - The paper is drawn with the ink, so the two share their corners. The outline takes the control pen in the full `theme.borderColor`, so it holds its own against the page beneath.
 - The dialog hugs its content: the border is drawn around the child, so a short message gets a short dialog rather than one as tall as the screen.
+- With a `title`, `actions` or `art` the dialog is at most 400 pixels wide. The actions sit side by side at the end, and stack when they don't fit. When the dialog is taller than the screen, everything above the actions scrolls.
+- `showWiredDialog` returns what the dialog is popped with. It dims the page with the theme's `scrimColor`, a thin veil of its own ink, and springs the paper in. With motion off, the dialog is there at once.
+- A dialog, sheet or menu opened from a coloured card is written on the paper of the page, not in the ink of the card.
 
 ---
 
@@ -62,6 +77,12 @@ A snack bar content wrapper with a hand-drawn border and solid fill. The `showWi
 ```dart
 // Live example: snack-bar-content
 WiredSnackBarContent(
+  leading: const WiredDoodle(
+    kind: WiredDoodleKind.sun,
+    size: 28,
+    strokeWidth: 1.5,
+    fillColor: WiredPalette.sunshine,
+  ),
   action: WiredTextButton(onPressed: () {}, child: const Text('Undo')),
   child: Text('Make something lovely'),
 )
@@ -69,22 +90,26 @@ WiredSnackBarContent(
 
 ### showWiredSnackBar parameters
 
-| Parameter  | Type              | Default      | Description                          |
-| ---------- | ----------------- | ------------ | ------------------------------------ |
-| `content`  | `Widget`          | **required** | The snack bar content.               |
-| `duration` | `Duration`        | `4 seconds`  | How long the snack bar is displayed. |
-| `action`   | `SnackBarAction?` | `null`       | Optional action button.              |
+| Parameter  | Type              | Default      | Description                                                                |
+| ---------- | ----------------- | ------------ | -------------------------------------------------------------------------- |
+| `content`  | `Widget`          | **required** | The snack bar content, usually a `Text`.                                   |
+| `leading`  | `Widget?`         | `null`       | Drawn before the message, such as a small `WiredDoodle`.                   |
+| `color`    | `Color?`          | `null`       | The colour of the slip. Defaults to the theme's paper.                     |
+| `duration` | `Duration`        | `4 seconds`  | How long the snack bar is displayed.                                       |
+| `action`   | `SnackBarAction?` | `null`       | An action, drawn as a `WiredTextButton`. Pressing it closes the snack bar. |
 
 ### WiredSnackBarContent parameters
 
-| Parameter | Type      | Default      | Description                      |
-| --------- | --------- | ------------ | -------------------------------- |
-| `child`   | `Widget`  | **required** | The message content.             |
-| `action`  | `Widget?` | `null`       | Optional trailing action widget. |
+| Parameter | Type      | Default      | Description                                                         |
+| --------- | --------- | ------------ | ------------------------------------------------------------------- |
+| `child`   | `Widget`  | **required** | The message content.                                                |
+| `leading` | `Widget?` | `null`       | Drawn before the message.                                           |
+| `action`  | `Widget?` | `null`       | Optional trailing action widget.                                    |
+| `color`   | `Color?`  | `null`       | The colour of the slip. The message takes the ink that reads on it. |
 
 ### Notes
 
-- The content uses a `SolidFiller` for an opaque background with `theme.fillColor`.
+- Pass a `WiredSnackBarContent` as the `content` of `showWiredSnackBar` to lay the slip out yourself.
 - The border takes the control pen in the full `theme.borderColor`, so its edge holds against whatever it floats over.
 - The snack bar uses `SnackBarBehavior.floating` with transparent background so the hand-drawn border is visible.
 
@@ -117,7 +142,7 @@ WiredTooltip(
 ### Notes
 
 - The tooltip decoration uses `RoughBoxDecoration` with `theme.fillColor` background.
-- Text is styled at 12px with `theme.textColor`.
+- Text is 14 pixels, in the `theme.textColor` of the page.
 
 ---
 
@@ -241,7 +266,7 @@ WiredBadge(
 
 The sheet pads its content above the bottom safe area, so it stays clear of the home indicator of notched phones.
 
-A bottom sheet with a hand-drawn top border. Can be shown as a modal or persistent sheet.
+A sheet of paper with round corners at the top and a small handle, slid up from the foot of the page. `showWiredBottomSheet` opens it over a page dimmed with the theme's `scrimColor`.
 
 ```dart
 // Live example: bottom-sheet
@@ -249,18 +274,33 @@ Builder(
   builder: (context) => WiredButton(
     onPressed: () => showWiredBottomSheet<void>(
       context: context,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Make something lovely'),
-            WiredTextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Done'),
+      builder: (context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: Row(
+              children: [
+                Expanded(child: Text('Make something lovely')),
+                const SizedBox(width: 12),
+                WiredFilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Done'),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          // The sheet ends in grass, clear of its ink at both sides.
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4),
+            child: WiredMeadow(
+              sky: false,
+              hills: false,
+              height: 56,
+              groundHeight: 48,
+            ),
+          ),
+        ],
       ),
     ),
     child: const Text('Open the sheet'),
@@ -292,7 +332,7 @@ Builder(
 
 - The dialog is drawn on the theme's `fillColor`, so its text stays readable in dark themes.
 - When `applicationName` is null, the dialog shows the app's title from the nearest `MaterialApp`, `SkribbleApp`, or other `WidgetsApp`.
-- **VIEW LICENSES** opens `WiredLicensePage` through `showWiredLicensePage`; **CLOSE** pops the dialog. On narrow screens or with large text, the two actions stack at the end instead of overflowing.
+- **View licenses** opens `WiredLicensePage` through `showWiredLicensePage`; **Close** pops the dialog. On narrow screens or with large text, the two actions stack at the end instead of overflowing.
 - Content scrolls when the screen is too short to show all of it.
 
 ---

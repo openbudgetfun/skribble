@@ -22,6 +22,12 @@ Widget _tooltip(ExampleSettings settings) => WiredTooltip(
 
 /// @docs-example snack-bar-content
 Widget _snackBar(ExampleSettings settings) => WiredSnackBarContent(
+  leading: const WiredDoodle(
+    kind: WiredDoodleKind.sun,
+    size: 28,
+    strokeWidth: 1.5,
+    fillColor: WiredPalette.sunshine,
+  ),
   action: WiredTextButton(onPressed: () {}, child: const Text('Undo')),
   child: Text(settings.label),
 );
@@ -31,18 +37,33 @@ Widget _bottomSheet(ExampleSettings settings) => Builder(
   builder: (context) => WiredButton(
     onPressed: () => showWiredBottomSheet<void>(
       context: context,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(settings.label),
-            WiredTextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Done'),
+      builder: (context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: Row(
+              children: [
+                Expanded(child: Text(settings.label)),
+                const SizedBox(width: 12),
+                WiredFilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Done'),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          // The sheet ends in grass, clear of its ink at both sides.
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4),
+            child: WiredMeadow(
+              sky: false,
+              hills: false,
+              height: 56,
+              groundHeight: 48,
+            ),
+          ),
+        ],
       ),
     ),
     child: const Text('Open the sheet'),
@@ -108,21 +129,18 @@ Widget _materialBanner(ExampleSettings settings) => HookBuilder(
 Widget _dialog(ExampleSettings settings) => Builder(
   builder: (context) => WiredButton(
     child: const Text('Open a little dialog'),
-    onPressed: () => showGeneralDialog<void>(
+    onPressed: () => showWiredDialog<void>(
       context: context,
-      barrierDismissible: true,
-      barrierLabel: 'Close dialog',
-      pageBuilder: (context, animation, secondaryAnimation) => WiredDialog(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(settings.label),
-            WiredTextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Lovely'),
-            ),
-          ],
-        ),
+      builder: (context) => WiredDialog(
+        art: const WiredMeadow(height: 116, groundHeight: 60, seed: 31),
+        title: const Text('The daisies are out'),
+        actions: [
+          WiredFilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Lovely'),
+          ),
+        ],
+        child: Text(settings.label),
       ),
     ),
   ),

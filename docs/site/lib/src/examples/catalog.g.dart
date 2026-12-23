@@ -199,13 +199,13 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'snack-bar-content': ExampleDefinition(
     builder: _snackBar,
-    source: "WiredSnackBarContent(\n  action: WiredTextButton(onPressed: () {}, child: const Text('Undo')),\n  child: Text(settings.label),\n)",
-    edits: [ExampleEdit(108, 122, ExampleParameter.label)],
+    source: "WiredSnackBarContent(\n  leading: const WiredDoodle(\n    kind: WiredDoodleKind.sun,\n    size: 28,\n    strokeWidth: 1.5,\n    fillColor: WiredPalette.sunshine,\n  ),\n  action: WiredTextButton(onPressed: () {}, child: const Text('Undo')),\n  child: Text(settings.label),\n)",
+    edits: [ExampleEdit(248, 262, ExampleParameter.label)],
   ),
   'bottom-sheet': ExampleDefinition(
     builder: _bottomSheet,
-    source: "Builder(\n  builder: (context) => WiredButton(\n    onPressed: () => showWiredBottomSheet<void>(\n      context: context,\n      builder: (context) => Padding(\n        padding: const EdgeInsets.all(24),\n        child: Column(\n          mainAxisSize: MainAxisSize.min,\n          children: [\n            Text(settings.label),\n            WiredTextButton(\n              onPressed: () => Navigator.of(context).pop(),\n              child: const Text('Done'),\n            ),\n          ],\n        ),\n      ),\n    ),\n    child: const Text('Open the sheet'),\n  ),\n)",
-    edits: [ExampleEdit(303, 317, ExampleParameter.label)],
+    source: "Builder(\n  builder: (context) => WiredButton(\n    onPressed: () => showWiredBottomSheet<void>(\n      context: context,\n      builder: (context) => Column(\n        mainAxisSize: MainAxisSize.min,\n        children: [\n          Padding(\n            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),\n            child: Row(\n              children: [\n                Expanded(child: Text(settings.label)),\n                const SizedBox(width: 12),\n                WiredFilledButton(\n                  onPressed: () => Navigator.of(context).pop(),\n                  child: const Text('Done'),\n                ),\n              ],\n            ),\n          ),\n          // The sheet ends in grass, clear of its ink at both sides.\n          const Padding(\n            padding: EdgeInsets.symmetric(horizontal: 4),\n            child: WiredMeadow(\n              sky: false,\n              hills: false,\n              height: 56,\n              groundHeight: 48,\n            ),\n          ),\n        ],\n      ),\n    ),\n    child: const Text('Open the sheet'),\n  ),\n)",
+    edits: [ExampleEdit(384, 398, ExampleParameter.label)],
   ),
   'about-dialog': ExampleDefinition(
     builder: _aboutDialog,
@@ -229,8 +229,8 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'dialog': ExampleDefinition(
     builder: _dialog,
-    source: "Builder(\n  builder: (context) => WiredButton(\n    child: const Text('Open a little dialog'),\n    onPressed: () => showGeneralDialog<void>(\n      context: context,\n      barrierDismissible: true,\n      barrierLabel: 'Close dialog',\n      pageBuilder: (context, animation, secondaryAnimation) => WiredDialog(\n        child: Column(\n          mainAxisSize: MainAxisSize.min,\n          children: [\n            Text(settings.label),\n            WiredTextButton(\n              onPressed: () => Navigator.of(context).pop(),\n              child: const Text('Lovely'),\n            ),\n          ],\n        ),\n      ),\n    ),\n  ),\n)",
-    edits: [ExampleEdit(411, 425, ExampleParameter.label)],
+    source: "Builder(\n  builder: (context) => WiredButton(\n    child: const Text('Open a little dialog'),\n    onPressed: () => showWiredDialog<void>(\n      context: context,\n      builder: (context) => WiredDialog(\n        art: const WiredMeadow(height: 116, groundHeight: 60, seed: 31),\n        title: const Text('The daisies are out'),\n        actions: [\n          WiredFilledButton(\n            onPressed: () => Navigator.of(context).pop(),\n            child: const Text('Lovely'),\n          ),\n        ],\n        child: Text(settings.label),\n      ),\n    ),\n  ),\n)",
+    edits: [ExampleEdit(516, 530, ExampleParameter.label)],
   ),
   'cupertino-alert-dialog': ExampleDefinition(
     builder: _cupertinoAlertDialog,
@@ -614,7 +614,7 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'popup-menu-button': ExampleDefinition(
     builder: _popupMenu,
-    source: "HookBuilder(\n  builder: (context) {\n    final selected = useState('Choose an action');\n    return Column(\n      mainAxisSize: MainAxisSize.min,\n      children: [\n        WiredPopupMenuButton<String>(\n          items: const [\n            WiredPopupMenuItem(value: 'Saved', child: Text('Save')),\n            WiredPopupMenuItem(value: 'Shared', child: Text('Share')),\n          ],\n          onSelected: (value) => selected.value = value,\n        ),\n        Text(selected.value),\n      ],\n    );\n  },\n)",
+    source: "HookBuilder(\n  builder: (context) {\n    final selected = useState('Choose an action');\n    return Column(\n      mainAxisSize: MainAxisSize.min,\n      children: [\n        WiredPopupMenuButton<String>(\n          items: const [\n            WiredPopupMenuItem(value: 'Saved', child: Text('Save')),\n            WiredPopupMenuItem(value: 'Shared', child: Text('Share')),\n            WiredPopupMenuItem(\n              value: 'Binned',\n              isDestructive: true,\n              child: Text('Throw away'),\n            ),\n          ],\n          onSelected: (value) => selected.value = value,\n        ),\n        Text(selected.value),\n      ],\n    );\n  },\n)",
     edits: [],
   ),
   'menu-bar': ExampleDefinition(

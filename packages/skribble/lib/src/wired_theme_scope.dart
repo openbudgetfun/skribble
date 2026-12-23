@@ -10,7 +10,8 @@ import 'wired_theme.dart';
 /// font, and motion policy to every descendant without depending on
 /// `package:flutter/material.dart`, which makes it the theme boundary used by
 /// `SkribbleApp`. It also sets the default text style (the theme's font and
-/// `textColor`) and the icon colour (`textColor`) for its subtree.
+/// `textColor`), the icon colour (`textColor`), and the caret and selection
+/// colours for its subtree.
 ///
 /// Use `WiredTheme` instead when the subtree also hosts Material widgets and
 /// their `ThemeData` must stay in sync with the Skribble palette. A
@@ -40,6 +41,40 @@ class WiredThemeScope extends HookWidget {
   static WiredThemeData? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_WiredThemeScope>()?.data;
 
+  /// Returns the theme of the page's own paper.
+  ///
+  /// A card or banner filled with a wash gives its content a theme from
+  /// [WiredThemeData.inkOn], which on night paper swaps light ink for dark.
+  /// What opens over the page, such as a menu or a dialog, is written on
+  /// fresh paper instead, so it skips those themes and takes the nearest one
+  /// that is not ink on a wash. A `WiredTheme` with another colourway round
+  /// the same card is still followed.
+  static WiredThemeData paperOf(BuildContext context) {
+    final nearest = of(context);
+    if (nearest.washInkColor == null) return nearest;
+    var from = context;
+    while (true) {
+      final scope = from
+          .getElementForInheritedWidgetOfExactType<_WiredThemeScope>();
+      if (scope == null) return nearest;
+      final data = (scope.widget as _WiredThemeScope).data;
+      if (data.washInkColor == null) {
+        context.dependOnInheritedElement(scope);
+        return data;
+      }
+      Element? above;
+      scope.visitAncestorElements((element) {
+        above = element;
+        return false;
+      });
+      if (above case final element?) {
+        from = element;
+      } else {
+        return nearest;
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return _WiredThemeScope(
@@ -57,7 +92,13 @@ class WiredThemeScope extends HookWidget {
         // which vanishes on dark paper.
         child: IconTheme.merge(
           data: IconThemeData(color: data.textColor),
-          child: WiredMotion(enabled: data.motionEnabled, child: child),
+          // Selected words are washed with thin ink, which reads on paper and
+          // on any card.
+          child: DefaultSelectionStyle.merge(
+            cursorColor: data.borderColor,
+            selectionColor: data.textColor.withValues(alpha: .2),
+            child: WiredMotion(enabled: data.motionEnabled, child: child),
+          ),
         ),
       ),
     );

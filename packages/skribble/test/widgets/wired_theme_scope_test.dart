@@ -166,6 +166,34 @@ void main() {
     expect(found, changed);
   });
 
+  testWidgets('washes selected words with the ink around them', (tester) async {
+    final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+    final onYellow = theme.inkOn(theme.markerColor);
+    final styles = <DefaultSelectionStyle>[];
+    Widget read(Widget child) => Builder(
+      builder: (context) {
+        styles.add(DefaultSelectionStyle.of(context));
+        return child;
+      },
+    );
+    await tester.pumpWidget(
+      _host(
+        WiredThemeScope(
+          data: theme,
+          child: read(
+            WiredThemeScope(data: onYellow, child: read(const SizedBox())),
+          ),
+        ),
+      ),
+    );
+
+    for (final (index, ink) in [theme, onYellow].indexed) {
+      expect(styles[index].cursorColor, ink.borderColor);
+      expect(styles[index].selectionColor?.withValues(alpha: 1), ink.textColor);
+      expect(styles[index].selectionColor?.a, closeTo(.2, .01));
+    }
+  });
+
   testWidgets('passes the motion policy to its subtree', (tester) async {
     late bool enabled;
     await tester.pumpWidget(
@@ -183,5 +211,109 @@ void main() {
     );
 
     expect(enabled, isFalse);
+  });
+
+  group('paperOf', () {
+    final night = WiredThemeData.cuddly(brightness: Brightness.dark);
+
+    Future<(WiredThemeData, WiredThemeData)> read(
+      WidgetTester tester,
+      Widget Function(Widget probe) wrap,
+    ) async {
+      late WiredThemeData nearest;
+      late WiredThemeData paper;
+      await tester.pumpWidget(
+        _host(
+          wrap(
+            Builder(
+              builder: (context) {
+                nearest = WiredThemeScope.of(context);
+                paper = WiredThemeScope.paperOf(context);
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      return (nearest, paper);
+    }
+
+    testWidgets('is the nearest theme on plain paper', (tester) async {
+      final (nearest, paper) = await read(
+        tester,
+        (probe) => WiredThemeScope(data: night, child: probe),
+      );
+      expect(paper, same(nearest));
+    });
+
+    testWidgets('skips the ink of a card, and of a card in a card', (
+      tester,
+    ) async {
+      final (nearest, paper) = await read(
+        tester,
+        (probe) => WiredThemeScope(
+          data: night,
+          child: WiredCard(
+            color: night.accentAt(0),
+            child: WiredCard(color: night.accentAt(3), child: probe),
+          ),
+        ),
+      );
+      expect(nearest.fillColor, isNot(night.fillColor));
+      expect(paper, night);
+    });
+
+    testWidgets('follows another colourway round the same card', (
+      tester,
+    ) async {
+      final berry = WiredThemeData.colorway(
+        WiredColorway.berry,
+        brightness: Brightness.dark,
+      );
+      final (_, paper) = await read(
+        tester,
+        (probe) => WiredThemeScope(
+          data: night,
+          child: WiredThemeScope(
+            data: berry,
+            child: WiredCard(color: berry.accentAt(0), child: probe),
+          ),
+        ),
+      );
+      expect(paper, berry);
+    });
+
+    testWidgets('keeps the nearest theme when there is no paper below', (
+      tester,
+    ) async {
+      final inked = night.inkOn(night.accentAt(0));
+      final (_, paper) = await read(
+        tester,
+        (probe) => WiredThemeScope(data: inked, child: probe),
+      );
+      expect(paper, inked);
+    });
+
+    testWidgets('hears when the paper underneath changes', (tester) async {
+      final day = WiredThemeData();
+      late WiredThemeData paper;
+      final probe = Builder(
+        builder: (context) {
+          paper = WiredThemeScope.paperOf(context);
+          return const SizedBox();
+        },
+      );
+      final inked = night.inkOn(night.accentAt(0));
+      Widget page(WiredThemeData data) => _host(
+        WiredThemeScope(
+          data: data,
+          child: WiredThemeScope(data: inked, child: probe),
+        ),
+      );
+      await tester.pumpWidget(page(night));
+      expect(paper, night);
+      await tester.pumpWidget(page(day));
+      expect(paper, day);
+    });
   });
 }

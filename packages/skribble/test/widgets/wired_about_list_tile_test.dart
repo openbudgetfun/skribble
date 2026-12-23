@@ -76,7 +76,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(WiredAboutDialog), findsOneWidget);
 
-      await tester.tap(find.text('CLOSE'));
+      await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
       expect(find.byType(WiredAboutDialog), findsNothing);
     });

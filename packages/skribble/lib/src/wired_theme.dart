@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -574,6 +576,26 @@ class WiredThemeData {
       2 +
       drawConfig.maxRandomnessOffset * drawConfig.roughness * 2;
 
+  /// The veil drawn over the page while a dialog, a sheet, or a menu is open.
+  ///
+  /// It is thin enough for the colours of the page to show through. By day it
+  /// is a livelier shade of the theme's own ink, so the page turns to dusk
+  /// rather than grey. At night it is the paper itself, a shade deeper.
+  late final Color scrimColor = switch (HSLColor.fromColor(textColor)) {
+    _ when textColor.computeLuminance() > fillColor.computeLuminance() =>
+      WiredPalette.mix(
+        fillColor,
+        const Color(0xff000000),
+        .5,
+      ).withValues(alpha: .5),
+    final ink =>
+      ink
+          .withSaturation(math.min(1, ink.saturation * 1.5))
+          .withLightness(math.max(ink.lightness, .3))
+          .toColor()
+          .withValues(alpha: .36),
+  };
+
   /// The page behind surfaces: light paper softly lifted toward white, or
   /// dark paper as it is.
   ///
@@ -687,11 +709,13 @@ class WiredThemeData {
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: fillColor,
+        modalBarrierColor: scrimColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: fillColor,
+        barrierColor: scrimColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
@@ -701,7 +725,11 @@ class WiredThemeData {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: fillColor,
-        contentTextStyle: TextStyle(color: textColor),
+        contentTextStyle: TextStyle(
+          color: textColor,
+          fontFamily: qualifiedFontFamily,
+          fontFamilyFallback: fontFamilyFallback,
+        ),
         actionTextColor: borderColor,
       ),
       inputDecorationTheme: InputDecorationTheme(

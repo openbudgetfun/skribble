@@ -152,7 +152,7 @@ class SkribbleIconsPage extends HookWidget {
   ) {
     final theme = WiredTheme.of(context);
     unawaited(
-      showDialog<void>(
+      showWiredDialog<void>(
         context: context,
         builder: (dialogContext) => GalleryPreview(
           title: identifier,

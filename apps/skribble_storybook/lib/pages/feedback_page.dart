@@ -218,38 +218,31 @@ class FeedbackPage extends HookWidget {
                   child: WiredButton(
                     onPressed: () {
                       unawaited(
-                        showDialog<void>(
+                        showWiredDialog<void>(
                           context: context,
                           builder: (ctx) => WiredDialog(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Text(
-                                  'The daisies are out',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                const Text('Shall we pick a bunch?'),
-                                const SizedBox(height: 16),
-                                Wrap(
-                                  spacing: 12,
-                                  runSpacing: 8,
-                                  children: [
-                                    WiredOutlinedButton(
-                                      onPressed: () => Navigator.pop(ctx),
-                                      child: const Text('Leave them'),
-                                    ),
-                                    WiredFilledButton(
-                                      onPressed: () => Navigator.pop(ctx),
-                                      child: const Text('Pick some'),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                            art: const WiredMeadow(
+                              height: 116,
+                              groundHeight: 60,
+                              seed: 31,
+                              flowerDensity: 1.4,
+                              guestPosition: .3,
+                              guest: ExcludeSemantics(
+                                child: WiredMeadowFriend(MeadowFriend.hedgehog),
+                              ),
                             ),
+                            title: const Text('The daisies are out'),
+                            actions: [
+                              WiredOutlinedButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('Leave them'),
+                              ),
+                              WiredFilledButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('Pick some'),
+                              ),
+                            ],
+                            child: const Text('Shall we pick a bunch?'),
                           ),
                         ),
                       );
@@ -272,12 +265,16 @@ class FeedbackPage extends HookWidget {
                     seed: 32,
                     room: 76,
                     alignment: Alignment.bottomCenter,
-                    child: _Slip(line: 'Picnic saved for Saturday.'),
+                    child: WiredSnackBarContent(
+                      leading: _LittleSun(),
+                      child: Text('Picnic saved for Saturday.'),
+                    ),
                   ),
                   child: WiredButton(
                     onPressed: () {
                       showWiredSnackBar(
                         context,
+                        leading: const _LittleSun(),
                         content: const Text('Picnic saved for Saturday.'),
                       );
                     },
@@ -311,28 +308,7 @@ class FeedbackPage extends HookWidget {
                       unawaited(
                         showWiredBottomSheet<void>(
                           context: context,
-                          builder: (ctx) => SizedBox(
-                            height: 200,
-                            child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const Text(
-                                    'Bottom sheet',
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  WiredButton(
-                                    onPressed: () => Navigator.pop(ctx),
-                                    child: const Text('Close'),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          builder: (_) => const _Picnic(),
                         ),
                       );
                     },
@@ -825,6 +801,69 @@ class _OpenTooltip extends HookWidget {
   }
 }
 
+/// The sun that comes with good news, sized to stand beside a line of text.
+class _LittleSun extends HookWidget {
+  const _LittleSun();
+
+  @override
+  Widget build(BuildContext context) => WiredDoodle(
+    kind: WiredDoodleKind.sun,
+    size: 28,
+    strokeWidth: 1.5,
+    fillColor: WiredTheme.of(context).markerColor,
+  );
+}
+
+/// The sheet that asks what to pack, with grass growing at its foot.
+class _Picnic extends HookWidget {
+  const _Picnic();
+
+  @override
+  Widget build(BuildContext context) {
+    final packed = useState(const {'Buns'});
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Text(
+            'What shall we pack?',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+        ),
+        for (final (i, thing) in const ['Buns', 'Lemonade', 'A kite'].indexed)
+          WiredCheckboxListTile(
+            title: Text(thing),
+            value: packed.value.contains(thing),
+            showDivider: i < 2,
+            onChanged: (_) => packed.value = packed.value.contains(thing)
+                ? packed.value.difference({thing})
+                : {...packed.value, thing},
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: WiredFilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Off we go'),
+          ),
+        ),
+        const Padding(
+          // Clear of the sheet's ink at both sides.
+          padding: EdgeInsets.symmetric(horizontal: 4),
+          child: WiredMeadow(
+            sky: false,
+            hills: false,
+            height: 56,
+            groundHeight: 48,
+            seed: 33,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// The slip of paper on a [_Stage].
 class _Slip extends HookWidget {
   const _Slip({
@@ -857,21 +896,29 @@ class _Slip extends HookWidget {
         height: null,
         color: theme.fillColor,
         seed: line.length,
-        padding: EdgeInsets.fromLTRB(12, 12, 12, handle ? 30 : 12),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          handle ? 12 : 16,
+          16,
+          handle ? 30 : 16,
+        ),
         child: WiredTheme(
           data: theme,
           child: SizedBox(
             width: double.infinity,
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (handle) ...[
-                  Container(
-                    width: 36,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: theme.surfaceBorderColor(),
-                      borderRadius: BorderRadius.circular(2),
+                  Center(
+                    child: Container(
+                      width: 36,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: theme.controlBorderColor,
+                        borderRadius: BorderRadius.circular(2.5),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -879,32 +926,34 @@ class _Slip extends HookWidget {
                 if (title case final title?)
                   Text(
                     title,
-                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                Text(line, textAlign: TextAlign.center),
+                Text(line),
                 if (answers.isNotEmpty) ...[
                   const SizedBox(height: 10),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 4,
-                    children: [
-                      for (final (i, answer) in answers.indexed)
-                        if (i == answers.length - 1)
-                          WiredFilledButton(
-                            onPressed: () {},
-                            child: Text(answer),
-                          )
-                        else
-                          WiredOutlinedButton(
-                            onPressed: () {},
-                            child: Text(answer),
-                          ),
-                    ],
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        for (final (i, answer) in answers.indexed)
+                          if (i == answers.length - 1)
+                            WiredFilledButton(
+                              onPressed: () {},
+                              child: Text(answer),
+                            )
+                          else
+                            WiredOutlinedButton(
+                              onPressed: () {},
+                              child: Text(answer),
+                            ),
+                      ],
+                    ),
                   ),
                 ],
               ],

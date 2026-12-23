@@ -1,10 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_calendar.dart';
-import 'wired_theme.dart';
+import 'wired_dialog.dart';
+import 'wired_floating_paper.dart';
+
+/// The month's name, the weekdays, and six weeks of 52 pixels, in the
+/// calendar's own padding.
+const double _kHeight = 10 + 48 + 4 + 40 + 6 * 52 + 10;
 
 /// A date picker dialog with hand-drawn styling, extending the calendar pattern.
 ///
@@ -23,19 +27,34 @@ class WiredDatePicker extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
+  /// Whether the picker draws its own sheet of paper. False leaves it bare,
+  /// for a dialog or a card that is already one.
+  final bool paper;
+
   /// Creates a hand-drawn date picker.
   const WiredDatePicker({
     super.key,
     this.initialDate,
     this.onDateSelected,
     this.semanticLabel,
+    this.paper = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
     final selectedDateStr = useState<String?>(
       initialDate != null ? _formatDate(initialDate!) : null,
+    );
+
+    final calendar = WiredCalendar(
+      selected: selectedDateStr.value,
+      onSelected: (selected) {
+        selectedDateStr.value = selected;
+        final dt = DateTime.tryParse(selected);
+        if (dt != null) {
+          onDateSelected?.call(dt);
+        }
+      },
     );
 
     return Semantics(
@@ -44,31 +63,10 @@ class WiredDatePicker extends HookWidget {
       child: buildWiredElement(
         child: SizedBox(
           width: 320,
-          height: 400,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: WiredCanvas(
-                  painter: WiredRectangleBase(
-                    strokeWidth: theme.surfaceStrokeWidth,
-                    fillColor: theme.fillColor,
-                    borderColor: theme.surfaceBorderColor(),
-                  ),
-                  fillerType: RoughFilter.solidFiller,
-                ),
-              ),
-              WiredCalendar(
-                selected: selectedDateStr.value,
-                onSelected: (selected) {
-                  selectedDateStr.value = selected;
-                  final dt = DateTime.tryParse(selected);
-                  if (dt != null) {
-                    onDateSelected?.call(dt);
-                  }
-                },
-              ),
-            ],
-          ),
+          // Six weeks, the most a month can spread over, so no week is cut
+          // off and the arrows stay put from month to month.
+          height: _kHeight,
+          child: paper ? WiredFloatingPaper(child: calendar) : calendar,
         ),
       ),
     );
@@ -84,12 +82,15 @@ Future<DateTime?> showWiredDatePicker({
   required BuildContext context,
   DateTime? initialDate,
 }) {
-  return showDialog<DateTime>(
+  return showWiredDialog<DateTime>(
     context: context,
-    builder: (context) => Dialog(
+    builder: (context) => WiredDialog(
+      padding: const EdgeInsets.all(8),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: WiredDatePicker(
         initialDate: initialDate ?? DateTime.now(),
         onDateSelected: (date) => Navigator.of(context).pop(date),
+        paper: false,
       ),
     ),
   );

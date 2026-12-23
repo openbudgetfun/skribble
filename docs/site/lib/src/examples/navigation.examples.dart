@@ -107,6 +107,11 @@ Widget _popupMenu(ExampleSettings settings) => HookBuilder(
           items: const [
             WiredPopupMenuItem(value: 'Saved', child: Text('Save')),
             WiredPopupMenuItem(value: 'Shared', child: Text('Share')),
+            WiredPopupMenuItem(
+              value: 'Binned',
+              isDestructive: true,
+              child: Text('Throw away'),
+            ),
           ],
           onSelected: (value) => selected.value = value,
         ),

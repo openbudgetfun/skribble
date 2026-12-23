@@ -71,7 +71,7 @@ class WiredCalendar extends HookWidget {
             },
           ),
           const SizedBox(height: 4),
-          const WiredWeekdayRow(initials: _weekdayInitials),
+          const WiredWeekdayRow(),
           Expanded(
             child: _buildWeekdaysUI(
               weeks: weeks,
@@ -180,7 +180,6 @@ String _format(DateTime d) {
 }
 
 /// As `WiredCalendarDatePicker` heads its columns in English.
-const _weekdayInitials = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const _weekdays = [
   'Sunday',
   'Monday',

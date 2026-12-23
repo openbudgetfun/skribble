@@ -4,8 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 Finder findWiredIcon(IconData icon) {
   return find.byWidgetPredicate(
@@ -354,10 +353,10 @@ void main() {
       final dark = WiredThemeData.cuddly(brightness: Brightness.dark);
       await openMenu(tester, theme: dark);
 
-      final delete = tester.widget<Text>(find.text('Delete'));
-      expect(delete.style?.color, dark.errorColor);
-      final copy = tester.widget<Text>(find.text('Copy'));
-      expect(copy.style?.color, dark.textColor);
+      Color? inkOf(String label) =>
+          DefaultTextStyle.of(tester.element(find.text(label))).style.color;
+      expect(inkOf('Delete'), dark.errorColor);
+      expect(inkOf('Copy'), dark.textColor);
 
       final paper = tester
           .widgetList<WiredCanvas>(findWiredCanvas)
@@ -365,8 +364,36 @@ void main() {
           .whereType<WiredRoundedRectangleBase>()
           .single;
       expect(paper.fillColor, dark.fillColor);
-      expect(paper.borderColor, dark.surfaceBorderColor());
-      expect(paper.strokeWidth, dark.surfaceStrokeWidth);
+      // It floats over the page, so its edge takes the control pen.
+      expect(paper.borderColor, dark.borderColor);
+      expect(paper.strokeWidth, dark.controlStrokeWidth);
     });
+  });
+
+  testWidgets('a line keeps destructive actions apart', (tester) async {
+    Finder rules() => find.byWidgetPredicate(
+      (widget) => widget is WiredCanvas && widget.painter is WiredLineBase,
+    );
+    await pumpWired(
+      tester,
+      WiredContextMenu(
+        actions: [
+          WiredContextMenuAction(label: 'Copy', onPressed: () {}),
+          WiredContextMenuAction(label: 'Share', onPressed: () {}),
+          WiredContextMenuAction(
+            label: 'Delete',
+            isDestructive: true,
+            onPressed: () {},
+          ),
+        ],
+        child: const Text('Hold'),
+      ),
+    );
+    await tester.longPress(find.text('Hold'));
+    await tester.pumpAndSettle();
+    expect(rules(), findsOneWidget);
+    final rule = tester.getRect(rules());
+    expect(rule.top, greaterThan(tester.getRect(find.text('Share')).bottom));
+    expect(rule.bottom, lessThan(tester.getRect(find.text('Delete')).top));
   });
 }

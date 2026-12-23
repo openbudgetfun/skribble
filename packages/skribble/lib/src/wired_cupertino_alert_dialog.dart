@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_dialog.dart';
+import 'wired_floating_paper.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn alert dialog corresponding to `CupertinoAlertDialog`.
@@ -49,128 +51,111 @@ class WiredCupertinoAlertDialog extends HookWidget {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 270, minWidth: 270),
-          child: Stack(
-            children: [
-              // The theme's paper inside a sketchy border, which it follows,
-              // so no paper shows outside the line and the text keeps its
-              // contrast in dark themes.
-              Positioned.fill(
-                child: WiredCanvas(
-                  painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.controlStrokeWidth,
-                    borderRadius: BorderRadius.circular(14),
-                    fillColor: theme.fillColor,
-                    borderColor: theme.borderColor,
-                  ),
-                  fillerType: RoughFilter.solidFiller,
-                ),
-              ),
-              // Content
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Title + content
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (title != null)
-                          DefaultTextStyle.merge(
-                            style: TextStyle(
-                              color: theme.textColor,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            textAlign: TextAlign.center,
-                            child: title!,
+          child: WiredFloatingPaper(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Title + content
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (title != null)
+                        DefaultTextStyle.merge(
+                          style: TextStyle(
+                            color: theme.textColor,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600,
                           ),
-                        if (title != null && content != null)
-                          const SizedBox(height: 4),
-                        if (content != null)
-                          DefaultTextStyle.merge(
-                            style: TextStyle(
-                              color: theme.secondaryTextColor,
-                              fontSize: 15,
-                            ),
-                            textAlign: TextAlign.center,
-                            child: content!,
-                          ),
-                      ],
-                    ),
-                  ),
-                  // Separator
-                  if (actions.isNotEmpty)
-                    SizedBox(
-                      height: theme.inkExtent,
-                      child: WiredCanvas(
-                        painter: WiredLineBase(
-                          strokeWidth: theme.surfaceStrokeWidth,
-                          x1: 0,
-                          y1: 1,
-                          x2: double.maxFinite,
-                          y2: 1,
-                          borderColor: theme.surfaceBorderColor(),
+                          textAlign: TextAlign.center,
+                          child: title!,
                         ),
-                        fillerType: RoughFilter.noFiller,
+                      if (title != null && content != null)
+                        const SizedBox(height: 4),
+                      if (content != null)
+                        DefaultTextStyle.merge(
+                          style: TextStyle(
+                            color: theme.secondaryTextColor,
+                            fontSize: 15,
+                          ),
+                          textAlign: TextAlign.center,
+                          child: content!,
+                        ),
+                    ],
+                  ),
+                ),
+                // Separator
+                if (actions.isNotEmpty)
+                  SizedBox(
+                    height: theme.inkExtent,
+                    child: WiredCanvas(
+                      painter: WiredLineBase(
+                        strokeWidth: theme.surfaceStrokeWidth,
+                        x1: 0,
+                        y1: 1,
+                        x2: double.maxFinite,
+                        y2: 1,
+                        borderColor: theme.surfaceBorderColor(),
                       ),
+                      fillerType: RoughFilter.noFiller,
                     ),
-                  // Actions: stacked, one per row, like iOS, when there are
-                  // more than two or the text is too large to share a row
-                  // without breaking a word.
-                  if (actions.isNotEmpty && stackActions)
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                  ),
+                // Actions: stacked, one per row, like iOS, when there are
+                // more than two or the text is too large to share a row
+                // without breaking a word.
+                if (actions.isNotEmpty && stackActions)
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < actions.length; i++) ...[
+                        if (i > 0)
+                          SizedBox(
+                            height: theme.inkExtent,
+                            child: WiredCanvas(
+                              painter: WiredLineBase(
+                                strokeWidth: theme.surfaceStrokeWidth,
+                                x1: 0,
+                                y1: 1,
+                                x2: double.maxFinite,
+                                y2: 1,
+                                borderColor: theme.surfaceBorderColor(),
+                              ),
+                              fillerType: RoughFilter.noFiller,
+                            ),
+                          ),
+                        actions[i],
+                      ],
+                    ],
+                  )
+                else if (actions.isNotEmpty)
+                  IntrinsicHeight(
+                    child: Row(
                       children: [
                         for (var i = 0; i < actions.length; i++) ...[
                           if (i > 0)
                             SizedBox(
-                              height: theme.inkExtent,
+                              width: theme.inkExtent,
                               child: WiredCanvas(
                                 painter: WiredLineBase(
                                   strokeWidth: theme.surfaceStrokeWidth,
-                                  x1: 0,
-                                  y1: 1,
-                                  x2: double.maxFinite,
-                                  y2: 1,
+                                  x1: 1,
+                                  y1: 0,
+                                  x2: 1,
+                                  y2: double.maxFinite,
                                   borderColor: theme.surfaceBorderColor(),
                                 ),
                                 fillerType: RoughFilter.noFiller,
                               ),
                             ),
-                          actions[i],
+                          Expanded(child: actions[i]),
                         ],
                       ],
-                    )
-                  else if (actions.isNotEmpty)
-                    IntrinsicHeight(
-                      child: Row(
-                        children: [
-                          for (var i = 0; i < actions.length; i++) ...[
-                            if (i > 0)
-                              SizedBox(
-                                width: theme.inkExtent,
-                                child: WiredCanvas(
-                                  painter: WiredLineBase(
-                                    strokeWidth: theme.surfaceStrokeWidth,
-                                    x1: 1,
-                                    y1: 0,
-                                    x2: 1,
-                                    y2: double.maxFinite,
-                                    borderColor: theme.surfaceBorderColor(),
-                                  ),
-                                  fillerType: RoughFilter.noFiller,
-                                ),
-                              ),
-                            Expanded(child: actions[i]),
-                          ],
-                        ],
-                      ),
                     ),
-                ],
-              ),
-            ],
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -247,7 +232,7 @@ Future<T?> showWiredCupertinoDialog<T>({
   List<Widget> actions = const [],
   bool barrierDismissible = false,
 }) {
-  return showDialog<T>(
+  return showWiredDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
     builder: (ctx) => WiredCupertinoAlertDialog(

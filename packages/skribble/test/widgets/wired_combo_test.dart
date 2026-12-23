@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/testing.dart';
 
 import '../helpers/skribble_test_support.dart';
 
 void main() {
+  // The menu opens in the overlay, so what is inside the field is the choice.
+  Finder inField(String label) => find.descendant(
+    of: findWired<WiredCombo<String>>(),
+    matching: find.text(label),
+  );
+
   for (final direction in TextDirection.values) {
     testWidgets('selected label has an inset in $direction', (tester) async {
       await pumpApp(
@@ -65,7 +73,9 @@ void main() {
       theme: theme,
     );
     expect(
-      tester.widget<Text>(find.text('Choose one…')).style?.color,
+      DefaultTextStyle.of(
+        tester.element(find.text('Choose one…')),
+      ).style.color,
       theme.disabledTextColor,
     );
 
@@ -127,25 +137,15 @@ void main() {
         ],
       ),
     );
-    await tester.tap(find.byType(DropdownButton<String>));
+    await tester.tap(findWired<WiredCombo<String>>());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ink').last);
     await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<DropdownButton<String>>(find.byType(DropdownButton<String>))
-          .value,
-      'paper',
-    );
+    expect(inField('Paper'), findsOneWidget);
     await tester.tap(find.text('Ideas').last);
     await tester.pumpAndSettle();
     expect(tapped, 1);
-    expect(
-      tester
-          .widget<DropdownButton<String>>(find.byType(DropdownButton<String>))
-          .value,
-      'ideas',
-    );
+    expect(inField('Ideas'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -159,16 +159,11 @@ void main() {
         options: const {'a': Text('Alpha'), 'b': Text('Beta')},
       ),
     );
-    await tester.tap(find.byType(DropdownButton<String>));
+    await tester.tap(findWired<WiredCombo<String>>());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Beta').last);
     await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<DropdownButton<String>>(find.byType(DropdownButton<String>))
-          .value,
-      'b',
-    );
+    expect(inField('Beta'), findsOneWidget);
   });
   testWidgets(
     'options preserves caller ownership and accepts external changes',
@@ -183,24 +178,14 @@ void main() {
         },
       );
       await pumpApp(tester, subject('a'));
-      await tester.tap(find.byType(DropdownButton<String>));
+      await tester.tap(findWired<WiredCombo<String>>());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Beta').last);
       await tester.pumpAndSettle();
       expect(received, 'b');
-      expect(
-        tester
-            .widget<DropdownButton<String>>(find.byType(DropdownButton<String>))
-            .value,
-        'a',
-      );
+      expect(inField('Alpha'), findsOneWidget);
       await pumpApp(tester, subject('b'));
-      expect(
-        tester
-            .widget<DropdownButton<String>>(find.byType(DropdownButton<String>))
-            .value,
-        'b',
-      );
+      expect(inField('Beta'), findsOneWidget);
     },
   );
 
@@ -236,7 +221,7 @@ void main() {
       expect(find.text('Option A'), findsOneWidget);
 
       // Tap the dropdown to open it.
-      await tester.tap(find.byType(DropdownButton<String>));
+      await tester.tap(findWired<WiredCombo<String>>());
       await tester.pumpAndSettle();
 
       // Both items should now be visible in the dropdown overlay.
@@ -263,7 +248,7 @@ void main() {
       );
 
       // Open the dropdown.
-      await tester.tap(find.byType(DropdownButton<String>));
+      await tester.tap(findWired<WiredCombo<String>>());
       await tester.pumpAndSettle();
 
       // Select the second option from the overlay.
@@ -347,6 +332,140 @@ void main() {
         ),
       );
       expect(find.byType(WiredCombo<String>), findsOneWidget);
+    });
+  });
+
+  group('WiredCombo menu', () {
+    const items = [
+      DropdownMenuItem(value: 'south', child: Text('South window')),
+      DropdownMenuItem(value: 'back', child: Text('Back step')),
+      DropdownMenuItem(value: 'glass', child: Text('Greenhouse')),
+    ];
+
+    TextStyle styleOf(WidgetTester tester, String label) =>
+        DefaultTextStyle.of(tester.element(find.text(label).last)).style;
+
+    testWidgets('opens under the field, as wide as the field', (tester) async {
+      await pumpWired(
+        tester,
+        const SizedBox(
+          width: 240,
+          child: WiredCombo<String>(value: 'south', items: items),
+        ),
+        alignment: Alignment.topCenter,
+      );
+      final field = tester.getRect(findWired<WiredCombo<String>>());
+      await tester.tap(findWired<WiredCombo<String>>());
+      await tester.pumpAndSettle();
+      final first = tester.getRect(find.text('South window').last);
+      final last = tester.getRect(find.text('Greenhouse'));
+      expect(first.top, greaterThan(field.bottom));
+      expect(first.left, greaterThan(field.left));
+      expect(last.right, lessThan(field.right));
+      expect(crampedText(tester.binding.renderViews.first), isEmpty);
+    });
+
+    testWidgets('marks the current choice', (tester) async {
+      final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await pumpWired(
+        tester,
+        const WiredCombo<String>(value: 'back', items: items),
+        theme: theme,
+      );
+      await tester.tap(findWired<WiredCombo<String>>());
+      await tester.pumpAndSettle();
+      expect(styleOf(tester, 'Back step').fontWeight, FontWeight.bold);
+      expect(
+        styleOf(tester, 'Back step').color,
+        theme.onColor(theme.markerColor),
+      );
+      expect(styleOf(tester, 'Greenhouse').color, theme.textColor);
+    });
+
+    testWidgets('the arrow keys choose, and Enter picks', (tester) async {
+      String? picked;
+      await pumpWired(
+        tester,
+        WiredCombo<String>(
+          value: 'south',
+          items: items,
+          onChanged: (value) {
+            picked = value;
+            return false;
+          },
+        ),
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(picked, 'back');
+      expect(inField('Back step'), findsOneWidget);
+    });
+
+    testWidgets('Escape and a tap outside leave the choice alone', (
+      tester,
+    ) async {
+      await pumpWired(
+        tester,
+        const WiredCombo<String>(value: 'south', items: items),
+      );
+      await tester.tap(findWired<WiredCombo<String>>());
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('Greenhouse'), findsNothing);
+
+      await tester.tap(findWired<WiredCombo<String>>());
+      await tester.pumpAndSettle();
+      await tester.tapAt(const Offset(4, 4));
+      await tester.pumpAndSettle();
+      expect(find.text('Greenhouse'), findsNothing);
+      expect(inField('South window'), findsOneWidget);
+    });
+
+    testWidgets('says whether it is open', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpWired(
+        tester,
+        const WiredCombo<String>(value: 'south', items: items),
+      );
+      expect(
+        tester.getSemantics(inField('South window')),
+        isSemantics(
+          label: 'South window',
+          isButton: true,
+          hasExpandedState: true,
+          isExpanded: false,
+          isEnabled: true,
+          hasEnabledState: true,
+        ),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('scrolls a long list to the current choice', (tester) async {
+      tester.view
+        ..physicalSize = const Size(360, 480)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpWired(
+        tester,
+        WiredCombo<int>(
+          value: 28,
+          items: [
+            for (var day = 1; day <= 30; day++)
+              DropdownMenuItem(value: day, child: Text('Day $day')),
+          ],
+        ),
+      );
+      await tester.tap(findWired<WiredCombo<int>>());
+      await tester.pumpAndSettle();
+      expect(find.text('Day 28').last.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }

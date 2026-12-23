@@ -5,6 +5,8 @@ import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_selection_handles.dart';
+import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
 
 /// A search bar with a hand-drawn rounded rectangle border.
@@ -87,6 +89,8 @@ class WiredSearchBar extends HookWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
+                    contextMenuBuilder: wiredFieldMenu(context),
+                    selectionControls: wiredSelectionHandles(theme.borderColor),
                     focusNode: focus,
                     controller: controller,
                     // Every border and the fill are spelled out: the Material

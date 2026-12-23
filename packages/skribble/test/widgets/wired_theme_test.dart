@@ -782,4 +782,31 @@ void main() {
       expect(body.letterSpacing, lessThan(.25));
     });
   });
+
+  group('scrimColor', () {
+    test('dims with the ink by day and with deep night after dark', () {
+      final day = WiredThemeData();
+      final night = WiredThemeData.cuddly(brightness: Brightness.dark);
+      final veil = HSLColor.fromColor(day.scrimColor);
+      final ink = HSLColor.fromColor(day.textColor);
+      expect(veil.hue, closeTo(ink.hue, 1));
+      expect(veil.saturation, greaterThan(ink.saturation));
+      expect(day.scrimColor.a, inInclusiveRange(.3, .4));
+      expect(
+        night.scrimColor.withValues(alpha: 1).computeLuminance(),
+        lessThan(night.fillColor.computeLuminance()),
+      );
+      expect(night.scrimColor.a, inInclusiveRange(.4, .6));
+    });
+
+    test('is what Material dialogs and sheets dim the page with', () {
+      final theme = WiredThemeData();
+      final material = theme.toThemeData();
+      expect(material.dialogTheme.barrierColor, theme.scrimColor);
+      expect(
+        material.bottomSheetTheme.modalBarrierColor,
+        theme.scrimColor,
+      );
+    });
+  });
 }

@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'generated/skribble_glyphs.g.dart';
-import 'rough/skribble_rough.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
-import 'wired_menu_paper.dart';
+import 'wired_menu_sheet.dart';
 import 'wired_theme.dart';
 
 /// A popup menu item for [WiredPopupMenuButton].
@@ -17,8 +19,16 @@ class WiredPopupMenuItem<T> {
   /// The item's content, usually a [Text].
   final Widget child;
 
+  /// Whether choosing it destroys something. It is written in the theme's
+  /// `errorColor`, under a line that keeps it apart from the items before it.
+  final bool isDestructive;
+
   /// Creates a popup menu item.
-  const WiredPopupMenuItem({required this.value, required this.child});
+  const WiredPopupMenuItem({
+    required this.value,
+    required this.child,
+    this.isDestructive = false,
+  });
 }
 
 /// A popup menu button with hand-drawn menu items.
@@ -49,89 +59,69 @@ class WiredPopupMenuButton<T> extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    return buildWiredElement(
-      child: PopupMenuButton<T>(
-        icon:
-            icon ??
-            WiredSvgIcon(
-              data: SkribbleGlyphs.moreVertical,
-              color: theme.textColor,
+    final open = useState(false);
+
+    Future<void> show() async {
+      open.value = true;
+      final picked = await showWiredMenu<WiredPopupMenuItem<T>>(
+        context: context,
+        semanticLabel: 'Menu',
+        alignEnd: _nearEnd(context),
+        gap: 0,
+        rows: (context) => [
+          for (final (index, item) in items.indexed) ...[
+            if (index > 0 &&
+                item.isDestructive &&
+                !items[index - 1].isDestructive)
+              const WiredMenuRule(),
+            WiredMenuRow(
+              color: item.isDestructive
+                  ? WiredTheme.of(context).errorColor
+                  : null,
+              picked: initialValue != null && item.value == initialValue,
+              autofocus: initialValue == null
+                  ? index == 0
+                  : item.value == initialValue,
+              onActivate: () => Navigator.of(context).pop(item),
+              child: item.child,
             ),
-        onSelected: onSelected,
-        color: theme.fillColor,
-        surfaceTintColor: const Color(0x00000000),
-        elevation: 0,
-        shape: wiredMenuShape(theme),
-        menuPadding: kWiredMenuPadding,
-        itemBuilder: (context) => [
-          for (final item in items)
-            PopupMenuItem<T>(
-              value: item.value,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              labelTextStyle: WidgetStatePropertyAll(
-                DefaultTextStyle.of(
-                  context,
-                ).style.copyWith(color: theme.textColor, fontSize: 16),
-              ),
-              child: _MenuRow(
-                theme: theme,
-                picked: initialValue != null && item.value == initialValue,
-                child: item.child,
-              ),
-            ),
+          ],
         ],
-      ),
-    );
-  }
-}
+      );
+      if (context.mounted) open.value = false;
+      if (picked != null) onSelected?.call(picked.value);
+    }
 
-/// One item of an open menu, washed with the marker while it is [picked].
-class _MenuRow extends HookWidget {
-  const _MenuRow({
-    required this.theme,
-    required this.picked,
-    required this.child,
-  });
-
-  /// The theme round the button. The menu opens above it, in the navigator.
-  final WiredThemeData theme;
-  final bool picked;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: picked ? true : null,
-      child: Container(
-        width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 40),
-        alignment: AlignmentDirectional.centerStart,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: picked
-            ? RoughBoxDecoration(
-                drawConfig: theme.drawConfig,
-                shape: RoughBoxShape.roundedRectangle,
-                borderRadius: BorderRadius.circular(10),
-                borderStyle: RoughDrawingStyle(
-                  width: theme.strokeWidth,
-                  color: theme.borderColor,
-                ),
-                fillStyle: RoughDrawingStyle(color: theme.markerColor),
-                filler: SolidFiller(
-                  FillerConfig.build(drawConfig: theme.drawConfig),
-                ),
-              )
-            : null,
-        child: DefaultTextStyle.merge(
-          style: picked
-              ? TextStyle(
-                  color: theme.onMarkerColor,
-                  fontWeight: FontWeight.bold,
-                )
-              : null,
-          child: child,
+    return buildWiredElement(
+      child: Semantics(
+        button: true,
+        expanded: open.value,
+        label: 'Show menu',
+        child: WiredActivatable(
+          onActivate: () => unawaited(show()),
+          child: SizedBox.square(
+            dimension: 48,
+            child: Center(
+              child:
+                  icon ??
+                  WiredSvgIcon(
+                    data: SkribbleGlyphs.moreVertical,
+                    color: theme.textColor,
+                  ),
+            ),
+          ),
         ),
       ),
     );
+  }
+
+  /// Whether the button sits in the later half of the screen, where a menu
+  /// lines up with the button's end instead of its start.
+  bool _nearEnd(BuildContext context) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return false;
+    final middle = box.localToGlobal(box.size.center(Offset.zero)).dx;
+    final later = middle > MediaQuery.sizeOf(context).width / 2;
+    return later == (Directionality.of(context) == TextDirection.ltr);
   }
 }

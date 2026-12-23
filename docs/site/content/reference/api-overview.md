@@ -96,7 +96,7 @@ Key types:
 
 - `WiredThemeData` — [outline colours](../core/theme-system#outline-colours) (`borderColor`, `surfaceBorderColor([wash])`, `controlBorderColor`, `disabledBorderColor`, `softenBorders`), textColor, `secondaryTextColor`, `idleLabelColor`, fillColor, strokeWidth, roughness, drawConfig
 - `WiredTheme` — inherited theme and typography scope, accessed via `WiredTheme.of(context)`; also syncs Material text styles
-- `WiredThemeScope` — the Material-free half of `WiredTheme`; what `SkribbleApp` installs
+- `WiredThemeScope` — the Material-free half of `WiredTheme`; what `SkribbleApp` installs. `WiredThemeScope.paperOf(context)` is the theme of the page's own paper, for what opens over a coloured card
 - `SkribbleApp` — widgets-based app shell (home/routes, router, theme, localization, shortcuts); see [App shell](../core/app-shell)
 - `SkribbleThemeMode` — `system`/`light`/`dark` without importing Material's `ThemeMode`
 - `SkribbleScrollBehavior` — `SkribbleApp`'s default scrolling: stretch overscroll on Android and an ink-coloured desktop scrollbar
@@ -222,6 +222,8 @@ The navigation bar and rail take `WiredNavigationDestination` and `WiredNavigati
 | `WiredMaterialBanner`             | `wired_material_banner.dart`              |
 | `WiredCupertinoAlertDialog`       | `wired_cupertino_alert_dialog.dart`       |
 | `WiredCupertinoActionSheet`       | `wired_cupertino_action_sheet.dart`       |
+
+`showWiredDialog` opens a `WiredDialog`, which takes `art`, a `title`, and `actions`. `showWiredSnackBar` and `WiredSnackBarContent` take a `leading` drawing and a `color`.
 
 #### Layout (26)
 

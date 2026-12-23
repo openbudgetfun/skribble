@@ -5,7 +5,11 @@ import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
 import 'wired_base.dart';
 import 'wired_input.dart';
+import 'wired_menu_sheet.dart';
+import 'wired_selection_handles.dart';
+import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
+import 'wired_theme_scope.dart';
 
 /// A hand-drawn wrapper around Flutter's [Autocomplete].
 class WiredAutocomplete<T extends Object> extends HookWidget {
@@ -108,6 +112,10 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                             ),
                           ),
                           TextField(
+                            contextMenuBuilder: wiredFieldMenu(context),
+                            selectionControls: wiredSelectionHandles(
+                              theme.borderColor,
+                            ),
                             controller: textEditingController,
                             focusNode: focusNode,
                             style: TextStyle(color: theme.textColor),
@@ -142,61 +150,33 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
         optionsViewBuilder: (context, onSelected, displayedOptions) {
           if (displayedOptions.isEmpty) return const SizedBox.shrink();
 
+          final current = AutocompleteHighlightedOption.of(context);
+
           return Align(
-            alignment: Alignment.topLeft,
-            child: Material(
-              color: Colors.transparent,
-              child: Container(
-                margin: const EdgeInsets.only(top: 8),
-                width: optionsWidth,
-                constraints: BoxConstraints(maxHeight: optionsMaxHeight),
-                child: Stack(
-                  children: [
-                    // The options float over the page, so they sit on the
-                    // theme's paper instead of showing what is beneath.
-                    Positioned.fill(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: theme.fillColor,
-                          borderRadius: BorderRadius.circular(
-                            kSkribbleRadiusInput,
+            alignment: AlignmentDirectional.topStart,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: optionsWidth,
+                  maxHeight: optionsMaxHeight,
+                ),
+                // The cursor stays in the field while the arrow keys move
+                // through the options.
+                child: ExcludeFocus(
+                  child: WiredThemeScope(
+                    data: WiredThemeScope.paperOf(context),
+                    child: WiredMenuSheet(
+                      children: [
+                        for (final (index, option) in displayedOptions.indexed)
+                          WiredMenuRow(
+                            current: index == current,
+                            onActivate: () => onSelected(option),
+                            child: Text(displayStringForOption(option)),
                           ),
-                        ),
-                      ),
+                      ],
                     ),
-                    Positioned.fill(
-                      child: WiredCanvas(
-                        painter: WiredRoundedRectangleBase(
-                          strokeWidth: theme.surfaceStrokeWidth,
-                          borderRadius: BorderRadius.circular(
-                            kSkribbleRadiusInput,
-                          ),
-                          borderColor: theme.surfaceBorderColor(),
-                        ),
-                        fillerType: RoughFilter.noFiller,
-                      ),
-                    ),
-                    ListView(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      shrinkWrap: true,
-                      children: displayedOptions.map((option) {
-                        final label = displayStringForOption(option);
-                        return InkWell(
-                          onTap: () => onSelected(option),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 10,
-                            ),
-                            child: Text(
-                              label,
-                              style: TextStyle(color: theme.textColor),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

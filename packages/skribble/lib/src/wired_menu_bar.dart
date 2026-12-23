@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -11,6 +13,7 @@ import 'wired_base.dart';
 import 'wired_icon.dart';
 import 'wired_menu_paper.dart';
 import 'wired_theme.dart';
+import 'wired_theme_scope.dart';
 
 /// A hand-drawn menu bar with sketchy borders.
 ///
@@ -93,12 +96,14 @@ class WiredSubmenuButton extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final paper = WiredThemeScope.paperOf(context);
     return SubmenuButton(
-      style: ButtonStyle(
-        foregroundColor: WidgetStateProperty.all(theme.textColor),
-      ),
-      menuStyle: _menuPaper(theme),
-      menuChildren: menuChildren,
+      style: _menuRow(theme, onBar: true),
+      menuStyle: _menuPaper(paper),
+      menuChildren: [
+        for (final child in menuChildren)
+          WiredThemeScope(data: paper, child: child),
+      ],
       child: child,
     );
   }
@@ -129,9 +134,7 @@ class WiredMenuItemButton extends HookWidget {
     return MenuItemButton(
       onPressed: onPressed,
       leadingIcon: leadingIcon,
-      style: ButtonStyle(
-        foregroundColor: WidgetStateProperty.all(theme.textColor),
-      ),
+      style: _menuRow(theme),
       child: child,
     );
   }
@@ -207,9 +210,7 @@ class WiredCheckboxMenuButton extends HookWidget {
         semanticLabel: semanticLabel,
       ),
       closeOnActivate: closeOnActivate,
-      style: ButtonStyle(
-        foregroundColor: WidgetStateProperty.all(theme.textColor),
-      ),
+      style: _menuRow(theme),
       child: child,
     );
   }
@@ -289,9 +290,7 @@ class WiredRadioMenuButton<T> extends HookWidget {
         semanticLabel: semanticLabel,
       ),
       closeOnActivate: closeOnActivate,
-      style: ButtonStyle(
-        foregroundColor: WidgetStateProperty.all(theme.textColor),
-      ),
+      style: _menuRow(theme),
       child: child,
     );
   }
@@ -484,9 +483,15 @@ class WiredDropdownMenu<T> extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final paper = WiredThemeScope.paperOf(context);
+    final isOpen = useState(false);
     final chevron = WiredSvgIcon(
       data: SkribbleGlyphs.chevronDown,
       color: theme.textColor,
+    );
+    final height = math.max(
+      48.0,
+      MediaQuery.textScalerOf(context).scale(24) + 24,
     );
     return buildWiredElement(
       child: Stack(
@@ -497,23 +502,46 @@ class WiredDropdownMenu<T> extends HookWidget {
                 borderRadius: const BorderRadius.all(
                   Radius.circular(kSkribbleRadiusInput),
                 ),
-                strokeWidth: theme.controlStrokeWidth,
+                // The open field takes the full pen, as a WiredCombo does.
+                strokeWidth: isOpen.value
+                    ? theme.strokeWidth
+                    : theme.controlStrokeWidth,
                 fillColor: theme.fillColor,
-                borderColor: theme.controlBorderColor,
+                borderColor: isOpen.value
+                    ? theme.borderColor
+                    : theme.controlBorderColor,
               ),
               fillerType: RoughFilter.solidFiller,
             ),
           ),
           DropdownMenu<T>(
-            dropdownMenuEntries: dropdownMenuEntries,
+            alignmentOffset: const Offset(0, 4),
+            dropdownMenuEntries: [
+              for (final entry in dropdownMenuEntries)
+                DropdownMenuEntry(
+                  value: entry.value,
+                  label: entry.label,
+                  labelWidget: entry.labelWidget,
+                  leadingIcon: entry.leadingIcon,
+                  trailingIcon: entry.trailingIcon,
+                  enabled: entry.enabled,
+                  style: entry.style ?? _menuRow(paper, marked: true),
+                ),
+            ],
             initialSelection: initialSelection,
             onSelected: onSelected,
             hintText: hintText,
             label: label != null ? Text(label!) : null,
             width: width,
             trailingIcon: chevron,
-            selectedTrailingIcon: Transform.flip(flipY: true, child: chevron),
-            menuStyle: _menuPaper(theme),
+            selectedTrailingIcon: _WhileOpen(
+              onChanged: ({required open}) =>
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (context.mounted) isOpen.value = open;
+                  }),
+              child: Transform.flip(flipY: true, child: chevron),
+            ),
+            menuStyle: _menuPaper(paper),
             inputDecorationTheme: InputDecorationTheme(
               filled: false,
               border: InputBorder.none,
@@ -521,6 +549,11 @@ class WiredDropdownMenu<T> extends HookWidget {
               focusedBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
               hintStyle: TextStyle(color: theme.disabledTextColor),
+              // As tall as the other fields it stands beside. A label floats
+              // in the room Material leaves for it.
+              constraints: label == null
+                  ? BoxConstraints.tightFor(height: height)
+                  : null,
               // The text starts where a WiredInput's and a WiredCombo's does.
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
             ),
@@ -531,11 +564,94 @@ class WiredDropdownMenu<T> extends HookWidget {
   }
 }
 
+/// Reports a menu as open for as long as it is shown.
+///
+/// Material shows a dropdown's `selectedTrailingIcon` while its menu is open,
+/// and says so in no other way.
+class _WhileOpen extends HookWidget {
+  const _WhileOpen({required this.onChanged, required this.child});
+
+  final void Function({required bool open}) onChanged;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    useEffect(() {
+      onChanged(open: true);
+      return () => onChanged(open: false);
+    }, const []);
+    return child;
+  }
+}
+
+/// A row of a menu: soft washes with the pen round them under the pointer or
+/// the keyboard, as in every menu skribble opens itself.
+///
+/// [marked] washes the row with the marker instead, for a menu that points out
+/// its current choice.
+ButtonStyle _menuRow(
+  WiredThemeData theme, {
+  bool onBar = false,
+  bool marked = false,
+}) {
+  Color? wash(Set<WidgetState> states) =>
+      states.contains(WidgetState.disabled) ||
+          !states.contains(WidgetState.hovered) &&
+              !states.contains(WidgetState.focused) &&
+              !states.contains(WidgetState.pressed)
+      ? null
+      : marked && states.contains(WidgetState.focused)
+      ? theme.markerColor
+      : theme.tintAt(1);
+  final ink = WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.disabled)
+        ? theme.disabledTextColor
+        : theme.onColor(wash(states) ?? theme.fillColor),
+  );
+  return ButtonStyle(
+    foregroundColor: ink,
+    iconColor: ink,
+    // The wash is the whole of the change; Material's grey veil goes.
+    overlayColor: const WidgetStatePropertyAll(Color(0x00000000)),
+    backgroundColor: WidgetStateProperty.resolveWith(wash),
+    textStyle: WidgetStateProperty.resolveWith(
+      (states) => TextStyle(
+        fontSize: 16,
+        fontWeight: marked && states.contains(WidgetState.focused)
+            ? FontWeight.bold
+            : null,
+        fontFamily: theme.qualifiedFontFamily,
+        fontFamilyFallback: theme.fontFamilyFallback,
+      ),
+    ),
+    minimumSize: WidgetStatePropertyAll(Size(64, onBar ? 40 : 48)),
+    padding: const WidgetStatePropertyAll(
+      EdgeInsets.symmetric(horizontal: 14),
+    ),
+    shape: WidgetStateProperty.resolveWith(
+      (states) => RoughOutlinedBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        drawConfig: theme.drawConfig,
+        side: wash(states) == null
+            ? BorderSide.none
+            : BorderSide(
+                color: states.contains(WidgetState.focused)
+                    ? theme.borderColor
+                    : wash(states)!,
+                width: marked ? theme.strokeWidth : theme.controlStrokeWidth,
+              ),
+      ),
+    ),
+  );
+}
+
 /// The sheet of paper a menu opens on.
 MenuStyle _menuPaper(WiredThemeData theme) => MenuStyle(
   backgroundColor: WidgetStatePropertyAll(theme.fillColor),
   surfaceTintColor: const WidgetStatePropertyAll(Color(0x00000000)),
   elevation: const WidgetStatePropertyAll(0),
   shape: WidgetStatePropertyAll(wiredMenuShape(theme)),
-  padding: const WidgetStatePropertyAll(kWiredMenuPadding),
+  padding: const WidgetStatePropertyAll(
+    EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+  ),
 );

@@ -199,4 +199,28 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  testWidgets('a tooltip over a coloured card lies on the page', (
+    tester,
+  ) async {
+    final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+    await pumpWired(
+      tester,
+      WiredCard(
+        color: theme.accentAt(0),
+        child: const WiredTooltip(message: 'On the page', child: Text('Hold')),
+      ),
+      theme: theme,
+    );
+    await tester.longPress(findWired<WiredTooltip>());
+    await tester.pumpAndSettle();
+    final style = tester.widget<RichText>(
+      find.descendant(
+        of: find.text('On the page'),
+        matching: find.byType(RichText),
+      ),
+    );
+    expect(style.text.style?.color, theme.textColor);
+    expect(style.text.style?.fontFamily, theme.qualifiedFontFamily);
+  });
 }

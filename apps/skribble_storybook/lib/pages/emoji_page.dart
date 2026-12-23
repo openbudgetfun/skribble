@@ -168,7 +168,7 @@ class EmojiPage extends HookWidget {
   /// Opens a preview of [entry] at several sizes and pen weights.
   void _showPreview(BuildContext context, EmojiEntry entry) {
     unawaited(
-      showDialog<void>(
+      showWiredDialog<void>(
         context: context,
         builder: (dialogContext) => _EmojiPreview(entry: entry),
       ),

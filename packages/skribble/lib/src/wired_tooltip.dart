@@ -5,7 +5,7 @@ import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
-import 'wired_theme.dart';
+import 'wired_theme_scope.dart';
 
 /// A tooltip with a hand-drawn border.
 class WiredTooltip extends HookWidget {
@@ -32,7 +32,8 @@ class WiredTooltip extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
+    // The tooltip lies on the page, whatever colour its owner stands on.
+    final theme = WiredThemeScope.paperOf(context);
     return Tooltip(
       message: message,
       waitDuration: waitDuration,
@@ -53,7 +54,13 @@ class WiredTooltip extends HookWidget {
           FillerConfig.build(drawConfig: theme.drawConfig),
         ),
       ),
-      textStyle: TextStyle(color: theme.textColor, fontSize: 14),
+      // The tooltip opens over the page, outside its text style.
+      textStyle: TextStyle(
+        color: theme.textColor,
+        fontSize: 14,
+        fontFamily: theme.qualifiedFontFamily,
+        fontFamilyFallback: theme.fontFamilyFallback,
+      ),
       child: child,
     );
   }

@@ -919,6 +919,11 @@ HookBuilder(
           items: const [
             WiredPopupMenuItem(value: 'Saved', child: Text('Save')),
             WiredPopupMenuItem(value: 'Shared', child: Text('Share')),
+            WiredPopupMenuItem(
+              value: 'Binned',
+              isDestructive: true,
+              child: Text('Throw away'),
+            ),
           ],
           onSelected: (value) => selected.value = value,
         ),
@@ -937,18 +942,33 @@ Builder(
   builder: (context) => WiredButton(
     onPressed: () => showWiredBottomSheet<void>(
       context: context,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Make something lovely'),
-            WiredTextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Done'),
+      builder: (context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: Row(
+              children: [
+                Expanded(child: Text('Make something lovely')),
+                const SizedBox(width: 12),
+                WiredFilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Done'),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          // The sheet ends in grass, clear of its ink at both sides.
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4),
+            child: WiredMeadow(
+              sky: false,
+              hills: false,
+              height: 56,
+              groundHeight: 48,
+            ),
+          ),
+        ],
       ),
     ),
     child: const Text('Open the sheet'),

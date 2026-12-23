@@ -242,6 +242,7 @@ class _Days extends HookWidget {
   Widget build(BuildContext context) {
     final words = MaterialLocalizations.of(context);
     final firstWeekday = words.firstDayOfWeekIndex;
+    final english = Localizations.localeOf(context).languageCode == 'en';
     final leading = (month.weekday % 7 - firstWeekday) % 7;
     final count = DateTime(month.year, month.month + 1, 0).day;
     final weeks = ((leading + count) / 7).ceil();
@@ -257,9 +258,12 @@ class _Days extends HookWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           WiredWeekdayRow(
-            initials: [
+            names: [
               for (var day = 0; day < 7; day++)
-                words.narrowWeekdays[(firstWeekday + day) % 7],
+                // Flutter only translates the initials.
+                (english
+                    ? kWiredWeekdays
+                    : words.narrowWeekdays)[(firstWeekday + day) % 7],
             ],
           ),
           for (var week = 0; week < weeks; week++)

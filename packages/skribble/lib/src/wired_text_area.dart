@@ -7,6 +7,8 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_ink_seed.dart';
 import 'wired_input.dart';
+import 'wired_selection_handles.dart';
+import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
 
 /// A multi-line text input with a hand-drawn border.
@@ -108,6 +110,8 @@ class WiredTextArea extends HookWidget {
             ),
           ),
           TextField(
+            contextMenuBuilder: wiredFieldMenu(context),
+            selectionControls: wiredSelectionHandles(theme.borderColor),
             focusNode: focus,
             controller: controller,
             // The theme's ink, so the value stays readable on dark paper.
