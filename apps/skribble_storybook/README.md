@@ -13,9 +13,9 @@ flutter run -d chrome   # or -d macos, or a simulator or emulator ID from `flutt
 
 The storybook ships runners for web, Android, iOS, and macOS. The maps page draws real MapLibre maps on Android, iOS, and web. MapLibre has no macOS renderer, so on macOS that page shows the plugin's "not yet supported" message. Android requests the internet permission for the map tiles; the other pages work offline. Building for Android needs JDK 21, because the `maplibre_gl` plugin compiles at Java source level 21; with an older JDK the build stops with `invalid source release: 21`. Point `JAVA_HOME` at a JDK 21, or run `flutter config --jdk-dir <path>`. The first iOS build fetches MapLibre's Swift package, a large download that can take several minutes. The macOS window opens at 800 × 600 and won't shrink below 360 × 480, the narrowest layout the tests check.
 
-The appearance bar starts with Playful ink, Sketch lettering, and Day paper. On a phone, tap **Day** or **Night** directly. Open **Ink & type** to pick Gentle, Playful, or Expressive ink and any of the six typefaces (Casual, Linear, Mono, Noto, Sketch, or Lively). Tap the same button again to close it. With large text, the choices scroll within half the screen and the paper controls stay in reach. Wide screens show all three groups together.
+The appearance bar starts with Playful ink, Noto lettering, and Day paper. On a phone, tap **Day** or **Night** directly. Open **Ink & type** to pick Gentle, Playful, or Expressive ink and any of the six typefaces (Casual, Linear, Mono, Noto, Sketch, or Lively). Tap the same button again to close it. With large text, the choices scroll within half the screen and the paper controls stay in reach. Wide screens show all three groups together.
 
-The settings follow you across pages. The app depends explicitly on `skribble_font_recursive` and the three `skribble_font_noto*` packages so release builds include the same fonts as the docs.
+The home page has a picture of each colourway. Pick one, and the whole storybook wears it. The settings follow you across pages. The app depends explicitly on `skribble_font_recursive` and the three `skribble_font_noto*` packages so release builds include the same fonts as the docs.
 
 ## What's inside
 

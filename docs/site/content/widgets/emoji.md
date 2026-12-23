@@ -260,7 +260,7 @@ const WiredMeadow(
 )
 ```
 
-`MeadowFriend` holds seventeen animals and a mailbox. Give each page a different one and it becomes the page's own mascot, as on this site.
+`MeadowFriend` holds seventeen animals and a mailbox. Give each page a different one and it becomes the page's own mascot, as on this site. They keep their natural colours in every colourway, as near as it has them: a chick is yellow and a frog is green.
 
 ```dart
 // Live example: meadow-friends

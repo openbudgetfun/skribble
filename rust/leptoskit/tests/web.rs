@@ -341,7 +341,7 @@ fn another_colourway_recolours_every_component() {
 			.children(Fragment::new().with(Text("Sea")))
 			.build(),
 	);
-	assert!(html.contains("text-[#31eff8]"), "an aqua marker: {html}");
+	assert!(html.contains("text-[#4fe2ee]"), "an aqua marker: {html}");
 }
 
 #[test]

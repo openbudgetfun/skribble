@@ -14,6 +14,7 @@ import 'motion/wired_motion.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_doodle_kind.dart';
+import 'wired_hue.dart';
 import 'wired_meadow_landmark.dart';
 import 'wired_paint.dart';
 import 'wired_palette.dart';
@@ -485,10 +486,23 @@ class _MeadowColors {
   factory _MeadowColors.of(WiredThemeData theme, Color? skyWash) {
     final paper = theme.fillColor;
     final night = paper.computeLuminance() < .2;
-    final grass = _nearestHue(theme.accents, 150);
-    final blue = skyWash ?? _nearestHue(theme.accents, 200);
-    final violet = skyWash ?? _nearestHue(theme.accents, 262);
-    final sun = _nearestHue([theme.markerColor, ...theme.accents], 50);
+    final grass = wiredNearestHue(theme.accents, 150);
+    // A little ink turns a pale green grey, so a pastel theme's leaves are
+    // painted over twice first.
+    final foliage = HSVColor.fromColor(grass).saturation < .4
+        ? Color.from(
+            alpha: grass.a,
+            red: grass.r * grass.r,
+            green: grass.g * grass.g,
+            blue: grass.b * grass.b,
+          )
+        : grass;
+    // Blue before aqua by day, and midnight blue before grape by night.
+    final blue = skyWash ?? wiredNearestHue(theme.accents, 210);
+    final violet = skyWash ?? wiredNearestHue(theme.accents, 238);
+    final sun = theme.accentLike(WiredPalette.sunshine);
+    // Grass in an orange light is olive, so only a yellow sun warms it.
+    final light = wiredHueGap(sun, 50) < 20 ? sun : grass;
     final sky = night
         ? WiredPalette.nightTint(
             violet,
@@ -529,32 +543,33 @@ class _MeadowColors {
               WiredPalette.mix(
                 grass,
                 WiredPalette.mix(
-                  _nearestHue(theme.accents, 200),
+                  wiredNearestHue(theme.accents, 200),
                   paper,
                   .42,
                 ),
                 .42,
               ),
-              WiredPalette.mix(WiredPalette.mix(grass, sun, .8), paper, .74),
-              WiredPalette.mix(grass, sun, .66),
+              WiredPalette.mix(WiredPalette.mix(grass, light, .8), paper, .74),
+              WiredPalette.mix(grass, light, .66),
             ],
       ridge: night ? WiredPalette.mix(grass, sky, .8) : theme.borderColor,
       stem: night ? grass : theme.borderColor,
-      leaf: night ? grass : WiredPalette.mix(grass, theme.borderColor, .8),
+      leaf: night ? grass : WiredPalette.mix(foliage, theme.borderColor, .8),
       ink: night ? theme.onColor(sun) : theme.borderColor,
       flowers: flowers.isEmpty ? [sun] : flowers,
-      blossom: _nearestHue(theme.accents, 335),
+      blossom: theme.accentLike(WiredPalette.bubblegum),
       rainbow: [
         // Red outside to violet inside, whatever order the washes come in.
-        for (final hue in const [350.0, 50.0, 200.0])
-          _nearestHue(theme.accents, hue),
+        theme.accentLike(WiredPalette.bubblegum),
+        sun,
+        theme.accentLike(WiredPalette.sky),
       ],
       wall: night ? WiredPalette.mix(theme.textColor, sky, .84) : paper,
       water: night
-          ? WiredPalette.mix(_nearestHue(theme.accents, 200), sky, .6)
-          : WiredPalette.mix(_nearestHue(theme.accents, 200), paper, .82),
-      violet: _nearestHue(theme.accents, 262),
-      orange: _nearestHue(theme.accents, 26),
+          ? WiredPalette.mix(wiredNearestHue(theme.accents, 200), sky, .6)
+          : WiredPalette.mix(wiredNearestHue(theme.accents, 200), paper, .82),
+      violet: theme.accentLike(WiredPalette.grape),
+      orange: theme.accentLike(WiredPalette.tangerine),
     );
   }
 
@@ -614,15 +629,6 @@ class _MeadowColors {
     LandmarkPaint.orange => orange,
     LandmarkPaint.ink => ink,
   };
-
-  static Color _nearestHue(List<Color> washes, double hue) {
-    double distance(Color color) {
-      final gap = (HSVColor.fromColor(color).hue - hue).abs() % 360;
-      return math.min(gap, 360 - gap);
-    }
-
-    return washes.reduce((a, b) => distance(b) < distance(a) ? b : a);
-  }
 
   @override
   bool operator ==(Object other) =>

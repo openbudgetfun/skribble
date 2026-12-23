@@ -124,7 +124,7 @@ class Garden extends StatelessWidget {
 
 ## Colour-code a list
 
-`theme.accentAt(index)` cycles through the colourway's washes, so a list of any length stays colourful. A card with a `color` inks its content with `theme.inkOn(color)`, so the text stays dark on the wash even on night paper.
+`theme.accentAt(index)` cycles through the colourway's washes, so a list of any length stays colourful. A card with a `color` inks its content with `theme.inkOn(color)`, so the text stays dark on the wash even on night paper. For a drawing that needs a particular colour, such as a yellow star, use `theme.accentLike(WiredPalette.sunshine)`: it finds the nearest one the colourway has.
 
 ```dart
 // Live example: entrance-cascade
@@ -204,9 +204,9 @@ Builder(
 | `berry`   | `bubblegum` | `grape`     | Sweet and playful            |
 | `ocean`   | `aqua`      | `cobalt`    | Fresh and cool               |
 | `citrus`  | `lime`      | `tangerine` | Loud and zesty               |
-| `quiet`   | `lilac`     | `lilac`     | Calm: the earlier default    |
+| `quiet`   | `lilac`     | `peach`     | Calm: soft spring pastels    |
 
-The full list of washes is on the [theme system](/core/theme-system#colourways) page. To brand a colourway, start from it and replace what you need: `WiredThemeData.colorway(WiredColorway.ocean).copyWith(accentColor: brand)`. Pick a brand colour that reads with plum ink, or `onAccentColor` switches the label to paper.
+Try them all in the [storybook](https://openbudgetfun.github.io/skribble/storybook/): pick your colours on its home page, and every page wears them. The full list of washes is on the [theme system](/core/theme-system#colourways) page. To brand a colourway, start from it and replace what you need: `WiredThemeData.colorway(WiredColorway.ocean).copyWith(accentColor: brand)`. Pick a brand colour that reads with plum ink, or `onAccentColor` switches the label to paper.
 
 ### Tints on night paper
 

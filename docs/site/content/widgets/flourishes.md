@@ -58,7 +58,7 @@ Stack(
 
 ## Set a scene
 
-`WiredMeadow` draws a whole spring meadow: rolling hills, flowers, clouds, and a sun that comes up behind them while a butterfly visits. On night paper the same meadow sleeps under a crescent moon, with stars and fireflies. Every colour comes from the theme's washes, so it follows any colourway. Give it a `child` and the content sits in the sky, above the hills, inked to read on it.
+`WiredMeadow` draws a whole spring meadow: rolling hills, flowers, clouds, and a sun that comes up behind them while a butterfly visits. On night paper the same meadow sleeps under a crescent moon, with stars and fireflies. Every colour comes from the theme, so it follows any colourway, and each part takes the wash that suits it: the sun is yellow and the grass green wherever a theme has them. Give it a `child` and the content sits in the sky, above the hills, inked to read on it.
 
 ```dart
 // Live example: meadow
@@ -191,7 +191,7 @@ WiredBoil(
 
 ## The logo: inked brackets
 
-`WiredLogo(size: 48)` renders the skribble logo: a smiling face in square brackets, inked with a fineliner over a marker-filled face with rosy cheeks. The face follows the marker colour. The sunny night logo puts its white smile on violet so its features stay visible. The outlines have fixed geometry and ink the same way at every roughness, so the mark stays recognisable everywhere.
+`WiredLogo(size: 48)` renders the skribble logo: a smiling face in square brackets, inked with a fineliner over a marker-filled face with rosy cheeks. The face follows the marker colour. The sunny night logo puts its white smile on violet, and every other night logo draws a dark smile on its bright face, so its features stay visible. Pass `color` to ink the whole mark in one colour. The outlines have fixed geometry and ink the same way at every roughness, so the mark stays recognisable everywhere.
 
 ```dart
 // Static example: api

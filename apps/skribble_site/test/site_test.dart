@@ -719,9 +719,16 @@ String _nightTint(Map<String, dynamic> tokens, String wash) {
         math.pi /
         180;
     final strength =
-        math.min(
-          1,
-          washChroma / (night['warmChromaDivisor'] as num).toDouble(),
+        math.max(
+          math.min(
+            1,
+            washChroma / (night['warmChromaDivisor'] as num).toDouble(),
+          ),
+          (night['warmPastelStrength'] as num).toDouble() *
+              math.min(
+                1,
+                washChroma / (night['warmPastelChroma'] as num).toDouble(),
+              ),
         ) *
         math.min(1, amount / (night['amount'] as num).toDouble());
     final chroma = (night['warmChroma'] as num).toDouble() * strength;

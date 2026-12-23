@@ -9,6 +9,7 @@ import 'motion/wired_ink_interaction.dart';
 import 'notebook.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_font.dart';
+import 'wired_hue.dart';
 import 'wired_paint.dart';
 import 'wired_palette.dart';
 import 'wired_roughness.dart';
@@ -374,6 +375,19 @@ class WiredThemeData {
   ///
   /// Negative indexes count back from the end.
   Color accentAt(int index) => accents[index % accents.length];
+
+  /// The theme's own colour nearest in hue to [color], for a drawing that
+  /// needs a yellow sun or a green leaf whatever colourway it is in:
+  /// `theme.accentLike(WiredPalette.sunshine)`.
+  ///
+  /// It looks through [accents], [markerColor], [accentColor], and
+  /// [activeColor].
+  Color accentLike(Color color) => wiredNearestHue([
+    ...accents,
+    markerColor,
+    accentColor,
+    activeColor,
+  ], HSVColor.fromColor(color).hue);
 
   /// A soft tint of [accentAt] for large surfaces: [amount] of the wash mixed
   /// into [fillColor] in the OKLab colour space, the same colour as CSS

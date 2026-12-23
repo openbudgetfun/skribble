@@ -95,16 +95,51 @@ void main() {
       expect(theme.paperBackgroundColor.alpha, 0xFF);
     });
 
-    test('the quiet colourway keeps the deep plum wash at night', () {
-      final night = WiredThemeData.colorway(
-        WiredColorway.quiet,
-        brightness: Brightness.dark,
-      );
-      expect(night.markerColor, WiredPalette.dusk);
+    test('the quiet colourway marks in lilac by day and by night', () {
+      for (final brightness in Brightness.values) {
+        final theme = WiredThemeData.colorway(
+          WiredColorway.quiet,
+          brightness: brightness,
+        );
+        expect(theme.markerColor, WiredPalette.lilac);
+        expect(theme.accentColor, WiredPalette.peach);
+        expect(theme.activeColor, WiredPalette.sage);
+      }
+    });
+
+    test('accentLike finds a yellow, a green, and a pink in a colourway', () {
+      for (final way in WiredColorway.values) {
+        if (way == WiredColorway.quiet) continue;
+        final theme = WiredThemeData.colorway(way);
+        expect(
+          theme.accentLike(WiredPalette.sunshine),
+          WiredPalette.sunshine,
+          reason: way.name,
+        );
+        expect(
+          theme.accentLike(WiredPalette.mint),
+          WiredPalette.mint,
+          reason: way.name,
+        );
+      }
+      // Berry has two pinks. The marker is the nearer one.
       expect(
-        WiredThemeData.colorway(WiredColorway.quiet).markerColor,
-        WiredPalette.lilac,
+        WiredThemeData.colorway(
+          WiredColorway.berry,
+        ).accentLike(WiredPalette.bubblegum),
+        WiredPalette.bubblegum,
       );
+    });
+
+    test('accentLike settles for the nearest hue a theme has', () {
+      final theme = WiredThemeData(
+        accents: const [WiredPalette.sky],
+        markerColor: WiredPalette.tangerine,
+        accentColor: WiredPalette.sky,
+        activeColor: WiredPalette.sky,
+      );
+      expect(theme.accentLike(WiredPalette.sunshine), WiredPalette.tangerine);
+      expect(theme.accentLike(WiredPalette.grape), WiredPalette.sky);
     });
 
     test('toColorScheme maps the marker to the container colours', () {

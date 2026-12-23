@@ -119,9 +119,28 @@ void main() {
     // Its shell is grape.
     expect(colours(await pixels(tester))[day.accentAt(4)], greaterThan(200));
 
-    final berry = WiredThemeData.colorway(WiredColorway.berry);
-    await pumpFriend(tester, friend, theme: berry);
-    expect(colours(await pixels(tester))[berry.accentAt(4)], greaterThan(200));
+    // The quiet colourway has no grape, but its lilac is the next thing to it.
+    final quiet = WiredThemeData.colorway(WiredColorway.quiet);
+    await pumpFriend(tester, friend, theme: quiet);
+    final painted = colours(await pixels(tester));
+    expect(painted[WiredPalette.lilac], greaterThan(200));
+    expect(painted[day.accentAt(4)], isNull);
+  });
+
+  testWidgets('a chick is yellow in every vivid colourway', (tester) async {
+    for (final way in WiredColorway.values) {
+      if (way == WiredColorway.quiet) continue;
+      await pumpFriend(
+        tester,
+        const WiredMeadowFriend(MeadowFriend.chick),
+        theme: WiredThemeData.colorway(way),
+      );
+      expect(
+        colours(await pixels(tester))[WiredPalette.sunshine],
+        greaterThan(200),
+        reason: way.name,
+      );
+    }
   });
 
   testWidgets('changes when it is given another friend', (tester) async {

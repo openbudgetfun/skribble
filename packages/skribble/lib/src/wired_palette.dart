@@ -46,8 +46,8 @@ abstract final class WiredPalette {
   /// Secondary text on dark paper, `oklch(78% 0.05 300)`.
   static const mutedPaper = Color(kSkribbleColorMutedPaper);
 
-  /// A deep violet wash: the quiet colourway's evening marker on [night],
-  /// `oklch(36% 0.08 295)`.
+  /// A deep violet, a little lighter than [night], for a wash that keeps
+  /// paper ink, `oklch(36% 0.08 296)`.
   static const dusk = Color(kSkribbleColorDusk);
 
   /// A soft warm coral (stamp ink).
@@ -70,20 +70,19 @@ abstract final class WiredPalette {
   /// controls, `oklch(80% 0.12 230)`.
   static const sky = Color(kSkribbleColorSky);
 
-  /// An electric aqua, `oklch(87% 0.141 200)`.
+  /// A clear aqua, like shallow water, `oklch(84% 0.123 203)`.
   static const aqua = Color(kSkribbleColorAqua);
 
   /// A neon mint green, `oklch(84% 0.181 160)`.
   static const mint = Color(kSkribbleColorMint);
 
-  /// A loud, acid lime, `oklch(91% 0.217 125)`.
+  /// A zesty lime, `oklch(88% 0.194 126)`.
   static const lime = Color(kSkribbleColorLime);
 
   /// A hot bubblegum pink, `oklch(75% 0.163 355)`.
   static const bubblegum = Color(kSkribbleColorBubblegum);
 
-  /// A shocking magenta: the loudest colour skribble has,
-  /// `oklch(68% 0.254 345)`.
+  /// A hot magenta: the loudest colour skribble has, `oklch(70% 0.222 344)`.
   static const magenta = Color(kSkribbleColorMagenta);
 
   /// A bright ultraviolet grape, `oklch(68% 0.186 298)`.
@@ -167,8 +166,8 @@ abstract final class WiredPalette {
         washChroma > kSkribbleNightTintWarmChromaMin) {
       // Tangerine (about 58°) lands on berry (354°) and sunshine (about 98°)
       // on indigo (288°), and anything redder than tangerine stays berry. The
-      // strength follows the wash's own colourfulness and the amount, so a
-      // pastel stays gentle.
+      // strength follows the wash's own colourfulness and the amount. A pastel
+      // stays gentle, but not so faint that a peach comes out brown.
       final hue =
           (kSkribbleNightTintWarmHueTo -
               math.max(0, washHue - kSkribbleNightTintWarmHueFrom) *
@@ -176,7 +175,11 @@ abstract final class WiredPalette {
           math.pi /
           180;
       final strength =
-          math.min(1, washChroma / kSkribbleNightTintWarmChromaDivisor) *
+          math.max(
+            math.min(1, washChroma / kSkribbleNightTintWarmChromaDivisor),
+            kSkribbleNightTintWarmPastelStrength *
+                math.min(1, washChroma / kSkribbleNightTintWarmPastelChroma),
+          ) *
           math.min(1, t / kSkribbleNightTintAmount);
       final chroma = kSkribbleNightTintWarmChroma * strength;
       return _fromOklab(
@@ -266,7 +269,7 @@ enum WiredColorway {
     ],
   ),
 
-  /// Bubblegum pink, grape violet, and electric aqua, with magenta,
+  /// Bubblegum pink, grape violet, and clear aqua, with magenta,
   /// tangerine, and sunshine.
   berry(
     marker: Color(kSkribbleColorwayBerryMarker),
@@ -282,8 +285,8 @@ enum WiredColorway {
     ],
   ),
 
-  /// Electric aqua, cobalt blue, and neon mint, with lime, grape, and a
-  /// tangerine spark.
+  /// Clear aqua, cobalt blue, and mint, with sunshine on the water, grape,
+  /// and a tangerine spark.
   ocean(
     marker: Color(kSkribbleColorwayOceanMarker),
     accent: Color(kSkribbleColorwayOceanAccent),
@@ -298,7 +301,7 @@ enum WiredColorway {
     ],
   ),
 
-  /// Acid lime, juicy tangerine, and hot magenta, with sunshine, bubblegum,
+  /// Zesty lime, juicy tangerine, and hot magenta, with sunshine, bubblegum,
   /// and sky.
   citrus(
     marker: Color(kSkribbleColorwayCitrusMarker),
@@ -315,21 +318,17 @@ enum WiredColorway {
   ),
 
   /// The calm lilac, peach, sage, and butter washes, for apps that want to
-  /// whisper. The marker is [WiredPalette.dusk] on dark paper.
+  /// whisper.
   quiet(
     marker: Color(kSkribbleColorwayQuietMarker),
-    darkMarker: Color(kSkribbleColorwayQuietDarkMarker),
     accent: Color(kSkribbleColorwayQuietAccent),
-    darkAccent: Color(kSkribbleColorwayQuietDarkAccent),
     active: Color(kSkribbleColorwayQuietActive),
-    darkActive: Color(kSkribbleColorwayQuietDarkActive),
     accents: [
       Color(kSkribbleColorwayQuietWash1),
       Color(kSkribbleColorwayQuietWash2),
       Color(kSkribbleColorwayQuietWash3),
       Color(kSkribbleColorwayQuietWash4),
     ],
-    darkAccents: [Color(kSkribbleColorwayQuietDarkWash1)],
   );
 
   const WiredColorway({
@@ -337,43 +336,30 @@ enum WiredColorway {
     required this.accent,
     required this.active,
     required this.accents,
-    this._darkMarker,
-    this._darkAccent,
-    this._darkActive,
-    this._darkAccents,
   });
 
-  /// The highlighter under selected and active things on light paper.
+  /// The highlighter under selected and active things.
   final Color marker;
 
-  /// The fill of primary actions on light paper.
+  /// The fill of primary actions.
   final Color accent;
 
-  /// The fill of switched-on and filled controls on light paper: switch
+  /// The fill of switched-on and filled controls: switch
   /// tracks, slider and progress fills, and completed steps.
   final Color active;
 
-  /// Washes for colour-coding content on light paper, in order.
+  /// Washes for colour-coding content, in order.
   final List<Color> accents;
 
-  final Color? _darkMarker;
-  final Color? _darkAccent;
-  final Color? _darkActive;
-  final List<Color>? _darkAccents;
-
-  /// The marker for [brightness]. Vivid colourways glow the same on night.
-  Color markerFor(Brightness brightness) =>
-      brightness == Brightness.dark ? _darkMarker ?? marker : marker;
+  /// The marker for [brightness]. Every colourway glows the same on night.
+  Color markerFor(Brightness brightness) => marker;
 
   /// The accent for [brightness].
-  Color accentFor(Brightness brightness) =>
-      brightness == Brightness.dark ? _darkAccent ?? accent : accent;
+  Color accentFor(Brightness brightness) => accent;
 
   /// The active colour for [brightness].
-  Color activeFor(Brightness brightness) =>
-      brightness == Brightness.dark ? _darkActive ?? active : active;
+  Color activeFor(Brightness brightness) => active;
 
   /// The colour-coding washes for [brightness].
-  List<Color> accentsFor(Brightness brightness) =>
-      brightness == Brightness.dark ? _darkAccents ?? accents : accents;
+  List<Color> accentsFor(Brightness brightness) => accents;
 }

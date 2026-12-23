@@ -43,7 +43,7 @@ class DataDisplayPage extends HookWidget {
             lead: true,
             aside: Padding(
               // Level with the calendar's own card.
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 48, 15, 10),
+              padding: const EdgeInsetsDirectional.fromSTEB(0, 48, 15, 10),
               child: _DayAhead(day: calendarSelected.value),
             ),
             children: [

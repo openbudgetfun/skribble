@@ -978,6 +978,10 @@ class WiredMeadowFriend extends StatelessWidget {
 
   static EmojiPalette _palette(WiredThemeData theme, int? coat) {
     final night = theme.fillColor.computeLuminance() < .2;
+    // Nature's own colours, as near as the theme has them: a chick is yellow
+    // in every colourway that has a yellow.
+    final sunny = WiredColorway.sunny.accents;
+    Color wash(int index) => theme.accentLike(sunny[index % sunny.length]);
     return EmojiPalette.skribble.copyWith(
       colors: {
         EmojiToken.ink: night
@@ -986,36 +990,36 @@ class WiredMeadowFriend extends StatelessWidget {
         // Lines against the sky, which is dark at night.
         EmojiToken.black: theme.borderColor,
         EmojiToken.white: night
-            ? WiredPalette.mix(theme.textColor, theme.accentAt(4), .86)
+            ? WiredPalette.mix(theme.textColor, wash(4), .86)
             : theme.fillColor,
-        EmojiToken.pink: theme.accentAt(0),
-        EmojiToken.sky: theme.accentAt(1),
-        EmojiToken.yellow: theme.accentAt(2),
-        EmojiToken.green: theme.accentAt(3),
-        EmojiToken.purple: theme.accentAt(4),
-        EmojiToken.orange: theme.accentAt(5),
+        EmojiToken.pink: wash(0),
+        EmojiToken.sky: wash(1),
+        EmojiToken.yellow: wash(2),
+        EmojiToken.green: wash(3),
+        EmojiToken.purple: wash(4),
+        EmojiToken.orange: wash(5),
         EmojiToken.coral: theme.accentColor,
         EmojiToken.cream: WiredPalette.mix(
-          theme.accentAt(5),
+          wash(5),
           WiredPalette.paper,
           .34,
         ),
         if (coat != null) ...{
           // Flat, with no shaded side.
-          EmojiToken.pinkShade: theme.accentAt(0),
-          EmojiToken.blue: theme.accentAt(1),
-          EmojiToken.blueShade: theme.accentAt(1),
-          EmojiToken.yellowShade: theme.accentAt(2),
-          EmojiToken.greenShade: theme.accentAt(3),
-          EmojiToken.leaf: theme.accentAt(3),
-          EmojiToken.teal: theme.accentAt(3),
-          EmojiToken.lime: theme.accentAt(2),
-          EmojiToken.orangeShade: theme.accentAt(5),
-          EmojiToken.brown: theme.accentAt(coat),
-          EmojiToken.brownShade: theme.accentAt(coat),
+          EmojiToken.pinkShade: wash(0),
+          EmojiToken.blue: wash(1),
+          EmojiToken.blueShade: wash(1),
+          EmojiToken.yellowShade: wash(2),
+          EmojiToken.greenShade: wash(3),
+          EmojiToken.leaf: wash(3),
+          EmojiToken.teal: wash(3),
+          EmojiToken.lime: wash(2),
+          EmojiToken.orangeShade: wash(5),
+          EmojiToken.brown: wash(coat),
+          EmojiToken.brownShade: wash(coat),
           EmojiToken.red: theme.accentColor,
           EmojiToken.redShade: theme.accentColor,
-          EmojiToken.cheek: theme.accentAt(0),
+          EmojiToken.cheek: wash(0),
         },
       },
     );

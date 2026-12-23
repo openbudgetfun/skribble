@@ -43,7 +43,7 @@ void main() {
       face: NotebookColors.hex(NotebookColors.nightFace),
       paper: night,
     ),
-    (name: 'lilac', ink: ink, face: paper, paper: '#E5DDF4'),
+    (name: 'lilac', ink: ink, face: paper, paper: '#D6C8F8'),
   ]) {
     File('assets/brand/skribble-${variant.name}.svg').writeAsStringSync(
       _logoSvg(ink: variant.ink, face: variant.face, background: variant.paper),

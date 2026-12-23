@@ -121,9 +121,46 @@ void main() {
         ),
       ),
     );
-    expect(await _pixel(tester, const Offset(50, 40)), WiredPalette.dusk);
+    expect(await _pixel(tester, const Offset(50, 40)), WiredPalette.lilac);
     // The left bracket is inked in the night text colour.
     expect(await _pixel(tester, const Offset(9.5, 50)), WiredPalette.paper);
+  });
+
+  testWidgets('smiles in dark ink on a bright face at night', (tester) async {
+    Future<Set<Color>> smile(WiredLogo logo, WiredThemeData theme) async {
+      await tester.pumpWidget(_app(WiredTheme(data: theme, child: logo)));
+      // Straight down from between the eyes to the chin.
+      return {
+        for (var y = 50.0; y < 70; y++) await _pixel(tester, Offset(50, y)),
+      };
+    }
+
+    for (final way in WiredColorway.values) {
+      final night = WiredThemeData.colorway(way, brightness: Brightness.dark);
+      final ink = await smile(const WiredLogo(size: 100), night);
+      final sunny = way == WiredColorway.sunny;
+      expect(
+        ink,
+        contains(sunny ? WiredPalette.paper : WiredPalette.night),
+        reason: way.name,
+      );
+      expect(
+        ink,
+        isNot(contains(sunny ? WiredPalette.night : WiredPalette.paper)),
+        reason: way.name,
+      );
+    }
+    // A colour of its own inks the whole mark.
+    expect(
+      await smile(
+        const WiredLogo(size: 100, color: WiredPalette.cherry),
+        WiredThemeData.colorway(
+          WiredColorway.ocean,
+          brightness: Brightness.dark,
+        ),
+      ),
+      contains(WiredPalette.cherry),
+    );
   });
 
   testWidgets('transparent face and cheeks leave a single-colour mark', (

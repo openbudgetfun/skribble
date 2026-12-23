@@ -637,6 +637,27 @@ void main() {
       }
     });
 
+    testWidgets('keeps a yellow sun and moon in every colourway', (
+      tester,
+    ) async {
+      for (final way in WiredColorway.values) {
+        if (way == WiredColorway.quiet) continue;
+        for (final hour in [9, 21]) {
+          await tester.pumpWidget(const SizedBox());
+          await pumpWired(
+            tester,
+            WiredTimePicker(initialTime: TimeOfDay(hour: hour, minute: 0)),
+            theme: WiredThemeData.colorway(way),
+            surfaceSize: const Size(320, 420),
+          );
+          final light = tester.widget<WiredDoodle>(
+            sky(hour == 9 ? WiredDoodleKind.sun : WiredDoodleKind.moon),
+          );
+          expect(light.fillColor, WiredPalette.sunshine, reason: way.name);
+        }
+      }
+    });
+
     testWidgets('hangs beside the time, which stands over the clock', (
       tester,
     ) async {

@@ -7,6 +7,7 @@ import 'package:skribble_storybook/app.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/pages/home_page.dart';
+import 'package:skribble_storybook/widgets/colorway_picker.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 void main() {
@@ -233,7 +234,19 @@ void main() {
         await tester.pumpWidget(const SkribbleStorybookApp());
         await tester.pumpAndSettle();
         // Where there is no room for one, a card has its emoji and its name.
-        expect(find.byType(ScenePostcard), findsNWidgets(postcards));
+        // The colours are picked from pictures too.
+        final pictures = find.byType(ScenePostcard);
+        expect(
+          pictures.evaluate().length -
+              find
+                  .descendant(
+                    of: find.byType(ColorwayPicker),
+                    matching: pictures,
+                  )
+                  .evaluate()
+                  .length,
+          postcards,
+        );
         expect(find.byType(WiredAnimatedEmoji), findsNWidgets(20));
         expect(tester.takeException(), isNull);
       });
