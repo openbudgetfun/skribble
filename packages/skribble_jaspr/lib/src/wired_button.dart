@@ -1,7 +1,6 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/src/design_tokens.g.dart';
 import 'package:skribble_jaspr/src/ink.dart';
-import 'package:skribble_rough/skribble_rough.dart';
 
 /// The visual weight of a [WiredButton].
 enum WiredButtonVariant {
@@ -82,17 +81,9 @@ class WiredButton extends StatelessComponent {
     final href = this.href;
     final frames = [
       for (final frameSeed in [seed, seed + 1])
-        inkSvg(
-          drawInkShape(
-            InkShape.roundedRectangle,
-            buttonCanvas,
-            seed: frameSeed,
-            // Accent under a primary action, bare paper under a secondary
-            // one, so both stand off a tinted page.
-            fillStyle: RoughFillStyle.solid,
-          ),
-          buttonCanvas,
-        ),
+        // Accent under a primary action, bare paper under a secondary one, so
+        // both stand off a tinted page.
+        inkFrame(buttonCanvas, seed: frameSeed, solid: true),
     ];
     final label = Component.element(
       tag: 'span',

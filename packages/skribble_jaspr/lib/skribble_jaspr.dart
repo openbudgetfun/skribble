@@ -12,6 +12,7 @@
 /// - `WiredButton` renders a rough `<button>` or link.
 /// - `WiredHighlight` underlines, circles, boxes, strikes, or marks text.
 /// - `WiredDivider` separates sections with a rough rule.
+/// - `WiredMeadow` puts a page's header or foot in a spring meadow.
 /// - `WiredGuide` points to a task or connects two steps.
 /// - `WiredSketch` draws standalone doodles such as arrows.
 ///
@@ -28,4 +29,5 @@ export 'src/wired_button.dart';
 export 'src/wired_divider.dart';
 export 'src/wired_guide.dart';
 export 'src/wired_highlight.dart';
+export 'src/wired_meadow.dart';
 export 'src/wired_sketch.dart';

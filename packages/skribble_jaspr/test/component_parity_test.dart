@@ -938,18 +938,18 @@ String _tintDeclaration(int index) {
   final rules = cssRules(skribbleCss).where(
     (rule) =>
         rule.selector == '.skribble-tint-$index' &&
-        rule.declarations.containsKey('background-color'),
+        rule.declarations.containsKey('--skribble-tint'),
   );
   final pinned = rules.where((rule) {
-    final value = _squash(rule.declarations['background-color'] ?? '');
+    final value = _squash(rule.declarations['--skribble-tint'] ?? '');
     return rule.atRules.contains('@supports (color: light-dark(#000, #fff))') &&
         value.startsWith('light-dark(') &&
         !value.contains('oklch(from');
   });
-  if (pinned.isNotEmpty) return pinned.first.declarations['background-color']!;
+  if (pinned.isNotEmpty) return pinned.first.declarations['--skribble-tint']!;
   return rules
       .singleWhere((rule) => rule.atRules.isEmpty)
-      .declarations['background-color']!;
+      .declarations['--skribble-tint']!;
 }
 
 String _declaration(

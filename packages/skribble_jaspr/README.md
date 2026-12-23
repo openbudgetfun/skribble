@@ -78,9 +78,24 @@ WiredCard(
 | `WiredCircle`    | A rough ellipse around content, for badges and step numbers                                                                                                       |
 | `WiredButton`    | `<a>` with `href`, otherwise `<button type="button">`; `primary` (accent fill) or `secondary` (outline)                                                           |
 | `WiredHighlight` | An inline `underline` (accent ink by default), `circle`, `marker`, `strikethrough`, or `box` around text                                                          |
+| `WiredMeadow`    | Rolling hills with flowers behind a page's header, or `.hills` for its foot; a moon and fireflies by night                                                        |
 | `WiredDivider`   | A rough horizontal rule (`role="separator"`)                                                                                                                      |
 | `WiredGuide`     | A butterfly beside the current task or a downward trail between related steps                                                                                     |
 | `WiredSketch`    | A standalone doodle: `.rectangle`, `.ellipse`, `.line`, `.polygon`, or `.curve`, with optional arrowheads; `.layers` with `SketchLayer`s for a multi-colour scene |
+
+A `WiredMeadow` gives a page its one focal place. Its child stands in the sky, clear of the hills, and `rabbit`, `rainbow`, and `trees` add more to find:
+
+```dart
+WiredMeadow(
+  seed: 6,
+  rabbit: true,
+  trees: 2,
+  child: Component.element(
+    tag: 'h1',
+    children: [Component.text('Good morning')],
+  ),
+)
+```
 
 Give neighbouring components different seeds so their wobbles differ. Shapes default to Flutter's playful roughness (1.1), and a `WiredCard` has the Flutter card radius of 16. Button labels are 16px, weighted 600 on primary actions and 500 on secondary ones, over a 44px minimum tap target.
 
@@ -103,6 +118,7 @@ Place `const WiredGuide.butterfly()` beside the visible next task and `const Wir
 | `--skribble-active`            | `#60ccfc`                                        | Switched-on and filled controls              |
 | `--skribble-wash-1` … `6`      | bubblegum, sky, sunshine, mint, grape, tangerine | Colour-coding, with `skribble-wash-N`        |
 | `--skribble-on-wash`           | `#2a1a40` / `#181232`                            | Text on a solid wash                         |
+| `--skribble-wash-paper`        | `#ffffff`                                        | Paper under a button on a solid wash         |
 | `--skribble-tint-amount`       | `38%`                                            | How much wash `skribble-tint-N` mixes by day |
 | `--skribble-night-tint-amount` | `24%`                                            | How much wash it mixes into night paper      |
 | `--skribble-night-tint-lift`   | `1.8`                                            | How much a night tint lifts its chroma       |
@@ -111,13 +127,19 @@ Place `const WiredGuide.butterfly()` beside the visible next task and `const Wir
 
 The vivid colours are sRGB hex values that upgrade to wider-gamut `oklch()` on Display P3 screens. Light and dark pairs use `light-dark()`, so `color-scheme: dark` on any element pins its subtree to night paper. The `skribble-tint-1` to `skribble-tint-6` classes mix 38% of a wash into the paper by day with `color-mix(in oklab, …)`. On night paper they match Flutter's `WiredPalette.nightTint`: 24% of the wash into night paper, chroma lifted 1.8 times, and warm washes turned to the evening sky: a deep indigo for sunshine and a berry red for tangerine. Browsers without `light-dark()` follow `prefers-color-scheme`, and browsers without relative colour syntax use the precomputed `--skribble-night-tint-1` to `--skribble-night-tint-6` values.
 
+What stands on a solid wash swaps ink and paper by night, like Flutter's `inkOn`: a sketch, a button, or a divider inside a washed card keeps dark lines and white paper. A tinted `WiredCard` or `WiredBox` is coloured up to its drawn line, round corners and all. A meadow mixes its scene from the washes; set `--skribble-meadow-height` for taller hills, or `--skribble-meadow-grass`, `-blue`, `-violet`, and `-sun` when those colours stand elsewhere in your list of washes.
+
 Defaults use `:where(:root)`, so any rule of yours wins. The `fill` and `color` arguments set `--skribble-fill` and `--skribble-highlight` on the element.
 
 ## How it works
 
-The server cannot know an element's size, so each component draws into a nominal `viewBox` and an absolutely positioned `<svg>` stretches to fit with `preserveAspectRatio="none"`. `vector-effect="non-scaling-stroke"` keeps strokes at their CSS width at any size. Very wide or very tall elements stretch the wobble with them.
+The server cannot know an element's size. The frame of a `WiredBox`, `WiredCard`, `WiredButton`, or `WiredMeadow` measures its corners in pixels and only its edges in percentages, so its corners stay round and its line stays 3px inside the element at any size. Every other shape, and a frame's hatching, draws into a nominal `viewBox` and stretches to fit with `preserveAspectRatio="none"`, while `vector-effect="non-scaling-stroke"` keeps strokes at their CSS width.
 
 The ink is decorative (`aria-hidden="true"`): accessible names come from the content. Buttons and links keep native semantics, and a focused button wears a ring of ink round a band of colour. Hover tilts the ink, and buttons flip between two drawings (the "line boil" of hand-drawn animation); both stop under `prefers-reduced-motion`. Outline draw-on runs in 650ms and highlights swipe in 560ms, matching Flutter. Disabled buttons keep their shape and switch to Flutter's disabled colours instead of reducing opacity.
+
+## Example
+
+[`example/main.dart`](example/main.dart) is a garden journal that uses every component. `dart run example/main.dart journal.html` writes it to a file to open in a browser.
 
 ## Documentation
 

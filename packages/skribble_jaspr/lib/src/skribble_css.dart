@@ -1,4 +1,5 @@
 import 'package:skribble_jaspr/src/design_tokens.g.dart';
+import 'package:skribble_jaspr/src/meadow_css.dart';
 import 'package:skribble_jaspr/src/skribble_head.dart'
     show SkribbleFonts, SkribbleHead;
 import 'package:skribble_jaspr/src/web_font.g.dart';
@@ -50,7 +51,7 @@ const double _kRepeat = 0.5;
 /// wash turns to `--skribble-on-wash`. The classes `skribble-tint-1` to
 /// `skribble-tint-6` give any element a soft tint of a wash as its
 /// background, for sections and panels that carry colour without shouting.
-/// By day they mix 30% of the wash into the paper; on night paper they mix
+/// By day they mix 38% of the wash into the paper; on night paper they mix
 /// 24%, lift the chroma 1.8 times, and turn warm washes to the evening sky
 /// (a deep indigo for sunshine, a berry red for tangerine),
 /// matching Flutter's `WiredPalette.nightTint`.
@@ -114,6 +115,7 @@ $kSkribbleFontFallbackCss
   --skribble-wash-5: $kSkribbleWash5;
   --skribble-wash-6: $kSkribbleWash6;
   --skribble-on-wash: $kSkribbleInk;
+  --skribble-wash-paper: var(--skribble-paper);
   --skribble-tint-amount: $kSkribbleTintAmount;
   --skribble-night-tint-amount: $kSkribbleNightTintAmount;
   --skribble-night-tint-lift: $kSkribbleNightTintLift;
@@ -136,6 +138,7 @@ $kSkribbleFontFallbackCss
     --skribble-on-accent: $kSkribbleNight;
     --skribble-on-marker: $kSkribbleNight;
     --skribble-on-wash: $kSkribbleNight;
+    --skribble-wash-paper: var(--skribble-ink);
   }
 }
 
@@ -149,6 +152,7 @@ $kSkribbleFontFallbackCss
     --skribble-on-accent: light-dark($kSkribbleInk, $kSkribbleNight);
     --skribble-on-marker: light-dark($kSkribbleInk, $kSkribbleNight);
     --skribble-on-wash: light-dark($kSkribbleInk, $kSkribbleNight);
+    --skribble-wash-paper: light-dark(var(--skribble-paper), var(--skribble-ink));
   }
 }
 
@@ -232,11 +236,16 @@ $kSkribbleFontFallbackCss
 }
 
 .skribble-circle {
+  box-sizing: border-box;
+  /* As wide as one line of it is tall, so a lone digit sits in a circle. */
+  min-width: calc(1lh + 2em);
   padding: 1em 1.25em;
   text-align: center;
 }
 
 .skribble-button {
+  /* A link and a <button> measure the same. */
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -459,6 +468,9 @@ $kSkribbleFontFallbackCss
 
 .skribble-highlight {
   display: inline-block;
+  /* In loosely set text the ink keeps to the words, not to the line: the
+     lettering is about this tall in Flutter. */
+  line-height: min(1lh, 1.35em);
 }
 
 .skribble-highlight .skribble-ink-outline {
@@ -496,7 +508,7 @@ $kSkribbleFontFallbackCss
 
 .skribble-highlight--underline > .skribble-ink {
   top: auto;
-  bottom: calc(-0.3em - var(--skribble-stroke-width));
+  bottom: calc(-0.1em - var(--skribble-stroke-width));
   height: 0.5em;
 }
 
@@ -520,14 +532,14 @@ $kSkribbleFontFallbackCss
 }
 
 .skribble-highlight--box {
-  margin-inline: 0.3em;
+  margin-inline: 0.55em;
 }
 
 .skribble-highlight--box > .skribble-ink {
-  top: -0.18em;
-  left: -0.3em;
-  width: calc(100% + 0.6em);
-  height: calc(100% + 0.36em);
+  top: -0.14em;
+  left: -0.5em;
+  width: calc(100% + 1em);
+  height: calc(100% + 0.28em);
 }
 
 .skribble-highlight--marker {
@@ -546,59 +558,89 @@ $kSkribbleFontFallbackCss
   color: var(--skribble-on-wash);
 }
 
-.skribble-tint-1 { background-color: color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)); }
-.skribble-tint-2 { background-color: color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)); }
-.skribble-tint-3 { background-color: color-mix(in oklab, var(--skribble-wash-3) var(--skribble-tint-amount), var(--skribble-paper)); }
-.skribble-tint-4 { background-color: color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)); }
-.skribble-tint-5 { background-color: color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)); }
-.skribble-tint-6 { background-color: color-mix(in oklab, var(--skribble-wash-6) var(--skribble-tint-amount), var(--skribble-paper)); }
+/* What is drawn on a wash swaps ink and paper by night, like Flutter's
+   `inkOn`: dark lines, and white paper under a button. */
+.skribble-box:has(> .skribble-ink > .skribble-ink-solid)[class*="skribble-wash-"] > :not(.skribble-ink) {
+  --skribble-ink: var(--skribble-on-wash);
+  --skribble-muted-ink: color-mix(in oklab, var(--skribble-on-wash) 72%, var(--skribble-fill));
+  --skribble-paper: var(--skribble-wash-paper);
+}
+
+[class*="skribble-tint-"] {
+  background-color: var(--skribble-tint);
+}
+
+/* A tint fills a box up to its drawn line, round corners and all. */
+.skribble-box[class*="skribble-tint-"] {
+  background-color: transparent;
+}
+
+.skribble-box[class*="skribble-tint-"]::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -2;
+  border-radius: ${kSkribbleRadiusBox}px;
+  background: var(--skribble-tint);
+}
+
+.skribble-card[class*="skribble-tint-"]::before {
+  border-radius: ${kSkribbleRadiusCard}px;
+}
+
+.skribble-tint-1 { --skribble-tint: color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-2 { --skribble-tint: color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-3 { --skribble-tint: color-mix(in oklab, var(--skribble-wash-3) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-4 { --skribble-tint: color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-5 { --skribble-tint: color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)); }
+.skribble-tint-6 { --skribble-tint: color-mix(in oklab, var(--skribble-wash-6) var(--skribble-tint-amount), var(--skribble-paper)); }
 
 /* Browsers without light-dark() switch night tints on the system
    appearance. The static values are Flutter's sunny nightTint results. */
 @media (prefers-color-scheme: dark) {
-  .skribble-tint-1 { background-color: var(--skribble-night-tint-1); }
-  .skribble-tint-2 { background-color: var(--skribble-night-tint-2); }
-  .skribble-tint-3 { background-color: var(--skribble-night-tint-3); }
-  .skribble-tint-4 { background-color: var(--skribble-night-tint-4); }
-  .skribble-tint-5 { background-color: var(--skribble-night-tint-5); }
-  .skribble-tint-6 { background-color: var(--skribble-night-tint-6); }
+  .skribble-tint-1 { --skribble-tint: var(--skribble-night-tint-1); }
+  .skribble-tint-2 { --skribble-tint: var(--skribble-night-tint-2); }
+  .skribble-tint-3 { --skribble-tint: var(--skribble-night-tint-3); }
+  .skribble-tint-4 { --skribble-tint: var(--skribble-night-tint-4); }
+  .skribble-tint-5 { --skribble-tint: var(--skribble-night-tint-5); }
+  .skribble-tint-6 { --skribble-tint: var(--skribble-night-tint-6); }
 }
 
 /* With light-dark(), night tints follow color-scheme on any subtree, like
    the theme custom properties. */
 @supports (color: light-dark(#000, #fff)) {
   .skribble-tint-1 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)),
       var(--skribble-night-tint-1)
     );
   }
   .skribble-tint-2 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)),
       var(--skribble-night-tint-2)
     );
   }
   .skribble-tint-3 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-3) var(--skribble-tint-amount), var(--skribble-paper)),
       var(--skribble-night-tint-3)
     );
   }
   .skribble-tint-4 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)),
       var(--skribble-night-tint-4)
     );
   }
   .skribble-tint-5 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)),
       var(--skribble-night-tint-5)
     );
   }
   .skribble-tint-6 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-6) var(--skribble-tint-amount), var(--skribble-paper)),
       var(--skribble-night-tint-6)
     );
@@ -611,25 +653,25 @@ $kSkribbleFontFallbackCss
    --skribble-night-tint-3 and --skribble-night-tint-6. */
 @supports (color: light-dark(#000, #fff)) and (color: oklch(from red l c h)) {
   .skribble-tint-1 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-1) var(--skribble-tint-amount), var(--skribble-paper)),
       oklch(from color-mix(in oklab, var(--skribble-wash-1) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
     );
   }
   .skribble-tint-2 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-2) var(--skribble-tint-amount), var(--skribble-paper)),
       oklch(from color-mix(in oklab, var(--skribble-wash-2) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
     );
   }
   .skribble-tint-4 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-4) var(--skribble-tint-amount), var(--skribble-paper)),
       oklch(from color-mix(in oklab, var(--skribble-wash-4) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
     );
   }
   .skribble-tint-5 {
-    background-color: light-dark(
+    --skribble-tint: light-dark(
       color-mix(in oklab, var(--skribble-wash-5) var(--skribble-tint-amount), var(--skribble-paper)),
       oklch(from color-mix(in oklab, var(--skribble-wash-5) var(--skribble-night-tint-amount), var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
     );
@@ -637,10 +679,10 @@ $kSkribbleFontFallbackCss
 }
 
 .skribble-highlight--marker > .skribble-ink {
-  top: 0.08em;
-  left: -0.2em;
-  width: calc(100% + 0.4em);
-  height: calc(100% - 0.08em);
+  top: 0;
+  left: -0.25em;
+  width: calc(100% + 0.5em);
+  height: 100%;
 }
 
 .skribble-divider {
@@ -739,6 +781,7 @@ $kSkribbleFontFallbackCss
   stroke-width: calc(var(--skribble-stroke-width) * $_kRepeat);
 }
 
+$kSkribbleMeadowCss
 .skribble-guide {
   display: inline-block;
   vertical-align: middle;

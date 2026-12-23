@@ -1384,6 +1384,7 @@ The engine is split across two packages. Geometry, fillers, pens, ink sampling, 
 `packages/skribble_jaspr` holds `StatelessComponent`s that render on the server with zero client JavaScript. Follow its conventions:
 
 - Draw ink with the helpers in `lib/src/ink.dart`: a nominal `InkCanvas`, a seeded generator per shape and fill, and a decorative overlay (`aria-hidden="true"`, `preserveAspectRatio="none"`, `vector-effect="non-scaling-stroke"`).
+- Draw the line round a box of unknown size with `inkFrame`, which measures corners in pixels and edges in percentages. A stretched rounded rectangle squashes its corners.
 - Never use randomness outside the seed, so static builds stay byte-stable.
 - Every new class name needs rules in `skribbleCss`, including `prefers-reduced-motion` handling for any motion.
 - Test with `jaspr_test`'s `testServer`: structure, accessibility attributes, and identical markup for identical seeds. `test:all` runs these suites with `dart test`.
