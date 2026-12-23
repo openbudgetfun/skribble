@@ -30,7 +30,7 @@
 
 Rough borders, sketched fills, pen marks, doodles, charts, and maps for apps written once with leptoskit. `SkribblePage`, `WiredBox`, `WiredCard`, `WiredCircle`, `WiredBadge`, `WiredButton`, `WiredInput`, `WiredCheckbox`, `WiredRadio`, `WiredSwitch`, `WiredProgress`, `WiredHighlight`, `WiredDivider`, and `Sketch` cover a screen; `charts` adds candlestick, line, and bar charts with technical indicators; and `maps` adds a hand-drawn map with pressable pins and zoom controls.
 
-The ink is leptoskit `Vector` elements, which the web renderer shows as inline SVG and every native backend draws through its own path API, so every platform gets the same strokes. Ink paints with the element's text colour, and a `text-[…] dark:text-[…]` class picks it, so dark mode follows the host without redrawing.
+The ink is leptoskit `Vector` elements, which the web renderer shows as inline SVG and every native backend draws through its own path API, so every platform gets the same strokes. Ink paints with the element's text colour, and a `text-[…] dark:text-[…]` class picks it, so dark mode follows the host without redrawing. A native app takes at most 64 KiB of properties for one element, so a drawing with more ink than that, such as a chart with thirty hatched bars, is shared out over several elements stacked in order.
 
 The default `Theme` is skribble's sunny colourway. Colour-code cards with `theme.accent_at(i)`, keep `ButtonVariant::Primary` for the one loud action, and pick another colourway with `Theme::colorway(Colorway::Berry)`.
 
