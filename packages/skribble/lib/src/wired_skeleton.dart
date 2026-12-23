@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'motion/loading_cycle.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
 
 /// A faint placeholder with bowed pencil hatching and a slow ink pulse.
@@ -32,7 +33,10 @@ class WiredSkeleton extends HookWidget {
   /// Shape of the wash and clipped pencil hatching.
   final BorderRadius borderRadius;
 
-  /// Ink color, defaulting to the theme's text color at low opacity.
+  /// Ink colour, drawn at low opacity.
+  ///
+  /// Defaults to the theme's [WiredThemeData.activeColor] mixed into its paper,
+  /// so a page that is still arriving is already a colourful one.
   final Color? color;
 
   /// Whether to pulse. Reduced-motion and ticker policies take precedence.
@@ -51,7 +55,7 @@ class WiredSkeleton extends HookWidget {
             child: CustomPaint(
               painter: _SkeletonPainter(
                 phase: phase,
-                color: color ?? WiredTheme.of(context).textColor,
+                ink: _SkeletonInk.of(WiredTheme.of(context), color),
                 borderRadius: borderRadius,
               ),
             ),
@@ -60,6 +64,53 @@ class WiredSkeleton extends HookWidget {
       ),
     ),
   );
+}
+
+/// The colours a placeholder is drawn in.
+@immutable
+class _SkeletonInk {
+  const _SkeletonInk({
+    required this.wash,
+    required this.hatch,
+    required this.hatchPeak,
+  });
+
+  /// A [color] thinned over whatever is behind it, or the [theme]'s switched-on
+  /// colour mixed into its paper.
+  factory _SkeletonInk.of(WiredThemeData theme, Color? color) {
+    if (color != null) {
+      return _SkeletonInk(
+        wash: color.withValues(alpha: color.a * .055),
+        hatch: color.withValues(alpha: color.a * .09),
+        hatchPeak: color.withValues(alpha: color.a * .16),
+      );
+    }
+    Color mix(double amount) =>
+        WiredPalette.mix(theme.activeColor, theme.fillColor, amount);
+    return _SkeletonInk(
+      wash: mix(.28),
+      hatch: mix(.56),
+      hatchPeak: mix(.8),
+    );
+  }
+
+  final Color wash;
+
+  /// The pencil hatching at rest.
+  final Color hatch;
+
+  /// The pencil hatching at the top of its pulse.
+  final Color hatchPeak;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _SkeletonInk &&
+      other.wash == wash &&
+      other.hatch == hatch &&
+      other.hatchPeak == hatchPeak;
+
+  @override
+  int get hashCode => Object.hash(wash, hatch, hatchPeak);
 }
 
 /// Replaces a component visually while retaining its layout and mounted state.
@@ -124,20 +175,19 @@ class WiredSkeletonOverlay extends HookWidget {
 class _SkeletonPainter extends CustomPainter {
   _SkeletonPainter({
     required this.phase,
-    required this.color,
+    required this.ink,
     required this.borderRadius,
   }) : super(repaint: phase);
 
   final Animation<double> phase;
-  final Color color;
+  final _SkeletonInk ink;
   final BorderRadius borderRadius;
   Size? _cachedSize;
   Path _hatching = Path();
 
   // Skeletons pulse continuously, so both paints are built once and mutated
   // in place per frame instead of allocating fresh Paints on every tick.
-  late final Paint wash = Paint()
-    ..color = color.withValues(alpha: color.a * .055);
+  late final Paint wash = Paint()..color = ink.wash;
   late final Paint hatch = Paint()
     ..strokeWidth = 1.2
     ..style = PaintingStyle.stroke
@@ -171,7 +221,7 @@ class _SkeletonPainter extends CustomPainter {
 
     canvas.drawPath(
       _hatching,
-      hatch..color = color.withValues(alpha: color.a * (.09 + .07 * pulse)),
+      hatch..color = Color.lerp(ink.hatch, ink.hatchPeak, pulse)!,
     );
     canvas.restore();
   }
@@ -179,6 +229,6 @@ class _SkeletonPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SkeletonPainter oldDelegate) =>
       phase != oldDelegate.phase ||
-      color != oldDelegate.color ||
+      ink != oldDelegate.ink ||
       borderRadius != oldDelegate.borderRadius;
 }

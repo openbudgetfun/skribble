@@ -231,8 +231,10 @@ class _DemoCard extends StatelessWidget {
               ),
             const SizedBox(height: 14),
             const Text('Focus', style: TextStyle(fontSize: 18)),
-            WiredSlider(value: .68, onChanged: (_) => true),
-            const SizedBox(height: 6),
+            SizedBox(
+              height: 28,
+              child: WiredSlider(value: .68, onChanged: (_) => true),
+            ),
             Row(
               children: [
                 const WiredEmojiText(

@@ -34,7 +34,7 @@ WiredDoodle(
 )
 ```
 
-Available kinds are `butterfly`, `heart`, `smile`, `flower`, `sparkle`, `scribble`, `leaf`, `cloud`, `sun`, `moon`, `rainbow`, `comet`, `balloon`, `mushroom`, `cupcake`, `bird`, `sprout`, `wave`, and `confetti`. `fillColor` adds a solid wash only inside closed contours. The pen defaults to two logical pixels at the requested size. A smaller parent scales the whole drawing down without stretching it.
+Available kinds are `butterfly`, `heart`, `smile`, `flower`, `sparkle`, `scribble`, `leaf`, `cloud`, `sun`, `moon`, `rainbow`, `comet`, `balloon`, `mushroom`, `cupcake`, `bird`, `sprout`, `wave`, and `confetti`. `fillColor` adds a solid wash inside closed contours. A drawing made only of open lines (`rainbow`, `comet`, `wave`, `confetti`, and `scribble`) has nothing to colour in, so there it is a swipe of marker under the lines. The pen defaults to two logical pixels at the requested size. A smaller parent scales the whole drawing down without stretching it.
 
 The surrounding `WiredThemeData.roughnessLevel` controls the amount of curve variation. Gentle, playful, and expressive remain smooth; these drawings vary long curves instead of introducing short, jagged segments. Scribbles use the seed to choose a different angle and two to four loops, so they are useful as a small background accent without looking stamped out.
 
@@ -187,7 +187,7 @@ WiredBoil(
 
 ## Mark the words that matter
 
-`WiredHighlight` swipes the theme's marker behind a word or phrase, or underlines it in the accent with `style: WiredHighlightStyle.underline`, and draws itself on when it appears. See [Ink motion](/core/motion#highlights) and [Vivid and alive](/guides/vivid-design).
+`WiredHighlight` swipes the theme's marker behind a word or phrase, or underlines it in the accent with `style: WiredHighlightStyle.underline`, and draws itself on when it appears. The marker's round ends reach a few pixels past the widget's box, so in the middle of a sentence wrap it in a `Padding` of about 5 pixels at the sides. See [Ink motion](/core/motion#highlights) and [Vivid and alive](/guides/vivid-design).
 
 ## The logo: inked brackets
 

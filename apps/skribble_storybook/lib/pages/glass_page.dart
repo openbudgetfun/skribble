@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
-import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -54,9 +54,7 @@ class GlassPage extends HookWidget {
               children: [
                 const ShowcaseMeadow(
                   tagline: 'Glass for the brightest days.',
-                  seed: 11,
-                  guest: MeadowFriend.frog,
-                  landmark: WiredMeadowLandmark.pond,
+                  scene: PageScene.glass,
                 ),
                 SizedBox(height: wide ? 24 : 20),
                 _GlassPanel(

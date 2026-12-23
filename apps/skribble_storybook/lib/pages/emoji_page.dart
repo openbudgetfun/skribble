@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
+import 'package:skribble_storybook/components/showcase_gallery.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// The emoji each group tab shows.
@@ -49,111 +52,113 @@ class EmojiPage extends HookWidget {
       ];
     }, [group.value, query.value, tone.value]);
 
-    final textTheme = Theme.of(context).textTheme;
-
+    final searching = query.value.trim().isNotEmpty;
+    final hands = EmojiPalette.skribble.copyWith(
+      colors: {EmojiToken.ink: theme.borderColor},
+    );
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const PageTitle('Emoji'),
       ),
-      // One scroll view, so the header scrolls away with the grid and the
-      // page still fits a phone at large text sizes.
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            sliver: SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      body: ShowcaseGallery(
+        scene: PageScene.emoji,
+        tagline: 'Emoji, drawn by hand',
+        caption:
+            '${_thousands(SkribbleEmoji.all.length)} emoji, each with its own '
+            'face.',
+        index: 4,
+        controls: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 14,
+          children: [
+            WiredInput(
+              hintText: 'Search emoji by name…',
+              semanticLabel: 'Search hand-drawn emoji',
+              onChanged: (value) => query.value = value,
+            ),
+            GalleryControl(
+              label: 'Skin tone',
+              scrolls: true,
+              children: [
+                for (final value in EmojiSkinTone.values)
+                  WiredChoiceChip(
+                    selected: tone.value == value,
+                    onSelected: (_) => tone.value = value,
+                    semanticLabel: '${value.label} skin tone',
+                    label: WiredEmoji(
+                      SkribbleEmoji.withTone(
+                        SkribbleEmoji.lookup('👋')!,
+                        value,
+                      )!.emoji,
+                      // Six hands side by side on a phone, the darkest too.
+                      size: MediaQuery.sizeOf(context).width < 640 ? 18 : 22,
+                      // The darkest hands show on night paper too, and the
+                      // picked one is on its marker.
+                      palette: tone.value == value
+                          ? EmojiPalette.skribble
+                          : hands,
+                    ),
+                  ),
+              ],
+            ),
+            if (!searching)
+              GalleryControl(
+                label: 'Group',
+                scrolls: true,
                 children: [
-                  Text('Hand-drawn emoji', style: textTheme.titleLarge),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${_thousands(SkribbleEmoji.all.length)} emoji, every one '
-                    'drawn for skribble and inked live with the theme pen.',
-                    style: textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 12),
-                  WiredInput(
-                    hintText: 'Search emoji by name…',
-                    semanticLabel: 'Search hand-drawn emoji',
-                    hintStyle: TextStyle(color: theme.disabledTextColor),
-                    onChanged: (value) => query.value = value,
-                  ),
-                  const SizedBox(height: 12),
-                  _ToneRow(
-                    tone: tone.value,
-                    onChanged: (value) => tone.value = value,
-                  ),
+                  for (final MapEntry(key: value, value: icon)
+                      in _groupIcons.entries)
+                    WiredChoiceChip(
+                      selected: group.value == value,
+                      onSelected: (_) => group.value = value,
+                      semanticLabel: value.label,
+                      label: WiredEmoji(
+                        icon,
+                        size: 22,
+                        semanticLabel: value.label,
+                      ),
+                    ),
                 ],
               ),
-            ),
-          ),
-          if (query.value.trim().isEmpty) ...[
-            SliverToBoxAdapter(
-              // Sized by its chips, which grow with the text.
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Row(
-                  children: [
-                    for (final MapEntry(key: value, value: icon)
-                        in _groupIcons.entries)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 3,
-                          vertical: 4,
-                        ),
-                        child: WiredChoiceChip(
-                          selected: group.value == value,
-                          onSelected: (_) => group.value = value,
-                          semanticLabel: value.label,
-                          label: WiredEmoji(icon, semanticLabel: value.label),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              sliver: SliverToBoxAdapter(
-                child: Text(group.value.label, style: textTheme.titleMedium),
-              ),
-            ),
           ],
-          if (entries.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: Text(
-                  'No emoji match "${query.value.trim()}"',
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: theme.disabledTextColor,
-                  ),
+        ),
+        slivers: [
+          if (!searching)
+            SliverPadding(
+              // The swipe under the words starts before they do.
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+              sliver: SliverToBoxAdapter(
+                child: ShowcaseTitle(
+                  group.value.label,
+                  mark: theme.accentAt(group.value.index),
+                  seed: group.value.index + 1,
                 ),
               ),
+            ),
+          if (entries.isEmpty)
+            SliverToBoxAdapter(
+              child: GalleryEmpty('No emoji match "${query.value.trim()}"'),
             )
           else
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-              sliver: SliverGrid.builder(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 56,
-                ),
-                itemCount: entries.length,
-                itemBuilder: (context, index) {
-                  final entry = entries[index];
-                  return Tooltip(
-                    message: entry.name,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => _showPreview(context, entry),
-                      child: Center(child: WiredEmoji(entry.emoji, size: 36)),
-                    ),
-                  );
-                },
+            SliverGrid.builder(
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 64,
               ),
+              itemCount: entries.length,
+              itemBuilder: (context, index) {
+                final entry = entries[index];
+                return Tooltip(
+                  message: entry.name,
+                  child: GalleryTile(
+                    index: index,
+                    quiet: true,
+                    onTap: () => _showPreview(context, entry),
+                    child: WiredEmoji(entry.emoji, size: 42),
+                  ),
+                );
+              },
             ),
         ],
       ),
@@ -171,37 +176,6 @@ class EmojiPage extends HookWidget {
   }
 }
 
-/// A row of skin-tone swatches, each a waving hand in that tone.
-class _ToneRow extends StatelessWidget {
-  const _ToneRow({required this.tone, required this.onChanged});
-
-  final EmojiSkinTone tone;
-  final ValueChanged<EmojiSkinTone> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final hand = SkribbleEmoji.lookup('👋')!;
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text('Skin tone', style: Theme.of(context).textTheme.labelLarge),
-        for (final value in EmojiSkinTone.values)
-          WiredChoiceChip(
-            selected: tone == value,
-            onSelected: (_) => onChanged(value),
-            semanticLabel: '${value.label} skin tone',
-            label: WiredEmoji(
-              SkribbleEmoji.withTone(hand, value)!.emoji,
-              size: 22,
-            ),
-          ),
-      ],
-    );
-  }
-}
-
 /// The emoji animated, at three sizes, and at three pen weights, with its
 /// name and code.
 class _EmojiPreview extends StatelessWidget {
@@ -211,84 +185,39 @@ class _EmojiPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
-    final textTheme = Theme.of(context).textTheme;
     final codes = [
       for (final rune in entry.emoji.runes)
         'U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')}',
     ].join(' ');
-
-    Widget labelled(Widget child, String label) => Column(
-      mainAxisSize: MainAxisSize.min,
+    return GalleryPreview(
+      title: entry.name,
+      detail: '$codes · ${entry.group.label} › ${entry.subgroup}',
       children: [
-        child,
-        const SizedBox(height: 6),
-        Text(label, style: textTheme.bodySmall),
-      ],
-    );
-
-    return WiredDialog(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              entry.name,
-              style: textTheme.titleMedium?.copyWith(color: theme.textColor),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '$codes · ${entry.group.label} › ${entry.subgroup}',
-              style: textTheme.bodySmall?.copyWith(
-                color: theme.disabledTextColor,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            Center(
-              child: labelled(
-                WiredAnimatedEmoji(entry.emoji, size: 96),
-                'Animated',
-              ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final size in const [24.0, 48.0, 96.0])
-                  labelled(
-                    WiredEmoji(entry.emoji, size: size),
-                    '${size.round()} px',
-                  ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                for (final (weight, label) in const [
-                  (200.0, 'Light'),
-                  (400.0, 'Regular'),
-                  (700.0, 'Bold'),
-                ])
-                  labelled(
-                    WiredEmoji(entry.emoji, size: 56, weight: weight),
-                    label,
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            WiredButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Close'),
-            ),
+        PreviewRow(
+          index: 2,
+          drawings: [(WiredAnimatedEmoji(entry.emoji, size: 96), 'Animated')],
+        ),
+        const SizedBox(height: 12),
+        PreviewRow(
+          index: 1,
+          drawings: [
+            for (final size in const [24.0, 48.0, 96.0])
+              (WiredEmoji(entry.emoji, size: size), '${size.round()} px'),
           ],
         ),
-      ),
+        const SizedBox(height: 12),
+        PreviewRow(
+          index: 0,
+          drawings: [
+            for (final (weight, label) in const [
+              (200.0, 'Light'),
+              (400.0, 'Regular'),
+              (700.0, 'Bold'),
+            ])
+              (WiredEmoji(entry.emoji, size: 56, weight: weight), label),
+          ],
+        ),
+      ],
     );
   }
 }

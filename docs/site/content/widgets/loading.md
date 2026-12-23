@@ -72,7 +72,7 @@ Column(
 )
 ```
 
-Set `borderRadius` for rounded blocks or a circular avatar. `color` supplies ink at low opacity. Hatching stays stationary and slowly changes opacity. `animating: false` and the shared motion policies keep it still. A null width follows the parent; a null height fills a bounded parent's height. Give standalone placeholders explicit dimensions when the parent does not constrain them.
+Set `borderRadius` for rounded blocks or a circular avatar. Blocks are pencilled in the theme's `activeColor`, mixed into its paper, so a page that is still arriving is already a colourful one; pass `color` for an ink of your own, drawn at low opacity. Hatching stays stationary and slowly changes opacity. `animating: false` and the shared motion policies keep it still. A null width follows the parent; a null height fills a bounded parent's height. Give standalone placeholders explicit dimensions when the parent does not constrain them.
 
 ## Preserve a component's layout
 

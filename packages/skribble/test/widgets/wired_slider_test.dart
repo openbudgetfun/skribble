@@ -198,6 +198,58 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('is as tall as a finger needs in a column, thumb and all', (
+      tester,
+    ) async {
+      double? moved;
+      await pumpWired(
+        tester,
+        Column(
+          children: [
+            const Text('Amount'),
+            WiredSlider(
+              value: 0,
+              onChanged: (value) {
+                moved = value;
+                return true;
+              },
+            ),
+            const Text('Next'),
+          ],
+        ),
+      );
+      final box = tester.getRect(findWired<WiredSlider>());
+      expect(box.height, kWiredMinTapTarget);
+      // The words above and below keep clear of the 24 pixel thumb.
+      expect(
+        box.center.dy - tester.getRect(find.text('Amount')).bottom,
+        greaterThanOrEqualTo(12),
+      );
+      expect(
+        tester.getRect(find.text('Next')).top - box.center.dy,
+        greaterThanOrEqualTo(12),
+      );
+
+      // A finger off the line still moves it.
+      await tester.tapAt(box.center + const Offset(0, 18));
+      await tester.pump();
+      expect(moved, closeTo(.5, .05));
+    });
+
+    testWidgets('fits a shorter box in a dense layout', (tester) async {
+      await pumpWired(
+        tester,
+        Center(
+          child: SizedBox(
+            height: 24,
+            child: WiredSlider(value: 0.5, onChanged: (v) => true),
+          ),
+        ),
+      );
+      expect(tester.getSize(findWired<WiredSlider>()).height, 24);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('is unaffected by doubled text scale', (tester) async {
       await pumpWiredScaled(
         tester,

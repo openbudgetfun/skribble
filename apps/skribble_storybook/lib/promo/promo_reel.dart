@@ -285,9 +285,15 @@ class _Components extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 18),
-                      WiredSlider(value: slide, onChanged: (_) => true),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        height: 24,
+                        child: WiredSlider(
+                          value: slide,
+                          onChanged: (_) => true,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
                       WiredProgress(value: slide),
                       const SizedBox(height: 16),
                       Row(

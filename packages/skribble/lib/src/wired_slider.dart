@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_track_pen.dart';
 
@@ -10,6 +11,10 @@ import 'wired_track_pen.dart';
 ///
 /// Renders a sketchy track line with a hand-drawn circle thumb.
 /// Supports [divisions], [label], and custom [min]/[max] range.
+///
+/// It stands [kWiredMinTapTarget] tall, so a finger finds the thumb and a label
+/// above it stays clear of the ink. Give it a shorter `SizedBox` in a dense
+/// layout.
 ///
 /// The slider is wrapped in [Semantics] for accessibility, providing
 /// screen readers with the current value and range information.
@@ -182,32 +187,38 @@ class WiredSlider extends HookWidget {
                     ),
                   ),
                 ),
-                SliderTheme(
-                  data: SliderThemeData(
-                    trackShape: CustomTrackShape(),
-                    thumbShape: SliderComponentShape.noThumb,
-                    overlayShape: SliderComponentShape.noOverlay,
-                  ),
-                  child: Slider(
-                    value: currentSliderValue.value,
-                    min: min,
-                    max: max,
-                    activeColor: Colors.transparent,
-                    inactiveColor: Colors.transparent,
-                    divisions: divisions,
-                    label: label,
-                    onChanged: onChanged == null
-                        ? null
-                        : (value) {
-                            bool result = false;
-                            if (onChanged != null) {
-                              result = onChanged!(value);
-                            }
+                // Flutter's slider is only as tall as its track once it draws
+                // no thumb, so the whole thumb and the room for a finger round
+                // it are claimed here.
+                SizedBox(
+                  height: kWiredMinTapTarget,
+                  child: SliderTheme(
+                    data: SliderThemeData(
+                      trackShape: CustomTrackShape(),
+                      thumbShape: SliderComponentShape.noThumb,
+                      overlayShape: SliderComponentShape.noOverlay,
+                    ),
+                    child: Slider(
+                      value: currentSliderValue.value,
+                      min: min,
+                      max: max,
+                      activeColor: Colors.transparent,
+                      inactiveColor: Colors.transparent,
+                      divisions: divisions,
+                      label: label,
+                      onChanged: onChanged == null
+                          ? null
+                          : (value) {
+                              bool result = false;
+                              if (onChanged != null) {
+                                result = onChanged!(value);
+                              }
 
-                            if (result) {
-                              currentSliderValue.value = value;
-                            }
-                          },
+                              if (result) {
+                                currentSliderValue.value = value;
+                              }
+                            },
+                    ),
                   ),
                 ),
               ],

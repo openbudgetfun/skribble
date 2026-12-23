@@ -78,7 +78,7 @@ class LoadingPlayground extends HookWidget {
             return true;
           },
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 8),
         WiredMotion(
           enabled: moving.value,
           child: Column(

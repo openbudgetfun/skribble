@@ -44,7 +44,9 @@ class WiredDoodle extends WiredBaseWidget {
   /// Outline color, defaulting to the theme's text color.
   final Color? color;
 
-  /// Optional solid wash for closed contours; open strokes remain unfilled.
+  /// An optional colour for the drawing: a solid wash inside its closed shapes,
+  /// or, for a drawing made only of open lines, such as a rainbow or a wave, a
+  /// swipe of marker under them.
   final Color? fillColor;
 
   /// Pen width at the requested size. Scales down in smaller parent bounds.
@@ -155,19 +157,29 @@ class _DoodlePainter extends WiredPainterBase {
         OpSet(type: OpSetType.path, ops: strokeOps(stroke)),
     ];
 
+    // With nothing to colour in, the marker follows the lines instead.
+    final open = strokes.every((stroke) => !stroke.closed);
     return RoughDrawing(
       Drawable(
         options: drawConfig,
         sets: [
           if (fillColor != null)
             for (var i = 0; i < strokes.length; i++)
-              if (strokes[i].closed)
-                OpSet(type: OpSetType.fillPath, ops: outlines[i].ops),
+              if (open || strokes[i].closed)
+                OpSet(
+                  type: open ? OpSetType.fillSketch : OpSetType.fillPath,
+                  ops: outlines[i].ops,
+                ),
           ...outlines,
         ],
       ),
       WiredBase.pathPainter(pen, color: color),
-      Paint()..color = fillColor ?? const Color(0x00000000),
+      Paint()
+        ..color = fillColor ?? const Color(0x00000000)
+        ..style = open ? PaintingStyle.stroke : PaintingStyle.fill
+        ..strokeWidth = side * .09
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
     );
   }
 

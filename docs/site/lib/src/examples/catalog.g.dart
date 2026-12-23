@@ -720,8 +720,8 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'accessible-inputs': ExampleDefinition(
     builder: _accessibleInputs,
-    source: "HookBuilder(\n  builder: (context) {\n    final checked = useState(false);\n    return Column(\n      children: [\n        WiredCheckbox(\n          value: checked.value,\n          onChanged: (value) => checked.value = value ?? false,\n          semanticLabel: 'Accept terms and conditions',\n        ),\n        const SizedBox(height: 16),\n        WiredSlider(\n          value: settings.amount,\n          onChanged: (value) => true,\n          semanticLabel: 'Volume control',\n        ),\n      ],\n    );\n  },\n)",
-    edits: [ExampleEdit(370, 385, ExampleParameter.amount)],
+    source: "HookBuilder(\n  builder: (context) {\n    final checked = useState(false);\n    return Column(\n      children: [\n        WiredCheckbox(\n          value: checked.value,\n          onChanged: (value) => checked.value = value ?? false,\n          semanticLabel: 'Accept terms and conditions',\n        ),\n        WiredSlider(\n          value: settings.amount,\n          onChanged: (value) => true,\n          semanticLabel: 'Volume control',\n        ),\n      ],\n    );\n  },\n)",
+    edits: [ExampleEdit(334, 349, ExampleParameter.amount)],
   ),
   'expanding-decoration': ExampleDefinition(
     builder: _expandingDecoration,

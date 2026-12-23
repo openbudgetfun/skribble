@@ -230,7 +230,7 @@ class _LoaderPainter extends CustomPainter {
           canvas.scale(.26);
           canvas.drawPath(
             geometry.paths.single,
-            fill..color = color.withValues(alpha: color.a * (.45 + .55 * hop)),
+            fill..color = color.withValues(alpha: color.a * (.62 + .38 * hop)),
           );
           canvas.restore();
         }
@@ -257,7 +257,7 @@ class _LoaderPainter extends CustomPainter {
             geometry.paths.single,
             paint
               ..strokeWidth = pen / scale
-              ..color = color.withValues(alpha: color.a * (1 - p) * .75),
+              ..color = color.withValues(alpha: color.a * (1 - p * p)),
           );
           canvas.restore();
         }
