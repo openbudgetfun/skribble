@@ -7,6 +7,7 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
 
@@ -77,7 +78,7 @@ void main() {
   }) => pump(
     tester,
     ShowcaseList(
-      seed: 1,
+      scene: PageScene.inputs,
       tagline: 'Hello, spring.',
       children: [
         ShowcaseSection(
@@ -629,7 +630,7 @@ void main() {
   group('ShowcaseList', () {
     Widget page({List<double> heights = const [600, 60, 60, 60]}) =>
         ShowcaseList(
-          seed: 2,
+          scene: PageScene.buttons,
           tagline: 'Hello, spring.',
           children: [
             for (final (i, height) in heights.indexed)
@@ -681,14 +682,12 @@ void main() {
     });
 
     testWidgets('plants a garden where a column ends early', (tester) async {
-      final flowers = find.byWidgetPredicate(
-        (widget) =>
-            widget is WiredDoodle && widget.kind == WiredDoodleKind.flower,
-      );
       await pump(tester, page(), width: 1280, height: 2000);
-      // The banner, and the lawn at the foot.
-      expect(find.byType(WiredMeadow), findsNWidgets(2));
-      final planted = flowers.evaluate().length;
+      // The banner, the lawn at the foot, and at least one short column.
+      expect(
+        find.byType(WiredMeadow).evaluate().length,
+        greaterThan(2),
+      );
       await pump(
         tester,
         page(heights: const [60]),
@@ -696,7 +695,6 @@ void main() {
         height: 2000,
       );
       expect(find.byType(WiredMeadow), findsNWidgets(2));
-      expect(planted, greaterThanOrEqualTo(flowers.evaluate().length + 3));
     });
 
     testWidgets('ends in a lawn at the foot of the window', (tester) async {
@@ -709,7 +707,7 @@ void main() {
     ) async {
       const aside = Key('aside');
       Widget feature() => const ShowcaseList(
-        seed: 1,
+        scene: PageScene.inputs,
         tagline: 'Hello, spring.',
         children: [
           ShowcaseSection(

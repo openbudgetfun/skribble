@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -28,10 +29,7 @@ class FeedbackPage extends HookWidget {
         title: const PageTitle('Feedback'),
       ),
       body: ShowcaseList(
-        sky: 3,
-        seed: 6,
-        guest: MeadowFriend.chick,
-        landmark: WiredMeadowLandmark.balloon,
+        scene: PageScene.feedback,
         tagline: 'Little notes that say how it’s going.',
         children: [
           ShowcaseSection(

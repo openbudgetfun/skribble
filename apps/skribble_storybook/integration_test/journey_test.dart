@@ -38,7 +38,7 @@ void main() {
     await $.scrollUntilVisible(finder: $('skribble icons'));
     await $('skribble icons').tap();
 
-    expect($('Glyphs hand-drawn icons'), findsOneWidget);
+    expect($('Glyphs, drawn by hand'), findsOneWidget);
     expect($(WiredSvgIcon), findsWidgets);
   });
 
@@ -49,7 +49,7 @@ void main() {
     await $('Emoji').tap();
 
     // Catalog header text from the emoji page.
-    expect($('Hand-drawn emoji'), findsWidgets);
+    expect($('Emoji, drawn by hand'), findsWidgets);
   });
 
   patrolTest('font specimen page shows glyph tables', ($) async {
@@ -65,11 +65,11 @@ void main() {
     expect($('Currency'), findsOneWidget);
   });
 
-  patrolTest('data display page shows picker helpers', ($) async {
+  patrolTest('layout page shows long-tail widgets', ($) async {
     await $.pumpWidget(const SkribbleStorybookApp());
 
-    await $.scrollUntilVisible(finder: $('Data display'));
-    await $('Data display').tap();
+    await $.scrollUntilVisible(finder: $('Layout'));
+    await $('Layout').tap();
 
     // Long-tail widgets added in the parity batches.
     await $.scrollUntilVisible(finder: $('WiredMergeableMaterial'));

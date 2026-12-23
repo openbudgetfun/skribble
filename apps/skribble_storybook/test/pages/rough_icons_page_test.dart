@@ -29,7 +29,7 @@ void main() {
 
       expect(find.text('Rough icons'), findsOneWidget);
       expect(
-        find.text('Generated rough Material icon catalog'),
+        find.text('Material icons, with the edges roughed up'),
         findsOneWidget,
       );
     });

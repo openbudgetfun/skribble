@@ -7,6 +7,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 
 /// A reusable showcase wrapper that displays a component with a title
 /// and optional description.
@@ -600,14 +601,8 @@ class ShowcaseList extends HookWidget {
   /// The page's welcome, written in the meadow's sky.
   final String tagline;
 
-  /// Which meadow grows at the top of the page.
-  final int seed;
-
-  /// Who stands in that meadow.
-  final MeadowFriend? guest;
-
-  /// What else is to be seen there.
-  final WiredMeadowLandmark? landmark;
+  /// Where the page is set.
+  final PageScene scene;
 
   /// The sections, in reading order.
   final List<Widget> children;
@@ -615,34 +610,18 @@ class ShowcaseList extends HookWidget {
   /// Creates a page of sections.
   const ShowcaseList({
     required this.tagline,
-    required this.seed,
+    required this.scene,
     required this.children,
     super.key,
-    this.guest,
-    this.landmark,
-    this.sky,
-    this.rainbow = false,
   });
-
-  /// Which of the theme's washes colours that meadow's sky, or null for blue.
-  final int? sky;
-
-  /// Whether a rainbow stands over it.
-  final bool rainbow;
 
   @override
   Widget build(BuildContext context) {
+    final seed = scene.seed;
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= kShowcaseTwoColumnWidth;
-        final meadow = ShowcaseMeadow(
-          tagline: tagline,
-          seed: seed,
-          guest: guest,
-          landmark: landmark,
-          sky: sky,
-          rainbow: rainbow,
-        );
+        final meadow = ShowcaseMeadow(tagline: tagline, scene: scene);
         if (!wide) {
           return ShowcasePage(
             seed: seed,
@@ -678,8 +657,8 @@ class ShowcaseList extends HookWidget {
   }
 }
 
-/// A flower bed seen from above, at the foot of a short column, or nothing
-/// where there is no room for one.
+/// A patch of meadow at the foot of a short column, or nothing where there is
+/// no room for one.
 class _Garden extends HookWidget {
   const _Garden({required this.seed});
 
@@ -692,33 +671,16 @@ class _Garden extends HookWidget {
       builder: (context, constraints) {
         final height = constraints.maxHeight;
         if (height <= 0) return const SizedBox.shrink();
-        final bloom = math.min(height * .62, constraints.maxWidth * .42);
-        Widget flower(Alignment at, double scale, int wash) => Align(
-          alignment: at,
-          child: WiredDoodle(
-            kind: WiredDoodleKind.flower,
-            size: bloom * scale,
-            seed: seed + wash,
-            strokeWidth: theme.controlStrokeWidth,
-            color: theme.borderColor,
-            fillColor: theme.accentAt(wash),
-          ),
-        );
-        return WiredCard(
+        return WiredMeadow(
           height: height,
-          color: showcaseTint(theme, 3),
+          groundHeight: math.min(height * .44, 130),
           seed: seed,
-          padding: const EdgeInsets.all(20),
-          child: WiredTheme(
-            data: theme,
-            child: Stack(
-              children: [
-                flower(const Alignment(-.9, .7), .8, 0),
-                flower(const Alignment(0, -.6), 1, seed.isEven ? 4 : 5),
-                flower(const Alignment(.9, .8), .7, 1),
-              ],
-            ),
-          ),
+          skyWash: theme.accentAt(const [1, 0, 5, 4][seed % 4]),
+          sunPosition: seed.isEven ? .76 : .24,
+          trees: 1,
+          // With enough sky for something to be up in it.
+          landmark: height >= 260 ? WiredMeadowLandmark.balloon : null,
+          landmarkPosition: seed.isEven ? .3 : .7,
         );
       },
     );
@@ -863,20 +825,10 @@ class ShowcaseMeadow extends HookWidget {
   /// Creates a page's meadow.
   const ShowcaseMeadow({
     required this.tagline,
-    required this.seed,
+    required this.scene,
     super.key,
     this.caption,
-    this.guest,
-    this.landmark,
-    this.sky,
-    this.rainbow = false,
   });
-
-  /// Which of the theme's washes colours the sky, or null for blue.
-  final int? sky;
-
-  /// Whether it has just stopped raining.
-  final bool rainbow;
 
   /// The page's welcome.
   final String tagline;
@@ -884,14 +836,8 @@ class ShowcaseMeadow extends HookWidget {
   /// A smaller line under the [tagline].
   final String? caption;
 
-  /// Which meadow grows here.
-  final int seed;
-
-  /// Who stands in the grass, so each page has a view of its own.
-  final MeadowFriend? guest;
-
-  /// Where that friend lives: a pond for the frog, a market for the bull.
-  final WiredMeadowLandmark? landmark;
+  /// Where the page is set.
+  final PageScene scene;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -899,6 +845,7 @@ class ShowcaseMeadow extends HookWidget {
       final width = constraints.maxWidth;
       final wide = width >= 900;
       final roomy = width >= 640;
+      final PageScene(:seed, :landmark) = scene;
       return WiredMeadow(
         seed: seed,
         height: 0,
@@ -914,25 +861,12 @@ class ShowcaseMeadow extends HookWidget {
           WiredMeadowLandmark.pines || WiredMeadowLandmark.windmill => 0,
           _ => wide ? 1 : 0,
         },
-        rainbow: rainbow,
-        skyWash: switch (sky) {
-          null => null,
-          // A peach sunrise turns to a rosy dusk, where its own tint would be
-          // a red sky.
-          5 when isNightTheme(WiredTheme.of(context)) => WiredPalette.mix(
-            WiredTheme.of(context).accentAt(0),
-            WiredTheme.of(context).accentAt(5),
-            .6,
-          ),
-          final index => WiredTheme.of(context).accentAt(index),
-        },
-        guest: switch (guest) {
-          null => null,
-          // The page's title already says where you are.
-          final guest => ExcludeSemantics(
-            child: MeadowFriendDrawing(guest, size: wide ? 114 : 84),
-          ),
-        },
+        rainbow: scene.rainbow,
+        skyWash: scene.skyWash(WiredTheme.of(context)),
+        // The page's title already says where you are.
+        guest: ExcludeSemantics(
+          child: MeadowFriendDrawing(scene.guest, size: wide ? 114 : 84),
+        ),
         landmark: landmark,
         landmarkPosition: switch (landmark) {
           // A fence is long, so it starts beside the friend it keeps in.

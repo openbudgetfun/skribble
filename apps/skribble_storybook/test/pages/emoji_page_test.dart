@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/pages/emoji_page.dart';
 
 void main() {
@@ -20,7 +21,7 @@ void main() {
 
   testWidgets('opens on smileys with the catalog size', (tester) async {
     await pumpPage(tester);
-    expect(find.text('Hand-drawn emoji'), findsOneWidget);
+    expect(find.text('Emoji, drawn by hand'), findsOneWidget);
     expect(
       find.textContaining('3,963 emoji'),
       findsOneWidget,
@@ -56,6 +57,27 @@ void main() {
     await tester.enterText(find.byType(TextField), 'zzzz not an emoji');
     await tester.pumpAndSettle();
     expect(find.text('No emoji match "zzzz not an emoji"'), findsOneWidget);
+  });
+
+  testWidgets('shows every skin tone at once on a phone', (tester) async {
+    tester.view
+      ..physicalSize = const Size(360, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpPage(tester);
+
+    final panel = tester.getRect(find.byType(ShowcasePanel).first);
+    for (final tone in EmojiSkinTone.values) {
+      final chip = tester.getRect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is WiredChoiceChip &&
+              widget.semanticLabel == '${tone.label} skin tone',
+        ),
+      );
+      expect(chip.left, greaterThan(panel.left), reason: tone.label);
+      expect(chip.right, lessThan(panel.right), reason: tone.label);
+    }
   });
 
   testWidgets('applies the chosen skin tone to toned emoji', (tester) async {

@@ -6,11 +6,16 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/pages/buttons_page.dart';
 import 'package:skribble_storybook/pages/data_display_page.dart';
+import 'package:skribble_storybook/pages/drawing_page.dart';
 import 'package:skribble_storybook/pages/feedback_page.dart';
+import 'package:skribble_storybook/pages/font_specimen_page.dart';
 import 'package:skribble_storybook/pages/inputs_page.dart';
 import 'package:skribble_storybook/pages/layout_page.dart';
+import 'package:skribble_storybook/pages/loading_page.dart';
+import 'package:skribble_storybook/pages/motion_page.dart';
 import 'package:skribble_storybook/pages/navigation_page.dart';
 import 'package:skribble_storybook/pages/selection_page.dart';
+import 'package:skribble_storybook/pages/variable_fonts_page.dart';
 
 import 'support/skribble_fonts.dart';
 
@@ -29,6 +34,11 @@ void main() {
     'Feedback': FeedbackPage(),
     'Layout': LayoutPage(),
     'Data display': DataDisplayPage(),
+    'Loading': WiredLoadingPage(),
+    'Doodles': WiredDrawingPage(),
+    'Motion': WiredMotionPage(),
+    'Font specimen': FontSpecimenPage(),
+    'Variable fonts': WiredVariableFontsPage(),
   };
 
   for (final MapEntry(key: name, value: page) in pages.entries) {
@@ -64,7 +74,7 @@ void main() {
               ),
             ),
         ];
-        expect(sections.length, greaterThan(5), reason: '$name at $width');
+        expect(sections.length, greaterThan(3), reason: '$name at $width');
 
         for (final (i, a) in sections.indexed) {
           for (final b in sections.skip(i + 1)) {

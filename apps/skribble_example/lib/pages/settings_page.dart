@@ -89,7 +89,6 @@ class SettingsPage extends HookWidget {
                         fontSize: 14,
                       ),
                     ),
-                    const SizedBox(height: 16),
                     // The end of the track stands under the words.
                     _Outdent(
                       by: 5,
@@ -108,7 +107,7 @@ class SettingsPage extends HookWidget {
                   ],
                 ),
               ),
-              const _Rule(above: 20),
+              const _Rule(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Column(
@@ -159,15 +158,13 @@ class SettingsPage extends HookWidget {
 
 /// The line between two settings, with the same room on either side.
 class _Rule extends StatelessWidget {
-  const _Rule({this.above = 4});
-
-  /// The room over it, which the setting above brings some of itself.
-  final double above;
+  const _Rule();
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(14, above, 14, 14),
-    child: const WiredDivider(),
+  Widget build(BuildContext context) => const Padding(
+    // The setting over it brings some room of its own.
+    padding: EdgeInsets.fromLTRB(14, 4, 14, 14),
+    child: WiredDivider(),
   );
 }
 

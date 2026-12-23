@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -6,6 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_maps/skribble_maps.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/testing/map_keys.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
@@ -42,17 +45,10 @@ class MapsPage extends HookWidget {
       _MapInk.night => WiredMapStyle.night,
     };
 
-    final overlayPalette = switch (ink.value) {
-      _MapInk.paper => const _MapOverlayPalette(
-        areaFill: Color(0x286A7568),
-        areaInk: Color(0xFF657064),
-        routeInk: Color(0xFF66584B),
-      ),
-      _MapInk.night => const _MapOverlayPalette(
-        areaFill: Color(0x3D9EAA9A),
-        areaInk: Color(0xFFBCC6B7),
-        routeInk: Color(0xFFD8BE9B),
-      ),
+    // The map has a day and a night of its own, whatever the page around it is.
+    final overlay = switch (ink.value) {
+      _MapInk.paper => WiredThemeData.cuddly(),
+      _MapInk.night => WiredThemeData.cuddly(brightness: Brightness.dark),
     };
 
     final places = _places[city.value]!;
@@ -68,190 +64,167 @@ class MapsPage extends HookWidget {
       return null;
     }, [mapController, places]);
 
+    Widget choices<T extends Enum>(
+      Map<T, String> options,
+      ValueNotifier<T> chosen,
+    ) => Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      children: [
+        for (final MapEntry(key: option, value: name) in options.entries)
+          WiredChoiceChip(
+            key: MapDemoKeys.choice(option.name),
+            selected: chosen.value == option,
+            onSelected: (_) {
+              if (chosen.value == option) return;
+              mapReady.value = false;
+              chosen.value = option;
+            },
+            label: Text(name),
+          ),
+      ],
+    );
+
+    final controls = ShowcasePanel(
+      index: 3,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          choices(const {
+            _MapCity.london: 'London',
+            _MapCity.dubai: 'Dubai',
+            _MapCity.tokyo: 'Tokyo',
+          }, city),
+          choices(const {
+            _MapInk.paper: 'Paper',
+            _MapInk.night: 'Night',
+          }, ink),
+          _MapStatus(text: selectedPlace.value, ready: mapReady.value),
+        ],
+      ),
+    );
+
+    final map = DemoPage(
+      child: WiredMap(
+        key: MapDemoKeys.map,
+        mapViewBuilder: mapViewBuilder,
+        controller: mapController,
+        minimumZoom: 2,
+        maximumZoom: 18,
+        style: style,
+        gestureRecognizers: {
+          Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new),
+        },
+        onMapIdle: () => mapReady.value = true,
+        onCameraChanged: (_) => mapReady.value = false,
+        children: [
+          WiredMapFeatureLayer(
+            semanticLabel: places.routeLabel,
+            features: [
+              WiredMapPolygon(
+                points: places.area,
+                fillColor: overlay.accentAt(3).withValues(alpha: .45),
+                inkColor: overlay.borderColor,
+              ),
+              WiredMapPolyline(
+                points: places.route,
+                color: overlay.accentColor,
+                strokeWidth: 4,
+                seed: 91,
+              ),
+            ],
+          ),
+          WiredMapLocationLayer(
+            point: LatLng(
+              (places.route.first.latitude + places.route[1].latitude) / 2,
+              (places.route.first.longitude + places.route[1].longitude) / 2,
+            ),
+            heading: 35,
+            semanticLabel: 'Simulated current location',
+          ),
+          WiredMapMarkerLayer(
+            markers: [
+              for (final place in places.markers)
+                WiredMapMarker(
+                  point: place.point,
+                  semanticLabel: place.label,
+                  onTap: () => selectedPlace.value = place.label,
+                  onLongPress: () => selectedPlace.value = place.label,
+                  child: WiredMapPin(
+                    key: MapDemoKeys.pin(place.label),
+                    icon: place.icon,
+                    fillColor: overlay.accentAt(place.wash),
+                    seed: place.icon.index + 37,
+                    inkColor: WiredPalette.ink,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+
     return WiredScaffold(
       appBar: WiredAppBar(
+        contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
         title: const PageTitle('A little wander'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-        child: CustomScrollView(
-          key: MapDemoKeys.scroll,
-          slivers: [
-            SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text(
-                    'Good places. Little detours.',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Drag to explore, pinch to zoom. Tap or hold a pin to pick your next stop.',
-                    style: TextStyle(fontSize: 14, height: 1.25),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      for (final option in _MapCity.values)
-                        Semantics(
-                          selected: city.value == option,
-                          child: WiredButton(
-                            key: MapDemoKeys.choice(option.name),
-                            onPressed: () {
-                              if (city.value == option) return;
-                              mapReady.value = false;
-                              city.value = option;
-                            },
-                            child: Text(
-                              switch (option) {
-                                _MapCity.london => 'London',
-                                _MapCity.dubai => 'Dubai',
-                                _MapCity.tokyo => 'Tokyo',
-                              },
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: city.value == option
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                              ),
-                            ),
-                          ),
-                        ),
-                      for (final option in _MapInk.values)
-                        Semantics(
-                          selected: ink.value == option,
-                          child: WiredButton(
-                            key: MapDemoKeys.choice(option.name),
-                            onPressed: () {
-                              if (ink.value == option) return;
-                              mapReady.value = false;
-                              ink.value = option;
-                            },
-
-                            child: Text(
-                              option == _MapInk.paper ? 'Paper' : 'Night',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: ink.value == option
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      mapReady.value ? 'Map ready' : 'Loading map…',
-                      style: const TextStyle(fontSize: 12),
+      body: LayoutBuilder(
+        builder: (context, page) {
+          final wide = page.maxWidth >= kShowcaseTwoColumnWidth;
+          final edge = wide ? 24.0 : 16.0;
+          final side = math.max(edge, (page.maxWidth - 1240) / 2);
+          // With room for it the controls stand beside the map, so the map is
+          // on screen as soon as the page is.
+          final beside = page.maxWidth >= 640;
+          final gap = wide ? 24.0 : 16.0;
+          return CustomScrollView(
+            key: MapDemoKeys.scroll,
+            slivers: [
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(side, edge, side, gap),
+                sliver: SliverList.list(
+                  children: [
+                    const ShowcaseMeadow(
+                      scene: PageScene.maps,
+                      tagline: 'Good places. Little detours.',
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Semantics(
-                    liveRegion: true,
-                    child: _MapStatus(text: selectedPlace.value),
-                  ),
-                  const SizedBox(height: 12),
-                ],
+                    if (!beside) ...[SizedBox(height: gap), controls],
+                  ],
+                ),
               ),
-            ),
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: SizedBox(
-                height: 280,
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(18)),
-                  child: WiredMap(
-                    key: MapDemoKeys.map,
-                    mapViewBuilder: mapViewBuilder,
-                    controller: mapController,
-                    minimumZoom: 2,
-                    maximumZoom: 18,
-                    style: style,
-                    gestureRecognizers: {
-                      Factory<OneSequenceGestureRecognizer>(
-                        EagerGestureRecognizer.new,
-                      ),
-                    },
-                    onMapIdle: () => mapReady.value = true,
-                    onCameraChanged: (_) => mapReady.value = false,
-                    children: [
-                      WiredMapFeatureLayer(
-                        semanticLabel: places.routeLabel,
-                        features: [
-                          WiredMapPolygon(
-                            points: places.area,
-                            fillColor: overlayPalette.areaFill,
-                            inkColor: overlayPalette.areaInk,
-                          ),
-                          WiredMapPolyline(
-                            points: places.route,
-                            color: overlayPalette.routeInk,
-                            strokeWidth: 4,
-                            seed: 91,
-                          ),
-                        ],
-                      ),
-                      WiredMapLocationLayer(
-                        point: LatLng(
-                          (places.route.first.latitude +
-                                  places.route[1].latitude) /
-                              2,
-                          (places.route.first.longitude +
-                                  places.route[1].longitude) /
-                              2,
-                        ),
-                        heading: 35,
-                        semanticLabel: 'Simulated current location',
-                      ),
-                      WiredMapMarkerLayer(
-                        markers: [
-                          for (final place in places.markers)
-                            WiredMapMarker(
-                              point: place.point,
-                              semanticLabel: place.label,
-                              onTap: () => selectedPlace.value = place.label,
-                              onLongPress: () =>
-                                  selectedPlace.value = place.label,
-                              child: WiredMapPin(
-                                key: MapDemoKeys.pin(place.label),
-                                icon: place.icon,
-                                fillColor: place.fillColor,
-                                seed: place.icon.index + 37,
-                                inkColor: const Color(0xFF37342F),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(side, 0, side, 16),
+                sliver: SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: SizedBox(
+                    height: 320,
+                    child: beside
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: gap,
+                            children: [
+                              SizedBox(
+                                width: wide ? 340 : 260,
+                                // Only as tall as its choices.
+                                child: Column(children: [controls]),
                               ),
-                            ),
-                        ],
-                      ),
-                    ],
+                              Expanded(child: map),
+                            ],
+                          )
+                        : map,
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }
-}
-
-class _MapOverlayPalette {
-  const _MapOverlayPalette({
-    required this.areaFill,
-    required this.areaInk,
-    required this.routeInk,
-  });
-
-  final Color areaFill;
-  final Color areaInk;
-  final Color routeInk;
 }
 
 class _MapPlaces {
@@ -277,13 +250,15 @@ class _MapPlace {
     required this.point,
     required this.label,
     required this.icon,
-    required this.fillColor,
+    required this.wash,
   });
 
   final LatLng point;
   final String label;
   final WiredMapPinIcon icon;
-  final Color fillColor;
+
+  /// Which of the theme's washes colours the pin.
+  final int wash;
 }
 
 const _places = <_MapCity, _MapPlaces>{
@@ -309,19 +284,19 @@ const _places = <_MapCity, _MapPlaces>{
         point: LatLng(51.5228, -0.0810),
         label: 'Coffee stop',
         icon: WiredMapPinIcon.coffee,
-        fillColor: Color(0xFFF5CB83),
+        wash: 5,
       ),
       _MapPlace(
         point: LatLng(51.5242, -0.0778),
         label: 'Brick Lane market',
         icon: WiredMapPinIcon.market,
-        fillColor: Color(0xFFAED9BC),
+        wash: 3,
       ),
       _MapPlace(
         point: LatLng(51.5260, -0.0740),
         label: 'Gallery stop',
         icon: WiredMapPinIcon.gallery,
-        fillColor: Color(0xFFBFC8ED),
+        wash: 4,
       ),
     ],
   ),
@@ -347,19 +322,19 @@ const _places = <_MapCity, _MapPlaces>{
         point: LatLng(25.1949, 55.2782),
         label: 'Coffee by the boulevard',
         icon: WiredMapPinIcon.coffee,
-        fillColor: Color(0xFFF5CB83),
+        wash: 5,
       ),
       _MapPlace(
         point: LatLng(25.1972, 55.2744),
         label: 'Dubai Mall',
         icon: WiredMapPinIcon.market,
-        fillColor: Color(0xFFAED9BC),
+        wash: 3,
       ),
       _MapPlace(
         point: LatLng(25.1995, 55.2715),
         label: 'Burj Park',
         icon: WiredMapPinIcon.favorite,
-        fillColor: Color(0xFFF3ABA6),
+        wash: 0,
       ),
     ],
   ),
@@ -385,63 +360,63 @@ const _places = <_MapCity, _MapPlaces>{
         point: LatLng(35.6575, 139.6990),
         label: 'Coffee stop',
         icon: WiredMapPinIcon.coffee,
-        fillColor: Color(0xFFF5CB83),
+        wash: 5,
       ),
       _MapPlace(
         point: LatLng(35.6595, 139.7005),
         label: 'Shibuya crossing',
         icon: WiredMapPinIcon.person,
-        fillColor: Color(0xFFA9D8E8),
+        wash: 1,
       ),
       _MapPlace(
         point: LatLng(35.6612, 139.7025),
         label: 'Gallery stop',
         icon: WiredMapPinIcon.gallery,
-        fillColor: Color(0xFFBFC8ED),
+        wash: 4,
       ),
     ],
   ),
 };
 
+/// Where to go next, and whether the map has caught up.
 class _MapStatus extends HookWidget {
-  const _MapStatus({required this.text});
+  const _MapStatus({required this.text, required this.ready});
 
   final String text;
+  final bool ready;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    return buildWiredElement(
-      child: Transform.rotate(
-        angle: -0.025,
-        child: DecoratedBox(
-          decoration: RoughBoxDecoration(
-            drawConfig: theme.drawConfig.copyWith(
-              seed: 19,
-              roughness: 0.6,
-              maxRandomnessOffset: 0.7,
-            ),
-            shape: RoughBoxShape.roundedRectangle,
-            borderRadius: const BorderRadius.all(Radius.circular(4)),
-            borderStyle: RoughDrawingStyle(
-              width: 1.5,
-              color: const Color(0xFF514634),
-            ),
-            fillStyle: RoughDrawingStyle(
-              color: const Color(0xFFFFF0B8),
-            ),
-            filler: SolidFiller(),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    final note = theme.accentAt(2);
+    return Wrap(
+      spacing: 16,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: WiredHighlight(
+            color: note,
             child: Text(
               text,
               key: MapDemoKeys.status,
-              style: const TextStyle(fontSize: 14, color: Color(0xFF35332F)),
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+                color: theme.onColor(note),
+              ),
             ),
           ),
         ),
-      ),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            ready ? 'Map ready' : 'Loading map…',
+            style: TextStyle(fontSize: 15, color: theme.secondaryTextColor),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
+
 void main() {
   testWidgets('custom placeholders stay decorative and cannot acquire focus', (
     tester,
@@ -156,6 +158,32 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('a placeholder is pencilled in the theme’s own colour', (
+    tester,
+  ) async {
+    for (final brightness in Brightness.values) {
+      final theme = WiredThemeData.cuddly(brightness: brightness);
+      Future<PaintedPixels> paint(Widget child) =>
+          paintWired(tester, child, theme: theme);
+      final wash = WiredPalette.mix(theme.activeColor, theme.fillColor, .28);
+      final drawn = await paint(
+        const WiredSkeleton(width: 120, height: 40, animating: false),
+      );
+      expect(drawn.count(wash), greaterThan(400), reason: brightness.name);
+
+      // A colour of its own is thinned over the paper instead.
+      final own = await paint(
+        WiredSkeleton(
+          width: 120,
+          height: 40,
+          animating: false,
+          color: theme.accentColor,
+        ),
+      );
+      expect(own.count(wash), 0, reason: brightness.name);
+    }
+  });
 }
 
 Widget _app(Widget child) => Directionality(

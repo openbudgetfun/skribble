@@ -178,7 +178,11 @@ WiredCircularProgress(value: .6)
 
 - The finished part is filled with the theme's `activeColor` (sky blue in sunny) between the ring's two outlines, and the rest is paper. The ring's edges wander a little, as a circle drawn by hand does, and the colour follows them.
 - In indeterminate mode, the arc rotates continuously with a 2-second cycle. It stops as soon as `value` is set, so a finished indicator no longer schedules frames.
-- Screen readers hear `semanticLabel` and, when determinate, the percentage, like `WiredProgress`. `WiredCircularProgressIndicator` takes the same `semanticLabel` and also stops its sweep once it has a value.
+- Screen readers hear `semanticLabel` and, when determinate, the percentage, like `WiredProgress`.
+
+### WiredCircularProgressIndicator
+
+The slim version, like the track of a `WiredSlider` bent round: a ribbon in the theme's `activeColor`, edged in ink, runs round a thin ink circle as far as `value`. Set `color` for another ribbon, `strokeWidth` (3 by default) for its width inside the ink, and `backgroundColor` for a track as broad as the ribbon. It takes the same `semanticLabel` and stops its sweep once it has a value. Use `WiredCircularProgress` where the ring is the point, and this one beside a line of text.
 
 ---
 

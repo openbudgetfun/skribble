@@ -5,7 +5,7 @@ description: Preview every hand-drawn widget, icon, emoji, and font glyph live i
 
 # Live Showcase
 
-The complete skribble storybook runs as a web build on this site. Every widget category, all 8,600+ roughened Material icons, the curated icon set, the 1,827 hand-drawn emoji, and the full skribble font specimen are interactive in your browser — no install required.
+The complete skribble storybook runs as a web build on this site. Every widget category, all 8,800+ roughened Material icons, the curated icon sets, the 3,963 hand-drawn emoji, and the letters of every bundled font are interactive in your browser — no install required.
 
 ## Open the live storybook
 
@@ -13,21 +13,28 @@ The complete skribble storybook runs as a web build on this site. Every widget c
 
 Make a sticker on the opening screen. Pick **Next design** to swap the drawing, slide **Size** and switch **Sparkles** on or off. Press **Stamp it!** to keep a print. The last four stay side by side for comparison, newest first.
 
-The storybook is organized into categories:
+Every page opens on a meadow of its own, with its own sky and its own animal. On a wide window, each card under **Widgets** is a postcard of the page it opens.
 
-| Section                     | Link                                               |
-| --------------------------- | -------------------------------------------------- |
-| Buttons                     | [Live preview →](../../storybook/#/buttons)        |
-| Inputs                      | [Live preview →](../../storybook/#/inputs)         |
-| Navigation                  | [Live preview →](../../storybook/#/navigation)     |
-| Selection                   | [Live preview →](../../storybook/#/selection)      |
-| Feedback                    | [Live preview →](../../storybook/#/feedback)       |
-| Layout                      | [Live preview →](../../storybook/#/layout)         |
-| Data Display                | [Live preview →](../../storybook/#/data-display)   |
-| Rough Icons (8,600+)        | [Live preview →](../../storybook/#/rough-icons)    |
-| skribble Icons (curated)    | [Live preview →](../../storybook/#/skribble-icons) |
-| Emoji (1,827)               | [Live preview →](../../storybook/#/emoji)          |
-| Font Specimen (every glyph) | [Live preview →](../../storybook/#/font-specimen)  |
+| Section                   | Link                                               | Who lives there                  |
+| ------------------------- | -------------------------------------------------- | -------------------------------- |
+| Buttons                   | [Live preview →](../../storybook/#/buttons)        | A rabbit under a rainbow         |
+| Inputs                    | [Live preview →](../../storybook/#/inputs)         | A mailbox outside a cottage      |
+| Navigation                | [Live preview →](../../storybook/#/navigation)     | A snail setting out along a path |
+| Selection                 | [Live preview →](../../storybook/#/selection)      | A squirrel by the pines          |
+| Feedback                  | [Live preview →](../../storybook/#/feedback)       | A chick, and a balloon overhead  |
+| Layout                    | [Live preview →](../../storybook/#/layout)         | A hedgehog by a windmill         |
+| Glass                     | [Live preview →](../../storybook/#/glass)          | A frog by its pond               |
+| Data display              | [Live preview →](../../storybook/#/data-display)   | Sheep behind a fence             |
+| Loading and skeletons     | [Live preview →](../../storybook/#/loading)        | A tortoise in no hurry           |
+| Doodles and fills         | [Live preview →](../../storybook/#/drawing)        | A peacock after the rain         |
+| Emoji (3,963)             | [Live preview →](../../storybook/#/emoji)          | A cat outside its cottage        |
+| skribble icons (six sets) | [Live preview →](../../storybook/#/skribble-icons) | An owl among the pines           |
+| Rough icons (8,800+)      | [Live preview →](../../storybook/#/rough-icons)    | A rooster at the windmill        |
+| Ink in motion             | [Live preview →](../../storybook/#/motion)         | A horse at a gallop              |
+| Font specimen             | [Live preview →](../../storybook/#/font-specimen)  | A flamingo by the pond           |
+| Variable fonts            | [Live preview →](../../storybook/#/variable-fonts) | A giraffe looking over a fence   |
+| Financial charts          | [Live preview →](../../storybook/#/charts)         | A bull at the market             |
+| Maps                      | [Live preview →](../../storybook/#/maps)           | A dog out for a wander           |
 
 ## Embed the storybook
 

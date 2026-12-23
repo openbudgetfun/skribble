@@ -422,7 +422,6 @@ HookBuilder(
           onChanged: (value) => checked.value = value ?? false,
           semanticLabel: 'Accept terms and conditions',
         ),
-        const SizedBox(height: 16),
         WiredSlider(
           value: .6,
           onChanged: (value) => true,

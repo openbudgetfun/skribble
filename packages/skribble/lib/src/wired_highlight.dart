@@ -37,6 +37,10 @@ enum WiredHighlightStyle {
 /// any colour. With [animate] it draws on once when mounted, after [delay];
 /// otherwise it follows an enclosing `WiredDraw` or `WiredEntrance`, and is
 /// simply drawn without one. With motion off it is drawn at once.
+///
+/// The round ends of a marker reach a few pixels past the widget's own box.
+/// In the middle of a sentence, wrap it in a `Padding` of about 5 pixels at
+/// the sides, so the words either side keep their space.
 class WiredHighlight extends HookWidget {
   /// Creates a highlight around [child].
   const WiredHighlight({

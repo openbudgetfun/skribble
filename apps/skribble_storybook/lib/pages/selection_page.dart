@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
@@ -97,10 +98,7 @@ class SelectionPage extends HookWidget {
         title: const PageTitle('Selection'),
       ),
       body: ShowcaseList(
-        seed: 5,
-        guest: MeadowFriend.squirrel,
-        landmark: WiredMeadowLandmark.pines,
-        sky: 0,
+        scene: PageScene.selection,
         tagline: 'Pick a few of your favourites.',
         children: [
           ShowcaseSection(

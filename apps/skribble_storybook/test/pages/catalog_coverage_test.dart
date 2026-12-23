@@ -16,6 +16,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
+  // Brings a control on screen before pressing it, as the pages scroll.
+  Future<void> press(WidgetTester tester, String label) async {
+    await tester.ensureVisible(find.text(label));
+    await tester.pump();
+    await tester.tap(find.text(label));
+    await tester.pump();
+  }
+
   testWidgets(
     'each icon set renders searchable artwork and an accessible preview',
     (tester) async {
@@ -123,14 +131,13 @@ void main() {
     (tester) async {
       await pump(tester, const WiredLoadingPage());
       expect(find.byType(WiredLoader), findsWidgets);
-      await tester.tap(find.text('Pause motion'));
-      await tester.pump();
+      await press(tester, 'Pause motion');
       expect(
         tester
             .widget<WiredMotion>(
               find
                   .ancestor(
-                    of: find.byType(ListView),
+                    of: find.byType(WiredLoader).first,
                     matching: find.byType(WiredMotion),
                   )
                   .first,
@@ -138,8 +145,7 @@ void main() {
             .enabled,
         isFalse,
       );
-      await tester.tap(find.text('Show content'));
-      await tester.pump();
+      await press(tester, 'Show content');
       expect(
         tester
             .widget<WiredSkeletonOverlay>(find.byType(WiredSkeletonOverlay))
@@ -157,15 +163,17 @@ void main() {
     tester,
   ) async {
     await pump(tester, const WiredDrawingPage());
-    final before = tester
-        .widget<WiredDoodle>(find.byType(WiredDoodle).first)
+    int seed() => tester
+        .widget<WiredDoodle>(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is WiredDoodle && widget.semanticLabel == 'butterfly',
+          ),
+        )
         .seed;
-    await tester.tap(find.text('Draw another'));
-    await tester.pump();
-    expect(
-      tester.widget<WiredDoodle>(find.byType(WiredDoodle).first).seed,
-      before + 1,
-    );
+    final before = seed();
+    await press(tester, 'Draw another');
+    expect(seed(), before + 1);
     expect(tester.takeException(), isNull);
   });
 
@@ -175,8 +183,12 @@ void main() {
       await pump(tester, const WiredVariableFontsPage());
       await tester.enterText(find.byType(EditableText), 'Notebook 42');
       await tester.pump();
-      Text sample() =>
-          tester.widget<Text>(find.byKey(const ValueKey('variable-specimen')));
+      Text sample() => tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(const ValueKey('variable-specimen')),
+          matching: find.byType(Text),
+        ),
+      );
       expect(sample().data, 'Notebook 42');
       final weight = tester
           .widgetList<WiredSlider>(find.byType(WiredSlider))
@@ -184,13 +196,9 @@ void main() {
       weight.onChanged!(750);
       await tester.pump();
       expect(sample().style!.fontVariations!.first.value, 750);
-      await tester.ensureVisible(find.text('Cursive'));
-      await tester.tap(find.text('Cursive'));
-      await tester.pump();
+      await press(tester, 'Cursive');
       expect(sample().style!.fontVariations!.last.value, 1);
-      await tester.ensureVisible(find.text('Reset axes'));
-      await tester.tap(find.text('Reset axes'));
-      await tester.pump();
+      await press(tester, 'Reset axes');
       expect(sample().style!.fontVariations!.first.value, 400);
       expect(sample().style!.fontVariations!.last.value, 0.5);
       expect(tester.takeException(), isNull);

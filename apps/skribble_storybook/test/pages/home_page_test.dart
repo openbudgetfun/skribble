@@ -1,8 +1,13 @@
+import 'package:flutter/material.dart' show InkWell;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/app.dart';
+import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/pages/home_page.dart';
+import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 void main() {
   group('HomePage', () {
@@ -212,9 +217,58 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Generated rough Material icon catalog'),
+        find.text('Material icons, with the edges roughed up'),
         findsOneWidget,
       );
+    });
+
+    for (final (width, postcards) in const [(1280.0, 9), (360.0, 0)]) {
+      testWidgets('draws $postcards postcards at $width pixels', (
+        tester,
+      ) async {
+        tester.view
+          ..physicalSize = Size(width, 4000)
+          ..devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(const SkribbleStorybookApp());
+        await tester.pumpAndSettle();
+        // Where there is no room for one, a card has its emoji and its name.
+        expect(find.byType(ScenePostcard), findsNWidgets(postcards));
+        expect(find.byType(WiredAnimatedEmoji), findsNWidgets(20));
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('a postcard opens on the place it shows', (tester) async {
+      tester.view
+        ..physicalSize = const Size(1280, 4000)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const SkribbleStorybookApp());
+      await tester.pumpAndSettle();
+      for (final title in const [
+        'Buttons',
+        'Inputs',
+        'Navigation',
+        'Glass',
+      ]) {
+        final card = find.ancestor(
+          of: find.text(title),
+          matching: find.byType(InkWell),
+        );
+        final picture = tester.widget<ScenePostcard>(
+          find.descendant(of: card, matching: find.byType(ScenePostcard)),
+        );
+        await tester.tap(find.text(title));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<ShowcaseMeadow>(find.byType(ShowcaseMeadow)).scene,
+          picture.scene,
+          reason: title,
+        );
+        await tester.tap(find.byType(StorybookBackButton));
+        await tester.pumpAndSettle();
+      }
     });
 
     testWidgets('renders WiredCard widgets for categories', (tester) async {

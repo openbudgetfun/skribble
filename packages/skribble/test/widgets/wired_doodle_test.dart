@@ -206,6 +206,45 @@ void main() {
     expect(await _pixels(tester), isNot(orderedEquals(outline)));
   });
 
+  testWidgets('a drawing of open lines is coloured with a marker', (
+    tester,
+  ) async {
+    // How many pixels show each kind's own marker, away from its ink.
+    Future<int> marked(WiredDoodleKind kind, Color? fill) async {
+      await tester.pumpWidget(
+        _app(
+          WiredDoodle(
+            kind: kind,
+            size: 96,
+            color: const Color(0xFF000000),
+            fillColor: fill,
+          ),
+        ),
+      );
+      final pixels = await _pixels(tester);
+      var count = 0;
+      for (var i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] > 240 && pixels[i + 1] < 20 && pixels[i + 3] > 240) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    const red = Color(0xFFFF0000);
+    for (final kind in [
+      WiredDoodleKind.rainbow,
+      WiredDoodleKind.comet,
+      WiredDoodleKind.wave,
+      WiredDoodleKind.confetti,
+      WiredDoodleKind.scribble,
+    ]) {
+      expect(await marked(kind, null), 0, reason: '$kind');
+      expect(await marked(kind, red), greaterThan(200), reason: '$kind');
+      expect(tester.getSize(find.byType(WiredDoodle)), const Size(96, 96));
+    }
+  });
+
   testWidgets('roughness changes the pen without resetting the seed', (
     tester,
   ) async {

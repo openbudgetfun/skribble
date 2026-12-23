@@ -397,6 +397,7 @@ WiredSlider(
 
 - The chosen part of the track is a bar in the theme's `activeColor` between two lines of ink, like a progress bar, so its end shows against any panel. The rest is one even line of the pen, which starts and ends where the thumb's middle does.
 - The thumb is a paper circle in the full pen.
+- It stands 48 pixels tall (`kWiredMinTapTarget`), so a finger finds the thumb and a label above it stays clear of the ink. Give it a shorter `SizedBox` in a dense layout.
 - The `onChanged` callback returns a `bool` -- return `true` to accept the value and update the thumb position.
 - Omitting `onChanged` renders a disabled slider; previously the parameter was `required`, so callers passed `null` explicitly.
 

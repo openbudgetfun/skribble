@@ -6,7 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
-import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
@@ -118,10 +118,7 @@ class ChartsPage extends HookWidget {
             const ShowcaseMeadow(
               tagline: 'Markets, in ink.',
               caption: 'Sample SOL / USDC prices',
-              seed: 9,
-              guest: MeadowFriend.bull,
-              landmark: WiredMeadowLandmark.stall,
-              sky: 4,
+              scene: PageScene.charts,
             ),
             SizedBox(height: gutter >= 24 ? 24 : 20),
             // The chart's own controls share a sky panel with it.

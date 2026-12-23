@@ -108,9 +108,9 @@ class ShareCard extends StatelessWidget {
                               WiredSwitch(value: true, onChanged: (_) {}),
                             ],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 2),
                           WiredSlider(value: .65, onChanged: (_) => true),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 2),
                           WiredButton(
                             onPressed: () {},
                             child: const Text(
