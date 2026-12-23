@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:skribble/skribble.dart';
 
 /// Start offsets of non-overlapping, case-insensitive matches in [text].
 List<int> findTextMatches(String text, String query) {
@@ -11,7 +12,14 @@ List<int> findTextMatches(String text, String query) {
 }
 
 /// Marks matches inside rich text without changing its text or link gestures.
-TextSpan markTextMatches(TextSpan source, String query) {
+///
+/// Matches are written in [ink] on [marker].
+TextSpan markTextMatches(
+  TextSpan source,
+  String query, {
+  Color marker = WiredPalette.sunshine,
+  Color ink = WiredPalette.ink,
+}) {
   final offsets = findTextMatches(source.toPlainText(), query);
 
   if (offsets.isEmpty) return source;
@@ -53,7 +61,7 @@ TextSpan markTextMatches(TextSpan source, String query) {
           TextSpan(
             text: value.substring(from - start, to - start),
             recognizer: span.recognizer,
-            style: const TextStyle(backgroundColor: Color(0xffffdc79)),
+            style: TextStyle(backgroundColor: marker, color: ink),
           ),
         );
 

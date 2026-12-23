@@ -1,9 +1,9 @@
 ---
-title: Custom Icon Sets
+title: Custom icon sets
 description: How to generate hand-drawn icon fonts from Material Icons or custom SVGs using skribble's rough icon pipeline, and how to use them with WiredIcon.
 ---
 
-# Custom Icon Sets
+# Custom icon sets
 
 skribble includes a CLI tool that converts vector icons into rough, hand-drawn versions. The pipeline takes SVG sources, runs them through `svg2roughjs` to add wobble and imperfection, and optionally generates an icon font with Dart helper code.
 

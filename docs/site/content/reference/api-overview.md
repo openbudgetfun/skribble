@@ -1,5 +1,5 @@
 ---
-title: API Overview
+title: API overview
 description: High-level map of the skribble public API — exports, key types, and where to find them.
 ---
 
@@ -352,6 +352,7 @@ import 'package:skribble_emoji/skribble_emoji.dart';
 | ----------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
 | `WiredEmoji` (`WiredEmoji.entry`, `WiredEmoji.art`)         | widget   | Draws one emoji, inked live with the theme pen                    |
 | `WiredEmojiText`, `emojiSpans()`                            | widget   | Text with every emoji in it drawn by `WiredEmoji`                 |
+| `WiredMeadowFriend`, `MeadowFriend`                         | widget   | An animal for a `WiredMeadow`, in the meadow's own ink and washes |
 | `SkribbleEmoji`                                             | class    | The catalog: `all`, `lookup`, `named`, `inGroup`, `search`, tones |
 | `SkribbleEmojis`, `SkribbleEmojiArt`                        | classes  | Named, tree-shakeable constants for every untoned emoji and art   |
 | `EmojiEntry`, `EmojiGroup`                                  | classes  | One Unicode emoji with its name, group, subgroup, and art         |
@@ -537,4 +538,4 @@ These constructors preserve the original constructors and avoid requiring Materi
 
 ## Loading states
 
-`WiredLoader` offers `orbit`, `dots`, `bars`, `ripple`, `flower`, `scribble`, and `mark` rhythms through `WiredLoaderStyle`. It accepts a caller-owned phase animation or runs its own clock. `WiredLoadingScreen` fills the viewport with themed paper, centers one loader, and announces an optional status message as a live region. `WiredSkeleton` draws softly pulsing pencil placeholders. `WiredSkeletonOverlay` preserves a child's measured layout and mounted state while excluding its input, focus, semantics, and tickers. See [Loaders and skeletons](/widgets/loading) for the live gallery and motion policies.
+`WiredLoader` offers `orbit`, `dots`, `bars`, `ripple`, `flower`, `scribble`, and `mark` rhythms through `WiredLoaderStyle`. It accepts a caller-owned phase animation or runs its own clock. `WiredLoadingScreen` fills the viewport with themed paper, centers one loader, and announces an optional status message as a live region. `WiredSkeleton` draws softly pulsing pencil placeholders. `WiredSkeletonOverlay` preserves a child's measured layout and mounted state while excluding its input, focus, semantics, and tickers. See [Loading and skeletons](/widgets/loading) for the live gallery and motion policies.

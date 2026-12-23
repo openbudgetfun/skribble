@@ -1,9 +1,9 @@
 ---
-title: Hooks & State Management
+title: Hooks and state management
 description: Why skribble uses HookWidget exclusively, common hook patterns, Riverpod integration with HookConsumerWidget, and state management recipes.
 ---
 
-# Hooks & State Management
+# Hooks and state management
 
 UI components in skribble use `HookWidget` from [flutter_hooks](https://pub.dev/packages/flutter_hooks). The motion layer uses standard Flutter `State`, ticker providers, and `InheritedWidget` scopes. Its public API accepts `Animation<double>`, so consumers can own animations with hooks or other Flutter animation libraries.
 

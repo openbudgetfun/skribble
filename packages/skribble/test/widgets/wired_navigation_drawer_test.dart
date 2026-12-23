@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 Finder findWiredIcon(IconData icon) {
@@ -37,6 +38,33 @@ void main() {
 
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Settings'), findsOneWidget);
+    });
+
+    testWidgets("is made of the theme's paper, by day and by night", (
+      tester,
+    ) async {
+      for (final brightness in Brightness.values) {
+        final theme = WiredThemeData.cuddly(brightness: brightness);
+        final pixels = await paintWired(
+          tester,
+          const WiredNavigationDrawer(
+            width: 200,
+            destinations: [
+              WiredNavigationDrawerDestination(
+                icon: Icons.home,
+                label: 'Home',
+              ),
+            ],
+          ),
+          theme: theme,
+        );
+        final drawer = tester.getRect(find.byType(WiredNavigationDrawer));
+        // Below the only destination.
+        expect(
+          pixels.at(drawer.bottomCenter - const Offset(0, 40)),
+          theme.fillColor,
+        );
+      }
     });
 
     testWidgets('calls onDestinationSelected', (tester) async {

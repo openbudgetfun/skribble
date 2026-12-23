@@ -321,4 +321,4 @@ The [design kit](../reference/design-kit) exports resting and pressed button ink
 
 ## Repeating loading ink
 
-[Loaders and skeletons](/widgets/loading) use a shared internal clock that stops when `WiredMotion` is disabled, the platform requests reduced motion, or `TickerMode` is muted. They settle to a visible pose. `WiredLoader.progress` can borrow an ordinary animation; its owner retains control and ownership, while the painter detaches from ticks when motion is disabled. Geometry stays cached across ticks. Skeleton overlays also mute the hidden child's tickers until loading finishes.
+[Loading and skeletons](/widgets/loading) use a shared internal clock that stops when `WiredMotion` is disabled, the platform requests reduced motion, or `TickerMode` is muted. They settle to a visible pose. `WiredLoader.progress` can borrow an ordinary animation; its owner retains control and ownership, while the painter detaches from ticks when motion is disabled. Geometry stays cached across ticks. Skeleton overlays also mute the hidden child's tickers until loading finishes.

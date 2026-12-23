@@ -1,9 +1,9 @@
 ---
-title: Rough Engine
+title: Rough engine
 description: Complete guide to skribble's Dart port of rough.js -- DrawConfig, Generator, Filler system, Drawable data structures, and canvas rendering.
 ---
 
-# Rough Engine
+# Rough engine
 
 Rounded rectangles use two continuous closed pen contours. Long edges can bow and wander according to the theme; each corner joins the adjacent edge without overlapping independent arc fragments. This prevents tangled ink at small button and checkbox radii. Fill polygons retain their nominal rounded perimeter.
 
@@ -121,24 +121,26 @@ Switch pens below. The geometry stays identical; only the ink changes.
 
 ```dart
 // Live example: pen-presets
-WiredTheme(
-  data: WiredThemeData(pen: RoughPen.ink),
-  child: SizedBox(
-    width: 300,
-    child: WiredCard(
-      height: null,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Make something lovely', style: const TextStyle(fontSize: 18)),
-            const SizedBox(height: 12),
-            const WiredDivider(),
-            const SizedBox(height: 12),
-            WiredButton(onPressed: () {}, child: const Text('Ink it')),
-          ],
+Builder(
+  builder: (context) => WiredTheme(
+    data: WiredTheme.of(context).copyWith(pen: RoughPen.ink),
+    child: SizedBox(
+      width: 300,
+      child: WiredCard(
+        height: null,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Make something lovely', style: const TextStyle(fontSize: 18)),
+              const SizedBox(height: 12),
+              const WiredDivider(),
+              const SizedBox(height: 12),
+              WiredButton(onPressed: () {}, child: const Text('Ink it')),
+            ],
+          ),
         ),
       ),
     ),
@@ -475,11 +477,15 @@ Usage with `WiredCanvas`:
 // Live example: painter-usage-6
 Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 200,
       height: 100,
       child: WiredCanvas(
-        painter: WiredRectangleBase(),
+        painter: WiredRectangleBase(
+          fillColor: theme.accentAt(3),
+          borderColor: theme.borderColor,
+        ),
         fillerType: RoughFilter.hachureFiller,
       ),
     );
@@ -616,18 +622,13 @@ class RoughDemoPainter extends CustomPainter {
 // Live example: decoration-usage-9
 Builder(
   builder: (context) {
+    final theme = WiredTheme.of(context);
     return Container(
       width: 200,
       height: 100,
       decoration: RoughBoxDecoration(
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xFF1A2B3C),
-        ),
-        fillStyle: const RoughDrawingStyle(
-          width: 1,
-          color: Color(0xFFE8E8E8),
-        ),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.borderColor),
+        fillStyle: RoughDrawingStyle(width: 1, color: theme.accentAt(0)),
         drawConfig: DrawConfig.build(roughness: 1.5),
         filler: HachureFiller(),
       ),

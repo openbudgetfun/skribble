@@ -86,7 +86,6 @@ WiredTextArea(
 // Live example: card
 WiredCard(
   color: const Color(0xffff6b4a),
-  fill: true,
   child: Center(child: Text('Make something lovely')),
 )
 ```
@@ -163,7 +162,7 @@ Builder(
         painter: WiredRoundedRectangleBase(
           borderRadius: BorderRadius.circular(8),
           borderColor: theme.borderColor,
-          fillColor: const Color(0xffde987d),
+          fillColor: theme.accentAt(5),
           strokeWidth: theme.strokeWidth,
         ),
         fillerType: RoughFilter.hachureFiller,

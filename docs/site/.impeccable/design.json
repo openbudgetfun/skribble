@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T00:00:00Z",
+  "generatedAt": "2026-12-23T00:00:00Z",
   "title": "Design System: skribble documentation",
   "extensions": {
     "colorMeta": {
@@ -102,9 +102,9 @@
           "oklch(95% .01 310)"
         ]
       },
-      "inline-code-paper": {
+      "code-ink": {
         "role": "neutral",
-        "displayName": "Inline code paper",
+        "displayName": "Code ink",
         "tonalRamp": [
           "oklch(15% .014 310)",
           "oklch(27% .014 310)",
@@ -132,12 +132,30 @@
       }
     },
     "typographyMeta": {
-      "headline": { "displayName": "Article title", "purpose": "First-level Markdown headings." },
-      "section": { "displayName": "Section heading", "purpose": "Second-level Markdown headings." },
-      "subsection": { "displayName": "Subsection heading", "purpose": "Third-level Markdown headings." },
-      "body": { "displayName": "Reading text", "purpose": "Selectable article prose." },
-      "navigation": { "displayName": "Page navigation", "purpose": "Compact links in the documentation index." },
-      "label": { "displayName": "Secondary label", "purpose": "Navigation groups and secondary context." },
+      "headline": {
+        "displayName": "Article title",
+        "purpose": "First-level Markdown headings."
+      },
+      "section": {
+        "displayName": "Section heading",
+        "purpose": "Second-level Markdown headings."
+      },
+      "subsection": {
+        "displayName": "Subsection heading",
+        "purpose": "Third-level Markdown headings."
+      },
+      "body": {
+        "displayName": "Reading text",
+        "purpose": "Selectable article prose."
+      },
+      "navigation": {
+        "displayName": "Page navigation",
+        "purpose": "Compact links in the documentation index."
+      },
+      "label": {
+        "displayName": "Secondary label",
+        "purpose": "Navigation groups and secondary context."
+      },
       "code": {
         "displayName": "Code text",
         "purpose": "Exact syntax-coloured source in copyable code panels; uses the Recursive Mono family for the selected pen, with SkribbleMonoPlayful as the default."
@@ -155,9 +173,21 @@
         "value": "Curves.easeInOutCubic",
         "purpose": "Flutter's drawing curve; not a CSS token."
       },
-      { "name": "pressure-duration", "value": "120ms", "purpose": "Restrained default button ink response." },
-      { "name": "redraw-duration", "value": "360ms", "purpose": "Intentional button re-inking." },
-      { "name": "response-curve", "value": "Curves.easeOutCubic", "purpose": "Flutter button ink response curve." },
+      {
+        "name": "pressure-duration",
+        "value": "120ms",
+        "purpose": "Restrained default button ink response."
+      },
+      {
+        "name": "redraw-duration",
+        "value": "360ms",
+        "purpose": "Intentional button re-inking."
+      },
+      {
+        "name": "response-curve",
+        "value": "Curves.easeOutCubic",
+        "purpose": "Flutter button ink response curve."
+      },
       {
         "name": "anchor-scroll",
         "value": "220ms",
@@ -165,10 +195,22 @@
       }
     ],
     "breakpoints": [
-      { "name": "paired-font-specimens", "value": "560px" },
-      { "name": "narrow-display", "value": "650px" },
-      { "name": "persistent-navigation", "value": "1050px" },
-      { "name": "table-of-contents", "value": "1440px" }
+      {
+        "name": "paired-font-specimens",
+        "value": "560px"
+      },
+      {
+        "name": "narrow-display",
+        "value": "650px"
+      },
+      {
+        "name": "persistent-navigation",
+        "value": "1050px"
+      },
+      {
+        "name": "table-of-contents",
+        "value": "1440px"
+      }
     ]
   },
   "components": [
@@ -186,7 +228,7 @@
       "refersTo": "button-outline",
       "description": "Wired outline action; preview illustrates ink hierarchy, not the seeded painter.",
       "html": "<button class=\"ds-outline\">Replay the drawing</button>",
-      "css": ".ds-outline{font-family:SkribbleNoto,system-ui,sans-serif;color:#2a1a40;background:transparent;border:1.5px solid #45385b;padding:12px 20px;font-size:14px;cursor:pointer}.ds-outline:hover{border-color:#2a1a40}.ds-outline:focus-visible{outline:2px solid #2a1a40;outline-offset:4px}.ds-outline:active{border-color:#2a1a40}"
+      "css": ".ds-outline{font-family:SkribbleNoto,system-ui,sans-serif;color:#2a1a40;background:transparent;border:1.5px solid #4a3861;padding:12px 20px;font-size:14px;cursor:pointer}.ds-outline:hover{border-color:#2a1a40}.ds-outline:focus-visible{outline:2px solid #2a1a40;outline-offset:4px}.ds-outline:active{border-color:#2a1a40}"
     },
     {
       "name": "Text action",
@@ -202,7 +244,7 @@
       "refersTo": "search",
       "description": "Single ink rectangle with a legible hint and stronger focus stroke; Flutter supplies rough geometry.",
       "html": "<input class=\"ds-search\" aria-label=\"Find a documentation page\" placeholder=\"Find a page…\">",
-      "css": ".ds-search{font-family:SkribbleNoto,system-ui,sans-serif;background:#ffffff;color:#2a1a40;border:1.5px solid #635876;border-radius:12px;padding:14px 12px;font-size:16px;max-width:100%}.ds-search::placeholder{color:#6c5984;opacity:1}.ds-search:hover{cursor:text}.ds-search:focus-visible{outline:0;border-color:#2a1a40}"
+      "css": ".ds-search{font-family:SkribbleNoto,system-ui,sans-serif;background:#ffffff;color:#2a1a40;border:1.5px solid #6c5984;border-radius:12px;padding:14px 12px;font-size:16px;max-width:100%}.ds-search::placeholder{color:#6c5984;opacity:1}.ds-search:hover{cursor:text}.ds-search:focus-visible{outline:0;border-color:#2a1a40}"
     },
     {
       "name": "Selected navigation",
@@ -210,14 +252,14 @@
       "refersTo": "navigation-selected",
       "description": "Quiet page links have no permanent underline. Selection, hover, and keyboard focus use rough paper fields; this HTML approximates the Flutter painter.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Documentation\"><a href=\"#welcome\" aria-current=\"page\">Hello, Skribble</a><a href=\"#start\">Getting started</a></nav>",
-      "css": ".ds-nav{font-family:SkribbleNoto,system-ui,sans-serif;font-size:13px}.ds-nav a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;color:#2a1a40;padding:9px 12px;text-decoration:none;border-radius:8px}.ds-nav a:hover{background:#eee9f0}.ds-nav a[aria-current]{background:#fadb2c}.ds-nav a:focus-visible{outline:2px solid #2a1a40;outline-offset:-1.5px}"
+      "css": ".ds-nav{font-family:SkribbleNoto,system-ui,sans-serif;font-size:14px}.ds-nav a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;color:#2a1a40;padding:9px 12px;text-decoration:none;border-radius:8px}.ds-nav a:hover{background:#ddf3ff}.ds-nav a[aria-current]{background:#fadb2c;font-weight:600;box-shadow:0 0 0 2px #2a1a40 inset}.ds-nav a:focus-visible{outline:2px solid #2a1a40;outline-offset:-1.5px}"
     },
     {
-      "name": "Hatched card",
+      "name": "Washed card",
       "kind": "card",
-      "description": "Illustrates a WiredCard's optional hachure. Local golden note colour is example-specific; Flutter uses actual seeded rough lines.",
-      "html": "<article class=\"ds-card\"><strong>A tiny plan for today</strong><p>Leave a little room for the unexpected.</p></article>",
-      "css": ".ds-card{font-family:SkribbleNoto,system-ui,sans-serif;color:#2a1a40;border:1px solid #958ea3;padding:22px;background:#f1faff}.ds-card strong{font-size:22px}.ds-card p{font-size:14px;line-height:1.65}"
+      "description": "A home page card in one of the theme's washes, pale by day and deep at night. Flutter draws the rough outline and the fill.",
+      "html": "<article class=\"ds-card\"><strong>A tiny plan for today</strong><p>Make something delightful</p><p>Water the flower</p></article>",
+      "css": ".ds-card{font-family:SkribbleNoto,system-ui,sans-serif;color:#2a1a40;border:1px solid #958ea3;padding:20px;border-radius:12px;background:#fdf4c6}.ds-card strong{font-size:20px}.ds-card p{font-size:14px;line-height:1.65}"
     },
     {
       "name": "Source panel",
@@ -225,21 +267,22 @@
       "refersTo": "code-block",
       "description": "Rough code-paper panel with syntax colour and an independent quiet Copy code action. This preview approximates the painter; Flutter preserves exact source for selection and copying.",
       "html": "<section class=\"ds-code\"><button type=\"button\">Copy code</button><pre>Text(<span class=\"ds-string\">'Make something lovely'</span>);</pre></section>",
-      "css": ".ds-code{background:#eee9f0;color:#2a1a40;border-radius:8px;padding:18px;font-family:SkribbleMonoPlayful,monospace}.ds-code button{display:block;min-height:44px;padding:9px 12px;margin-left:auto;color:#2a1a40;background:transparent;border:0;border-radius:8px;font:inherit;cursor:pointer}.ds-code button:hover{background:#eee9f0}.ds-code button:focus-visible{outline:2px solid #2a1a40;outline-offset:-1.5px}.ds-code pre{font-family:inherit;font-size:14px;line-height:1.7;overflow-x:auto}.ds-string{color:#35634b}"
+      "css": ".ds-code{background:#f2edff;color:#2a1a40;border-radius:8px;padding:18px;font-family:SkribbleMonoPlayful,monospace}.ds-code button{display:block;min-height:44px;padding:9px 12px;margin-left:auto;color:#2a1a40;background:transparent;border:0;border-radius:8px;font:inherit;cursor:pointer}.ds-code button:hover{background:#e9e0ff}.ds-code button:focus-visible{outline:2px solid #2a1a40;outline-offset:-1.5px}.ds-code pre{font-family:inherit;font-size:14px;line-height:1.7;overflow-x:auto}.ds-string{color:#1d6a45}"
     },
     {
       "name": "Roughness toolbar",
       "kind": "custom",
       "description": "Gentle, Playful, and Expressive cascade through rough geometry and code lettering. Playful starts selected. HTML illustrates choice styling; Flutter owns switching and seeded outlines.",
       "html": "<div class=\"ds-presets\" aria-label=\"Roughness\"><button>Gentle</button><button aria-pressed=\"true\">Playful</button><button>Expressive</button></div>",
-      "css": ".ds-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-family:SkribbleNoto,system-ui,sans-serif}.ds-presets button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:#2a1a40;cursor:pointer}.ds-presets button:hover{background:#eee9f0}.ds-presets button[aria-pressed=true]{background:#fadb2c}.ds-presets button:focus-visible{outline:2px solid #2a1a40;outline-offset:-1.5px}"
+      "css": ".ds-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-family:SkribbleNoto,system-ui,sans-serif}.ds-presets button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:#2a1a40;cursor:pointer}.ds-presets button:hover{background:#ddf3ff}.ds-presets button[aria-pressed=true]{background:#fadb2c;box-shadow:0 0 0 2px #2a1a40 inset}.ds-presets button:focus-visible{outline:2px solid #2a1a40;outline-offset:-1.5px}"
     }
   ],
   "narrative": {
     "northStar": "A little ink. A lot of possibility.",
-    "overview": "The documentation is a working expression of the Wired identity: white paper, hand-lettered indigo text, rough outlines, restrained marker overlap, and coloured hatching. Playful is the default. The toolbar offers Gentle, Playful, and Expressive, changing the rough geometry and code lettering throughout the site; prose stays in plain skribble Noto.\n\nReading space stays calm around the interactive ink. Examples use compiled Wired controls with typed edits and matching source. Paired Casual and Linear font specimens share a multiline editor and comparison controls. The binding product constraints are readable, selectable documentation on phones and desktops, keyboard navigation, accessible controls, and reduced-motion support; see [PRODUCT.md](PRODUCT.md).",
+    "overview": "The documentation is a working expression of the Wired identity: white paper, hand-lettered indigo text, rough outlines, restrained marker overlap, and coloured hatching. Playful is the default. The toolbar offers Gentle, Playful, and Expressive, changing the rough geometry and code lettering throughout the site; prose stays in plain skribble Noto.\n\nEvery page opens on a small meadow with an animal of its own, by day or by night, and ends on a lawn. Reading space stays calm between them. Examples use compiled Wired controls with typed edits and matching source. Paired Casual and Linear font specimens share a multiline editor and comparison controls. The binding product constraints are readable, selectable documentation on phones and desktops, keyboard navigation, accessible controls, and reduced-motion support; see [PRODUCT.md](PRODUCT.md).",
     "keyCharacteristics": [
-      "White paper and deep indigo ink.",
+      "White paper and deep indigo ink by day; white ink on a deep indigo night.",
+      "A meadow at the head of every page and a colour for every section.",
       "Plain skribble Noto and seed-stable rough geometry.",
       "Colour and hatching on working examples.",
       "Open reading space with compact navigation.",
@@ -267,11 +310,11 @@
       "Do retain slight marker overlap and coloured hatching where the component uses them.",
       "Do keep filled action text backed by opaque colour during redraw.",
       "Do preserve ordinary selection, accessible labels, keyboard focus, and reduced-motion behavior.",
-      "Do scope example palettes through the local Wired theme."
+      "Do take every colour from the theme, in examples too, so it works by day and by night."
     ],
     "donts": [
       "Don't replace the Wired identity with generic rounded controls or an invented shadow scale.",
-      "Don't treat a home example's composition or palette as mandatory for all documentation pages.",
+      "Don't hardcode a colour or fade a wash: use docsPanel, accentAt, or WiredPalette.",
       "Don't create extra rendered blank lines to separate copied paragraphs.",
       "Don't reset interactive choices when replaying decorative ink."
     ]

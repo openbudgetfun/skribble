@@ -310,7 +310,7 @@ A color picker with a hand-drawn grid of color swatches. Each swatch is a sketch
 // Live example: color-picker
 HookBuilder(
   builder: (context) {
-    final selected = useState(const Color(0xffe8957d));
+    final selected = useState(WiredPalette.tangerine);
     return WiredColorPicker(
       selectedColor: selected.value,
       onColorChanged: (color) => selected.value = color,

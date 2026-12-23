@@ -114,7 +114,7 @@ Widget _mapFeatures(ExampleSettings settings) => HookBuilder(
                         LatLng(51.5242, -0.0778),
                         LatLng(51.5260, -0.0740),
                       ],
-                      color: Color(0xffb2533d),
+                      color: WiredPalette.tomato,
                       strokeWidth: 4,
                     ),
                   ],
@@ -175,9 +175,7 @@ Widget _mapLocation(ExampleSettings settings) => HookBuilder(
                       width: 180,
                       height: 150,
                       child: ColoredBox(
-                        color: dark
-                            ? const Color(0xFF272E32)
-                            : const Color(0xFFF6F2E9),
+                        color: dark ? WiredPalette.night : WiredPalette.paper,
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -190,8 +188,8 @@ Widget _mapLocation(ExampleSettings settings) => HookBuilder(
                                     Container(
                                       height: 5,
                                       color: dark
-                                          ? const Color(0xFF42494D)
-                                          : const Color(0xFFE2DCCF),
+                                          ? WiredPalette.dusk
+                                          : WiredPalette.lilac,
                                     ),
                                 ],
                               ),
@@ -204,8 +202,8 @@ Widget _mapLocation(ExampleSettings settings) => HookBuilder(
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: dark
-                                      ? const Color(0xFFD6DBDC)
-                                      : const Color(0xFF666052),
+                                      ? WiredPalette.mutedPaper
+                                      : WiredPalette.mutedInk,
                                 ),
                               ),
                             ),

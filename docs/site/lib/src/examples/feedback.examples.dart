@@ -89,7 +89,7 @@ Widget _materialBanner(ExampleSettings settings) => HookBuilder(
     return visible.value
         ? WiredMaterialBanner(
             content: Text(settings.label),
-            backgroundColor: const Color(0xffdde4c9),
+            backgroundColor: WiredTheme.of(context).accentAt(3),
             actions: [
               WiredTextButton(
                 onPressed: () => visible.value = false,

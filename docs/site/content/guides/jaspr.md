@@ -1,9 +1,9 @@
 ---
-title: Using skribble on Jaspr (Web)
+title: Using skribble on Jaspr (web)
 description: Server-rendered hand-drawn components for Jaspr sites with skribble_jaspr — zero client JavaScript, seeded ink, and CSS theming.
 ---
 
-# Using skribble on Jaspr (Web)
+# Using skribble on Jaspr (web)
 
 [`skribble_jaspr`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_jaspr) brings skribble's hand-drawn look to [Jaspr](https://jaspr.site) sites. Its components draw rough borders, sketched fills, highlights, and doodles while Jaspr renders HTML, so static and server-rendered pages ship plain SVG and need **no client JavaScript**.
 

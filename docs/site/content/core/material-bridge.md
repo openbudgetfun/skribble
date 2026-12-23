@@ -1,9 +1,9 @@
 ---
-title: Material Bridge
+title: Material bridge
 description: The quarantined compatibility layer for Material and Cupertino interop -- convert themes both ways, mix Material and Wired widgets, and migrate a real app one screen at a time.
 ---
 
-# Material Bridge
+# Material bridge
 
 The Material bridge is a **transitional compatibility layer**. Its job is to let an existing Flutter app adopt skribble incrementally — a button here, a card there — without rewriting its app shell first. It is not skribble's intended architecture, and the documentation used to present it as "skribble sitting alongside Material". It is not.
 

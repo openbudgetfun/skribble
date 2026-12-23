@@ -1,9 +1,9 @@
 ---
-title: Testing Widgets
+title: Testing widgets
 description: Comprehensive guide to testing skribble widgets, including the pumpWired test host, required test categories, full example test files, and coverage tracking.
 ---
 
-# Testing Widgets
+# Testing widgets
 
 Every skribble widget ships with comprehensive widget tests. This guide covers the test structure, the `pumpWired()` test host, required test categories, and how to run and track tests.
 

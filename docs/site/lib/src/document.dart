@@ -60,10 +60,27 @@ class DocDocument {
   ///
   /// Parsed on first use, so startup only reads every page's frontmatter for
   /// the navigation and parses just the page being shown.
-  late final List<md.Node> nodes = md.Document(
-    extensionSet: md.ExtensionSet.gitHubWeb,
-    encodeHtml: false,
-  ).parseLines(source.split('\n'));
+  ///
+  /// It always holds a [titleNode]: a page that writes its title only in the
+  /// frontmatter gets the heading from there.
+  late final List<md.Node> nodes = _parse();
+
+  List<md.Node> _parse() {
+    final nodes = md.Document(
+      extensionSet: md.ExtensionSet.gitHubWeb,
+      encodeHtml: false,
+    ).parseLines(source.split('\n'));
+
+    return [
+      if (!nodes.any(_isTitle)) md.Element.text('h1', title),
+      ...nodes,
+    ];
+  }
+
+  static bool _isTitle(md.Node node) => node is md.Element && node.tag == 'h1';
+
+  /// The heading that titles the page.
+  late final md.Element titleNode = nodes.firstWhere(_isTitle) as md.Element;
 
   /// Stable, unique fragment identifiers, including repeated heading names.
   late final Map<md.Element, String> headingIds = _headingIds(nodes);

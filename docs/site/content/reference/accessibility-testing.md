@@ -1,9 +1,9 @@
 ---
-title: Accessibility Testing
+title: Accessibility testing
 description: Guide for testing skribble widgets with screen readers and accessibility tools.
 ---
 
-# Accessibility Testing
+# Accessibility testing
 
 This guide covers how to test skribble widgets for accessibility, including screen reader testing, semantic tree inspection, and keyboard navigation.
 

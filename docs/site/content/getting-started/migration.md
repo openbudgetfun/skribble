@@ -1,10 +1,10 @@
 ---
-title: Migration Guide
+title: Migration guide
 description: How to migrate an existing Flutter app from Material Design to skribble's hand-drawn aesthetic.
 order: 6
 ---
 
-# Migration Guide
+# Migration guide
 
 This guide walks you through migrating an existing Flutter app from Material Design to skribble's hand-drawn aesthetic. The migration is straightforward because skribble's Wired widgets follow similar APIs to their Material counterparts.
 
@@ -228,7 +228,6 @@ Card(
 // Live example: card
 WiredCard(
   color: const Color(0xffff6b4a),
-  fill: true,
   child: Center(child: Text('Make something lovely')),
 )
 ```

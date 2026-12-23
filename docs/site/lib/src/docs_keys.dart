@@ -47,6 +47,9 @@ abstract final class DocsKeys {
   static ValueKey<String> roughness(String level) =>
       ValueKey('docs-roughness-$level');
 
+  /// Turns the documentation from day to night, and back.
+  static const ValueKey<String> dayNight = ValueKey('docs-day-night');
+
   /// A rendered example's preview area.
   static ValueKey<String> preview(String id) => ValueKey('preview-$id');
 
@@ -79,6 +82,10 @@ abstract final class DocsKeys {
 
   /// A navigation destination identified by its canonical route.
   static ValueKey<String> page(String path) => ValueKey('docs-page-$path');
+
+  /// The one thing to do on a page, from a paragraph that is only a link in
+  /// bold.
+  static const ValueKey<String> action = ValueKey('docs-action');
 
   /// Replays the homepage illustration.
   static const ValueKey<String> replay = ValueKey('docs-replay');

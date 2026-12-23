@@ -3,7 +3,6 @@ part of 'catalog.dart';
 /// @docs-example card
 Widget _card(ExampleSettings settings) => WiredCard(
   color: settings.color,
-  fill: settings.enabled,
   child: Center(child: Text(settings.label)),
 );
 
@@ -32,7 +31,7 @@ Widget _divider(ExampleSettings settings) => const WiredDivider();
 /// @docs-example avatar
 Widget _avatar(ExampleSettings settings) => const WiredAvatar(
   radius: 32,
-  backgroundColor: Color(0xffe8b59e),
+  backgroundColor: WiredPalette.bubblegum,
   child: Text('SK'),
 );
 
@@ -42,7 +41,7 @@ Widget _gridTile(ExampleSettings settings) => SizedBox(
   child: WiredGridTile(
     footer: WiredGridTileBar(title: Text(settings.label)),
     onTap: () {},
-    child: const ColoredBox(color: Color(0xffdde4c9)),
+    child: const WiredMeadow(semanticLabel: 'A spring meadow'),
   ),
 );
 
@@ -141,7 +140,6 @@ Widget _scrollbar(ExampleSettings settings) => HookBuilder(
 Widget _scaffold(ExampleSettings settings) => SizedBox(
   height: 240,
   child: WiredScaffold(
-    backgroundColor: const Color(0xffeef1df),
     appBar: const WiredAppBar(title: Text('A little sketchbook')),
     body: Center(child: Text(settings.label)),
   ),

@@ -29,3 +29,4 @@ export 'src/wired_animated_emoji.dart' show WiredAnimatedEmoji;
 export 'src/wired_emoji.dart'
     show WiredEmoji, emojiDrawConfig, emojiDrawingFor, emojiDrawingForArt;
 export 'src/wired_emoji_text.dart' show WiredEmojiText, emojiSpans;
+export 'src/wired_meadow_friend.dart' show MeadowFriend, WiredMeadowFriend;

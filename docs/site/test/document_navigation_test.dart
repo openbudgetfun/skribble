@@ -74,7 +74,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     final paragraph = tester.renderObject<RenderParagraph>(
-      find.byType(RichText).first,
+      // After the page's title.
+      find.byType(RichText).last,
     );
     final text = paragraph.text.toPlainText();
     final start = text.indexOf('installation');

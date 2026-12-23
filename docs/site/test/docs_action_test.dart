@@ -36,19 +36,22 @@ void main() {
       await tester.pumpAndSettle();
 
       Color? fill(String label) {
-        final box = tester.widget<Container>(
+        final box = tester.widget<DecoratedBox>(
           find.descendant(
             of: find.widgetWithText(DocsAction, label),
-            matching: find.byType(Container),
+            matching: find.byType(DecoratedBox),
           ),
         );
-        return (box.decoration as RoughBoxDecoration?)?.fillStyle?.color;
+        return switch (box.decoration) {
+          RoughBoxDecoration(:final fillStyle) => fillStyle?.color,
+          _ => null,
+        };
       }
 
       expect(fill('Next'), isNull);
       await mouse.moveTo(tester.getCenter(find.text('Next')));
       await tester.pumpAndSettle();
-      expect(fill('Next'), theme.tintAt(1, amount: .16));
+      expect(fill('Next'), theme.docsPanel(1));
       await mouse.moveTo(tester.getCenter(find.text('Here')));
       await tester.pumpAndSettle();
       expect(fill('Next'), isNull);

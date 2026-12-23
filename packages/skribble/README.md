@@ -4,7 +4,7 @@
 
 Hand-drawn UI components for Flutter. Every widget looks like it was sketched by hand, with APIs that feel familiar if you know Material and Cupertino.
 
-**[Live demo](https://openbudgetfun.github.io/skribble/storybook/)** · **[Docs](https://openbudgetfun.github.io/skribble/)** · **[Quick Start](https://openbudgetfun.github.io/skribble/getting-started/quick-start)** · **[Pub](https://pub.dev/packages/skribble)**
+**[Live demo](https://openbudgetfun.github.io/skribble/storybook/)** · **[Docs](https://openbudgetfun.github.io/skribble/)** · **[Quick start](https://openbudgetfun.github.io/skribble/getting-started/quick-start)** · **[Pub](https://pub.dev/packages/skribble)**
 
 ## Getting Started
 

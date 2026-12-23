@@ -80,7 +80,8 @@ Widget _chartInteractive(ExampleSettings settings) => HookBuilder(
                 : WiredPriceSeries.candlesticks,
             overlays: indicators.value ? const [WiredSma(period: 5)] : const [],
             panes: const [WiredVolumePane()],
-            style: WiredChartStyle(
+            style: WiredChartStyle.fromTheme(
+              WiredTheme.of(context),
               handDrawn: ink.value,
               roughness: settings.amount / 2,
             ),

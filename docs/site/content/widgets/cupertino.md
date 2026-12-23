@@ -1,9 +1,9 @@
 ---
-title: Cupertino Parity
+title: Cupertino parity
 description: Hand-drawn Cupertino-style widgets in skribble — activity indicators, list sections, search fields, timer pickers, and form sections.
 ---
 
-# Cupertino Parity
+# Cupertino parity
 
 `WiredCupertinoButton.filled` uses the theme accent with a solid wash and contrasting text. Destructive dialog actions use the theme error ink.
 
@@ -96,7 +96,6 @@ An iOS-style list tile with the same leading / title / subtitle / trailing API a
 WiredCupertinoListTile(
   title: Text('Make something lovely'),
   subtitle: const Text('Saved for a rainy day'),
-  backgroundColor: const Color(0xffdde4c9),
   onTap: () {},
 )
 ```

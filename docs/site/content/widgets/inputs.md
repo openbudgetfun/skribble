@@ -536,6 +536,8 @@ A Cupertino-styled slider with a sketchy track and thumb. Mirrors the `Cupertino
 
 It reports a slider role, its value, and increase and decrease actions (one division, or a tenth of the range when continuous) to assistive technology, and accepts an optional `semanticLabel`. Divisions are counted from `min`, so a 1–4 range in two steps lands on 1, 2.5, and 4. Under right-to-left text the minimum sits at the right. A range whose `min` equals `max` keeps the thumb at the start.
 
+The chosen part of the track is as thick as `WiredSlider`'s and fills with `activeColor`, or the theme's `activeColor` when you leave it out.
+
 ```dart
 // Live example: cupertino-slider
 HookBuilder(

@@ -269,37 +269,7 @@ void main() {
           'preset for every painter below this scope. |\n',
     );
 
-    testWidgets('fit the reading column without splitting identifiers', (
-      tester,
-    ) async {
-      useViewport(tester, const Size(1440, 900));
-      await tester.pumpWidget(
-        DocsApp(documents: [home, table], initialLocation: table.path),
-      );
-      await tester.pumpAndSettle();
-
-      final grid = find.byType(Table);
-      expect(
-        find.ancestor(of: grid, matching: find.byType(SingleChildScrollView)),
-        findsOneWidget, // Only the document scroll view.
-      );
-      for (final identifier in [
-        'disabledTextColor',
-        'WiredRoughness',
-        'Color(0xFFFEFEFE)',
-      ]) {
-        final cell = tester.renderObject<RenderParagraph>(
-          find.text(identifier, findRichText: true),
-        );
-        expect(
-          _lineCount(cell),
-          equals(1),
-          reason: '$identifier should stay on one line',
-        );
-      }
-    });
-
-    testWidgets('scroll sideways when columns cannot fit a phone', (
+    testWidgets('stack each row under its name on a phone', (
       tester,
     ) async {
       useViewport(tester, const Size(390, 844));
@@ -308,16 +278,24 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final scrollers = tester.widgetList<SingleChildScrollView>(
-        find.ancestor(
-          of: find.byType(Table),
-          matching: find.byType(SingleChildScrollView),
-        ),
-      );
-      expect(
-        scrollers.map((scroller) => scroller.scrollDirection),
-        contains(Axis.horizontal),
-      );
+      expect(find.byType(Table), findsNothing);
+      Offset at(String text) =>
+          tester.getTopLeft(find.text(text, findRichText: true));
+      // Every other cell sits beside its own heading, all on the screen.
+      final name = at('disabledTextColor');
+      for (final (heading, value) in [
+        ('Type', 'WiredRoughness'),
+        ('Default', 'Color(0xFFFEFEFE)'),
+      ]) {
+        expect(at(heading).dy, greaterThan(name.dy));
+        expect((at(heading).dy - at(value).dy).abs(), lessThan(8));
+        expect(at(value).dx, greaterThan(at(heading).dx));
+        expect(
+          tester.getBottomRight(find.text(value, findRichText: true)).dx,
+          lessThan(390),
+        );
+      }
+      expect(find.text('Field', findRichText: true), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

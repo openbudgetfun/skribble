@@ -1,9 +1,9 @@
 ---
-title: Build a Custom Widget
+title: Build a custom widget
 description: Step-by-step guide to building a new skribble widget from scratch, including theming, accessibility, repaint isolation, and comprehensive tests.
 ---
 
-# Build a Custom Widget
+# Build a custom widget
 
 This guide walks through building a complete skribble widget from file creation to storybook integration. Every skribble widget follows the same pattern: extend `HookWidget`, read the theme, use rough decorations, wrap with `buildWiredElement()`, and ship with tests.
 

@@ -1,10 +1,10 @@
 ---
-title: Quick Start
+title: Quick start
 description: Build, run, and test a minimal Flutter app with SkribbleApp and a handful of hand-drawn widgets.
 order: 2
 ---
 
-# Quick Start
+# Quick start
 
 This page walks you through a minimal skribble app. By the end you will have a running Flutter app with a hand-drawn app bar, button, text input, and checkbox -- all styled by a single `WiredThemeData` -- and a widget test for it.
 
@@ -271,7 +271,7 @@ Every Wired widget follows the same pattern:
 
 ## Next steps
 
-- [Your First Widget](/getting-started/first-widget) -- deeper dive into individual widgets and event handling
+- [Your first widget](/getting-started/first-widget) -- deeper dive into individual widgets and event handling
 - [Theming](/getting-started/theming) -- change colors, stroke width, and roughness
 - [Widget Reference](/widgets/buttons) -- browse the full catalog of more than 100 widgets
 

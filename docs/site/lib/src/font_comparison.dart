@@ -175,7 +175,10 @@ class _Specimen extends HookWidget {
         children: [
           Text(
             _labels[font] ?? font.name,
-            style: const TextStyle(fontSize: 13, color: Color(0xff716275)),
+            style: TextStyle(
+              fontSize: 14,
+              color: WiredTheme.of(context).docsQuietInk,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
@@ -183,7 +186,7 @@ class _Specimen extends HookWidget {
             key: DocsKeys.fontSpecimen(font.name, level?.name ?? 'original'),
             style: TextStyle(
               inherit: false,
-              color: const Color(0xff2a1a40),
+              color: WiredTheme.of(context).textColor,
               fontFamily: family,
               package: original == null ? font.package : null,
               fontSize: size,

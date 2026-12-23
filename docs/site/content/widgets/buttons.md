@@ -470,7 +470,7 @@ A Cupertino-style press-opacity button with a hand-drawn rounded rectangle borde
 // Live example: cupertino-button
 WiredCupertinoButton(
   onPressed: true ? () {} : null,
-  color: const Color(0xffe8957d),
+  color: WiredPalette.tangerine,
   borderRadius: BorderRadius.circular(8),
   child: Text('Make something lovely'),
 )

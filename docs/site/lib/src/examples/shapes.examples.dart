@@ -19,7 +19,7 @@ Widget _roundedCanvas(ExampleSettings settings) => Builder(
         painter: WiredRoundedRectangleBase(
           borderRadius: BorderRadius.circular(settings.radius),
           borderColor: theme.borderColor,
-          fillColor: const Color(0xffde987d),
+          fillColor: theme.accentAt(5),
           strokeWidth: theme.strokeWidth,
         ),
         fillerType: settings.fill,
@@ -56,7 +56,7 @@ Widget _painterUsage1(ExampleSettings settings) => Builder(
       height: 140,
       child: WiredCanvas(
         painter: WiredRectangleBase(
-          fillColor: const Color(0xfff6dfd5),
+          fillColor: theme.accentAt(0),
           borderColor: theme.borderColor,
           leftIndent: 10,
           rightIndent: 10,
@@ -70,13 +70,15 @@ Widget _painterUsage1(ExampleSettings settings) => Builder(
 /// @docs-example painter-usage-2
 Widget _painterUsage2(ExampleSettings settings) => Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 80,
       height: 80,
       child: WiredCanvas(
         painter: WiredCircleBase(
           diameterRatio: 0.9,
-          fillColor: Color(0xffebc569),
+          fillColor: theme.accentAt(2),
+          borderColor: theme.borderColor,
         ),
         fillerType: RoughFilter.solidFiller,
       ),
@@ -108,18 +110,20 @@ Widget _painterUsage3(ExampleSettings settings) => Builder(
 /// @docs-example painter-usage-4
 Widget _painterUsage4(ExampleSettings settings) => Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 240,
       height: 140,
       child: WiredCanvas(
         painter: WiredRoundedRectangleBase(
-          borderRadius: BorderRadius.only(
+          borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20),
             bottomRight: Radius.circular(20),
           ),
-          fillColor: Color(0xFFF5F0E1),
+          fillColor: theme.accentAt(4),
+          borderColor: theme.borderColor,
         ),
-        fillerType: RoughFilter.noFiller,
+        fillerType: RoughFilter.solidFiller,
       ),
     );
   },
@@ -130,8 +134,8 @@ Widget _painterUsage5(ExampleSettings settings) => Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return SizedBox(
-      width: 16,
-      height: 10,
+      width: 48,
+      height: 30,
       child: WiredCanvas(
         painter: WiredInvertedTriangleBase(
           borderColor: theme.borderColor,
@@ -145,11 +149,15 @@ Widget _painterUsage5(ExampleSettings settings) => Builder(
 /// @docs-example painter-usage-6
 Widget _painterUsage6(ExampleSettings settings) => Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 200,
       height: 100,
       child: WiredCanvas(
-        painter: WiredRectangleBase(),
+        painter: WiredRectangleBase(
+          fillColor: theme.accentAt(3),
+          borderColor: theme.borderColor,
+        ),
         fillerType: RoughFilter.hachureFiller,
       ),
     );
@@ -165,7 +173,7 @@ Widget _painterUsage7(ExampleSettings settings) => Builder(
       height: 140,
       child: WiredCanvas(
         painter: WiredCircleBase(
-          fillColor: const Color(0xffaecfda),
+          fillColor: theme.accentAt(1),
           borderColor: theme.borderColor,
         ),
         fillerType: RoughFilter.zigZagFiller,
@@ -185,6 +193,7 @@ Widget _decorationUsage1(ExampleSettings settings) => Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return Container(
+      padding: kWiredInkPadding,
       decoration: BoxDecoration(
         border: Border.all(color: theme.borderColor, width: 2),
         borderRadius: BorderRadius.circular(8),
@@ -199,6 +208,7 @@ Widget _decorationUsage2(ExampleSettings settings) => Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return Container(
+      padding: kWiredInkPadding,
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
@@ -220,10 +230,7 @@ Widget _decorationUsage3(ExampleSettings settings) => Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.circle,
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xff456c5c),
-        ),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.accentAt(3)),
       ),
     );
   },
@@ -239,10 +246,7 @@ Widget _decorationUsage4(ExampleSettings settings) => Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.ellipse,
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xffb2533d),
-        ),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.accentAt(5)),
       ),
     );
   },
@@ -274,10 +278,7 @@ Widget _decorationUsage6(ExampleSettings settings) => Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
-        borderStyle: const RoughDrawingStyle(
-          width: 1.5,
-          color: Color(0xff716275),
-        ),
+        borderStyle: RoughDrawingStyle(width: 1.5, color: theme.borderColor),
         borderRadius: BorderRadius.circular(12),
       ),
       child: const Column(
@@ -295,25 +296,23 @@ Widget _decorationUsage6(ExampleSettings settings) => Builder(
 /// @docs-example decoration-usage-7
 Widget _decorationUsage7(ExampleSettings settings) => Builder(
   builder: (context) {
+    final theme = WiredTheme.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: RoughBoxDecoration(
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xff9b542d),
-        ),
-        fillStyle: const RoughDrawingStyle(width: 1, color: Color(0xfff6dfd5)),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.borderColor),
+        fillStyle: RoughDrawingStyle(width: 1, color: theme.accentAt(5)),
         filler: HachureFiller(FillerConfig.build(hachureGap: 20)),
         drawConfig: DrawConfig.build(roughness: 1.5, seed: 7),
       ),
-      child: const Row(
+      child: Row(
         children: [
           WiredIcon(
-            icon: IconData(0xe33d, fontFamily: 'MaterialIcons'),
-            color: Color(0xff9b542d),
+            icon: const IconData(0xe33d, fontFamily: 'MaterialIcons'),
+            color: theme.borderColor,
           ),
-          SizedBox(width: 12),
-          Expanded(child: Text('This is an important note.')),
+          const SizedBox(width: 12),
+          const Expanded(child: Text('This is an important note.')),
         ],
       ),
     );
@@ -329,20 +328,14 @@ Widget _decorationUsage8(ExampleSettings settings) => Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
-        borderStyle: const RoughDrawingStyle(
-          width: 1,
-          color: Color(0xff456c5c),
-        ),
-        fillStyle: const RoughDrawingStyle(
-          width: 0.5,
-          color: Color(0xffeef1df),
-        ),
+        borderStyle: RoughDrawingStyle(width: 1, color: theme.borderColor),
+        fillStyle: RoughDrawingStyle(width: 0.5, color: theme.accentAt(3)),
         filler: SolidFiller(FillerConfig.defaultConfig),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: const Text(
+      child: Text(
         'flutter',
-        style: TextStyle(color: Color(0xff456c5c), fontSize: 12),
+        style: TextStyle(color: theme.onColor(theme.accentAt(3)), fontSize: 14),
       ),
     );
   },
@@ -351,18 +344,13 @@ Widget _decorationUsage8(ExampleSettings settings) => Builder(
 /// @docs-example decoration-usage-9
 Widget _decorationUsage9(ExampleSettings settings) => Builder(
   builder: (context) {
+    final theme = WiredTheme.of(context);
     return Container(
       width: 200,
       height: 100,
       decoration: RoughBoxDecoration(
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xFF1A2B3C),
-        ),
-        fillStyle: const RoughDrawingStyle(
-          width: 1,
-          color: Color(0xFFE8E8E8),
-        ),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.borderColor),
+        fillStyle: RoughDrawingStyle(width: 1, color: theme.accentAt(0)),
         drawConfig: DrawConfig.build(roughness: 1.5),
         filler: HachureFiller(),
       ),
@@ -380,7 +368,7 @@ Widget _themeDrawing1(ExampleSettings settings) => Builder(
       height: 140,
       child: WiredCanvas(
         painter: WiredRectangleBase(
-          fillColor: theme.fillColor,
+          fillColor: theme.accentAt(4),
           borderColor: theme.borderColor,
         ),
         fillerType: RoughFilter.hachureFiller,
@@ -395,6 +383,7 @@ Widget _themeDrawing2(ExampleSettings settings) => Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return Container(
+      padding: kWiredInkPadding,
       decoration: RoughBoxDecoration(
         borderStyle: RoughDrawingStyle(width: 2, color: theme.borderColor),
         drawConfig: DrawConfig.build(roughness: 0.3), // very smooth
@@ -405,24 +394,26 @@ Widget _themeDrawing2(ExampleSettings settings) => Builder(
 );
 
 /// @docs-example pen-presets
-Widget _penPresets(ExampleSettings settings) => WiredTheme(
-  data: WiredThemeData(pen: settings.pen),
-  child: SizedBox(
-    width: 300,
-    child: WiredCard(
-      height: null,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(settings.label, style: const TextStyle(fontSize: 18)),
-            const SizedBox(height: 12),
-            const WiredDivider(),
-            const SizedBox(height: 12),
-            WiredButton(onPressed: () {}, child: const Text('Ink it')),
-          ],
+Widget _penPresets(ExampleSettings settings) => Builder(
+  builder: (context) => WiredTheme(
+    data: WiredTheme.of(context).copyWith(pen: settings.pen),
+    child: SizedBox(
+      width: 300,
+      child: WiredCard(
+        height: null,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(settings.label, style: const TextStyle(fontSize: 18)),
+              const SizedBox(height: 12),
+              const WiredDivider(),
+              const SizedBox(height: 12),
+              WiredButton(onPressed: () {}, child: const Text('Ink it')),
+            ],
+          ),
         ),
       ),
     ),

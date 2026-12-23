@@ -45,6 +45,7 @@ class WiredNavigationDrawer extends HookWidget {
     return buildWiredElement(
       child: Drawer(
         width: width,
+        backgroundColor: theme.fillColor,
         child: Stack(
           children: [
             // Hand-drawn right border

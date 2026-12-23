@@ -138,7 +138,7 @@ Widget _iconToggle(ExampleSettings settings) => HookBuilder(
 /// @docs-example cupertino-button
 Widget _cupertino(ExampleSettings settings) => WiredCupertinoButton(
   onPressed: settings.enabled ? () {} : null,
-  color: const Color(0xffe8957d),
+  color: WiredPalette.tangerine,
   borderRadius: BorderRadius.circular(settings.radius),
   child: Text(settings.label),
 );

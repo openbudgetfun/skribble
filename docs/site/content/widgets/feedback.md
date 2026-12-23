@@ -426,7 +426,7 @@ HookBuilder(
     return visible.value
         ? WiredMaterialBanner(
             content: Text('Make something lovely'),
-            backgroundColor: const Color(0xffdde4c9),
+            backgroundColor: WiredTheme.of(context).accentAt(3),
             actions: [
               WiredTextButton(
                 onPressed: () => visible.value = false,
@@ -521,4 +521,4 @@ Notebook uses `WiredThemeData.surfaceStrokeWidth` for cards and rules, `controlS
 
 ## More loading styles
 
-See [Loaders and skeletons](/widgets/loading) for six animated ink rhythms, drawing flourishes, pencil placeholders, and overlays that preserve component layout. `WiredLoadingIndicator` now shares the orbit renderer and respects reduced motion and disabled ticker scopes.
+See [Loading and skeletons](/widgets/loading) for six animated ink rhythms, drawing flourishes, pencil placeholders, and overlays that preserve component layout. `WiredLoadingIndicator` now shares the orbit renderer and respects reduced motion and disabled ticker scopes.

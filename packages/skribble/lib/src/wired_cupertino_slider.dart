@@ -6,6 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
+import 'wired_track_pen.dart';
 
 /// A hand-drawn slider corresponding to Flutter's `CupertinoSlider`.
 ///
@@ -77,7 +78,6 @@ class WiredCupertinoSlider extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final enabled = onChanged != null;
-    final effectiveActiveColor = activeColor ?? theme.activeColor;
     final effectiveInactiveColor =
         inactiveColor ?? theme.tintAt(1, amount: .16);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -180,13 +180,12 @@ class WiredCupertinoSlider extends HookWidget {
                         left: activeLeft,
                         width: activeWidth,
                         child: SizedBox(
-                          height: _trackHeight,
+                          height: kWiredTrackBar,
                           child: WiredCanvas(
-                            painter: WiredRoundedRectangleBase(
-                              strokeWidth: theme.strokeWidth,
-                              borderRadius: BorderRadius.circular(2),
-                              fillColor: effectiveActiveColor,
-                              borderColor: theme.borderColor,
+                            drawConfig: wiredTrackConfig(theme),
+                            painter: wiredTrackBar(
+                              theme,
+                              color: activeColor,
                             ),
                             fillerType: RoughFilter.solidFiller,
                           ),

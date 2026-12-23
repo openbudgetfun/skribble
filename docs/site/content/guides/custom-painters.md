@@ -1,9 +1,9 @@
 ---
-title: Custom Painters
+title: Custom painters
 description: How to create custom shape painters that plug into skribble's rough-drawing engine, from extending WiredPainterBase to composing shapes with WiredCanvas.
 ---
 
-# Custom Painters
+# Custom painters
 
 skribble's rendering pipeline is built on a small set of composable primitives. When the built-in rectangle, circle, line, and rounded rectangle painters do not cover your shape, you can create a custom painter that plugs into the same rough engine.
 

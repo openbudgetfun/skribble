@@ -1,9 +1,9 @@
 ---
-title: Theme System
+title: Theme system
 description: Deep dive into WiredThemeData, the WiredTheme scope, Material color scheme generation, theme cascading, and dynamic theming.
 ---
 
-# Theme System
+# Theme system
 
 Every Wired widget reads its colors, stroke width, and roughness from a shared theme. The theme system has four parts: `WiredThemeData` (the data), `WiredThemeScope` (the Material-free inherited scope), `WiredTheme` (the same scope plus Material text-style sync), and the app shell (`SkribbleApp`, or `WiredMaterialApp` for apps that still need `MaterialApp`).
 
@@ -592,7 +592,7 @@ Builder(
       height: 140,
       child: WiredCanvas(
         painter: WiredRectangleBase(
-          fillColor: theme.fillColor,
+          fillColor: theme.accentAt(4),
           borderColor: theme.borderColor,
         ),
         fillerType: RoughFilter.hachureFiller,
@@ -611,6 +611,7 @@ Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return Container(
+      padding: kWiredInkPadding,
       decoration: RoughBoxDecoration(
         borderStyle: RoughDrawingStyle(width: 2, color: theme.borderColor),
         drawConfig: DrawConfig.build(roughness: 0.3), // very smooth
