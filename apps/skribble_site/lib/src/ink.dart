@@ -212,7 +212,10 @@ Component doodle({
   svg.write('>');
 
   for (final (index, mark) in marks.indexed) {
-    final ink = RoughSvg.fromDrawable(mark.drawable).compact(fractionDigits: 1);
+    final ink = RoughSvg.fromDrawable(
+      mark.drawable,
+      lightRepeats: stretch,
+    ).compact(fractionDigits: 1);
     final solid = ink.solid;
     final sketch = ink.sketch;
     final outline = ink.outline;
@@ -254,6 +257,15 @@ Component doodle({
         '<path class="ink-line" d="$outline" pathLength="1" '
         'fill="none" stroke="${mark.stroke.paint}" '
         'stroke-width="${_n(mark.width)}" '
+        'stroke-linecap="round" stroke-linejoin="round"/>',
+      );
+    }
+
+    if (!mark.nib && ink.repeat.isNotEmpty) {
+      svg.write(
+        '<path class="ink-line" d="${ink.repeat}" pathLength="1" '
+        'fill="none" stroke="${mark.stroke.paint}" '
+        'stroke-width="${_n(mark.width * RoughPen.ink.repeatWidth)}" '
         'stroke-linecap="round" stroke-linejoin="round"/>',
       );
     }

@@ -110,7 +110,7 @@ class WiredCupertinoTimerPicker extends HookWidget {
                 initialItem: hour.value,
                 onSelectedItemChanged: (i) => update(newHour: i),
                 children: [
-                  for (var i = 0; i < 24; i++) Text('${_twoDigits(i)} hours'),
+                  for (var i = 0; i < 24; i++) Text(_count(i, 'hour')),
                 ],
               ),
             ),
@@ -123,7 +123,7 @@ class WiredCupertinoTimerPicker extends HookWidget {
                   update(newMinute: i * minuteInterval),
               children: [
                 for (var i = 0; i < 60 ~/ minuteInterval; i++)
-                  Text('${_twoDigits(i * minuteInterval)} minutes'),
+                  Text(_count(i * minuteInterval, 'minute')),
               ],
             ),
           ),
@@ -137,7 +137,7 @@ class WiredCupertinoTimerPicker extends HookWidget {
                     update(newSecond: i * secondInterval),
                 children: [
                   for (var i = 0; i < 60 ~/ secondInterval; i++)
-                    Text('${_twoDigits(i * secondInterval)} seconds'),
+                    Text(_count(i * secondInterval, 'second')),
                 ],
               ),
             ),
@@ -146,5 +146,7 @@ class WiredCupertinoTimerPicker extends HookWidget {
     );
   }
 
-  String _twoDigits(int value) => value.toString().padLeft(2, '0');
+  /// "00 hours", "01 hour", "02 hours".
+  String _count(int value, String unit) =>
+      '${value.toString().padLeft(2, '0')} $unit${value == 1 ? '' : 's'}';
 }

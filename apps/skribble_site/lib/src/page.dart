@@ -3,6 +3,7 @@ import 'package:jaspr/server.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
 import 'package:skribble_site/src/assets.dart';
+import 'package:skribble_site/src/band_edge.dart';
 import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
@@ -342,7 +343,7 @@ class SiteFooter extends StatelessComponent {
 
     return el('footer', [
       // Every page ends in the meadow, and the links stand on its grass.
-      const Meadow(seed: 8, sun: true),
+      const Meadow(seed: 255, sun: true),
       el('div', [
         el('div', [
           column('Learn', const [
@@ -372,6 +373,7 @@ class SiteFooter extends StatelessComponent {
             ),
           ], 'footer-note'),
         ], 'footer-grid'),
+        lawnDaisies(12),
       ], 'footer-ground'),
     ], 'site-footer');
   }
@@ -401,7 +403,7 @@ class LandingPage extends StatelessComponent {
         el('div', const [
           SkyScenery(classes: 'sky-scenery'),
           Hero(),
-          Meadow(seed: 21),
+          Meadow(seed: 498),
         ], 'spring spring--hero'),
         const Marquee(),
         const FillGallery(),

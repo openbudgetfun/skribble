@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/testing.dart';
+import 'package:skribble_icons/skribble_icons.dart';
 import 'package:skribble_storybook/app.dart';
 
 import 'support/skribble_fonts.dart';
@@ -38,7 +39,10 @@ const List<({double width, double textScale})> _screens = [
 ];
 
 void main() {
-  setUpAll(loadSkribbleFonts);
+  setUpAll(() async {
+    registerSkribbleIcons();
+    await loadSkribbleFonts();
+  });
 
   for (final screen in _screens) {
     for (final route in _routes) {

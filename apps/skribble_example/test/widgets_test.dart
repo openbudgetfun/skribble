@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_example/app.dart';
 import 'package:skribble_example/widgets/meadow_page.dart';
+import 'package:skribble_example/widgets/panel_title.dart';
 import 'package:skribble_example/widgets/tinted_card.dart';
 
 void main() {
@@ -60,6 +61,70 @@ void main() {
     });
   });
 
+  group('PanelTitle', () {
+    const title = PanelTitle('Tips', wash: 2, doodle: WiredDoodleKind.leaf);
+
+    testWidgets('is a heading, swiped in its wash', (tester) async {
+      final semantics = tester.ensureSemantics();
+      for (final theme in [day, night]) {
+        await pump(tester, const Center(child: title), theme: theme);
+        expect(
+          tester.getSemantics(find.text('Tips')),
+          isSemantics(label: 'Tips', isHeader: true),
+        );
+        expect(
+          tester.widget<WiredHighlight>(find.byType(WiredHighlight)).color,
+          theme.accentAt(2),
+        );
+        expect(
+          tester.widget<WiredDoodle>(find.byType(WiredDoodle)).fillColor,
+          theme.accentAt(2),
+        );
+      }
+      semantics.dispose();
+    });
+
+    testWidgets('keeps its drawing in the far corner, both ways round', (
+      tester,
+    ) async {
+      final doodle = find.byType(WiredDoodle);
+      await pump(tester, const Center(child: title));
+      expect(
+        tester.getRect(doodle).left,
+        greaterThan(tester.getRect(find.text('Tips')).right),
+      );
+      await pump(
+        tester,
+        const Directionality(
+          textDirection: TextDirection.rtl,
+          child: Center(child: title),
+        ),
+      );
+      expect(
+        tester.getRect(doodle).right,
+        lessThan(tester.getRect(find.text('Tips')).left),
+      );
+    });
+
+    testWidgets('wraps a long name beside its drawing', (tester) async {
+      await pump(
+        tester,
+        Center(
+          child: PanelTitle(
+            'A long name for one panel ' * 3,
+            wash: 0,
+            doodle: WiredDoodleKind.sun,
+          ),
+        ),
+        size: const Size(320, 640),
+      );
+      expect(
+        tester.getRect(find.byType(WiredHighlight)).right,
+        lessThanOrEqualTo(tester.getRect(find.byType(WiredDoodle)).left),
+      );
+    });
+  });
+
   group('TintedCard', () {
     const child = Key('child');
     const card = TintedCard(wash: 3, child: SizedBox(key: child, height: 40));
@@ -79,7 +144,7 @@ void main() {
       expect(tester.widget<WiredCard>(paper).color, tint);
       expect(
         WiredTheme.of(tester.element(paper)).borderColor,
-        WiredPalette.mix(night.accentAt(3), tint, .75),
+        night.accentAt(3),
       );
     });
 

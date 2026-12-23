@@ -56,7 +56,6 @@ class WiredLogo extends WiredBaseWidget {
       // leaving other colourways and explicit face colours in control.
       final night =
           theme.markerColor == WiredPalette.sunshine &&
-          theme.fillColor == WiredPalette.night &&
           theme.textColor == WiredPalette.paper;
       final face =
           faceColor ?? (night ? WiredPalette.nightFace : theme.markerColor);

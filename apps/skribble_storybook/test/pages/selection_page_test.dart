@@ -58,7 +58,9 @@ void main() {
         await scrollToSection(tester, 'WiredCupertinoTimerPicker'),
         findsOneWidget,
       );
-      expect(find.text('00 minutes'), findsOneWidget);
+      // The hour and a half it starts at.
+      expect(find.text('01 hour'), findsOneWidget);
+      expect(find.text('30 minutes'), findsOneWidget);
     });
 
     testWidgets('navigates back to home', (tester) async {

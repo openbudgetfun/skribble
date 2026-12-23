@@ -258,7 +258,7 @@ Builder(
 
 ## WiredTimePicker
 
-A time picker with hand-drawn clock face, clock hands, and drag-to-adjust hour/minute fields. The inline widget streams changes through `onTimeSelected`.
+A time picker with a hand-drawn clock whose hands turn under a finger, and hour and minute fields that drag up and down. The inline widget streams changes through `onTimeSelected`.
 
 Each hour and minute cell is at least 72 by 56 pixels and grows with its numerals, so they never touch the ink.
 
@@ -274,10 +274,11 @@ Builder(
 
 ### Notes
 
-- The clock face is a soft sky tint (`theme.tintAt(1)`) with pen ticks at the hours and numerals at 12, 3, 6, and 9. Both hands are ink; the long minute hand ends in a knob in the theme's `accentColor`, the part to drag, so the two read apart at a glance.
+- The hour is picked first: its field takes the theme's `markerColor`, and its hand ends in a knob of the same colour. Tap the face or drag round it to turn that hand. Tap the minutes to turn the other one. The hour hand keeps the half of the day it is in; the fields count all 24 hours.
+- The clock face is a sheet of the theme's paper with pen ticks at the hours and numerals at 12, 3, 6, and 9.
 - `showWiredTimePicker` opens a dialog containing `WiredTimePicker` plus hand-drawn Cancel/OK buttons; it returns the selected `TimeOfDay`, or `null` when cancelled or dismissed.
 - Hours wrap modulo 24 (23 → 00) and minutes modulo 60 (00 → 59) when dragged.
-- Each field can also be focused with Tab and changed with the up and down arrow keys; a focused field draws a heavier pen.
+- Each field can also be focused with Tab and changed with the up and down arrow keys; a focused field is the one the clock sets, and wears the same ring as a focused button.
 - Screen readers announce the fields as `Hour` and `Minute` with their values and can raise or lower them with their adjust gestures.
 - With large text the hour and minute fields shrink to fit the picker instead of running past its edge, and the digits keep `kWiredInkPadding` from the field's ink.
 

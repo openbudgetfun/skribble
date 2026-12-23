@@ -41,12 +41,13 @@ const notebookCactus = '''
     <path d="M76 79v4m12-4v4m-11 6q4 5 9-1"/>
     <path fill="var(--tangerine)" d="M40 132l11 51q28 7 60 0l11-50Z"/>
     <path fill="var(--coral)" d="M34 121Q80 116 128 119L126 136Q74 141 34 137Z"/>
-    <path d="M52 151l11 10 10-10 10 10 10-10 10 10 10-11M99 177l9-9m-16 10 12-12m-20 11 9-8" stroke-width="1.8"/>
+    <path d="M52 151l11 10 10-10 10 10 10-10 10 10 10-11" stroke-width="1.8"/>
+    <path class="note-cloud" d="M20 208C3 207 2 189 18 187C20 173 41 171 49 181C58 171 80 172 87 181C97 171 118 173 122 183C139 178 153 188 145 199C142 206 136 208 128 208Z"/>
   </g>
 </svg>
 ''';
 
 /// The notebook arrow illustration.
 const notebookArrow = '''
-<svg viewBox="0 0 70 172" aria-hidden="true"><path d="M65 164Q2 156 15 9M4 24L16 7L27 23" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 -34 70 206" aria-hidden="true"><path d="M65 164Q-4 150 16 -25M4 -11L17 -28L28 -12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 ''';

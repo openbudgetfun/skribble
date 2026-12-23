@@ -322,7 +322,7 @@ class WiredSvgIcon extends HookWidget {
 /// Material icons that are line drawings already (arrows, chevrons, a tick, and
 /// the outlined home, search, mail, and so on) are drawn with the matching
 /// `SkribbleGlyphs`: one stroke of the pen for each line, whichever catalog is
-/// registered. Everything else, and any icon given a [fillStyle] or
+/// registered. Everything else, and any icon given a sketched [fillStyle] or a
 /// [markerColor] of its own, is resolved through the registered icon catalog
 /// (see `registerSkribbleIcons`).
 ///
@@ -393,7 +393,10 @@ class WiredIcon extends StatelessWidget {
     final line = material ? kSkribbleGlyphLines[icon.codePoint] : null;
     // A catalog traces both edges of a line, which doubles it. Only its
     // silhouettes can be coloured in, though.
-    final plain = fillStyle == WiredIconFillStyle.marker && markerColor == null;
+    final plain =
+        markerColor == null &&
+        (fillStyle == WiredIconFillStyle.marker ||
+            fillStyle == WiredIconFillStyle.solid);
     final data =
         (plain ? line : null) ??
         lookupMaterialRoughIcon(icon) ??

@@ -116,6 +116,9 @@ class WiredActivatable extends HookWidget {
         SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
       },
       child: GestureDetector(
+        // A control without a drawn frame still takes a tap anywhere in it,
+        // rather than handing the gaps in its ink to whatever is underneath.
+        behavior: HitTestBehavior.opaque,
         onTap: canActivate ? onActivate : null,
         onTapDown: canActivate && states != null
             ? (_) => setPressed(true)
@@ -138,10 +141,10 @@ class WiredActivatable extends HookWidget {
               // Drawn just outside the control so it never sits on top of
               // the control's own outline.
               const Positioned(
-                left: -_ringGap,
-                top: -_ringGap,
-                right: -_ringGap,
-                bottom: -_ringGap,
+                left: -kWiredFocusRingGap,
+                top: -kWiredFocusRingGap,
+                right: -kWiredFocusRingGap,
+                bottom: -kWiredFocusRingGap,
                 child: IgnorePointer(child: WiredFocusRing()),
               ),
           ],
@@ -152,7 +155,7 @@ class WiredActivatable extends HookWidget {
 }
 
 /// How far the focus ring sits outside the focused control.
-const double _ringGap = 4;
+const double kWiredFocusRingGap = 4;
 
 /// The hand-drawn outline that marks keyboard focus on a skribble control.
 ///
@@ -162,14 +165,20 @@ const double _ringGap = 4;
 /// `Positioned` a few pixels outside the control.
 class WiredFocusRing extends StatelessWidget {
   /// Creates a focus ring.
-  const WiredFocusRing({super.key});
+  const WiredFocusRing({
+    super.key,
+    this.borderRadius = const BorderRadius.all(Radius.circular(10)),
+  });
+
+  /// The ring's corners, a little rounder than those of what it surrounds.
+  final BorderRadius borderRadius;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return WiredCanvas(
       painter: WiredRoundedRectangleBase(
-        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        borderRadius: borderRadius,
         strokeWidth: theme.strokeWidth,
         borderColor: theme.borderColor,
       ),

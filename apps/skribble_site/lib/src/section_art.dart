@@ -6,6 +6,8 @@ import 'dart:math' as math;
 import 'package:jaspr/dom.dart' show RawText;
 import 'package:jaspr/jaspr.dart';
 
+import 'package:skribble_site/src/hand_ink.dart';
+
 /// The spring drawing beside each section's heading.
 ///
 /// Every colour is a custom property, so a drawing follows the page's
@@ -38,10 +40,10 @@ enum SectionArt {
   /// The drawing.
   Component get component => RawText(
     '<svg class="section-art section-art--$name" viewBox="0 0 240 200" '
-    'aria-hidden="true" focusable="false">$_ink</svg>',
+    'aria-hidden="true" focusable="false">${handInked(_shapes)}</svg>',
   );
 
-  String get _ink => switch (this) {
+  String get _shapes => switch (this) {
     rainbow => _rainbow,
     jar => _jar,
     wateringCan => _wateringCan,
@@ -67,10 +69,10 @@ enum CardArt {
   /// The drawing.
   Component get component => RawText(
     '<svg class="card-art" viewBox="0 0 64 64" aria-hidden="true" '
-    'focusable="false">$_ink</svg>',
+    'focusable="false">${handInked(_shapes, width: 1.8)}</svg>',
   );
 
-  String get _ink => switch (this) {
+  String get _shapes => switch (this) {
     butterfly =>
       '<g transform="translate(32 32) rotate(14) scale(1.15)">$_butterfly</g>',
     pencil =>
@@ -242,12 +244,17 @@ final String _bunting = () {
   return '<path d="M6 62Q120 118 236 58"/>'
       '$flags'
       // A bird rests on the string.
-      '<path fill="var(--lilac)" d="M138 80Q114 74 118 54 124 34 144 38 '
-      '152 24 166 28 180 32 178 48 178 74 152 80Q144 82 138 80Z"/>'
-      '<path fill="var(--sun)" d="M178 42l13 4-13 7Z"/>'
-      '<path d="M166 42v2M128 54Q142 68 152 52" class="fine"/>'
-      '<path fill="var(--lilac)" d="M119 58L98 50Q100 64 118 68Z"/>'
-      '<path d="M142 81l-1 9m12-10v8" class="fine"/>'
+      '<g transform="translate(0 -11)">'
+      '<path d="M143 90v9m-4 0h8M156 90v8m-4 0h8" class="fine"/>'
+      '<path fill="var(--lilac)" d="M130 66L103 54Q100 70 124 82Z"/>'
+      '<path fill="var(--lilac)" d="M122 72Q120 92 148 92 177 92 181 60 '
+      '183 30 157 28 135 28 133 50 131 62 122 72Z"/>'
+      '<path fill="var(--pink)" d="M128 64Q146 58 161 67 155 84 140 83 '
+      '129 80 128 64Z"/>'
+      '<ellipse fill="var(--ink)" cx="164" cy="46" rx="2.2" ry="3"/>'
+      '<ellipse stroke="none" fill="var(--pink)" cx="169" cy="57" rx="5" '
+      'ry="3.4"/>'
+      '<path fill="var(--sun)" d="M180 46l14 6-14 6Z"/></g>'
       '<path fill="var(--sun)" d="M40 14q2 12 14 14-12 3-14 15-3-12-14-15 '
       '12-2 14-14Z"/>';
 }();

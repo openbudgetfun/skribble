@@ -896,23 +896,19 @@ fn rendered_components_match_flutter() {
 						.color
 						.expect("input text colour"),
 				);
+				// The field keeps its own frame; the ring round it is the same one
+				// `focus_ring` checks on a button.
 				let indicator =
 					find_node(&tester, root, |props, _| props.focus_indicator().is_some())
 						.expect("focus indicator");
-				let vectors = collect_vectors(&tester, indicator);
+				let ring = collect_vectors(&tester, indicator);
+				assert!(!ring.is_empty());
+				let mut vectors = collect_vectors(&tester, root);
+				// The ring is drawn after the frame, and the text draws none.
+				vectors.truncate(vectors.len() - ring.len());
 				let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
-				let mut recipe =
+				let recipe =
 					recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
-				// The focused outline goes over the idle frame, which keeps its
-				// paper.
-				let frame = recipe_from_vectors(
-					&collect_vectors(&tester, root),
-					None,
-					&expected,
-					&number(radius),
-				);
-				recipe.fill_style = frame.fill_style;
-				recipe.fill = frame.fill;
 				checker.check_recipe(case, key, &recipe);
 			});
 		}

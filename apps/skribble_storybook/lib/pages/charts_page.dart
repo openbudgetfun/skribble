@@ -6,6 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/skribble_charts.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -38,7 +39,7 @@ class ChartsPage extends HookWidget {
     final saved = useState<WiredChartWorkspace?>(null);
     final savedInterval = useState(1);
     final status = useState(
-      'Illustrative prices. No live exchange connection.',
+      'Illustrative prices, not live.',
     );
     useListenable(annotations);
     useListenable(note);
@@ -117,7 +118,7 @@ class ChartsPage extends HookWidget {
               tagline: 'Markets, in ink.',
               caption: 'Sample SOL / USDC prices',
               seed: 9,
-              guest: '🐂',
+              guest: MeadowFriend.bull,
               sky: 4,
             ),
             SizedBox(height: gutter >= 24 ? 24 : 20),
@@ -132,10 +133,10 @@ class ChartsPage extends HookWidget {
                   Padding(
                     // In line with the title on its band.
                     padding: EdgeInsets.fromLTRB(
-                      20,
+                      gutter >= 24 ? 20 : 18,
                       12,
-                      gutter >= 24 ? 20 : 15,
-                      gutter >= 24 ? 20 : 16,
+                      gutter >= 24 ? 20 : 18,
+                      gutter >= 24 ? 20 : 18,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -143,44 +144,49 @@ class ChartsPage extends HookWidget {
                         // How the prices are drawn, then what they are drawn on.
                         // On a phone the four ways to draw them sit close enough
                         // to share a row.
-                        Wrap(
-                          spacing: 32,
-                          runSpacing: 4,
-                          children: [
-                            Wrap(
-                              spacing: gutter >= 24 ? 8 : 2,
-                              runSpacing: 4,
-                              children: [
-                                for (final value in WiredPriceSeries.values)
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: gutter >= 24 ? 0 : 2,
+                          ),
+                          child: Wrap(
+                            spacing: 32,
+                            runSpacing: 4,
+                            children: [
+                              Wrap(
+                                spacing: gutter >= 24 ? 8 : 2,
+                                runSpacing: 4,
+                                children: [
+                                  for (final value in WiredPriceSeries.values)
+                                    _ChartChoice(
+                                      label: _seriesLabel(value),
+                                      selected: series.value == value,
+                                      onPressed: () => series.value = value,
+                                    ),
+                                ],
+                              ),
+                              Wrap(
+                                spacing: gutter >= 24 ? 8 : 2,
+                                runSpacing: 4,
+                                children: [
+                                  // Ticks mark these two as switches of their own
+                                  // rather than one more choice.
                                   _ChartChoice(
-                                    label: _seriesLabel(value),
-                                    selected: series.value == value,
-                                    onPressed: () => series.value = value,
+                                    ticked: true,
+                                    label: 'Ink',
+                                    selected: handDrawn.value,
+                                    onPressed: () =>
+                                        handDrawn.value = !handDrawn.value,
                                   ),
-                              ],
-                            ),
-                            Wrap(
-                              spacing: gutter >= 24 ? 8 : 2,
-                              runSpacing: 4,
-                              children: [
-                                // Ticks mark these two as switches of their own
-                                // rather than one more choice.
-                                _ChartChoice(
-                                  ticked: true,
-                                  label: 'Ink',
-                                  selected: handDrawn.value,
-                                  onPressed: () =>
-                                      handDrawn.value = !handDrawn.value,
-                                ),
-                                _ChartChoice(
-                                  ticked: true,
-                                  label: 'Night',
-                                  selected: onNight,
-                                  onPressed: () => night.value = !onNight,
-                                ),
-                              ],
-                            ),
-                          ],
+                                  _ChartChoice(
+                                    ticked: true,
+                                    label: 'Night',
+                                    selected: onNight,
+                                    onPressed: () => night.value = !onNight,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 12),
                         // The chart sits on its own sheet of paper, inked round like
@@ -190,7 +196,10 @@ class ChartsPage extends HookWidget {
                           height: null,
                           padding: EdgeInsets.zero,
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
+                            // A phone gives the room to the plot.
+                            padding: gutter >= 24
+                                ? const EdgeInsets.fromLTRB(12, 12, 12, 20)
+                                : const EdgeInsets.fromLTRB(4, 12, 4, 16),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -260,6 +269,7 @@ class ChartsPage extends HookWidget {
                         Wrap(
                           spacing: 8,
                           runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             for (final minutes in [1, 5, 15])
                               _ChartChoice(
@@ -286,10 +296,33 @@ class ChartsPage extends HookWidget {
                                   controller.scrollToLatest();
                                 },
                               ),
-                            _ChartChoice(
-                              label: 'Stream',
-                              selected: live.value,
-                              onPressed: () => live.value = !live.value,
+                            // On or off rather than an interval, so it is a
+                            // switch of its own.
+                            Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                start: gutter >= 24 ? 8 : 0,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: 10,
+                                children: [
+                                  WiredSwitch(
+                                    key: ChartDemoKeys.choice('Stream'),
+                                    value: live.value,
+                                    semanticLabel: 'Stream',
+                                    onChanged: (value) => live.value = value,
+                                  ),
+                                  // The switch names itself, and the word
+                                  // beside it turns it on too.
+                                  GestureDetector(
+                                    excludeFromSemantics: true,
+                                    onTap: () => live.value = !live.value,
+                                    child: const ExcludeSemantics(
+                                      child: Text('Stream'),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
@@ -707,6 +740,7 @@ class _PanelTitle extends HookWidget {
     doodle: switch (index) {
       1 => WiredDoodleKind.butterfly,
       2 => WiredDoodleKind.sun,
+      3 => WiredDoodleKind.sprout,
       _ => WiredDoodleKind.heart,
     },
   );

@@ -260,10 +260,14 @@ class WiredGlass extends HookWidget {
     Color? wash;
     switch (variant) {
       case WiredGlassVariant.regular:
-        surface = paper.withValues(alpha: frost);
+        // On night paper the frost is moonlit, or the pane would look like
+        // clear glass over a dark sky.
+        surface = (dark ? WiredPalette.mix(theme.textColor, paper, .24) : paper)
+            .withValues(alpha: frost);
       case WiredGlassVariant.clear:
-        // White ink needs more of the night behind it than ink needs of day.
-        surface = paper.withValues(alpha: frosted ? frost : (dark ? .5 : .12));
+        // White ink needs a little more of the night behind it than ink needs
+        // of day, but not so much that the pane looks frosted.
+        surface = paper.withValues(alpha: frosted ? frost : (dark ? .2 : .12));
       case WiredGlassVariant.tinted:
         // A clean tint of the wash, mixed as pigment before the page shows
         // through. On night paper a mix would go muddy, so the wash stays
@@ -280,10 +284,12 @@ class WiredGlass extends HookWidget {
     final shape = borderRadius == null
         ? const StadiumBorder()
         : RoundedRectangleBorder(borderRadius: borderRadius!);
-    final rimColor = variant == WiredGlassVariant.prominent
-        ? theme.onColor(surface.withValues(alpha: 1))
-        : theme.borderColor;
-    final rimAlpha = highContrast ? 1.0 : style.rimStrength;
+    // Prominent glass is a primary action, so it is ruled as every other one
+    // is, in the page's own ink.
+    final rimColor = theme.borderColor;
+    final rimAlpha = highContrast || variant == WiredGlassVariant.prominent
+        ? 1.0
+        : style.rimStrength;
 
     final groupKey = BackdropGroup.of(context)?.backdropKey;
     // Clear glass only softens what is behind it, so shapes stay shapes.
@@ -292,7 +298,7 @@ class WiredGlass extends HookWidget {
         (highContrast
             ? 2
             : variant == WiredGlassVariant.clear
-            ? (dark ? .5 : .3)
+            ? .3
             : 1);
     final filter = ui.ImageFilter.compose(
       outer: ColorFilter.matrix(_saturation(style.saturation)),

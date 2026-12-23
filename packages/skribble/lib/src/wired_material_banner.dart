@@ -64,14 +64,14 @@ class WiredMaterialBanner extends HookWidget {
     }, const []);
 
     // A soft highlighter tint, so the banner reads as a note pinned to the
-    // page rather than more paper. On night paper it takes a night tint of
-    // the marker, and the full marker glows in its outline.
+    // page rather than more paper. At night it takes the evening tint every
+    // other surface has, and its outline keeps the marker's glow.
     final night = theme.fillColor.computeLuminance() < 0.2;
     final bgColor =
         backgroundColor ??
         (night
             ? WiredPalette.nightTint(theme.markerColor, theme.fillColor)
-            : WiredPalette.mix(theme.markerColor, theme.fillColor, 0.3));
+            : WiredPalette.mix(theme.markerColor, theme.fillColor, 0.5));
     final outline = night && backgroundColor == null
         ? theme.markerColor
         : theme.surfaceBorderColor(bgColor);

@@ -64,6 +64,14 @@ class WiredThemeData {
   /// The paper: the fill inside controls and surfaces.
   final Color fillColor;
 
+  /// The other ink [onColor] can choose, for words on a bright wash. Null uses
+  /// [fillColor].
+  ///
+  /// [inkOn] sets it on a dark panel. The paper there is lifted towards the
+  /// panel, and a label on a marker or an accent still wants the page's own
+  /// darkest ink.
+  final Color? washInkColor;
+
   /// The highlighter wash under selected things: navigation indicators,
   /// selected chips and segments, toggle buttons, and `WiredHighlight`.
   ///
@@ -168,6 +176,7 @@ class WiredThemeData {
     this.disabledTextColor = WiredPalette.mutedInk,
     this.errorColor = WiredPalette.cherry,
     this.fillColor = WiredPalette.paper,
+    this.washInkColor,
     this.markerColor = WiredPalette.sunshine,
     this.accentColor = WiredPalette.tomato,
     this.activeColor = WiredPalette.sky,
@@ -264,6 +273,7 @@ class WiredThemeData {
           disabledTextColor == other.disabledTextColor &&
           errorColor == other.errorColor &&
           fillColor == other.fillColor &&
+          washInkColor == other.washInkColor &&
           markerColor == other.markerColor &&
           accentColor == other.accentColor &&
           activeColor == other.activeColor &&
@@ -286,7 +296,7 @@ class WiredThemeData {
     textColor,
     disabledTextColor,
     errorColor,
-    fillColor,
+    Object.hash(fillColor, washInkColor),
     markerColor,
     accentColor,
     activeColor,
@@ -317,6 +327,7 @@ class WiredThemeData {
     Color? disabledTextColor,
     Color? errorColor,
     Color? fillColor,
+    Color? washInkColor,
     Color? markerColor,
     Color? accentColor,
     Color? activeColor,
@@ -340,6 +351,7 @@ class WiredThemeData {
       disabledTextColor: disabledTextColor ?? this.disabledTextColor,
       errorColor: errorColor ?? this.errorColor,
       fillColor: fillColor ?? this.fillColor,
+      washInkColor: washInkColor ?? this.washInkColor,
       markerColor: markerColor ?? this.markerColor,
       accentColor: accentColor ?? this.accentColor,
       activeColor: activeColor ?? this.activeColor,
@@ -363,7 +375,7 @@ class WiredThemeData {
 
   /// A soft tint of [accentAt] for large surfaces: [amount] of the wash mixed
   /// into [fillColor] in the OKLab colour space, the same colour as CSS
-  /// `color-mix(in oklab, wash 30%, paper)`.
+  /// `color-mix(in oklab, wash 38%, paper)`.
   ///
   /// Use it for page sections, panels, and banners that should carry colour
   /// without the full wash shouting. Ink stays readable on it in light and
@@ -395,7 +407,14 @@ class WiredThemeData {
             _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
         ? borderColor
         : fillColor;
-    return WiredPalette.mix(ink, base, weight);
+    // A panel glowing on night paper is brighter than the paper of the fields
+    // in it, so a rule drawn on it takes more ink to show as well.
+    final onPanel = night && wash == null && washInkColor != null;
+    return WiredPalette.mix(
+      ink,
+      base,
+      onPanel ? (weight + 1) / 2 - .1 : weight,
+    );
   }
 
   /// A stronger outline for idle controls. Focus and selection keep the
@@ -421,12 +440,15 @@ class WiredThemeData {
   );
 
   /// Whichever of [textColor] and [fillColor] reads better on [background]:
-  /// the colour for a label, icon, or number drawn on a wash.
-  Color onColor(Color background) =>
-      _contrastRatio(background, textColor) >=
-          _contrastRatio(background, fillColor)
-      ? textColor
-      : fillColor;
+  /// the colour for a label, icon, or number drawn on a wash. Where
+  /// [washInkColor] is set, it stands in for [fillColor].
+  Color onColor(Color background) {
+    final other = washInkColor ?? fillColor;
+    return _contrastRatio(background, textColor) >=
+            _contrastRatio(background, other)
+        ? textColor
+        : other;
+  }
 
   /// This theme with its ink swapped for one that reads on [wash], for
   /// content drawn on a coloured surface such as a card washed with
@@ -435,20 +457,36 @@ class WiredThemeData {
   /// Returns this theme when [textColor] already reads better on [wash] than
   /// [fillColor]: indigo ink on any vivid wash in light themes. On night paper,
   /// where the ink is light, it swaps ink and paper, so text, icons, and
-  /// outlines inside a sunshine card turn dark.
+  /// outlines inside a sunshine card turn dark. On a dark panel, such as one
+  /// tinted with [WiredPalette.nightTint], the ink stays light and the paper of
+  /// the fields and buttons inside takes some of the panel's colour, so they sit
+  /// on it instead of looking cut out of it.
   ///
   /// The quieter inks follow: on a deep wash such as grape they darken until
   /// [secondaryTextColor] keeps 5:1 contrast, or as near as the ink itself
   /// comes to it, because thin handwriting reads lighter than it measures.
   WiredThemeData inkOn(Color wash) {
-    final theme = onColor(wash) == textColor
+    final other = washInkColor ?? fillColor;
+    final onPanel =
+        fillColor.computeLuminance() < .2 &&
+        wash != fillColor &&
+        onColor(wash) == textColor;
+    final theme = onPanel
+        ? copyWith(
+            softenBorders: softenBorders,
+            fillColor: WiredPalette.mix(wash, fillColor, .3),
+            washInkColor: other,
+            disabledTextColor: _legibleOn(wash, disabledTextColor, 4.5),
+          )
+        : onColor(wash) == textColor
         ? this
         : copyWith(
-            borderColor: fillColor,
+            borderColor: other,
             softenBorders: softenBorders,
-            textColor: fillColor,
+            textColor: other,
             fillColor: textColor,
-            disabledTextColor: fillColor.withValues(alpha: 0.7),
+            washInkColor: textColor,
+            disabledTextColor: other.withValues(alpha: 0.7),
             errorColor: _errorOn(textColor),
           );
     for (final strength in const [0.0, .25, .5, .75]) {
@@ -469,6 +507,16 @@ class WiredThemeData {
       softenBorders: softenBorders,
       disabledTextColor: theme.textColor,
     );
+  }
+
+  /// [ink] with as little of [textColor] mixed in as brings it to [least]
+  /// contrast on [wash].
+  Color _legibleOn(Color wash, Color ink, double least) {
+    for (final strength in const [0.0, .15, .3, .45, .6, .75, .9]) {
+      final mixed = WiredPalette.mix(textColor, ink, strength);
+      if (_contrastRatio(wash, mixed) >= least) return mixed;
+    }
+    return textColor;
   }
 
   /// [errorColor] as deep, or as bright, as it needs to be to show on [paper].

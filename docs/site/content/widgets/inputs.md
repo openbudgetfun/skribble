@@ -7,9 +7,9 @@ description: Hand-drawn form controls, text fields, toggles, and sliders in the 
 
 The autocomplete field uses the control pen until it gains focus. The suggestions panel uses the surface pen so its frame stays quieter than the field.
 
-`WiredInput`, `WiredTextArea` and `WiredSearchBar` use `theme.controlBorderColor` at rest and `theme.borderColor` on focus. An enabled `WiredInput` with an error keeps `theme.errorColor` even on focus.
+`WiredInput`, `WiredTextArea` and `WiredSearchBar` use `theme.controlBorderColor` at rest. On focus, `WiredSearchBar` takes `theme.borderColor`, and `WiredInput` and `WiredTextArea` keep their own line and gain a second one round it, the same ring a focused button has. An enabled `WiredInput` with an error draws its line in `theme.errorColor`, focused or not. A disabled `WiredInput` has no paper of its own, so it never looks like an empty field.
 
-Input borders inherit the theme's roughness (1.1 by default) and its pen. Fields use 1.5px at rest and 2px on focus. A checked box also gets full ink. Long outlines use two gently wandering strokes. Small circular switch and slider thumbs reduce their jitter with their size, preserving a visible paper centre under the stronger theme.
+Input borders inherit the theme's roughness (1.1 by default) and its pen. Fields use 1.5px, and the focus ring 2px. A checked box also gets full ink. Long outlines use two gently wandering strokes. Small circular switch and slider thumbs reduce their jitter with their size, preserving a visible paper centre under the stronger theme.
 
 skribble replaces standard form controls with sketchy, hand-drawn equivalents. All input widgets read their palette from `WiredTheme.of(context)` and extend `HookWidget`.
 
@@ -17,7 +17,7 @@ skribble replaces standard form controls with sketchy, hand-drawn equivalents. A
 
 ## WiredInput
 
-The default ink corners have a 12 px radius. Set `borderRadius: BorderRadius.zero` for square corners or supply another `BorderRadius`. Focus adds 0.6 px to the pen without adding a second field border.
+The default ink corners have a 12 px radius. Set `borderRadius: BorderRadius.zero` for square corners or supply another `BorderRadius`. Focus draws a ring round the field, 4 px clear of its line, without moving anything beside it.
 
 A single-line text field on a sheet of the theme's paper with a hand-drawn rounded border, so it stands out from a tinted panel. Supports labels, hints, error text, a length counter, and password masking.
 
@@ -584,7 +584,7 @@ WiredTapTarget(
 
 ## Handwriting and large text
 
-`WiredInput` places its label above the sketch border, where a long label can wrap. The field grows with text scaling and uses one transparent Material input decoration, leaving the hand-drawn border visible. Focus adds 0.6 logical pixels to the themed pen. Put forms in a scrollable parent when large text exceeds the viewport height.
+`WiredInput` places its label above the sketch border, where a long label can wrap. The field grows with text scaling and uses one transparent Material input decoration, leaving the hand-drawn border visible. Focus draws a ring in the full pen round it. Put forms in a scrollable parent when large text exceeds the viewport height.
 
 `WiredTextArea` likewise avoids an opaque second input border. Checkbox and slider state follows subsequent external value changes, including a parent reset after interaction. Slider updates no longer schedule a new future on each build. Pixel and interaction regressions cover these paths alongside input text at 100–300% scaling.
 

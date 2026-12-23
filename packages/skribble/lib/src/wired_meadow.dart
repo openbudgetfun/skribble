@@ -51,6 +51,7 @@ class WiredMeadow extends HookWidget {
     this.height = 180,
     this.groundHeight = 84,
     this.sky = true,
+    this.hills = true,
     this.sunPosition = .82,
     this.flowerDensity = 1,
     this.trees = 0,
@@ -88,6 +89,12 @@ class WiredMeadow extends HookWidget {
   /// Whether to draw the sky, its sun or moon, and the frame around it.
   final bool sky;
 
+  /// Whether hills roll behind the front lawn. Without them, and with [sky]
+  /// false, the scene is one strip of grass with a few flowers, under
+  /// whatever air the box leaves above it: the foot of a page that already
+  /// opens on a meadow.
+  final bool hills;
+
   /// Where the sun or moon stands, as a fraction of the width from the
   /// start edge.
   final double sunPosition;
@@ -111,7 +118,8 @@ class WiredMeadow extends HookWidget {
   final bool visitors;
 
   /// Whether a rainbow of the theme's washes stands behind the hills by day.
-  /// It keeps to the end half of the scene, on the side with more sky.
+  /// It keeps to the end half of the scene, on the side with more sky, and
+  /// stays away where there is too little sky to stand it in.
   final bool rainbow;
 
   /// The wash that colours the sky, such as `theme.accentAt(0)` for a pink
@@ -184,6 +192,7 @@ class WiredMeadow extends HookWidget {
             spec: _MeadowSpec(
               ground: groundHeight,
               sky: sky,
+              hills: hills,
               clouds: clouds ?? child == null,
               crowded: child != null,
               cloudsFrom: child == null ? 0 : (rtl ? -.5 : .5),
@@ -240,6 +249,7 @@ class WiredMeadow extends HookWidget {
                       child: CustomPaint(
                         foregroundPainter: _GuestGrass(
                           color: colors.blade,
+                          field: colors.hills.last,
                           strokeWidth: theme.controlStrokeWidth,
                           seed: seed,
                         ),
@@ -270,17 +280,21 @@ class WiredMeadow extends HookWidget {
   }
 }
 
-/// The grass a guest stands in: three uneven tufts, one of them over its feet,
-/// so it looks planted in the field instead of stuck on top.
+/// The grass a guest stands in: a fringe of the field's own green over its
+/// feet, and three uneven tufts, so it looks planted instead of stuck on top.
 class _GuestGrass extends CustomPainter {
   const _GuestGrass({
     required this.color,
+    required this.field,
     required this.strokeWidth,
     required this.seed,
   });
 
   /// The colour of the blades.
   final Color color;
+
+  /// The colour of the hill it stands on.
+  final Color field;
   final double strokeWidth;
   final int seed;
 
@@ -293,6 +307,21 @@ class _GuestGrass extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth * .85
       ..strokeCap = StrokeCap.round;
+    // Blades with no outline, each leaning its own way.
+    final fringe = Path()..moveTo(-unit * .06, size.height + unit * .03);
+    for (var x = -.02; x < 1; x += .055) {
+      final tip = x + .02 + (random.nextDouble() - .5) * .05;
+      fringe
+        ..lineTo(unit * x, size.height - unit * .04)
+        ..lineTo(
+          unit * tip,
+          size.height - unit * (.07 + random.nextDouble() * .05),
+        );
+    }
+    fringe
+      ..lineTo(unit * 1.06, size.height + unit * .03)
+      ..close();
+    canvas.drawPath(fringe, Paint()..color = field);
     // Where each tuft stands, how tall it is, and how its blades lean.
     const tufts = [
       (at: .1, tall: .12, blades: [-.8, -.25, .35]),
@@ -325,6 +354,7 @@ class _GuestGrass extends CustomPainter {
   @override
   bool shouldRepaint(_GuestGrass oldDelegate) =>
       oldDelegate.color != color ||
+      oldDelegate.field != field ||
       oldDelegate.strokeWidth != strokeWidth ||
       oldDelegate.seed != seed;
 }
@@ -363,7 +393,7 @@ class _MeadowColors {
         ? WiredPalette.nightTint(
             violet,
             paper,
-            amount: .2,
+            amount: skyWash == null ? .2 : .32,
           )
         : WiredPalette.mix(blue, paper, .42);
     final flowers = [
@@ -411,13 +441,13 @@ class _MeadowColors {
       ridge: night ? WiredPalette.mix(grass, sky, .8) : theme.borderColor,
       stem: night ? grass : theme.borderColor,
       leaf: night ? grass : WiredPalette.mix(grass, theme.borderColor, .8),
-      ink: night ? paper : theme.borderColor,
+      ink: night ? theme.onColor(sun) : theme.borderColor,
       flowers: flowers.isEmpty ? [sun] : flowers,
       blossom: _nearestHue(theme.accents, 335),
       rainbow: [
         // Red outside to violet inside, whatever order the washes come in.
-        for (final hue in const [350.0, 30.0, 50.0, 150.0, 200.0, 262.0])
-          WiredPalette.mix(_nearestHue(theme.accents, hue), sky, .86),
+        for (final hue in const [350.0, 50.0, 200.0])
+          _nearestHue(theme.accents, hue),
       ],
     );
   }
@@ -514,6 +544,7 @@ class _MeadowSpec {
   const _MeadowSpec({
     required this.ground,
     required this.sky,
+    required this.hills,
     required this.clouds,
     required this.crowded,
     required this.cloudsFrom,
@@ -534,6 +565,7 @@ class _MeadowSpec {
 
   final double ground;
   final bool sky;
+  final bool hills;
   final bool clouds;
 
   /// Whether content fills the sky above the hills.
@@ -564,6 +596,7 @@ class _MeadowSpec {
       other is _MeadowSpec &&
       other.ground == ground &&
       other.sky == sky &&
+      other.hills == hills &&
       other.clouds == clouds &&
       other.crowded == crowded &&
       other.cloudsFrom == cloudsFrom &&
@@ -585,6 +618,7 @@ class _MeadowSpec {
   int get hashCode => Object.hash(
     ground,
     sky,
+    hills,
     clouds,
     crowded,
     cloudsFrom,
@@ -692,7 +726,7 @@ class _Scene {
       _wobble = spec.drawConfig.roughness.clamp(0, 3).toDouble() {
     if (spec.sky) {
       _drawSky();
-    } else if (size.height > _g * 2.4) {
+    } else if (spec.hills && size.height > _g * 2.4) {
       _drawOpenAir();
     }
     _drawHills();
@@ -722,7 +756,7 @@ class _Scene {
     } else {
       // Without a sky to hold them in, tall flowers may stand above the box.
       canvas.clipRect(Rect.fromLTRB(0, -_g, size.width, size.height));
-      _paintAir(canvas, size);
+      if (_horizon > 0) _paintAir(canvas, size);
     }
     for (final actor in _actors) {
       actor.paint(canvas, growth);
@@ -956,9 +990,15 @@ class _Scene {
   /// A bow over the hills in the colours of the washes, on the side of
   /// [sun] with more open sky.
   void _drawRainbow(double sun) {
-    final band = _g * .085;
+    final band = _g * .15;
     final count = _colors.rainbow.length;
-    final outer = math.min(_g * 1.5, _horizon + _g * .2 - _g * .1);
+    final outer = math.min(
+      _g * 1.5,
+      // On a phone the words fill the sky, so the bow keeps under them.
+      size.width < _g * 6.5
+          ? (_horizon + _g * .2) * .42
+          : _horizon + _g * .2 - _g * .1,
+    );
     if (outer < band * (count + 2)) return;
     final open = spec.cloudsFrom < 0
         ? (0.0, size.width * -spec.cloudsFrom)
@@ -967,6 +1007,10 @@ class _Scene {
         ? math.max(open.$1 + outer * .7, sun - outer - _g * 1.1)
         : math.min(open.$2 - outer * .7, sun + outer + _g * 1.1);
     final foot = _horizon + _g * .2;
+    List<Op> bow(double radius) => _smooth([
+      for (var step = 0; step <= 12; step++)
+        Offset.fromDirection(math.pi + math.pi * step / 12, radius),
+    ], wobble: .5);
     _actors.add(
       _Actor(
         RoughDrawing.layers([
@@ -976,16 +1020,16 @@ class _Scene {
               color: color,
               // A little overlap, so no sky shows between the bands.
               width: band * 1.12 / spec.strokeWidth,
-              strokes: [
-                _smooth([
-                  for (var step = 0; step <= 12; step++)
-                    Offset.fromDirection(
-                      math.pi + math.pi * step / 12,
-                      outer - band * (i + .5),
-                    ),
-                ], wobble: .5),
-              ],
+              strokes: [bow(outer - band * (i + .5))],
             ),
+          // Inked like everything else in the scene, band by band.
+          _ink(
+            const [],
+            color: _colors.ink,
+            strokes: [
+              for (var i = 0; i <= count; i++) bow(outer - band * i),
+            ],
+          ),
         ]),
         Offset(middle, foot),
         start: .15,
@@ -1103,7 +1147,11 @@ class _Scene {
       for (var attempt = 0; attempt < 8; attempt++) {
         final at = Offset(
           left + span * (i + _between(.2, .8)) / count,
-          _between(wide * .3, math.max(wide * .32, room * .5)),
+          // Well under the top edge, never grazing it.
+          _between(
+            wide * .29 + _g * .12,
+            math.max(wide * .31 + _g * .12, room * .5),
+          ),
         );
         final box = Rect.fromLTRB(
           at.dx - wide * .5,
@@ -1179,24 +1227,33 @@ class _Scene {
     [
       _smooth(
         [
+          // Four round puffs on a flat foot.
           for (final (x, y) in const [
-            (-.5, .16),
-            (-.47, -.02),
-            (-.32, -.07),
-            (-.24, -.23),
-            (-.06, -.28),
-            (.08, -.17),
-            (.2, -.22),
-            (.35, -.13),
-            (.37, .0),
-            (.5, .06),
-            (.46, .18),
-            (.2, .2),
-            (-.2, .2),
+            (-.31, .21),
+            (-.41, .18),
+            (-.47, .1),
+            (-.47, 0),
+            (-.41, -.09),
+            (-.32, -.12),
+            (-.26, -.23),
+            (-.16, -.29),
+            (-.04, -.28),
+            (.05, -.2),
+            (.14, -.22),
+            (.23, -.2),
+            (.29, -.14),
+            (.32, -.06),
+            (.4, -.04),
+            (.46, .02),
+            (.47, .11),
+            (.42, .18),
+            (.34, .21),
+            (0, .2),
           ])
             Offset(x * width, y * width),
         ],
         closed: true,
+        wobble: .4,
       ),
     ],
     fill: _colors.cloud,
@@ -1207,6 +1264,24 @@ class _Scene {
   // ----- Ground -----
 
   void _drawHills() {
+    if (spec.hills) _drawFarHills();
+    final near = _hill(crest: .38, sway: .1, span: 7.4, fill: 2);
+    _actors.add(
+      _Actor(near.ink, Offset.zero, end: .6, from: Offset(0, _g * .5)),
+    );
+    _tufts(near.crest);
+    _daisies(near.crest);
+    _plant(
+      near.crest,
+      [for (final clump in _drifts) ...clump],
+      height: (.38, .7),
+      start: .35,
+    );
+    if (spec.visitors) _visit();
+  }
+
+  /// The two hills behind the lawn, with the trees and the smaller flowers.
+  void _drawFarHills() {
     final far = _hill(crest: .96, sway: .13, span: 4.6, fill: 0);
     _actors.add(
       _Actor(far.ink, Offset.zero, end: .5, from: Offset(0, _g * .3)),
@@ -1218,7 +1293,7 @@ class _Scene {
     );
     _growTrees(middle.crest);
     // Small flowers further away fill the gaps between the near clumps.
-    final clumps = _clumps();
+    final clumps = _drifts;
     _plant(
       middle.crest,
       [
@@ -1233,20 +1308,6 @@ class _Scene {
       height: (.22, .34),
       start: .25,
     );
-
-    final near = _hill(crest: .38, sway: .1, span: 7.4, fill: 2);
-    _actors.add(
-      _Actor(near.ink, Offset.zero, end: .6, from: Offset(0, _g * .5)),
-    );
-    _tufts(near.crest);
-    _daisies(near.crest);
-    _plant(
-      near.crest,
-      [for (final clump in clumps) ...clump],
-      height: (.38, .7),
-      start: .35,
-    );
-    if (spec.visitors) _visit();
   }
 
   /// A hill whose crest stands [crest] of the ground's height, swaying by
@@ -1482,6 +1543,8 @@ class _Scene {
     }
   }
 
+  late final List<List<({double x, double tall})>> _drifts = _clumps();
+
   /// The room each near flower gets, in ground heights.
   static const _flowerSpacing = .8;
 
@@ -1685,19 +1748,13 @@ class _Scene {
         _tulip(head, radius, petals)
       else ...[
         _ink(
-          [
-            _smooth(
-              _petals(head, radius, kind == 2 ? 5 : 7),
-              closed: true,
-              wobble: .3,
-            ),
-          ],
+          [_petals(head, radius, kind == 2 ? 5 : 6)],
           fill: petals,
           color: _colors.ink,
           width: .75,
         ),
         _ink(
-          [_smooth(_circle(head, radius * .36), closed: true, wobble: .2)],
+          [_smooth(_circle(head, radius * .34), closed: true, wobble: .2)],
           fill: heart,
           color: _colors.ink,
           width: .7,
@@ -1706,21 +1763,29 @@ class _Scene {
     ]);
   }
 
-  /// A round daisy with [count] petals.
-  List<Offset> _petals(Offset centre, double radius, int count) {
+  /// A daisy with [count] round petals, plump at the tip and pinched where
+  /// they meet, no two quite the same size.
+  List<Op> _petals(Offset centre, double radius, int count) {
     final turn = _between(0, math.pi);
+    final half = math.pi / count;
+    PointD at(double angle, double reach) =>
+        _d(centre + Offset.fromDirection(angle, radius * reach));
+    final pinches = [
+      for (var i = 0; i < count; i++)
+        at(turn + (i * 2 - 1) * half + _between(-.05, .05), _between(.44, .5)),
+    ];
     return [
-      for (var i = 0; i < count * 4; i++)
-        centre +
-            Offset.fromDirection(
-              turn + i * math.pi / (count * 2),
-              radius *
-                  switch (i % 4) {
-                    0 => .62,
-                    2 => 1.08,
-                    _ => 1.0,
-                  },
-            ),
+      Op.move(pinches.first),
+      for (var i = 0; i < count; i++)
+        () {
+          final angle = turn + i * 2 * half + _between(-.04, .04);
+          final reach = _between(1.38, 1.54);
+          return Op.curveTo(
+            at(angle - half * .96, reach),
+            at(angle + half * .96, reach),
+            pinches[(i + 1) % count],
+          );
+        }(),
     ];
   }
 

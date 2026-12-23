@@ -2,7 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
-/// A scrolling page that ends in a spring meadow.
+/// A scrolling page that ends in a spring meadow, or in a lower one where the
+/// page already looks out on a [banner] of its own.
 ///
 /// The hills sit at the foot of the window when [children] leave room below
 /// them, and at the end of the page when they do not, so the flowers never
@@ -15,6 +16,7 @@ class MeadowPage extends HookWidget {
     super.key,
     this.padding = const EdgeInsets.all(16),
     this.seed = 1,
+    this.banner = false,
   });
 
   /// The page's content, stacked from the top and stretched to [maxWidth].
@@ -28,6 +30,10 @@ class MeadowPage extends HookWidget {
 
   /// Which meadow grows here.
   final int seed;
+
+  /// Whether a meadow opens the page. One sun is enough for a screen, so the
+  /// page then ends in low hills with a few flowers.
+  final bool banner;
 
   @override
   Widget build(BuildContext context) => CustomScrollView(
@@ -50,11 +56,13 @@ class MeadowPage extends HookWidget {
         hasScrollBody: false,
         child: WiredMeadow(
           sky: false,
-          height: 116,
-          // A sparser field than a page's own banner. What is left of the
-          // window above it is open air: clouds by day, stars by night.
-          flowerDensity: .6,
-          groundHeight: 76,
+          height: banner ? 84 : 116,
+          // What is left of the window above it is open air: clouds by day,
+          // stars by night.
+          clouds: !banner,
+          flowerDensity: banner ? .3 : .6,
+          visitors: !banner,
+          groundHeight: banner ? 48 : 76,
           borderRadius: BorderRadius.zero,
           seed: seed,
         ),

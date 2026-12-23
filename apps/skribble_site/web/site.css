@@ -10,15 +10,15 @@
      same colours Flutter's WiredPalette.nightTint gives. */
   --pink-night: #531961;
   --sky-night: #1f3478;
-  --sun-night: #5046a7;
+  --sun-night: #402c86;
   --mint-night: #01445a;
   --lilac-night: #3c0f7c;
-  --tangerine-night: #7f2948;
+  --tangerine-night: #64183f;
   --paper: #ffffff;
   --paper-2: #fef0fc;
   --paper-3: #ffddef;
   --ink: #2a1a40;
-  --quiet: #5b4a73;
+  --quiet: #4a3861;
   /* Idle controls, as Flutter's controlBorderColor. */
   --control-ink: #635876;
   --coral: #fb6a50;
@@ -82,7 +82,6 @@
 
   /* The wavy top edge of a coloured stretch of page. */
   --rule-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2C180 2 300 3.8 520 3.4S860 2.2 1060 2.8 1420 3.9 1600 2.8' fill='none' stroke='%23000' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 26C90 6 170 4 260 16S430 38 540 24 700 2 800 10 960 34 1060 28 1220 6 1320 8 1460 40 1600 26V41H0Z'/%3E%3C/svg%3E");
 
   color-scheme: light;
 }
@@ -93,7 +92,7 @@
     --paper-2: #211a41;
     --paper-3: #342556;
     --ink: #ffffff;
-    --quiet: #c9c0de;
+    --quiet: #ddd8e9;
     --control-ink: #b1b0bd;
     --coral-text: #ff8c70;
     --rule: #474266;
@@ -130,7 +129,7 @@
   --paper-2: #211a41;
   --paper-3: #342556;
   --ink: #ffffff;
-  --quiet: #c9c0de;
+  --quiet: #ddd8e9;
   --control-ink: #b1b0bd;
   --coral-text: #ff8c70;
   --rule: #474266;
@@ -596,7 +595,7 @@ svg {
   width: clamp(72px, 9.5vw, 132px);
   fill: var(--cloud);
   stroke: var(--on-coral);
-  stroke-width: 1.5;
+  stroke-width: 1.9;
   stroke-linejoin: round;
 }
 
@@ -609,7 +608,7 @@ svg {
 }
 
 .star { width: 18px; fill: var(--sun); }
-.star--1 { left: 5%; top: 9%; }
+.star--1 { left: 10%; top: 4%; }
 .star--2 { left: 27%; top: 5%; width: 12px; }
 .star--3 { left: 47%; top: 12%; }
 .star--4 { left: 62%; top: 6%; width: 13px; }
@@ -633,10 +632,9 @@ svg {
   .cloud--2 { left: 82%; top: 52%; }
   .cloud--3 { display: none; }
   /* The words fill a phone's sky, so the stars keep to the end margin. */
-  .star--1 { left: 91%; top: 7%; }
-  .star--3 { left: 80%; top: 21%; }
+  .star--3 { left: 82%; top: 14%; }
   .star--5 { left: 92%; top: 33%; }
-  :root:root .spring--hero :is(.star--2, .star--4, .star--6, .star--7) { display: none; }
+  :root:root .spring--hero :is(.star--1, .star--2, .star--4, .star--6, .star--7) { display: none; }
   :root:root .closing :is(.star--1, .star--5, .star--6) { display: none; }
   .closing .cloud--1 { left: -4%; top: 4%; }
   .closing .cloud--2 { left: 82%; top: 44%; }
@@ -835,36 +833,113 @@ svg {
    band rolls into the paper above it like a hill instead of ending on a
    ruler. */
 .section--band {
-  --band-tint: color-mix(in oklab, var(--band) 26%, var(--paper));
-  margin-top: clamp(60px, 7.5vw, 96px);
-  padding-bottom: clamp(56px, 7.5vw, 96px);
+  --band-tint: color-mix(in oklab, var(--band) 30%, var(--paper));
+  /* Measured from the middle of the hills, which stand 44px outside the band,
+     so a band and bare paper leave the same room above and below. */
+  margin-top: clamp(82px, 9.4vw, 120px);
+  padding-top: calc(clamp(60px, 8.8vw, 112px) - 44px);
+  padding-bottom: clamp(38px, 6vw, 76px);
   position: relative;
   isolation: isolate;
 }
 
-.section--band::before,
-.section--band::after {
+/* The next band's hills roll up over the foot of this one. */
+.section--band:has(+ :is(.section--band, .closing)) {
+  padding-bottom: clamp(82px, 9.4vw, 120px);
+}
+
+.section--band::before {
   content: "";
   position: absolute;
   z-index: -1;
+  inset-block: 0;
   left: 50%;
   width: 100vw;
   translate: -50% 0;
   background: var(--band-tint);
 }
 
-.section--band::before {
-  --dips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1600V22C1500 38 1390 36 1290 24S1090 2 980 10 760 38 640 32 440 6 330 10 120 36 0 20Z'/%3E%3C/svg%3E");
-  inset-block: 0 -38px;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 38px) no-repeat,
-    var(--dips) bottom / max(100%, 900px) 39px no-repeat;
+/* The first band starts under the ribbon strung across the foot of the hero,
+   so no strip of bare paper shows between them. */
+.marquee + .section--band {
+  margin-top: -34px;
+  padding-top: calc(clamp(60px, 8.8vw, 112px) + 14px);
 }
 
-.section--band::after {
-  top: -38px;
-  height: 39px;
-  mask: var(--hills) center / max(100%, 900px) 100% no-repeat;
+.marquee + .section--band > .band-edge:not(.band-edge--foot) {
+  display: none;
+}
+
+/* The hills a band rolls into the paper on, seeded and inked in
+   band_edge.dart. */
+.band-edge {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  width: 100vw;
+  height: 44px;
+  overflow: hidden;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.band-edge--foot {
+  top: calc(100% - 1px);
+  bottom: auto;
+}
+
+.band-edge svg {
+  position: absolute;
+  left: 50%;
+  /* At its own size on all but the widest windows, so the grass on it never
+     squashes. */
+  width: max(100%, 1600px);
+  max-width: none;
+  height: 100%;
+  translate: -50% 0;
+}
+
+.band-fill {
+  fill: var(--band-tint);
+}
+
+:is(.band-ink, .band-grass, .band-flower) {
+  --rim: color-mix(in oklab, var(--ink) 62%, var(--band-tint));
+}
+
+/* The grass of the meadow, a shade deeper than any band. */
+.band-flower {
+  fill: none;
+  stroke: var(--blade);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+}
+
+.band-edge {
+  --blade: color-mix(in oklab, var(--leaf) 82%, var(--ink));
+}
+
+:root[data-theme="dark"] .band-edge {
+  --blade: color-mix(in oklab, var(--mint) 72%, var(--band-tint));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .band-edge {
+    --blade: color-mix(in oklab, var(--mint) 72%, var(--band-tint));
+  }
+}
+
+.band-ink {
+  fill: var(--rim);
+}
+
+.band-grass {
+  fill: none;
+  stroke: var(--blade);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
 /* By night a band takes its wash's night tint, a shade closer to the page
@@ -888,6 +963,7 @@ svg {
 .section--band-sky { --band: var(--sky); --band-night: var(--sky-night); }
 .section--band-mint { --band: var(--mint); --band-night: var(--mint-night); }
 .section--band-pink { --band: var(--pink); --band-night: var(--pink-night); }
+.section--band-tangerine { --band: var(--tangerine); --band-night: var(--tangerine-night); }
 
 .section-head {
   position: relative;
@@ -912,7 +988,7 @@ svg {
   width: 132px;
   height: auto;
   overflow: visible;
-  margin: 0 4px 14px 0;
+  margin: 18px 4px 14px 0;
   fill: none;
   stroke: var(--ink);
   /* About the pen the meadows and clouds are drawn with, at the size the
@@ -923,8 +999,16 @@ svg {
   stroke-linejoin: round;
 }
 
-.section-art .fine {
+/* A closed shape is drawn twice, and the line swells where the two part. */
+.section-art path:not([stroke], .fine) {
   stroke-width: calc(var(--pen) * .8);
+}
+
+/* An open line is laid down with skribble's own pen. It arrives as a filled
+   shape two units wide, and a stroke thickens it where the drawing is small. */
+.section-art path.nib {
+  fill: var(--ink);
+  stroke-width: calc(var(--pen) - 1.9px);
 }
 
 .section-art text {
@@ -1013,6 +1097,7 @@ svg {
   margin-top: 18px;
   color: var(--quiet);
   font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  text-wrap: balance;
 }
 
 .section-actions {
@@ -1021,7 +1106,11 @@ svg {
   gap: 14px 24px;
   align-items: center;
   margin-top: 40px;
+  /* The button and the link beside it are written the same size. */
+  font-size: 1rem;
 }
+
+.section-actions .skribble-button { font-size: 1rem; }
 
 .section-actions > code {
   padding: 6px 12px;
@@ -1088,8 +1177,9 @@ svg {
   flex-wrap: wrap;
 }
 .hero-actions .skribble-button {
-  min-height: 52px;
-  padding: .75em 1.5em;
+  /* As tall as the command under it. */
+  min-height: 48px;
+  padding: .6em 1.5em;
   font-size: 1.12rem;
 }
 /* A command on a strip of paper, the same wherever one is offered. */
@@ -1103,7 +1193,7 @@ svg {
 }
 .install .ink-line { stroke: var(--control-ink); }
 .install-prompt { color: var(--quiet); font-family: var(--font-mono); }
-.install-code { min-width: 0; padding-block: 6px; font-size: .94rem; line-height: 1.45; user-select: all; overflow-wrap: anywhere; }
+.install-code { min-width: 0; padding-block: 4px; font-size: .94rem; line-height: 1.45; user-select: all; overflow-wrap: anywhere; }
 .hero .install { margin-top: 20px; }
 .companion-card .install { align-self: start; margin-top: auto; }
 .install-copy {
@@ -1112,7 +1202,7 @@ svg {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--quiet);
+  color: var(--ink);
   font: inherit;
   font-size: .9rem;
   text-decoration: underline 1.5px color-mix(in oklab, currentColor 60%, transparent);
@@ -1133,7 +1223,7 @@ svg {
   rotate: 3deg;
   padding: 1.65em 1.3em 1.45em;
   border-radius: 6% 3% 5% 4% / 5% 6% 4% 4%;
-  background: color-mix(in oklab, var(--sky) 10%, var(--paper));
+  background: var(--paper);
   box-shadow: .52em .62em 0 var(--sky);
   border: solid var(--ink);
   border-width: 1.35px 2.5px 2px 1.5px;
@@ -1168,7 +1258,7 @@ svg {
 .note-progress::-moz-progress-bar { border-right: 1.5px solid var(--ink); background: var(--sky); }
 .note-tasks { list-style: none; padding: 0; margin: 0; }
 .note-tasks li { position: relative; }
-.note-tasks li + li { border-top: 1px solid color-mix(in oklab, var(--ink) 20%, var(--paper)); }
+.note-tasks li + li { border-top: 1px solid color-mix(in oklab, var(--ink) 45%, var(--paper)); }
 .note-tasks .task { min-height: 3.4em; padding-block: .5em; line-height: 1.35; }
 .note-tasks .task-label { isolation: isolate; }
 .note-tasks [aria-current="step"] .task-label { color: var(--on-coral); }
@@ -1184,14 +1274,18 @@ svg {
 .note-art { position: absolute; stroke: var(--on-coral); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .note-sun { width: 37%; top: -3%; right: -4%; rotate: 13deg; stroke: var(--ink); }
 .note-sun path:nth-child(2), .note-sun path:nth-child(3) { stroke: var(--on-coral); }
-.note-cactus { width: 32%; bottom: 0; right: -6%; rotate: 9deg; }
+.note-cactus { overflow: visible; width: 32%; bottom: 0; right: -6%; rotate: 9deg; }
+.note-cloud { fill: var(--cloud); }
+:root[data-theme="dark"] .note-cloud { stroke: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .note-cloud { stroke: none; } }
 .note-rays { width: 15%; left: 3%; top: 2%; stroke: var(--ink); stroke-width: 3; }
 .note-hint { position: absolute; left: 15.5%; bottom: 5%; display: flex; align-items: end; font: 1em/1.15 "SkribbleNotoSketch", var(--font-body); rotate: -5deg; }
 .note-hint svg { width: 3.1em; margin-right: .25em; }
 .note-paper > .skribble-butterfly, html:not(.js) .notebook :is(.note-count,.note-progress,.note-hint) { display: none; }
 .notebook .skribble-butterfly {
   position: absolute;
-  left: -4.65em;
+  /* Perched on the edge of the paper, clear of the headline beside it. */
+  left: -3.6em;
   top: calc(50% - 1.32em);
   width: 3em;
   rotate: 30deg;
@@ -1207,7 +1301,9 @@ svg {
   .note-sun { width: 33%; right: -1%; top: -3%; }
   .note-cactus { right: -3%; bottom: -1%; }
   .note-paper { rotate: 1deg; padding: 1.5em 1em 1.2em; }
-  .notebook .skribble-butterfly { left: -4.1em; }
+  /* Short enough to stop under the checkbox, clear of the paper's edge. */
+  .note-hint { left: 21%; }
+  .note-hint svg { width: 2.4em; }
 }
 @media (forced-colors: active) {
   .note-tasks [aria-current="step"] .task-label { text-decoration: underline; }
@@ -1267,7 +1363,7 @@ svg {
 .phone:has(.phone-dark input:checked) {
   --paper: #181232;
   --ink: #ffffff;
-  --quiet: #bcb1d3;
+  --quiet: #ddd8e9;
   color-scheme: dark;
 }
 
@@ -1275,7 +1371,7 @@ svg {
 :root[data-theme="dark"] .phone:has(.phone-dark input:checked) {
   --paper: #ffffff;
   --ink: #2a1a40;
-  --quiet: #5b4a73;
+  --quiet: #4a3861;
   color-scheme: light;
 }
 
@@ -1283,7 +1379,7 @@ svg {
   :root:not([data-theme="light"]) .phone:has(.phone-dark input:checked) {
     --paper: #ffffff;
     --ink: #2a1a40;
-    --quiet: #5b4a73;
+    --quiet: #4a3861;
     color-scheme: light;
   }
 }
@@ -1335,7 +1431,6 @@ svg {
 .pen-name {
   justify-self: end;
   color: var(--ink);
-  font-weight: 700;
 }
 
 .phone-card {
@@ -1449,12 +1544,16 @@ svg {
 }
 
 .task-strike .ink-line {
-  /* In the accent, so the line stands apart from the words it crosses. */
-  stroke: color-mix(in oklab, var(--coral) 62%, transparent);
-  stroke-width: 1.5;
+  /* A pale touch behind the words: the tick already says it is done. */
+  stroke: color-mix(in oklab, var(--quiet) 60%, var(--paper));
+  stroke-width: 1.3;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+}
+
+.control:checked ~ .task-label:has(.task-strike) {
+  color: var(--quiet);
 }
 
 .control:checked ~ .task-label .task-strike .ink-line {
@@ -1712,7 +1811,7 @@ svg {
 
 .progress {
   position: relative;
-  height: 16px;
+  height: 20px;
   margin: 0 -3px 10px;
 }
 
@@ -1721,7 +1820,8 @@ svg {
   position: absolute;
   top: 3px;
   bottom: 3px;
-  left: calc(var(--done, 62) * 1%);
+  /* Over the last pixel of the fill, so no paper shows between them. */
+  left: calc(var(--done, 62) * 1% - 1px);
   width: 1.5px;
   background: var(--ink);
   content: "";
@@ -1824,6 +1924,41 @@ svg {
   display: none;
 }
 
+/* The same tulip at each stage: pencil, then pen, then marker. */
+.tab-tulip {
+  display: block;
+  width: 100%;
+  height: 124px;
+  margin-top: 4px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A pencil's outline, a guide line or two, and the first strokes of colour. */
+.tab-tulip--sketch {
+  stroke-width: 1.4;
+}
+
+.tab-tulip .guide {
+  stroke: color-mix(in oklab, var(--ink) 45%, var(--sheet));
+  stroke-width: 1;
+}
+
+.tab-tulip .shading {
+  stroke: var(--pink);
+  stroke-width: 3.4;
+}
+
+.tab-tulip:not(.tab-tulip--sketch) :is(.guide, .shading) {
+  display: none;
+}
+
+.tab-tulip--colour .petals { fill: var(--pink); }
+.tab-tulip--colour .leaves { fill: var(--mint); }
+
 .tabs:has(.tab:nth-child(1) .control:checked) .tab-panel:nth-child(1),
 .tabs:has(.tab:nth-child(2) .control:checked) .tab-panel:nth-child(2),
 .tabs:has(.tab:nth-child(3) .control:checked) .tab-panel:nth-child(3) {
@@ -1835,6 +1970,14 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
+}
+
+.play-card .button-row + .field-label {
+  margin-top: 16px;
+}
+
+.button-row + .button-row {
+  margin-top: 10px;
 }
 
 /* ---------- Marquee ---------- */
@@ -1871,7 +2014,7 @@ svg {
   display: inline-flex;
   gap: 28px;
   align-items: center;
-  font-family: var(--font-mono);
+  font-weight: 700;
   font-size: 1.15rem;
   white-space: nowrap;
 }
@@ -1941,16 +2084,48 @@ svg {
   background: var(--sheet);
 }
 
-/* Each sample sits on a tint of its own ink. */
-.fill-art--coral { --wash: var(--coral); --wash-night: var(--tangerine-night); }
-.fill-art--lilac { --wash: var(--lilac); --wash-night: var(--lilac-night); }
-.fill-art--mint { --wash: var(--mint); --wash-night: var(--mint-night); }
+/* Each sample sits on a tint its own ink stands out from, and from the lilac
+   band behind them all: a red heart on yellow, a green leaf on pink, the sun
+   in a blue sky. */
+.fill-art--coral { --tint: 50%; --wash: var(--sun); --wash-night: var(--sun-night); }
 .fill-art--sky { --wash: var(--sky); --wash-night: var(--sky-night); }
-.fill-art--pink { --wash: var(--pink); --wash-night: var(--pink-night); }
-.fill-art--sun { --tint: 42%; --wash: var(--sun); --wash-night: var(--sun-night); }
+.fill-art--mint { --wash: var(--pink); --wash-night: var(--pink-night); }
+.fill-art--lilac { --tint: 50%; --wash: var(--tangerine); --wash-night: var(--tangerine-night); }
+.fill-art--pink { --wash: var(--mint); --wash-night: var(--mint-night); }
+.fill-art--sun { --wash: var(--sky); --wash-night: var(--sky-night); }
 
-/* The section is lilac already, so this one takes a deeper swipe of it. */
-.fill-art.fill-art--lilac { --tint: 52%; }
+/* By day the lines are pressed harder than the washes they are named for, so
+   every pattern stands at least 3:1 off its tint. Tomato and grape sink into
+   night paper, so there they are drawn with the side of a paler pencil. */
+/* The price a chart marks is a fine line on paper, so it is pressed as
+   hard. */
+:is(.fill-grid, .chart-art, .map-art) {
+  --coral-line: color-mix(in oklab, var(--coral) 84%, var(--on-coral));
+  --lilac-line: color-mix(in oklab, var(--lilac) 76%, var(--on-coral));
+  --pink-line: color-mix(in oklab, var(--pink) 72%, var(--on-coral));
+  --mint-line: color-mix(in oklab, var(--leaf) 84%, var(--mint));
+}
+
+:root[data-theme="dark"] :is(.fill-grid, .chart-art, .map-art) {
+  --coral-line: color-mix(in oklab, var(--coral) 66%, white);
+  --lilac-line: color-mix(in oklab, var(--lilac) 62%, white);
+  --pink-line: var(--pink);
+  --mint-line: var(--mint);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.fill-grid, .chart-art, .map-art) {
+    --coral-line: color-mix(in oklab, var(--coral) 66%, white);
+    --lilac-line: color-mix(in oklab, var(--lilac) 62%, white);
+    --pink-line: var(--pink);
+    --mint-line: var(--mint);
+  }
+}
+
+:is(.fill-art--coral, .chart-art .ink) { --coral: var(--coral-line); }
+.fill-art--lilac { --lilac: var(--lilac-line); }
+.fill-art--mint { --mint: var(--mint-line); }
+:is(.fill-art--sky, .fill-art--pink) { --pink: var(--pink-line); }
 
 /* Inked round like every other sheet of paper. */
 .fill-art::after {
@@ -1987,10 +2162,6 @@ svg {
   font-size: 0.9rem;
 }
 
-.shuffle {
-  font-weight: 700;
-}
-
 /* ---------- Pens ---------- */
 
 .pen-grid {
@@ -2004,7 +2175,8 @@ svg {
 }
 
 .pen-card h3 {
-  font-size: 2rem;
+  /* Always a step under the section's own heading. */
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 800;
 }
 
@@ -2026,8 +2198,7 @@ svg {
   align-items: center;
   min-height: 48px;
   padding: 10px 22px;
-  color: var(--on-coral);
-  font-weight: 700;
+  color: var(--ink);
 }
 
 .pen-demo-check {
@@ -2125,13 +2296,28 @@ svg {
   font-size: 1.15rem;
 }
 
+/* Deep enough for the tail of a g, which would vanish into night paper. */
+.section h2 .skribble-highlight--marker > .skribble-ink {
+  height: calc(100% + 0.16em);
+}
+
 .section h2 .skribble-highlight--circle {
-  padding-inline: 0.12em;
+  /* A word's space before the loop, and the loop close about the word. */
+  margin-inline: 0.36em 0.1em;
+}
+
+.section h2 .skribble-highlight--circle > .skribble-ink {
+  top: -0.06em;
+  left: -0.36em;
+  width: calc(100% + 0.72em);
+  height: calc(100% + 0.16em);
 }
 
 .play-docs {
   flex: none;
-  color: var(--quiet);
+  /* A finger's worth of link, without a taller heading. */
+  margin-block: -10px;
+  padding-block: 10px;
   font-size: 0.95rem;
 }
 
@@ -2142,7 +2328,7 @@ svg {
   font-size: 1rem;
 }
 
-.play-demo > .muted {
+.play-demo > :is(.muted, .field-label) {
   margin-top: 8px;
 }
 
@@ -2179,7 +2365,7 @@ svg {
   position: relative;
   isolation: isolate;
   aspect-ratio: 560 / 320;
-  font-size: clamp(0.72rem, 1.7vw, 0.88rem);
+  font-size: clamp(0.8125rem, 1.7vw, 0.9rem);
 }
 
 .companion-art .ink--stretch,
@@ -2195,8 +2381,10 @@ svg {
   opacity: 0.8;
 }
 
-/* The first candle stands under the first word of the card. */
-.chart-art { margin-left: -13px; }
+/* The first candle stands under the first word of the card.
+   It is that much wider than the map beside it and still as tall, so their
+   captions share a line. */
+.chart-art { margin-left: -13px; aspect-ratio: 573 / 320; }
 
 /* Candles are coloured in with marker, outlined in ink. */
 .chart-art .ink-line {
@@ -2314,6 +2502,7 @@ svg {
 }
 
 .companion-caption {
+  /* Level with its neighbour's, however far the drawings reach down. */
   color: var(--quiet);
   font-size: 1rem;
 }
@@ -2446,7 +2635,7 @@ svg {
   left: 3px;
   z-index: -1;
   overflow: hidden;
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 18px 18px;
 }
 
 /* Once the scene is wide enough to stand tall, all of it shows and no flower
@@ -2629,7 +2818,9 @@ svg {
   }
 
   .icon-wall {
-    grid-template-columns: repeat(8, 1fr);
+    /* A column under each column of the emoji above. */
+    grid-template-columns: repeat(10, 1fr);
+    column-gap: clamp(8px, 1.4vw, 18px);
   }
 }
 
@@ -2640,7 +2831,7 @@ svg {
   padding: 12px 0;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   text-align: center;
   overflow-wrap: anywhere;
@@ -2690,8 +2881,16 @@ svg {
 }
 
 .code-card {
+  position: relative;
   min-width: 0;
   padding: 0;
+}
+
+.code-card .install-copy {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 1;
 }
 
 .code-card pre {
@@ -2705,6 +2904,13 @@ svg {
 
 .code-card code {
   font-size: inherit;
+}
+
+/* On a phone the code runs under the button, so it starts below it. */
+@media (max-width: 699px) {
+  .code-card pre {
+    padding-top: 54px;
+  }
 }
 
 .tok-k {
@@ -2781,16 +2987,28 @@ svg {
   isolation: isolate;
   display: grid;
   justify-items: center;
-  align-content: space-between;
-  gap: 24px;
-  padding-top: 32px;
+  grid-template-rows: 1fr auto;
+  padding-top: 20px;
   margin: 0 3px 3px;
   overflow: hidden;
   border-radius: 0 0 17px 17px;
   background: var(--meadow-sky);
 }
 
+.app-preview-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  align-self: center;
+  font-size: 1.6rem;
+}
+
+.app-preview-copy .skribble-highlight { padding-inline: 14px; }
+
+.app-preview-copy .skribble-button { font-size: 1.05rem; }
+
 .app-preview-body .meadow {
+  align-self: end;
   height: 170px;
 }
 
@@ -2830,9 +3048,14 @@ svg {
   overflow: visible;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.card-art .nib {
+  fill: currentColor;
+  stroke: none;
 }
 
 .beyond-card h3 {
@@ -2859,19 +3082,13 @@ svg {
 
 .closing {
   overflow: visible;
-  margin-top: clamp(80px, 12vw, 140px);
   padding: clamp(56px, 8vw, 104px) 24px clamp(20px, 3.4vw, 44px);
   text-align: center;
 }
 
-/* The sky begins on the same wavy edge as the bands above it. */
-.closing::before {
-  content: "";
-  position: absolute;
-  inset: -38px 0 auto;
-  height: 39px;
-  background: var(--meadow-sky);
-  mask: var(--hills) center / max(100%, 900px) 100% no-repeat;
+/* The sky begins on hills of its own, as the bands above it do. */
+.closing {
+  --band-tint: var(--meadow-sky);
 }
 
 .closing-copy {
@@ -2917,23 +3134,21 @@ main:has(> .closing) + .site-footer > .meadow {
   background: var(--meadow-near);
 }
 
-/* Lawn daisies along the foot of the page: petals, then their hearts. */
-.footer-ground::before,
-.footer-ground::after {
-  position: absolute;
-  inset: auto 0 0;
-  height: 56px;
-  background: var(--daisy);
-  content: "";
-  pointer-events: none;
-  --lawn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='56'%3E%3Cpath d='M25.9 26.0h0M28.4 30.5h0M24.8 34.3h0M20.1 32.1h0M20.8 27.0h0M62.6 43.9h0M65.0 40.7h0M68.8 42.1h0M68.7 46.1h0M64.9 47.2h0M118.7 22.3h0M121.8 25.5h0M119.6 29.4h0M115.2 28.6h0M114.7 24.2h0M172.0 50.5h0M167.0 48.3h0M167.6 42.9h0M172.8 41.8h0M175.6 46.4h0M217.0 32.2h0M213.8 34.2h0M210.9 31.8h0M212.3 28.3h0M216.0 28.5h0M260.7 38.2h0M265.2 39.6h0M265.3 44.3h0M260.8 45.8h0M258.0 42.0h0M299.9 20.6h0M303.2 22.9h0M302.1 26.7h0M298.1 26.8h0M296.7 23.0h0' stroke='%23000' stroke-width='5.4' stroke-linecap='round'/%3E%3C/svg%3E");
-  -webkit-mask: var(--lawn) 0 0 / 320px 56px repeat-x;
-  mask: var(--lawn) 0 0 / 320px 56px repeat-x;
+/* Lawn daisies scattered along the foot of the page. */
+.footer-ground {
+  overflow: clip;
 }
 
-.footer-ground::after {
-  background: var(--sun);
-  --lawn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='56'%3E%3Cpath d='M24 30h0M66 44h0M118 26h0M171 46h0M214 31h0M262 42h0M300 24h0' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+.lawn-daisies {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 1600px);
+  height: 56px;
+  translate: -50% 0;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 .footer-grid {
@@ -3033,36 +3248,68 @@ main:has(> .closing) + .site-footer > .meadow {
    on day paper, the wash's night tint on night paper, with the full wash
    glowing in its outline. */
 .play-card { border-radius: 18px; }
-.play-card--sun { --tint: 42%; --wash: var(--sun); --wash-night: var(--sun-night); }
+.play-card--sun { --tint: 50%; --wash: var(--sun); --wash-night: var(--sun-night); }
 .play-card--sky { --wash: var(--sky); --wash-night: var(--sky-night); }
 .play-card--pink { --wash: var(--pink); --wash-night: var(--pink-night); }
 .play-card--mint { --wash: var(--mint); --wash-night: var(--mint-night); }
 .play-card--lilac { --wash: var(--lilac); --wash-night: var(--lilac-night); }
-.play-card--tangerine { --tint: 42%; --wash: var(--tangerine); --wash-night: var(--tangerine-night); }
+.play-card--tangerine { --tint: 50%; --wash: var(--tangerine); --wash-night: var(--tangerine-night); }
 
 /* Each pen card takes the wash of its wavy underline. The ink frames are
    rounded, so the tint follows their corners. */
 .pen-card { --wash: var(--mint); --wash-night: var(--mint-night); border-radius: 22px; }
-.pen-card:nth-child(2) { --tint: 42%; --wash: var(--sun); --wash-night: var(--sun-night); }
+.pen-card:nth-child(2) { --tint: 50%; --wash: var(--sun); --wash-night: var(--sun-night); }
 .pen-card:nth-child(3) { --wash: var(--pink); --wash-night: var(--pink-night); }
 
 /* One tint and one outline for every tinted surface, light and dark. */
 :is(.play-card, .pen-card, .specimen, .fill-art) {
   /* Yellow and orange are the palest inks, so it takes more of them to look
      as sunny as the rest. */
-  --sheet: color-mix(in oklab, var(--wash) var(--tint, 30%), var(--paper));
+  --sheet: color-mix(in oklab, var(--wash) var(--tint, 38%), var(--paper));
   --rim: color-mix(in oklab, var(--ink) 46%, var(--sheet));
 }
 
 :root[data-theme="dark"] :is(.play-card, .pen-card, .specimen, .fill-art) {
   --sheet: var(--wash-night);
-  --rim: color-mix(in oklab, var(--wash) 75%, var(--sheet));
+  /* After dark the outline says which wash the sheet is, as Flutter's do. */
+  --rim: var(--wash);
+}
+
+/* On a coloured band the sheet is cut out like a sticker: its own tint inside
+   a border of white paper, as the emoji are, so it stands clear of the band. */
+:root:not([data-theme="dark"]) .section--band :is(.pen-card::before, .fill-art) {
+  box-shadow: inset 0 0 0 6px var(--paper);
+}
+
+/* The paper inside a night card's controls takes half the card's colour, as
+   Flutter's inkOn mixes it, so they sit on the card instead of looking cut
+   out of it. */
+:root[data-theme="dark"] :is(.play-card, .pen-card) {
+  --field: color-mix(in oklab, var(--wash-night) 50%, var(--paper));
+}
+
+:root[data-theme="dark"] :is(.play-demo, .pen-demo) {
+  --paper: var(--field);
+  --skribble-paper: var(--field);
 }
 
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.play-card, .pen-card) {
+    --field: color-mix(in oklab, var(--wash-night) 50%, var(--paper));
+  }
+
+  :root:not([data-theme="light"]) :is(.play-demo, .pen-demo) {
+    --paper: var(--field);
+    --skribble-paper: var(--field);
+  }
+
+  :root:not([data-theme="light"]) .section--band :is(.pen-card::before, .fill-art) {
+    box-shadow: none;
+  }
+
   :root:not([data-theme="light"]) :is(.play-card, .pen-card, .specimen, .fill-art) {
     --sheet: var(--wash-night);
-    --rim: color-mix(in oklab, var(--wash) 75%, var(--sheet));
+    --rim: var(--wash);
   }
 }
 
@@ -3137,4 +3384,13 @@ main:has(> .closing) + .site-footer > .meadow {
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
   overflow-clip-margin: 64px;
+}
+
+/* What the two ends of a slider stand for. */
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: var(--quiet);
+  font-size: .95rem;
 }

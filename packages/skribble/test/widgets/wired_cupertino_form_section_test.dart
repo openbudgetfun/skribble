@@ -116,7 +116,7 @@ void main() {
       final style = DefaultTextStyle.of(
         tester.element(find.text('Account')),
       ).style;
-      expect(style.fontSize, 13);
+      expect(style.fontSize, 14);
     });
 
     testWidgets('keeps grouped children tappable across dividers', (

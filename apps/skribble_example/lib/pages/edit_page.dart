@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_example/models/note.dart';
 import 'package:skribble_example/widgets/meadow_page.dart';
 import 'package:skribble_example/widgets/note_card.dart';
+import 'package:skribble_example/widgets/panel_title.dart';
 import 'package:skribble_example/widgets/tinted_card.dart';
 
 /// The names of the theme's washes a note can be coloured in with, in the
@@ -20,7 +23,7 @@ const _washNames = [
 /// The note editing page.
 ///
 /// Uses [WiredInput] for the title, [WiredTextArea] for content, and a
-/// row of [WiredChoiceChip] widgets for the note's wash. Opened with a
+/// paintbox of [WiredIconButton]s for the note's wash. Opened with a
 /// [Note] as the route argument it edits that note; opened without one it
 /// writes a new note. Either way it pops with the saved note.
 class EditPage extends HookWidget {
@@ -41,7 +44,6 @@ class EditPage extends HookWidget {
     );
     final selectedWash = useState(existingNote?.wash ?? 3);
     final theme = WiredTheme.of(context);
-    final wash = theme.accentAt(selectedWash.value);
     // The preview card redraws as the title and text change.
     useListenable(Listenable.merge([titleController, contentController]));
 
@@ -82,87 +84,49 @@ class EditPage extends HookWidget {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
         seed: 7,
         children: [
-          // The sheet you write on takes the note's colour as you pick it.
+          // The sheet you write on stays sky blue. The preview below it takes
+          // the note's colour as you pick it.
           TintedCard(
-            wash: selectedWash.value,
+            wash: 1,
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
-            child: Stack(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    WiredInput(
-                      controller: titleController,
-                      labelText: 'Title',
-                      labelStyle: label,
-                      hintText: 'Name your note',
-                    ),
-                    const SizedBox(height: 16),
-                    WiredTextArea(
-                      controller: contentController,
-                      labelText: 'Note',
-                      labelStyle: label,
-                      hintText: 'What is on your mind?',
-                      maxLines: 12,
-                      minLines: 4,
-                    ),
-                    const SizedBox(height: 20),
-                    Padding(
-                      // In line with the chips' ink.
-                      padding: const EdgeInsetsDirectional.only(start: 3),
-                      child: Text('Colour', style: label),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final (index, name) in _washNames.indexed)
-                          WiredChoiceChip(
-                            // Neighbouring chips of the same size get their
-                            // own seeds, so their wobbles don't read as copies.
-                            seed: index + 1,
-                            selected: selectedWash.value == index,
-                            onSelected: (_) => selectedWash.value = index,
-                            label: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: 6,
-                              children: [
-                                Container(
-                                  width: 18,
-                                  height: 18,
-                                  decoration: BoxDecoration(
-                                    color: theme.accentAt(index),
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: selectedWash.value == index
-                                          ? theme.onMarkerColor
-                                          : theme.borderColor,
-                                    ),
-                                  ),
-                                ),
-                                Text(name),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
+                PanelTitle(
+                  isNew ? 'Write it down' : 'Change your mind',
+                  wash: 1,
+                  doodle: WiredDoodleKind.flower,
                 ),
-                PositionedDirectional(
-                  top: 0,
-                  end: 2,
-                  child: WiredDoodle(
-                    kind: WiredDoodleKind.flower,
-                    size: 32,
-                    seed: selectedWash.value + 1,
-                    strokeWidth: theme.controlStrokeWidth,
-                    fillColor: wash,
-                  ),
+                const SizedBox(height: 14),
+                WiredInput(
+                  controller: titleController,
+                  labelText: 'Title',
+                  labelStyle: label,
+                  hintText: 'Name your note',
+                ),
+                const SizedBox(height: 16),
+                WiredTextArea(
+                  controller: contentController,
+                  labelText: 'Note',
+                  labelStyle: label,
+                  hintText: 'What is on your mind?',
+                  maxLines: 12,
+                ),
+                const SizedBox(height: 16),
+                Padding(
+                  // In line with the fields' ink.
+                  padding: const EdgeInsetsDirectional.only(start: 3),
+                  child: Text('Colour', style: label),
+                ),
+                const SizedBox(height: 4),
+                _WashPicker(
+                  selected: selectedWash.value,
+                  onSelected: (wash) => selectedWash.value = wash,
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Padding(
             // In line with the card's ink.
             padding: const EdgeInsetsDirectional.only(start: 3),
@@ -176,13 +140,99 @@ class EditPage extends HookWidget {
               wash: selectedWash.value,
             ),
           ),
-          const SizedBox(height: 32),
-          WiredFilledButton(
-            onPressed: save,
-            child: Text(isNew ? 'Create note' : 'Save changes'),
+          const SizedBox(height: 16),
+          ConstrainedBox(
+            // As tall as the fields above it.
+            constraints: const BoxConstraints(minHeight: 48),
+            child: WiredFilledButton(
+              onPressed: save,
+              child: Text(isNew ? 'Create note' : 'Save changes'),
+            ),
           ),
         ],
       ),
     );
   }
+}
+
+/// A paintbox: a pot of each wash with its name under it. The pot the note is
+/// coloured from has a tick and the full pen, on its own colour.
+class _WashPicker extends HookWidget {
+  const _WashPicker({required this.selected, required this.onSelected});
+
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final scale = MediaQuery.textScalerOf(context).scale(1);
+      final columns = (box.maxWidth / (92 * scale)).floor().clamp(2, 6);
+      return Wrap(
+        runSpacing: 10,
+        children: [
+          for (final (index, name) in _washNames.indexed)
+            SizedBox(
+              // Whole rows: six in a line, or two lines of three.
+              width: box.maxWidth / (columns >= 6 ? 6 : math.min(columns, 3)),
+              child: _PaintPot(
+                name: name,
+                wash: index,
+                picked: selected == index,
+                onPressed: () => onSelected(index),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
+/// One wash of the paintbox.
+class _PaintPot extends StatelessWidget {
+  const _PaintPot({
+    required this.name,
+    required this.wash,
+    required this.picked,
+    required this.onPressed,
+  });
+
+  final String name;
+  final int wash;
+  final bool picked;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      MergeSemantics(
+        child: Semantics(
+          selected: picked,
+          child: WiredIconButton.filledTonal(
+            icon: Icons.check,
+            iconSize: 26,
+            // Only the picked pot is ticked.
+            iconColor: picked ? null : const Color(0x00000000),
+            isSelected: picked ? true : null,
+            fillColor: WiredTheme.of(context).accentAt(wash),
+            semanticLabel: name,
+            onPressed: onPressed,
+          ),
+        ),
+      ),
+      GestureDetector(
+        excludeFromSemantics: true,
+        onTap: onPressed,
+        child: ExcludeSemantics(
+          child: Text(
+            name,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: picked ? FontWeight.bold : null,
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }

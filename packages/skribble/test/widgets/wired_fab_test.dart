@@ -401,6 +401,26 @@ void main() {
       expect(narrow.width, closeTo(narrow.height, 0.5));
     });
 
+    testWidgets('collapses at once with motion off', (tester) async {
+      Widget build(bool extended) => WiredMotion(
+        enabled: false,
+        child: WiredFloatingActionButton.extended(
+          icon: Icons.edit,
+          label: const Text('Compose'),
+          isExtended: extended,
+          onPressed: () {},
+        ),
+      );
+      await pumpWired(tester, build(true));
+      await pumpWired(tester, build(false));
+      final button = find.byType(WiredFloatingActionButton);
+      final narrow = tester.getSize(button);
+      expect(narrow.width, closeTo(narrow.height, 0.5));
+      await pumpWired(tester, build(true));
+      expect(tester.getSize(button).width, greaterThan(narrow.width));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('extended without an icon holds only its label', (
       tester,
     ) async {

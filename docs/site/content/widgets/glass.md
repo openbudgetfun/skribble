@@ -63,9 +63,9 @@ Glass is the navigation layer that floats over content, as Apple describes in [A
 From the bottom up:
 
 1. **Backdrop**: what is behind the pane, blurred by `blurSigma` and saturated by `saturation` so colour stays vivid through the glass.
-2. **Frost**: paper mixed into the glass (`frost`), enough for a label to read over anything. `clear` glass takes far less and blurs less, so shapes behind it stay shapes.
+2. **Frost**: paper mixed into the glass (`frost`), enough for a label to read over anything. `clear` glass takes far less and blurs less, so shapes behind it stay shapes. At night the frost is moonlit, a little lighter than the paper, so regular glass still looks frosted over a dark sky.
 3. **Wash**: for `tinted` glass, a clean tint of the wash, mixed as pigment before the page shows through, so it never turns muddy.
-4. **Rim**: a rough outline at `rimStrength` of the theme's ink, lighter than a card's outline so the pane reads as glass.
+4. **Rim**: a rough outline at `rimStrength` of the theme's ink, lighter than a card's outline so the pane reads as glass. `prominent` glass is a primary action, so its rim is full ink.
 5. **Glint**: two white brush strokes, top left and bottom right, that run just inside the rim and turn with its corners.
 6. **Label**: the child, with a soft paper halo behind text (`labelHalo`).
 

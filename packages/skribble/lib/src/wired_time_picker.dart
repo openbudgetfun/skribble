@@ -6,13 +6,19 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'rough/skribble_rough.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_theme.dart';
 
+/// The two halves of a time, either of which the clock face can set.
+enum _TimePart { hour, minute }
+
 /// A time picker with a hand-drawn clock face.
 ///
-/// Drag the hour or minute field up or down to change it, or focus it and
-/// press the up and down arrow keys. Screen readers announce each field by
+/// The hour is picked first, marked with the theme's `markerColor`, and its
+/// hand carries a bright knob. Tap the minutes to pick those instead, then turn
+/// the hand round the clock face. Dragging a field up or down changes it too, as
+/// do the up and down arrow keys while it has focus. Screen readers announce each field by
 /// name and value and can raise or lower it with their adjust gestures.
 class WiredTimePicker extends HookWidget {
   /// The time shown first. Defaults to the current time.
@@ -38,6 +44,12 @@ class WiredTimePicker extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final time = useState(initialTime ?? TimeOfDay.now());
+    final active = useState(_TimePart.hour);
+    void pick(TimeOfDay picked) {
+      if (picked == time.value) return;
+      time.value = picked;
+      onTimeSelected?.call(picked);
+    }
 
     return Semantics(
       label: semanticLabel ?? 'Time picker',
@@ -59,13 +71,9 @@ class WiredTimePicker extends HookWidget {
                     children: [
                       _TimeField(
                         value: time.value.hour,
-                        onChanged: (h) {
-                          time.value = TimeOfDay(
-                            hour: h,
-                            minute: time.value.minute,
-                          );
-                          onTimeSelected?.call(time.value);
-                        },
+                        active: active.value == _TimePart.hour,
+                        onActivate: () => active.value = _TimePart.hour,
+                        onChanged: (h) => pick(time.value.replacing(hour: h)),
                         max: 23,
                         label: 'Hour',
                       ),
@@ -79,13 +87,9 @@ class WiredTimePicker extends HookWidget {
                       ),
                       _TimeField(
                         value: time.value.minute,
-                        onChanged: (m) {
-                          time.value = TimeOfDay(
-                            hour: time.value.hour,
-                            minute: m,
-                          );
-                          onTimeSelected?.call(time.value);
-                        },
+                        active: active.value == _TimePart.minute,
+                        onActivate: () => active.value = _TimePart.minute,
+                        onChanged: (m) => pick(time.value.replacing(minute: m)),
                         max: 59,
                         label: 'Minute',
                       ),
@@ -96,8 +100,15 @@ class WiredTimePicker extends HookWidget {
               // Clock face
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: _ClockFace(time: time.value),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: _ClockFace(
+                    time: time.value,
+                    active: active.value,
+                    onChanged: pick,
+                  ),
                 ),
               ),
             ],
@@ -113,6 +124,12 @@ class _TimeField extends HookWidget {
   final ValueChanged<int> onChanged;
   final int max;
 
+  /// Whether the clock face sets this half of the time.
+  final bool active;
+
+  /// Called when this half is touched or focused.
+  final VoidCallback onActivate;
+
   /// The field's name for screen readers, such as `Hour`.
   final String label;
 
@@ -120,6 +137,8 @@ class _TimeField extends HookWidget {
     required this.value,
     required this.onChanged,
     required this.max,
+    required this.active,
+    required this.onActivate,
     required this.label,
   });
 
@@ -131,11 +150,18 @@ class _TimeField extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final focused = useState(false);
-    void step(int delta) => onChanged(_stepped(delta));
+    void step(int delta) {
+      onActivate();
+      onChanged(_stepped(delta));
+    }
+
+    final paper = active ? theme.markerColor : theme.fillColor;
 
     return Semantics(
       label: label,
       value: _digits(value),
+      selected: active,
+      onTap: onActivate,
       increasedValue: _digits(_stepped(1)),
       decreasedValue: _digits(_stepped(-1)),
       onIncrease: () => step(1),
@@ -143,6 +169,9 @@ class _TimeField extends HookWidget {
       excludeSemantics: true,
       child: FocusableActionDetector(
         onShowFocusHighlight: (value) => focused.value = value,
+        onFocusChange: (value) {
+          if (value) onActivate();
+        },
         shortcuts: const {
           SingleActivator(LogicalKeyboardKey.arrowUp): _StepIntent(1),
           SingleActivator(LogicalKeyboardKey.arrowDown): _StepIntent(-1),
@@ -156,6 +185,7 @@ class _TimeField extends HookWidget {
           ),
         },
         child: GestureDetector(
+          onTap: onActivate,
           onVerticalDragUpdate: (details) {
             if (details.delta.dy < -2) {
               step(1);
@@ -167,23 +197,32 @@ class _TimeField extends HookWidget {
             constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
             child: Stack(
               alignment: Alignment.center,
+              clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
                   child: WiredCanvas(
                     painter: WiredRoundedRectangleBase(
                       borderRadius: BorderRadius.circular(10),
-                      // A keyboard focus shows as a heavier pen.
-                      strokeWidth: focused.value
+                      // The half being set takes the marker and the full pen.
+                      strokeWidth: active || focused.value
                           ? theme.strokeWidth
                           : theme.controlStrokeWidth,
-                      fillColor: theme.fillColor,
-                      borderColor: focused.value
+                      fillColor: paper,
+                      borderColor: active || focused.value
                           ? theme.borderColor
                           : theme.controlBorderColor,
                     ),
                     fillerType: RoughFilter.solidFiller,
                   ),
                 ),
+                if (focused.value)
+                  const Positioned(
+                    left: -kWiredFocusRingGap,
+                    top: -kWiredFocusRingGap,
+                    right: -kWiredFocusRingGap,
+                    bottom: -kWiredFocusRingGap,
+                    child: IgnorePointer(child: WiredFocusRing()),
+                  ),
                 // The digits keep the ink's breathing room as text grows.
                 Padding(
                   padding: kWiredInkPadding,
@@ -192,7 +231,7 @@ class _TimeField extends HookWidget {
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: theme.textColor,
+                      color: theme.onColor(paper),
                     ),
                   ),
                 ),
@@ -215,7 +254,33 @@ class _StepIntent extends Intent {
 class _ClockFace extends HookWidget {
   final TimeOfDay time;
 
-  const _ClockFace({required this.time});
+  /// Which hand a touch turns.
+  final _TimePart active;
+
+  final ValueChanged<TimeOfDay> onChanged;
+
+  const _ClockFace({
+    required this.time,
+    required this.active,
+    required this.onChanged,
+  });
+
+  /// Turns the active hand to point at [touch], a point on a face [size] wide.
+  void _turnTo(Offset touch, double size) {
+    final from = touch - Offset(size / 2, size / 2);
+    // Too near the middle to say where it points.
+    if (from.distance < size * .08) return;
+    final turn = ((from.direction + pi / 2) / (2 * pi)) % 1;
+    onChanged(
+      switch (active) {
+        // The face holds twelve hours, so the half of the day stays.
+        _TimePart.hour => time.replacing(
+          hour: (turn * 12).round() % 12 + (time.hour >= 12 ? 12 : 0),
+        ),
+        _TimePart.minute => time.replacing(minute: (turn * 60).round() % 60),
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -223,20 +288,20 @@ class _ClockFace extends HookWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = min(constraints.maxWidth, constraints.maxHeight);
-        final face = theme.tintAt(1, amount: 0.22);
-        return SizedBox(
+        final paper = theme.fillColor;
+        void turn(Offset touch) => _turnTo(touch, size);
+        final face = SizedBox(
           width: size,
           height: size,
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // A sky-tinted face, so the clock reads as a drawn object
-              // rather than an empty ring.
+              // The face is a sheet of paper, as every field is.
               WiredCanvas(
                 painter: WiredCircleBase(
                   strokeWidth: theme.strokeWidth,
                   diameterRatio: 0.95,
-                  fillColor: face,
+                  fillColor: paper,
                   borderColor: theme.borderColor,
                 ),
                 fillerType: RoughFilter.solidFiller,
@@ -245,7 +310,7 @@ class _ClockFace extends HookWidget {
               CustomPaint(
                 size: Size(size, size),
                 painter: _TickPainter(
-                  color: theme.inkOn(face).textColor,
+                  color: theme.textColor,
                   strokeWidth: theme.strokeWidth,
                 ),
               ),
@@ -267,7 +332,7 @@ class _ClockFace extends HookWidget {
                       style: TextStyle(
                         fontSize: (size * 0.09).clamp(12.0, 20.0),
                         fontWeight: FontWeight.bold,
-                        color: theme.inkOn(face).textColor,
+                        color: theme.textColor,
                       ),
                     ),
                   ),
@@ -280,10 +345,11 @@ class _ClockFace extends HookWidget {
                   length: size * 0.18,
                   strokeWidth: 4,
                   color: theme.borderColor,
+                  knob: active == _TimePart.hour ? theme.markerColor : null,
                 ),
               ),
-              // Minute hand, with a bright knob to drag that stops short of
-              // the numerals.
+              // Minute hand, which stops short of the numerals. The hand a
+              // touch turns has a bright knob.
               CustomPaint(
                 size: Size(size, size),
                 painter: _HandPainter(
@@ -291,7 +357,7 @@ class _ClockFace extends HookWidget {
                   length: size * 0.3,
                   strokeWidth: 3,
                   color: theme.borderColor,
-                  knob: theme.accentColor,
+                  knob: active == _TimePart.minute ? theme.markerColor : null,
                 ),
               ),
               // Center dot
@@ -311,6 +377,16 @@ class _ClockFace extends HookWidget {
               ),
             ],
           ),
+        );
+        // Screen readers set the time in the two fields.
+        return GestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (details) => turn(details.localPosition),
+          // Both ways, so a scroll view never takes a drag away from the hand.
+          onVerticalDragUpdate: (details) => turn(details.localPosition),
+          onHorizontalDragUpdate: (details) => turn(details.localPosition),
+          child: face,
         );
       },
     );
@@ -382,7 +458,7 @@ class _HandPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     canvas.drawLine(center, end, paint);
     if (knob case final knob?) {
-      final radius = size.shortestSide * .026;
+      final radius = size.shortestSide * .032;
       canvas
         ..drawCircle(end, radius, Paint()..color = knob)
         ..drawCircle(end, radius, paint..strokeWidth = strokeWidth * .6);

@@ -28,6 +28,31 @@ class NoteCard extends HookWidget {
   /// Called by the separate delete button. Omit to hide it.
   final VoidCallback? onDelete;
 
+  /// The day it was written as a friend would say it: "Today", then the name
+  /// of the day for a week, and the date after that.
+  String _when(BuildContext context, DateTime now) {
+    final day = note.updatedAt;
+    final ago = DateTime.utc(
+      now.year,
+      now.month,
+      now.day,
+    ).difference(DateTime.utc(day.year, day.month, day.day)).inDays;
+    return switch (ago) {
+      0 => 'Today',
+      1 => 'Yesterday',
+      > 1 && < 7 => const [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ][day.weekday - 1],
+      _ => MaterialLocalizations.of(context).formatShortDate(day),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
@@ -37,8 +62,7 @@ class NoteCard extends HookWidget {
         note.updatedAt.day == now.day;
 
     final title = note.title.isEmpty ? 'Untitled' : note.title;
-    final date = MaterialLocalizations.of(context)
-        .formatShortDate(note.updatedAt);
+    final date = _when(context, now);
     final theme = WiredTheme.of(context);
     final wash = theme.accentAt(note.wash);
     final ink = theme.onColor(wash);
@@ -58,7 +82,7 @@ class NoteCard extends HookWidget {
               showDivider: false,
               title: Padding(
                 padding: EdgeInsetsDirectional.only(
-                  end: onDelete == null ? 0 : 44,
+                  end: onDelete == null ? 0 : 48,
                 ),
                 child: ConstrainedBox(
                   // The tile adds 12 above the title and 6 before the preview.
@@ -124,14 +148,14 @@ class NoteCard extends HookWidget {
             ),
           ),
           if (onDelete != null)
-            // Drawn straight onto the note, so the title leads.
-            WiredTheme(
-              data: theme.inkOn(wash).copyWith(fillColor: wash),
-              child: WiredIconButton(
-                icon: Icons.delete_outline,
-                semanticLabel: 'Delete $title',
-                onPressed: onDelete,
-              ),
+            // A bare drawing on the wash itself. A ring round it would shout
+            // over the note's own words.
+            WiredIconButton.bare(
+              icon: Icons.delete_outline,
+              iconSize: 26,
+              color: theme.onColor(wash),
+              semanticLabel: 'Delete $title',
+              onPressed: onDelete,
             ),
         ],
       ),

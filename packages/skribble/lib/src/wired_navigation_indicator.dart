@@ -213,8 +213,8 @@ class WiredNavigationCount extends HookWidget {
             maxLines: 1,
             style: TextStyle(
               color: theme.onColor(fill),
-              // Readable numerals: 12 pixels, bold.
-              fontSize: 12,
+              // Readable numerals: 13 pixels, bold.
+              fontSize: 13,
               fontWeight: FontWeight.bold,
               height: 1.2,
             ),

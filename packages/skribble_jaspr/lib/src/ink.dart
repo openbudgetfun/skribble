@@ -124,7 +124,8 @@ RoughSvg drawInkShape(
     ),
   };
 
-  return RoughSvg.fromDrawable(drawable);
+  // The painter's second pass is a lighter, partial one, so the web's is too.
+  return RoughSvg.fromDrawable(drawable, lightRepeats: true);
 }
 
 /// Renders [rough] as a decorative `<svg>`.
@@ -176,6 +177,13 @@ List<Component> inkPaths(RoughSvg rough) {
       _path('skribble-ink-hatch', ink.sketch, stroke: 'currentColor'),
     if (ink.outline.isNotEmpty)
       _path('skribble-ink-outline', ink.outline, stroke: 'currentColor'),
+    if (ink.repeat.isNotEmpty)
+      _path(
+        'skribble-ink-outline skribble-ink-repeat',
+        ink.repeat,
+        stroke: 'currentColor',
+        width: kSkribbleStrokeWidth * RoughPen.ink.repeatWidth,
+      ),
   ];
 }
 
@@ -244,6 +252,7 @@ Component _path(
   String data, {
   String fill = 'none',
   String stroke = 'none',
+  double width = kSkribbleStrokeWidth,
 }) {
   final stroked = stroke != 'none';
 
@@ -254,7 +263,7 @@ Component _path(
       'd': data,
       'fill': fill,
       'stroke': stroke,
-      if (stroked) 'stroke-width': _number(kSkribbleStrokeWidth),
+      if (stroked) 'stroke-width': _number(width),
       if (stroked) 'stroke-linecap': 'round',
       if (stroked) 'stroke-linejoin': 'round',
       // One dash covers the whole path, for the `skribble-draw` reveal.

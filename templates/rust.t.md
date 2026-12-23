@@ -15,6 +15,6 @@ It turns the drawings of [skribble](https://openbudgetfun.github.io/skribble/), 
 
 <!-- {@skribbleFocusRule} -->
 
-A focused skribble control shows focus in the theme's full ink at the base pen: a text field steps its own hand-drawn outline up to the full pen, buttons, toggles, and pressable map pins draw a separate hand-drawn ring 4 px outside in the same ink, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
+A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, and pressable map pins keep their own outline and gain a separate hand-drawn ring 4 px outside it, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
 
 <!-- {/skribbleFocusRule} -->

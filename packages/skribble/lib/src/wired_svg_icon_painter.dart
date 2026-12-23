@@ -596,12 +596,30 @@ final class _PrimitiveGeometry {
       contour
           .toInkStroke(
             width: width,
-            pen: _config.pen,
+            pen: _penFor(contour, width),
             seed: _config.seed * 7919 + index * 131 + contourIndex,
           )
           .writeOutline(sink, tolerance: tolerance);
     }
     return sink.path;
+  }
+
+  /// The theme's pen, held steadier for a short line.
+  ///
+  /// A pen thins as it lands and lifts. On a line only a few pen widths long,
+  /// such as an arm of a plus, that leaves a spindle, so the ends keep more of
+  /// their width the shorter the line is. Points are about a pixel apart.
+  RoughPen _penFor(WaveredContour contour, double width) {
+    final pen = _config.pen;
+    final length = contour.points.length / math.max(width, .1);
+    if (contour.closed || length >= 16) return pen;
+    final steady = ((16 - length) / 8).clamp(0.0, 1.0);
+    double hold(double end, double least) =>
+        end >= least ? end : end + (least - end) * steady;
+    return pen.copyWith(
+      startWidth: hold(pen.startWidth, .9),
+      endWidth: hold(pen.endWidth, .82),
+    );
   }
 
   (Path, Path) _markerInk(double angleDegrees) {

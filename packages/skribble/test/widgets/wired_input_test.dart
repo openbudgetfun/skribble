@@ -2,36 +2,83 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/wired_activatable.dart';
 
 import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
+Finder get _ring => find.byType(WiredFocusRing);
+
 void main() {
-  Color outline(WidgetTester tester) {
-    final canvas = tester.widget<WiredCanvas>(find.byType(WiredCanvas));
-    return (canvas.painter as WiredRoundedRectangleBase).borderColor;
-  }
+  // The field's own frame, and not the focus ring round it.
+  WiredRoundedRectangleBase frame(WidgetTester tester) =>
+      tester
+              .widgetList<WiredCanvas>(find.byType(WiredCanvas))
+              .firstWhere(
+                (canvas) => find
+                    .ancestor(
+                      of: find.byWidget(canvas),
+                      matching: _ring,
+                    )
+                    .evaluate()
+                    .isEmpty,
+              )
+              .painter
+          as WiredRoundedRectangleBase;
+  Color outline(WidgetTester tester) => frame(tester).borderColor;
+  double width(WidgetTester tester) => frame(tester).strokeWidth;
 
-  double width(WidgetTester tester) {
-    final canvas = tester.widget<WiredCanvas>(find.byType(WiredCanvas));
-    return (canvas.painter as WiredRoundedRectangleBase).strokeWidth;
-  }
+  testWidgets('WiredSearchBar uses full ink only while focused', (
+    tester,
+  ) async {
+    final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+    await pumpWired(tester, const WiredSearchBar(), theme: theme);
+    expect(outline(tester), theme.controlBorderColor);
+    expect(width(tester), theme.controlStrokeWidth);
+    await tester.tap(find.byType(WiredSearchBar));
+    await tester.pumpAndSettle();
+    expect(outline(tester), theme.borderColor);
+    expect(width(tester), theme.strokeWidth);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(outline(tester), theme.controlBorderColor);
+  });
 
-  for (final field in const [WiredInput(), WiredSearchBar(), WiredTextArea()]) {
-    testWidgets('${field.runtimeType} uses full ink only while focused', (
+  for (final field in const [WiredInput(), WiredTextArea()]) {
+    testWidgets('${field.runtimeType} wears a ring while focused', (
       tester,
     ) async {
       final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
       await pumpWired(tester, field, theme: theme);
-      expect(outline(tester), theme.controlBorderColor);
-      expect(width(tester), theme.controlStrokeWidth);
+      final size = tester.getSize(find.byWidget(field));
+      expect(_ring, findsNothing);
+
       await tester.tap(find.byWidget(field));
       await tester.pumpAndSettle();
-      expect(outline(tester), theme.borderColor);
-      expect(width(tester), theme.strokeWidth);
+      expect(_ring, findsOneWidget);
+      final ring =
+          tester
+                  .widget<WiredCanvas>(
+                    find.descendant(
+                      of: _ring,
+                      matching: find.byType(WiredCanvas),
+                    ),
+                  )
+                  .painter
+              as WiredRoundedRectangleBase;
+      expect(ring.borderColor, theme.borderColor);
+      expect(ring.strokeWidth, theme.strokeWidth);
+      // The field itself does not change, or move anything beside it.
+      expect(outline(tester), theme.controlBorderColor);
+      expect(width(tester), theme.controlStrokeWidth);
+      expect(tester.getSize(find.byWidget(field)), size);
+      final box = tester.getRect(find.byWidget(field));
+      expect(tester.getRect(_ring).left, lessThan(box.left - 3));
+      expect(tester.getRect(_ring).bottom, greaterThan(box.bottom + 3));
+
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
-      expect(outline(tester), theme.controlBorderColor);
+      expect(_ring, findsNothing);
     });
   }
 
@@ -46,6 +93,20 @@ void main() {
         expect(outline(tester), isNot(theme.disabledTextColor));
       },
     );
+
+    testWidgets('a disabled field gives up its paper and its focus', (
+      tester,
+    ) async {
+      RoughFilter filler() =>
+          tester.widget<WiredCanvas>(find.byType(WiredCanvas).first).fillerType;
+      await pumpWired(tester, const WiredInput());
+      expect(filler(), RoughFilter.solidFiller);
+      await pumpWired(tester, const WiredInput(enabled: false));
+      expect(filler(), RoughFilter.noFiller);
+      await tester.tap(find.byType(WiredInput), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(_ring, findsNothing);
+    });
 
     testWidgets('renders TextField', (tester) async {
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: WiredInput())));

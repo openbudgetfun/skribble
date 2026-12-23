@@ -355,6 +355,40 @@ void main() {
     });
   });
 
+  group('WiredPalette.overlap', () {
+    test('deepens a wash without turning it grey', () {
+      for (final wash in WiredColorway.sunny.accents) {
+        final twice = WiredPalette.overlap(wash);
+        final (before, after) = (
+          HSVColor.fromColor(wash),
+          HSVColor.fromColor(twice),
+        );
+        expect(
+          twice.computeLuminance(),
+          lessThan(wash.computeLuminance()),
+          reason: '$wash',
+        );
+        expect(after.hue, closeTo(before.hue, 8), reason: '$wash');
+        expect(
+          after.saturation,
+          greaterThanOrEqualTo(before.saturation - .001),
+          reason: '$wash',
+        );
+      }
+    });
+
+    test('keeps the ends of the scale and the opacity', () {
+      const white = Color(0xFFFFFFFF);
+      const black = Color(0xFF000000);
+      expect(WiredPalette.overlap(white), isSameColorAs(white));
+      expect(WiredPalette.overlap(black), isSameColorAs(black));
+      expect(
+        WiredPalette.overlap(WiredPalette.sky.withValues(alpha: .4)).a,
+        closeTo(.4, .001),
+      );
+    });
+  });
+
   group('WiredPalette.nightTint', () {
     Color tint(Color wash) => WiredPalette.nightTint(wash, WiredPalette.night);
 

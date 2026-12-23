@@ -94,7 +94,7 @@ The `WiredIconFillStyle` enum controls how ambient silhouettes are filled: fille
 | `hachure`    | Pen strokes at the configured angle and gap, plus the outline.                                                              |
 | `crossHatch` | Two crossing sets of pen strokes, plus the outline.                                                                         |
 
-Filled shapes have no pen stroke to carry the hand, so their edges waver more than stroke artwork does, and every style but `solid` traces them with the pen. That is what keeps a brand mark or a Material silhouette from looking like the stock icon. Choose `solid` when an icon must read at very small sizes.
+Filled shapes have no pen stroke to carry the hand, so their edges waver more than stroke artwork does, and every style but `solid` traces them with the pen. That is what keeps a brand mark or a Material silhouette from looking like the stock icon. Choose `solid` when an icon must read at very small sizes, or sits on a wash, where shading turns muddy. Icons that have a matching `SkribbleGlyphs` line drawing use it for `solid` as well as `marker`.
 
 ### Notes
 

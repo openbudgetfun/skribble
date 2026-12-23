@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Hand-drawn glass: a floating sidebar, toolbar, and action bar over a
@@ -47,12 +48,14 @@ class GlassPage extends HookWidget {
             );
             return ShowcasePage(
               seed: 12,
+              // The window has a landscape already.
+              lawn: false,
               padding: EdgeInsets.all(wide ? 24 : 16),
               children: [
                 const ShowcaseMeadow(
                   tagline: 'Glass for the brightest days.',
                   seed: 11,
-                  guest: '🫧',
+                  guest: MeadowFriend.frog,
                 ),
                 SizedBox(height: wide ? 24 : 20),
                 _GlassPanel(
@@ -330,7 +333,11 @@ class _Sidebar extends HookWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
-          WiredSvgIcon(data: icon, size: 18),
+          WiredSvgIcon(
+            data: icon,
+            size: 18,
+            color: selected ? theme.onMarkerColor : null,
+          ),
           const SizedBox(width: 12),
           Flexible(
             child: Text(
@@ -537,10 +544,12 @@ class _ActionBar extends HookWidget {
   }
 }
 
-/// Each variant over a small sketched scene: a sky, a sun and a meadow.
+/// The four variants floating over one flower bed, seen close up.
 ///
-/// Wide colour fields rather than thin stripes, so the blur shows one or
-/// two colours through the glass instead of averaging six into mud.
+/// Every pane has a bloom under each end, so the same petals show how much
+/// each kind of glass lets through, and clear sky behind its name. The blooms
+/// are big, so the blur shows one or two colours instead of averaging six
+/// into mud.
 class _Variants extends HookWidget {
   const _Variants();
 
@@ -556,59 +565,76 @@ class _Variants extends HookWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final columns = box.maxWidth >= 900 ? 4 : 2;
-        final width = (box.maxWidth - (columns - 1) * 16) / columns;
-        return Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            for (final (i, (variant, label, tint)) in variants.indexed)
-              SizedBox(
-                width: width,
-                height: 168,
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(18)),
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: WiredMeadow(
-                          height: 168,
-                          groundHeight: 92,
-                          seed: 20 + i,
-                          // The same sun behind each, so the glass is what
-                          // differs.
-                          sunPosition: .5,
-                          clouds: false,
-                          visitors: false,
-                          flowerDensity: .8,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(18),
+        final cell = box.maxWidth / columns;
+        // Rows stand closer on a phone, where the blooms are smaller.
+        final row = columns == 4 ? 168.0 : 124.0;
+        final bloom = min<double>(cell * .5, 112);
+        final pane = cell * .66;
+        return SizedBox(
+          height: row * variants.length / columns,
+          child: WiredCard(
+            height: null,
+            seed: 4,
+            color: showcaseTint(theme, 1),
+            padding: EdgeInsets.zero,
+            child: Stack(
+              children: [
+                for (final (i, (variant, label, tint)) in variants.indexed)
+                  Positioned(
+                    left: cell * (i % columns),
+                    top: row * (i ~/ columns),
+                    width: cell,
+                    height: row,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        for (final (side, wash) in [
+                          (-1, const [0, 5, 4, 3][i]),
+                          (1, const [2, 0, 1, 5][i]),
+                        ])
+                          Transform.translate(
+                            offset: Offset(
+                              side * pane * .47,
+                              side * (i.isEven ? 14 : -14),
+                            ),
+                            child: Transform.rotate(
+                              angle: .35 * i + side * .4,
+                              child: WiredDoodle(
+                                kind: WiredDoodleKind.flower,
+                                size: side < 0 ? bloom : bloom * .8,
+                                seed: i * 2 + side + 3,
+                                color: theme.borderColor,
+                                fillColor: theme.accentAt(wash),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      Align(
-                        // Over the foot of the sun.
-                        alignment: const Alignment(0, .1),
-                        child: WiredGlass(
+                        WiredGlass(
                           variant: variant,
                           tint: tint,
                           seed: i + 1,
                           padding: _barPadding,
-                          child: _BarContent(
-                            child: Text(
-                              label,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minWidth: pane - _barPadding.horizontal,
+                            ),
+                            child: _BarContent(
+                              child: Text(
+                                label,
+                                softWrap: false,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            ),
+          ),
         );
       },
     );

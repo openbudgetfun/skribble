@@ -5,15 +5,8 @@ use leptoskit::native::FocusIndicator;
 use leptoskit::prelude::*;
 use skribble_core::FillStyle;
 use skribble_core::Tone;
-use skribble_core::colorway;
-use skribble_core::colorway::Rgba;
 use skribble_core::components;
 use skribble_core::components::ButtonVariant;
-
-/// How much of a disabled filled button's accent stays in its paper wash.
-const DISABLED_FILL_WEIGHT: f64 = 0.3;
-/// How opaque a disabled filled button's label is.
-const DISABLED_LABEL_ALPHA: u8 = 0xa8; // (0.66 * 255.0).round()
 
 use crate::Theme;
 use crate::focus::BUTTON_RING_RADIUS;
@@ -86,33 +79,11 @@ pub fn WiredButton(
 ) -> Element {
 	let mut ink = components::button(variant, seed, theme);
 	let label_tone = if disabled {
-		ink = ink.outlined(theme.disabled_border());
-		match variant {
-			ButtonVariant::Primary => {
-				let accent = theme.accent();
-				let fill = Tone {
-					light: colorway::mix(accent.light, theme.light.paper, DISABLED_FILL_WEIGHT),
-					dark: colorway::mix(accent.dark, theme.dark.paper, DISABLED_FILL_WEIGHT),
-				};
-				ink = ink.filled(FillStyle::Solid, fill);
-				let readable = theme.on(fill);
-				Tone {
-					light: Rgba {
-						alpha: DISABLED_LABEL_ALPHA,
-						..readable.light
-					},
-					dark: Rgba {
-						alpha: DISABLED_LABEL_ALPHA,
-						..readable.dark
-					},
-				}
-			}
-			ButtonVariant::Secondary => {
-				// A disabled outlined button gives up its paper.
-				ink = ink.filled(FillStyle::None, theme.paper());
-				theme.muted_ink()
-			}
-		}
+		// A disabled button gives up its wash or paper and keeps a faded frame.
+		ink = ink
+			.outlined(theme.disabled_border())
+			.filled(FillStyle::None, theme.paper());
+		theme.muted_ink()
 	} else {
 		ink.content_tone()
 	};

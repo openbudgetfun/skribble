@@ -87,19 +87,7 @@ class WiredDismissible extends HookWidget {
 
   Widget _buildDefaultBackground(bool isSecondary, WiredThemeData theme) {
     final wash = deleteColor ?? theme.errorColor;
-    // The theme's ink or its paper, whichever stands out more on the wash,
-    // so the icon reads in light and dark themes alike.
-    double contrast(Color a, Color b) {
-      final (light, dark) = a.computeLuminance() > b.computeLuminance()
-          ? (a, b)
-          : (b, a);
-      return (light.computeLuminance() + .05) / (dark.computeLuminance() + .05);
-    }
-
-    final iconColor =
-        contrast(theme.textColor, wash) >= contrast(theme.fillColor, wash)
-        ? theme.textColor
-        : theme.fillColor;
+    final iconColor = theme.onColor(wash);
     return Stack(
       children: [
         Positioned.fill(

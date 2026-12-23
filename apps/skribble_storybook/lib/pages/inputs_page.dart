@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 String _displayOption(String option) => option;
@@ -22,6 +23,7 @@ class InputsPage extends HookWidget {
     final toggleValue = useState(true);
     final searchQuery = useState('');
     final gardener = useTextEditingController(text: 'Robin Finch');
+    final focused = useTextEditingController(text: 'Foxgloves');
     final sliderValue = useState(0.5);
     final comboValue = useState<String?>(null);
     final autocompleteValue = useState<String>('None');
@@ -41,8 +43,8 @@ class InputsPage extends HookWidget {
       body: ShowcaseList(
         sky: 5,
         seed: 3,
-        guest: '📬',
-        tagline: 'Type, tick, slide and switch, all in ink.',
+        guest: MeadowFriend.mailbox,
+        tagline: 'Type, tick, slide, and switch.',
         children: [
           ShowcaseSection(
             index: 0,
@@ -53,20 +55,13 @@ class InputsPage extends HookWidget {
                 title: 'Text field',
                 description: 'One line, for one thought.',
                 child: WiredInput(
+                  semanticLabel: 'A thought',
                   hintText: 'What’s in bloom today?',
                   onChanged: (v) {},
                 ),
               ),
               ComponentShowcase(
-                child: WiredInput(
-                  labelText: 'Name',
-                  controller: gardener,
-                  hintText: 'Your name',
-                  onChanged: (v) {},
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Secret field',
+                title: 'Secret',
                 description: 'Dots, for a word of your own.',
                 child: WiredInput(
                   controller: secret,
@@ -76,6 +71,39 @@ class InputsPage extends HookWidget {
                 ),
               ),
               ComponentShowcase(
+                title: 'Labelled',
+                description: 'A name over the field, for a form.',
+                child: WiredInput(
+                  labelText: 'Gardener',
+                  controller: gardener,
+                  hintText: 'Your name',
+                  onChanged: (v) {},
+                ),
+              ),
+              ComponentShowcase(
+                title: 'In focus',
+                description: 'A second line goes round the field.',
+                child: _InFocus(
+                  child: WiredInput(
+                    controller: focused,
+                    semanticLabel: 'A field in focus',
+                    onChanged: (v) {},
+                  ),
+                ),
+              ),
+              const ComponentShowcase(
+                title: 'Disabled',
+                description: 'No paper of its own until it wakes up.',
+                child: WiredInput(
+                  enabled: false,
+                  semanticLabel: 'A disabled field',
+                  hintText: 'Back in the spring',
+                  suffixIcon: _Lock(),
+                ),
+              ),
+              ComponentShowcase(
+                title: 'With an error',
+                description: 'A red line, and words that say why.',
                 child: WiredInput(
                   controller: seeds,
                   labelText: 'Seed packets',
@@ -87,7 +115,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 1,
+            index: 47,
             title: 'WiredTextArea',
             children: [
               ComponentShowcase(
@@ -101,8 +129,9 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 19,
             title: 'WiredForm',
+            vivid: true,
             children: [
               ComponentShowcase(
                 title: 'Validated form',
@@ -114,39 +143,42 @@ class InputsPage extends HookWidget {
                       width: 320,
                       child: WiredForm(
                         formKey: formKey,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const _FieldLabel('Email'),
-                            TextFormField(
-                              decoration: const InputDecoration(
-                                hintText: 'you@example.com',
+                        // Material's own fields, in the panel's inks.
+                        child: _PanelFields(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const _FieldLabel('Email'),
+                              TextFormField(
+                                decoration: const InputDecoration(
+                                  hintText: 'you@example.com',
+                                ),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Email required';
+                                  }
+                                  if (!value.contains('@')) {
+                                    return 'Enter a valid email';
+                                  }
+                                  return null;
+                                },
                               ),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Email required';
-                                }
-                                if (!value.contains('@')) {
-                                  return 'Enter a valid email';
-                                }
-                                return null;
-                              },
-                            ),
-                            const SizedBox(height: 20),
-                            const _FieldLabel('Name'),
-                            TextFormField(
-                              decoration: const InputDecoration(
-                                hintText: 'What friends call you',
+                              const SizedBox(height: 20),
+                              const _FieldLabel('Name'),
+                              TextFormField(
+                                decoration: const InputDecoration(
+                                  hintText: 'What friends call you',
+                                ),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Name required';
+                                  }
+                                  return null;
+                                },
                               ),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Name required';
-                                }
-                                return null;
-                              },
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -177,10 +209,11 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 3,
+            index: 15,
             title: 'WiredCheckbox',
             children: [
               ComponentShowcase(
+                tail: 9,
                 title: 'Checkbox',
                 description: 'A tick for everything that’s done.',
                 child: HangingInk(
@@ -214,10 +247,11 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 4,
+            index: 10,
             title: 'WiredRadio',
             children: [
               ComponentShowcase(
+                tail: 7,
                 title: 'Radio group',
                 description: 'One forecast at a time.',
                 child: HangingInk(
@@ -250,10 +284,11 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 5,
+            index: 20,
             title: 'WiredToggle',
             children: [
               ComponentShowcase(
+                tail: 6,
                 title: 'Toggle',
                 description: 'A big thumb that slides across.',
                 child: Row(
@@ -270,10 +305,11 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 6,
+            index: 18,
             title: 'WiredSwitch',
             children: [
               ComponentShowcase(
+                tail: 11,
                 title: 'Switch',
                 description: 'On, off, and a springy bit in between.',
                 child: Row(
@@ -292,7 +328,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 7,
+            index: 46,
             title: 'WiredCupertinoSwitch',
             children: [
               ComponentShowcase(
@@ -346,14 +382,14 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 39,
             title: 'WiredSlider',
             children: [
               ComponentShowcase(
                 title: 'Slider',
                 description: 'Slide the thumb along the pen line.',
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 6, bottom: 4),
+                  padding: const EdgeInsets.only(top: 6, bottom: 10),
                   child: WiredSlider(
                     value: sliderValue.value,
                     onChanged: (v) {
@@ -366,7 +402,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 9,
+            index: 49,
             title: 'WiredCombo',
             children: [
               ComponentShowcase(
@@ -389,7 +425,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 10,
+            index: 56,
             title: 'WiredAutocomplete',
             children: [
               ComponentShowcase(
@@ -422,7 +458,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 11,
+            index: 10,
             title: 'WiredCupertinoTextField',
             children: [
               ComponentShowcase(
@@ -461,7 +497,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 12,
+            index: 41,
             title: 'WiredCupertinoSlider',
             children: [
               ComponentShowcase(
@@ -499,7 +535,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 14,
+            index: 60,
             title: 'WiredSearchAnchor',
             children: [
               ComponentShowcase(
@@ -556,7 +592,7 @@ class InputsPage extends HookWidget {
           ),
 
           ShowcaseSection(
-            index: 16,
+            index: 17,
             title: 'WiredCupertinoFormSection',
             children: [
               ComponentShowcase(
@@ -589,5 +625,76 @@ class _FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsetsDirectional.only(start: 3, bottom: 6),
     child: Text(text, style: kWiredFieldLabelStyle),
+  );
+}
+
+/// Material fields in the colours of the panel around them.
+class _PanelFields extends HookWidget {
+  const _PanelFields({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final material = useMemoized(theme.toThemeData, [theme]);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        inputDecorationTheme: material.inputDecorationTheme,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Draws the field in [child] as it looks while the keyboard is in it, so the
+/// page shows the state without taking the focus.
+class _InFocus extends StatelessWidget {
+  const _InFocus({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        // As far out as the field draws it.
+        Positioned.fill(
+          left: -6,
+          top: -6,
+          right: -6,
+          bottom: -6,
+          child: IgnorePointer(
+            child: WiredCanvas(
+              painter: WiredRoundedRectangleBase(
+                borderRadius: BorderRadius.circular(18),
+                strokeWidth: theme.strokeWidth,
+                borderColor: theme.borderColor,
+              ),
+              seed: 7,
+              fillerType: RoughFilter.noFiller,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The little lock at the end of a field that is off.
+class _Lock extends HookWidget {
+  const _Lock();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(end: 14),
+    child: WiredIcon(
+      icon: Icons.lock_outline,
+      size: 20,
+      color: WiredTheme.of(context).disabledTextColor,
+    ),
   );
 }

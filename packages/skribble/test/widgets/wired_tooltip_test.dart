@@ -71,6 +71,32 @@ void main() {
       );
     });
 
+    testWidgets('writes the message on paper of its own', (tester) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        const WiredTooltip(message: 'On paper', child: Text('Styled')),
+        theme: theme,
+      );
+      await tester.longPress(findWired<WiredTooltip>());
+      await tester.pumpAndSettle();
+
+      final slip = tester
+          .widgetList<Container>(
+            find.ancestor(
+              of: find.text('On paper'),
+              matching: find.byType(Container),
+            ),
+          )
+          .map((box) => box.decoration)
+          .whereType<RoughBoxDecoration>()
+          .single;
+      expect(slip.fillStyle?.color, theme.fillColor);
+      expect(slip.filler, isA<SolidFiller>());
+      expect(slip.borderStyle?.color, theme.borderColor);
+      expect(slip.borderStyle?.width, theme.controlStrokeWidth);
+    });
+
     testWidgets('shows the message on hover after the wait duration', (
       tester,
     ) async {

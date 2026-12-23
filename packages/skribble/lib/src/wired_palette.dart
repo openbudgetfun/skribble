@@ -99,6 +99,19 @@ abstract final class WiredPalette {
   /// A bright cherry: error ink on [night] (6.7:1), `oklch(72% 0.17 12)`.
   static const cherryGlow = Color(kSkribbleColorCherryGlow);
 
+  /// [wash] where a marker has gone over it twice: a little of the colour
+  /// multiplied by itself, so it deepens without turning grey.
+  static Color overlap(Color wash) => Color.lerp(
+    wash,
+    Color.from(
+      alpha: wash.a,
+      red: wash.r * wash.r,
+      green: wash.g * wash.g,
+      blue: wash.b * wash.b,
+    ),
+    .28,
+  )!;
+
   /// [amount] of [color] mixed into [base] in the OKLab colour space: the
   /// same colour as CSS `color-mix(in oklab, color amount, base)`.
   ///
@@ -131,9 +144,9 @@ abstract final class WiredPalette {
   /// Warm washes (yellows and oranges, OKLCH hue 20° to 140°) cancel the
   /// night's blue and come out grey-mauve, and a dark yellow or orange is
   /// olive or brown. They take the evening sky instead: sunshine the indigo
-  /// just after sunset, tangerine the last of the red, each as colourful as
-  /// the cool tints. A yellow outline and heading glow on that indigo, so the
-  /// panel still says which wash it is.
+  /// just after sunset, tangerine the berry red along its horizon, each as
+  /// colourful as the cool tints. A yellow outline and heading glow on that
+  /// indigo, so the panel still says which wash it is.
   ///
   /// Use it for panels, banners, and sections in a dark theme, with the full
   /// wash in the surface's outline or heading.
@@ -152,10 +165,10 @@ abstract final class WiredPalette {
     if (washHue >= kSkribbleNightTintWarmHueMin &&
         washHue <= kSkribbleNightTintWarmHueMax &&
         washChroma > kSkribbleNightTintWarmChromaMin) {
-      // Tangerine (about 58°) lands on a coral plum (2°) and sunshine (about
-      // 98°) on a dusky indigo (284°), and anything redder than tangerine
-      // stays plum. The strength follows the wash's own colourfulness and the
-      // amount, so a pastel stays gentle.
+      // Tangerine (about 58°) lands on berry (354°) and sunshine (about 98°)
+      // on indigo (288°), and anything redder than tangerine stays berry. The
+      // strength follows the wash's own colourfulness and the amount, so a
+      // pastel stays gentle.
       final hue =
           (kSkribbleNightTintWarmHueTo -
               math.max(0, washHue - kSkribbleNightTintWarmHueFrom) *

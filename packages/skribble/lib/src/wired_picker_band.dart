@@ -1,11 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'wired_highlight.dart';
+import 'canvas/wired_canvas.dart';
+import 'wired_base.dart';
 import 'wired_theme.dart';
 
-/// The band behind the selected row of a picker wheel: a swipe of the
-/// theme's marker, as on a selected day or tab.
+/// The band behind the selected row of a picker wheel: the theme's marker
+/// inside the full pen, as on a selected day or tab.
 ///
 /// Internal to the library. The wheel writes the row on it in
 /// `WiredThemeData.onMarkerColor`.
@@ -17,14 +18,26 @@ class WiredPickerBand extends HookWidget {
   final double itemExtent;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 10),
-    child: WiredHighlight(
-      animate: false,
-      padding: EdgeInsets.zero,
-      child: SizedBox(width: double.infinity, height: itemExtent - 6),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 7),
+      child: SizedBox(
+        width: double.infinity,
+        // A little taller than its row, so the pen clears the words.
+        height: itemExtent + 2,
+        child: WiredCanvas(
+          painter: WiredRoundedRectangleBase(
+            borderRadius: BorderRadius.circular(10),
+            strokeWidth: theme.strokeWidth,
+            fillColor: theme.markerColor,
+            borderColor: theme.borderColor,
+          ),
+          fillerType: RoughFilter.solidFiller,
+        ),
+      ),
+    );
+  }
 }
 
 /// Writes the rows of a picker wheel legibly.

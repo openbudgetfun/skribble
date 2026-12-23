@@ -8,6 +8,7 @@ import 'motion/wired_boil.dart';
 import 'motion/wired_curves.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_motion.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
 import 'wired_theme_scope.dart';
 
@@ -207,6 +208,28 @@ class _HighlightPainter extends CustomPainter {
           );
         }
         canvas.drawPath(path, paint);
+      }
+      // The marker rests along its lower edge, where the ink lies double, a
+      // shade deeper. Kept under the baseline, so it never strikes the words
+      // through.
+      final overlap = size.height * .13;
+      final y = size.height * .86;
+      final tilt = jitter(size.height * .03);
+      final inset = band * .5 + overlap * .5;
+      if (size.width > inset * 2) {
+        canvas.drawPath(
+          Path()
+            ..moveTo(inset + jitter(2), y - tilt)
+            ..quadraticBezierTo(
+              size.width * .5,
+              y + jitter(2),
+              size.width - inset + jitter(2),
+              y + tilt,
+            ),
+          paint
+            ..strokeWidth = overlap
+            ..color = WiredPalette.overlap(color),
+        );
       }
     } else {
       paint.strokeWidth = math.max(strokeWidth * 2, size.height * 0.08);

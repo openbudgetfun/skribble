@@ -65,7 +65,7 @@ void main() {
         tester,
         initialTimerDuration: const Duration(hours: 1, minutes: 2),
       );
-      expect(find.text('01 hours'), findsOneWidget);
+      expect(find.text('01 hour'), findsOneWidget);
       expect(find.text('02 minutes'), findsOneWidget);
     });
 
