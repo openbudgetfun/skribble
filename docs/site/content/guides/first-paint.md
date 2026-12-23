@@ -22,7 +22,7 @@ Each page carries about 19 KB more HTML, and saves the request for the font. Eve
 | Svelte       | `<SkribbleFonts />` in the root layout                   | Inked and lettered                                                |
 | Plain HTML   | `skribbleFontHead()` in `<head>`                         | Inked and lettered                                                |
 | Rust         | `web_font::head_html(None, None)` in `<head>`            | Inked and lettered                                                |
-| leptoskit    | The same, through `MetaContext`                          | Inked and lettered                                                |
+| leptoskit    | The font under `[theme.fonts]`                           | Inked and lettered                                                |
 | React Native | Nothing for the ink; hold the splash screen for the font | Inked and lettered once the splash screen lifts                   |
 | Flutter web  | The same `<head>` content, for your loading screen       | Your loading screen, until Flutter's engine draws its first frame |
 
@@ -103,7 +103,19 @@ export default {
 
 ## Rust and leptoskit
 
-`skribble_core::web_font::head_html` returns the same HTML, and `FONT_STACK` is the `font-family` list to use with it. `leptoskit_skribble` re-exports the module, so a leptoskit app adds it in the function that renders the document:
+`skribble_core::web_font::head_html` returns the same HTML for any Rust server, and `FONT_STACK` is the `font-family` list to use with it.
+
+A leptoskit app has no code to add. Declare the font, and leptoskit's build puts its letters in every page, sizes a fallback for the rest, and installs the file in the native apps:
+
+```toml
+[theme.fonts.hand]
+family = "SkribbleNoto"
+faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
+```
+
+`font-[var(--hand)]` draws text in it. The browser fetches the file only for characters outside Western European languages. leptoskit does this for [any font you declare](https://leptoskit.dev/docs/guide/42-fonts.html), not only skribble's.
+
+This needs a leptoskit release after 0.5.1. On 0.5.1 and earlier, add the `<head>` content yourself, in the function that renders the document, and take it out when you upgrade:
 
 ```rust
 use leptoskit::web::{MetaContext, RawHtml};
@@ -113,17 +125,6 @@ if let Some(meta) = MetaContext::current() {
 	meta.add_head_node(RawHtml::trusted(web_font::head_html(None, None)));
 }
 ```
-
-Declare the font for the native apps as well, under the family name `SkribbleNoto`. The page already has its letters, so turn the preload off:
-
-```toml
-[theme.fonts.hand]
-family = "SkribbleNoto"
-preload = false
-faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
-```
-
-`font-[var(--hand)]` then draws from the letters in the page, and the browser fetches the full file only for other characters. `preload` needs a leptoskit release that sizes fallbacks for every font in `[theme.fonts]`; leave the line out on an earlier one.
 
 ## Frames that fit their content
 

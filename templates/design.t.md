@@ -54,7 +54,7 @@ The lettering web pages embed is generated too. `dart run tool/sync_web_font.dar
 A server-rendered page is finished in its first frame. Keep it that way in every web package, both sites, and the examples:
 
 - Draw ink while rendering, from a fixed seed. Never measure the DOM, or wait for an effect or a font, before drawing or showing something.
-- Put `SkribbleHead`, `SkribbleFonts`, `skribbleFontHead()`, or `web_font::head_html` in the `<head>` of every page, and list `"SkribbleNoto Fallback"` after `"SkribbleNoto"` wherever you write a font stack by hand.
+- Put `SkribbleHead`, `SkribbleFonts`, `skribbleFontHead()`, or `web_font::head_html` in the `<head>` of every page (a leptoskit app declares the font under `[theme.fonts]` instead), and list `"SkribbleNoto Fallback"` after `"SkribbleNoto"` wherever you write a font stack by hand.
 - Don't hide content until a script or a font arrives. Start an entrance from the finished page, and only when the script that ends it is running.
 - When you change a page's head, record its load with the fonts slowed down: the first frame with text must be lettered in skribble Noto, and the layout shift must stay at 0.
 

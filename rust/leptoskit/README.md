@@ -91,18 +91,15 @@ cargo run -p leptoskit_skribble --example map -- map.html
 
 ### The first frame
 
-The ink is in the server's HTML. Put the lettering there too, where your app sets the document's title, and a server-rendered page never flashes or moves:
+The ink is in the server's HTML. Declare skribble Noto in `leptoskit.toml`, and leptoskit's build puts the lettering there too, so a page never flashes or moves:
 
-```rust,ignore
-use leptoskit::web::{MetaContext, RawHtml};
-use leptoskit_skribble::web_font;
-
-if let Some(meta) = MetaContext::current() {
-	meta.add_head_node(RawHtml::trusted(web_font::head_html(None, None)));
-}
+```toml
+[theme.fonts.hand]
+family = "SkribbleNoto"
+faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
 ```
 
-[No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint) shows how to declare the same font for the native apps.
+Draw text in it with `font-[var(--hand)]`. This needs a leptoskit release after 0.5.1. [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint) shows the lines to add on an earlier one.
 
 ## Learn more
 
