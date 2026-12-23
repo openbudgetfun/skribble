@@ -28,7 +28,7 @@ Notebook is the default across skribble. Start with white paper, deep indigo tex
 
 **Ink**
 
-- Use the theme's surface pen for cards, menus and rules (1 logical pixel), the control pen for idle fields and secondary actions (1.5), and the full pen for selection, focus and primary actions (2). A larger base pen scales all three. Keep the same text padding when a line gets stronger.
+- Use the theme's surface pen for cards, bars and rules (1 logical pixel), the control pen for idle fields, secondary actions, and paper that floats over the page, such as an open menu, a dialog or a sheet (1.5), and the full pen for selection, focus and primary actions (2). A larger base pen scales all three. Keep the same text padding when a line gets stronger.
 - In a long list, use one boundary between rows. Keep hand-drawn icons legible by giving their labels room. Group related content with a tint or whitespace before adding more ink.
 - Give motion a destination. Keep one `WiredGuide.butterfly` in the margin and change its `position` as the next step moves. Keep a visible step label and let the reader keep keyboard focus.
 
@@ -210,7 +210,7 @@ The full list of washes is on the [theme system](/core/theme-system#colourways) 
 
 ### Tints on night paper
 
-A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 24% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Warm washes would come out grey-mauve or brown, so sunshine takes a dusky indigo and tangerine a coral plum instead, the colours of an evening sky. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`, and gives its sunshine and tangerine cards the same evening colours (`--sun-night`, `--tangerine-night`).
+A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tangerine) turn olive or brown. For panels, sections, and banners in a dark theme, use `WiredPalette.nightTint(theme.accentAt(i), theme.fillColor)` instead: it mixes 24% of the wash into the night and lifts its colourfulness, so the panel glows faintly in the wash's own hue. Warm washes would come out grey-mauve or brown, so sunshine takes a deep indigo and tangerine a berry red instead, the colours of an evening sky. Draw the panel's outline or heading in the full wash, so the colour-coding still reads at a glance. The storybook's section panels, the example app's settings sections and tips card, and `WiredMaterialBanner` all do this. On the web, the landing page does the same with `oklch(from color-mix(in oklab, …) l calc(c * 1.8) h)`, and gives its sunshine and tangerine cards the same evening colours (`--sun-night`, `--tangerine-night`).
 
 ### Set the scene
 

@@ -106,7 +106,7 @@ class _MenuRow extends HookWidget {
         width: double.infinity,
         constraints: const BoxConstraints(minHeight: 40),
         alignment: AlignmentDirectional.centerStart,
-        padding: kWiredInkPadding,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: picked
             ? RoughBoxDecoration(
                 drawConfig: theme.drawConfig,

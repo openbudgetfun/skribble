@@ -69,8 +69,8 @@ class WiredTextButton extends WiredButtonBase {
                           left: -4,
                           right: -4,
                           // Close under the letters, but clear of their tails.
-                          top: 2.5,
-                          bottom: -2.5,
+                          top: 1.8,
+                          bottom: -1.8,
                           child: IgnorePointer(
                             child: WiredCanvas(
                               painter: WiredLineBase(

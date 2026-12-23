@@ -119,12 +119,12 @@ fn buttons_keep_primary_ink_and_use_softened_disabled_styling() {
 		"46% disabled outline: {disabled_primary}"
 	);
 	assert!(
-		has_tone(&disabled_primary, "#ffd5cb", "#542e41"),
-		"30% accent wash on paper: {disabled_primary}"
+		!disabled_primary.contains("#fb6a50"),
+		"no accent wash: {disabled_primary}"
 	);
 	assert!(
-		has_tone(&disabled_primary, "#2a1a40a8", "#ffffffa8"),
-		"66% label: {disabled_primary}"
+		has_tone(&disabled_primary, "#6c5984", "#bcb1d3"),
+		"muted label: {disabled_primary}"
 	);
 	assert!(
 		!disabled_primary.contains("opacity-50"),

@@ -269,13 +269,15 @@ void main() {
       expect(mirrored.center.dx, greaterThan(meadow.center.dx));
     });
 
-    testWidgets('trees, rainbow, and a sky wash each change the scene', (
+    testWidgets('trees, hills, rainbow, and a sky wash each change the scene', (
       tester,
     ) async {
       Future<PaintedPixels> scene({
         int trees = 0,
         bool rainbow = false,
+        bool hills = true,
         Color? skyWash,
+        Size size = _size,
       }) => paintWired(
         tester,
         WiredMeadow(
@@ -284,10 +286,11 @@ void main() {
           flowerDensity: 0,
           trees: trees,
           rainbow: rainbow,
+          hills: hills,
           skyWash: skyWash,
           duration: _still,
         ),
-        surfaceSize: _size,
+        surfaceSize: size,
       );
       int changed(PaintedPixels a, PaintedPixels b) => [
         for (var i = 0; i < a.bytes.length; i += 4)
@@ -300,7 +303,18 @@ void main() {
       final bare = await scene();
       expect(changed(bare, await scene()), 0, reason: 'The same seed');
       expect(changed(bare, await scene(trees: 3)), greaterThan(200));
-      expect(changed(bare, await scene(rainbow: true)), greaterThan(200));
+      expect(changed(bare, await scene(hills: false)), greaterThan(200));
+
+      // A rainbow needs open sky, so a small scene goes without.
+      expect(changed(bare, await scene(rainbow: true)), 0);
+      const wide = Size(760, 260);
+      expect(
+        changed(
+          await scene(size: wide),
+          await scene(size: wide, rainbow: true),
+        ),
+        greaterThan(200),
+      );
       final dawn = await scene(skyWash: WiredPalette.bubblegum);
       final corner = tester.getTopLeft(_meadow) + const Offset(40, 30);
       expect(dawn.at(corner).r, greaterThan(dawn.at(corner).b));

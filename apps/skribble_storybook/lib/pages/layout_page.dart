@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of cards, list tiles, scaffolds and other layout widgets.
@@ -12,9 +13,9 @@ class LayoutPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final checkboxTileValue = useState(false);
+    final checkboxTileValue = useState(true);
     final radioTileValue = useState<String>('a');
-    final switchTileValue = useState(false);
+    final switchTileValue = useState(true);
     final reorderItems = useState(['Apple', 'Banana', 'Cherry']);
 
     return WiredScaffold(
@@ -24,9 +25,9 @@ class LayoutPage extends HookWidget {
         title: const Text('Layout'),
       ),
       body: ShowcaseList(
-        sky: 5,
+        sky: 2,
         seed: 7,
-        guest: '🦔',
+        guest: MeadowFriend.hedgehog,
         rainbow: true,
         tagline: 'Room for everything to grow.',
         children: [
@@ -42,10 +43,7 @@ class LayoutPage extends HookWidget {
                   width: double.infinity,
                   // As tall as the colour-coded cards beside it.
                   constraints: const BoxConstraints(minHeight: 92),
-                  child: WiredCard(
-                    height: null,
-                    color: WiredTheme.of(context).fillColor,
-                    padding: const EdgeInsets.all(16),
+                  child: _PaperCard(
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -104,7 +102,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 3,
+            index: 56,
             title: 'WiredAvatar',
             children: [
               ComponentShowcase(
@@ -137,7 +135,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 15,
             title: 'WiredDivider',
             children: [
               ComponentShowcase(
@@ -155,10 +153,11 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 1,
+            index: 25,
             title: 'WiredListTile',
             children: [
               ComponentShowcase(
+                tail: 12,
                 title: 'List tiles',
                 edgeToEdge: true,
                 description: 'Rows with one ruled line between them.',
@@ -188,10 +187,11 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 4,
+            index: 28,
             title: 'WiredCheckboxListTile',
             children: [
               ComponentShowcase(
+                tail: 12,
                 title: 'Checkbox list tile',
                 description: 'A whole row to tick.',
                 edgeToEdge: true,
@@ -209,6 +209,7 @@ class LayoutPage extends HookWidget {
             title: 'WiredRadioListTile',
             children: [
               ComponentShowcase(
+                tail: 12,
                 title: 'Radio list tile',
                 description: 'One row out of a few.',
                 edgeToEdge: true,
@@ -239,10 +240,11 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 6,
+            index: 51,
             title: 'WiredSwitchListTile',
             children: [
               ComponentShowcase(
+                tail: 12,
                 title: 'Switch list tile',
                 description: 'A whole row to switch.',
                 edgeToEdge: true,
@@ -256,16 +258,16 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 7,
+            index: 24,
             title: 'WiredReorderableListView',
             children: [
               ComponentShowcase(
                 title: 'Reorderable list',
                 description: 'Drag a row by its handle.',
                 child: SizedBox(
-                  height: 176,
+                  height: 186,
                   child: WiredReorderableListView(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: EdgeInsets.zero,
                     onReorder: (oldIndex, newIndex) {
                       final items = [...reorderItems.value];
                       final adjustedIndex = newIndex > oldIndex
@@ -279,7 +281,7 @@ class LayoutPage extends HookWidget {
                       for (final item in reorderItems.value)
                         Padding(
                           key: ValueKey(item),
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Text(item),
@@ -292,10 +294,11 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 25,
             title: 'WiredExpansionTile',
             children: [
               ComponentShowcase(
+                tail: 11,
                 title: 'Expansion tile',
                 edgeToEdge: true,
                 description: 'Tap to unfold it.',
@@ -305,7 +308,9 @@ class LayoutPage extends HookWidget {
                   children: [
                     Padding(
                       padding: EdgeInsets.all(16),
-                      child: Text('Sweet peas, poppies and a row of radishes.'),
+                      child: Text(
+                        'Sweet peas, poppies, and a row of radishes.',
+                      ),
                     ),
                   ],
                 ),
@@ -315,10 +320,11 @@ class LayoutPage extends HookWidget {
           ShowcaseSection(
             index: 9,
             title: 'WiredScaffold',
+            vivid: true,
             children: [
               ComponentShowcase(
                 title: 'Material shell',
-                description: 'Paper for an app bar, a drawer and a page.',
+                description: 'Paper for an app bar, a drawer, and a page.',
                 child: DemoPage(
                   height: 260,
                   child: WiredScaffold(
@@ -434,7 +440,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 12,
+            index: 8,
             title: 'WiredSliverAppBar',
             children: [
               ComponentShowcase(
@@ -500,7 +506,7 @@ class LayoutPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 14,
+            index: 4,
             title: 'WiredCarouselView',
             children: [
               ComponentShowcase(
@@ -539,7 +545,7 @@ class LayoutPage extends HookWidget {
           ),
           _MergeableShowcase(),
           ShowcaseSection(
-            index: 15,
+            index: 53,
             title: 'WiredExpansionPanelList',
             children: [
               WiredExpansionPanelList(
@@ -605,7 +611,7 @@ class _MergeableShowcase extends HookWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ShowcaseSection(
-          index: 16,
+          index: 6,
           title: 'WiredMergeableMaterial',
           children: [
             ComponentShowcase(
@@ -640,4 +646,19 @@ class _MergeableShowcase extends HookWidget {
       ],
     );
   }
+}
+
+/// A card in the paper of the panel it lies on.
+class _PaperCard extends StatelessWidget {
+  const _PaperCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => WiredCard(
+    height: null,
+    color: WiredTheme.of(context).fillColor,
+    padding: const EdgeInsets.all(16),
+    child: child,
+  );
 }

@@ -336,7 +336,7 @@ SizedBox(
 
 A reorderable list with hand-drawn drag handles. Each item is a sheet of paper outlined with the surface pen. Items can be dragged to reorder.
 
-Each item centres its row vertically and keeps 12 pixels between its content and the ink at the sides and 8 above and below. `itemHeight` is a minimum: items grow when their content or large text needs more room.
+Each item centres its row vertically and keeps 12 pixels between its content and the ink at the sides and 8 above and below. `itemHeight` is a minimum: items grow when their content or large text needs more room. `spacing`, 6 pixels by default, is the room between one sheet and the next.
 
 ```dart
 // Live example: reorderable-list-view

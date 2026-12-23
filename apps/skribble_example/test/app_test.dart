@@ -360,7 +360,7 @@ void main() {
       expect(find.bySemanticsLabel('Go back'), findsOneWidget);
     });
 
-    testWidgets('color chips are displayed with all labels', (tester) async {
+    testWidgets('the paintbox shows every pot by name', (tester) async {
       await tester.pumpWidget(_wrapInApp(const EditPage()));
       await tester.pumpAndSettle();
 
@@ -377,7 +377,7 @@ void main() {
       }
     });
 
-    testWidgets('choosing a colour selects its chip and saves it', (
+    testWidgets('choosing a colour picks its pot and saves it', (
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
@@ -385,18 +385,14 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Create new note'));
       await tester.pumpAndSettle();
 
-      SemanticsNode chip(String name) => tester.getSemantics(
-        find.ancestor(
-          of: find.text(name),
-          matching: find.byType(WiredChoiceChip),
-        ),
-      );
-      expect(chip('Mint'), isSemantics(isSelected: true));
+      SemanticsNode pot(String name) =>
+          tester.getSemantics(find.bySemanticsLabel(name));
+      expect(pot('Mint'), isSemantics(isButton: true, isSelected: true));
 
       await tester.tap(find.text('Sky'));
       await tester.pump();
-      expect(chip('Sky'), isSemantics(isSelected: true));
-      expect(chip('Mint'), isSemantics(isSelected: false));
+      expect(pot('Sky'), isSemantics(isSelected: true));
+      expect(pot('Mint'), isSemantics(isSelected: false));
 
       await tester.enterText(find.byType(TextField).first, 'Blue sky');
       await tester.tap(find.text('Create note'));
@@ -450,7 +446,8 @@ void main() {
       expect(find.text('Information'), findsOneWidget);
       expect(find.text('Dark mode'), findsOneWidget);
       expect(find.text('Indigo ink in the sunshine'), findsOneWidget);
-      expect(find.text('Roughness: 1.2'), findsOneWidget);
+      expect(find.text('Roughness'), findsOneWidget);
+      expect(find.text('Playful'), findsOneWidget);
       expect(
         find.text('How much every line wobbles'),
         findsOneWidget,
@@ -477,12 +474,14 @@ void main() {
       tester,
     ) async {
       final navigator = await _pumpAppAt(tester, '/settings');
-      final day = WiredTheme.of(tester.element(find.text('Dark mode')));
+      // The card's own theme sits on its tint; the page's is the paper.
+      final page = find.byType(Scaffold).last;
+      final day = WiredTheme.of(tester.element(page));
 
       await tester.tap(find.byType(WiredSwitch));
       await tester.pumpAndSettle();
 
-      final night = WiredTheme.of(tester.element(find.text('Dark mode')));
+      final night = WiredTheme.of(tester.element(page));
       expect(night.fillColor, isNot(day.fillColor));
       expect(night.fillColor, nightPaper(roughness: 1.2).fillColor);
       expect(find.text('White ink under the moon'), findsOneWidget);
@@ -504,7 +503,8 @@ void main() {
 
       final theme = WiredTheme.of(tester.element(find.text('Dark mode')));
       expect(theme.roughness, greaterThan(2));
-      expect(find.text('Roughness: 1.2'), findsNothing);
+      expect(find.text('Playful'), findsNothing);
+      expect(find.text('Expressive'), findsOneWidget);
     });
 
     testWidgets('text size scales the text across the app', (tester) async {
@@ -529,6 +529,8 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await _pumpAppAt(tester, '/settings');
 
+      await tester.ensureVisible(find.text('Large'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Large'));
       await tester.pumpAndSettle();
 

@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
 import 'wired_ink_seed.dart';
@@ -139,10 +140,17 @@ class WiredInput extends HookWidget {
   /// neighbouring fields differ.
   final int? seed;
 
+  /// A field's ink runs along the edge of its box, where a button's sits a
+  /// little inside, so its ring stands further out to leave the same gap.
+  static const double _ringGap = kWiredFocusRingGap + 2;
+
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final focus = useFocusNode();
+    // The TextField owns `canRequestFocus`. `useFocusNode` would reset it on
+    // every rebuild, so a field that is switched off would rebuild forever.
+    final focus = useMemoized(() => FocusNode(debugLabel: 'WiredInput'));
+    useEffect(() => focus.dispose, [focus]);
     useListenable(focus);
     // The counter below the ink reads the length from whichever controller
     // the field uses.
@@ -153,8 +161,6 @@ class WiredInput extends HookWidget {
         ? theme.disabledBorderColor
         : hasError
         ? theme.errorColor
-        : focus.hasFocus
-        ? theme.borderColor
         : theme.controlBorderColor;
 
     return Column(
@@ -176,19 +182,43 @@ class WiredInput extends HookWidget {
           const SizedBox(height: 8),
         ],
         Stack(
+          clipBehavior: Clip.none,
           children: [
+            // Set off from the field, as it is from a button.
+            if (enabled && focus.hasFocus)
+              const Positioned(
+                left: -_ringGap,
+                top: -_ringGap,
+                right: -_ringGap,
+                bottom: -_ringGap,
+                child: IgnorePointer(
+                  child: WiredFocusRing(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(
+                        kSkribbleRadiusInput + _ringGap,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             Positioned.fill(
               child: WiredCanvas(
                 painter: WiredRoundedRectangleBase(
                   borderRadius: borderRadius,
                   fillColor: theme.fillColor,
                   borderColor: inkColor,
-                  strokeWidth: enabled && (hasError || focus.hasFocus)
+                  // Focus draws a ring round it, as round a button, and
+                  // leaves the field's own line alone.
+                  strokeWidth: enabled && hasError
                       ? theme.strokeWidth
                       : theme.controlStrokeWidth,
                 ),
                 seed: seed ?? wiredTextSeed(labelText ?? hintText),
-                fillerType: RoughFilter.solidFiller,
+                // A field that is switched off has no paper of its own, so it
+                // never looks like an empty one.
+                fillerType: enabled
+                    ? RoughFilter.solidFiller
+                    : RoughFilter.noFiller,
               ),
             ),
             Semantics(
@@ -292,7 +322,7 @@ class WiredInput extends HookWidget {
                         '${value.text.characters.length}/$maxLength',
                         style: TextStyle(
                           color: theme.disabledTextColor,
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                     ),

@@ -1,8 +1,7 @@
 import 'package:skribble_jaspr/src/design_tokens.g.dart';
 
-/// Flutter's filled button draws its disabled label at 66% alpha. It is a
-/// button recipe value rather than a shared design token.
-const String _kDisabledLabelAlpha = '66%';
+/// How much of the pen's width an outline's second pass keeps.
+const double _kRepeat = 0.5;
 
 /// The base stylesheet for skribble's Jaspr components.
 ///
@@ -25,7 +24,7 @@ const String _kDisabledLabelAlpha = '66%';
 /// | Property                  | Used for                                   |
 /// | ------------------------- | ------------------------------------------ |
 /// | `--skribble-ink`          | Outlines, pen highlights, button labels    |
-/// | `--skribble-muted-ink`    | Disabled outlined button labels            |
+/// | `--skribble-muted-ink`    | Disabled button labels                     |
 /// | `--skribble-paper`        | The `.skribble-page` background            |
 /// | `--skribble-accent`       | Default fills and primary buttons          |
 /// | `--skribble-on-accent`    | Text on accent fills                       |
@@ -34,7 +33,7 @@ const String _kDisabledLabelAlpha = '66%';
 /// | `--skribble-active`       | Switched-on and filled controls            |
 /// | `--skribble-wash-1` … `6` | Vivid washes for colour-coding content     |
 /// | `--skribble-on-wash`      | Text on a solid wash                       |
-/// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in by day (30%) |
+/// | `--skribble-tint-amount`  | How much wash the `skribble-tint-*` classes mix in by day (38%) |
 /// | `--skribble-night-tint-amount` | How much wash they mix into night paper (24%) |
 /// | `--skribble-night-tint-lift` | Night tint chroma lift (1.8)                 |
 /// | `--skribble-stroke-width` | Full pen for primary actions and focus                |
@@ -50,7 +49,7 @@ const String _kDisabledLabelAlpha = '66%';
 /// background, for sections and panels that carry colour without shouting.
 /// By day they mix 30% of the wash into the paper; on night paper they mix
 /// 24%, lift the chroma 1.8 times, and turn warm washes to the evening sky
-/// (a dusky indigo for sunshine, a coral plum for tangerine),
+/// (a deep indigo for sunshine, a berry red for tangerine),
 /// matching Flutter's `WiredPalette.nightTint`.
 ///
 /// The defaults are skribble's sunny colourway: indigo ink on clean paper,
@@ -205,6 +204,12 @@ const String skribbleCss =
   stroke-width: var(--skribble-stroke-width);
 }
 
+/* The second pass of an outline is the lighter one, as the Flutter painter
+   lays it down. */
+.skribble-ink-outline.skribble-ink-repeat {
+  stroke-width: calc(var(--skribble-stroke-width) * $_kRepeat);
+}
+
 .skribble-ink-hatch {
   stroke: var(--skribble-fill, var(--skribble-accent));
   stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenControl);
@@ -280,32 +285,21 @@ const String skribbleCss =
   cursor: not-allowed;
 }
 
-/* Flutter's disabled recipes swap colours instead of fading the whole
-   control: a filled button keeps a pale accent wash and its contrasting
-   label at 66% alpha, an outlined button loses its paper, and both take the
-   disabled outline tone. */
+/* Flutter's disabled recipe swaps colours instead of fading the whole
+   control: a button gives up its wash or its paper, writes its label in the
+   muted ink, and takes the disabled outline tone. */
 .skribble-button:disabled > .skribble-ink > .skribble-ink-outline,
 .skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline {
   stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineDisabled, var(--skribble-paper));
 }
 
-.skribble-button--primary:disabled,
-.skribble-button--primary[aria-disabled="true"] {
-  color: color-mix(in oklab, var(--skribble-ink) $_kDisabledLabelAlpha, transparent);
-}
-
-.skribble-button--primary:disabled > .skribble-ink > .skribble-ink-solid,
-.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid {
-  fill: color-mix(in oklab, var(--skribble-fill, var(--skribble-accent)) $kSkribbleTintAmount, var(--skribble-paper));
-}
-
-.skribble-button--secondary:disabled,
-.skribble-button--secondary[aria-disabled="true"] {
+.skribble-button:disabled,
+.skribble-button[aria-disabled="true"] {
   color: var(--skribble-muted-ink);
 }
 
-.skribble-button--secondary:disabled > .skribble-ink > .skribble-ink-solid,
-.skribble-button--secondary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid {
+.skribble-button:disabled > .skribble-ink > .skribble-ink-solid,
+.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid {
   fill: none;
 }
 
@@ -437,6 +431,21 @@ const String skribbleCss =
 /* Full strength: a translucent marker on night paper turns muddy. */
 .skribble-highlight .skribble-ink-solid {
   fill: var(--skribble-highlight, var(--skribble-marker));
+}
+
+/* Along its lower edge a marker's ink lies double, a shade deeper, as
+   Flutter's WiredHighlight draws it. */
+.skribble-highlight--marker::after {
+  content: '';
+  position: absolute;
+  inset: 80% 0.4em 6% 0.35em;
+  z-index: -1;
+  border-radius: 45% 55% 50% 50% / 60% 40% 60% 40%;
+  background: var(--skribble-highlight, var(--skribble-marker));
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  rotate: -0.4deg;
+  pointer-events: none;
 }
 
 .skribble-highlight--underline > .skribble-ink {
@@ -642,6 +651,11 @@ const String skribbleCss =
   stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineSurface, var(--skribble-paper));
 }
 
+.skribble-divider > .skribble-ink > .skribble-ink-repeat.skribble-ink-outline,
+.skribble-card > .skribble-ink > .skribble-ink-repeat.skribble-ink-outline {
+  stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenSurface * $_kRepeat);
+}
+
 /* A washed card softens its outline into its own wash, like Flutter's
    surfaceBorderColor(wash). The ink is dark by day and light by night, so a
    card glows on night paper instead of fraying into it. */
@@ -656,6 +670,10 @@ const String skribbleCss =
   stroke: color-mix(in oklab, var(--skribble-ink) $kSkribbleOutlineOutlinedButton, var(--skribble-paper));
 }
 
+.skribble-button--secondary > .skribble-ink > .skribble-ink-repeat.skribble-ink-outline {
+  stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenControl * $_kRepeat);
+}
+
 .skribble-button:focus-visible {
   outline: 2px solid var(--skribble-ink);
   outline-offset: 4px;
@@ -665,6 +683,11 @@ const String skribbleCss =
 .skribble-button:focus-visible > .skribble-ink > .skribble-ink-outline {
   stroke-width: var(--skribble-stroke-width);
   stroke: var(--skribble-ink);
+}
+
+.skribble-button[aria-pressed="true"] > .skribble-ink > .skribble-ink-repeat.skribble-ink-outline,
+.skribble-button:focus-visible > .skribble-ink > .skribble-ink-repeat.skribble-ink-outline {
+  stroke-width: calc(var(--skribble-stroke-width) * $_kRepeat);
 }
 
 .skribble-guide {

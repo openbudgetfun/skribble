@@ -165,7 +165,7 @@ Drag either wheel with a mouse or touch to change its value, or click a nearby r
 
 `itemExtent` defaults to 40, so each row clears the hand-drawn selection band.
 
-An iOS timer picker built by composing hour / minute / second wheels on top of `WiredCupertinoPicker`, so the sketches on the borders and center highlight come straight from the picker internals. Modes: `hm` (default), `hms`, and `ms`. Wheel granularity is controlled with `minuteInterval` / `secondInterval` (both must evenly divide 60).
+An iOS timer picker built by composing hour / minute / second wheels on top of `WiredCupertinoPicker`, so the sketches on the borders and center highlight come straight from the picker internals. Rows read "01 hour" and "02 hours". Modes: `hm` (default), `hms`, and `ms`. Wheel granularity is controlled with `minuteInterval` / `secondInterval` (both must evenly divide 60).
 
 ```dart
 // Live example: cupertino-timer-picker

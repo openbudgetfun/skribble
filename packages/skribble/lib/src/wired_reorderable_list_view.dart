@@ -28,11 +28,14 @@ class WiredReorderableListView extends HookWidget {
   /// Border radius of item cards.
   final double borderRadius;
 
+  /// The room between one item and the next, in logical pixels.
+  final double spacing;
+
   /// Whether to show the drag handle on each item.
   final bool showDragHandle;
 
-  /// Creates a reorderable list. [itemHeight] defaults to 56 and
-  /// [borderRadius] to 8 logical pixels.
+  /// Creates a reorderable list. [itemHeight] defaults to 56,
+  /// [borderRadius] to 8, and [spacing] to 6 logical pixels.
   const WiredReorderableListView({
     super.key,
     required this.children,
@@ -40,8 +43,9 @@ class WiredReorderableListView extends HookWidget {
     this.padding = const EdgeInsets.all(8),
     this.itemHeight = 56,
     this.borderRadius = 8,
+    this.spacing = 6,
     this.showDragHandle = true,
-  });
+  }) : assert(spacing >= 0);
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +62,7 @@ class WiredReorderableListView extends HookWidget {
               index: i,
               height: itemHeight,
               borderRadius: borderRadius,
+              spacing: spacing,
               showDragHandle: showDragHandle,
               child: children[i],
             ),
@@ -91,6 +96,7 @@ class _WiredReorderableItem extends HookWidget {
   final int index;
   final double height;
   final double borderRadius;
+  final double spacing;
   final bool showDragHandle;
 
   const _WiredReorderableItem({
@@ -99,13 +105,14 @@ class _WiredReorderableItem extends HookWidget {
     required this.index,
     required this.height,
     required this.borderRadius,
+    required this.spacing,
     required this.showDragHandle,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    return ConstrainedBox(
+    final item = ConstrainedBox(
       constraints: BoxConstraints(minHeight: height),
       child: Stack(
         // The row sits in the middle of the item, clear of the ink.
@@ -140,7 +147,7 @@ class _WiredReorderableItem extends HookWidget {
                       child: WiredSvgIcon(
                         data: SkribbleGlyphs.grip,
                         color: theme.textColor,
-                        size: 20,
+                        size: 24,
                       ),
                     ),
                   ),
@@ -150,6 +157,11 @@ class _WiredReorderableItem extends HookWidget {
           ),
         ],
       ),
+    );
+    return Padding(
+      // Half above and half below, so a lifted row stays centred on its slot.
+      padding: EdgeInsets.symmetric(vertical: spacing / 2),
+      child: item,
     );
   }
 }

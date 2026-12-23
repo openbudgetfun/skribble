@@ -42,7 +42,10 @@ void main() {
         expect(svg.attributes.containsKey('preserveAspectRatio'), isFalse);
         expect(svg.attributes['aria-hidden'], 'true');
         expect(
-          single(svg, '.skribble-ink-outline').attributes['d'],
+          single(
+            svg,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d'],
           startsWith('M'),
         );
       });
@@ -93,8 +96,10 @@ void main() {
         ),
       );
 
-      String outline(html.Element body) =>
-          single(body, '.skribble-ink-outline').attributes['d']!;
+      String outline(html.Element body) => single(
+        body,
+        '.skribble-ink-outline:not(.skribble-ink-repeat)',
+      ).attributes['d']!;
 
       // Each rough line is drawn as two pen strokes, so two barbs add four.
       expect(_strokes(outline(arrowLine)), _strokes(outline(plainLine)) + 4);

@@ -1,3 +1,4 @@
+import 'dart:math' show pow;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -24,12 +25,28 @@ void main() {
         for (final stroke in doodleGeometry(kind, seed: seed, amplitude: 3)) {
           if (stroke.closed) expect(stroke.curves.last.end, stroke.start);
 
-          for (final point in [
-            stroke.start,
-            ...stroke.curves.expand((c) => [c.first, c.second, c.end]),
-          ]) {
-            expect(point.x, inInclusiveRange(-3, 103));
-            expect(point.y, inInclusiveRange(-3, 103));
+          // The ink itself: a round petal's control points lie outside it.
+          var from = stroke.start;
+          for (final curve in stroke.curves) {
+            for (var step = 0; step <= 10; step++) {
+              final t = step / 10;
+              double along(double a, double b, double c, double d) =>
+                  a * pow(1 - t, 3) +
+                  3 * b * pow(1 - t, 2) * t +
+                  3 * c * (1 - t) * t * t +
+                  d * pow(t, 3);
+              expect(
+                along(from.x, curve.first.x, curve.second.x, curve.end.x),
+                inInclusiveRange(-3, 103),
+                reason: '$kind',
+              );
+              expect(
+                along(from.y, curve.first.y, curve.second.y, curve.end.y),
+                inInclusiveRange(-3, 103),
+                reason: '$kind',
+              );
+            }
+            from = curve.end;
           }
         }
       }

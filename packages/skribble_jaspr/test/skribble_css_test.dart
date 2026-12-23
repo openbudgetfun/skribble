@@ -195,16 +195,16 @@ void main() {
       expect(root['--skribble-marker'], '#fadb2c');
       expect(root['--skribble-active'], '#60ccfc');
       expect(root['color-scheme'], 'light dark');
-      expect(root['--skribble-tint-amount'], '30%');
+      expect(root['--skribble-tint-amount'], '38%');
       expect(root['--skribble-night-tint-amount'], '24%');
       expect(root['--skribble-night-tint-lift'], '1.8');
       for (final (index, hex) in const [
         (1, '#531961'),
         (2, '#1f3478'),
-        (3, '#5046a7'),
+        (3, '#402c86'),
         (4, '#01445a'),
         (5, '#3c0f7c'),
-        (6, '#7f2948'),
+        (6, '#64183f'),
       ]) {
         expect(root['--skribble-night-tint-$index'], hex);
       }
@@ -422,14 +422,10 @@ void main() {
       for (final selector in [
         '.skribble-button:disabled',
         '.skribble-button[aria-disabled="true"]',
-        '.skribble-button--primary:disabled',
-        '.skribble-button--primary[aria-disabled="true"]',
-        '.skribble-button--secondary:disabled',
-        '.skribble-button--secondary[aria-disabled="true"]',
         '.skribble-button:disabled > .skribble-ink > .skribble-ink-outline',
         '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline',
-        '.skribble-button--primary:disabled > .skribble-ink > .skribble-ink-solid',
-        '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+        '.skribble-button:disabled > .skribble-ink > .skribble-ink-solid',
+        '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
       ]) {
         expect(
           rules.any(
@@ -444,40 +440,25 @@ void main() {
           reason: selector,
         );
       }
-      bool hasSelector(String selector) => rules.any(
-        (rule) =>
-            rule.atRules.isEmpty &&
-            rule.selector
-                .split(',')
-                .map((part) => part.trim())
-                .contains(selector),
-      );
-      expect(
-        hasSelector('.skribble-button--secondary[aria-disabled="true"]'),
-        isTrue,
-      );
-      final disabled = rules.singleWhere(
-        (rule) =>
-            rule.atRules.isEmpty &&
-            rule.selector
-                .split(',')
-                .map((part) => part.trim())
-                .contains('.skribble-button--secondary[aria-disabled="true"]'),
-      );
-      expect(disabled.declarations, {'color': 'var(--skribble-muted-ink)'});
-      final fill = rules.singleWhere(
-        (rule) =>
-            rule.atRules.isEmpty &&
-            rule.selector
-                .split(',')
-                .map((part) => part.trim())
-                .contains(
-                  '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
-                ),
-      );
-      expect(fill.declarations, {
-        'fill': 'color-mix(in oklab, var(--skribble-fill, var(--skribble-accent)) 30%, var(--skribble-paper))',
+      Map<String, String> declarationsOf(String selector) => {
+        for (final rule in rules)
+          if (rule.atRules.isEmpty &&
+              rule.selector
+                  .split(',')
+                  .map((part) => part.trim())
+                  .contains(selector))
+            ...rule.declarations,
+      };
+      expect(declarationsOf('.skribble-button[aria-disabled="true"]'), {
+        'cursor': 'not-allowed',
+        'color': 'var(--skribble-muted-ink)',
       });
+      expect(
+        declarationsOf(
+          '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+        ),
+        {'fill': 'none'},
+      );
     });
 
     test(

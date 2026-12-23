@@ -2,6 +2,7 @@ import 'compact_path.dart';
 import 'core.dart';
 import 'entities.dart';
 import 'filler.dart';
+import 'pen.dart';
 
 /// Converts the operations in [set] into SVG path data (the `d` attribute).
 ///
@@ -104,17 +105,35 @@ enum RoughFillStyle {
 final class RoughSvg {
   const RoughSvg._({
     required this.outline,
+    this.repeat = '',
     required this.sketch,
     required this.solid,
   });
 
   /// Splits [drawable]'s op sets into outline, sketch, and solid path data.
-  factory RoughSvg.fromDrawable(Drawable drawable) {
+  ///
+  /// A rough outline is drawn twice, and as plain strokes both passes carry
+  /// the same weight, so the shape looks inked with a heavier pen than the
+  /// Flutter painter's. With [lightRepeats], the second pass goes to [repeat]
+  /// instead of [outline], for you to stroke at [RoughPen.repeatWidth] of the
+  /// outline's width. It runs the whole way round: a plain stroke can't taper,
+  /// so a shorter one would end in a visible step.
+  factory RoughSvg.fromDrawable(
+    Drawable drawable, {
+    bool lightRepeats = false,
+  }) {
     final outline = StringBuffer();
+    final repeat = StringBuffer();
     final sketch = StringBuffer();
     final solid = StringBuffer();
 
     for (final set in drawable.sets) {
+      if (lightRepeats && set.type == OpSetType.path) {
+        final (first, again) = _splitPasses(set);
+        outline.write(opSetToSvgPath(first));
+        repeat.write(opSetToSvgPath(again));
+        continue;
+      }
       final target = switch (set.type) {
         OpSetType.path => outline,
         OpSetType.fillSketch => sketch,
@@ -125,6 +144,7 @@ final class RoughSvg {
 
     return RoughSvg._(
       outline: outline.toString(),
+      repeat: repeat.toString(),
       sketch: sketch.toString(),
       solid: solid.toString(),
     );
@@ -132,6 +152,11 @@ final class RoughSvg {
 
   /// Path data for the shape's outline, stroked with the ink colour.
   final String outline;
+
+  /// Path data for the outline's lighter second pass, stroked with the ink
+  /// colour at about half the outline's width. Empty unless the drawing was
+  /// split with `lightRepeats`.
+  final String repeat;
 
   /// Path data for sketched fills (hachure, zig-zag, dots), stroked with the
   /// fill colour.
@@ -141,7 +166,8 @@ final class RoughSvg {
   final String solid;
 
   /// Whether every group is empty.
-  bool get isEmpty => outline.isEmpty && sketch.isEmpty && solid.isEmpty;
+  bool get isEmpty =>
+      outline.isEmpty && repeat.isEmpty && sketch.isEmpty && solid.isEmpty;
 
   /// This drawing with every group rewritten by [compactSvgPath]: relative
   /// commands and no redundant characters, at [fractionDigits] decimals.
@@ -151,6 +177,7 @@ final class RoughSvg {
   /// drawings shown near their own size and saves more.
   RoughSvg compact({int fractionDigits = 2}) => RoughSvg._(
     outline: compactSvgPath(outline, fractionDigits: fractionDigits),
+    repeat: compactSvgPath(repeat, fractionDigits: fractionDigits),
     sketch: compactSvgPath(sketch, fractionDigits: fractionDigits),
     solid: compactSvgPath(solid, fractionDigits: fractionDigits),
   );
@@ -196,8 +223,33 @@ final class RoughSvg {
       );
     }
 
+    if (repeat.isNotEmpty) {
+      elements.write(
+        '<path d="$repeat" fill="none" stroke="$ink" '
+        'stroke-width="${_number(strokeWidth * RoughPen.ink.repeatWidth)}" '
+        'stroke-linecap="round" stroke-linejoin="round"$effect/>',
+      );
+    }
+
     return elements.toString();
   }
+}
+
+/// Splits [set]'s contours into the first pass and the passes over it.
+(OpSet, OpSet) _splitPasses(OpSet set) {
+  final first = <Op>[];
+  final again = <Op>[];
+  var pass = 0;
+
+  for (final op in set.ops) {
+    if (op.op == OpType.move) pass = op.pass;
+    (pass == 0 ? first : again).add(op);
+  }
+
+  return (
+    OpSet(type: set.type, ops: first),
+    OpSet(type: set.type, ops: again),
+  );
 }
 
 /// Formats [value] with at most two decimals and no trailing zeros.

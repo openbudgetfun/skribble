@@ -24,7 +24,12 @@ const _horizontal = 12.0;
   final height = box[3];
   final numbers = RegExp(r'-?\d+(?:\.\d+)?')
       .allMatches(
-        absolutePath(single(svg, '.skribble-ink-outline').attributes['d']!),
+        absolutePath(
+          single(
+            svg,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d']!,
+        ),
       )
       .map((match) => double.parse(match[0]!))
       .toList();

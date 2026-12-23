@@ -5,7 +5,8 @@ import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
 
-/// One day torn off a desk calendar: the month on a loud band, and the day in
+/// One day torn off a desk calendar: the month on a band of the
+/// sky, and the day in
 /// large numerals under it.
 class DayLeaf extends HookWidget {
   /// Creates a leaf for [day].
@@ -31,7 +32,7 @@ class DayLeaf extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ColoredBox(
-                  color: theme.accentColor,
+                  color: theme.activeColor,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(4, 7, 4, 3),
                     child: Text(
@@ -39,7 +40,7 @@ class DayLeaf extends HookWidget {
                       words.formatShortMonthDay(day).split(' ').first,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: theme.onAccentColor,
+                        color: theme.onActiveColor,
                         fontSize: 14,
                         height: 1.3,
                         fontWeight: FontWeight.bold,

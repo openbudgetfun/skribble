@@ -32,13 +32,13 @@ const String kSkribbleWash6P3 = 'oklch(79% 0.174 58)';
 // Night tints computed from the sunny washes.
 const String kSkribbleNightTint1 = '#531961';
 const String kSkribbleNightTint2 = '#1f3478';
-const String kSkribbleNightTint3 = '#5046a7';
+const String kSkribbleNightTint3 = '#402c86';
 const String kSkribbleNightTint4 = '#01445a';
 const String kSkribbleNightTint5 = '#3c0f7c';
-const String kSkribbleNightTint6 = '#7f2948';
+const String kSkribbleNightTint6 = '#64183f';
 
 // Tint amounts, pen roles and outline weights.
-const String kSkribbleTintAmount = '30%';
+const String kSkribbleTintAmount = '38%';
 const String kSkribbleNightTintAmount = '24%';
 const String kSkribbleNightTintLift = '1.8';
 const String kSkribbleStrokeWidthCss = '2px';

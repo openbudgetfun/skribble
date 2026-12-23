@@ -95,7 +95,7 @@ pub const MINT_ACTIONS: Theme = Theme {
 };
 ```
 
-Every colour is a `Tone`: one `Rgba` for the light appearance and one for the dark. Labels on a wash use `theme.on(wash)`, which picks the ink or paper with the better contrast in each appearance, and `Ink::content_tone` does this for solid fills. Colour-coded cards, hatched or solid, take their surface border from the wash; a bare card keeps the plain paper outline. Large surfaces can use `theme.tint_at(index)` for a 30% OKLab wash tint on paper or Flutter's lifted `nightTint` on night paper. The `colorway` module holds the named `swatch`es (the same values as Flutter's `WiredPalette`), the `Colorway`s, WCAG contrast helpers, and the OKLab `mix` and `night_tint` functions.
+Every colour is a `Tone`: one `Rgba` for the light appearance and one for the dark. Labels on a wash use `theme.on(wash)`, which picks the ink or paper with the better contrast in each appearance, and `Ink::content_tone` does this for solid fills. Colour-coded cards, hatched or solid, take their surface border from the wash; a bare card keeps the plain paper outline. Large surfaces can use `theme.tint_at(index)` for a 38% OKLab wash tint on paper or Flutter's lifted `nightTint` on night paper. The `colorway` module holds the named `swatch`es (the same values as Flutter's `WiredPalette`), the `Colorway`s, WCAG contrast helpers, and the OKLab `mix` and `night_tint` functions.
 
 ## 4. Scribble
 

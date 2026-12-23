@@ -50,6 +50,10 @@ const featuredIcons = [
   'map-pin',
   'flower',
   'gift',
+  'sun',
+  'bird',
+  'umbrella',
+  'leaf',
 ];
 
 /// Emoji palette tokens, mirroring `EmojiPalette.standard` in
@@ -126,8 +130,17 @@ SiteAssets loadSiteAssets(Directory root) {
     ),
     logoSvg: inlineLogo(logo),
     emoji: [
-      for (final name in featuredEmoji)
-        EmojiArt(name: name, svg: resolveEmoji(root, name)),
+      for (final (index, name) in featuredEmoji.indexed)
+        EmojiArt(
+          name: name,
+          // The third, sixth and ninth stand twice as tall on the wall, so
+          // they are inked with a finer nib than their neighbours.
+          svg: resolveEmoji(
+            root,
+            name,
+            nib: index < 9 && index % 3 == 2 ? .66 : 1,
+          ),
+        ),
     ],
     emojiCount: _emojiCount(root),
     icons: _lucideIcons(root, featuredIcons),
@@ -157,12 +170,19 @@ String inlineLogo(String svg) => svg
     );
 
 /// Returns a self-contained SVG for the emoji art file [name]: shared parts
-/// inlined and palette tokens replaced with colours.
-String resolveEmoji(Directory root, String name) {
+/// inlined and palette tokens replaced with colours, every outline [nib] times
+/// as wide as it was drawn.
+String resolveEmoji(Directory root, String name, {double nib = 1}) {
   final art = Directory('${root.path}/packages/skribble_emoji/art');
-
-  return _resolveTokens(
+  final svg = _resolveTokens(
     _inlineIncludes(art, _artFile(art, name).readAsStringSync()),
+  );
+  if (nib == 1) return svg;
+
+  return svg.replaceAllMapped(
+    RegExp('stroke-width="([0-9.]+)"'),
+    (match) =>
+        'stroke-width="${(double.parse(match[1]!) * nib).toStringAsFixed(2)}"',
   );
 }
 

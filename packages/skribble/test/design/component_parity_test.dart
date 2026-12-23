@@ -225,7 +225,10 @@ void main() {
       await tester.tap(findWired<WiredInput>());
       await _settle(tester);
       final recipe = _fromCanvas(
-        tester.widget<WiredCanvas>(findWiredCanvas),
+        // The focus ring round the field has no paper; `focus_ring` covers it.
+        tester
+            .widgetList<WiredCanvas>(findWiredCanvas)
+            .singleWhere((canvas) => canvas.fillerType != RoughFilter.noFiller),
         content: _editableTextColor(tester),
       );
       FocusManager.instance.primaryFocus?.unfocus();

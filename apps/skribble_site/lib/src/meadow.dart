@@ -54,7 +54,7 @@ class SkyScenery extends StatelessComponent {
             _shape(
               'cloud cloud--${i + 1}',
               '-54 -34 108 60',
-              hand.smooth(_cloud, closed: true, wobble: 1.4),
+              hand.smooth(_cloud, closed: true, wobble: .6),
             ),
           ),
         for (var i = 0; i < 7; i++)
@@ -76,19 +76,26 @@ class SkyScenery extends StatelessComponent {
 
   static final _cloud = <_Point>[
     for (final (x, y) in const [
-      (-50, 16),
-      (-47, -2),
-      (-32, -7),
-      (-24, -23),
-      (-6, -28),
-      (8, -17),
-      (20, -22),
-      (35, -13),
-      (37, 0),
-      (50, 6),
-      (46, 18),
-      (20, 20),
-      (-20, 20),
+      (-33, 22),
+      (-43, 19),
+      (-50, 11),
+      (-50, 0),
+      (-43, -10),
+      (-34, -13),
+      (-28, -24),
+      (-17, -31),
+      (-4, -30),
+      (5, -21),
+      (15, -23),
+      (24, -21),
+      (31, -15),
+      (34, -6),
+      (42, -4),
+      (49, 2),
+      (50, 12),
+      (45, 19),
+      (36, 22),
+      (0, 21),
     ])
       (x.toDouble(), y.toDouble()),
   ];
@@ -190,6 +197,9 @@ class _Scene {
 
   final _Hand _hand;
   final _svg = StringBuffer();
+
+  /// Where every flower's head is, for the butterfly to keep clear of.
+  final _blooms = <({double x, double top})>[];
   var _index = 0;
 
   String render() {
@@ -374,22 +384,38 @@ class _Scene {
         ..write('C${p(-.12, -.86)} ${p(-.28, -.6)} ${p(-.4, -.24)}')
         ..write('C${p(-.5, -.4)} ${p(-.62, -.62)} ${p(-.78, -.8)}Z"/>');
     } else {
-      final count = kind == 2 ? 5 : 7;
-      final turn = _hand.between(0, math.pi);
       parts
-        ..write(
-          _hand.smooth([
-            for (var i = 0; i < count * 4; i++)
-              _polar(
-                turn + i * math.pi / (count * 2),
-                radius * const [.62, 1.0, 1.08, 1.0][i % 4],
-                head,
-              ),
-          ], closed: true),
-        )
-        ..write('"/><path class="heart" d="${_circle(head, radius * .36)}"/>');
+        ..write(_petalsOf(kind == 2 ? 5 : 6, radius, head))
+        ..write('"/><path class="heart" d="${_circle(head, radius * .34)}"/>');
     }
     return parts.toString();
+  }
+
+  /// [count] round petals about [head], plump at the tip and pinched where
+  /// they meet, no two quite the same size.
+  String _petalsOf(int count, double radius, _Point head) {
+    final turn = _hand.between(0, math.pi);
+    final half = math.pi / count;
+    String at(double angle, double reach) =>
+        _pair(_polar(angle, radius * reach, head));
+    final pinches = [
+      for (var i = 0; i < count; i++)
+        at(
+          turn + (i * 2 - 1) * half + _hand.between(-.05, .05),
+          _hand.between(.44, .5),
+        ),
+    ];
+    final path = StringBuffer('M${pinches.first}');
+    for (var i = 0; i < count; i++) {
+      final angle = turn + i * 2 * half + _hand.between(-.04, .04);
+      final reach = _hand.between(1.38, 1.54);
+      path.write(
+        'C${at(angle - half * .96, reach)} ${at(angle + half * .96, reach)} '
+        '${pinches[(i + 1) % count]}',
+      );
+    }
+    path.write('Z');
+    return path.toString();
   }
 
   /// Where the near flowers grow: in clumps with open grass between them, the
@@ -460,6 +486,7 @@ class _Scene {
       final scale =
           _ground * (height.$1 + (height.$2 - height.$1) * tall) / 100;
       final y = crest(at) + _ground * _hand.between(.05, .16);
+      _blooms.add((x: at, top: y - 100 * scale));
       // Sunny flowers get a pink heart, so it shows.
       final heart = petal == '--sun' ? ';--heart:var(--pink)' : '';
       _svg.write(
@@ -483,10 +510,21 @@ class _Scene {
       );
     }
     _svg.write('</g>');
-    const x = 700.0;
+    // In the clearest air near the middle, a wing's width over any flower.
+    double room(double x) => _blooms
+        .map((bloom) => (bloom.x - x).abs())
+        .fold(double.infinity, math.min);
+    var x = 700.0;
+    for (var place = 560.0; place <= 860; place += 10) {
+      if (room(place) > room(x)) x = place;
+    }
+    final y = _blooms
+        .where((bloom) => (bloom.x - x).abs() < 64)
+        .map((bloom) => bloom.top - 22)
+        .fold(crest(x) - 24, math.min);
     _svg
       ..write('<g class="by-day" transform="translate(${_n(x)} ')
-      ..write(_n(crest(x) - 24))
+      ..write(_n(y))
       ..write(') rotate(18)"><path class="petals" style="--p:var(--pink)" d="')
       ..write('M0-1C-7-15-25-17-24-6C-23 2-10 4 0 1C-9 4-17 9-12 15C-7 20')
       ..write('-1 10 0 3C1 10 7 20 12 15C17 9 9 4 0 1C10 4 23 2 24-6C25-17')

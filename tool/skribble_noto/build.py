@@ -40,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # The three levels of hand-drawn-ness. Values are font units per 1,000 em.
 LEVELS = {
-    "soft": {"suffix": "", "pen": 1.12, "wobble": 6, "wavelength": 380, "bounce": 0,
+    "soft": {"suffix": "", "pen": 1.22, "wobble": 6, "wavelength": 380, "bounce": 0,
              "bounce_rot": 0, "alternates": 1, "sx": 1.02, "track": 10},
     "sketch": {"suffix": "Sketch", "pen": 1.0, "wobble": 11, "wavelength": 380, "bounce": 9,
                "bounce_rot": 1.6, "alternates": 3, "sx": 1.02, "track": 14},

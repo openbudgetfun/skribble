@@ -239,7 +239,7 @@ The springs are `WiredSpringCurve`s: the step response of a damped spring, tuned
 
 ## Highlights
 
-`WiredHighlight` swipes a highlighter behind a word, or draws a pen stroke under it, and draws itself on when it appears. See [Vivid and alive](/guides/vivid-design#highlight-what-matters) for a live example. Its child is inked to stay legible on the swipe in light and dark themes. Inside a `WiredEntrance` or `WiredDraw`, pass `animate: false` to follow their timing.
+`WiredHighlight` swipes a highlighter behind a word, or draws a pen stroke under it, and draws itself on when it appears. Along its lower edge the marker lies double, a shade deeper (`WiredPalette.overlap`), as a real highlighter does. See [Vivid and alive](/guides/vivid-design#highlight-what-matters) for a live example. Its child is inked to stay legible on the swipe in light and dark themes. Inside a `WiredEntrance` or `WiredDraw`, pass `animate: false` to follow their timing.
 
 ## Turn motion off
 

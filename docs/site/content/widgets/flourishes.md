@@ -75,26 +75,27 @@ Use it as the scenery of one focal place on a screen, such as a home page's head
 const WiredMeadow(sky: false, height: 160, groundHeight: 56)
 ```
 
-| Parameter       | Type           | Default              | Description                                                                                               |
-| --------------- | -------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| `child`         | `Widget?`      | `null`               | Content in the sky, above the hills.                                                                      |
-| `height`        | `double`       | `180`                | The least height. The meadow grows to keep `child` above the hills.                                       |
-| `groundHeight`  | `double`       | `84`                 | How tall the hills are. The flowers, sun, and clouds scale with them.                                     |
-| `sky`           | `bool`         | `true`               | Whether to draw the sun or moon and the frame. Without them the sky fades into the paper.                 |
-| `sunPosition`   | `double`       | `.82`                | Where the sun or moon stands, as a fraction of the width from the start edge.                             |
-| `flowerDensity` | `double`       | `1`                  | How thickly the flowers grow, from 0 for bare hills to 4.                                                 |
-| `trees`         | `int`          | `0`                  | How many blossom trees to grow, up to 12. A narrow scene grows only those with room.                      |
-| `clouds`        | `bool?`        | `null`               | Whether clouds and birds drift by. Null draws them only without a `child`.                                |
-| `visitors`      | `bool`         | `true`               | Whether a butterfly visits by day and fireflies by night. Turn them off in one of several small scenes.   |
-| `rainbow`       | `bool`         | `false`              | Whether a rainbow of the theme's washes stands behind the hills by day.                                   |
-| `skyWash`       | `Color?`       | `null`               | The wash that colours the sky, such as `theme.accentAt(0)` for a pink dawn.                               |
-| `guest`         | `Widget?`      | `null`               | Something of your own on the middle hill, such as an emoji. The flowers and trees leave it room.          |
-| `guestPosition` | `double`       | `.55`                | Where the guest stands, as a fraction of the width from the start edge.                                   |
-| `seed`          | `int`          | `1`                  | Which meadow to draw. The same seed always grows the same flowers.                                        |
-| `borderRadius`  | `BorderRadius` | 16 on every corner   | The corners of the framed sky. `BorderRadius.zero` leaves the frame off, for a scene that fills a header. |
-| `padding`       | `EdgeInsets`   | `EdgeInsets.all(16)` | The space between the frame and `child`.                                                                  |
-| `duration`      | `Duration`     | `1400ms`             | How long the sunrise and the flowers take. Zero draws them at rest.                                       |
-| `semanticLabel` | `String?`      | `null`               | A description for scenery that means something. Null keeps it silent.                                     |
+| Parameter       | Type           | Default              | Description                                                                                                   |
+| --------------- | -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `child`         | `Widget?`      | `null`               | Content in the sky, above the hills.                                                                          |
+| `height`        | `double`       | `180`                | The least height. The meadow grows to keep `child` above the hills.                                           |
+| `groundHeight`  | `double`       | `84`                 | How tall the hills are. The flowers, sun, and clouds scale with them.                                         |
+| `hills`         | `bool`         | `true`               | Whether hills roll behind the front lawn. With `sky: false` too, the scene is one strip of grass and flowers. |
+| `sky`           | `bool`         | `true`               | Whether to draw the sun or moon and the frame. Without them the sky fades into the paper.                     |
+| `sunPosition`   | `double`       | `.82`                | Where the sun or moon stands, as a fraction of the width from the start edge.                                 |
+| `flowerDensity` | `double`       | `1`                  | How thickly the flowers grow, from 0 for bare hills to 4.                                                     |
+| `trees`         | `int`          | `0`                  | How many blossom trees to grow, up to 12. A narrow scene grows only those with room.                          |
+| `clouds`        | `bool?`        | `null`               | Whether clouds and birds drift by. Null draws them only without a `child`.                                    |
+| `visitors`      | `bool`         | `true`               | Whether a butterfly visits by day and fireflies by night. Turn them off in one of several small scenes.       |
+| `rainbow`       | `bool`         | `false`              | Whether a rainbow of the theme's washes stands behind the hills by day, where the sky has room for one.       |
+| `skyWash`       | `Color?`       | `null`               | The wash that colours the sky, such as `theme.accentAt(0)` for a pink dawn.                                   |
+| `guest`         | `Widget?`      | `null`               | Something of your own on the middle hill, such as an emoji. The flowers and trees leave it room.              |
+| `guestPosition` | `double`       | `.55`                | Where the guest stands, as a fraction of the width from the start edge.                                       |
+| `seed`          | `int`          | `1`                  | Which meadow to draw. The same seed always grows the same flowers.                                            |
+| `borderRadius`  | `BorderRadius` | 16 on every corner   | The corners of the framed sky. `BorderRadius.zero` leaves the frame off, for a scene that fills a header.     |
+| `padding`       | `EdgeInsets`   | `EdgeInsets.all(16)` | The space between the frame and `child`.                                                                      |
+| `duration`      | `Duration`     | `1400ms`             | How long the sunrise and the flowers take. Zero draws them at rest.                                           |
+| `semanticLabel` | `String?`      | `null`               | A description for scenery that means something. Null keeps it silent.                                         |
 
 The sun rises and the flowers spring up once when the meadow first appears, then nothing moves. With motion off, or the platform's reduced-motion setting, the scene is simply there. It mirrors in right-to-left layouts, and its scenery never takes a tap.
 

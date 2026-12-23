@@ -42,6 +42,34 @@ void main() {
       expect(findWiredGlyph(SkribbleGlyphs.grip), findsNWidgets(2));
     });
 
+    testWidgets('spacing sets the room between sheets', (tester) async {
+      Future<double> pitch({double? spacing}) async {
+        const children = [
+          Text('One', key: ValueKey(1)),
+          Text('Two', key: ValueKey(2)),
+        ];
+        await pumpApp(
+          tester,
+          spacing == null
+              ? WiredReorderableListView(
+                  onReorder: (_, _) {},
+                  children: children,
+                )
+              : WiredReorderableListView(
+                  onReorder: (_, _) {},
+                  spacing: spacing,
+                  children: children,
+                ),
+        );
+        return tester.getCenter(find.text('Two')).dy -
+            tester.getCenter(find.text('One')).dy;
+      }
+
+      final flush = await pitch(spacing: 0);
+      expect(await pitch(), closeTo(flush + 6, .01));
+      expect(await pitch(spacing: 20), closeTo(flush + 20, .01));
+    });
+
     testWidgets('hides drag handles when showDragHandle is false', (
       tester,
     ) async {

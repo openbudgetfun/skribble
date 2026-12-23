@@ -4,12 +4,12 @@ import 'design_tokens.g.dart';
 import 'rough/rough_border.dart';
 import 'wired_theme.dart';
 
-/// The hand-drawn edge every open menu shares: the theme's surface pen around
-/// rounded corners.
+/// The hand-drawn edge every open menu shares: the control pen in full ink
+/// around rounded corners, as on every sheet that floats over the page.
 RoughOutlinedBorder wiredMenuShape(WiredThemeData theme) => RoughOutlinedBorder(
   side: BorderSide(
-    color: theme.surfaceBorderColor(),
-    width: theme.surfaceStrokeWidth,
+    color: theme.borderColor,
+    width: theme.controlStrokeWidth,
   ),
   borderRadius: const BorderRadius.all(Radius.circular(kSkribbleRadiusInput)),
   drawConfig: theme.drawConfig,

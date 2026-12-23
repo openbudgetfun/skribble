@@ -65,12 +65,15 @@ class HomePage extends HookWidget {
                   ),
                 ),
                 for (final (heading, first, last) in _groups) ...[
-                  const SizedBox(height: 24),
+                  SizedBox(height: wide ? 40 : 32),
                   Padding(
                     padding: const EdgeInsetsDirectional.only(start: 3),
-                    child: Text(heading, style: _sectionTitle),
+                    child: Text(
+                      heading,
+                      style: _sectionTitle.copyWith(fontSize: wide ? 28 : 24),
+                    ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   _CategoryGrid(
                     // Two ways in share the row between them.
                     columns: math.min(columns, last - first),
@@ -150,7 +153,7 @@ class _Hero extends HookWidget {
         if (wide) ...[
           const SizedBox(height: 14),
           const Text(
-            'Pick a size, add some sparkle and stamp it down.',
+            'Pick a size, add some sparkle, and stamp it down.',
             style: TextStyle(fontSize: 17),
           ),
         ],
@@ -529,7 +532,6 @@ class _CategoryCard extends HookWidget {
     }
     return ShowcasePanel(
       index: category.wash,
-      amount: .42,
       padding: EdgeInsets.zero,
       sketched: focused.value,
       child: tile,
@@ -634,8 +636,8 @@ class _Category {
 /// The headings over [_categories], each with the range it covers.
 const _groups = [
   ('Start here', 0, 2),
-  ('Components', 2, 11),
-  ('Drawing, lettering and data', 11, 20),
+  ('Widgets', 2, 11),
+  ('Drawing, type, and data', 11, 20),
 ];
 
 const _categories = [
@@ -692,7 +694,7 @@ const _categories = [
     title: 'Layout',
     description: 'Cards, dividers, list tiles, and expansion tiles.',
     route: '/layout',
-    wash: 5,
+    wash: 2,
     emoji: '📐',
   ),
   _Category(
@@ -713,7 +715,7 @@ const _categories = [
     title: 'Loading and skeletons',
     description: 'Loaders, skeletons, and a sketched loading screen.',
     route: '/loading',
-    wash: 2,
+    wash: 3,
     emoji: '⏳',
   ),
   _Category(
@@ -748,21 +750,21 @@ const _categories = [
     title: 'Ink in motion',
     description: 'Borders that draw themselves and ink that responds.',
     route: '/motion',
-    wash: 0,
+    wash: 2,
     emoji: '🎬',
   ),
   _Category(
     title: 'Font specimen',
     description: 'Every glyph of the bundled hand-drawn typeface.',
     route: '/font-specimen',
-    wash: 2,
+    wash: 3,
     emoji: '🔤',
   ),
   _Category(
     title: 'Variable fonts',
     description: 'Casual, linear, and mono, on every axis.',
     route: '/variable-fonts',
-    wash: 3,
+    wash: 5,
     emoji: '🎚️',
   ),
   _Category(

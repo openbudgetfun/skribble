@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of the button family, from [WiredButton] to [WiredSegmentedButton].
@@ -67,7 +68,7 @@ class _ButtonsGallery extends HookWidget {
       body: ShowcaseList(
         sky: 1,
         seed: 2,
-        guest: '🐇',
+        guest: MeadowFriend.rabbit,
         tagline: 'Big, friendly buttons that love a press.',
         children: [
           ShowcaseSection(
@@ -120,12 +121,12 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 0,
+            index: 35,
             title: 'WiredButton',
             children: [
               ComponentShowcase(
                 title: 'Basic',
-                description: 'Paper, ink and a word.',
+                description: 'Paper, ink, and a word.',
                 child: WiredButton(
                   onPressed: demo('Press me'),
                   child: const Text('Press me'),
@@ -150,7 +151,7 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 30,
             title: 'WiredElevatedButton',
             children: [
               ComponentShowcase(
@@ -187,6 +188,7 @@ class _ButtonsGallery extends HookWidget {
             title: 'WiredTextButton',
             children: [
               ComponentShowcase(
+                tail: 8,
                 title: 'Text',
                 description: 'Just a word and a line under it.',
                 child: HangingInk(
@@ -223,17 +225,23 @@ class _ButtonsGallery extends HookWidget {
                 ComponentShowcase(
                   title: title,
                   description: description,
-                  child: Wrap(
-                    spacing: 16,
-                    runSpacing: 14,
+                  child: Column(
+                    spacing: 14,
                     children: [
-                      for (final (i, (icon, name)) in _icons.indexed)
-                        WiredIcon(
-                          icon: icon,
-                          size: 32,
-                          fillStyle: fill,
-                          markerColor: theme.accentAt(i),
-                          semanticLabel: name,
+                      for (var row = 0; row < _icons.length; row += 6)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            for (final (i, (icon, name))
+                                in _icons.indexed.skip(row).take(6))
+                              WiredIcon(
+                                icon: icon,
+                                size: 36,
+                                fillStyle: fill,
+                                markerColor: theme.accentAt(i),
+                                semanticLabel: name,
+                              ),
+                          ],
                         ),
                     ],
                   ),
@@ -370,6 +378,7 @@ class _ButtonsGallery extends HookWidget {
           ShowcaseSection(
             index: 7,
             title: 'WiredFloatingActionButton',
+            vivid: true,
             children: [
               ComponentShowcase(
                 title: 'FAB',
@@ -389,18 +398,18 @@ class _ButtonsGallery extends HookWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     WiredFloatingActionButton.small(
-                      icon: Icons.add,
-                      tooltip: 'Add',
+                      icon: Icons.local_florist,
+                      tooltip: 'Plant',
                       onPressed: demo('Add'),
                     ),
                     WiredFloatingActionButton(
-                      icon: Icons.add,
-                      tooltip: 'Add',
-                      onPressed: demo('Add'),
+                      icon: Icons.water_drop,
+                      tooltip: 'Water',
+                      onPressed: demo('Water'),
                     ),
                     WiredFloatingActionButton.large(
-                      icon: Icons.add,
-                      tooltip: 'Add',
+                      icon: Icons.wb_sunny,
+                      tooltip: 'Shine',
                       onPressed: demo('Add'),
                     ),
                   ],
@@ -421,7 +430,7 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 9,
             title: 'WiredToggleButtons',
             children: [
               ComponentShowcase(
@@ -444,7 +453,7 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 9,
+            index: 44,
             title: 'WiredCupertinoButton',
             children: [
               ComponentShowcase(

@@ -5,7 +5,7 @@ description: Hand-drawn dialogs, snack bars, tooltips, progress indicators, and 
 
 # Feedback
 
-Dialogs, sheets, banners, tooltips and snack bars use the fine Notebook surface pen. A primary action inside the panel keeps its full outline.
+Paper that floats over the page, such as a dialog, a sheet, a tooltip or an open menu, is outlined with the control pen in full ink. Banners and snack bars use the finer surface pen. A primary action inside the panel keeps its full outline.
 
 skribble provides feedback widgets that communicate status, confirmations, and progress using sketchy hand-drawn visuals. All feedback widgets read their palette from `WiredTheme.of(context)`.
 
@@ -92,7 +92,7 @@ WiredSnackBarContent(
 
 ## WiredTooltip
 
-A tooltip with a hand-drawn rectangle border. Wraps Flutter's `Tooltip` widget with sketchy decoration.
+A tooltip on a rounded slip of paper, outlined with the control pen, with its message at 14 pixels and `kWiredInkPadding` round it. Wraps Flutter's `Tooltip` widget with sketchy decoration.
 
 ```dart
 // Live example: tooltip

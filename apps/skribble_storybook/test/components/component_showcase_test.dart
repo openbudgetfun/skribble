@@ -115,7 +115,7 @@ void main() {
       expect(tester.widget<WiredCard>(card).color, panel);
       expect(
         WiredTheme.of(tester.element(card)).borderColor,
-        WiredPalette.mix(wash, panel, .75),
+        wash,
       );
       expect(tester.widget<WiredHighlight>(swipes.first).color, wash);
     });
@@ -140,8 +140,8 @@ void main() {
       tester,
     ) async {
       expect(showcaseTint(day, 1), day.tintAt(1));
-      expect(showcaseTint(day, 2), day.tintAt(2, amount: .3 * 1.4));
-      expect(showcaseTint(day, 5), day.tintAt(5, amount: .3 * 1.4));
+      expect(showcaseTint(day, 2), day.tintAt(2, amount: .5));
+      expect(showcaseTint(day, 5), day.tintAt(5, amount: .5));
     });
 
     testWidgets('that leads wears a band of the full wash', (tester) async {
@@ -219,10 +219,10 @@ void main() {
       await pumpSection(tester, width: 768);
       expect(swipes, findsOneWidget);
       expect(written(tester), [_title]);
-      expect(lettering(tester), 24);
+      expect(lettering(tester), 21);
     });
 
-    testWidgets('is written a size smaller before it breaks', (tester) async {
+    testWidgets('breaks into even lines at the same size', (tester) async {
       Future<void> at(double width) => pump(
         tester,
         Align(
@@ -241,18 +241,14 @@ void main() {
       );
       await at(500);
       expect(written(tester), hasLength(1));
-      expect(lettering(tester), 20);
+      expect(lettering(tester), 19);
 
-      // Find the measure where the full size no longer fits.
-      final full = tester.getSize(lines.first).width + 12 * 2 + 38 + 4;
-      await at(full - 6);
-      expect(written(tester), hasLength(1));
-      expect(lettering(tester), lessThan(20));
-
-      // Past the smallest step it breaks, and goes back to the full size.
-      await at(full * .8);
+      // Just short of the measure the whole name needs.
+      final full = tester.getSize(lines.first).width;
+      await at(full + 12 * 2 + 38 + 4 - 6);
       expect(written(tester), hasLength(2));
-      expect(lettering(tester), 20);
+      expect(lettering(tester), 19);
+      expect(tester.getSize(lines.last).width, greaterThan(full / 3));
     });
 
     testWidgets('leaves the corner to a drawing, or to nothing', (
@@ -330,6 +326,27 @@ void main() {
       expect(find.text('Tristate'), findsOneWidget);
     });
 
+    testWidgets('takes the empty foot of a demo off its own room', (
+      tester,
+    ) async {
+      Future<double> height(double tail) async {
+        await pump(
+          tester,
+          SingleChildScrollView(
+            child: ComponentShowcase(
+              title: 'Tristate',
+              tail: tail,
+              child: const SizedBox(height: 40),
+            ),
+          ),
+        );
+        return tester.getSize(find.byType(ComponentShowcase)).height;
+      }
+
+      final plain = await height(0);
+      expect(await height(10), plain - 10);
+    });
+
     testWidgets('needs no heading as the only demo', (tester) async {
       await pump(
         tester,
@@ -348,7 +365,7 @@ void main() {
       expect(find.text('Something else'), findsNothing);
     });
 
-    testWidgets('steps its caption back at night only', (tester) async {
+    testWidgets('writes its caption in the secondary ink', (tester) async {
       Color? ink() => tester
           .widget<Text>(
             find.descendant(
@@ -359,9 +376,9 @@ void main() {
           .style
           ?.color;
       await pump(tester, const ShowcaseCaption('A quiet word.'));
-      expect(ink()?.a, 1);
+      expect(ink(), day.secondaryTextColor);
       await pump(tester, const ShowcaseCaption('A quiet word.'), theme: night);
-      expect(ink()?.a, closeTo(.82, .001));
+      expect(ink(), night.secondaryTextColor);
     });
   });
 
@@ -431,6 +448,54 @@ void main() {
     });
   });
 
+  group('ShowcasePanel', () {
+    testWidgets('takes its whole wash by day only', (tester) async {
+      Future<Color?> panel(WiredThemeData theme, {bool vivid = true}) async {
+        await pump(
+          tester,
+          ShowcasePanel(
+            index: 3,
+            vivid: vivid,
+            child: const SizedBox(key: _demo, height: 40),
+          ),
+          theme: theme,
+        );
+        return tester.widget<WiredCard>(card).color;
+      }
+
+      expect(await panel(day), day.accentAt(3));
+      expect(await panel(day, vivid: false), showcaseTint(day, 3));
+      expect(await panel(night), showcaseTint(night, 3));
+      // Labels inside read on whichever it is.
+      final ink = WiredTheme.of(tester.element(find.byKey(_demo)));
+      expect(
+        _contrast(ink.textColor, showcaseTint(night, 3)),
+        greaterThan(4.5),
+      );
+    });
+  });
+
+  group('ShowcasePage', () {
+    testWidgets('ends in a lawn unless it has a landscape of its own', (
+      tester,
+    ) async {
+      for (final lawn in [true, false]) {
+        await pump(
+          tester,
+          ShowcasePage(
+            seed: 1,
+            lawn: lawn,
+            children: const [SizedBox(height: 40)],
+          ),
+        );
+        expect(
+          find.byType(ShowcaseLawn),
+          lawn ? findsOneWidget : findsNothing,
+        );
+      }
+    });
+  });
+
   group('ShowcaseList', () {
     Widget page({List<double> heights = const [600, 60, 60, 60]}) =>
         ShowcaseList(
@@ -486,17 +551,22 @@ void main() {
     });
 
     testWidgets('plants a garden where a column ends early', (tester) async {
+      final flowers = find.byWidgetPredicate(
+        (widget) =>
+            widget is WiredDoodle && widget.kind == WiredDoodleKind.flower,
+      );
       await pump(tester, page(), width: 1280, height: 2000);
-      final meadows = find.byType(WiredMeadow);
-      // The banner, the lawn at the foot, and one garden or more between.
-      expect(meadows, findsAtLeast(3));
+      // The banner, and the lawn at the foot.
+      expect(find.byType(WiredMeadow), findsNWidgets(2));
+      final planted = flowers.evaluate().length;
       await pump(
         tester,
         page(heights: const [60]),
         width: 1040,
         height: 2000,
       );
-      expect(meadows, findsNWidgets(2));
+      expect(find.byType(WiredMeadow), findsNWidgets(2));
+      expect(planted, greaterThanOrEqualTo(flowers.evaluate().length + 3));
     });
 
     testWidgets('ends in a lawn at the foot of the window', (tester) async {
@@ -540,7 +610,7 @@ void main() {
       await pump(tester, page());
       expect(tester.getSize(find.byType(DemoPage)).height, 100);
       // The page stays inside its own outline.
-      expect(tester.getRect(find.byKey(_demo)).top, 2);
+      expect(tester.getRect(find.byKey(_demo)).top, 3);
       await pump(tester, page(), scale: 1.5);
       expect(tester.getSize(find.byType(DemoPage)).height, 150);
     });

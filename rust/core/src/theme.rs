@@ -485,12 +485,12 @@ mod tests {
 	fn tint_at_matches_flutter_for_sunny_berry_and_quiet() {
 		let sunny = Theme::colorway(Colorway::Sunny);
 		let expected_sunny = [
-			(0xff_da_e8, 0x53_19_61), // bubblegum
-			(0xd4_f0_ff, 0x1f_34_78), // sky
-			(0xfd_f5_cd, 0x50_46_a7), // sunshine (warm -> dusky indigo)
-			(0xd1_fb_e3, 0x01_44_5a), // mint
-			(0xe3_d8_ff, 0x3c_0f_7c), // grape
-			(0xff_e4_d0, 0x7f_29_48), // tangerine (warm -> coral plum)
+			(0xff_cf_e2, 0x53_19_61), // bubblegum
+			(0xc8_ec_ff, 0x1f_34_78), // sky
+			(0xfd_f3_c0, 0x40_2c_86), // sunshine (warm -> deep indigo)
+			(0xc4_fa_db, 0x01_44_5a), // mint
+			(0xdc_ce_ff, 0x3c_0f_7c), // grape
+			(0xff_dd_c3, 0x64_18_3f), // tangerine (warm -> berry red)
 		];
 		for (index, (light, dark)) in expected_sunny.into_iter().enumerate() {
 			let tint = sunny.tint_at(index);
@@ -511,12 +511,12 @@ mod tests {
 
 		let berry = Theme::colorway(Colorway::Berry);
 		let expected_berry = [
-			(0xff_cc_eb, 0x57_00_66), // magenta
-			(0xe3_d8_ff, 0x3c_0f_7c), // grape
-			(0xff_e4_d0, 0x7f_29_48), // tangerine
-			(0xd2_fb_fd, 0x0b_40_74), // aqua
-			(0xfd_f5_cd, 0x50_46_a7), // sunshine
-			(0xd1_fb_e3, 0x01_44_5a), // mint
+			(0xff_be_e6, 0x57_00_66), // magenta
+			(0xdc_ce_ff, 0x3c_0f_7c), // grape
+			(0xff_dd_c3, 0x64_18_3f), // tangerine
+			(0xc5_fa_fd, 0x0b_40_74), // aqua
+			(0xfd_f3_c0, 0x40_2c_86), // sunshine
+			(0xc4_fa_db, 0x01_44_5a), // mint
 		];
 		for (index, (light, dark)) in expected_berry.into_iter().enumerate() {
 			let tint = berry.tint_at(index);

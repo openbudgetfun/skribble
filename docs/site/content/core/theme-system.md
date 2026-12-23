@@ -30,6 +30,7 @@ Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them
 | `textColor`           | `Color`          | `WiredPalette.ink`                     | Primary text color                                                              |
 | `disabledTextColor`   | `Color`          | `WiredPalette.mutedInk`                | Text color for disabled states                                                  |
 | `fillColor`           | `Color`          | `WiredPalette.paper`                   | Interior fill color for shapes                                                  |
+| `washInkColor`        | `Color?`         | `null` (uses `fillColor`)              | The other ink `onColor` can choose for words on a wash; `inkOn` sets it         |
 | `markerColor`         | `Color`          | `WiredPalette.sunshine`                | Highlighter wash under selected things, with ink on top                         |
 | `accentColor`         | `Color`          | `WiredPalette.tomato`                  | Fill of primary actions: filled buttons, the FAB, and badges                    |
 | `activeColor`         | `Color`          | `WiredPalette.sky`                     | Fill of switched-on controls: switches, checkboxes, radios, sliders, progress   |
@@ -49,11 +50,11 @@ Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them
 
 Notebook is the default across colourways. In light mode, white paper makes a small mark of colour easy to spot. Night mode keeps indigo paper. Use the three pen widths to show what belongs together and where to act.
 
-| Role                                         | Theme value          | Default |
-| -------------------------------------------- | -------------------- | ------- |
-| Card, divider, table rule, app bar           | `surfaceStrokeWidth` | 1px     |
-| Idle field, chip, secondary button           | `controlStrokeWidth` | 1.5px   |
-| Primary action, selected chip, focused field | `strokeWidth`        | 2px     |
+| Role                                               | Theme value          | Default |
+| -------------------------------------------------- | -------------------- | ------- |
+| Card, divider, table rule, app bar                 | `surfaceStrokeWidth` | 1px     |
+| Idle field, chip, secondary button, floating paper | `controlStrokeWidth` | 1.5px   |
+| Primary action, selected chip, focus ring          | `strokeWidth`        | 2px     |
 
 The first two are half and three quarters of the full pen. A custom `borderColor` or `softenBorders: false` keeps a uniform width. Set `softenBorders: true` to use the hierarchy with custom ink.
 
@@ -107,13 +108,15 @@ final night = WiredThemeData.colorway(
 
 Every vivid wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you. It darkens the quieter inks too, so a caption keeps 5:1 on a deep wash wherever the ink itself can, and it keeps `errorColor` red while making it dark or bright enough to read.
 
+On a dark panel, such as one coloured with `WiredPalette.nightTint`, `inkOn` keeps the light ink and mixes 30% of the panel into the paper, so the fields and buttons inside sit on the panel instead of looking cut out of it. Labels on a marker or an accent there still take the page's darkest ink, through `washInkColor`.
+
 `WiredThemeData.cuddly(brightness: ...)` is the sunny colourway at either brightness. `WiredPalette` exposes every colour by name: the paper, night, ink, and muted inks, the vivid sunshine, tomato, tangerine, sky, aqua, mint, lime, bubblegum, magenta, grape, cobalt, and cherry, and the quiet lilac, peach, sage, butter, and dusk washes from the Figma kit. See [Vivid and alive](/guides/vivid-design) for how to use them.
 
 ### Modern colour: OKLCH, Display P3, and tints
 
 Every vivid colour is defined in OKLCH, the perceptual colour space of modern CSS (`oklch(L C h)`), and sits at the edge of the sRGB gamut for its lightness: the most saturated colour a screen can show there. Each constant's dartdoc gives its `oklch()` value, and the `skribble_jaspr` stylesheet pushes the same lightness and hue further into the Display P3 gamut on screens that can show it.
 
-For big surfaces such as page sections, panels, and banners, a full wash shouts. `theme.tintAt(index)` mixes the wash into the paper instead, 30% by default:
+For big surfaces such as page sections, panels, and banners, a full wash shouts. `theme.tintAt(index)` mixes the wash into the paper instead, 38% by default:
 
 ```dart
 // Static example: configuration
@@ -128,7 +131,7 @@ final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
 
 `WiredPalette.mix` blends in the OKLab colour space, the same as CSS `color-mix(in oklab, grape 15%, paper)`, so a tint keeps its hue instead of greying out the way an sRGB blend does. Indigo ink reads on every tint in light and dark themes.
 
-On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a dusky indigo and tangerine a coral plum. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one.
+On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a deep indigo and tangerine a berry red. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one.
 
 ```dart
 // Static example: configuration

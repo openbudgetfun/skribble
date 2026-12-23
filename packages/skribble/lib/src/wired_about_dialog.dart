@@ -105,7 +105,7 @@ class WiredAboutDialog extends HookWidget {
                         applicationLegalese!,
                         style: TextStyle(
                           color: theme.textColor.withValues(alpha: 0.5),
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                         textAlign: TextAlign.center,
                       ),

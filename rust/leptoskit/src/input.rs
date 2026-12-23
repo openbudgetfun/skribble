@@ -8,6 +8,7 @@ use skribble_core::components;
 
 use crate::Theme;
 use crate::focus::FocusOutline;
+use crate::focus::INPUT_RING_RADIUS;
 use crate::ink::cached_ink;
 use crate::ink::tone_class;
 use crate::ink::with_class;
@@ -15,11 +16,11 @@ use crate::ink::with_class;
 /// A single-line text field inside a hand-drawn box.
 ///
 /// The field is the platform's own, so typing, selection, and keyboards work
-/// as users expect; only its frame is drawn. While the field has focus, its
-/// outline steps up to the theme's full ink at the base pen, and the platform
-/// draws no focus ring or field chrome of its own. Like every leptoskit control,
-/// it shows `value` and proposes changes through `on_change`: keep the text
-/// in your state and rebuild with it.
+/// as users expect; only its frame is drawn. While the field has focus, a
+/// hand-drawn ring in the theme's full ink stands round the frame, and the
+/// platform draws no focus ring or field chrome of its own. Like every
+/// leptoskit control, it shows `value` and proposes changes through
+/// `on_change`: keep the text in your state and rebuild with it.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -31,7 +32,7 @@ use crate::ink::with_class;
 /// 	.placeholder("Your name")
 /// 	.on_change(|name: &str| println!("{name}"))
 /// 	.build();
-/// // The frame, its focus outline, and the field.
+/// // The frame, its focus ring, and the field.
 /// assert_eq!(field.children.len(), 3);
 /// ```
 #[component]
@@ -56,8 +57,7 @@ pub fn WiredInput(
 	/// The colours to draw with.
 	#[prop(default = Theme::SKRIBBLE)]
 	theme: Theme,
-	/// The ink the frame steps up to while the field has focus. Defaults to
-	/// the theme's ink.
+	/// The ink the focus ring draws with. Defaults to the theme's ink.
 	#[prop(optional, into)]
 	focus: Option<Tone>,
 	/// Extra Tailwind classes for the frame, such as a width.
@@ -65,12 +65,12 @@ pub fn WiredInput(
 	class: Option<String>,
 ) -> Element {
 	let ink = components::input(seed, theme);
-	let (drawing, border) = cached_ink(&ink);
+	let (_, border) = cached_ink(&ink);
 	let focus = focus.unwrap_or_else(|| theme.ink());
-	let outline = FocusOutline::from_ink_drawing(
+	let outline = FocusOutline::ring_at_base_pen(
 		&ink,
-		&drawing,
 		focus,
+		INPUT_RING_RADIUS,
 		theme.stroke_width,
 		FocusIndicator::WhileFocused,
 		&label,

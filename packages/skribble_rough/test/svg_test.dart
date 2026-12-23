@@ -168,6 +168,60 @@ void main() {
     });
   });
 
+  group('RoughSvg lightRepeats', () {
+    Drawable box() => _generator(7, RoughFillStyle.solid).rectangle(
+      4,
+      4,
+      92,
+      42,
+    );
+    int moves(String path) => 'M'.allMatches(path).length;
+
+    test('leaves both passes in the outline unless asked', () {
+      final svg = RoughSvg.fromDrawable(box());
+      expect(svg.repeat, isEmpty);
+      expect(svg.compact().repeat, isEmpty);
+    });
+
+    test('moves the second pass to its own path, whole', () {
+      final together = RoughSvg.fromDrawable(box());
+      final split = RoughSvg.fromDrawable(box(), lightRepeats: true);
+
+      expect(split.outline, matches(_pathData));
+      expect(split.repeat, matches(_pathData));
+      expect(split.outline, isNot(split.repeat));
+      // Every stroke is still there, once over and once again.
+      expect(moves(split.outline), 4);
+      expect(moves(split.repeat), 4);
+      expect(moves(together.outline), 8);
+      expect(split.solid, together.solid);
+      expect(split.isEmpty, isFalse);
+    });
+
+    test('compacts and draws the second pass at half the width', () {
+      final svg = RoughSvg.fromDrawable(box(), lightRepeats: true);
+      final small = svg.compact();
+      expect(small.repeat, isNotEmpty);
+      expect(small.repeat.length, lessThan(svg.repeat.length));
+
+      final markup = small.toPathElements(stroke: '#222', strokeWidth: 2);
+      expect(RegExp('<path ').allMatches(markup), hasLength(3));
+      expect(
+        markup,
+        contains(
+          'stroke-width="${2 * RoughPen.ink.repeatWidth}"'.replaceFirst(
+            RegExp(r'\.0"'),
+            '"',
+          ),
+        ),
+      );
+      expect(
+        markup.indexOf(small.repeat),
+        greaterThan(markup.indexOf(small.outline)),
+      );
+    });
+  });
+
   group('RoughSvg.toPathElements', () {
     final svg = RoughSvg.fromDrawable(
       _generator(7, RoughFillStyle.solid).rectangle(4, 4, 92, 42),

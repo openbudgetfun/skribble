@@ -5,6 +5,7 @@ import 'package:skribble_example/models/note.dart';
 import 'package:skribble_example/widgets/drawer_menu.dart';
 import 'package:skribble_example/widgets/meadow_page.dart';
 import 'package:skribble_example/widgets/note_card.dart';
+import 'package:skribble_example/widgets/panel_title.dart';
 import 'package:skribble_example/widgets/tinted_card.dart';
 
 /// The main notes list page.
@@ -147,6 +148,7 @@ class HomePage extends HookWidget {
                       maxWidth: _boardWidth,
                       padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
                       seed: 4,
+                      banner: true,
                       children: [
                         _NotesHeading(count: filteredNotes.length),
                         const SizedBox(height: 16),
@@ -267,10 +269,11 @@ class _NotesHeading extends HookWidget {
         return WiredMeadow(
           seed: 3,
           height: 0,
-          groundHeight: wide ? 84 : 64,
+          // Notes come first: only as tall as the view needs.
+          groundHeight: wide ? 72 : 48,
           clouds: wide,
           trees: wide ? 2 : 0,
-          padding: EdgeInsets.fromLTRB(16, wide ? 20 : 14, 16, 4),
+          padding: EdgeInsets.fromLTRB(16, wide ? 16 : 12, 16, 0),
           child: Align(
             alignment: AlignmentDirectional.topStart,
             heightFactor: 1,
@@ -314,41 +317,23 @@ class _Tips extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
     return TintedCard(
       wash: 1,
       padding: EdgeInsets.zero,
       child: Container(
         constraints: BoxConstraints(minHeight: tall ? 142 : 0),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
+        padding: const EdgeInsets.fromLTRB(18, 10, 16, 14),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
           children: [
-            WiredDoodle(
-              kind: WiredDoodleKind.sun,
-              size: 52,
-              seed: 2,
-              fillColor: theme.markerColor,
-            ),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Tips',
-                    style: TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Tap a note to edit it. Swipe it left, or tap its '
-                    'bin, to delete it.',
-                    style: TextStyle(fontSize: 16),
-                  ),
-                ],
+            const PanelTitle('Tips', wash: 1, doodle: WiredDoodleKind.sun),
+            const SizedBox(height: 4),
+            Text(
+              'Tap a note to edit it. Swipe it left, or tap its bin, to '
+              'delete it.',
+              style: TextStyle(
+                fontSize: 16,
+                color: WiredTheme.of(context).secondaryTextColor,
               ),
             ),
           ],
