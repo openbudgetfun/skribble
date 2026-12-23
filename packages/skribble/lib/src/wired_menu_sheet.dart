@@ -329,7 +329,7 @@ class WiredMenuRule extends HookWidget {
 }
 
 /// Unfolds a menu from the widget it belongs to.
-class _MenuEntrance extends StatelessWidget {
+class _MenuEntrance extends HookWidget {
   const _MenuEntrance({
     required this.animation,
     required this.anchor,
