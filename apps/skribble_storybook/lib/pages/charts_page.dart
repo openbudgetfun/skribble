@@ -605,21 +605,15 @@ class ChartsPage extends HookWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      // No wider than is easy to read.
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 600),
-                        child: const ShowcaseCaption(
-                          'Keyboard: arrows select candles, +\u00a0/\u00a0−\u00a0zoom, End '
-                          'returns to the latest candle. Ctrl/Cmd+Z undoes a '
-                          'drawing; Delete removes the selection.',
-                        ),
+                  const WiredExpansionTile(
+                    title: Text('Keyboard shortcuts'),
+                    children: [
+                      Text(
+                        'Arrows select candles, +\u00a0/\u00a0−\u00a0zoom, and '
+                        'End returns to the latest candle. Ctrl/Cmd+Z undoes '
+                        'a drawing, and Delete removes the selection.',
                       ),
-                    ),
+                    ],
                   ),
                 ],
               ),

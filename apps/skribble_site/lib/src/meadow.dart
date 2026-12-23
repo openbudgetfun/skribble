@@ -510,18 +510,20 @@ class _Scene {
       );
     }
     _svg.write('</g>');
-    // In the clearest air near the middle, a wing's width over any flower.
+    // In the clearest air near the middle, well over any flower and short of
+    // the sun's rays.
     double room(double x) => _blooms
         .map((bloom) => (bloom.x - x).abs())
         .fold(double.infinity, math.min);
+    final last = sun ? _sunX - _ground * 1.2 : 860.0;
     var x = 700.0;
-    for (var place = 560.0; place <= 860; place += 10) {
+    for (var place = 560.0; place <= last; place += 10) {
       if (room(place) > room(x)) x = place;
     }
     final y = _blooms
-        .where((bloom) => (bloom.x - x).abs() < 64)
-        .map((bloom) => bloom.top - 22)
-        .fold(crest(x) - 24, math.min);
+        .where((bloom) => (bloom.x - x).abs() < 72)
+        .map((bloom) => bloom.top - 44)
+        .fold(crest(x) - 30, math.min);
     _svg
       ..write('<g class="by-day" transform="translate(${_n(x)} ')
       ..write(_n(y))

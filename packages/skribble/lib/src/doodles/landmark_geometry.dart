@@ -105,6 +105,8 @@ class LandmarkGeometry {
     required this.half,
     required this.top,
     required this.clear,
+    this.sails = const [],
+    this.hub = (0, 0),
   });
 
   /// What to draw, back to front.
@@ -122,6 +124,12 @@ class LandmarkGeometry {
   /// How far flowers and trees keep from its middle. Zero lets them grow in
   /// front.
   final double clear;
+
+  /// What turns in the wind in front of [shapes], drawn around its own middle.
+  final List<LandmarkShape> sails;
+
+  /// Where the middle of the [sails] is fixed.
+  final LandmarkPoint hub;
 }
 
 List<LandmarkPoint> _box(double l, double b, double r, double t) => [
@@ -187,10 +195,9 @@ LandmarkGeometry _cottage() => LandmarkGeometry(
 );
 
 LandmarkGeometry _windmill() {
-  const hub = (0.0, .72);
   LandmarkPoint turned(double angle, double along, double across) => (
-    hub.$1 + math.cos(angle) * along - math.sin(angle) * across,
-    hub.$2 + math.sin(angle) * along + math.cos(angle) * across,
+    math.cos(angle) * along - math.sin(angle) * across,
+    math.sin(angle) * along + math.cos(angle) * across,
   );
   return LandmarkGeometry(
     ground: LandmarkGround.hill,
@@ -211,6 +218,9 @@ LandmarkGeometry _windmill() {
         LandmarkPaint.violet,
       ),
       LandmarkShape(_round(0, .42, .055), LandmarkPaint.light, smooth: true),
+    ],
+    hub: (0, .72),
+    sails: [
       for (var i = 0; i < 4; i++) ...[
         LandmarkShape(
           [
@@ -230,7 +240,7 @@ LandmarkGeometry _windmill() {
           turned(.42 + i * math.pi / 2, .5, 0),
         ], width: 1.1),
       ],
-      LandmarkShape(_round(0, .72, .045), LandmarkPaint.orange, smooth: true),
+      LandmarkShape(_round(0, 0, .045), LandmarkPaint.orange, smooth: true),
     ],
   );
 }
@@ -320,7 +330,7 @@ LandmarkGeometry _fence() => LandmarkGeometry(
   ground: LandmarkGround.crest,
   half: 1.62,
   top: .56,
-  clear: 0,
+  clear: 1.06,
   shapes: [
     for (final y in const [.15, .33])
       LandmarkShape(

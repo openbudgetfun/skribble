@@ -505,7 +505,7 @@ SVG path primitives also accept `strokeDashArray`, `strokeDashOffset`, `strokeCa
 - `WiredCascade`: a column or row whose children spring in one after another.
 - `WiredBoil`: redraws its subtree's seeded ink a few times a second, like hand-drawn animation.
 - `WiredCurves` (`springy`, `snappy`, `bouncy`, `pen`) and `WiredSpringCurve`: motion curves that overshoot and settle exactly on 1.
-- `WiredMeadow` and `WiredMeadowLandmark`: a hand-drawn spring meadow that grows in once, for a header, an empty state, or the foot of a page, and a cottage, windmill, or other landmark to put in it. See [Flourishes](../widgets/flourishes#set-a-scene).
+- `WiredMeadow` and `WiredMeadowLandmark`: a hand-drawn spring meadow that grows in once and sways when a pointer brushes past, for a header, an empty state, or the foot of a page, and a cottage, windmill, or other landmark to put in it. See [Flourishes](../widgets/flourishes#set-a-scene).
 - `WiredHighlight` and `WiredHighlightStyle`: a marker swipe or underline that draws itself on behind a phrase.
 
 See [Ink motion](../core/motion) for examples and supported components.

@@ -115,6 +115,35 @@ void main() {
       );
     });
 
+    test('grows clumps of flowers in its dips, big beside small', () async {
+      final place = RegExp(r'^translate\((\S+) (\S+)\) scale\((\S+)\)$');
+      var clumps = 0;
+      for (var seed = 0; seed < 12; seed++) {
+        final markup = parser.parseFragment(await edge(seed));
+        final flowers = [
+          for (final flower in markup.querySelectorAll('.band-flower'))
+            place.firstMatch(flower.attributes['transform']!)!,
+        ];
+        for (final (i, flower) in flowers.indexed) {
+          final [x, y, tall] = [
+            for (final n in [1, 2, 3]) double.parse(flower.group(n)!),
+          ];
+          expect(x, inInclusiveRange(0, 1600), reason: 'seed $seed');
+          // Rooted on the edge itself, which is 44 pixels high.
+          expect(y, inInclusiveRange(4, 44), reason: 'seed $seed');
+          expect(tall, inInclusiveRange(1, 2.4), reason: 'seed $seed');
+          if (i == 0) continue;
+          final before = flowers[i - 1];
+          final apart = (x - double.parse(before.group(1)!)).abs();
+          if (apart > 80) continue;
+          clumps++;
+          expect(tall, isNot(double.parse(before.group(3)!)));
+          expect(apart, greaterThan(18), reason: 'seed $seed');
+        }
+      }
+      expect(clumps, greaterThan(12));
+    });
+
     test('inks the ridge it fills, from one side to the other', () async {
       for (var seed = 0; seed < 12; seed++) {
         final markup = parser.parseFragment(await edge(seed));

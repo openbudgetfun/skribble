@@ -136,7 +136,11 @@ class EditPage extends HookWidget {
           NoteCard(
             note: (existingNote ?? Note.create()).copyWith(
               title: titleController.text,
-              content: contentController.text,
+              // A blank note shows where its words will go.
+              content:
+                  titleController.text.isEmpty && contentController.text.isEmpty
+                  ? 'Your words will bloom here.'
+                  : contentController.text,
               wash: selectedWash.value,
             ),
           ),

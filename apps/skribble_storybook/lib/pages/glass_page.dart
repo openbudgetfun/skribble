@@ -50,7 +50,6 @@ class GlassPage extends HookWidget {
             return ShowcasePage(
               seed: 12,
               // The window has a landscape already.
-              lawn: false,
               padding: EdgeInsets.all(wide ? 24 : 16),
               children: [
                 const ShowcaseMeadow(
@@ -596,8 +595,10 @@ class _Variants extends HookWidget {
                         ])
                           Transform.translate(
                             offset: Offset(
-                              side * pane * .47,
-                              side * (i.isEven ? 14 : -14),
+                              // Across the pane's corners, so its label
+                              // keeps a quiet middle.
+                              side * pane * .5,
+                              side * (i.isEven ? 20 : -20),
                             ),
                             child: Transform.rotate(
                               angle: .35 * i + side * .4,

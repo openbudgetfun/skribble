@@ -40,8 +40,8 @@ class HomePage extends HookWidget {
                   height: 0,
                   seed: 3,
                   groundHeight: wide ? 112 : 76,
-                  // Clear of the words, in the sky under the card.
-                  sunPosition: wide ? .52 : .82,
+                  // In the open sky under the words, clear of the card.
+                  sunPosition: wide ? .385 : .82,
                   trees: wide ? 3 : 0,
                   landmark: wide ? WiredMeadowLandmark.cottage : null,
                   landmarkPosition: .8,

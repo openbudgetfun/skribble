@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
@@ -497,6 +499,237 @@ void main() {
           final at = wall + Offset(dx, 0);
           expect(among.at(at), alone.at(at), reason: '$at');
         }
+      });
+
+      testWidgets('a fence keeps its pickets clear of flowers and trees', (
+        tester,
+      ) async {
+        Future<PaintedPixels> field(int trees, double flowers) => paintWired(
+          tester,
+          WiredMeadow(
+            landmark: WiredMeadowLandmark.fence,
+            landmarkPosition: .5,
+            clouds: false,
+            visitors: false,
+            trees: trees,
+            flowerDensity: flowers,
+            duration: _still,
+          ),
+          surfaceSize: wide,
+        );
+        final alone = await field(0, 0);
+        final among = await field(6, 1.5);
+        final meadow = tester.getRect(_meadow);
+        // The middle of the fence, from its top rail to the sky over it.
+        for (var dx = -60.0; dx <= 60; dx += 4) {
+          for (var up = .9; up < 1.5; up += .1) {
+            final at = Offset(meadow.center.dx + dx, meadow.bottom - 84 * up);
+            expect(among.at(at), alone.at(at), reason: '$at');
+          }
+        }
+      });
+    });
+
+    group('breeze', () {
+      const field = Size(640, 200);
+      final painted = find
+          .ancestor(of: _meadow, matching: find.byType(RepaintBoundary))
+          .first;
+
+      Widget meadow({
+        bool breeze = true,
+        bool motion = true,
+        WiredMeadowLandmark? landmark,
+        Widget? guest,
+        Widget? child,
+      }) => WiredMotion(
+        enabled: motion,
+        child: WiredMeadow(
+          breeze: breeze,
+          landmark: landmark,
+          landmarkPosition: .7,
+          guest: guest,
+          duration: _still,
+          child: child,
+        ),
+      );
+
+      /// A mouse resting in the grass at the left of the scene.
+      Future<TestGesture> mouseIn(WidgetTester tester) async {
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        addTearDown(mouse.removePointer);
+        await mouse.addPointer(
+          location: tester.getBottomLeft(_meadow) + const Offset(60, -30),
+        );
+        return mouse;
+      }
+
+      /// How many pixels differ between [a] and [b] within [from] and [to],
+      /// as fractions of the width.
+      int moved(
+        PaintedPixels a,
+        PaintedPixels b, {
+        double from = 0,
+        double to = 1,
+      }) {
+        var count = 0;
+        for (var i = 0; i < a.bytes.length; i += 4) {
+          final x = (i ~/ 4) % a.width / a.width;
+          if (x < from || x >= to) continue;
+          if ([
+            0,
+            1,
+            2,
+          ].any((c) => (a.bytes[i + c] - b.bytes[i + c]).abs() > 9)) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      testWidgets('flowers sway behind a pointer, then stand as they were', (
+        tester,
+      ) async {
+        final before = await paintWired(tester, meadow(), surfaceSize: field);
+        final mouse = await mouseIn(tester);
+        await tester.pump();
+        expect(tester.hasRunningAnimations, isFalse);
+
+        await mouse.moveBy(const Offset(50, 0));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 120));
+        final during = await repaintedPixels(tester, painted);
+        expect(moved(before, during, to: .4), greaterThan(200));
+        // Only where the pointer went.
+        expect(moved(before, during, from: .8), 0);
+
+        await tester.pumpAndSettle();
+        final after = await repaintedPixels(tester, painted);
+        expect(moved(before, after), 0);
+        expect(tester.hasRunningAnimations, isFalse);
+      });
+
+      testWidgets('a tap sends a gust all the way across', (tester) async {
+        final before = await paintWired(tester, meadow(), surfaceSize: field);
+        await tester.tapAt(
+          tester.getBottomLeft(_meadow) + const Offset(20, -20),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 60));
+        final early = await repaintedPixels(tester, painted);
+        expect(moved(before, early, to: .3), greaterThan(50));
+        // Not yet at the far flowers, which stop short of the sun.
+        expect(moved(before, early, from: .7), 0);
+
+        for (var i = 0; i < 14; i++) {
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+        final late = await repaintedPixels(tester, painted);
+        expect(moved(before, late, from: .7), greaterThan(100));
+
+        await tester.pumpAndSettle();
+        expect(moved(before, await repaintedPixels(tester, painted)), 0);
+      });
+
+      testWidgets('rocks a guest on its feet', (tester) async {
+        await paintWired(
+          tester,
+          meadow(guest: const SizedBox.square(key: Key('guest'), dimension: 9)),
+          surfaceSize: field,
+        );
+        final guest = find.byKey(const Key('guest'));
+        final top = tester.getTopLeft(guest);
+        await tester.tapAt(
+          Offset(top.dx - 60, tester.getRect(_meadow).bottom - 10),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 60));
+        await tester.pump(const Duration(milliseconds: 60));
+        await tester.pump(const Duration(milliseconds: 60));
+        expect(tester.getTopLeft(guest).dx, greaterThan(top.dx + 1));
+        await tester.pumpAndSettle();
+        expect(tester.getTopLeft(guest), top);
+      });
+
+      testWidgets('turns the sails of a windmill, and not its tower', (
+        tester,
+      ) async {
+        final before = await paintWired(
+          tester,
+          meadow(landmark: WiredMeadowLandmark.windmill),
+          surfaceSize: field,
+        );
+        await tester.tapAt(
+          tester.getBottomLeft(_meadow) + const Offset(20, -20),
+        );
+        await tester.pumpAndSettle();
+        // The sails rest where the wind leaves them.
+        final after = await repaintedPixels(tester, painted);
+        expect(moved(before, after, from: .6, to: .8), greaterThan(100));
+        expect(moved(before, after, to: .55), 0);
+        final tower = Offset(
+          tester.getRect(_meadow).left + 640 * .7,
+          tester.getRect(_meadow).bottom - 84 * .72,
+        );
+        expect(after.at(tower), before.at(tower));
+      });
+
+      testWidgets('is still when asked, and with motion off', (tester) async {
+        for (final (breeze, motion) in const [(false, true), (true, false)]) {
+          await pumpWired(
+            tester,
+            meadow(breeze: breeze, motion: motion),
+            surfaceSize: field,
+          );
+          final corner = tester.getBottomLeft(_meadow);
+          await tester.dragFrom(
+            corner + const Offset(40, -20),
+            const Offset(80, 0),
+          );
+          expect(tester.hasRunningAnimations, isFalse);
+        }
+      });
+
+      testWidgets('drops at once when motion is turned off', (tester) async {
+        await pumpWired(tester, meadow(), surfaceSize: field);
+        await tester.tapAt(
+          tester.getBottomLeft(_meadow) + const Offset(20, -20),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(tester.hasRunningAnimations, isTrue);
+        await pumpWired(tester, meadow(motion: false), surfaceSize: field);
+        expect(tester.hasRunningAnimations, isFalse);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('leaves the sky to its content', (tester) async {
+        var taps = 0;
+        await pumpWired(
+          tester,
+          meadow(
+            child: GestureDetector(
+              onTap: () => taps++,
+              child: const Text('Tap'),
+            ),
+          ),
+          surfaceSize: field,
+        );
+        await tester.tap(find.text('Tap'));
+        expect(taps, 1);
+        expect(tester.hasRunningAnimations, isFalse);
+      });
+
+      testWidgets('can be taken away mid-gust', (tester) async {
+        await pumpWired(tester, meadow(), surfaceSize: field);
+        for (var i = 0; i < 9; i++) {
+          await tester.tapAt(
+            tester.getBottomLeft(_meadow) + Offset(20 + i * 60, -20),
+          );
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        await pumpWired(tester, const SizedBox(), surfaceSize: field);
+        expect(tester.takeException(), isNull);
+        expect(tester.hasRunningAnimations, isFalse);
       });
     });
 

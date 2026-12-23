@@ -832,6 +832,11 @@ svg {
   padding-bottom: clamp(82px, 9.4vw, 120px);
 }
 
+/* Its own hills would stand behind them, with only the flowers showing. */
+.section--band:has(+ :is(.section--band, .closing)) > .band-edge--foot {
+  display: none;
+}
+
 .section--band::before {
   content: "";
   position: absolute;
@@ -863,7 +868,9 @@ svg {
   left: 50%;
   width: 100vw;
   height: 44px;
-  overflow: hidden;
+  /* Cut at the sides of the window, while tall flowers stand over the top. */
+  overflow-x: clip;
+  overflow-y: visible;
   translate: -50% 0;
   pointer-events: none;
 }
@@ -881,6 +888,7 @@ svg {
   width: max(100%, 1600px);
   max-width: none;
   height: 100%;
+  overflow: visible;
   translate: -50% 0;
 }
 
@@ -896,7 +904,7 @@ svg {
 .band-flower {
   fill: none;
   stroke: var(--blade);
-  stroke-width: 1.8px;
+  stroke-width: 1.2px;
   stroke-linecap: round;
 }
 

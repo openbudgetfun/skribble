@@ -476,23 +476,17 @@ void main() {
   });
 
   group('ShowcasePage', () {
-    testWidgets('ends in a lawn unless it has a landscape of its own', (
-      tester,
-    ) async {
-      for (final lawn in [true, false]) {
-        await pump(
-          tester,
-          ShowcasePage(
-            seed: 1,
-            lawn: lawn,
-            children: const [SizedBox(height: 40)],
-          ),
-        );
-        expect(
-          find.byType(ShowcaseLawn),
-          lawn ? findsOneWidget : findsNothing,
-        );
-      }
+    testWidgets('ends in a lawn at the foot of the window', (tester) async {
+      await pump(
+        tester,
+        const ShowcasePage(seed: 1, children: [SizedBox(height: 40)]),
+      );
+      final lawn = find.byType(ShowcaseLawn);
+      expect(lawn, findsOneWidget);
+      expect(
+        tester.getRect(lawn).bottom,
+        tester.getRect(find.byType(ShowcasePage)).bottom,
+      );
     });
   });
 
