@@ -158,6 +158,42 @@ void main() {
         lessThanOrEqualTo(tester.getRect(find.byKey(_demo)).top),
       );
     });
+
+    testWidgets('can wear the band without leading', (tester) async {
+      for (final theme in [day, night]) {
+        await pump(
+          tester,
+          const SingleChildScrollView(
+            child: ShowcaseSection(
+              title: 'WiredScaffold',
+              index: 3,
+              banded: true,
+              children: [
+                ComponentShowcase(
+                  title: 'Paper',
+                  description: 'For a page.',
+                  child: SizedBox(key: _demo, width: 40, height: 40),
+                ),
+              ],
+            ),
+          ),
+          theme: theme,
+        );
+        final band = tester.getRect(find.byType(ShowcaseBand));
+        final panel = tester.getRect(find.byType(ShowcasePanel));
+        expect(band.width, panel.width);
+        expect(band.top, panel.top);
+        // The rest of it is the tint every other panel has, and its demos keep
+        // the usual room from the sides.
+        expect(
+          tester.widget<WiredCard>(card).color,
+          showcaseTint(theme, 3),
+        );
+        final demo = tester.getRect(find.byKey(_demo));
+        expect(demo.top, greaterThan(band.bottom));
+        expect(demo.left - panel.left, greaterThanOrEqualTo(12));
+      }
+    });
   });
 
   group('a section with a visitor', () {
@@ -555,29 +591,23 @@ void main() {
   });
 
   group('ShowcasePanel', () {
-    testWidgets('takes its whole wash by day only', (tester) async {
-      Future<Color?> panel(WiredThemeData theme, {bool vivid = true}) async {
+    testWidgets('is tinted by day and by night, with labels that read', (
+      tester,
+    ) async {
+      for (final theme in [day, night]) {
         await pump(
           tester,
-          ShowcasePanel(
+          const ShowcasePanel(
             index: 3,
-            vivid: vivid,
-            child: const SizedBox(key: _demo, height: 40),
+            child: SizedBox(key: _demo, height: 40),
           ),
           theme: theme,
         );
-        return tester.widget<WiredCard>(card).color;
+        final tint = showcaseTint(theme, 3);
+        expect(tester.widget<WiredCard>(card).color, tint);
+        final ink = WiredTheme.of(tester.element(find.byKey(_demo)));
+        expect(_contrast(ink.textColor, tint), greaterThan(4.5));
       }
-
-      expect(await panel(day), day.accentAt(3));
-      expect(await panel(day, vivid: false), showcaseTint(day, 3));
-      expect(await panel(night), showcaseTint(night, 3));
-      // Labels inside read on whichever it is.
-      final ink = WiredTheme.of(tester.element(find.byKey(_demo)));
-      expect(
-        _contrast(ink.textColor, showcaseTint(night, 3)),
-        greaterThan(4.5),
-      );
     });
   });
 

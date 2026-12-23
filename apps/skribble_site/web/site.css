@@ -818,18 +818,20 @@ svg {
    ruler. */
 .section--band {
   --band-tint: color-mix(in oklab, var(--band) 30%, var(--paper));
-  /* Measured from the middle of the hills, which stand 44px outside the band,
-     so a band and bare paper leave the same room above and below. */
-  margin-top: clamp(82px, 9.4vw, 120px);
+  /* Measured from the middle of the hills, which stand 44px outside the band
+     with up to 46px of lawn and hill behind them, so a band and bare paper leave the same
+     room above and below. */
+  margin-top: clamp(156px, 11.8vw, 160px);
   padding-top: calc(clamp(60px, 8.8vw, 112px) - 44px);
-  padding-bottom: clamp(38px, 6vw, 76px);
+  /* The lawn at its foot stands 46px up inside it. */
+  padding-bottom: clamp(82px, 7.4vw, 96px);
   position: relative;
   isolation: isolate;
 }
 
 /* The next band's hills roll up over the foot of this one. */
 .section--band:has(+ :is(.section--band, .closing)) {
-  padding-bottom: clamp(82px, 9.4vw, 120px);
+  padding-bottom: clamp(156px, 11.8vw, 160px);
 }
 
 /* Its own hills would stand behind them, with only the flowers showing. */
@@ -896,8 +898,27 @@ svg {
   fill: var(--band-tint);
 }
 
+.band-hill {
+  fill: var(--meadow-far);
+}
+
+.band-lawn {
+  fill: var(--meadow-near);
+}
+
+/* Fireflies come out by night. */
+.band-fly {
+  fill: var(--fly, transparent);
+  stroke: color-mix(in oklab, var(--fly, transparent) 30%, transparent);
+  stroke-width: 5;
+}
+
+.band-crest {
+  fill: color-mix(in oklab, var(--meadow-ridge) 72%, var(--meadow-near));
+}
+
 :is(.band-ink, .band-grass, .band-flower) {
-  --rim: color-mix(in oklab, var(--ink) 62%, var(--band-tint));
+  --rim: color-mix(in oklab, var(--ink) 72%, var(--band-tint));
 }
 
 /* The grass of the meadow, a shade deeper than any band. */
@@ -913,11 +934,13 @@ svg {
 }
 
 :root[data-theme="dark"] .band-edge {
+  --fly: var(--sun);
   --blade: color-mix(in oklab, var(--mint) 72%, var(--band-tint));
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .band-edge {
+    --fly: var(--sun);
     --blade: color-mix(in oklab, var(--mint) 72%, var(--band-tint));
   }
 }
@@ -1024,8 +1047,9 @@ svg {
   .section-art {
     position: absolute;
     right: clamp(0px, 4vw, 56px);
-    bottom: 0;
-    width: clamp(220px, 27vw, 344px);
+    /* Clear of the lawn along the top of the section. */
+    bottom: -20px;
+    width: clamp(212px, 25vw, 320px);
     --pen: 1.9px;
     margin: 0;
   }
@@ -2151,7 +2175,7 @@ svg {
 .fill-seed {
   color: var(--quiet);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 /* ---------- Pens ---------- */
@@ -2239,14 +2263,13 @@ svg {
   grid-template-columns: auto 1fr auto 1fr;
   gap: 4px 10px;
   margin: 22px 0 0;
-  color: color-mix(in oklab, var(--ink) 82%, transparent);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
 }
 
 .pen-stats dd {
   margin: 0;
-  color: var(--ink);
 }
 
 /* ---------- Playground ---------- */
@@ -2823,7 +2846,7 @@ svg {
   padding: 12px 0;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   white-space: nowrap;
   text-align: center;
   overflow-wrap: anywhere;

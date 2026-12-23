@@ -132,7 +132,7 @@ class InputsPage extends HookWidget {
           ShowcaseSection(
             index: 19,
             title: 'WiredForm',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Validated form',

@@ -322,7 +322,7 @@ class LayoutPage extends HookWidget {
           ShowcaseSection(
             index: 9,
             title: 'WiredScaffold',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Material shell',

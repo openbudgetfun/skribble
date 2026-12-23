@@ -10,6 +10,7 @@ It shows how to:
 - pass a note to a page as a route argument and get the edited note back when the page pops (`lib/pages/edit_page.dart`);
 - keep search and the bright **+** button above the scrolling board, with a heading and count that wrap at larger text sizes (`lib/pages/home_page.dart`);
 - tap a note to edit it, swipe left or use its separate 48-pixel bin button to delete it, and choose **Undo** to restore it. Each bin has a note-specific screen reader label and accepts Enter or Space (`lib/widgets/note_card.dart`);
+- grow a few flowers with springs as a note is written, one for each of its first words, and keep them on the saved note (`lib/widgets/word_garden.dart`);
 - draw Material `Icons.*` with the pen by calling `registerSkribbleIcons()` before `runApp` (`lib/main.dart`).
 
 ## Run it

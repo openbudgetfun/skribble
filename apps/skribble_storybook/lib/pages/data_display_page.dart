@@ -178,7 +178,7 @@ class DataDisplayPage extends HookWidget {
           ShowcaseSection(
             index: 5,
             title: 'WiredDataTable',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Data table',
