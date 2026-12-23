@@ -11,7 +11,7 @@ The core package ships 60 of its own drawings, `SkribbleGlyphs`, which Wired wid
 
 ---
 
-In the storybook, open **Rough icons** to compare Regular, Outlined, Rounded and Sharp. The marker colour follows the style as you filter. Enter words such as `access alarm`, the identifier `access_alarm` or a hexadecimal code point. Select a drawing to see its exact identifier and compare it at 24, 48 and 96 logical pixels.
+In the storybook, open **Rough icons** to compare an icon's Regular, Outlined, Rounded, and Sharp drawings side by side on one card. Enter words such as `access alarm`, the identifier `access_alarm` or a hexadecimal code point. Select a drawing to see its exact identifier and compare it at 24, 48 and 96 logical pixels.
 
 ## WiredIcon
 
