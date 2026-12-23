@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
-import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_floating_paper.dart';
 import 'wired_theme.dart';
+import 'wired_theme_scope.dart';
 
-/// A bottom sheet with a hand-drawn top border and rounded corners.
+/// A bottom sheet: a sheet of paper with round corners, slid up from the foot
+/// of the page.
 ///
 /// The bottom sheet is wrapped in [Semantics] for accessibility, providing
 /// screen readers with the sheet label and content. Its [child] is padded
@@ -28,48 +30,73 @@ class WiredBottomSheet extends HookWidget {
     final theme = WiredTheme.of(context);
     return Semantics(
       label: semanticLabel ?? 'Bottom sheet',
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            height: theme.inkExtent,
-            child: WiredCanvas(
-              painter: WiredLineBase(
-                x1: 0,
-                y1: 0,
-                x2: double.infinity,
-                y2: 0,
-                strokeWidth: theme.controlStrokeWidth,
-                borderColor: theme.borderColor,
-              ),
-              fillerType: RoughFilter.noFiller,
-            ),
-          ),
-          // Drag handle
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Center(
-              child: SizedBox(
-                width: 40,
-                height: 4,
-                child: WiredCanvas(
-                  painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.surfaceStrokeWidth,
-                    borderRadius: BorderRadius.circular(2),
-                    borderColor: theme.surfaceBorderColor(),
-                  ),
-                  fillerType: RoughFilter.hachureFiller,
-                  fillerConfig: FillerConfig.build(hachureGap: 1.0),
+      // The paper runs on past the foot of the screen, so its ink goes up one
+      // side, round both corners, and down the other. Only the foot is cut:
+      // the pen may stray over the other edges.
+      child: ClipRect(
+        clipper: const _FootClipper(),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              bottom: -_kOverrun,
+              child: WiredFloatingPaper(
+                radius: const BorderRadius.vertical(
+                  top: Radius.circular(24),
                 ),
+                child: const SizedBox.expand(),
               ),
             ),
-          ),
-          // The content stays above the home indicator of notched phones.
-          SafeArea(top: false, child: child),
-        ],
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Drag handle
+                Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 8),
+                  child: Center(
+                    child: SizedBox(
+                      width: 48,
+                      height: 6,
+                      child: WiredCanvas(
+                        painter: WiredRoundedRectangleBase(
+                          strokeWidth: theme.surfaceStrokeWidth,
+                          borderRadius: BorderRadius.circular(3),
+                          fillColor: theme.controlBorderColor,
+                          borderColor: theme.controlBorderColor,
+                        ),
+                        fillerType: RoughFilter.solidFiller,
+                      ),
+                    ),
+                  ),
+                ),
+                // The content stays above the home indicator of notched
+                // phones.
+                SafeArea(top: false, child: child),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
+}
+
+/// How far the paper runs past the foot of the sheet.
+const double _kOverrun = 32;
+
+class _FootClipper extends CustomClipper<Rect> {
+  const _FootClipper();
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(
+    -_kOverrun,
+    -_kOverrun,
+    size.width + _kOverrun,
+    size.height,
+  );
+
+  @override
+  bool shouldReclip(_FootClipper oldClipper) => false;
 }
 
 /// Shows a modal bottom sheet with hand-drawn styling.
@@ -77,8 +104,16 @@ Future<T?> showWiredBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
 }) {
+  final theme = WiredThemeScope.paperOf(context);
   return showModalBottomSheet<T>(
     context: context,
-    builder: (context) => WiredBottomSheet(child: builder(context)),
+    // The sheet draws its own paper, with the ink round its corners.
+    backgroundColor: const Color(0x00000000),
+    elevation: 0,
+    barrierColor: theme.scrimColor,
+    builder: (context) => WiredThemeScope(
+      data: theme,
+      child: WiredBottomSheet(child: Builder(builder: builder)),
+    ),
   );
 }

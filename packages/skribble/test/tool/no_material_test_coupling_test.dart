@@ -97,10 +97,8 @@ const Set<String> _migrationBacklog = <String>{
   // once those fields stop wrapping TextField.
   'test/compat/material_bridge_text_fields_test.dart',
   'test/widgets/control_quality_test.dart', // Checkbox, Slider, TextField
-  'test/widgets/wired_about_dialog_test.dart', // LicensePage
   'test/widgets/wired_animated_icon_test.dart', // AnimatedIcon
   'test/widgets/wired_autocomplete_test.dart', // TextField
-  'test/widgets/wired_combo_test.dart', // DropdownButton
   'test/widgets/wired_cupertino_picker_test.dart', // CupertinoPicker
   'test/widgets/wired_cupertino_text_field_test.dart', // TextField
   'test/widgets/wired_date_picker_test.dart', // Dialog
@@ -119,7 +117,6 @@ const Set<String> _migrationBacklog = <String>{
   'test/widgets/wired_menu_bar_test.dart', // Checkbox, DropdownMenu, MenuItemButton
   'test/widgets/wired_navigation_drawer_test.dart', // Drawer, Scaffold
   'test/widgets/wired_navigation_rail_test.dart', // FloatingActionButton
-  'test/widgets/wired_popup_menu_test.dart', // PopupMenuButton
   'test/widgets/wired_radio_list_tile_test.dart', // InkWell, Radio
   'test/widgets/wired_scaffold_test.dart', // Scaffold
   'test/widgets/wired_scrollbar_test.dart', // Scrollbar

@@ -392,13 +392,9 @@ class SkribbleApp extends StatelessWidget {
     final behavior = scrollBehavior;
     return WiredThemeScope(
       data: theme,
-      child: DefaultSelectionStyle(
-        cursorColor: theme.borderColor,
-        selectionColor: theme.textColor.withValues(alpha: 0.25),
-        child: behavior == null
-            ? app
-            : ScrollConfiguration(behavior: behavior, child: app),
-      ),
+      child: behavior == null
+          ? app
+          : ScrollConfiguration(behavior: behavior, child: app),
     );
   }
 

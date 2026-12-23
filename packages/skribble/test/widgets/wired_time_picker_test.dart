@@ -64,7 +64,7 @@ void main() {
           of: find.byType(WiredTimePicker),
           matching: findRepaintBoundary,
         ),
-        findsOneWidget,
+        findsWidgets,
       );
     });
 
@@ -612,6 +612,87 @@ void main() {
       expect(paper('09'), theme.fillColor);
       expect(paper('30'), theme.markerColor);
       expect(find.byType(WiredFocusRing), findsOneWidget);
+    });
+  });
+
+  group('WiredTimePicker daylight', () {
+    Finder sky(WiredDoodleKind kind) => find.byWidgetPredicate(
+      (widget) => widget is WiredDoodle && widget.kind == kind,
+    );
+
+    testWidgets('shows the sun by day and the moon by night', (tester) async {
+      for (final (hour, kind) in const [
+        (5, WiredDoodleKind.moon),
+        (6, WiredDoodleKind.sun),
+        (17, WiredDoodleKind.sun),
+        (18, WiredDoodleKind.moon),
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await pumpWired(
+          tester,
+          WiredTimePicker(initialTime: TimeOfDay(hour: hour, minute: 0)),
+          surfaceSize: const Size(320, 420),
+        );
+        expect(sky(kind), findsOneWidget, reason: '$hour');
+      }
+    });
+
+    testWidgets('hangs beside the time, which stands over the clock', (
+      tester,
+    ) async {
+      for (final direction in TextDirection.values) {
+        await pumpWired(
+          tester,
+          Directionality(
+            textDirection: direction,
+            child: WiredTimePicker(
+              initialTime: const TimeOfDay(hour: 9, minute: 30),
+            ),
+          ),
+          surfaceSize: const Size(320, 420),
+        );
+        final middle = tester.getCenter(find.byType(WiredTimePicker)).dx;
+        expect(tester.getCenter(find.text(' : ')).dx, closeTo(middle, 1));
+        final sun = tester.getCenter(sky(WiredDoodleKind.sun)).dx;
+        expect(
+          sun,
+          direction == TextDirection.ltr
+              ? greaterThan(middle + 80)
+              : lessThan(middle - 80),
+        );
+      }
+    });
+
+    testWidgets('a press moves the time by half a day', (tester) async {
+      final picked = <TimeOfDay>[];
+      await pumpWired(
+        tester,
+        WiredTimePicker(
+          initialTime: const TimeOfDay(hour: 9, minute: 30),
+          onTimeSelected: picked.add,
+        ),
+        surfaceSize: const Size(320, 420),
+      );
+      await tester.tap(sky(WiredDoodleKind.sun));
+      await tester.pumpAndSettle();
+      expect(picked, const [TimeOfDay(hour: 21, minute: 30)]);
+      await tester.tap(sky(WiredDoodleKind.moon));
+      await tester.pumpAndSettle();
+      expect(picked.last, const TimeOfDay(hour: 9, minute: 30));
+    });
+
+    testWidgets('says which half of the day it is', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpWired(
+        tester,
+        const WiredTimePicker(initialTime: TimeOfDay(hour: 22, minute: 0)),
+        surfaceSize: const Size(320, 420),
+      );
+      expect(
+        find.semantics.byLabel('Daylight'),
+        isSemantics(value: 'Night', isButton: true, hasTapAction: true),
+      );
+      handle.dispose();
     });
   });
 }

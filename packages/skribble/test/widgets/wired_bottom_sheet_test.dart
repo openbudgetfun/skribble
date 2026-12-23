@@ -48,23 +48,22 @@ void main() {
       );
     });
 
-    testWidgets('renders top border line', (tester) async {
+    testWidgets('inks round both top corners and runs off the foot', (
+      tester,
+    ) async {
       await pumpApp(tester, WiredBottomSheet(child: const Text('Content')));
 
-      // The top border is a pen-sized SizedBox containing a WiredCanvas.
-      final sizedBoxes = tester.widgetList<SizedBox>(
-        find.descendant(
-          of: find.byType(WiredBottomSheet),
-          matching: find.byType(SizedBox),
-        ),
+      final theme = WiredThemeData.defaultTheme;
+      final paper = paperOf(tester, WiredBottomSheet);
+      expect(paper.borderRadius.topLeft, const Radius.circular(24));
+      expect(paper.borderRadius.topRight, const Radius.circular(24));
+      expect(paper.borderRadius.bottomLeft, Radius.zero);
+      expect(paper.strokeWidth, theme.controlStrokeWidth);
+      expect(paper.fillColor, theme.fillColor);
+      expect(
+        tester.getRect(findPaper(WiredBottomSheet)).bottom,
+        greaterThan(tester.getRect(find.byType(WiredBottomSheet)).bottom),
       );
-
-      // One SizedBox reserves space for the top pen and another width 40,
-      // height 4 (drag handle).
-      final topLine = sizedBoxes.where(
-        (s) => s.height == WiredThemeData.defaultTheme.inkExtent,
-      );
-      expect(topLine, isNotEmpty);
     });
 
     testWidgets('uses Column with MainAxisSize.min', (tester) async {

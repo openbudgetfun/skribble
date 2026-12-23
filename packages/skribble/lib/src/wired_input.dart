@@ -8,6 +8,8 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
 import 'wired_ink_seed.dart';
+import 'wired_selection_handles.dart';
+import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
 
 /// How a field's label is written: a size up from the hint and heavier than
@@ -225,6 +227,8 @@ class WiredInput extends HookWidget {
               container: true,
               label: semanticLabel ?? labelText,
               child: TextField(
+                contextMenuBuilder: wiredFieldMenu(context),
+                selectionControls: wiredSelectionHandles(theme.borderColor),
                 controller: effectiveController,
                 focusNode: focus,
                 // The theme's ink, so the value stays readable on dark paper.

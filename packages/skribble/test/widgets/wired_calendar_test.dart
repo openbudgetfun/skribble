@@ -84,16 +84,21 @@ void main() {
       await pumpSubject(tester);
       await tester.pumpAndSettle();
 
-      // One initial over each column, Sunday first.
-      expect(find.text('S'), findsNWidgets(2));
-      expect(find.text('M'), findsOneWidget);
-      expect(find.text('T'), findsNWidgets(2));
-      expect(find.text('W'), findsOneWidget);
-      expect(find.text('F'), findsOneWidget);
-      expect(
-        tester.getCenter(find.text('M')).dx,
-        lessThan(tester.getCenter(find.text('W')).dx),
-      );
+      // One short name over each column, Sunday first.
+      var last = 0.0;
+      for (final name in const [
+        'Sun',
+        'Mon',
+        'Tue',
+        'Wed',
+        'Thu',
+        'Fri',
+        'Sat',
+      ]) {
+        final middle = tester.getCenter(find.text(name)).dx;
+        expect(middle, greaterThan(last), reason: name);
+        last = middle;
+      }
     });
 
     testWidgets('navigate to previous month with << button', (tester) async {
@@ -263,7 +268,7 @@ void main() {
         dark.textColor,
       );
       expect(
-        tester.widget<Text>(find.text('M')).style?.color,
+        tester.widget<Text>(find.text('Mon')).style?.color,
         dark.textColor,
       );
       expect(markedDay(tester, theme: dark), findsOneWidget);

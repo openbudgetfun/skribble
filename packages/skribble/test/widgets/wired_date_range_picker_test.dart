@@ -46,9 +46,17 @@ void main() {
       await pumpDialog(tester, initialDateRangeStart: DateTime(2026, 1, 5));
 
       expect(find.text('January 2026'), findsOneWidget);
-      expect(find.text('Mon'), findsOneWidget);
-      expect(find.text('Sun'), findsOneWidget);
-      expect(find.text('Sat'), findsOneWidget);
+      for (final name in const [
+        'Sun',
+        'Mon',
+        'Tue',
+        'Wed',
+        'Thu',
+        'Fri',
+        'Sat',
+      ]) {
+        expect(find.text(name), findsOneWidget, reason: name);
+      }
     });
 
     testWidgets('hint header shows when nothing is selected', (tester) async {
@@ -64,7 +72,7 @@ void main() {
         initialDateRangeEnd: DateTime(2026, 1, 12),
       );
 
-      expect(find.text('Jan 5, 2026 – Jan 12, 2026'), findsOneWidget);
+      expect(find.text('Jan 5 – 12, 2026'), findsOneWidget);
     });
 
     testWidgets('first tap marks the start of a new range', (tester) async {
@@ -87,8 +95,8 @@ void main() {
       await tester.tap(find.text('20'));
       await tester.pump();
 
-      expect(find.text('Jan 15, 2026 – Jan 20, 2026'), findsOneWidget);
-      expect(find.widgetWithText(WiredButton, 'OK'), findsOneWidget);
+      expect(find.text('Jan 15 – 20, 2026'), findsOneWidget);
+      expect(find.widgetWithText(WiredFilledButton, 'OK'), findsOneWidget);
     });
 
     testWidgets('tapping an earlier day restarts the range', (tester) async {
@@ -335,19 +343,66 @@ void main() {
         theme: dark,
       );
 
-      final painters = tester
-          .widgetList<WiredCanvas>(find.byType(WiredCanvas))
-          .map((canvas) => canvas.painter)
-          .toList();
-      final circles = painters.whereType<WiredCircleBase>().toList();
-      final range = painters
-          .whereType<WiredRectangleBase>()
-          .where((r) => r.fillColor != dark.fillColor)
-          .toList();
-      expect(circles, hasLength(2));
-      expect(circles.every((c) => c.borderColor == dark.borderColor), isTrue);
-      expect(range, isNotEmpty);
-      expect(range.every((r) => r.borderColor == dark.borderColor), isTrue);
+      final ends = tester
+          .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+          .map((box) => box.decoration)
+          .whereType<ShapeDecoration>()
+          .where((decoration) => decoration.color == dark.markerColor);
+      expect(ends, hasLength(2));
+      expect(
+        tester.widget<Text>(find.text('5')).style?.color,
+        dark.onMarkerColor,
+      );
+      // Days inside the range are written on the wash that joins its ends.
+      expect(
+        tester.widget<Text>(find.text('7')).style?.color,
+        dark.onColor(dark.activeColor),
+      );
+    });
+
+    testWidgets('keeps its height as the months turn', (tester) async {
+      // January 2026 takes five weeks, and May six.
+      await pumpDialog(tester, initialDateRangeStart: DateTime(2026, 1, 5));
+      final height = tester.getSize(find.byType(WiredDialog)).height;
+      final arrow = tester.getCenter(_nav('Next month'));
+      for (var month = 0; month < 4; month++) {
+        await tester.tap(_nav('Next month'));
+        await tester.pump();
+      }
+      expect(find.text('May 2026'), findsOneWidget);
+      expect(tester.getSize(find.byType(WiredDialog)).height, height);
+      expect(tester.getCenter(_nav('Next month')), arrow);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('OK waits for both ends of the range', (tester) async {
+      await pumpDialog(tester);
+      WiredFilledButton ok() =>
+          tester.widget(find.widgetWithText(WiredFilledButton, 'OK'));
+      expect(ok().onPressed, isNull);
+      await tester.tap(find.text('15'));
+      await tester.pump();
+      expect(ok().onPressed, isNull);
+      await tester.tap(find.text('20'));
+      await tester.pump();
+      expect(ok().onPressed, isNotNull);
+    });
+
+    testWidgets('names the month and year of each end only when they differ', (
+      tester,
+    ) async {
+      for (final (from, to, text) in [
+        (DateTime(2026, 1, 5), DateTime(2026, 1, 12), 'Jan 5 – 12, 2026'),
+        (DateTime(2026, 1, 28), DateTime(2026, 2, 3), 'Jan 28 – Feb 3, 2026'),
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await pumpDialog(
+          tester,
+          initialDateRangeStart: from,
+          initialDateRangeEnd: to,
+        );
+        expect(find.text(text), findsOneWidget);
+      }
     });
 
     testWidgets('weekday names stay on one line at 320 pixels', (
@@ -364,7 +419,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       final number = tester.getSize(find.text('15'));
-      for (final name in ['Mon', 'Wed', 'Sat']) {
+      for (final name in ['Mon', 'Wed', 'Fri']) {
         // A wrapped name is two lines tall; a fitted one is at most one.
         final size = tester.getSize(find.text(name));
         expect(size.height, lessThan(number.height * 1.5), reason: name);

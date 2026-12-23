@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
-import '../helpers/pixels.dart';
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredMenuBar', () {
@@ -134,6 +132,71 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(selected, 'y');
+    });
+
+    testWidgets('is as tall as a combo, and grows with its text', (
+      tester,
+    ) async {
+      for (final scale in [1.0, 2.0]) {
+        await pumpWiredScaled(
+          tester,
+          Column(
+            children: [
+              WiredDropdownMenu<String>(
+                initialSelection: 'a',
+                dropdownMenuEntries: const [
+                  DropdownMenuEntry(value: 'a', label: 'Every day'),
+                ],
+              ),
+              WiredCombo<String>.options(
+                value: 'a',
+                options: const {'a': Text('Every day')},
+              ),
+            ],
+          ),
+          scale: scale,
+        );
+        expect(
+          tester.getSize(findWired<WiredDropdownMenu<String>>()).height,
+          tester.getSize(findWired<WiredCombo<String>>()).height,
+          reason: 'at $scale',
+        );
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('takes the full pen while it is open', (tester) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        WiredDropdownMenu<String>(
+          initialSelection: 'a',
+          dropdownMenuEntries: const [
+            DropdownMenuEntry(value: 'a', label: 'Every day'),
+            DropdownMenuEntry(value: 'b', label: 'Once a week'),
+          ],
+        ),
+        theme: theme,
+      );
+      WiredRoundedRectangleBase field() =>
+          paperOf(tester, WiredDropdownMenu<String>);
+      expect(field().strokeWidth, theme.controlStrokeWidth);
+
+      await tester.tap(find.byType(WiredDropdownMenu<String>));
+      await tester.pumpAndSettle();
+      expect(field().strokeWidth, theme.strokeWidth);
+      expect(field().borderColor, theme.borderColor);
+
+      await tester.tap(find.text('Once a week').last);
+      await tester.pumpAndSettle();
+      expect(field().strokeWidth, theme.controlStrokeWidth);
+
+      // Taking it away while it is open is harmless.
+      await tester.tap(find.byType(WiredDropdownMenu<String>));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('renders with initial selection', (tester) async {
@@ -588,6 +651,73 @@ void main() {
       );
       // One shows while the menu is closed, and its flip while it is open.
       expect(findWiredGlyph(SkribbleGlyphs.chevronDown), findsWidgets);
+    });
+  });
+
+  group('menu rows', () {
+    Future<void> open(WidgetTester tester, WiredThemeData theme) async {
+      await pumpWired(
+        tester,
+        WiredMenuBar(
+          children: [
+            WiredSubmenuButton(
+              menuChildren: [
+                WiredMenuItemButton(
+                  onPressed: () {},
+                  child: const Text('Everything'),
+                ),
+                const WiredMenuItemButton(child: Text('Nothing yet')),
+              ],
+              child: const Text('View'),
+            ),
+          ],
+        ),
+        theme: theme,
+      );
+      await tester.tap(find.text('View'));
+      await tester.pumpAndSettle();
+    }
+
+    Color? inkOf(WidgetTester tester, String label) =>
+        DefaultTextStyle.of(tester.element(find.text(label))).style.color;
+
+    for (final brightness in Brightness.values) {
+      testWidgets('an item that does nothing is written in quiet ink, '
+          'in ${brightness.name}', (tester) async {
+        final theme = WiredThemeData.cuddly(brightness: brightness);
+        await open(tester, theme);
+        expect(inkOf(tester, 'Everything'), theme.textColor);
+        expect(inkOf(tester, 'Nothing yet'), theme.disabledTextColor);
+      });
+    }
+
+    testWidgets('an open menu on a coloured card is on the page paper', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await pumpWired(
+        tester,
+        WiredCard(
+          color: theme.accentAt(0),
+          child: WiredMenuBar(
+            children: [
+              WiredSubmenuButton(
+                menuChildren: [
+                  WiredMenuItemButton(
+                    onPressed: () {},
+                    child: const Text('Everything'),
+                  ),
+                ],
+                child: const Text('View'),
+              ),
+            ],
+          ),
+        ),
+        theme: theme,
+      );
+      await tester.tap(find.text('View'));
+      await tester.pumpAndSettle();
+      expect(inkOf(tester, 'Everything'), theme.textColor);
     });
   });
 }

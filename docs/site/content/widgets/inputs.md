@@ -162,7 +162,7 @@ Also exported: `WiredSearchController` (a `TextEditingController` plus `openView
 
 ### Notes
 
-- The search view replaces the collapsed field in place and draws its outer border with `theme.surfaceBorderColor()`.
+- The search view replaces the collapsed field in place and draws its outer border with the control pen, like the field it replaces.
 - Selection flow: call `controller.closeView(option)` from a suggestion's tap handler; the view closes and the query text is replaced with the selection.
 - When the anchor creates its own controller, it is disposed with the widget; controllers passed via `searchController` are not disposed for you.
 

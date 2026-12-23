@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/testing.dart';
 
 import '../helpers/finders.dart';
 import '../helpers/pixels.dart';
@@ -36,12 +38,12 @@ void main() {
       );
 
       // There should be at least two Padding widgets: one for the
-      // WiredCanvas (5.0) and one for the child (default 20.0).
+      // WiredCanvas (5.0) and one for the child (default 24.0).
       expect(paddingWidgets, findsAtLeast(2));
 
-      // Verify the child's padding is EdgeInsets.all(20.0).
+      // Verify the child's padding is EdgeInsets.all(24.0).
       final childPadding = tester.widgetList<Padding>(paddingWidgets).last;
-      expect(childPadding.padding, const EdgeInsets.all(20.0));
+      expect(childPadding.padding, const EdgeInsets.all(24.0));
     });
 
     testWidgets('applies custom padding', (tester) async {
@@ -200,6 +202,229 @@ void main() {
         isNot(theme.fillColor),
         reason: 'The corner is cut round',
       );
+    });
+  });
+
+  group('WiredDialog note', () {
+    Widget note({List<Widget>? actions, Widget? art, Widget? child}) =>
+        WiredDialog(
+          art: art,
+          title: const Text('The daisies are out'),
+          actions:
+              actions ??
+              [
+                WiredOutlinedButton(
+                  onPressed: () {},
+                  child: const Text('Leave'),
+                ),
+                WiredFilledButton(
+                  onPressed: () {},
+                  child: const Text('Pick'),
+                ),
+              ],
+          child: child ?? const Text('Shall we pick a bunch?'),
+        );
+
+    testWidgets('lays the title over the words and the answers at its foot', (
+      tester,
+    ) async {
+      await pumpWired(tester, note());
+      final title = tester.getRect(find.text('The daisies are out'));
+      final words = tester.getRect(find.text('Shall we pick a bunch?'));
+      final leave = tester.getRect(findWired<WiredOutlinedButton>());
+      final pick = tester.getRect(findWired<WiredFilledButton>());
+      expect(title.left, words.left);
+      expect(title.bottom, lessThanOrEqualTo(words.top));
+      expect(leave.top, greaterThan(words.bottom));
+      expect(leave.center.dy, pick.center.dy);
+      expect(leave.right, lessThan(pick.left));
+    });
+
+    testWidgets('starts from the right in a right-to-left language', (
+      tester,
+    ) async {
+      await pumpWiredRtl(tester, note());
+      final title = tester.getRect(find.text('The daisies are out'));
+      final words = tester.getRect(find.text('Shall we pick a bunch?'));
+      expect(title.right, words.right);
+      expect(
+        tester.getRect(findWired<WiredFilledButton>()).right,
+        lessThan(tester.getRect(findWired<WiredOutlinedButton>()).left),
+      );
+    });
+
+    testWidgets('puts the picture across the top', (tester) async {
+      await pumpWired(tester, note(art: const WiredMeadow(height: 100)));
+      await tester.pumpAndSettle();
+      final art = tester.getRect(findWired<WiredMeadow>());
+      final paper = tester.getRect(findPaper(WiredDialog));
+      expect(art.width, greaterThan(paper.width * .85));
+      expect(art.top, greaterThan(paper.top));
+      expect(
+        art.bottom,
+        lessThan(tester.getRect(find.text('The daisies are out')).top),
+      );
+      expect(paper.width, lessThanOrEqualTo(400));
+    });
+
+    testWidgets('marks the title as a heading', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpWired(tester, note());
+      expect(
+        tester.getSemantics(find.text('The daisies are out')),
+        isSemantics(label: 'The daisies are out', isHeader: true),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('scrolls the words and keeps the answers on a short screen', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(360, 320)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpWiredScaled(
+        tester,
+        note(child: Text('A long afternoon in the meadow. ' * 20)),
+        scale: 1.3,
+      );
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getRect(find.text('Pick')).bottom,
+        lessThan(320),
+      );
+      expect(crampedText(tester.binding.renderViews.first), isEmpty);
+    });
+
+    testWidgets('stacks the answers when they do not fit', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 700)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpWiredScaled(tester, note(), scale: 3);
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getRect(findWired<WiredOutlinedButton>()).bottom,
+        lessThan(tester.getRect(findWired<WiredFilledButton>()).top),
+      );
+    });
+  });
+
+  group('showWiredDialog', () {
+    Future<List<Object?>> open(
+      WidgetTester tester, {
+      WiredThemeData? theme,
+      bool barrierDismissible = true,
+      Color? card,
+    }) async {
+      final results = <Object?>[];
+      final button = Builder(
+        builder: (context) => WiredButton(
+          onPressed: () async => results.add(
+            await showWiredDialog<String>(
+              context: context,
+              barrierDismissible: barrierDismissible,
+              builder: (context) => WiredDialog(
+                child: WiredFilledButton(
+                  onPressed: () => Navigator.of(context).pop('a bunch'),
+                  child: const Text('Pick some'),
+                ),
+              ),
+            ),
+          ),
+          child: const Text('Open'),
+        ),
+      );
+      await pumpWired(
+        tester,
+        card == null ? button : WiredCard(color: card, child: button),
+        theme: theme,
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      return results;
+    }
+
+    testWidgets('returns what the dialog is popped with', (tester) async {
+      final results = await open(tester);
+      expect(results, isEmpty);
+      await tester.tap(find.text('Pick some'));
+      await tester.pumpAndSettle();
+      expect(results, ['a bunch']);
+      expect(findWired<WiredDialog>(), findsNothing);
+    });
+
+    testWidgets('closes with a tap outside, or Escape', (tester) async {
+      final results = await open(tester);
+      await tester.tapAt(const Offset(8, 8));
+      await tester.pumpAndSettle();
+      expect(results, [null]);
+
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(results, [null, null]);
+    });
+
+    testWidgets('waits for an answer when it cannot be dismissed', (
+      tester,
+    ) async {
+      final results = await open(tester, barrierDismissible: false);
+      await tester.tapAt(const Offset(8, 8));
+      await tester.pumpAndSettle();
+      expect(results, isEmpty);
+      expect(findWired<WiredDialog>(), findsOneWidget);
+    });
+
+    testWidgets('dims the page with the theme scrim', (tester) async {
+      final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await open(tester, theme: theme);
+      expect(
+        tester
+            .widgetList<ModalBarrier>(find.byType(ModalBarrier))
+            .map((barrier) => barrier.color),
+        contains(theme.scrimColor),
+      );
+    });
+
+    testWidgets('writes on the paper of the page, whatever card opened it', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await open(tester, theme: theme, card: theme.accentAt(0));
+      expect(paperOf(tester, WiredDialog).fillColor, theme.fillColor);
+      expect(paperOf(tester, WiredDialog).borderColor, theme.borderColor);
+    });
+
+    testWidgets('is there at once with motion turned off', (tester) async {
+      final theme = WiredThemeData(motionEnabled: false);
+      await pumpWired(
+        tester,
+        Builder(
+          builder: (context) => WiredButton(
+            onPressed: () => showWiredDialog<void>(
+              context: context,
+              builder: (_) => const WiredDialog(child: Text('Hello')),
+            ),
+            child: const Text('Open'),
+          ),
+        ),
+        theme: theme,
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pump();
+      await tester.pump();
+      final scale = tester.widget<ScaleTransition>(
+        find
+            .ancestor(
+              of: findWired<WiredDialog>(),
+              matching: find.byType(ScaleTransition),
+            )
+            .first,
+      );
+      expect(scale.scale.value, 1);
     });
   });
 }

@@ -1,20 +1,24 @@
+import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show DropdownMenuItem;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
 import 'generated/skribble_glyphs.g.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_menu_sheet.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn dropdown selector with a padded label and a pen chevron.
 ///
-/// Wraps a `DropdownButton` with a sketchy field border on paper. Give it a
-/// [hint] to show while nothing is picked.
-/// Menu rows have their own borders, independent of the selected label.
+/// A tap opens the choices on a sheet of paper under the field, with the
+/// current one swiped with the marker. Give it a [hint] to show while nothing
+/// is picked.
 ///
 /// See also:
 ///  * `WiredDropdownMenu`, for an M3-style dropdown menu.
@@ -65,10 +69,11 @@ class WiredCombo<T> extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final internalValue = useState<T?>(value);
+    final open = useState(false);
     // Reserve a scaled 24px label line plus vertical breathing room.
     final height = math.max(
       // As tall as a WiredInput, and a full touch target.
-      kMinInteractiveDimension,
+      48.0,
       MediaQuery.textScalerOf(context).scale(24) + 24,
     );
 
@@ -77,72 +82,88 @@ class WiredCombo<T> extends HookWidget {
       return null;
     }, [value]);
 
+    final current = items
+        .where((item) => item.value == internalValue.value)
+        .firstOrNull;
+
+    Future<void> show() async {
+      final field = context.findRenderObject() as RenderBox?;
+      if (field == null || !field.hasSize) return;
+      open.value = true;
+      final picked = await showWiredMenu<DropdownMenuItem<T>>(
+        context: context,
+        semanticLabel: 'Choices',
+        width: field.size.width,
+        rows: (context) => [
+          for (final (index, item) in items.indexed)
+            WiredMenuRow(
+              picked: item == current,
+              enabled: item.enabled,
+              autofocus: current == null ? index == 0 : item == current,
+              onActivate: () => Navigator.of(context).pop(item),
+              child: _label(item),
+            ),
+        ],
+      );
+      if (!context.mounted) return;
+      open.value = false;
+      if (picked == null) return;
+      picked.onTap?.call();
+      final isControlled = onChanged?.call(picked.value) ?? false;
+      if (!isControlled) internalValue.value = picked.value;
+    }
+
     return buildWiredElement(
-      child: SizedBox(
-        height: height,
-        width: double.infinity,
-        child: Stack(
-          children: [
-            Positioned.fill(child: _border(theme)),
-            DropdownButtonHideUnderline(
-              child: DropdownButton<T>(
-                itemHeight: height,
-                isExpanded: true,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                icon: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 12),
-                  child: WiredSvgIcon(
-                    data: SkribbleGlyphs.chevronDown,
-                    color: theme.textColor,
+      child: Semantics(
+        button: true,
+        enabled: items.isNotEmpty,
+        expanded: open.value,
+        child: WiredActivatable(
+          onActivate: items.isEmpty ? null : () => unawaited(show()),
+          child: SizedBox(
+            height: height,
+            width: double.infinity,
+            child: Stack(
+              children: [
+                Positioned.fill(child: _border(theme, open: open.value)),
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: DefaultTextStyle.merge(
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: current == null
+                                  ? theme.disabledTextColor
+                                  : theme.textColor,
+                            ),
+                            child: switch (current) {
+                              null => Text(
+                                hint ?? '',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              final item => _label(item),
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Transform.flip(
+                          flipY: open.value,
+                          child: WiredSvgIcon(
+                            data: SkribbleGlyphs.chevronDown,
+                            color: theme.textColor,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                selectedItemBuilder: (context) => [
-                  for (final item in items) _label(item),
-                ],
-                value: internalValue.value,
-                hint: switch (hint) {
-                  null => null,
-                  final hint => Text(
-                    hint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: theme.disabledTextColor),
-                  ),
-                },
-                items: [
-                  for (final item in items)
-                    DropdownMenuItem<T>(
-                      value: item.value,
-                      enabled: item.enabled,
-                      onTap: item.onTap,
-                      alignment: item.alignment,
-                      child: SizedBox(
-                        height: height,
-                        child: Stack(
-                          children: [
-                            Positioned.fill(child: _border(theme)),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                              ),
-                              child: _label(item),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-                onChanged: (changedValue) {
-                  final isControlled = onChanged?.call(changedValue) ?? false;
-
-                  if (isControlled) return;
-
-                  internalValue.value = changedValue;
-                },
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -154,15 +175,16 @@ class WiredCombo<T> extends HookWidget {
     child: Align(alignment: item.alignment, child: item.child),
   );
 
-  Widget _border(WiredThemeData theme) => IgnorePointer(
+  Widget _border(WiredThemeData theme, {required bool open}) => IgnorePointer(
     child: WiredCanvas(
       painter: WiredRoundedRectangleBase(
         borderRadius: const BorderRadius.all(
           Radius.circular(kSkribbleRadiusInput),
         ),
-        strokeWidth: theme.controlStrokeWidth,
+        // The open field takes the full pen, as a focused one does.
+        strokeWidth: open ? theme.strokeWidth : theme.controlStrokeWidth,
         fillColor: theme.fillColor,
-        borderColor: theme.controlBorderColor,
+        borderColor: open ? theme.borderColor : theme.controlBorderColor,
       ),
       fillerType: RoughFilter.solidFiller,
     ),

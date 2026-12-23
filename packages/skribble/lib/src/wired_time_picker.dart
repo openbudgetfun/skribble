@@ -8,6 +8,11 @@ import 'canvas/wired_canvas.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_dialog.dart';
+import 'wired_doodle.dart';
+import 'wired_doodle_kind.dart';
+import 'wired_filled_button.dart';
+import 'wired_outlined_button.dart';
 import 'wired_theme.dart';
 
 /// The two halves of a time, either of which the clock face can set.
@@ -17,7 +22,9 @@ enum _TimePart { hour, minute }
 ///
 /// The hour is picked first, marked with the theme's `markerColor`, and its
 /// hand carries a bright knob. Tap the minutes to pick those instead, then turn
-/// the hand round the clock face. Dragging a field up or down changes it too, as
+/// the hand round the clock face. The sun or the moon beside the time says which
+/// half of the day it is, and a tap on it trades one for the other; the face
+/// takes the colour of the sky. Dragging a field up or down changes it too, as
 /// do the up and down arrow keys while it has focus. Screen readers announce each field by
 /// name and value and can raise or lower it with their adjust gestures.
 class WiredTimePicker extends HookWidget {
@@ -63,38 +70,60 @@ class WiredTimePicker extends HookWidget {
               // Time display. Large text shrinks the fields to fit the
               // picker's width instead of pushing them past its edge.
               Padding(
-                padding: const EdgeInsets.all(16),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _TimeField(
-                        value: time.value.hour,
-                        active: active.value == _TimePart.hour,
-                        onActivate: () => active.value = _TimePart.hour,
-                        onChanged: (h) => pick(time.value.replacing(hour: h)),
-                        max: 23,
-                        label: 'Hour',
-                      ),
-                      Text(
-                        ' : ',
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: theme.textColor,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Row(
+                  children: [
+                    // As wide as the sun, so the time stands over the middle
+                    // of the clock.
+                    const SizedBox(width: 52),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _TimeField(
+                              value: time.value.hour,
+                              active: active.value == _TimePart.hour,
+                              onActivate: () => active.value = _TimePart.hour,
+                              onChanged: (h) =>
+                                  pick(time.value.replacing(hour: h)),
+                              max: 23,
+                              label: 'Hour',
+                            ),
+                            Text(
+                              ' : ',
+                              style: TextStyle(
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                                color: theme.textColor,
+                              ),
+                            ),
+                            _TimeField(
+                              value: time.value.minute,
+                              active: active.value == _TimePart.minute,
+                              onActivate: () => active.value = _TimePart.minute,
+                              onChanged: (m) =>
+                                  pick(time.value.replacing(minute: m)),
+                              max: 59,
+                              label: 'Minute',
+                            ),
+                          ],
                         ),
                       ),
-                      _TimeField(
-                        value: time.value.minute,
-                        active: active.value == _TimePart.minute,
-                        onActivate: () => active.value = _TimePart.minute,
-                        onChanged: (m) => pick(time.value.replacing(minute: m)),
-                        max: 59,
-                        label: 'Minute',
+                    ),
+                    SizedBox(
+                      width: 52,
+                      child: _Sky(
+                        hour: time.value.hour,
+                        onFlip: () => pick(
+                          time.value.replacing(
+                            hour: (time.value.hour + 12) % 24,
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
               // Clock face
@@ -112,6 +141,46 @@ class WiredTimePicker extends HookWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Whether the sun is up at [hour], on a spring day.
+bool _isDay(int hour) => hour >= 6 && hour < 18;
+
+/// The sun or the moon beside the time. The clock face holds twelve hours, so
+/// this says which half of the day they fall in, and a press trades one for
+/// the other.
+class _Sky extends HookWidget {
+  const _Sky({required this.hour, required this.onFlip});
+
+  final int hour;
+  final VoidCallback onFlip;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final day = _isDay(hour);
+    return Semantics(
+      button: true,
+      label: 'Daylight',
+      value: day ? 'Day' : 'Night',
+      onTap: onFlip,
+      excludeSemantics: true,
+      child: WiredActivatable(
+        onActivate: onFlip,
+        child: SizedBox.square(
+          dimension: 48,
+          child: Center(
+            child: WiredDoodle(
+              kind: day ? WiredDoodleKind.sun : WiredDoodleKind.moon,
+              size: 40,
+              fillColor: theme.markerColor,
+              strokeWidth: theme.controlStrokeWidth,
+            ),
           ),
         ),
       ),
@@ -288,7 +357,8 @@ class _ClockFace extends HookWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = min(constraints.maxWidth, constraints.maxHeight);
-        final paper = theme.fillColor;
+        // The face takes the colour of the sky at that hour.
+        final paper = theme.tintAt(_isDay(time.hour) ? 1 : 4);
         void turn(Offset touch) => _turnTo(touch, size);
         final face = SizedBox(
           width: size,
@@ -296,7 +366,6 @@ class _ClockFace extends HookWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // The face is a sheet of paper, as every field is.
               WiredCanvas(
                 painter: WiredCircleBase(
                   strokeWidth: theme.strokeWidth,
@@ -354,7 +423,7 @@ class _ClockFace extends HookWidget {
                 size: Size(size, size),
                 painter: _HandPainter(
                   angle: time.minute * 6 * pi / 180,
-                  length: size * 0.3,
+                  length: size * 0.27,
                   strokeWidth: 3,
                   color: theme.borderColor,
                   knob: active == _TimePart.minute ? theme.markerColor : null,
@@ -481,41 +550,44 @@ class _WiredTimePickerDialog extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
     final selected = useState<TimeOfDay>(
       initialTime ?? TimeOfDay.now(),
     );
 
-    return Dialog(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: WiredTimePicker(
-              initialTime: selected.value,
-              onTimeSelected: (time) => selected.value = time,
+    return WiredDialog(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: SizedBox(
+        width: 280,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: WiredTimePicker(
+                initialTime: selected.value,
+                onTimeSelected: (time) => selected.value = time,
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            const SizedBox(height: 12),
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              overflowAlignment: OverflowBarAlignment.end,
+              spacing: 12,
+              overflowSpacing: 8,
               children: [
-                TextButton(
+                WiredOutlinedButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    'Cancel',
-                    style: TextStyle(color: theme.disabledTextColor),
-                  ),
+                  child: const Text('Cancel'),
                 ),
-                TextButton(
+                WiredFilledButton(
                   onPressed: () => Navigator.of(context).pop(selected.value),
-                  child: Text('OK', style: TextStyle(color: theme.textColor)),
+                  child: const Text('OK'),
                 ),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -539,7 +611,7 @@ Future<TimeOfDay?> showWiredTimePicker({
   required BuildContext context,
   TimeOfDay? initialTime,
 }) {
-  return showDialog<TimeOfDay>(
+  return showWiredDialog<TimeOfDay>(
     context: context,
     builder: (context) => _WiredTimePickerDialog(initialTime: initialTime),
   );

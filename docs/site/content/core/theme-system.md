@@ -453,7 +453,9 @@ WiredTheme.of(context)           <- individual widgets read here
 
 ### Level 1: The app shell
 
-`SkribbleApp` accepts a `wiredTheme` parameter and installs a `WiredThemeScope` above its `WidgetsApp`. The scope also sets the default text style (the theme's font and `textColor`) and the icon colour (`textColor`) for its subtree, so plain `Text` and `Icon` widgets follow the ink. `WiredTheme` is the Material-syncing variant of that boundary: it installs the same scope and also rewrites the surrounding Material text theme, which is what `WiredMaterialApp` uses. See [App shell](../core/app-shell).
+`SkribbleApp` accepts a `wiredTheme` parameter and installs a `WiredThemeScope` above its `WidgetsApp`. The scope also sets the default text style (the theme's font and `textColor`), the icon colour (`textColor`), and the caret and text-selection colours for its subtree, so plain `Text` and `Icon` widgets follow the ink. `WiredTheme` is the Material-syncing variant of that boundary: it installs the same scope and also rewrites the surrounding Material text theme, which is what `WiredMaterialApp` uses. See [App shell](../core/app-shell).
+
+What opens over the page, such as a menu, a dialog or a sheet, is written on fresh paper even when its button sits on a coloured card. Those widgets read `WiredThemeScope.paperOf(context)`, which skips the themes that `inkOn` makes for a wash and returns the nearest one on plain paper. Use it in overlays of your own, and dim the page behind them with `theme.scrimColor`: a thin veil of the theme's ink by day, and a deeper shade of its paper at night.
 
 ### Level 2: Nested WiredTheme
 

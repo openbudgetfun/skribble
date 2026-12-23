@@ -178,27 +178,41 @@ class _MonthArrow extends HookWidget {
   }
 }
 
-/// The weekday initials over the columns of a month.
+/// The English short names of the days, from Sunday.
+///
+/// Internal to the library. Seven initials would be easier to fit, but S and T
+/// each stand for two days.
+const List<String> kWiredWeekdays = [
+  'Sun',
+  'Mon',
+  'Tue',
+  'Wed',
+  'Thu',
+  'Fri',
+  'Sat',
+];
+
+/// The names of the weekdays over the columns of a month.
 ///
 /// Internal to the library. Every calendar heads its columns with it.
 class WiredWeekdayRow extends HookWidget {
-  /// Creates a row of seven [initials], in the order the weeks run.
-  const WiredWeekdayRow({super.key, required this.initials});
+  /// Creates a row of seven [names], in the order the weeks run.
+  const WiredWeekdayRow({super.key, this.names = kWiredWeekdays});
 
-  /// The seven initials.
-  final List<String> initials;
+  /// The seven short names.
+  final List<String> names;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: Row(
       children: [
-        for (final initial in initials)
+        for (final name in names)
           Expanded(
             // A narrow screen or large text shrinks the name rather than
             // breaking it over two lines.
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: WiredDayCell(initial, bold: true, width: 30, height: 40),
+              child: WiredDayCell(name, bold: true, width: 40, height: 40),
             ),
           ),
       ],

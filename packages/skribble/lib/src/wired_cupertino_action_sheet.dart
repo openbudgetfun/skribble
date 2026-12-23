@@ -4,7 +4,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_floating_paper.dart';
 import 'wired_theme.dart';
+import 'wired_theme_scope.dart';
 
 /// A hand-drawn action sheet corresponding to `CupertinoActionSheet`.
 ///
@@ -52,52 +54,63 @@ class WiredCupertinoActionSheet extends HookWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               // Main section: title + message + actions
-              Stack(
-                children: [
-                  ..._paperAndInk(
-                    theme.fillColor,
-                    theme.borderColor,
-                    theme.controlStrokeWidth,
-                  ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Title + message
-                        if (title != null || message != null)
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (title != null)
-                                  DefaultTextStyle.merge(
-                                    style: TextStyle(
-                                      color: theme.secondaryTextColor,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                    child: title!,
+              WiredFloatingPaper(
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Title + message
+                      if (title != null || message != null)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (title != null)
+                                DefaultTextStyle.merge(
+                                  style: TextStyle(
+                                    color: theme.secondaryTextColor,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
                                   ),
-                                if (title != null && message != null)
-                                  const SizedBox(height: 4),
-                                if (message != null)
-                                  DefaultTextStyle.merge(
-                                    style: TextStyle(
-                                      color: theme.secondaryTextColor,
-                                      fontSize: 15,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                    child: message!,
+                                  textAlign: TextAlign.center,
+                                  child: title!,
+                                ),
+                              if (title != null && message != null)
+                                const SizedBox(height: 4),
+                              if (message != null)
+                                DefaultTextStyle.merge(
+                                  style: TextStyle(
+                                    color: theme.secondaryTextColor,
+                                    fontSize: 15,
                                   ),
-                              ],
-                            ),
+                                  textAlign: TextAlign.center,
+                                  child: message!,
+                                ),
+                            ],
                           ),
-                        // Separator before actions
-                        if ((title != null || message != null) &&
-                            actions.isNotEmpty)
+                        ),
+                      // Separator before actions
+                      if ((title != null || message != null) &&
+                          actions.isNotEmpty)
+                        SizedBox(
+                          height: theme.inkExtent,
+                          child: WiredCanvas(
+                            painter: WiredLineBase(
+                              strokeWidth: theme.surfaceStrokeWidth,
+                              x1: 0,
+                              y1: 1,
+                              x2: double.maxFinite,
+                              y2: 1,
+                              borderColor: theme.surfaceBorderColor(),
+                            ),
+                            fillerType: RoughFilter.noFiller,
+                          ),
+                        ),
+                      // Action buttons
+                      for (var i = 0; i < actions.length; i++) ...[
+                        if (i > 0)
                           SizedBox(
                             height: theme.inkExtent,
                             child: WiredCanvas(
@@ -112,42 +125,17 @@ class WiredCupertinoActionSheet extends HookWidget {
                               fillerType: RoughFilter.noFiller,
                             ),
                           ),
-                        // Action buttons
-                        for (var i = 0; i < actions.length; i++) ...[
-                          if (i > 0)
-                            SizedBox(
-                              height: theme.inkExtent,
-                              child: WiredCanvas(
-                                painter: WiredLineBase(
-                                  strokeWidth: theme.surfaceStrokeWidth,
-                                  x1: 0,
-                                  y1: 1,
-                                  x2: double.maxFinite,
-                                  y2: 1,
-                                  borderColor: theme.surfaceBorderColor(),
-                                ),
-                                fillerType: RoughFilter.noFiller,
-                              ),
-                            ),
-                          actions[i],
-                        ],
+                        actions[i],
                       ],
-                    ),
+                    ],
                   ),
-                ],
+                ),
               ),
               // Cancel button
               if (cancelButton != null) ...[
                 const SizedBox(height: 8),
-                Stack(
-                  children: [
-                    ..._paperAndInk(
-                      theme.fillColor,
-                      theme.borderColor,
-                      theme.controlStrokeWidth,
-                    ),
-                    SizedBox(width: double.infinity, child: cancelButton),
-                  ],
+                WiredFloatingPaper(
+                  child: SizedBox(width: double.infinity, child: cancelButton),
                 ),
               ],
             ],
@@ -156,29 +144,6 @@ class WiredCupertinoActionSheet extends HookWidget {
       ),
     );
   }
-
-  /// The theme's paper with the sketchy outline drawn over it, so the whole
-  /// line shows and the text keeps its contrast in dark themes.
-  List<Widget> _paperAndInk(Color paper, Color ink, double strokeWidth) => [
-    Positioned.fill(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: paper,
-          borderRadius: BorderRadius.circular(14),
-        ),
-      ),
-    ),
-    Positioned.fill(
-      child: WiredCanvas(
-        painter: WiredRoundedRectangleBase(
-          strokeWidth: strokeWidth,
-          borderRadius: BorderRadius.circular(14),
-          borderColor: ink,
-        ),
-        fillerType: RoughFilter.noFiller,
-      ),
-    ),
-  ];
 }
 
 /// An action button for [WiredCupertinoActionSheet],
@@ -247,14 +212,19 @@ Future<T?> showWiredCupertinoActionSheet<T>({
   List<Widget> actions = const [],
   Widget? cancelButton,
 }) {
+  final theme = WiredThemeScope.paperOf(context);
   return showModalBottomSheet<T>(
     context: context,
     backgroundColor: Colors.transparent,
-    builder: (ctx) => WiredCupertinoActionSheet(
-      title: title,
-      message: message,
-      actions: actions,
-      cancelButton: cancelButton,
+    barrierColor: theme.scrimColor,
+    builder: (context) => WiredThemeScope(
+      data: theme,
+      child: WiredCupertinoActionSheet(
+        title: title,
+        message: message,
+        actions: actions,
+        cancelButton: cancelButton,
+      ),
     ),
   );
 }

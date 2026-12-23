@@ -180,7 +180,7 @@ SizedBox(
 
 - Field and item height starts at 48 px, as tall as a `WiredInput`, and grows with text scaling. Labels are vertically centered; long selected labels use an ellipsis and leave space for the indicator.
 - The chevron follows the trailing edge, including in right-to-left layouts.
-- The field retains its own rounded border when selection is null or the options are empty. Menu rows have separate rounded borders and padded labels.
+- The field retains its own rounded border when selection is null or the options are empty. The open menu is one sheet of paper, and its field takes the full pen until it closes. The chosen row is swiped with the theme's `markerColor` and set in bold.
 - Menu items preserve their `enabled`, `onTap`, and `alignment` values.
 - The `onChanged` callback uses a `bool` return pattern: return `true` if managing state externally, `false` (or `null`) to let `WiredCombo` update its internal state.
 
@@ -251,6 +251,7 @@ Builder(
 - The month shown on open defaults to the month of `initialDateRange` (or of `firstDate` when no range is given).
 - Day cells expose `Semantics` with labels like `Select Jan 20, 2026`; the two range endpoints also report that they are selected.
 - The endpoint circles and the hatched days between them are inked in the theme's `borderColor`, so they show in dark themes.
+- Each column is headed by a short name, from `Sun` to `Sat`, so the two that start with S and the two that start with T are told apart.
 - Weekday names and the month title shrink to one line on narrow screens or with large text, and Cancel and OK stack when they do not fit side by side.
 - Days are counted on the calendar, not in 24-hour steps, so months that cross a daylight-saving change list every day once.
 
@@ -275,7 +276,8 @@ Builder(
 ### Notes
 
 - The hour is picked first: its field takes the theme's `markerColor`, and its hand ends in a knob of the same colour. Tap the face or drag round it to turn that hand. Tap the minutes to turn the other one. The hour hand keeps the half of the day it is in; the fields count all 24 hours.
-- The clock face is a sheet of the theme's paper with pen ticks at the hours and numerals at 12, 3, 6, and 9.
+- The clock face has pen ticks at the hours and numerals at 12, 3, 6, and 9. It is sky blue by day and night blue from six in the evening until six in the morning.
+- A sun or a moon beside the time says which half of the day it is. Press it to move the time by twelve hours.
 - `showWiredTimePicker` opens a dialog containing `WiredTimePicker` plus hand-drawn Cancel/OK buttons; it returns the selected `TimeOfDay`, or `null` when cancelled or dismissed.
 - Hours wrap modulo 24 (23 → 00) and minutes modulo 60 (00 → 59) when dragged.
 - Each field can also be focused with Tab and changed with the up and down arrow keys; a focused field is the one the clock sets, and wears the same ring as a focused button.
@@ -286,7 +288,7 @@ Builder(
 
 ## WiredCalendarDatePicker
 
-An inline calendar date picker (not a dialog) with the parameters of Flutter's `CalendarDatePicker`, drawn entirely by skribble. It looks exactly like `WiredCalendar`: the same month header and day cells, today underlined, and a swipe of the theme's `markerColor` over the picked day. Tap the month's name to pick a year.
+An inline calendar date picker (not a dialog) with the parameters of Flutter's `CalendarDatePicker`, drawn entirely by skribble. It looks exactly like `WiredCalendar`: the same month header and day cells, today underlined, and a swipe of the theme's `markerColor` over the picked day. Tap the month's name to pick a year. Weekdays have short names in English, and in other languages the initials that Flutter translates.
 
 The days are one stop for the Tab key. The arrow keys move between them and across months, and Enter or Space picks one. Days before `firstDate`, after `lastDate`, or refused by `selectableDayPredicate` are faded. `onDisplayedMonthChanged` reports the first day of the month that comes into view.
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/finders.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -90,7 +91,7 @@ void main() {
       expect(find.text('My App'), findsOneWidget);
       expect(find.text('2.0'), findsOneWidget);
 
-      await tester.tap(find.text('CLOSE'));
+      await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
       expect(find.text('My App'), findsNothing);
     });
@@ -125,9 +126,9 @@ void main() {
 
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
-      expect(find.text('VIEW LICENSES'), findsOneWidget);
+      expect(find.text('View licenses'), findsOneWidget);
 
-      await tester.tap(find.text('VIEW LICENSES'));
+      await tester.tap(find.text('View licenses'));
       await tester.pumpAndSettle();
 
       expect(find.byType(WiredLicensePage), findsOneWidget);
@@ -186,8 +187,8 @@ void main() {
         );
 
         expect(tester.takeException(), isNull);
-        expect(find.text('VIEW LICENSES'), findsOneWidget);
-        expect(find.text('CLOSE'), findsOneWidget);
+        expect(find.text('View licenses'), findsOneWidget);
+        expect(find.text('Close'), findsOneWidget);
       });
     }
 
@@ -206,8 +207,7 @@ void main() {
         ),
       );
 
-      final dialog = tester.widget<Dialog>(find.byType(Dialog));
-      expect(dialog.backgroundColor, dark.fillColor);
+      expect(paperOf(tester, WiredAboutDialog).fillColor, dark.fillColor);
     });
   });
 }

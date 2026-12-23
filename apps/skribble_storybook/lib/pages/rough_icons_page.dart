@@ -114,7 +114,7 @@ class RoughIconsPage extends HookWidget {
     required int wash,
   }) {
     unawaited(
-      showDialog<void>(
+      showWiredDialog<void>(
         context: context,
         builder: (dialogContext) => GalleryPreview(
           title: style.id,

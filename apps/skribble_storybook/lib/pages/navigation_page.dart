@@ -661,7 +661,7 @@ class NavigationPage extends HookWidget {
                 child: WiredButton(
                   onPressed: () {
                     unawaited(
-                      showDialog<void>(
+                      showWiredDialog<void>(
                         context: context,
                         builder: (ctx) => Dialog(
                           child: SizedBox(
@@ -707,7 +707,7 @@ class NavigationPage extends HookWidget {
                 child: WiredButton(
                   onPressed: () {
                     unawaited(
-                      showDialog<void>(
+                      showWiredDialog<void>(
                         context: context,
                         builder: (ctx) => Dialog(
                           child: SizedBox(
