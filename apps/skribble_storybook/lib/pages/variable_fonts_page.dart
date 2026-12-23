@@ -180,12 +180,11 @@ class WiredVariableFontsPage extends HookWidget {
               ComponentShowcase(
                 description: 'Best handwriting, or straight-backed print.',
                 prose: true,
-                // Big and bold, because this axis is in the ends of the
-                // strokes.
-                child: const _Samples(size: 38, [
-                  ('Dear Gran', '1', _Axes(weight: 800)),
-                  ('Dear Gran', '0.5', _Axes(weight: 800, casual: .5)),
-                  ('Dear Gran', '0', _Axes(weight: 800, casual: 0)),
+                // Only the two ends, and big, because this axis is in the
+                // curve of a stem.
+                child: const _Samples(size: 58, [
+                  ('Willow', '1', _Axes(weight: 700)),
+                  ('Willow', '0', _Axes(weight: 700, casual: 0)),
                 ]),
               ),
             ],
