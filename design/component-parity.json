@@ -4,18 +4,18 @@
       "dark": {
         "outline": "#77768b",
         "outlineWidth": 2,
-        "fillStyle": "solid",
-        "fill": "#542e41",
+        "fillStyle": "none",
+        "fill": null,
         "radius": 10,
-        "content": "#ffffffa8"
+        "content": "#bcb1d3"
       },
       "light": {
         "outline": "#958ea3",
         "outlineWidth": 2,
-        "fillStyle": "solid",
-        "fill": "#ffd5cb",
+        "fillStyle": "none",
+        "fill": null,
         "radius": 10,
-        "content": "#2a1a40a8"
+        "content": "#6c5984"
       }
     },
     "button_outlined": {
@@ -240,32 +240,32 @@
       "dark": {
         "outline": "#77768b",
         "outlineWidth": 1.5,
-        "fillStyle": "solid",
-        "fill": "#181232",
+        "fillStyle": "none",
+        "fill": null,
         "radius": 12,
         "content": "#ffffff"
       },
       "light": {
         "outline": "#958ea3",
         "outlineWidth": 1.5,
-        "fillStyle": "solid",
-        "fill": "#ffffff",
+        "fillStyle": "none",
+        "fill": null,
         "radius": 12,
         "content": "#2a1a40"
       }
     },
     "input_focused": {
       "dark": {
-        "outline": "#ffffff",
-        "outlineWidth": 2,
+        "outline": "#b1b0bd",
+        "outlineWidth": 1.5,
         "fillStyle": "solid",
         "fill": "#181232",
         "radius": 12,
         "content": "#ffffff"
       },
       "light": {
-        "outline": "#2a1a40",
-        "outlineWidth": 2,
+        "outline": "#635876",
+        "outlineWidth": 1.5,
         "fillStyle": "solid",
         "fill": "#ffffff",
         "radius": 12,
@@ -421,12 +421,12 @@
     "berry": {
       "dark": {
         "tintAt": [
-          "#552358",
-          "#3f2e68",
-          "#533c46",
-          "#2c4d68",
-          "#514a44",
-          "#294e54"
+          "#672763",
+          "#4a3678",
+          "#64474a",
+          "#2f5e78",
+          "#625947",
+          "#2d5f5d"
         ],
         "mix": {
           "accentIntoFill30": "#3f2e68",
@@ -448,12 +448,12 @@
       },
       "light": {
         "tintAt": [
-          "#ffcceb",
-          "#e3d8ff",
-          "#ffe4d0",
-          "#d2fbfd",
-          "#fdf5cd",
-          "#d1fbe3"
+          "#ffbee6",
+          "#dcceff",
+          "#ffddc3",
+          "#c5fafd",
+          "#fdf3c0",
+          "#c4fadb"
         ],
         "mix": {
           "accentIntoFill30": "#e3d8ff",
@@ -477,12 +477,12 @@
     "quiet": {
       "dark": {
         "tintAt": [
-          "#241b40",
-          "#241b40",
-          "#241b40",
-          "#241b40",
-          "#241b40",
-          "#241b40"
+          "#271e44",
+          "#271e44",
+          "#271e44",
+          "#271e44",
+          "#271e44",
+          "#271e44"
         ],
         "mix": {
           "accentIntoFill30": "#241b40",
@@ -504,12 +504,12 @@
       },
       "light": {
         "tintAt": [
-          "#f7f5fc",
-          "#fcf5f2",
-          "#f5f9f4",
-          "#fcf8e8",
-          "#f7f5fc",
-          "#fcf5f2"
+          "#f5f2fb",
+          "#fcf3ef",
+          "#f2f7f0",
+          "#fcf6e1",
+          "#f5f2fb",
+          "#fcf3ef"
         ],
         "mix": {
           "accentIntoFill30": "#f7f5fc",
@@ -533,12 +533,12 @@
     "sunny": {
       "dark": {
         "tintAt": [
-          "#543157",
-          "#304469",
-          "#514a44",
-          "#294e54",
-          "#3f2e68",
-          "#533c46"
+          "#663a61",
+          "#365279",
+          "#625947",
+          "#2d5f5d",
+          "#4a3678",
+          "#64474a"
         ],
         "mix": {
           "accentIntoFill30": "#542e41",
@@ -560,12 +560,12 @@
       },
       "light": {
         "tintAt": [
-          "#ffdae8",
-          "#d4f0ff",
-          "#fdf5cd",
-          "#d1fbe3",
-          "#e3d8ff",
-          "#ffe4d0"
+          "#ffcfe2",
+          "#c8ecff",
+          "#fdf3c0",
+          "#c4fadb",
+          "#dcceff",
+          "#ffddc3"
         ],
         "mix": {
           "accentIntoFill30": "#ffd5cb",

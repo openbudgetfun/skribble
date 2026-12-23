@@ -180,15 +180,21 @@ void main() {
   group('compactChartNumber', () {
     test('rounds before choosing a unit', () {
       expect(compactChartNumber(0), '0.00');
-      expect(compactChartNumber(999.99), '999.99');
-      expect(compactChartNumber(999.996), '1.0k');
+      expect(compactChartNumber(99.5), '99.50');
+      expect(compactChartNumber(142.37), '142');
+      expect(compactChartNumber(999.4), '999');
+      expect(compactChartNumber(999.6), '1.0k');
       expect(compactChartNumber(1500), '1.5k');
       expect(compactChartNumber(-1500), '-1.5k');
       expect(compactChartNumber(999949), '999.9k');
       expect(compactChartNumber(999999), '1.0M');
       expect(compactChartNumber(999949999), '999.9M');
-      expect(compactChartNumber(999999999), '1.00e+9');
-      expect(compactChartNumber(0.004), '4.00e-3');
+      expect(compactChartNumber(999999999), '1.0B');
+      expect(compactChartNumber(-123456789012), '-123.5B');
+      expect(compactChartNumber(999999999999), '1.0T');
+      expect(compactChartNumber(2500000000000000), '2.5e+15');
+      expect(compactChartNumber(0.004), '0.0040');
+      expect(compactChartNumber(-0.00004), '-4.0e-5');
       expect(compactChartNumber(double.nan), '—');
       expect(compactChartNumber(double.infinity), '—');
     });

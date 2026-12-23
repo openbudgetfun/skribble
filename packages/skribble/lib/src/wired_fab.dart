@@ -11,6 +11,7 @@ import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_svg_icon_painter.dart' show WiredIconFillStyle;
 import 'wired_theme.dart';
 import 'wired_tooltip.dart';
 
@@ -217,8 +218,10 @@ class WiredFloatingActionButton extends HookWidget {
                   icon: icon!,
                   color: glyphColor,
                   size: iconSize ?? size * 0.5,
-                  // The loudest control on the screen takes a bolder line.
+                  // The loudest control on the screen takes a bolder line,
+                  // and a shape in one flat ink: shading turns muddy on a wash.
                   weight: _glyphWeight,
+                  fillStyle: WiredIconFillStyle.solid,
                 ),
               ],
             ),
@@ -310,6 +313,7 @@ class _ExtendedFace extends HookWidget {
             color: iconColor,
             size: iconSize,
             weight: _glyphWeight,
+            fillStyle: WiredIconFillStyle.solid,
           );
     final effectivePadding = collapsed
         ? EdgeInsets.zero
@@ -318,6 +322,34 @@ class _ExtendedFace extends HookWidget {
                 start: 16,
                 end: icon == null ? 20 : 16,
               );
+
+    final content = Padding(
+      // The label keeps the ink padding above and below it.
+      padding: EdgeInsets.symmetric(vertical: kWiredInkPadding.top),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        // A collapsed button centres its icon in the circle.
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ?glyph,
+          if (!collapsed) ...[
+            if (glyph != null) SizedBox(width: spacing),
+            Flexible(
+              child: DefaultTextStyle.merge(
+                style: TextStyle(
+                  color: foreground,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                child: label,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
 
     return Container(
       constraints: BoxConstraints(minHeight: minHeight, minWidth: minHeight),
@@ -336,38 +368,15 @@ class _ExtendedFace extends HookWidget {
         fillStyle: RoughDrawingStyle(color: wash),
         filler: SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       ),
-      child: AnimatedSize(
-        duration: animate ? const Duration(milliseconds: 360) : Duration.zero,
-        curve: WiredCurves.springy,
-        alignment: AlignmentDirectional.centerStart,
-        child: Padding(
-          // The label keeps the ink padding above and below it.
-          padding: EdgeInsets.symmetric(vertical: kWiredInkPadding.top),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            // A collapsed button centres its icon in the circle.
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ?glyph,
-              if (!collapsed) ...[
-                if (glyph != null) SizedBox(width: spacing),
-                Flexible(
-                  child: DefaultTextStyle.merge(
-                    style: TextStyle(
-                      color: foreground,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    child: label,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
+      // An AnimatedSize with no duration would resize itself mid-layout.
+      child: animate
+          ? AnimatedSize(
+              duration: const Duration(milliseconds: 360),
+              curve: WiredCurves.springy,
+              alignment: AlignmentDirectional.centerStart,
+              child: content,
+            )
+          : content,
     );
   }
 }

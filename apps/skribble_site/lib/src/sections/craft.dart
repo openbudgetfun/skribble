@@ -2,8 +2,10 @@ import 'package:jaspr/dom.dart' show RawText;
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_site/src/assets.dart';
+import 'package:skribble_site/src/band_edge.dart';
 import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
+import 'package:skribble_site/src/hand_ink.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
 import 'package:skribble_site/src/install_command.dart';
@@ -141,7 +143,7 @@ class Lettering extends StatelessComponent {
               el(
                 'div',
                 [
-                  const RawText(leapingFoxBody),
+                  RawText(handInked(leapingFoxBody)),
                   el('div', [RawText(fox)], 'fox-face'),
                 ],
                 'fox',
@@ -283,20 +285,44 @@ class CodeSample extends StatelessComponent {
       ('a', '        body'),
       ('p', ': '),
       ('t', 'WiredMeadow'),
-      ('p', '(child: '),
-      ('t', 'WiredFilledButton'),
       ('p', '('),
     ],
-    [('a', '          onPressed'), ('p', ': () {},')],
     [
       ('a', '          child'),
       ('p', ': '),
+      ('t', 'Column'),
+      ('p', '('),
+      ('a', 'spacing'),
+      ('p', ': 20, '),
+      ('a', 'children'),
+      ('p', ': ['),
+    ],
+    [
+      ('t', '            WiredHighlight'),
+      ('p', '('),
+      ('a', 'child'),
+      ('p', ': '),
       ('t', 'Text'),
       ('p', '('),
-      ('s', "'Press me'"),
+      ('s', "'Good morning!'"),
+      ('p', ')),'),
+    ],
+    [
+      ('t', '            WiredFilledButton'),
+      ('p', '('),
+    ],
+    [('a', '              onPressed'), ('p', ': () {},')],
+    [
+      ('a', '              child'),
+      ('p', ': '),
+      ('t', 'Text'),
+      ('p', '('),
+      ('s', "'Water the tulips'"),
       ('p', '),'),
     ],
-    [('p', '        )),')],
+    [('p', '            ),')],
+    [('p', '          ]),')],
+    [('p', '        ),')],
     [('p', '      ),')],
     [('p', '    ),')],
     [('p', '  );')],
@@ -316,27 +342,43 @@ class CodeSample extends StatelessComponent {
           WiredCard(
             seed: 410,
             classes: 'code-card',
-            child: el(
-              'pre',
-              [
-                el('code', [
-                  for (final line in _code)
-                    el('span', [
-                      for (final (kind, text) in line)
-                        el('span', [t(text)], 'tok-$kind'),
-                      t('\n'),
-                    ], 'code-line'),
-                ]),
-              ],
-              null,
-              {'aria-label': 'main.dart', 'tabindex': '0'},
-            ),
+            child: Component.fragment([
+              el(
+                'button',
+                [t('Copy')],
+                'install-copy',
+                {
+                  'type': 'button',
+                  'data-copy': [
+                    for (final line in _code)
+                      [for (final (_, text) in line) text].join(),
+                  ].join('\n'),
+                  'aria-label': 'Copy the code',
+                },
+              ),
+              el(
+                'pre',
+                [
+                  el('code', [
+                    for (final line in _code)
+                      el('span', [
+                        for (final (kind, text) in line)
+                          el('span', [t(text)], 'tok-$kind'),
+                        t('\n'),
+                      ], 'code-line'),
+                  ]),
+                ],
+                null,
+                {'aria-label': 'main.dart', 'tabindex': '0'},
+              ),
+            ]),
           ),
           const _AppPreview(),
         ], 'code-grid'),
         el('div', [
           WiredButton(
             href: SiteLinks.quickStart,
+            variant: WiredButtonVariant.secondary,
             seed: 430,
             child: t('Follow the quick start'),
           ),
@@ -347,7 +389,7 @@ class CodeSample extends StatelessComponent {
   }
 }
 
-/// What the code sample draws: an app bar, and a button in a meadow.
+/// What the code sample draws: a greeting and a button over a meadow.
 class _AppPreview extends StatelessComponent {
   const _AppPreview();
 
@@ -363,7 +405,14 @@ class _AppPreview extends StatelessComponent {
             ruledLine('app-preview-rule'),
           ], 'app-preview-bar'),
           el('div', [
-            WiredButton(seed: 417, child: t('Press me')),
+            el('div', [
+              WiredHighlight(
+                kind: WiredHighlightKind.marker,
+                seed: 416,
+                child: t('Good morning!'),
+              ),
+              WiredButton(seed: 417, child: t('Water the tulips')),
+            ], 'app-preview-copy'),
             const Meadow(seed: 5, sun: true),
           ], 'app-preview-body'),
         ]),
@@ -399,8 +448,8 @@ class BeyondFlutter extends StatelessComponent {
         CardArt.pencil,
       ),
       (
-        'Figma kit',
-        'Every widget, ready to remix.',
+        'Design kit',
+        'Every widget in Figma, ready to remix.',
         SiteLinks.designKit,
         'Open the design kit',
         Tone.pink,
@@ -410,9 +459,11 @@ class BeyondFlutter extends StatelessComponent {
 
     return pageSection(
       id: 'beyond',
+      classes: 'section--band section--band-tangerine',
       eyebrow: 'Beyond Flutter',
       art: SectionArt.kite,
       title: [t('The same hand, everywhere')],
+      lede: 'On the server, in plain Dart, and in Figma.',
       children: [
         el('div', [
           for (final (index, (title, body, href, action, tone, art))
@@ -445,6 +496,7 @@ class Closing extends StatelessComponent {
     return el(
       'section',
       [
+        bandEdge(61),
         const SkyScenery(classes: 'sky-scenery'),
         el('div', [
           el('h2', [t('Grab a pen.')], null, {'id': 'closing-title'}),

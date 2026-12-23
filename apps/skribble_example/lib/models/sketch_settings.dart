@@ -42,6 +42,13 @@ class SketchSettings {
   /// How large the app writes its text.
   final NoteTextSize textSize;
 
+  /// The nearest of skribble's three hands to [roughness], by name.
+  String get hand => switch (roughness) {
+    < 1 => 'Gentle',
+    < 1.6 => 'Playful',
+    _ => 'Expressive',
+  };
+
   /// A copy with the given fields replaced.
   SketchSettings copyWith({
     bool? night,

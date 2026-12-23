@@ -721,6 +721,36 @@ void main() {
       }
     });
 
+    test('inkOn sets fields and buttons on a panel that glows at night', () {
+      final panel = WiredPalette.nightTint(night.accentAt(4), night.fillColor);
+      final onPanel = night.inkOn(panel);
+      expect(onPanel.textColor, night.textColor);
+      expect(onPanel.fillColor, isNot(night.fillColor));
+      expect(
+        onPanel.fillColor,
+        WiredPalette.mix(panel, night.fillColor, .3),
+      );
+      // Words on a marker there still take the page's darkest ink.
+      expect(onPanel.washInkColor, night.fillColor);
+      expect(onPanel.onColor(WiredPalette.sunshine), night.fillColor);
+      expect(
+        contrast(onPanel.disabledTextColor, panel),
+        greaterThanOrEqualTo(4.5),
+      );
+      // The page itself is not a panel.
+      expect(night.inkOn(night.fillColor).fillColor, night.fillColor);
+    });
+
+    test('washInkColor stands in for the paper on a wash', () {
+      const ink = Color(0xFF102030);
+      final theme = night.copyWith(washInkColor: ink);
+      expect(theme.onColor(WiredPalette.sunshine), ink);
+      expect(theme.onColor(WiredPalette.dusk), theme.textColor);
+      expect(theme, isNot(night));
+      expect(theme.copyWith(), theme);
+      expect(theme.copyWith().hashCode, theme.hashCode);
+    });
+
     test('inkOn keeps an error red, and readable', () {
       final ink = night.inkOn(WiredPalette.sky);
       final error = HSLColor.fromColor(ink.errorColor);

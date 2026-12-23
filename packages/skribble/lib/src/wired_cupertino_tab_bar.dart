@@ -208,7 +208,7 @@ class WiredCupertinoTabBar extends HookWidget {
             child: Text(
               item.label!,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 color: labelColor,
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -216,7 +216,7 @@ class WiredCupertinoTabBar extends HookWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 12),
       ],
     );
   }

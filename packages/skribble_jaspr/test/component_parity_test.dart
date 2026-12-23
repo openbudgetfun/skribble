@@ -56,37 +56,37 @@ const List<_KnownDifference> _knownDifferences = [
     'sunny.dark',
     'tintAt[0]',
     '#531961',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[1]',
     '#1f3478',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[2]',
-    '#5046a7',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+    '#402c86',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[3]',
     '#01445a',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[4]',
     '#3c0f7c',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
   ),
   _KnownDifference(
     'sunny.dark',
     'tintAt[5]',
-    '#7f2948',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 30% OKLab mix into night paper.",
+    '#64183f',
+    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
   ),
 ];
 
@@ -336,7 +336,7 @@ void main() {
         );
         final card = single(body, '.skribble-card');
         expect(card.classes, contains('skribble-card'));
-        expect(card.querySelectorAll('.skribble-ink-outline'), hasLength(1));
+        expect(card.querySelectorAll('.skribble-ink-outline'), hasLength(2));
         expect(card.querySelectorAll('.skribble-ink-solid'), isEmpty);
         expect(card.querySelectorAll('.skribble-ink-hatch'), isEmpty);
         final outline = _declaration(
@@ -558,6 +558,13 @@ void main() {
         final button = single(body, '.skribble-button');
         expect(button.attributes['aria-disabled'], 'true');
         expect(button.classes, contains('skribble-button--primary'));
+        expect(
+          _declaration(
+            '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+            'fill',
+          ),
+          'none',
+        );
         checker.checkRecipe(
           'button_disabled',
           mode,
@@ -575,19 +582,13 @@ void main() {
               vars,
               mode,
             ),
-            fillStyle: _markupFillStyle(button),
-            fill: _resolve(
-              _declaration(
-                '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
-                'fill',
-              ),
-              vars,
-              mode,
-            ),
+            // The markup keeps its paper; the stylesheet stops painting it.
+            fillStyle: 'none',
+            fill: null,
             radius: WiredButton.buttonCanvas.radius,
             content: _resolve(
               _declaration(
-                '.skribble-button--primary[aria-disabled="true"]',
+                '.skribble-button[aria-disabled="true"]',
                 'color',
               ),
               vars,
@@ -783,7 +784,7 @@ void main() {
       // The paper in the markup is not painted while the button is disabled.
       expect(
         _declaration(
-          '.skribble-button--secondary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
+          '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
           'fill',
         ),
         'none',
@@ -795,7 +796,7 @@ void main() {
         'stroke',
       );
       final label = _declaration(
-        '.skribble-button--secondary[aria-disabled="true"]',
+        '.skribble-button[aria-disabled="true"]',
         'color',
       );
       expect(_resolve(outline, light, 'light'), '#958ea3');
@@ -825,17 +826,6 @@ void main() {
       expect(
         _resolve(
           _declaration(
-            '.skribble-button--primary[aria-disabled="true"] > .skribble-ink > .skribble-ink-solid',
-            'fill',
-          ),
-          custom,
-          'light',
-        ),
-        _mixHex('#008800', '#f0f0f0', 0.3),
-      );
-      expect(
-        _resolve(
-          _declaration(
             '.skribble-button[aria-disabled="true"] > .skribble-ink > .skribble-ink-outline',
             'stroke',
           ),
@@ -847,18 +837,7 @@ void main() {
       expect(
         _resolve(
           _declaration(
-            '.skribble-button--primary[aria-disabled="true"]',
-            'color',
-          ),
-          custom,
-          'light',
-        ),
-        '#112233a8',
-      );
-      expect(
-        _resolve(
-          _declaration(
-            '.skribble-button--secondary[aria-disabled="true"]',
+            '.skribble-button[aria-disabled="true"]',
             'color',
           ),
           custom,

@@ -167,7 +167,7 @@ void main() {
 
   for (final fill in [const Color(0xFF4A3470), const Color(0xFFFFFCF1)]) {
     testWidgets(
-      'disabled content keeps contrast on ${fill.toARGB32()}',
+      'a disabled button filled with ${fill.toARGB32()} keeps a legible label',
       (tester) async {
         await pumpWired(
           tester,
@@ -190,13 +190,23 @@ void main() {
         final iconColor = IconTheme.of(
           tester.element(findWired<WiredIcon>()),
         ).color!;
-        // A disabled button paints a pale trace of its wash.
-        final paper = WiredTheme.of(
+        // A disabled button gives up its wash, so its label sits on the paper.
+        final decoration = tester
+            .widgetList<DecoratedBox>(
+              find.descendant(
+                of: findWired<WiredFilledButton>(),
+                matching: find.byType(DecoratedBox),
+              ),
+            )
+            .map((box) => box.decoration)
+            .whereType<RoughBoxDecoration>()
+            .single;
+        expect(decoration.color, isNull);
+        expect(decoration.filler, isA<NoFiller>());
+        final surface = WiredTheme.of(
           tester.element(findWired<WiredFilledButton>()),
         ).fillColor;
-        final surface = WiredPalette.mix(fill, paper, 0.3);
-        final effective = Color.alphaBlend(textColor, surface);
-        final light = effective.computeLuminance();
+        final light = textColor.computeLuminance();
         final background = surface.computeLuminance();
         final contrast = light > background
             ? (light + .05) / (background + .05)
@@ -205,9 +215,10 @@ void main() {
         expect(contrast, greaterThan(3));
         expect(iconColor, textColor);
         expect(
-          textColor.a,
-          lessThan(1),
-          reason: 'Disabled content remains visibly muted.',
+          textColor,
+          WiredTheme.of(
+            tester.element(findWired<WiredFilledButton>()),
+          ).disabledTextColor,
         );
         expectSemantics(
           tester,

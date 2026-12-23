@@ -7,19 +7,21 @@ import 'motion/wired_ink_response.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_svg_icon_painter.dart' show WiredIconFillStyle;
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_tooltip.dart';
 
 /// The look of a [WiredIconButton], picked by its constructor.
-enum _Variant { standard, filled, filledTonal, outlined }
+enum _Variant { standard, filled, filledTonal, outlined, bare }
 
 /// An icon button with a hand-drawn circle border.
 ///
 /// Mirrors Material's `IconButton`, including its
 /// [WiredIconButton.filled], [WiredIconButton.filledTonal], and
 /// [WiredIconButton.outlined] forms and the toggle behaviour of
-/// [isSelected] and [selectedIcon]. The overall frame is [size] and the
+/// [isSelected] and [selectedIcon]. [WiredIconButton.bare] leaves the ring
+/// off. The overall frame is [size] and the
 /// glyph is [iconSize], which defaults to half of the frame; [color] and
 /// [iconColor] are interchangeable, with [color] taking precedence so
 /// Material's parameter name works when migrating.
@@ -171,6 +173,31 @@ class WiredIconButton extends HookWidget {
     this.focusNode,
   }) : _variant = _Variant.outlined;
 
+  /// Creates an icon button without its ring, for a quiet action that sits
+  /// on something else's surface, such as the bin on a note.
+  ///
+  /// The glyph takes the theme's text colour, so wrap the button in a
+  /// [WiredTheme] with `theme.inkOn(wash)` on a coloured card. Toggled on, it
+  /// draws its wash and ring like the default button. Taps still land across
+  /// 48 logical pixels.
+  const WiredIconButton.bare({
+    super.key,
+    required this.icon,
+    this.onPressed,
+    this.size = 48.0,
+    this.iconSize,
+    this.iconColor,
+    this.color,
+    this.fillColor,
+    this.isSelected,
+    this.selectedIcon,
+    this.semanticLabel,
+    this.tooltip,
+    this.inkInteraction,
+    this.autofocus = false,
+    this.focusNode,
+  }) : _variant = _Variant.bare;
+
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
@@ -182,8 +209,9 @@ class WiredIconButton extends HookWidget {
     // only when toggled on.
     final washed = switch (_variant) {
       _Variant.filled || _Variant.filledTonal => isSelected ?? true,
-      _Variant.standard || _Variant.outlined => selected,
+      _Variant.standard || _Variant.outlined || _Variant.bare => selected,
     };
+    final ringed = washed || _variant != _Variant.bare;
     final loud = enabled && washed && _variant == _Variant.filled;
     final Color? wash = washed
         ? fillColor ??
@@ -191,11 +219,9 @@ class WiredIconButton extends HookWidget {
                   ? theme.accentColor
                   : theme.markerColor)
         : null;
-    // A disabled wash fades, so the button still reads as its variant.
-    // Without a wash, bare paper lifts it off a coloured card.
-    final paintedWash = enabled
-        ? wash ?? theme.fillColor
-        : wash?.withValues(alpha: 0.35);
+    // Bare paper lifts a button without a wash off a coloured card. A
+    // disabled one has no fill at all, like every other disabled control.
+    final paintedWash = enabled ? wash ?? theme.fillColor : null;
 
     final effectiveIconColor =
         color ??
@@ -230,33 +256,39 @@ class WiredIconButton extends HookWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Positioned.fill(
-                          child: WiredCanvas(
-                            painter: WiredCircleBase(
-                              // The loud button and a toggled one take the
-                              // full pen, as a filled button does.
-                              strokeWidth: selected || loud
-                                  ? theme.strokeWidth
-                                  : theme.controlStrokeWidth,
-                              diameterRatio: 0.85,
-                              fillColor: paintedWash ?? const Color(0x00000000),
-                              borderColor: selected || loud
-                                  ? theme.borderColor
-                                  : enabled
-                                  ? theme.controlBorderColor
-                                  : theme.disabledBorderColor,
+                        if (ringed)
+                          Positioned.fill(
+                            child: WiredCanvas(
+                              painter: WiredCircleBase(
+                                // The loud button and a toggled one take the
+                                // full pen, as a filled button does.
+                                strokeWidth: selected || loud
+                                    ? theme.strokeWidth
+                                    : theme.controlStrokeWidth,
+                                diameterRatio: 0.85,
+                                fillColor:
+                                    paintedWash ?? const Color(0x00000000),
+                                borderColor: selected || loud
+                                    ? theme.borderColor
+                                    : enabled
+                                    ? theme.controlBorderColor
+                                    : theme.disabledBorderColor,
+                              ),
+                              fillerType: paintedWash == null
+                                  ? RoughFilter.noFiller
+                                  : RoughFilter.solidFiller,
                             ),
-                            fillerType: paintedWash == null
-                                ? RoughFilter.noFiller
-                                : RoughFilter.solidFiller,
                           ),
-                        ),
                         ExcludeSemantics(
                           excluding: semanticLabel != null,
                           child: WiredIcon(
                             icon: selected ? (selectedIcon ?? icon) : icon,
                             color: effectiveIconColor,
                             size: effectiveIconSize,
+                            // Shading turns muddy on a wash.
+                            fillStyle: wash == null && ringed
+                                ? WiredIconFillStyle.marker
+                                : WiredIconFillStyle.solid,
                           ),
                         ),
                       ],

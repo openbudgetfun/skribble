@@ -109,7 +109,7 @@ WiredFilledButton(
 
 ### Notes
 
-- The label is set at weight 600 so it keeps its contrast on the accent wash at small sizes. A disabled filled button keeps a pale trace of its wash (30% mixed into the paper) with a faded outline, and its label is picked for that pale fill and softened, so it reads as the same button switched off.
+- The label is set at weight 600 so it keeps its contrast on the accent wash at small sizes. A disabled filled button gives up its wash and keeps a faded outline, with its label in `theme.disabledTextColor`, like every other control that is switched off.
 - The solid fill keeps the label readable and retains a small, uneven overlap along the outline.
 - When `fillColor` is not provided the button uses `theme.accentColor`. Earlier versions washed it with `theme.markerColor`; pass `fillColor: theme.markerColor` to keep that softer look.
 - Give each screen one filled button, and use `WiredOutlinedButton` or `WiredTextButton` for the rest. See [Vivid and alive](/guides/vivid-design).
@@ -300,8 +300,9 @@ HookBuilder(
 
 - The inner icon renders at `iconSize`, which defaults to 50% of `size`.
 - A button drawn smaller than 48 pixels still takes taps across 48x48 (`kWiredMinTapTarget`), with the circle centred in a `WiredTapTarget`. Toolbars in the storybook and example app draw it at 48.
+- `WiredIconButton.bare` leaves the ring off, for a quiet action on something else's surface, such as the bin on a note. On a coloured card, pass `color: theme.onColor(wash)`. It keeps the 48-pixel tap target and the focus ring, and draws its ring and wash when `isSelected` is true.
 - The standard and outlined circles are filled with the theme's paper, so they lift off a coloured card. The filled button, and any toggled one, takes the full pen.
-- With `onPressed: null` and no explicit `color` or `iconColor`, the glyph uses `theme.disabledTextColor`, and a filled or tonal wash fades to 35%. A disabled button without a wash has no paper either.
+- With `onPressed: null` and no explicit `color` or `iconColor`, the glyph uses `theme.disabledTextColor`. A disabled button has no wash and no paper, only its faded ring.
 - Built on `package:flutter/widgets.dart` alone: no Material `IconButton` underneath, so it works in a `SkribbleApp` without a Material ancestor.
 
 ---

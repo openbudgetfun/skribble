@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of progress indicators, dialogs, snack bars, tooltips and other feedback widgets.
@@ -29,7 +30,7 @@ class FeedbackPage extends HookWidget {
       body: ShowcaseList(
         sky: 3,
         seed: 6,
-        guest: '🐤',
+        guest: MeadowFriend.chick,
         tagline: 'Little notes that say how it’s going.',
         children: [
           ShowcaseSection(
@@ -46,7 +47,7 @@ class FeedbackPage extends HookWidget {
                     size: 40,
                     fillColor: WiredTheme.of(context).accentAt(1),
                   ),
-                  content: const Text('It might rain on the picnic.'),
+                  content: const Text('Showers later on.'),
                   actions: [
                     WiredOutlinedButton(
                       onPressed: () {},
@@ -60,8 +61,8 @@ class FeedbackPage extends HookWidget {
                 ),
               ),
               ComponentShowcase(
-                title: 'Actions below',
-                description: 'What to do next, on a line of its own.',
+                title: 'One thing to do',
+                description: 'Its button sits below the words at any width.',
                 child: WiredMaterialBanner(
                   forceActionsBelow: true,
                   leading: WiredDoodle(
@@ -81,7 +82,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 4,
             title: 'WiredProgress',
             children: [
               ComponentShowcase(
@@ -104,10 +105,11 @@ class FeedbackPage extends HookWidget {
                       child: const Text('Make progress'),
                     ),
                     const SizedBox(height: 32),
-                    // An indeterminate bar sweeps until the work is done.
-                    WiredProgress(
-                      value: working.value ? null : 0,
-                      semanticLabel: 'Working',
+                    // An indeterminate bar sweeps until the work is done, and
+                    // rests part of the way along before it starts.
+                    WiredMotion(
+                      enabled: working.value && WiredMotion.enabledOf(context),
+                      child: const WiredProgress(semanticLabel: 'Working'),
                     ),
                     const SizedBox(height: 12),
                     WiredOutlinedButton(
@@ -120,18 +122,18 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 0,
+            index: 11,
             title: 'WiredAnimatedIcon',
             children: [
               ComponentShowcase(
                 title: 'Animated icon',
                 description: 'One icon turns into another.',
-                child: _AnimatedIconDemo(),
+                child: const _AnimatedIconDemo(),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 3,
+            index: 21,
             title: 'WiredCircularProgress',
             children: [
               ComponentShowcase(
@@ -150,20 +152,19 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 4,
+            index: 6,
             title: 'WiredCupertinoActivityIndicator',
             children: [
               ComponentShowcase(
                 title: 'Activity indicator',
                 description: 'A sunburst that spins while you wait.',
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
+                  spacing: 20,
                   children: [
                     WiredCupertinoActivityIndicator(
                       radius: 22,
                       animating: indicatorAnimating.value,
                     ),
-                    const SizedBox(height: 16),
                     WiredOutlinedButton(
                       onPressed: () =>
                           indicatorAnimating.value = !indicatorAnimating.value,
@@ -200,7 +201,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 5,
+            index: 13,
             title: 'WiredDialog',
             children: [
               ComponentShowcase(
@@ -261,7 +262,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 6,
+            index: 62,
             title: 'WiredSnackBar',
             children: [
               ComponentShowcase(
@@ -288,8 +289,9 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 7,
+            index: 5,
             title: 'WiredBottomSheet',
+            vivid: true,
             children: [
               ComponentShowcase(
                 title: 'Bottom sheet',
@@ -302,7 +304,7 @@ class FeedbackPage extends HookWidget {
                     child: _Slip(
                       handle: true,
                       title: 'What shall we pack?',
-                      line: 'Buns, lemonade and a kite.',
+                      line: 'Buns, lemonade, and a kite.',
                     ),
                   ),
                   child: WiredButton(
@@ -342,29 +344,40 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 9,
             title: 'WiredTooltip',
             children: [
               ComponentShowcase(
                 title: 'Tooltip',
                 description: 'A label that appears on hover or long press.',
-                child: Wrap(
-                  spacing: 12,
+                // One of them is open, over the icon it belongs to.
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 4,
                   children: [
-                    WiredIconButton(
-                      icon: Icons.wb_sunny_outlined,
-                      tooltip: 'Hello, sunshine!',
-                      onPressed: () {},
+                    const ExcludeSemantics(
+                      child: _OpenTooltip('Meet by the big oak'),
                     ),
-                    WiredIconButton(
-                      icon: Icons.umbrella_outlined,
-                      tooltip: 'Just in case',
-                      onPressed: () {},
-                    ),
-                    WiredIconButton(
-                      icon: Icons.park_outlined,
-                      tooltip: 'Meet by the big oak',
-                      onPressed: () {},
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 12,
+                      children: [
+                        WiredIconButton(
+                          icon: Icons.wb_sunny_outlined,
+                          tooltip: 'Hello, sunshine!',
+                          onPressed: () {},
+                        ),
+                        WiredIconButton(
+                          icon: Icons.park_outlined,
+                          tooltip: 'Meet by the big oak',
+                          onPressed: () {},
+                        ),
+                        WiredIconButton(
+                          icon: Icons.umbrella_outlined,
+                          tooltip: 'Just in case',
+                          onPressed: () {},
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -372,7 +385,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 9,
+            index: 36,
             title: 'WiredBadge',
             children: [
               ComponentShowcase(
@@ -397,7 +410,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 10,
+            index: 8,
             title: 'WiredCupertinoAlertDialog',
             children: [
               ComponentShowcase(
@@ -405,7 +418,7 @@ class FeedbackPage extends HookWidget {
                 description: 'An alert in the iOS layout.',
                 child: _Preview(
                   stage: _Stage(
-                    seed: 33,
+                    seed: 44,
                     child: WiredCupertinoAlertDialog(
                       title: const Text('Rain by teatime'),
                       content: const Text('Shall we bring the picnic in?'),
@@ -450,7 +463,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 11,
+            index: 59,
             title: 'WiredCupertinoActionSheet',
             children: [
               ComponentShowcase(
@@ -516,7 +529,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 12,
+            index: 10,
             title: 'WiredContextMenu',
             children: [
               ComponentShowcase(
@@ -577,12 +590,12 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 14,
+            index: 64,
             title: 'WiredAboutDialog',
             children: [
               ComponentShowcase(
                 title: 'About dialog',
-                description: 'The name, the version and the thanks.',
+                description: 'The name, the version, and the thanks.',
                 child: WiredButton(
                   onPressed: () {
                     unawaited(
@@ -601,7 +614,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 15,
+            index: 33,
             title: 'WiredLicensePage',
             children: [
               ComponentShowcase(
@@ -623,7 +636,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 16,
+            index: 30,
             title: 'WiredLoadingScreen',
             children: [
               ComponentShowcase(
@@ -675,7 +688,7 @@ class _Preview extends HookWidget {
     // The button already says what it opens. The picture's frame starts where
     // the words over it do.
     final picture = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 1),
       child: ExcludeSemantics(child: IgnorePointer(child: stage)),
     );
     return LayoutBuilder(
@@ -730,7 +743,8 @@ class _Stage extends HookWidget {
             groundHeight: 64,
             seed: seed,
             sunPosition: .8,
-            clouds: true,
+            // A cloud half behind the paper would look stuck to it.
+            clouds: bleeds || room > 40,
             visitors: false,
             // Open grass: a panel in front would cut every flower in half.
             flowerDensity: 0,
@@ -773,6 +787,37 @@ class _Screen extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(_Screen oldClipper) => false;
+}
+
+/// How a tooltip looks once it is open.
+class _OpenTooltip extends HookWidget {
+  const _OpenTooltip(this.message);
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return DecoratedBox(
+      decoration: RoughBoxDecoration(
+        drawConfig: theme.drawConfig,
+        shape: RoughBoxShape.roundedRectangle,
+        borderRadius: BorderRadius.circular(8),
+        borderStyle: RoughDrawingStyle(
+          width: theme.controlStrokeWidth,
+          color: theme.borderColor,
+        ),
+        fillStyle: RoughDrawingStyle(color: theme.fillColor),
+        filler: SolidFiller(
+          FillerConfig.build(drawConfig: theme.drawConfig),
+        ),
+      ),
+      child: Padding(
+        padding: kWiredInkPadding,
+        child: Text(message, style: const TextStyle(fontSize: 14)),
+      ),
+    );
+  }
 }
 
 /// The slip of paper on a [_Stage].
@@ -867,33 +912,56 @@ class _Slip extends HookWidget {
 }
 
 class _AnimatedIconDemo extends HookWidget {
+  static const List<(AnimatedIconData, String, String)> _pairs = [
+    (AnimatedIcons.menu_arrow, 'Menu', 'Back'),
+    (AnimatedIcons.menu_close, 'Menu', 'Close'),
+  ];
+
+  const _AnimatedIconDemo();
+
   @override
   Widget build(BuildContext context) {
     final controller = useAnimationController(
       duration: const Duration(milliseconds: 500),
     );
-    final isForward = useState(false);
+    final turned = useState(false);
 
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
-        GestureDetector(
-          onTap: () {
-            if (isForward.value) {
-              controller.reverse();
-            } else {
-              controller.forward();
-            }
-
-            isForward.value = !isForward.value;
-          },
-          child: WiredAnimatedIcon(
-            icon: AnimatedIcons.menu_arrow,
-            progress: controller,
-            size: 36,
-          ),
+        // Each pair shows both ends of the change, whichever way it is turned.
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            for (final (icon, from, to) in _pairs)
+              for (final reversed in const [false, true])
+                Column(
+                  spacing: 4,
+                  children: [
+                    ExcludeSemantics(
+                      child: WiredAnimatedIcon(
+                        icon: icon,
+                        progress: reversed
+                            ? ReverseAnimation(controller)
+                            : controller,
+                        size: 40,
+                      ),
+                    ),
+                    Text(reversed == turned.value ? from : to),
+                  ],
+                ),
+          ],
         ),
-        const SizedBox(width: 16),
-        const Text('Tap to animate'),
+        WiredOutlinedButton(
+          onPressed: () {
+            unawaited(
+              turned.value ? controller.reverse() : controller.forward(),
+            );
+            turned.value = !turned.value;
+          },
+          child: Text(turned.value ? 'Turn them back' : 'Turn them over'),
+        ),
       ],
     );
   }

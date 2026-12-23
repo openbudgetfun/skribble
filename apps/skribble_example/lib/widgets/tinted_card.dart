@@ -22,7 +22,7 @@ class TintedCard extends HookWidget {
   /// The room around [child].
   final EdgeInsets padding;
 
-  /// The card's content, in the page's own ink.
+  /// The card's content. The page's own ink reads on every tint.
   final Widget child;
 
   @override
@@ -38,11 +38,15 @@ class TintedCard extends HookWidget {
       color: tint,
       seed: wash + 1,
       padding: padding,
-      child: WiredTheme(data: theme, child: child),
+      child: WiredTheme(
+        data: night ? theme.inkOn(tint) : theme,
+        child: child,
+      ),
     );
     if (!night) return card;
     return WiredTheme(
-      data: theme.copyWith(borderColor: WiredPalette.mix(colour, tint, .75)),
+      // After dark the outline is what says which wash the card is.
+      data: theme.copyWith(borderColor: colour),
       child: card,
     );
   }

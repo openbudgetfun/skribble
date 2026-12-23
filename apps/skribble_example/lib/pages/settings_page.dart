@@ -4,8 +4,12 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_example/models/sketch_settings.dart';
 import 'package:skribble_example/widgets/meadow_page.dart';
+import 'package:skribble_example/widgets/panel_title.dart';
 import 'package:skribble_example/widgets/sketch_notes_about.dart';
 import 'package:skribble_example/widgets/tinted_card.dart';
+
+/// How a setting's name is written, as a form's field labels are.
+const _name = TextStyle(fontSize: 16, fontWeight: FontWeight.bold);
 
 /// The settings page for the Sketch Notes app.
 ///
@@ -36,18 +40,21 @@ class SettingsPage extends HookWidget {
       ),
       body: MeadowPage(
         maxWidth: 720,
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+        // Each section brings eight pixels of its own above it.
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
         seed: 5,
         children: [
           _Section(
             title: 'Appearance',
-            wash: 1,
+            // Not the sky that a switch fills with when it is on.
+            wash: 0,
+            doodle: current.night ? WiredDoodleKind.moon : WiredDoodleKind.sun,
             children: [
               WiredSwitchListTile(
                 value: current.night,
                 onChanged: (value) =>
                     settings.value = current.copyWith(night: value),
-                title: const Text('Dark mode'),
+                title: const Text('Dark mode', style: _name),
                 subtitle: Text(
                   current.night
                       ? 'White ink under the moon'
@@ -61,9 +68,18 @@ class SettingsPage extends HookWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Roughness: ${current.roughness.toStringAsFixed(1)}',
-                      style: TextStyle(color: theme.textColor, fontSize: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text('Roughness', style: _name),
+                        Text(
+                          current.hand,
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: theme.secondaryTextColor,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -92,16 +108,13 @@ class SettingsPage extends HookWidget {
                   ],
                 ),
               ),
-              const _Rule(above: 12),
+              const _Rule(above: 20),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Text size',
-                      style: TextStyle(color: theme.textColor, fontSize: 16),
-                    ),
+                    const Text('Text size', style: _name),
                     const SizedBox(height: 12),
                     _Outdent(
                       by: 2,
@@ -127,10 +140,11 @@ class SettingsPage extends HookWidget {
           _Section(
             title: 'Information',
             wash: 4,
+            doodle: WiredDoodleKind.butterfly,
             children: [
               WiredListTile(
                 leading: const WiredIcon(icon: Icons.info_outline, size: 22),
-                title: const Text('About'),
+                title: const Text('About', style: _name),
                 subtitle: const Text('Version $sketchNotesVersion'),
                 showDivider: false,
                 onTap: () => showSketchNotesAbout(context),
@@ -184,21 +198,22 @@ class _Outdent extends StatelessWidget {
 }
 
 /// A group of settings on a panel tinted with one of the theme's washes,
-/// headed by its title marked with the full wash.
+/// under its [PanelTitle].
 class _Section extends HookWidget {
   const _Section({
     required this.title,
     required this.wash,
+    required this.doodle,
     required this.children,
   });
 
   final String title;
   final int wash;
+  final WiredDoodleKind doodle;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: TintedCard(
@@ -207,23 +222,8 @@ class _Section extends HookWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Semantics(
-                // Its own node, so the heading is not merged into the card.
-                container: true,
-                header: true,
-                child: WiredHighlight(
-                  color: theme.accentAt(wash),
-                  seed: wash,
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
+              padding: const EdgeInsetsDirectional.only(start: 14, end: 12),
+              child: PanelTitle(title, wash: wash, doodle: doodle),
             ),
             const SizedBox(height: 4),
             ...children,

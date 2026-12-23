@@ -381,6 +381,11 @@ class _SketchMap extends StatelessComponent {
             fill: Tone.lilac,
             width: 2.2,
           ),
+          // Ink under the route, so it stands out from every street it takes.
+          Mark(
+            roughCurve(Pen.playful.generator(541), _route),
+            width: 6.4,
+          ),
           Mark(
             roughCurve(Pen.playful.generator(541), _route),
             stroke: Tone.coral,
@@ -442,7 +447,7 @@ class _SketchMap extends StatelessComponent {
           ),
         ],
       ),
-      _tag('Fern Park', 66, 242, 'map-place'),
+      _tag('Fern Park', 78, 242, 'map-place'),
       _tag('River Brook', 330, 76, 'map-place map-place--water'),
       _tag('Bluebell Wood', 380, 206, 'map-label'),
       _tag('Studio', 112, 140, 'map-label'),

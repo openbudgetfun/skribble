@@ -12,6 +12,7 @@ use skribble_core::RoughPen;
 use skribble_core::Scribble;
 use skribble_core::Shape;
 use skribble_core::colorway::Rgba;
+use skribble_core::colorway::mix;
 
 use crate::Theme;
 use crate::Tone;
@@ -45,6 +46,9 @@ const REGULAR_FROST_LIGHT: u8 = 0x42; // 26 %
 const REGULAR_FROST_DARK: u8 = 0x8c; // 55 %
 const CLEAR_FROST: u8 = 0x0a; // 4 %
 const PROMINENT_FILL: u8 = 0xe6; // 90 %
+/// How much moonlight, the page's ink, lifts the frost off night paper. Frost in
+/// the paper's own colour would look like clear glass over a dark sky.
+const MOONLIGHT: f64 = 0.24;
 /// The rim sits at Flutter's `WiredGlassStyle.rimStrength`.
 const RIM_ALPHA: u8 = 0x9e; // 62 %
 /// The glints are paper, nearly opaque.
@@ -153,9 +157,10 @@ fn glints(seed: i64, theme: Theme) -> [Element; 2] {
 /// in the spirit of Apple's Liquid Glass.
 ///
 /// What is behind the pane shows through it, blurred and brightened; a
-/// rough ink rim at 62% alpha edges it (or its fill's on-colour for prominent
-/// panes), and two brush strokes catch the light. Dark frost is 55%, and
-/// tinted glass washes its frost evenly with no hachure strokes. Use it on the
+/// rough ink rim at 62% alpha edges it (full ink round a prominent pane, as
+/// round any primary action), and two brush strokes catch the light. Dark
+/// frost is 55% and moonlit, a little lighter than the paper, and tinted glass
+/// washes its frost evenly with no hachure strokes. Use it on the
 /// navigation layer only, over colourful content that scrolls beneath, and
 /// never put glass on glass: mark a selected row inside a glass sidebar with a
 /// marker wash instead.
@@ -219,10 +224,17 @@ pub fn WiredGlass(
 	children: Children,
 ) -> Element {
 	let (surface, wash) = match variant {
-		GlassVariant::Regular => (
-			tone_alpha(theme.paper(), REGULAR_FROST_LIGHT, REGULAR_FROST_DARK),
-			None,
-		),
+		GlassVariant::Regular => {
+			let paper = theme.paper();
+			let frost = Tone {
+				light: paper.light,
+				dark: mix(theme.ink().dark, paper.dark, MOONLIGHT),
+			};
+			(
+				tone_alpha(frost, REGULAR_FROST_LIGHT, REGULAR_FROST_DARK),
+				None,
+			)
+		}
 		GlassVariant::Clear => (tone_alpha(theme.paper(), CLEAR_FROST, CLEAR_FROST), None),
 		GlassVariant::Tinted => {
 			let wash = tint.unwrap_or(theme.marker());
@@ -257,11 +269,10 @@ pub fn WiredGlass(
 		(InkShape::Capsule, Canvas::new(160.0, 44.0))
 	};
 	let rim_tone = match variant {
-		GlassVariant::Prominent => theme.on(wash.unwrap_or(theme.accent())),
-		_ => theme.ink(),
+		GlassVariant::Prominent => theme.ink(),
+		_ => tone_alpha(theme.ink(), RIM_ALPHA, RIM_ALPHA),
 	};
-	let rim = Ink::outline(shape, canvas.gap(6.0), seed, theme)
-		.outlined(tone_alpha(rim_tone, RIM_ALPHA, RIM_ALPHA));
+	let rim = Ink::outline(shape, canvas.gap(6.0), seed, theme).outlined(rim_tone);
 
 	// A capsule lays its content out in a row, like a bar or a button; a
 	// panel in a column, like a sidebar. Both keep the ink padding.

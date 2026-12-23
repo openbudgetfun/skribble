@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_emoji/skribble_emoji.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
@@ -33,9 +35,9 @@ class DataDisplayPage extends HookWidget {
       ),
       body: ShowcaseList(
         seed: 8,
-        guest: '🐑',
+        guest: MeadowFriend.sheep,
         sky: 4,
-        tagline: 'Dates, steps and tables, all in bloom.',
+        tagline: 'Dates, steps, and tables, all in bloom.',
         children: [
           ShowcaseSection(
             index: 1,
@@ -43,7 +45,7 @@ class DataDisplayPage extends HookWidget {
             lead: true,
             aside: Padding(
               // Level with the calendar's own card.
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 50, 19, 12),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 48, 15, 10),
               child: _DayAhead(day: calendarSelected.value),
             ),
             children: [
@@ -69,7 +71,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 0,
+            index: 53,
             title: 'WiredCalendarDatePicker',
             children: [
               ComponentShowcase(
@@ -90,7 +92,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 24,
             title: 'WiredDatePicker',
             children: [
               ComponentShowcase(
@@ -124,10 +126,11 @@ class DataDisplayPage extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Time picker',
+                tail: 12,
                 description: 'Drag the hands to any hour.',
                 child: BesideNote(
                   width: 360,
-                  height: 340,
+                  height: 320,
                   note: _timeNote(pickedTime.value),
                   child: WiredTimePicker(
                     initialTime: pickedTime.value,
@@ -138,7 +141,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 4,
+            index: 44,
             title: 'WiredStepper',
             children: [
               ComponentShowcase(
@@ -173,6 +176,7 @@ class DataDisplayPage extends HookWidget {
           ShowcaseSection(
             index: 5,
             title: 'WiredDataTable',
+            vivid: true,
             children: [
               ComponentShowcase(
                 title: 'Data table',
@@ -203,6 +207,7 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredRangeSlider',
             children: [
               ComponentShowcase(
+                tail: 11,
                 title: 'Range slider',
                 description: 'Two thumbs mark a range.',
                 child: WiredRangeSlider(
@@ -240,7 +245,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 10,
             title: 'WiredDateRangePickerDialog',
             children: [
               ComponentShowcase(
@@ -280,7 +285,7 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
-            index: 9,
+            index: 15,
             title: 'WiredGridTile',
             children: [
               ComponentShowcase(
@@ -322,12 +327,13 @@ class DataDisplayPage extends HookWidget {
           ),
 
           ShowcaseSection(
-            index: 10,
+            index: 30,
             title: 'WiredAboutListTile',
             children: [
               ComponentShowcase(
                 title: 'About tile',
-                description: 'Tap it for the name, the version and the thanks.',
+                description:
+                    'Tap it for the name, the version, and the thanks.',
                 edgeToEdge: true,
                 child: WiredAboutListTile(
                   icon: const WiredSvgIcon(data: SkribbleGlyphs.info),
@@ -379,7 +385,7 @@ class DataDisplayPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 12,
+            index: 34,
             title: 'WiredPaginatedDataTable',
             children: [
               SingleChildScrollView(
@@ -457,44 +463,151 @@ String _opened() {
   return '${now.year}${two(now.month)}${two(now.day)}';
 }
 
-/// The day picked on the calendar, torn off and stood in the meadow.
-class _DayAhead extends StatelessWidget {
+/// The day picked on the calendar, torn off and pinned over a drawing of what
+/// it is for.
+class _DayAhead extends HookWidget {
   const _DayAhead({required this.day});
 
   /// The day as the calendar's `YYYYMMDD` value.
   final String? day;
 
-  static const List<String> _plans = [
-    'Sow the sweet peas.',
-    'Picnic by the brook.',
-    'Paint the garden gate.',
-    'Pick strawberries.',
-    'Fly the kite.',
-    'Pancakes for breakfast.',
-    'Nap under the blossom.',
+  /// What each day is for: a heading, its drawing, its wash, and three things
+  /// to do at nine, noon and four.
+  static const List<(String, String, int, List<String>)> _plans = [
+    (
+      'Sow the sweet peas',
+      '🌱',
+      3,
+      ['Dig over the bed', 'Lunch on the step', 'Water them in'],
+    ),
+    (
+      'Bake for the picnic',
+      '🧁',
+      0,
+      ['Buy the strawberries', 'Cakes in the oven', 'Ice them pink'],
+    ),
+    (
+      'Paint the garden gate',
+      '🎨',
+      4,
+      ['Sand it smooth', 'First coat of lilac', 'Second coat'],
+    ),
+    (
+      'Pick strawberries',
+      '🍓',
+      3,
+      ['Find the big basket', 'Eat every other one', 'Make the jam'],
+    ),
+    (
+      'Watch the balloons',
+      '🎈',
+      5,
+      ['Cycle to the hill', 'Sandwiches', 'Wave them off'],
+    ),
+    (
+      'Pancakes in the sun',
+      '🥞',
+      5,
+      ['Pancakes', 'More pancakes', 'A long walk'],
+    ),
+    (
+      'Nap under the blossom',
+      '🌸',
+      4,
+      ['Take the good blanket', 'Read one page', 'Sleep'],
+    ),
   ];
+
+  static const List<String> _hours = ['9:00', '12:00', '16:00'];
 
   @override
   Widget build(BuildContext context) {
     final date = DateTime.tryParse(day ?? '') ?? springDay;
-    return WiredMeadow(
-      height: 378,
-      groundHeight: 128,
-      seed: 4,
-      sunPosition: .8,
-      trees: 2,
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 18,
-        children: [
-          DayLeaf(day: date),
-          Text(
-            _plans[date.day % _plans.length],
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+    final theme = WiredTheme.of(context);
+    final (plan, drawing, wash, things) = _plans[date.day % _plans.length];
+    return ConstrainedBox(
+      // As tall as the calendar beside it, or taller with large text.
+      constraints: const BoxConstraints(minHeight: 384),
+      child: WiredCard(
+        height: null,
+        color: showcaseTint(theme, wash),
+        seed: 4,
+        padding: const EdgeInsets.all(20),
+        child: WiredTheme(
+          data: theme,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // The day, and what it is for.
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  DayLeaf(day: date),
+                  ExcludeSemantics(
+                    child: WiredEmoji(drawing, size: 112, weight: 200),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(
+                plan,
+                style: const TextStyle(
+                  fontSize: 22,
+                  height: 1.2,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final (i, thing) in things.indexed) ...[
+                if (i > 0) const WiredDivider(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: MediaQuery.textScalerOf(context).scale(56),
+                        child: Text(
+                          _hours[i],
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Expanded(child: Text(thing)),
+                    ],
+                  ),
+                ),
+              ],
+            ],
           ),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+/// What the days a dialog is set to come to, in words beside their leaves.
+class _Plan extends StatelessWidget {
+  const _Plan({required this.days});
+
+  final List<DateTime> days;
+
+  @override
+  Widget build(BuildContext context) {
+    final from = days.first;
+    final length = days.last.difference(from).inDays + 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          length > 1 ? '$length days' : weekdayName(from),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        Text(
+          length > 1
+              ? 'by the sea'
+              : '${from.day} ${monthName(from.month)} ${from.year}',
+        ),
+      ],
     );
   }
 }
@@ -521,6 +634,8 @@ class _BesideLeaves extends StatelessWidget {
               ),
             DayLeaf(day: day),
           ],
+          const SizedBox(width: 16),
+          Expanded(child: _Plan(days: days)),
         ],
       ),
       const SizedBox(height: 16),

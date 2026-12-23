@@ -52,7 +52,17 @@ class WiredCheckboxListTile extends HookWidget {
       title: title,
       subtitle: subtitle,
       showDivider: showDivider,
-      trailing: WiredCheckbox(value: value, onChanged: onChanged),
+      // The room round the box hangs into the margin, so its ink ends where a
+      // switch or an icon in the next tile does.
+      trailing: SizedBox(
+        width: 38,
+        height: 48,
+        child: OverflowBox(
+          alignment: AlignmentDirectional.centerStart,
+          maxWidth: 48,
+          child: WiredCheckbox(value: value, onChanged: onChanged),
+        ),
+      ),
       onTap: onChanged == null ? null : () => onChanged!(!(value ?? false)),
     );
   }

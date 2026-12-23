@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:jaspr/jaspr.dart';
+import 'package:skribble_site/src/band_edge.dart';
 import 'package:skribble_site/src/section_art.dart';
 
 /// Shorthand for an HTML element, keeping section markup close to the HTML
@@ -42,9 +43,12 @@ Component pageSection({
   String? classes,
   SectionArt? art,
 }) {
+  final band = classes?.contains('section--band') ?? false;
+  final seed = id.codeUnits.fold(7, (sum, unit) => sum + unit);
   return el(
     'section',
     [
+      if (band) ...[bandEdge(seed), bandEdge(seed, foot: true)],
       el('div', [
         el('p', [t(eyebrow)], 'eyebrow'),
         el('h2', title, null, {'id': '$id-title'}),

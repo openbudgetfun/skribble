@@ -180,12 +180,9 @@ fn disabled_controls_report_disabled_and_use_muted_tones_without_opacity() {
 	});
 	let theme = Theme::SKRIBBLE;
 	let muted = ink::color(theme.muted_ink().light);
-	let mut primary_label = theme.ink().light;
-	primary_label.alpha = 0xa8;
-	let primary_label = ink::color(primary_label);
 
 	for (role, name, expected) in [
-		(Role::Button, "Primary", primary_label),
+		(Role::Button, "Primary", muted),
 		(Role::Button, "Secondary", muted),
 		(Role::Checkbox, "Check", muted),
 		(Role::Radio, "Radio", muted),
@@ -1052,14 +1049,16 @@ fn glass_can_be_a_rounded_panel_without_glints() {
 	assert_eq!((frame.width, frame.height), (240.0, 320.0));
 }
 /// Flutter-derived hex expectations for glass under Notebook:
-/// regular frost is paper at 26% light / 55% dark; tinted surface is
+/// regular frost is paper at 26% light, and paper with 24% of the ink mixed in
+/// at 55% dark; tinted surface is
 /// `Color.lerp(paper@frost, marker@max(frost,0.45), 0.5)`; rim is
-/// `borderColor` (or `onColor(fill)` for prominent) at 62% alpha, with no
-/// hachure strokes over the surface.
+/// `borderColor` at 62% alpha (100% for prominent), with no hachure strokes
+/// over the surface.
 #[test]
 fn glass_matches_notebook_frost_rim_and_tinted_surface() {
 	use leptoskit::native::Appearance;
 	use leptoskit::native::Color;
+	use leptoskit_skribble::skribble_core::colorway;
 
 	fn rgba(color: Color) -> (u8, u8, u8, u8) {
 		(color.red(), color.green(), color.blue(), color.alpha())
@@ -1106,7 +1105,7 @@ fn glass_matches_notebook_frost_rim_and_tinted_surface() {
 		let regular = surface.children(root)[0];
 		let background = surface.props(regular).background.expect("a frost");
 		let paper = if appearance == Appearance::Dark {
-			theme.paper().dark
+			colorway::mix(theme.ink().dark, theme.paper().dark, 0.24)
 		} else {
 			theme.paper().light
 		};
@@ -1152,16 +1151,10 @@ fn glass_matches_notebook_frost_rim_and_tinted_surface() {
 		let root = surface.root().expect("a root");
 		let prominent = surface.children(root)[0];
 		let rim = surface.children(prominent)[0];
-		let on_fill = theme.on(theme.accent());
-		let on_fill = if appearance == Appearance::Dark {
-			on_fill.dark
-		} else {
-			on_fill.light
-		};
 		assert_eq!(
 			rgba(surface.props(rim).color.expect("rim ink")),
-			(on_fill.red, on_fill.green, on_fill.blue, 0x9e),
-			"prominent rim uses onColor in {appearance:?}"
+			(rim_hex.0, rim_hex.1, rim_hex.2, 0xff),
+			"prominent rim is full ink in {appearance:?}"
 		);
 	}
 }

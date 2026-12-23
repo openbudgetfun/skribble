@@ -114,7 +114,7 @@ class WiredBottomNavigationBar extends HookWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
                 // The same marker pill as WiredNavigationBar's. Every item
                 // reserves its height, so labels share one baseline.
                 WiredNavigationIndicator(
@@ -134,12 +134,13 @@ class WiredBottomNavigationBar extends HookWidget {
                 WiredFitText(
                   item.label,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: selected ? FontWeight.bold : null,
                     color: theme.textColor,
                   ),
                 ),
-                const SizedBox(height: 4),
+                // As far from the bottom edge as WiredNavigationBar's labels.
+                const SizedBox(height: 12),
               ],
             ),
           ),

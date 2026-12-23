@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of app bars, tab bars, navigation bars, menus and drawers.
@@ -36,7 +37,7 @@ class NavigationPage extends HookWidget {
       body: ShowcaseList(
         sky: 4,
         seed: 4,
-        guest: '🐌',
+        guest: MeadowFriend.snail,
         rainbow: true,
         tagline: 'Find your way, one path at a time.',
         children: [
@@ -49,23 +50,27 @@ class NavigationPage extends HookWidget {
                 title: 'Three places to be',
                 description:
                     'Destinations with a marker pill under the selected one.',
-                child: WiredNavigationBar(
-                  selectedIndex: navBarIndex.value,
-                  onDestinationSelected: (i) => navBarIndex.value = i,
-                  destinations: const [
-                    WiredNavigationDestination(
-                      icon: Icons.home_outlined,
-                      label: 'Home',
-                    ),
-                    WiredNavigationDestination(
-                      icon: Icons.explore_outlined,
-                      label: 'Explore',
-                    ),
-                    WiredNavigationDestination(
-                      icon: Icons.bookmark_border,
-                      label: 'Saved',
-                    ),
-                  ],
+                child: _BarPage(
+                  title: 'Sunday stroll',
+                  line: 'Two miles, one ice cream',
+                  bar: WiredNavigationBar(
+                    selectedIndex: navBarIndex.value,
+                    onDestinationSelected: (i) => navBarIndex.value = i,
+                    destinations: const [
+                      WiredNavigationDestination(
+                        icon: Icons.home_outlined,
+                        label: 'Home',
+                      ),
+                      WiredNavigationDestination(
+                        icon: Icons.explore_outlined,
+                        label: 'Explore',
+                      ),
+                      WiredNavigationDestination(
+                        icon: Icons.bookmark_border,
+                        label: 'Saved',
+                      ),
+                    ],
+                  ),
                 ),
               ),
               ComponentShowcase(
@@ -73,44 +78,48 @@ class NavigationPage extends HookWidget {
                 description:
                     'Each tab takes its own accent wash, and Create stays '
                     'loud.',
-                child: WiredNavigationBar(
-                  selectedIndex: vividBarIndex.value,
-                  onDestinationSelected: (i) => vividBarIndex.value = i,
-                  colorCoded: true,
-                  destinations: const [
-                    WiredNavigationDestination(
-                      icon: Icons.home_outlined,
-                      label: 'Home',
-                    ),
-                    WiredNavigationDestination(
-                      icon: Icons.mail_outline,
-                      selectedIcon: Icons.mail,
-                      label: 'Inbox',
-                      badge: '3',
-                    ),
-                    WiredNavigationDestination(
-                      icon: Icons.notifications_none,
-                      selectedIcon: Icons.notifications,
-                      label: 'Alerts',
-                      badge: '',
-                    ),
-                    WiredNavigationDestination(
-                      icon: Icons.lock_outline,
-                      label: 'Vault',
-                      enabled: false,
-                    ),
-                    WiredNavigationDestination(
-                      icon: Icons.auto_awesome_outlined,
-                      label: 'Create',
-                      isPrimaryAction: true,
-                    ),
-                  ],
+                child: _BarPage(
+                  title: 'Window box',
+                  line: 'Six pansies, watered at nine',
+                  bar: WiredNavigationBar(
+                    selectedIndex: vividBarIndex.value,
+                    onDestinationSelected: (i) => vividBarIndex.value = i,
+                    colorCoded: true,
+                    destinations: const [
+                      WiredNavigationDestination(
+                        icon: Icons.home_outlined,
+                        label: 'Home',
+                      ),
+                      WiredNavigationDestination(
+                        icon: Icons.mail_outline,
+                        selectedIcon: Icons.mail,
+                        label: 'Inbox',
+                        badge: '3',
+                      ),
+                      WiredNavigationDestination(
+                        icon: Icons.notifications_none,
+                        selectedIcon: Icons.notifications,
+                        label: 'Alerts',
+                        badge: '',
+                      ),
+                      WiredNavigationDestination(
+                        icon: Icons.lock_outline,
+                        label: 'Vault',
+                        enabled: false,
+                      ),
+                      WiredNavigationDestination(
+                        icon: Icons.auto_awesome_outlined,
+                        label: 'Create',
+                        isPrimaryAction: true,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 1,
+            index: 8,
             title: 'WiredAppBar',
             children: [
               ComponentShowcase(
@@ -145,35 +154,40 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 0,
+            index: 40,
             title: 'WiredBottomNavigationBar',
             children: [
               ComponentShowcase(
                 title: 'Bottom nav',
                 description: 'The marker follows wherever you go.',
-                child: WiredBottomNavigationBar(
-                  currentIndex: bottomNavIndex.value,
-                  onTap: (i) => bottomNavIndex.value = i,
-                  items: const [
-                    WiredBottomNavItem(
-                      icon: Icons.home_outlined,
-                      label: 'Home',
-                    ),
-                    WiredBottomNavItem(icon: Icons.search, label: 'Search'),
-                    WiredBottomNavItem(
-                      icon: Icons.person_outline,
-                      label: 'Profile',
-                    ),
-                  ],
+                child: _BarPage(
+                  title: 'The orchard',
+                  line: 'Blossom by the weekend',
+                  bar: WiredBottomNavigationBar(
+                    currentIndex: bottomNavIndex.value,
+                    onTap: (i) => bottomNavIndex.value = i,
+                    items: const [
+                      WiredBottomNavItem(
+                        icon: Icons.home_outlined,
+                        label: 'Home',
+                      ),
+                      WiredBottomNavItem(icon: Icons.search, label: 'Search'),
+                      WiredBottomNavItem(
+                        icon: Icons.person_outline,
+                        label: 'Profile',
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 5,
+            index: 48,
             title: 'WiredTabBar',
             children: [
               ComponentShowcase(
+                tail: 10,
                 title: 'Tab bar',
                 description: 'A marker pill sits on the open tab.',
                 child: Column(
@@ -184,8 +198,8 @@ class NavigationPage extends HookWidget {
                       selectedIndex: tabIndex.value,
                       onTap: (i) => tabIndex.value = i,
                     ),
-                    SizedBox(
-                      height: 60,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 40),
                       child: Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: HangingInk(
@@ -194,7 +208,7 @@ class NavigationPage extends HookWidget {
                             const [
                               'Six packets to sow this week.',
                               'Three pots on the windowsill.',
-                              'Tulips, daisies and one late rose.',
+                              'Tulips, daisies, and one late rose.',
                             ][tabIndex.value],
                           ),
                         ),
@@ -206,7 +220,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 4,
+            index: 23,
             title: 'WiredNavigationRail',
             children: [
               ComponentShowcase(
@@ -242,11 +256,12 @@ class NavigationPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Extended navigation rail',
+                tail: 12,
                 description:
                     'Labels beside the icons. The menu button springs it '
                     'open and closed.',
                 child: SizedBox(
-                  height: MediaQuery.textScalerOf(context).scale(300),
+                  height: MediaQuery.textScalerOf(context).scale(297),
                   child: LayoutBuilder(
                     builder: (context, box) => Row(
                       children: [
@@ -282,8 +297,8 @@ class NavigationPage extends HookWidget {
                               label: 'Drafts',
                             ),
                             WiredNavigationRailDestination(
-                              icon: Icons.archive_outlined,
-                              label: 'Archive',
+                              icon: Icons.lock_outline,
+                              label: 'Locked',
                               disabled: true,
                             ),
                           ],
@@ -297,20 +312,25 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 2,
+            index: 43,
             title: 'WiredPopupMenuButton',
             children: [
               ComponentShowcase(
                 title: 'Popup menu',
                 description: 'A few more choices, tucked away.',
                 child: HangingInk(
-                  by: 18,
+                  by: 5,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
+                    spacing: 8,
                     children: [
                       WiredPopupMenuButton<String>(
-                        icon: const WiredIcon(icon: Icons.more_vert),
+                        icon: const _Ringed(
+                          WiredSvgIcon(
+                            data: SkribbleGlyphs.moreVertical,
+                            size: 22,
+                          ),
+                        ),
                         initialValue: popupSelection.value,
                         onSelected: (value) => popupSelection.value = value,
                         items: const [
@@ -328,8 +348,7 @@ class NavigationPage extends HookWidget {
                           ),
                         ],
                       ),
-                      SizedBox(
-                        width: 184,
+                      Expanded(
                         child: _OpenMenu(
                           items: const ['Profile', 'Settings', 'Sign out'],
                           picked: popupSelection.value,
@@ -342,7 +361,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 6,
+            index: 38,
             title: 'WiredCupertinoNavigationBar',
             children: [
               ComponentShowcase(
@@ -379,39 +398,41 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 7,
+            index: 42,
             title: 'WiredCupertinoTabBar',
+            vivid: true,
             children: [
               ComponentShowcase(
                 title: 'Cupertino tab bar',
                 description:
                     'The iOS layout, with the open tab on a marker wash.',
-                child: WiredCupertinoTabBar(
-                  // Clear, so the bar sits on the section's tint like the
-                  // other bars here; an app's bar keeps its paper.
-                  backgroundColor: const Color(0x00000000),
-                  currentIndex: cupertinoTabIndex.value,
-                  onTap: (i) => cupertinoTabIndex.value = i,
-                  items: const [
-                    BottomNavigationBarItem(
-                      icon: WiredIcon(icon: Icons.home_outlined),
-                      label: 'Home',
-                    ),
-                    BottomNavigationBarItem(
-                      icon: WiredIcon(icon: Icons.search),
-                      label: 'Search',
-                    ),
-                    BottomNavigationBarItem(
-                      icon: WiredIcon(icon: Icons.settings_outlined),
-                      label: 'Settings',
-                    ),
-                  ],
+                child: _BarPage(
+                  title: 'Bird table',
+                  line: 'Two finches and a robin',
+                  bar: WiredCupertinoTabBar(
+                    currentIndex: cupertinoTabIndex.value,
+                    onTap: (i) => cupertinoTabIndex.value = i,
+                    items: const [
+                      BottomNavigationBarItem(
+                        icon: WiredIcon(icon: Icons.home_outlined),
+                        label: 'Home',
+                      ),
+                      BottomNavigationBarItem(
+                        icon: WiredIcon(icon: Icons.search),
+                        label: 'Search',
+                      ),
+                      BottomNavigationBarItem(
+                        icon: WiredIcon(icon: Icons.settings_outlined),
+                        label: 'Settings',
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
           ShowcaseSection(
-            index: 8,
+            index: 13,
             title: 'WiredBottomAppBar',
             children: [
               ComponentShowcase(
@@ -454,7 +475,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 9,
+            index: 22,
             title: 'WiredMenuBar',
             children: [
               ComponentShowcase(
@@ -514,7 +535,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 10,
+            index: 39,
             title: 'WiredCheckboxMenuButton',
             children: [
               ComponentShowcase(
@@ -567,7 +588,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 11,
+            index: 36,
             title: 'WiredDropdownMenu',
             children: [
               ComponentShowcase(
@@ -587,7 +608,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 12,
+            index: 37,
             title: 'WiredDrawerHeader',
             children: [
               ComponentShowcase(
@@ -623,7 +644,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 13,
+            index: 52,
             title: 'WiredDrawer',
             children: [
               ComponentShowcase(
@@ -669,7 +690,7 @@ class NavigationPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 14,
+            index: 23,
             title: 'WiredNavigationDrawer',
             children: [
               ComponentShowcase(
@@ -816,6 +837,35 @@ class _RailPane extends StatelessWidget {
 }
 
 /// What a menu shows while it is open, with the choice made last marked.
+/// An icon in the loop of ink every icon button has.
+class _Ringed extends StatelessWidget {
+  const _Ringed(this.icon);
+
+  final Widget icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return SizedBox.square(
+      dimension: 40,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          WiredCanvas(
+            painter: WiredCircleBase(
+              strokeWidth: theme.controlStrokeWidth,
+              fillColor: theme.fillColor,
+              borderColor: theme.controlBorderColor,
+            ),
+            fillerType: RoughFilter.solidFiller,
+          ),
+          Center(child: icon),
+        ],
+      ),
+    );
+  }
+}
+
 class _OpenMenu extends StatelessWidget {
   const _OpenMenu({required this.items, required this.picked});
 
@@ -825,53 +875,95 @@ class _OpenMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    return WiredCard(
-      height: null,
-      color: theme.fillColor,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (index, item) in items.indexed)
-            Semantics(
-              selected: item == picked,
-              child: SizedBox(
-                height: 44,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    if (item == picked)
-                      WiredCanvas(
-                        painter: WiredRoundedRectangleBase(
-                          borderRadius: BorderRadius.circular(10),
-                          strokeWidth: theme.strokeWidth,
-                          fillColor: theme.markerColor,
-                          borderColor: theme.borderColor,
+    // The pen every floating sheet has.
+    return DecoratedBox(
+      decoration: RoughBoxDecoration(
+        drawConfig: theme.drawConfig,
+        shape: RoughBoxShape.roundedRectangle,
+        borderRadius: BorderRadius.circular(12),
+        borderStyle: RoughDrawingStyle(
+          width: theme.controlStrokeWidth,
+          color: theme.borderColor,
+        ),
+        fillStyle: RoughDrawingStyle(color: theme.fillColor),
+        filler: SolidFiller(
+          FillerConfig.build(drawConfig: theme.drawConfig),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (index, item) in items.indexed)
+              Semantics(
+                selected: item == picked,
+                child: SizedBox(
+                  height: 44,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (item == picked)
+                        WiredCanvas(
+                          painter: WiredRoundedRectangleBase(
+                            borderRadius: BorderRadius.circular(10),
+                            strokeWidth: theme.strokeWidth,
+                            fillColor: theme.markerColor,
+                            borderColor: theme.borderColor,
+                          ),
+                          seed: index + 1,
+                          fillerType: RoughFilter.solidFiller,
                         ),
-                        seed: index + 1,
-                        fillerType: RoughFilter.solidFiller,
-                      ),
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          item,
-                          style: item == picked
-                              ? TextStyle(
-                                  color: theme.onMarkerColor,
-                                  fontWeight: FontWeight.bold,
-                                )
-                              : null,
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            item,
+                            style: item == picked
+                                ? TextStyle(
+                                    color: theme.onMarkerColor,
+                                    fontWeight: FontWeight.bold,
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// A [bar] at the foot of a little page, where an app would keep it.
+class _BarPage extends StatelessWidget {
+  const _BarPage({required this.title, required this.line, required this.bar});
+
+  /// What the page is about.
+  final String title;
+
+  /// A few words under the [title].
+  final String line;
+
+  final Widget bar;
+
+  @override
+  Widget build(BuildContext context) => DemoPage(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        WiredListTile(
+          title: Text(title),
+          subtitle: Text(line),
+          showDivider: false,
+        ),
+        bar,
+      ],
+    ),
+  );
 }

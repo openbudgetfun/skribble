@@ -226,6 +226,16 @@ void main() {
       final soft = _ink(tester);
       expect(soft.rimColor.a, closeTo(0.62, 0.01));
 
+      // A primary action is ruled in full ink anyway.
+      await pumpWired(
+        tester,
+        const WiredGlass(
+          variant: WiredGlassVariant.prominent,
+          child: Text('Board'),
+        ),
+      );
+      expect(_ink(tester).rimColor, WiredThemeData().borderColor);
+
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(highContrast: true);
       addTearDown(
@@ -253,6 +263,48 @@ void main() {
   });
 
   group('WiredGlass frost', () {
+    testWidgets(
+      'frosts lighter than the paper at night, and clear stays clear',
+      (
+        tester,
+      ) async {
+        final night = WiredThemeData.colorway(
+          WiredColorway.sunny,
+          brightness: Brightness.dark,
+        );
+        Future<Color> surface(
+          WiredGlassVariant variant,
+          WiredThemeData theme,
+        ) async {
+          await pumpWired(
+            tester,
+            WiredGlass(
+              key: ValueKey((variant, theme)),
+              variant: variant,
+              child: const Text('Board'),
+            ),
+            theme: theme,
+          );
+          return _surface(tester);
+        }
+
+        final day = WiredThemeData();
+        final frosted = await surface(WiredGlassVariant.regular, night);
+        expect(
+          frosted.withValues(alpha: 1).computeLuminance(),
+          greaterThan(night.fillColor.computeLuminance()),
+        );
+        final daylight = await surface(WiredGlassVariant.regular, day);
+        expect(daylight.withValues(alpha: 1), isSameColorAs(day.fillColor));
+        for (final theme in [day, night]) {
+          final clear = await surface(WiredGlassVariant.clear, theme);
+          final regular = await surface(WiredGlassVariant.regular, theme);
+          expect(clear.a, lessThan(regular.a));
+          expect(clear.a, lessThanOrEqualTo(.2));
+        }
+      },
+    );
+
     testWidgets('tinted glass is mostly its own colour, day and night', (
       tester,
     ) async {

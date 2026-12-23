@@ -69,7 +69,7 @@ class WiredCupertinoFormSection extends HookWidget {
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 16, bottom: 6),
               child: DefaultTextStyle.merge(
-                style: TextStyle(color: theme.secondaryTextColor, fontSize: 13),
+                style: TextStyle(color: theme.secondaryTextColor, fontSize: 14),
                 child: header!,
               ),
             ),
@@ -105,7 +105,7 @@ class WiredCupertinoFormSection extends HookWidget {
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 16, top: 6),
               child: DefaultTextStyle.merge(
-                style: TextStyle(color: theme.secondaryTextColor, fontSize: 13),
+                style: TextStyle(color: theme.secondaryTextColor, fontSize: 14),
                 child: footer!,
               ),
             ),

@@ -85,15 +85,14 @@
 //! # Focus
 //!
 //! <!-- {=skribbleFocusRule|trim|linePrefix:"//! ":true} -->
-//! A focused skribble control shows focus in the theme's full ink at the base pen: a text field steps its own hand-drawn outline up to the full pen, buttons, toggles, and pressable map pins draw a separate hand-drawn ring 4 px outside in the same ink, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
+//! A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, and pressable map pins keep their own outline and gain a separate hand-drawn ring 4 px outside it, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
 //! <!-- {/skribbleFocusRule} -->
 //!
-//! Every control here that can take focus follows that rule: text fields
-//! step their own outline up to the full pen while they hold focus, buttons,
-//! toggles, and pressable map pins draw a ring 4 px outside, and map zoom
-//! buttons thicken their own outline when the keyboard brought focus there. A
-//! control you draw yourself follows it with a [`FocusOutline`]; [`focus`]
-//! explains how.
+//! Every control here that can take focus follows that rule: text fields show
+//! their ring while they hold focus, buttons, toggles, and pressable map pins
+//! when the keyboard brought focus there, and map zoom buttons thicken their
+//! own outline then. A control you draw yourself follows it with a
+//! [`FocusOutline`]; [`focus`] explains how.
 //!
 //! # Your own drawings
 //!

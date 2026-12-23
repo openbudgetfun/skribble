@@ -53,7 +53,12 @@ void main() {
 
         expect(
           body.querySelectorAll('.skribble-ink-outline'),
-          hasLength(1),
+          // A straight mark is one stroke; the pen goes round a shape twice.
+          hasLength(
+            kind == WiredHighlightKind.circle || kind == WiredHighlightKind.box
+                ? 2
+                : 1,
+          ),
           reason: kind.name,
         );
         expect(body.querySelectorAll('.skribble-ink-solid'), isEmpty);
@@ -133,7 +138,10 @@ void main() {
         final svg = single(body, 'svg');
         expect(svg.attributes['viewBox'], '0 0 100 20', reason: 'seed $seed');
         final data = absolutePath(
-          single(svg, '.skribble-ink-outline').attributes['d']!,
+          single(
+            svg,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d']!,
         );
         expect(data, contains('C'), reason: 'seed $seed');
         unique.add(data);

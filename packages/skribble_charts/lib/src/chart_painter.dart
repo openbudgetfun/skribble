@@ -197,8 +197,8 @@ final class ChartScene {
           ).width,
       ].reduce(math.max);
       final gutter = (labelWidth.ceilToDouble() + _labelGap + 2).clamp(
-        72.0,
-        math.max(72.0, size.width * 0.4),
+        48.0,
+        math.max(48.0, size.width * 0.4),
       );
       final measuredWidth = math.max<double>(1, size.width - left - gutter);
 
@@ -572,7 +572,7 @@ final class ChartPainter extends CustomPainter {
   void _grid(Canvas canvas) {
     final paint = Paint()
       ..color = scene.style.grid
-      ..strokeWidth = 0.6
+      ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
     final path = Path();
 
@@ -742,7 +742,7 @@ final class ChartPainter extends CustomPainter {
           ..color = (inked?.outline ?? style.rise).withValues(
             alpha: inked == null ? 0.64 : 0.7,
           )
-          ..strokeWidth = inked == null ? 0.65 : 0.9
+          ..strokeWidth = inked == null ? 0.65 : 1.2
           ..style = PaintingStyle.stroke,
       );
     }
@@ -1160,7 +1160,7 @@ final class ChartPainter extends CustomPainter {
           ..color = (inked?.outline ?? style.rise).withValues(
             alpha: inked == null ? 0.64 : 0.55,
           )
-          ..strokeWidth = inked == null ? 0.65 : 0.9
+          ..strokeWidth = inked == null ? 0.65 : 1.2
           ..style = PaintingStyle.stroke,
       );
     }
@@ -1413,7 +1413,7 @@ final class ChartPainter extends CustomPainter {
 const double _paneFontSize = 13;
 
 /// Time axis label size before text scaling.
-const double _timeFontSize = 13;
+const double _timeFontSize = 14;
 
 /// Gap between the plot's right edge and its axis labels.
 const double _labelGap = 7;
@@ -1496,24 +1496,33 @@ String _formatPrice(WiredChartDecimal price, int decimals) {
 
 String _formatPercentage(double value) => '${value.toStringAsFixed(2)}%';
 
-/// Formats a pane scale value in at most about seven characters.
+/// Formats a pane scale value in at most about seven characters, so it fits
+/// the gutter reserved for it.
 @visibleForTesting
 String compactChartNumber(double value) {
   if (!value.isFinite) return '—';
 
   final magnitude = value.abs();
 
-  if (magnitude >= 999.95e6) return value.toStringAsExponential(2);
+  if (magnitude >= 999.95e12) return value.toStringAsExponential(1);
 
   // Round before choosing the unit so 999,999 reads 1.0M rather than 1000.0k.
-  if (magnitude >= 999950) {
-    return '${(value / 1000000).toStringAsFixed(1)}M';
+  for (final (unit, suffix) in const [
+    (1e12, 'T'),
+    (1e9, 'B'),
+    (1e6, 'M'),
+    (1e3, 'k'),
+  ]) {
+    final floor = unit == 1e3 ? 999.5 : unit * 0.99995;
+    if (magnitude >= floor) {
+      return '${(value / unit).toStringAsFixed(1)}$suffix';
+    }
   }
 
-  if (magnitude >= 999.995) return '${(value / 1000).toStringAsFixed(1)}k';
-
-  if (value != 0 && magnitude < 0.01) return value.toStringAsExponential(2);
-  return value.toStringAsFixed(2);
+  if (value != 0 && magnitude < 0.0001) return value.toStringAsExponential(1);
+  if (value != 0 && magnitude < 0.01) return value.toStringAsFixed(4);
+  // Three figures are as many as an axis label needs.
+  return value.toStringAsFixed(magnitude >= 100 ? 0 : 2);
 }
 
 // Cache aligned power-of-two intervals, so panning normally only scans new

@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-import 'package:skribble_emoji/skribble_emoji.dart';
+
+import 'package:skribble_storybook/components/meadow_friend.dart';
 
 /// A reusable showcase wrapper that displays a component with a title
 /// and optional description.
@@ -28,6 +29,12 @@ class ComponentShowcase extends HookWidget {
   /// than with a control's ink.
   final bool prose;
 
+  /// How much of [child]'s foot is empty, such as the lower half of a tap
+  /// target or of a tile's own padding. The showcase takes it off its own
+  /// room, so every panel ends the same distance under its last ink. At most
+  /// 12.
+  final double tail;
+
   /// Creates a showcase for [child] headed by [title].
   const ComponentShowcase({
     required this.child,
@@ -36,13 +43,16 @@ class ComponentShowcase extends HookWidget {
     this.description,
     this.edgeToEdge = false,
     this.prose = false,
-  });
+    this.tail = 0,
+  }) : assert(
+         tail >= 0 && tail <= _room,
+         'A showcase has no more than $_room of its own to give.',
+       );
+
+  static const double _room = 12;
 
   @override
   Widget build(BuildContext context) {
-    // Captions step up a size on tablets and desktops, where 14 pixels
-    // reads as timid beside the demos.
-    final wide = MediaQuery.sizeOf(context).width >= 768;
     final title = this.title;
     final headed =
         title != null &&
@@ -54,7 +64,7 @@ class ComponentShowcase extends HookWidget {
       child: child,
     );
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: EdgeInsets.only(top: _room, bottom: _room - tail),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -75,7 +85,7 @@ class ComponentShowcase extends HookWidget {
           ],
           if (description != null) ...[
             inset(
-              ShowcaseCaption(description!, fontSize: wide ? 16 : 15),
+              ShowcaseCaption(description!),
               ink: 3,
             ),
           ],
@@ -99,8 +109,8 @@ class ComponentShowcase extends HookWidget {
 
 /// A line or two about the heading over it.
 ///
-/// White on night glows and reads a weight heavier than ink on paper, so a
-/// caption at night steps back a little from its heading.
+/// Written in the theme's quieter ink, so the heading leads by day and white
+/// words do not glow at night.
 class ShowcaseCaption extends StatelessWidget {
   /// Creates a caption.
   const ShowcaseCaption(this.text, {super.key, this.fontSize = 16});
@@ -113,14 +123,12 @@ class ShowcaseCaption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink =
-        DefaultTextStyle.of(context).style.color ??
-        WiredTheme.of(context).textColor;
+    final ink = WiredTheme.of(context).secondaryTextColor;
     return BalancedText.pretty(
       text,
       style: TextStyle(
         fontSize: fontSize,
-        color: ink.computeLuminance() > .5 ? ink.withValues(alpha: .82) : ink,
+        color: ink,
       ),
     );
   }
@@ -293,10 +301,10 @@ class HangingInk extends StatelessWidget {
 /// drawing in the corner.
 ///
 /// The drawing keeps the same size and the same corner in every panel, and the
-/// name has the rest of the line. A long name is written up to a seventh
-/// smaller to keep it on one line. One too long even for that breaks between
-/// words, or between the words inside a class name, and each line gets a swipe
-/// of its own.
+/// name has the rest of the line. A name is the same size in every panel. One
+/// too long for its line breaks between words, or between the words inside a
+/// class name, into lines about as long as each other, each with a swipe of
+/// its own.
 class ShowcaseTitle extends StatelessWidget {
   /// Creates a panel's heading.
   const ShowcaseTitle(
@@ -321,6 +329,9 @@ class ShowcaseTitle extends StatelessWidget {
 
   static final _humps = RegExp('(?<=[a-z0-9])(?=[A-Z])| ');
 
+  /// The room between the words and the edge of their swipe.
+  static const _swipe = EdgeInsets.symmetric(horizontal: 4, vertical: 1);
+
   /// How far the swipe runs on past each end of the words.
   static const double _overrun = 12;
 
@@ -328,8 +339,11 @@ class ShowcaseTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 768;
-    final full = wide ? 24.0 : 20.0;
-    final drawing = wide ? 42.0 : 38.0;
+    // Small enough that most class names stay on one line of a card, large
+    // enough to stand over the demos' own headings, and a step under the
+    // page's welcome on a phone.
+    final size = wide ? 21.0 : 19.0;
+    const drawing = 38.0;
     final doodle = this.doodle;
     return LayoutBuilder(
       builder: (context, box) {
@@ -340,53 +354,76 @@ class ShowcaseTitle extends StatelessWidget {
         final ambient = DefaultTextStyle.of(context).style;
         final room =
             box.maxWidth - _overrun * 2 - (doodle == null ? 0 : drawing + 4);
-        var style = TextStyle(fontSize: full, fontWeight: FontWeight.bold);
-        double measure(String text) {
+        final style = TextStyle(fontSize: size, fontWeight: FontWeight.bold);
+        Size sizeOf(String text) {
           painter
             ..text = TextSpan(text: text, style: ambient.merge(style))
             ..layout();
-          return painter.width;
+          return painter.size;
         }
 
-        // A name a little too long for its line is written a size or two
-        // smaller. Only the longest take two lines, at the full size again.
-        for (final size in [full, full - 1.5, full - 3]) {
-          style = style.copyWith(fontSize: size);
-          if (measure(title) <= room) break;
-        }
-        if (measure(title) > room) style = style.copyWith(fontSize: full);
-        final lines = <String>[];
-        var from = 0;
+        double measure(String text) => sizeOf(text).width;
+
         final breaks = [
           for (final match in _humps.allMatches(title)) match.start,
           title.length,
         ];
-        var last = 0;
-        for (final end in breaks) {
-          if (measure(title.substring(from, end).trim()) > room &&
-              last > from) {
-            lines.add(title.substring(from, last).trim());
-            from = last;
+        List<String> wrap(double measureTo) {
+          final lines = <String>[];
+          var from = 0;
+          var last = 0;
+          for (final end in breaks) {
+            if (last > from &&
+                measure(title.substring(from, end).trim()) > measureTo) {
+              lines.add(title.substring(from, last).trim());
+              from = last;
+            }
+            last = end;
           }
-          last = end;
+          return lines..add(title.substring(from).trim());
         }
-        lines.add(title.substring(from).trim());
+
+        // The narrowest measure that needs no extra line leaves its lines
+        // about as long as each other.
+        var lines = wrap(room);
+        for (var narrower = room - 8; narrower > room / 3; narrower -= 8) {
+          final tried = wrap(narrower);
+          if (tried.length > lines.length ||
+              tried.any((line) => measure(line) > narrower)) {
+            break;
+          }
+          lines = tried;
+        }
+        final sizes = [for (final line in lines) sizeOf(line)];
         painter.dispose();
 
         final heading = Semantics(
           label: title,
           child: ExcludeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              spacing: 2,
+            // The swipes run into each other, so a name on two lines is one
+            // mark, and every word stands over all of them.
+            child: Stack(
               children: [
-                for (final (i, line) in lines.indexed)
-                  WiredHighlight(
-                    color: mark,
-                    seed: seed + i,
-                    child: Text(line, style: style),
-                  ),
+                _TitleLines([
+                  for (final (i, size) in sizes.indexed)
+                    WiredHighlight(
+                      color: mark,
+                      seed: seed + i,
+                      // As much room as the words take, without a second copy
+                      // of them for a test or a reader to find.
+                      child: SizedBox.fromSize(size: size),
+                    ),
+                ]),
+                WiredThemeScope(
+                  data: theme.inkOn(mark),
+                  child: _TitleLines([
+                    for (final line in lines)
+                      Padding(
+                        padding: _swipe,
+                        child: Text(line, style: style),
+                      ),
+                  ]),
+                ),
               ],
             ),
           ),
@@ -422,16 +459,42 @@ class ShowcaseTitle extends StatelessWidget {
   }
 }
 
+/// The lines of a heading, set close enough that their swipes meet.
+class _TitleLines extends StatelessWidget {
+  const _TitleLines(this.lines);
+
+  final List<Widget> lines;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (final (i, line) in lines.indexed)
+        Align(
+          alignment: AlignmentDirectional.topStart,
+          widthFactor: 1,
+          heightFactor: i == lines.length - 1 ? 1 : .84,
+          child: line,
+        ),
+    ],
+  );
+}
+
 /// Tells the showcases in a panel which class name heads it.
 class _PanelHeading extends InheritedWidget {
   const _PanelHeading({
     required this.name,
     required this.alone,
+    required this.lead,
     required super.child,
   });
 
   /// Whether the panel holds a single demo.
   final bool alone;
+
+  /// Whether its demos stand side by side, so each keeps a heading.
+  final bool lead;
 
   /// The widget class in the panel's heading.
   final String name;
@@ -440,16 +503,22 @@ class _PanelHeading extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<_PanelHeading>();
 
   /// Whether a demo needs no [title] under [name]: it is the only one, or its
-  /// title only repeats the name, as "Checkbox" does under "WiredCheckbox".
+  /// title only repeats the name, as "Elevated" does under
+  /// "WiredElevatedButton".
   bool speaksFor(String title) {
     if (alone) return true;
     String letters(String text) => text.toLowerCase().replaceAll(' ', '');
-    return letters(name) == 'wired${letters(title)}';
+    final (whole, part) = (letters(name), letters(title));
+    return lead
+        ? whole == 'wired$part'
+        : whole.startsWith('wired$part') || whole.endsWith(part);
   }
 
   @override
   bool updateShouldNotify(_PanelHeading oldWidget) =>
-      name != oldWidget.name || alone != oldWidget.alone;
+      name != oldWidget.name ||
+      alone != oldWidget.alone ||
+      lead != oldWidget.lead;
 }
 
 /// The widest a [ShowcaseSection] grows, so demos stay grouped on a wide
@@ -467,10 +536,12 @@ const double kShowcaseThreeColumnWidth = 1200;
 /// over the page's left edge on a wide window.
 const double kShowcaseBarWidth = 1244;
 
-/// The strip of meadow every storybook page ends in. On a short page it
-/// stands at the foot of the window, so no page trails off into bare paper.
+/// The low hills every storybook page ends in. On a short page they stand at
+/// the foot of the window, so no page trails off into bare paper. The sun, the
+/// trees, and the page's animal keep to the banner at its head; here a few
+/// flowers grow.
 class ShowcaseLawn extends HookWidget {
-  /// Creates a page's closing meadow.
+  /// Creates a page's closing lawn.
   const ShowcaseLawn({required this.seed, super.key});
 
   /// Which flowers grow here.
@@ -479,10 +550,10 @@ class ShowcaseLawn extends HookWidget {
   @override
   Widget build(BuildContext context) => WiredMeadow(
     sky: false,
-    // Tall enough for a breath of sky over the hills.
-    height: 188,
-    // A quieter field than the banner's: no trees, and open grass.
-    flowerDensity: .6,
+    height: 96,
+    groundHeight: 54,
+    flowerDensity: .3,
+    visitors: false,
     borderRadius: BorderRadius.zero,
     seed: seed + 40,
   );
@@ -496,6 +567,7 @@ class ShowcasePage extends HookWidget {
     required this.children,
     super.key,
     this.padding = const EdgeInsets.fromLTRB(16, 16, 16, 24),
+    this.lawn = true,
   });
 
   /// Which flowers grow at the foot of the page.
@@ -503,6 +575,10 @@ class ShowcasePage extends HookWidget {
 
   /// The space around the content.
   final EdgeInsets padding;
+
+  /// Whether the page ends in a lawn. A page that already shows a landscape
+  /// of its own leaves it out.
+  final bool lawn;
 
   /// The page's content, stacked from the top.
   final List<Widget> children;
@@ -514,10 +590,11 @@ class ShowcasePage extends HookWidget {
         padding: padding,
         sliver: SliverList.list(children: children),
       ),
-      SliverFillRemaining(
-        hasScrollBody: false,
-        child: ShowcaseLawn(seed: seed),
-      ),
+      if (lawn)
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: ShowcaseLawn(seed: seed),
+        ),
     ],
   );
 }
@@ -532,8 +609,8 @@ class ShowcaseList extends HookWidget {
   /// Which meadow grows at the top of the page.
   final int seed;
 
-  /// An emoji standing in that meadow.
-  final String? guest;
+  /// Who stands in that meadow.
+  final MeadowFriend? guest;
 
   /// The sections, in reading order.
   final List<Widget> children;
@@ -602,27 +679,51 @@ class ShowcaseList extends HookWidget {
   }
 }
 
-/// A patch of meadow at the foot of a short column, or nothing where there is
-/// no room for one.
-class _Garden extends StatelessWidget {
+/// A flower bed seen from above, at the foot of a short column, or nothing
+/// where there is no room for one.
+class _Garden extends HookWidget {
   const _Garden({required this.seed});
 
   final int seed;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final height = constraints.maxHeight;
-      if (height <= 0) return const SizedBox.shrink();
-      return WiredMeadow(
-        height: height,
-        groundHeight: (height * .5).clamp(60, 120),
-        seed: seed,
-        sunPosition: .7,
-        trees: 1,
-      );
-    },
-  );
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final height = constraints.maxHeight;
+        if (height <= 0) return const SizedBox.shrink();
+        final bloom = math.min(height * .62, constraints.maxWidth * .42);
+        Widget flower(Alignment at, double scale, int wash) => Align(
+          alignment: at,
+          child: WiredDoodle(
+            kind: WiredDoodleKind.flower,
+            size: bloom * scale,
+            seed: seed + wash,
+            strokeWidth: theme.controlStrokeWidth,
+            color: theme.borderColor,
+            fillColor: theme.accentAt(wash),
+          ),
+        );
+        return WiredCard(
+          height: height,
+          color: showcaseTint(theme, 3),
+          seed: seed,
+          padding: const EdgeInsets.all(20),
+          child: WiredTheme(
+            data: theme,
+            child: Stack(
+              children: [
+                flower(const Alignment(-.9, .7), .8, 0),
+                flower(const Alignment(0, -.6), 1, seed.isEven ? 4 : 5),
+                flower(const Alignment(.9, .8), .7, 1),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 /// Stacks its sections in [count] columns, each under whichever column is the
@@ -786,8 +887,8 @@ class ShowcaseMeadow extends HookWidget {
   /// Which meadow grows here.
   final int seed;
 
-  /// An emoji standing in the grass, so each page has a view of its own.
-  final String? guest;
+  /// Who stands in the grass, so each page has a view of its own.
+  final MeadowFriend? guest;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -802,7 +903,10 @@ class ShowcaseMeadow extends HookWidget {
         clouds: roomy,
         // No two pages share a sky: the sun wanders, some mornings are pink
         // or lilac, and some have had a shower.
-        sunPosition: const [.84, .74, .9, .66][seed % 4],
+        // On a phone it keeps to the right, clear of the headline.
+        sunPosition: (roomy
+            ? const [.84, .74, .9, .66]
+            : const [.84, .8, .9, .8])[seed % 4],
         trees: wide ? (rainbow ? 1 : 1 + seed % 3) : seed % 2,
         rainbow: rainbow,
         skyWash: switch (sky) {
@@ -820,13 +924,12 @@ class ShowcaseMeadow extends HookWidget {
           null => null,
           // The page's title already says where you are.
           final guest => ExcludeSemantics(
-            // A finer pen than an emoji usually has, to match the flowers'.
-            child: WiredEmoji(guest, size: 80, weight: 100),
+            child: MeadowFriendDrawing(guest, size: wide ? 114 : 84),
           ),
         },
         // Between the words and the trees, or in the clear corner a phone
         // leaves opposite the sun.
-        guestPosition: wide ? const [.53, .52, .535, .53][seed % 4] : .1,
+        guestPosition: wide ? const [.5, .4, .52, .45][seed % 4] : .1,
         padding: EdgeInsets.fromLTRB(
           wide ? 24 : 16,
           wide ? 24 : 16,
@@ -868,12 +971,13 @@ class ShowcaseMeadow extends HookWidget {
 /// A little screen on its own inked sheet of paper, for the demo of a widget
 /// that lays out a whole page.
 class DemoPage extends HookWidget {
-  /// Creates a screen [height] tall around [child].
-  const DemoPage({required this.height, required this.child, super.key});
+  /// Creates a screen around [child], [height] tall when it is given.
+  const DemoPage({required this.child, super.key, this.height});
 
   /// How tall the screen is with text at its regular size. It grows with the
-  /// reader's text scale, so larger text still fits.
-  final double height;
+  /// reader's text scale, so larger text still fits. Null makes it as tall as
+  /// its page.
+  final double? height;
 
   /// The page, drawn to the edges of the sheet.
   final Widget child;
@@ -886,27 +990,30 @@ class DemoPage extends HookWidget {
     Widget sheet({required bool filled}) => WiredCanvas(
       painter: WiredRoundedRectangleBase(
         borderRadius: BorderRadius.circular(14),
-        strokeWidth: theme.controlStrokeWidth,
+        strokeWidth: theme.surfaceStrokeWidth,
         fillColor: theme.fillColor,
         borderColor: theme.controlBorderColor,
       ),
       fillerType: filled ? RoughFilter.solidFiller : RoughFilter.noFiller,
     );
     return SizedBox(
-      height: MediaQuery.textScalerOf(context).scale(height),
+      height: switch (height) {
+        final height? => MediaQuery.textScalerOf(context).scale(height),
+        null => null,
+      },
       child: Stack(
-        fit: StackFit.expand,
+        fit: StackFit.passthrough,
         children: [
-          sheet(filled: true),
+          Positioned.fill(child: sheet(filled: true)),
           Padding(
             // Under the line wherever the hand wanders.
-            padding: const EdgeInsets.all(2),
+            padding: const EdgeInsets.all(3),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(11),
               child: WiredThemeScope(data: theme, child: child),
             ),
           ),
-          IgnorePointer(child: sheet(filled: false)),
+          Positioned.fill(child: IgnorePointer(child: sheet(filled: false))),
         ],
       ),
     );
@@ -923,7 +1030,7 @@ bool isNightTheme(WiredThemeData theme) =>
 /// On day paper it is `theme.tintAt(index)`. On night paper it is
 /// [WiredPalette.nightTint], which glows faintly in the wash's hue instead
 /// of greying (or, for warm washes, turning olive).
-Color showcaseTint(WiredThemeData theme, int index, {double amount = 0.3}) {
+Color showcaseTint(WiredThemeData theme, int index) {
   final wash = theme.accentAt(index);
   final warm = switch (HSVColor.fromColor(wash).hue) {
     > 15 && < 70 => true,
@@ -934,7 +1041,7 @@ Color showcaseTint(WiredThemeData theme, int index, {double amount = 0.3}) {
   }
   // Yellow and orange are the palest inks, so it takes more of them to look
   // as sunny as the rest instead of beige.
-  return theme.tintAt(index, amount: warm ? amount * 1.4 : amount);
+  return warm ? theme.tintAt(index, amount: .5) : theme.tintAt(index);
 }
 
 /// A panel tinted with one of the theme's washes, for the demos of one
@@ -945,16 +1052,13 @@ class ShowcasePanel extends HookWidget {
     required this.index,
     required this.child,
     super.key,
-    this.amount = 0.3,
     this.padding = _panelPadding,
     this.sketched = false,
+    this.vivid = false,
   });
 
   /// Which of the theme's washes colours the panel.
   final int index;
-
-  /// How much of the wash colours it on day paper.
-  final double amount;
 
   /// The room around [child].
   final EdgeInsets padding;
@@ -963,26 +1067,34 @@ class ShowcasePanel extends HookWidget {
   /// keyboard is on it.
   final bool sketched;
 
+  /// Whether the panel takes the whole wash rather than a tint of it. After
+  /// dark it keeps the tint, so it doesn't shine like a window left open.
+  final bool vivid;
+
   /// The demos inside, which keep the page's own ink.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final panel = showcaseTint(theme, index, amount: amount);
+    final night = isNightTheme(theme);
+    final bright = vivid && !night;
+    final panel = bright ? theme.accentAt(index) : showcaseTint(theme, index);
     final card = WiredCard(
       height: null,
       color: panel,
       fill: sketched,
       seed: index + 1,
       padding: padding,
-      child: WiredTheme(data: theme, child: child),
-    );
-    if (!isNightTheme(theme)) return card;
-    return WiredTheme(
-      data: theme.copyWith(
-        borderColor: WiredPalette.mix(theme.accentAt(index), panel, .75),
+      child: WiredTheme(
+        data: bright || night ? theme.inkOn(panel) : theme,
+        child: child,
       ),
+    );
+    if (!night) return card;
+    return WiredTheme(
+      // After dark the outline is what says which wash the panel is.
+      data: theme.copyWith(borderColor: theme.accentAt(index)),
       child: card,
     );
   }
@@ -1013,6 +1125,9 @@ class _LeadDemos extends StatelessWidget {
       final each = (all.length / columns).ceil();
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+        // The gutter between the page's columns, so the second one starts where
+        // the words of the card under it do. Three share the room instead.
+        spacing: columns == 3 ? 0 : 32,
         children: [
           for (var from = 0; from < all.length; from += each)
             Expanded(
@@ -1054,6 +1169,8 @@ class ShowcaseBand extends HookWidget {
     final theme = WiredTheme.of(context);
     final wash = theme.accentAt(index);
     final ink = theme.inkOn(wash);
+    // A card's own corners, less the inset.
+    const corners = BorderRadius.vertical(top: Radius.circular(13));
     return Padding(
       // Inside the panel's outline, wherever the hand wanders.
       padding: const EdgeInsets.fromLTRB(3, 3, 3, 6),
@@ -1062,13 +1179,7 @@ class ShowcaseBand extends HookWidget {
         children: [
           Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: wash,
-                // A card's own corners, less the inset.
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(13),
-                ),
-              ),
+              decoration: BoxDecoration(color: wash, borderRadius: corners),
             ),
           ),
           Positioned(
@@ -1099,10 +1210,7 @@ class ShowcaseBand extends HookWidget {
                 child: ShowcaseTitle(
                   title,
                   mark: ink.fillColor,
-                  doodle:
-                      doodle ??
-                      ShowcaseSection._doodles[index %
-                          ShowcaseSection._doodles.length],
+                  doodle: doodle ?? ShowcaseSection.doodleFor(index),
                   seed: index,
                 ),
               ),
@@ -1135,11 +1243,17 @@ class ShowcaseSection extends HookWidget {
     WiredDoodleKind.cupcake,
   ];
 
+  /// The drawing in the corner of the section at [index].
+  static WiredDoodleKind doodleFor(int index) =>
+      _doodles[index % _doodles.length];
+
   /// Section heading, usually the widget's class name.
   final String title;
 
-  /// Which of the theme's washes colours the section. Neighbouring sections
-  /// on a page take consecutive indexes so their colours differ.
+  /// Which of the theme's washes colours the section, and which drawing sits
+  /// in its corner. There are six washes and eleven drawings, so an index
+  /// picks any pair of them. Sections that touch, in columns or down a phone,
+  /// share neither.
   final int index;
 
   /// The showcases in this section.
@@ -1152,6 +1266,7 @@ class ShowcaseSection extends HookWidget {
     required this.index,
     super.key,
     this.lead = false,
+    this.vivid = false,
     this.aside,
   });
 
@@ -1159,6 +1274,11 @@ class ShowcaseSection extends HookWidget {
   /// the top of its panel, and on a wide page it spans two columns, its demos
   /// side by side. Each page has one, under the meadow.
   final bool lead;
+
+  /// Whether the panel takes the whole wash by day rather than a tint of it. One
+  /// panel further down each page does, so the eye has somewhere to land
+  /// after the [lead].
+  final bool vivid;
 
   /// What stands beside the demos of a [lead] where there is room for it.
   final Widget? aside;
@@ -1176,10 +1296,12 @@ class ShowcaseSection extends HookWidget {
             width: double.infinity,
             child: ShowcasePanel(
               index: index,
+              vivid: vivid,
               padding: lead ? EdgeInsets.zero : _panelPadding,
               child: _PanelHeading(
                 name: title,
                 alone: children.length == 1,
+                lead: lead,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1197,8 +1319,12 @@ class ShowcaseSection extends HookWidget {
                         ),
                         child: ShowcaseTitle(
                           title,
-                          mark: wash,
-                          doodle: _doodles[index % _doodles.length],
+                          // On its own wash the name goes on paper, as it
+                          // does on a lead's band.
+                          mark: vivid && !isNightTheme(page)
+                              ? page.inkOn(wash).fillColor
+                              : wash,
+                          doodle: doodleFor(index),
                           seed: index,
                         ),
                       ),

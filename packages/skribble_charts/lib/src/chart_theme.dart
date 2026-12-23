@@ -69,7 +69,7 @@ final class WiredChartStyle {
       background: theme.fillColor,
       foreground: theme.textColor,
       // Ruled in lilac, like the lines of a notebook.
-      grid: WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.26),
+      grid: WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.5),
       // Vivid inks from skribble's palette: on night paper the washes
       // themselves glow; on day paper deeper tones of the same hues keep at
       // least 3:1 against the paper.

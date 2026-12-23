@@ -21,7 +21,7 @@ void main() {
       expect(box.localName, 'div');
       expect(box.text, contains('Inside'));
       expectInkOverlay(single(box, 'svg'));
-      expect(box.querySelectorAll('.skribble-ink-outline'), hasLength(1));
+      expect(box.querySelectorAll('.skribble-ink-outline'), hasLength(2));
       expect(box.querySelectorAll('.skribble-ink-hatch'), isEmpty);
       expect(box.querySelectorAll('.skribble-ink-solid'), isEmpty);
     });
@@ -82,7 +82,10 @@ void main() {
         tester,
         const WiredBox(child: Component.text('Drawn')),
       );
-      final outline = single(body, '.skribble-ink-outline');
+      final outline = single(
+        body,
+        '.skribble-ink-outline:not(.skribble-ink-repeat)',
+      );
       expect(
         outline.attributes['pathLength'] ?? outline.attributes['pathlength'],
         '1',
@@ -186,8 +189,16 @@ void main() {
       );
 
       expect(
-        single(first, '.skribble-ink-outline').attributes['d'],
-        isNot(single(second, '.skribble-ink-outline').attributes['d']),
+        single(
+          first,
+          '.skribble-ink-outline:not(.skribble-ink-repeat)',
+        ).attributes['d'],
+        isNot(
+          single(
+            second,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d'],
+        ),
       );
     });
 
@@ -209,16 +220,24 @@ void main() {
       );
       final defaultOutline = single(
         defaultBox,
-        '.skribble-ink-outline',
+        '.skribble-ink-outline:not(.skribble-ink-repeat)',
       ).attributes['d'];
 
       expect(
         defaultOutline,
-        single(playful, '.skribble-ink-outline').attributes['d'],
+        single(
+          playful,
+          '.skribble-ink-outline:not(.skribble-ink-repeat)',
+        ).attributes['d'],
       );
       expect(
         defaultOutline,
-        isNot(single(flat, '.skribble-ink-outline').attributes['d']),
+        isNot(
+          single(
+            flat,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d'],
+        ),
       );
     });
 
@@ -233,11 +252,22 @@ void main() {
       );
 
       expect(
-        single(calm, '.skribble-ink-outline').attributes['d'],
-        isNot(single(wild, '.skribble-ink-outline').attributes['d']),
+        single(
+          calm,
+          '.skribble-ink-outline:not(.skribble-ink-repeat)',
+        ).attributes['d'],
+        isNot(
+          single(
+            wild,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d'],
+        ),
       );
       expect(
-        single(calm, '.skribble-ink-outline').attributes['d'],
+        single(
+          calm,
+          '.skribble-ink-outline:not(.skribble-ink-repeat)',
+        ).attributes['d'],
         startsWith('M15 3'),
       );
     });
@@ -301,7 +331,10 @@ void main() {
         seed: 1,
         roughness: 1,
       );
-      final outline = single(body, '.skribble-ink-outline').attributes['d'];
+      final outline = single(
+        body,
+        '.skribble-ink-outline:not(.skribble-ink-repeat)',
+      ).attributes['d'];
 
       expect(outline, expected.compact().outline);
       expect(outline, isNot(flat.compact().outline));
@@ -327,16 +360,24 @@ void main() {
       );
       final defaultOutline = single(
         defaultCircle,
-        '.skribble-ink-outline',
+        '.skribble-ink-outline:not(.skribble-ink-repeat)',
       ).attributes['d'];
 
       expect(
         defaultOutline,
-        single(playful, '.skribble-ink-outline').attributes['d'],
+        single(
+          playful,
+          '.skribble-ink-outline:not(.skribble-ink-repeat)',
+        ).attributes['d'],
       );
       expect(
         defaultOutline,
-        isNot(single(flat, '.skribble-ink-outline').attributes['d']),
+        isNot(
+          single(
+            flat,
+            '.skribble-ink-outline:not(.skribble-ink-repeat)',
+          ).attributes['d'],
+        ),
       );
     });
 
@@ -358,7 +399,10 @@ void main() {
         tester,
         const WiredCircle(child: Component.text('Badge')),
       );
-      final outline = single(body, '.skribble-ink-outline');
+      final outline = single(
+        body,
+        '.skribble-ink-outline:not(.skribble-ink-repeat)',
+      );
 
       expect(absolutePath(outline.attributes['d']!), contains('C'));
       expect(absolutePath(outline.attributes['d']!), isNot(contains('L')));

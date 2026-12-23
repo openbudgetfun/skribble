@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_ink_seed.dart';
 import 'wired_input.dart';
@@ -62,6 +63,9 @@ class WiredTextArea extends HookWidget {
     this.semanticLabel,
   });
 
+  /// As far out as a WiredInput's.
+  static const double _ringGap = kWiredFocusRingGap + 2;
+
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
@@ -71,7 +75,23 @@ class WiredTextArea extends HookWidget {
       label: semanticLabel ?? labelText,
       textField: true,
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
+          // Set off from the field, as it is from a button.
+          if (focus.hasFocus)
+            const Positioned(
+              left: -_ringGap,
+              top: -_ringGap,
+              right: -_ringGap,
+              bottom: -_ringGap,
+              child: IgnorePointer(
+                child: WiredFocusRing(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(kSkribbleRadiusInput + _ringGap),
+                  ),
+                ),
+              ),
+            ),
           Positioned.fill(
             child: WiredCanvas(
               painter: WiredRoundedRectangleBase(
@@ -79,13 +99,9 @@ class WiredTextArea extends HookWidget {
                 borderRadius: const BorderRadius.all(
                   Radius.circular(kSkribbleRadiusInput),
                 ),
-                strokeWidth: focus.hasFocus
-                    ? theme.strokeWidth
-                    : theme.controlStrokeWidth,
+                strokeWidth: theme.controlStrokeWidth,
                 fillColor: theme.fillColor,
-                borderColor: focus.hasFocus
-                    ? theme.borderColor
-                    : theme.controlBorderColor,
+                borderColor: theme.controlBorderColor,
               ),
               seed: wiredTextSeed(labelText ?? hintText),
               fillerType: RoughFilter.solidFiller,

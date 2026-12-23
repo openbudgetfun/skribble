@@ -181,6 +181,26 @@ void main() {
       }
     });
 
+    testWidgets('lies double along its lower edge', (tester) async {
+      final theme = WiredThemeData();
+      final pixels = await paintWired(
+        tester,
+        const WiredHighlight(
+          animate: false,
+          padding: EdgeInsets.zero,
+          child: SizedBox(width: 160, height: 60),
+        ),
+        theme: theme,
+      );
+      final swipe = pixels.boundsOf(theme.markerColor)!;
+      final twice = pixels.boundsOf(
+        WiredPalette.overlap(theme.markerColor),
+      );
+      expect(twice, isNotNull);
+      expect(twice!.top, greaterThan(swipe.center.dy));
+      expect(twice.width, greaterThan(100));
+    });
+
     testWidgets('a broad swipe runs past its words at both ends', (
       tester,
     ) async {

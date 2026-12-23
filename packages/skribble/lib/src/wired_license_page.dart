@@ -260,7 +260,7 @@ class _LicensePackageSection extends StatelessWidget {
                   Text(
                     paragraph,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: theme.textColor,
                     ),
                   ),

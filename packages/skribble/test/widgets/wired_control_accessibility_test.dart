@@ -141,13 +141,7 @@ void main() {
         final paragraph = tester.renderObject<RenderParagraph>(
           find.text('Save'),
         );
-        final color = paragraph.text.style?.color;
-        if (entry.key == 'WiredFilledButton') {
-          // Filled buttons keep their contrast-picked label, softened.
-          expect(color?.a, closeTo(0.66, 0.01));
-        } else {
-          expect(color, disabled);
-        }
+        expect(paragraph.text.style?.color, disabled);
       });
 
       testWidgets('${entry.key} grows with doubled text instead of clipping', (
@@ -800,7 +794,7 @@ void main() {
         ),
       );
 
-      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 74);
+      expect(tester.getSize(findWired<WiredCupertinoTabBar>()).height, 81);
     });
   });
 

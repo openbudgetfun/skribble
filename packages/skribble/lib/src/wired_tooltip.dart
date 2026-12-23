@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
+import 'wired_base.dart';
 import 'wired_theme.dart';
 
 /// A tooltip with a hand-drawn border.
@@ -36,18 +37,23 @@ class WiredTooltip extends HookWidget {
       message: message,
       waitDuration: waitDuration,
       showDuration: showDuration,
+      padding: kWiredInkPadding,
       decoration: RoughBoxDecoration(
         progress: WiredDrawTransition.progressOf(context),
         pressure: WiredInkResponse.pressureOf(context),
         drawConfig: theme.drawConfig,
-        shape: RoughBoxShape.rectangle,
+        shape: RoughBoxShape.roundedRectangle,
+        borderRadius: BorderRadius.circular(8),
         borderStyle: RoughDrawingStyle(
-          width: theme.surfaceStrokeWidth,
-          color: theme.surfaceBorderColor(),
+          width: theme.controlStrokeWidth,
+          color: theme.borderColor,
         ),
         fillStyle: RoughDrawingStyle(color: theme.fillColor),
+        filler: SolidFiller(
+          FillerConfig.build(drawConfig: theme.drawConfig),
+        ),
       ),
-      textStyle: TextStyle(color: theme.textColor, fontSize: 12),
+      textStyle: TextStyle(color: theme.textColor, fontSize: 14),
       child: child,
     );
   }

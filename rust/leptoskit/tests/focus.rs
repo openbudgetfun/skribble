@@ -1,18 +1,18 @@
 //! skribble's focus rule, checked on every control that can take focus:
 //!
 //! > A focused skribble control shows focus in the theme's full ink at the
-//! > base pen: a text field steps its own hand-drawn outline up to the full
-//! > pen, and every other control draws a separate hand-drawn ring 4 pixels
-//! > outside in the same ink. No host-drawn or rectangular focus ring ever
-//! > appears on a skribble control, on any host.
+//! > base pen: text fields, buttons, toggles, and pressable map pins keep
+//! > their own outline and gain a separate hand-drawn ring 4 pixels outside
+//! > it, and map zoom buttons thicken their own outline. No host-drawn or
+//! > rectangular focus ring ever appears on a skribble control, on any host.
 //!
 //! These tests run through leptoskit's real renderer and layout engine. They
 //! check what the crate commits: every focusable widget asks the host to
 //! draw no ring (`draws_own_focus`), it has a drawn indicator that is empty
 //! until focus arrives, focus fills it with full ink at the base pen, blur
-//! empties it, and nothing moves. Inputs redraw their own outline; buttons,
-//! toggles, and pressable pins draw a ring 4 pixels outside like Flutter's
-//! `WiredFocusRing`; Flutter's map zoom buttons thicken their own outline.
+//! empties it, and nothing moves. Inputs, buttons, toggles, and pressable
+//! pins draw a ring 4 pixels outside like Flutter's `WiredFocusRing`;
+//! Flutter's map zoom buttons thicken their own outline.
 //!
 //! What they cannot check is a host's pixels: that `AppKit`, `UIKit`, Android, or
 //! a browser honours `draws_own_focus`. The bridge renderers' own tests and
@@ -45,9 +45,7 @@ use leptoskit_testing::WidgetTester;
 /// How a control shows focus, matching its Flutter reference.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum FocusStyle {
-	/// A text field steps its own outline up to the full pen in full ink.
-	Outline,
-	/// A button, toggle, or pressable pin draws a ring 4 px outside.
+	/// A field, button, toggle, or pressable pin draws a ring 4 px outside.
 	Ring,
 	/// Flutter's map zoom buttons thicken their own outline to
 	/// `strokeWidth * 2 + 1` in full ink.
@@ -74,7 +72,7 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocused,
-			style: FocusStyle::Outline,
+			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredInput (secret)",
@@ -87,7 +85,7 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocused,
-			style: FocusStyle::Outline,
+			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredButton (primary)",
@@ -415,7 +413,7 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 	let pen = pen_for(theme, ColorAppearance::Light);
 	for control in controls() {
 		let expected_width = match control.style {
-			FocusStyle::Outline | FocusStyle::Ring => focus_width(theme.stroke_width),
+			FocusStyle::Ring => focus_width(theme.stroke_width),
 			FocusStyle::HeavierOutline => theme.stroke_width * 2.0 + 1.0,
 		};
 		with_screen(control.screen, |tester| {
@@ -445,7 +443,7 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 				let owner = surface.parent(indicator).expect("a parent");
 				let owner_paths = drawn_paths(tester, owner);
 				match control.style {
-					FocusStyle::Outline | FocusStyle::HeavierOutline => {
+					FocusStyle::HeavierOutline => {
 						assert!(
 							owner_paths.contains(path),
 							"{}: the focus outline is not the control's own outline",

@@ -73,7 +73,7 @@ class WiredCupertinoListSection extends HookWidget {
               child: DefaultTextStyle.merge(
                 style: TextStyle(
                   color: theme.secondaryTextColor,
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
                 child: header!,
               ),
@@ -108,7 +108,7 @@ class WiredCupertinoListSection extends HookWidget {
               child: DefaultTextStyle.merge(
                 style: TextStyle(
                   color: theme.secondaryTextColor,
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
                 child: footer!,
               ),

@@ -392,6 +392,63 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('a bare button draws no ring until it is toggled on', (
+      tester,
+    ) async {
+      var taps = 0;
+      Widget build({bool? selected}) => WiredIconButton.bare(
+        icon: roughIconFor('add'),
+        isSelected: selected,
+        semanticLabel: 'Add',
+        onPressed: () => taps++,
+      );
+      final canvas = find.descendant(
+        of: findWired<WiredIconButton>(),
+        matching: find.byType(WiredCanvas),
+      );
+      await pumpWired(tester, build(), theme: theme);
+      expect(canvas, findsNothing);
+      expect(glyphColor(tester), theme.textColor);
+      expectSemantics(tester, findWired<WiredIconButton>(), label: 'Add');
+
+      await pumpWired(tester, build(selected: true), theme: theme);
+      expect(canvas, findsOneWidget);
+      expect(washOf(tester), theme.markerColor);
+      expect(taps, 0);
+    });
+
+    testWidgets('a bare button takes a tap in the gaps round its drawing', (
+      tester,
+    ) async {
+      var under = 0;
+      var over = 0;
+      Widget build(VoidCallback? onPressed) => Stack(
+        alignment: Alignment.center,
+        children: [
+          GestureDetector(
+            onTap: () => under++,
+            child: const ColoredBox(
+              color: Color(0xFFFFFFFF),
+              child: SizedBox.square(dimension: 200),
+            ),
+          ),
+          WiredIconButton.bare(
+            icon: roughIconFor('add'),
+            onPressed: onPressed,
+          ),
+        ],
+      );
+      await pumpWired(tester, build(() => over++), theme: theme);
+      final box = tester.getRect(findWired<WiredIconButton>());
+      await tester.tapAt(box.topLeft + const Offset(4, 4));
+      expect((under, over), (0, 1));
+
+      // Switched off, it still doesn't hand its taps to what is underneath.
+      await pumpWired(tester, build(null), theme: theme);
+      await tester.tapAt(box.topLeft + const Offset(4, 4));
+      expect((under, over), (0, 1));
+    });
+
     testWidgets('an unselected filled toggle is a ring filled with paper', (
       tester,
     ) async {
@@ -409,7 +466,7 @@ void main() {
       expect(glyphColor(tester), theme.textColor);
     });
 
-    testWidgets('a disabled filled button fades its wash and ignores taps', (
+    testWidgets('a disabled filled button has no wash and ignores taps', (
       tester,
     ) async {
       await pumpWired(
@@ -418,7 +475,7 @@ void main() {
         theme: theme,
       );
 
-      expect(washOf(tester), theme.accentColor.withValues(alpha: 0.35));
+      expect(washOf(tester), isNull);
       expect(glyphColor(tester), theme.disabledTextColor);
       expectSemantics(
         tester,

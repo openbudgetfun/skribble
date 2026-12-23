@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/wired_activatable.dart';
 
 import '../helpers/finders.dart';
 import '../helpers/pixels.dart';
@@ -312,6 +313,9 @@ void main() {
           decreasedValue: '22',
           hasIncreaseAction: true,
           hasDecreaseAction: true,
+          hasTapAction: true,
+          hasSelectedState: true,
+          isSelected: true,
         ),
       );
 
@@ -498,29 +502,116 @@ void main() {
   });
 
   group('WiredTimePicker hands', () {
-    testWidgets('the minute hand carries a knob in the accent', (
-      tester,
-    ) async {
+    Finder face() => find.byWidgetPredicate(
+      (widget) => widget.runtimeType.toString() == '_ClockFace',
+    );
+
+    testWidgets('the hand being set carries the marker knob', (tester) async {
       final theme = WiredThemeData();
-      Future<Offset> knobAt(int minute) async {
+      Future<Offset> knobAt(TimeOfDay time) async {
         final pixels = await paintWired(
           tester,
-          WiredTimePicker(
-            key: ValueKey(minute),
-            initialTime: TimeOfDay(hour: 12, minute: minute),
-          ),
+          WiredTimePicker(key: ValueKey(time), initialTime: time),
           theme: theme,
           surfaceSize: const Size(320, 420),
         );
-        final bounds = pixels.boundsOf(theme.accentColor);
-        expect(bounds, isNotNull, reason: 'minute $minute');
+        final bounds = pixels.boundsOf(
+          theme.markerColor,
+          within: tester.getRect(face()),
+        );
+        expect(bounds, isNotNull, reason: '$time');
         return bounds!.center;
       }
 
-      final quarterPast = await knobAt(15);
-      final quarterTo = await knobAt(45);
-      expect(quarterPast.dx, greaterThan(quarterTo.dx + 40));
-      expect(quarterPast.dy, closeTo(quarterTo.dy, 6));
+      final three = await knobAt(const TimeOfDay(hour: 3, minute: 0));
+      final nine = await knobAt(const TimeOfDay(hour: 21, minute: 0));
+      expect(three.dx, greaterThan(nine.dx + 30));
+      expect(three.dy, closeTo(nine.dy, 6));
+    });
+
+    testWidgets('a touch turns the hand of the half that is picked', (
+      tester,
+    ) async {
+      final picked = <TimeOfDay>[];
+      await pumpWired(
+        tester,
+        WiredTimePicker(
+          initialTime: const TimeOfDay(hour: 14, minute: 40),
+          onTimeSelected: picked.add,
+        ),
+        surfaceSize: const Size(320, 420),
+      );
+      final clock = tester.getRect(face());
+      Offset toward(double dx, double dy) =>
+          clock.center + Offset(dx, dy) * clock.shortestSide * .3;
+
+      // The hour, at first. The face counts twelve, so it stays afternoon.
+      await tester.tapAt(toward(1, 0));
+      await tester.pump();
+      expect(picked.last, const TimeOfDay(hour: 15, minute: 40));
+      await tester.tapAt(toward(0, -1));
+      await tester.pump();
+      expect(picked.last, const TimeOfDay(hour: 12, minute: 40));
+
+      // Then the minutes, once they are tapped.
+      await tester.tap(find.text('40'));
+      await tester.pump();
+      final hand = await tester.startGesture(toward(1, 0));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(picked.last, const TimeOfDay(hour: 12, minute: 15));
+      await hand.moveTo(toward(.5, .5));
+      await hand.moveTo(toward(0, 1));
+      await tester.pump();
+      expect(picked.last, const TimeOfDay(hour: 12, minute: 30));
+      await hand.up();
+
+      // The middle of the face points nowhere.
+      final before = picked.length;
+      await tester.tapAt(clock.center);
+      await tester.pump();
+      expect(picked, hasLength(before));
+    });
+
+    testWidgets('marks the half it sets, and rings the focused one', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        const WiredTimePicker(
+          initialTime: TimeOfDay(hour: 9, minute: 30),
+        ),
+        theme: theme,
+        surfaceSize: const Size(320, 420),
+      );
+      Color paper(String digits) =>
+          (tester
+                      .widget<WiredCanvas>(
+                        find
+                            .descendant(
+                              of: find
+                                  .ancestor(
+                                    of: find.text(digits),
+                                    matching: find.byType(Stack),
+                                  )
+                                  .first,
+                              matching: find.byType(WiredCanvas),
+                            )
+                            .first,
+                      )
+                      .painter
+                  as WiredRoundedRectangleBase)
+              .fillColor;
+      expect(paper('09'), theme.markerColor);
+      expect(paper('30'), theme.fillColor);
+      expect(find.byType(WiredFocusRing), findsNothing);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      expect(paper('09'), theme.fillColor);
+      expect(paper('30'), theme.markerColor);
+      expect(find.byType(WiredFocusRing), findsOneWidget);
     });
   });
 }

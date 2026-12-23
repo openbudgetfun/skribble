@@ -182,20 +182,24 @@ class WiredNavigationBar extends HookWidget {
               child: ConstrainedBox(
                 // At least [height] tall, and taller when the labels grow.
                 constraints: BoxConstraints(minHeight: height),
-                child: IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (int i = 0; i < destinations.length; i++)
-                        Expanded(
-                          child: _buildDestination(
-                            destinations[i],
-                            i,
-                            i == selectedIndex,
-                            theme,
+                child: Padding(
+                  // An end destination's wash keeps clear of the frame.
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (int i = 0; i < destinations.length; i++)
+                          Expanded(
+                            child: _buildDestination(
+                              destinations[i],
+                              i,
+                              i == selectedIndex,
+                              theme,
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -259,7 +263,7 @@ class WiredNavigationBar extends HookWidget {
                   child: WiredFitText(
                     dest.label,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: labelColor,
                       fontWeight: selected
                           ? FontWeight.bold
@@ -267,7 +271,9 @@ class WiredNavigationBar extends HookWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                // Less than over the icons, where a primary action's disc
+                // reaches up towards the bar's line.
+                const SizedBox(height: 2),
               ],
             ],
           ),
@@ -301,7 +307,14 @@ class WiredNavigationBar extends HookWidget {
         badge: dest.badge,
       ),
     );
-    if (!action) return indicator;
+    if (!action) {
+      // In a narrow cell the pill gives way before it touches the bar's edge
+      // or the next destination.
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: indicator,
+      );
+    }
     return SizedBox(
       width: _discSize,
       height: _pillHeight,

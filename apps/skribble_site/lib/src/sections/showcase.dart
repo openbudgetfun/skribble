@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:jaspr/dom.dart' show RawText;
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
@@ -418,7 +419,9 @@ class PenComparison extends StatelessComponent {
                             150,
                             46,
                           ),
-                          width: 2.4,
+                          // On paper, so the pen is all that differs.
+                          fill: Tone.paper,
+                          width: 1.5,
                           nib: true,
                         ),
                       ],
@@ -596,10 +599,19 @@ class Playground extends StatelessComponent {
               placeholder: 'Things in bloom',
             ),
           ]),
-          card(206, 'WiredSlider', 'sun', 'docs/widgets/inputs', [
+          card(206, 'WiredSlider', 'mint', 'docs/widgets/inputs', [
             sketchSlider('Ink level', id: 'play-ink', seed: 260),
+            el(
+              'div',
+              [
+                el('span', [t('Faint')]),
+                el('span', [t('Bold')]),
+              ],
+              'slider-ends',
+              {'aria-hidden': 'true'},
+            ),
           ]),
-          card(204, 'WiredFilterChip', 'mint', 'docs/widgets/selection', [
+          card(204, 'WiredFilterChip', 'tangerine', 'docs/widgets/selection', [
             el('div', [
               sketchChip('Ink', seed: 240, checked: true),
               sketchChip('Paper', seed: 242),
@@ -607,18 +619,19 @@ class Playground extends StatelessComponent {
               sketchChip('Crayons', seed: 246),
             ], 'chip-row'),
           ]),
-          card(207, 'WiredProgress', 'sun', 'docs/widgets/loading', [
+          card(207, 'WiredProgress', 'lilac', 'docs/widgets/loading', [
             for (final (index, (label, percent)) in const [
               ('Colouring in', 62),
               ('Drying the ink', 24),
+              ('Pressing the flowers', 88),
             ].indexed) ...[
-              para(label, classes: 'muted'),
+              para(label, classes: 'field-label'),
               el(
                 'div',
                 [
                   doodle(
                     width: 260,
-                    height: 16,
+                    height: 20,
                     stretch: true,
                     marks: [
                       Mark(
@@ -629,7 +642,7 @@ class Playground extends StatelessComponent {
                             fill: RoughFillStyle.solid,
                           ),
                           260,
-                          16,
+                          20,
                           radius: 6,
                         ),
                         fill: Tone.paper,
@@ -643,7 +656,7 @@ class Playground extends StatelessComponent {
                             fill: RoughFillStyle.solid,
                           ),
                           260,
-                          16,
+                          20,
                           radius: 6,
                         ),
                         fill: Tone.sky,
@@ -654,7 +667,7 @@ class Playground extends StatelessComponent {
                         roughBox(
                           Pen.playful.generator(271 + index * 4),
                           260,
-                          16,
+                          20,
                           radius: 6,
                         ),
                         width: 1.6,
@@ -673,6 +686,7 @@ class Playground extends StatelessComponent {
             ],
           ]),
           card(209, 'WiredFilledButton', 'sky', 'docs/widgets/buttons', [
+            para('One loud button', classes: 'field-label'),
             el('div', [
               WiredButton(seed: 290, child: t('Stamp it')),
               WiredButton(
@@ -681,18 +695,28 @@ class Playground extends StatelessComponent {
                 child: t('Not now'),
               ),
             ], 'button-row'),
-            para(
-              'One loud button, and quiet ones beside it.',
-              classes: 'muted',
-            ),
+            para('Washes for the rest', classes: 'field-label'),
+            el('div', [
+              for (final (index, (name, wash)) in const [
+                ('Sunshine', 'sun'),
+                ('Mint', 'mint'),
+                ('Grape', 'lilac'),
+              ].indexed)
+                WiredButton(
+                  seed: 292 + index,
+                  attributes: {'style': '--skribble-fill: var(--$wash)'},
+                  child: t(name),
+                ),
+            ], 'button-row'),
           ]),
-          card(208, 'WiredTabBar', 'tangerine', 'docs/widgets/navigation', [
+          card(208, 'WiredTabBar', 'pink', 'docs/widgets/navigation', [
             const _Tabs(),
           ]),
         ], 'play-grid'),
         el('div', [
           WiredButton(
             href: SiteLinks.storybook,
+            variant: WiredButtonVariant.secondary,
             seed: 299,
             child: t('Open the full storybook'),
           ),
@@ -706,6 +730,24 @@ class Playground extends StatelessComponent {
 /// Radio-driven tabs: the selected tab's panel shows, with no JavaScript.
 class _Tabs extends StatelessComponent {
   const _Tabs();
+
+  /// A tulip in a flower bed, drawn as far as its [stage].
+  static Component _tulip(String stage) => RawText(
+    [
+      '<svg class="tab-tulip tab-tulip--$stage" viewBox="0 0 240 92" ',
+      'aria-hidden="true" focusable="false">',
+      '<path class="guide" d="M120 2v10M88 51h64"/>',
+      '<path class="shading" d="M107 38l13-19M112 47l20-29M122 49l14-20"/>',
+      '<path d="M8 85c40-3 72 1 112-1s74 2 112-1"/>',
+      '<path class="leaves" d="M119 82c-4-14-16-24-32-27 1 15 13 27 32 27z',
+      'M122 82c3-17 14-27 31-31 0 17-12 30-31 31z"/>',
+      '<path d="M120 83c1-11-1-21 0-33"/>',
+      '<path class="petals" d="M102 13c6 1 9 4 11 9 1-6 4-11 8-14 4 3 7 8 8 ',
+      '14 2-5 6-8 11-9 3 20-4 37-19 38-15 0-22-18-19-38z"/>',
+      '<path d="M113 22c-1 6 0 11 2 16M129 22c1 6 0 11-2 16"/>',
+      '</svg>',
+    ].join(),
+  );
 
   static const _tabs = [
     ('Sketch', 'Rough out the idea with a pencil.'),
@@ -758,7 +800,11 @@ class _Tabs extends StatelessComponent {
       el(
         'div',
         [
-          for (final (_, copy) in _tabs) para(copy, classes: 'tab-panel'),
+          for (final (name, copy) in _tabs)
+            el('div', [
+              para(copy),
+              _tulip(name.toLowerCase()),
+            ], 'tab-panel'),
         ],
         'tab-panels',
         {'aria-live': 'polite'},

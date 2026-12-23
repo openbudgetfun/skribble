@@ -236,7 +236,7 @@ class WiredGridTileBar extends HookWidget {
                           style: TextStyle(
                             color:
                                 color ?? theme.textColor.withValues(alpha: 0.7),
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                           child: subtitle!,
                         ),
