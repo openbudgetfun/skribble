@@ -49,6 +49,8 @@ pub mod maps;
 mod scribble;
 mod theme;
 mod tokens;
+pub mod web_font;
+mod web_font_data;
 
 pub use drawing::InkDrawing;
 pub use drawing::InkPaint;

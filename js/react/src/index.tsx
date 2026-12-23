@@ -19,9 +19,11 @@ import {
   type Sketch as SketchResult,
   type SketchOptions,
 } from "@skribble.dev/rough";
+import { skribbleFontCss, skribbleFontLoaderScript } from "@skribble.dev/rough/font";
 import { memo, useMemo, type SVGProps } from "react";
 
 export type { PointLike, RoughFillStyle, RoughPenName, Shape, SketchOptions, SketchPath } from "@skribble.dev/rough";
+export { skribbleFontFamily, skribbleFontStack } from "@skribble.dev/rough/font";
 
 /**
  * Sketches [shape] with [options], recomputing only when what they draw
@@ -177,3 +179,46 @@ function SketchImpl(props: SketchProps) {
  * Colours default to `currentColor`, so CSS `color` themes the ink.
  */
 export const Sketch = memo(SketchImpl, sketchPropsEqual);
+
+/** Props for {@link SkribbleFonts}. */
+export interface SkribbleFontsProps {
+  /**
+   * The full skribble Noto on your own server, for characters outside the
+   * inline Latin core, such as ü or ł. The browser downloads it only when a
+   * page shows one.
+   */
+  fontUrl?: string;
+  /** A Content Security Policy nonce for the inline script and style. */
+  nonce?: string;
+}
+
+/**
+ * skribble's lettering, ready for the first frame. Render it inside
+ * `<head>` (in Next.js, the root layout's `<head>`).
+ *
+ * The `<style>` declares a local fallback scaled to take up exactly the
+ * room skribble Noto does, so text never moves, and the `<script>` adds the
+ * Latin core of skribble Noto from bytes embedded in the page while the
+ * head is parsed, so a server-rendered first frame is already lettered by
+ * hand. Letter text with {@link skribbleFontStack}.
+ *
+ * ```tsx
+ * <html>
+ *   <head>
+ *     <SkribbleFonts fontUrl="/fonts/SkribbleNoto-Regular.ttf" />
+ *   </head>
+ *   <body style={{ fontFamily: skribbleFontStack }}>{children}</body>
+ * </html>
+ * ```
+ */
+export function SkribbleFonts({ fontUrl, nonce }: SkribbleFontsProps) {
+  return (
+    <>
+      <style
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: skribbleFontCss(fontUrl === undefined ? {} : { fontUrl }) }}
+      />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: skribbleFontLoaderScript }} />
+    </>
+  );
+}

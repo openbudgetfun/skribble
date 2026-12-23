@@ -63,7 +63,7 @@
   /* Plain skribble Noto letters the page. Sketch signs the short notes.
      It has one Regular face, and font-synthesis is off, so bold headings
      and labels keep that face's own hand instead of a smeared faux bold. */
-  --font-body: "SkribbleNoto", system-ui, sans-serif;
+  --font-body: "SkribbleNoto", "SkribbleNoto Fallback", system-ui, sans-serif;
   --font-display: var(--font-body);
   --font-mono: "SkribbleMonoPlayful", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --page: min(1180px, 100% - 32px);
@@ -194,17 +194,6 @@ html {
 
 main {
   overflow-x: clip;
-}
-
-/* While the page's fonts load (at most 3 seconds, see page.dart), keep
-   the paper and hide what is on it, so the first paint is already in
-   skribble's hand instead of a fallback font that reflows. */
-.inking body > * {
-  opacity: 0;
-}
-
-body > * {
-  transition: opacity 0.3s ease-out;
 }
 
 body.skribble-page {
@@ -412,10 +401,6 @@ svg {
   animation-delay: calc(0.1s + var(--i, 0) * 90ms);
 }
 
-.inking .pop {
-  animation-play-state: paused;
-}
-
 @keyframes pop {
   from {
     opacity: 0;
@@ -536,10 +521,6 @@ svg {
   .js .spring--hero .flower {
     animation: sprout 0.9s var(--spring) backwards;
     animation-delay: calc(0.35s + var(--i, 0) * 34ms);
-  }
-
-  .inking .spring--hero .flower {
-    animation-play-state: paused;
   }
 
   .firefly {

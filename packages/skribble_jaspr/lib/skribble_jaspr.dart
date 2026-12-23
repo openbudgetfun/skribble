@@ -22,6 +22,7 @@ library;
 export 'package:skribble_rough/skribble_rough.dart' show RoughFillStyle;
 
 export 'src/skribble_css.dart';
+export 'src/skribble_head.dart';
 export 'src/wired_box.dart';
 export 'src/wired_button.dart';
 export 'src/wired_divider.dart';

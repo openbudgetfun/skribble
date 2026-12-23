@@ -25,6 +25,13 @@
   "main": "./dist/cjs/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "font": [
+        "./dist/font.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -34,6 +41,16 @@
       "require": {
         "types": "./dist/cjs/index.d.ts",
         "default": "./dist/cjs/index.js"
+      }
+    },
+    "./font": {
+      "import": {
+        "types": "./dist/font.d.ts",
+        "default": "./dist/font.js"
+      },
+      "require": {
+        "types": "./dist/cjs/font.d.ts",
+        "default": "./dist/cjs/font.js"
       }
     },
     "./package.json": "./package.json"

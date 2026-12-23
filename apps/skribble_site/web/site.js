@@ -37,11 +37,7 @@
     });
   }
   }
-  if (root.classList.contains("inking")) {
-    document.addEventListener("skribble:inked", startReveals, { once: true });
-  } else {
-    startReveals();
-  }
+  startReveals();
 
   // The clouds lean towards the pointer: each moves by its own depth, so the
   // sky drifts apart like layers of paper. Only for a fine pointer, and never

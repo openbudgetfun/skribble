@@ -207,13 +207,14 @@ final List<LetteringFamily> fontFamilies = [
     ),
 ];
 
-/// The faces every page needs before it shows: Noto for the text,
-/// headings, and labels (its one Regular face, with no synthesised bold),
-/// and Mono for code. The page preloads them and waits for them, so the
-/// first paint is already in skribble's hand.
+/// The faces the first frame needs: Noto for the text, headings, and labels
+/// (its one Regular face, with no synthesised bold), and Mono for code.
 ///
-/// Only the [WebFontSubset.core] slice is preloaded and waited for: about
-/// 14 KB for Noto and 16 KB for Mono.
+/// Their [WebFontSubset.core] slices (about 14 KB for Noto and 16 KB for
+/// Mono) are inlined in every page and added with `new FontFace(...)` while
+/// the `<head>` is parsed, so the first paint is already in skribble's hand
+/// and nothing waits for a font request. Noto's comes from skribble_jaspr's
+/// `SkribbleFonts`; Mono's from [SiteAssets.inlineFaces].
 const criticalFaces = [
   ('SkribbleNoto', 'SkribbleNoto-Regular.woff2', 400),
   ('SkribbleMonoPlayful', 'SkribbleMonoPlayful-Regular.woff2', 400),
@@ -224,12 +225,22 @@ String licenceFile(String package) =>
     package == recursivePackage ? 'OFL.txt' : '$package-OFL.txt';
 
 /// `@font-face` rules for [families], served from `fonts/`.
+///
+/// The core slices of the [criticalFaces] are left out: every page inlines
+/// them.
 String fontFaceCss(List<LetteringFamily> families) {
   final css = StringBuffer();
 
   for (final family in families) {
     for (final face in family.faces) {
       for (final subset in WebFontSubset.values) {
+        final inlined =
+            subset == WebFontSubset.core &&
+            criticalFaces.any(
+              (critical) =>
+                  critical.$1 == family.family && critical.$3 == face.weight,
+            );
+        if (inlined && !face.italic) continue;
         css
           ..write('@font-face{font-family:"${family.family}";')
           ..write('src:url("fonts/${face.webFileFor(subset)}") ')
@@ -245,6 +256,9 @@ String fontFaceCss(List<LetteringFamily> families) {
   return css.toString();
 }
 
+/// A WOFF2 core slice of a family at a weight, inlined in every page.
+typedef InlineFace = ({String family, int weight, List<int> woff2});
+
 /// Everything the page needs from outside its own source.
 final class SiteAssets {
   /// Creates the asset bundle.
@@ -258,7 +272,26 @@ final class SiteAssets {
     required this.fox,
     required this.dog,
     this.css = '',
+    this.inlineFaces = const [],
   });
+
+  /// These assets with the core slices the build wrote for [inlineFaces].
+  SiteAssets withInlineFaces(List<InlineFace> inlineFaces) => SiteAssets(
+    logoSvg: logoSvg,
+    emoji: emoji,
+    emojiCount: emojiCount,
+    icons: icons,
+    iconCount: iconCount,
+    fonts: fonts,
+    fox: fox,
+    dog: dog,
+    css: css,
+    inlineFaces: inlineFaces,
+  );
+
+  /// Core slices inlined in every page besides skribble Noto's, which
+  /// skribble_jaspr embeds: the build fills in Mono's from its web fonts.
+  final List<InlineFace> inlineFaces;
 
   /// The site stylesheet (`web/site.css`), minified, inlined into every
   /// page so the first paint waits on no stylesheet request.

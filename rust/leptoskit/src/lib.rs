@@ -154,6 +154,7 @@ pub use skribble_core::colorway::Colorway;
 pub use skribble_core::components::ButtonVariant;
 pub use skribble_core::components::HighlightKind;
 pub use skribble_core::rough;
+pub use skribble_core::web_font;
 pub use toggle::WiredCheckbox;
 pub use toggle::WiredRadio;
 pub use toggle::WiredSwitch;

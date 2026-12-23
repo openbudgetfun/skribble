@@ -361,22 +361,25 @@ const FONT_DIR: &str = concat!(
 );
 const FONT_FILE: &str = "SkribbleNoto-Regular.ttf";
 
-/// leptoskit has no font-family utility yet, so the page sets skribble's
-/// lettering itself, on every element so it reaches the root view's own
-/// system-font declaration.
-const PAGE_CSS: &str = "html,body{margin:0;height:100%}@font-face{font-family:'SkribbleNoto'\
-                        ;src:url('SkribbleNoto-Regular.ttf') format('truetype')}body \
-                        *{font-family:'SkribbleNoto','Segoe Print','Bradley Hand',cursive}";
+/// The page fills the window. leptoskit has no font-family utility yet, so
+/// `main` letters every element with `web_font::FONT_STACK` itself, which
+/// reaches the root view's own system-font declaration.
+const PAGE_CSS: &str = "html,body{margin:0;height:100%}";
 
 fn main() -> std::io::Result<()> {
 	let path = std::env::args_os()
 		.nth(1)
 		.map_or_else(|| PathBuf::from("notebook.html"), PathBuf::from);
 	let body = render_element_to_string(notebook());
+	// The first frame is lettered by hand: the Latin core of skribble Noto is
+	// inlined, and the full font only loads for other characters.
+	let fonts = web_font::head_html(Some(FONT_FILE), None);
+	let stack = web_font::FONT_STACK;
 	let page = format!(
 		"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" \
 		 content=\"width=device-width, initial-scale=1\"><title>skribble for \
-		 leptoskit</title><style>{PAGE_CSS}</style></head><body>{body}</body></html>"
+		 leptoskit</title>{fonts}<style>{PAGE_CSS}body \
+		 *{{font-family:{stack}}}</style></head><body>{body}</body></html>"
 	);
 	std::fs::write(&path, page)?;
 	std::fs::copy(

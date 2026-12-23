@@ -5,6 +5,8 @@ import 'dart:math' as math;
 import 'package:html/dom.dart' as html;
 import 'package:html/parser.dart' as parser;
 import 'package:jaspr/server.dart';
+import 'package:skribble_jaspr/skribble_jaspr.dart'
+    show kSkribbleFontLoaderScript;
 import 'package:skribble_site/skribble_site.dart';
 import 'package:skribble_site/src/ink.dart';
 import 'package:test/test.dart';
@@ -233,23 +235,36 @@ void main() {
       );
     });
 
-    test('preloads the fonts it waits for before showing', () {
-      final preloads = page
-          .querySelectorAll('link[rel="preload"][as="font"]')
-          .map((link) => link.attributes['href']);
+    test('letters the first frame without waiting for a font', () {
       final inline = page
           .querySelectorAll('head script:not([src])')
           .map((script) => script.text)
           .join();
 
-      expect(preloads, [
-        for (final (_, file, _) in criticalFaces) 'fonts/$file',
-      ]);
-      for (final (family, _, weight) in criticalFaces) {
-        expect(inline, contains('$weight 1em $family'), reason: family);
-      }
-      expect(inline, contains('inking'));
-      expect(inline, contains('setTimeout(show, 3000)'));
+      // Nothing to preload or wait for: the core slices are inline.
+      expect(page.querySelectorAll('link[rel="preload"][as="font"]'), isEmpty);
+      expect(inline, contains(kSkribbleFontLoaderScript));
+      expect(inline, isNot(contains('inking')));
+      expect(inline, isNot(contains('setTimeout(show')));
+    });
+
+    test('inlines the code face the build hands it', () async {
+      final withMono = await _render(
+        LandingPage(
+          config: SiteConfig.normalized(basePath: '/skribble/'),
+          assets: _assets.withInlineFaces([
+            (family: 'SkribbleMonoPlayful', weight: 400, woff2: [1, 2, 3]),
+          ]),
+        ),
+      );
+      final inline = withMono
+          .querySelectorAll('head script:not([src])')
+          .map((script) => script.text)
+          .join();
+
+      expect(inline, contains('new FontFace("SkribbleMonoPlayful",b,'));
+      expect(inline, contains('weight:"400"'));
+      expect(inline, contains('atob("AQID")'));
     });
 
     test('serves every font face as a web font', () {
@@ -262,7 +277,24 @@ void main() {
       for (final family in _assets.fonts) {
         expect(css, contains('font-family:"${family.family}"'));
         for (final face in family.faces) {
-          expect(css, contains('fonts/${face.webFile}'), reason: face.file);
+          final inlined = criticalFaces.any(
+            (critical) =>
+                critical.$1 == family.family &&
+                critical.$3 == face.weight &&
+                !face.italic,
+          );
+          expect(
+            css,
+            inlined
+                ? isNot(contains('fonts/${face.webFile}"'))
+                : contains('fonts/${face.webFile}'),
+            reason: face.file,
+          );
+          expect(
+            css,
+            contains('fonts/${face.webFileFor(WebFontSubset.extended)}'),
+            reason: face.file,
+          );
         }
       }
     });

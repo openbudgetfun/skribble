@@ -310,8 +310,6 @@ Future<void> buildSite({
     File('${output.path}/$name').writeAsBytesSync(response.body);
   }
 
-  await page('index.html', LandingPage(config: config, assets: assets));
-  await page('404.html', NotFoundPage(config: config, assets: assets));
   File('${output.path}/${FillGallery.shuffleSeedsFile}').writeAsBytesSync(
     (await renderComponent(
       FillGallery.shuffleSeeds(),
@@ -350,6 +348,20 @@ Future<void> buildSite({
       '${root.path}/packages/${family.package}/${family.fontsFolder}/OFL.txt',
     ).copySync('${fonts.path}/${licenceFile(family.package)}');
   }
+
+  // Mono's core slice is inlined in every page, so code letters the first
+  // frame too. skribble_jaspr already embeds Noto's.
+  final inlined = assets.withInlineFaces([
+    for (final (family, file, weight) in criticalFaces)
+      if (family != 'SkribbleNoto')
+        (
+          family: family,
+          weight: weight,
+          woff2: File('${fonts.path}/$file').readAsBytesSync(),
+        ),
+  ]);
+  await page('index.html', LandingPage(config: config, assets: inlined));
+  await page('404.html', NotFoundPage(config: config, assets: inlined));
 
   final emoji = Directory('${output.path}/emoji')..createSync();
   for (final art in assets.emoji) {

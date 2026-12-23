@@ -25,6 +25,18 @@ import {
 import { computed, defineComponent, h, toValue, type ComputedRef, type MaybeRefOrGetter, type PropType } from "vue";
 
 export type { PointLike, RoughFillStyle, RoughPenName, Shape, SketchOptions, SketchPath } from "@skribble.dev/rough";
+/**
+ * skribble's lettering for the first frame: pass
+ * `skribbleFontHeadTags()` to `useHead` and letter text with
+ * `skribbleFontStack`. See `@skribble.dev/rough/font`.
+ */
+export {
+  skribbleFontFamily,
+  skribbleFontHead,
+  skribbleFontHeadTags,
+  skribbleFontStack,
+  type SkribbleFontOptions,
+} from "@skribble.dev/rough/font";
 
 /**
  * Sketches [shape] with [options] as a computed ref that follows both.
