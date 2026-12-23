@@ -27,6 +27,68 @@ class SelectionPage extends HookWidget {
     final moment = useState(springDay);
     final day = useState(springDay);
     final hour = useState(springDay);
+    final wheel = useState(0);
+    // Three sets of wheels, one over another, would fill a phone twice over.
+    final narrow = MediaQuery.sizeOf(context).width < kShowcaseTwoColumnWidth;
+
+    final wheels = [
+      ComponentShowcase(
+        title: 'Date and time picker',
+        description: 'Down to the minute.',
+        child: _Wheels(
+          note: PickedNote(
+            heading: weekdayName(moment.value),
+            value: _clock(moment.value),
+            caption: hourIdea(moment.value.hour).caption,
+            doodle: hourIdea(moment.value.hour).doodle,
+            wash: hourIdea(moment.value.hour).wash,
+          ),
+          child: WiredCupertinoDatePicker(
+            use24hFormat: true,
+            initialDateTime: moment.value,
+            onDateTimeChanged: (value) => moment.value = value,
+          ),
+        ),
+      ),
+      ComponentShowcase(
+        title: 'Date only',
+        description: 'For birthdays and bulbs.',
+        child: _Wheels(
+          note: PickedNote(
+            heading: weekdayName(day.value),
+            value:
+                '${day.value.day} '
+                '${monthName(day.value.month).substring(0, 3)}',
+            caption: monthIdea(day.value.month).caption,
+            doodle: monthIdea(day.value.month).doodle,
+            wash: monthIdea(day.value.month).wash,
+          ),
+          child: WiredCupertinoDatePicker(
+            mode: CupertinoDatePickerMode.date,
+            initialDateTime: day.value,
+            onDateTimeChanged: (value) => day.value = value,
+          ),
+        ),
+      ),
+      ComponentShowcase(
+        title: 'Time only',
+        description: 'For trains and tea.',
+        child: _Wheels(
+          note: PickedNote(
+            value: _clock(hour.value),
+            caption: hourIdea(hour.value.hour).caption,
+            doodle: hourIdea(hour.value.hour).doodle,
+            wash: hourIdea(hour.value.hour).wash,
+          ),
+          child: WiredCupertinoDatePicker(
+            mode: CupertinoDatePickerMode.time,
+            use24hFormat: true,
+            initialDateTime: hour.value,
+            onDateTimeChanged: (value) => hour.value = value,
+          ),
+        ),
+      ),
+    ];
 
     return WiredScaffold(
       appBar: WiredAppBar(
@@ -45,64 +107,33 @@ class SelectionPage extends HookWidget {
             index: 27,
             title: 'WiredCupertinoDatePicker',
             lead: true,
-            children: [
-              ComponentShowcase(
-                title: 'Date and time picker',
-                description: 'Down to the minute.',
-                child: _Wheels(
-                  note: PickedNote(
-                    heading: weekdayName(moment.value),
-                    value: _clock(moment.value),
-                    caption: hourIdea(moment.value.hour).caption,
-                    doodle: hourIdea(moment.value.hour).doodle,
-                    wash: hourIdea(moment.value.hour).wash,
-                  ),
-                  child: WiredCupertinoDatePicker(
-                    use24hFormat: true,
-                    initialDateTime: springDay,
-                    onDateTimeChanged: (value) => moment.value = value,
-                  ),
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Date only',
-                description: 'For birthdays and bulbs.',
-                child: _Wheels(
-                  note: PickedNote(
-                    heading: weekdayName(day.value),
-                    value:
-                        '${day.value.day} '
-                        '${monthName(day.value.month).substring(0, 3)}',
-                    caption: monthIdea(day.value.month).caption,
-                    doodle: monthIdea(day.value.month).doodle,
-                    wash: monthIdea(day.value.month).wash,
-                  ),
-                  child: WiredCupertinoDatePicker(
-                    mode: CupertinoDatePickerMode.date,
-                    initialDateTime: springDay,
-                    onDateTimeChanged: (value) => day.value = value,
-                  ),
-                ),
-              ),
-              ComponentShowcase(
-                title: 'Time only',
-                description: 'For trains and tea.',
-                child: _Wheels(
-                  note: PickedNote(
-                    value: _clock(hour.value),
-                    caption: hourIdea(hour.value.hour).caption,
-                    doodle: hourIdea(hour.value.hour).doodle,
-                    wash: hourIdea(hour.value.hour).wash,
-                  ),
-                  child: WiredCupertinoDatePicker(
-                    mode: CupertinoDatePickerMode.time,
-                    use24hFormat: true,
-                    initialDateTime: springDay,
-                    onDateTimeChanged: (value) => hour.value = value,
-                  ),
-                ),
-              ),
-            ],
+            children: narrow
+                ? [
+                    ComponentShowcase(
+                      title: wheels[wheel.value].title,
+                      description: wheels[wheel.value].description,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 16,
+                        children: [
+                          WiredSlidingSegmentedControl<int>(
+                            children: const {
+                              1: Text('Date'),
+                              2: Text('Time'),
+                              0: Text('Both'),
+                            },
+                            groupValue: wheel.value,
+                            onValueChanged: (value) => wheel.value = value,
+                          ),
+                          KeyedSubtree(
+                            key: ValueKey(wheel.value),
+                            child: wheels[wheel.value].child,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]
+                : wheels,
           ),
           ShowcaseSection(
             index: 28,
@@ -157,7 +188,7 @@ class SelectionPage extends HookWidget {
           ShowcaseSection(
             index: 37,
             title: 'WiredChoiceChip',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Choice chip',

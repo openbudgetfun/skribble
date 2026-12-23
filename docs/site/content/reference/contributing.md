@@ -410,4 +410,6 @@ The skribble.dev landing page lives in `apps/skribble_site`. It is a [Jaspr](htt
 
 The build turns each font into a Latin-subset WOFF with `pyftsubset` from fontTools, which `devenv shell` provides; outside it, `pip install fonttools`.
 
+The meadow between two sections comes from `bandEdge(seed)` in `lib/src/band_edge.dart`: a far hill, a lawn, and the section's own ridge, with flowers in its dips. Its seed decides every hill and flower, so give each section its own. A phone shows only the middle 360 pixels, and one clump always grows there.
+
 `dart test` in `apps/skribble_site` checks accessibility attributes, stable markup, and that every `docs/...` link has a page here. Check visual changes in light and dark at 360, 768, and 1280 pixels, with reduced motion on and off.

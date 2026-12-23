@@ -1067,7 +1067,6 @@ class ShowcasePanel extends HookWidget {
     super.key,
     this.padding = _panelPadding,
     this.sketched = false,
-    this.vivid = false,
     this.framed = false,
   });
 
@@ -1084,10 +1083,6 @@ class ShowcasePanel extends HookWidget {
   /// keyboard is on it.
   final bool sketched;
 
-  /// Whether the panel takes the whole wash rather than a tint of it. After
-  /// dark it keeps the tint, so it doesn't shine like a window left open.
-  final bool vivid;
-
   /// The demos inside, which keep the page's own ink.
   final Widget child;
 
@@ -1095,8 +1090,7 @@ class ShowcasePanel extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final night = isNightTheme(theme);
-    final bright = vivid && !night;
-    final panel = bright ? theme.accentAt(index) : showcaseTint(theme, index);
+    final panel = showcaseTint(theme, index);
     final card = WiredCard(
       height: null,
       color: panel,
@@ -1104,7 +1098,7 @@ class ShowcasePanel extends HookWidget {
       seed: index + 1,
       padding: padding,
       child: WiredTheme(
-        data: bright || night ? theme.inkOn(panel) : theme,
+        data: night ? theme.inkOn(panel) : theme,
         child: child,
       ),
     );
@@ -1240,7 +1234,7 @@ class ShowcaseBand extends HookWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 13, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 11, 13, 9),
             // As wide as the panel, whatever the heading measures.
             child: SizedBox(
               width: double.infinity,
@@ -1305,7 +1299,7 @@ class ShowcaseSection extends HookWidget {
     required this.index,
     super.key,
     this.lead = false,
-    this.vivid = false,
+    this.banded = false,
     this.aside,
     this.visitor,
     this.visitorPosition = .84,
@@ -1316,10 +1310,9 @@ class ShowcaseSection extends HookWidget {
   /// side by side. Each page has one, under the meadow.
   final bool lead;
 
-  /// Whether the panel takes the whole wash by day rather than a tint of it. One
-  /// panel further down each page does, so the eye has somewhere to land
-  /// after the [lead].
-  final bool vivid;
+  /// Whether the band runs across a panel of one column. One panel further
+  /// down each page has it, so the eye has somewhere to land after the [lead].
+  final bool banded;
 
   /// What stands beside the demos of a [lead] where there is room for it.
   final Widget? aside;
@@ -1335,7 +1328,6 @@ class ShowcaseSection extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final page = WiredTheme.of(context);
-    final wash = page.accentAt(index);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: kShowcaseMaxWidth),
@@ -1345,9 +1337,8 @@ class ShowcaseSection extends HookWidget {
             width: double.infinity,
             child: ShowcasePanel(
               index: index,
-              vivid: vivid,
               framed: visitor != null,
-              padding: lead
+              padding: lead || banded
                   ? EdgeInsets.zero
                   : visitor == null
                   ? _panelPadding
@@ -1359,11 +1350,16 @@ class ShowcaseSection extends HookWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (lead) ...[
+                    if (lead || banded) ...[
                       ShowcaseBand(title: title, index: index),
                       Padding(
                         padding: _panelPadding.copyWith(top: 0),
-                        child: _LeadDemos(aside: aside, children: children),
+                        child: lead
+                            ? _LeadDemos(aside: aside, children: children)
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: children,
+                              ),
                       ),
                     ] else
                       Padding(
@@ -1382,11 +1378,7 @@ class ShowcaseSection extends HookWidget {
                               ),
                               child: ShowcaseTitle(
                                 title,
-                                // On its own wash the name goes on paper, as
-                                // it does on a lead's band.
-                                mark: vivid && !isNightTheme(page)
-                                    ? page.inkOn(wash).fillColor
-                                    : wash,
+                                mark: page.accentAt(index),
                                 doodle: doodleFor(index),
                                 seed: index,
                               ),

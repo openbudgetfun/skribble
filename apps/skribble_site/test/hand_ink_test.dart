@@ -121,7 +121,9 @@ void main() {
       for (var seed = 0; seed < 12; seed++) {
         final markup = parser.parseFragment(await edge(seed));
         final flowers = [
-          for (final flower in markup.querySelectorAll('.band-flower'))
+          for (final flower in markup.querySelectorAll(
+            '.band-flower:not(.band-flower--far)',
+          ))
             place.firstMatch(flower.attributes['transform']!)!,
         ];
         for (final (i, flower) in flowers.indexed) {
@@ -142,6 +144,77 @@ void main() {
         }
       }
       expect(clumps, greaterThan(12));
+    });
+
+    test('has fireflies, for the stylesheet to light at night', () async {
+      for (var seed = 0; seed < 12; seed++) {
+        final markup = parser.parseFragment(await edge(seed));
+        final places = [
+          for (final fly in markup.querySelectorAll('.band-fly'))
+            double.parse(fly.attributes['cx']!),
+        ];
+        expect(places.length, greaterThan(7), reason: 'seed $seed');
+        for (final (i, x) in places.indexed.skip(1)) {
+          expect(x - places[i - 1], lessThanOrEqualTo(190));
+        }
+      }
+    });
+
+    test('always plants a clump where a phone can see it', () async {
+      final place = RegExp(r'^translate\((\S+) ');
+      for (var seed = 0; seed < 12; seed++) {
+        for (final foot in [false, true]) {
+          final markup = parser.parseFragment(await edge(seed, foot: foot));
+          final places = [
+            for (final flower in markup.querySelectorAll('.band-flower'))
+              double.parse(
+                place.firstMatch(flower.attributes['transform']!)!.group(1)!,
+              ),
+          ];
+          // The middle 360 pixels, and never a flower cut in half by its side.
+          expect(
+            places.where((x) => (x - 800).abs() < 158),
+            isNotEmpty,
+            reason: 'seed $seed, foot $foot',
+          );
+          expect(
+            places.where(
+              (x) => (x - 800).abs() >= 158 && (x - 800).abs() <= 232,
+            ),
+            isEmpty,
+            reason: 'seed $seed, foot $foot',
+          );
+        }
+      }
+    });
+
+    test('lays a lawn behind the ridge, with small flowers on it', () async {
+      final place = RegExp(r'^translate\(\S+ (\S+)\) scale\((\S+)\)$');
+      for (var seed = 0; seed < 12; seed++) {
+        final markup = parser.parseFragment(await edge(seed));
+        final paths = [
+          for (final path in markup.querySelectorAll('svg > *'))
+            path.classes.join(),
+        ];
+        expect(paths.indexOf('band-lawn'), lessThan(paths.indexOf('band-ink')));
+        expect(
+          paths.indexOf('band-hill'),
+          lessThan(paths.indexOf('band-lawn')),
+        );
+        // Neither reaches down to the ridge it rises behind.
+        for (final name in ['hill', 'lawn']) {
+          final land = markup.querySelector('.band-$name')!.attributes['d']!;
+          final start = RegExp(r'^M0 (\S+?)C').firstMatch(land)!.group(1)!;
+          expect(double.parse(start), lessThan(0), reason: name);
+        }
+        final far = markup.querySelectorAll('.band-flower--far');
+        expect(far.length, greaterThan(4), reason: 'seed $seed');
+        for (final flower in far) {
+          final at = place.firstMatch(flower.attributes['transform']!)!;
+          expect(double.parse(at.group(1)!), inInclusiveRange(-20, 6));
+          expect(double.parse(at.group(2)!), inInclusiveRange(.7, 1));
+        }
+      }
     });
 
     test('inks the ridge it fills, from one side to the other', () async {

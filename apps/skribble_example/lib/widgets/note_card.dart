@@ -30,8 +30,8 @@ class NoteCard extends HookWidget {
   /// Called by the separate delete button. Omit to hide it.
   final VoidCallback? onDelete;
 
-  /// How many words have been written so far, for a note that is still being
-  /// written. A garden in the corner flowers with them. Omit for none.
+  /// How many words the garden in the corner flowers with. Defaults to those
+  /// in the [note].
   final int? words;
 
   /// The day it was written as a friend would say it: "Today", then the name
@@ -80,6 +80,7 @@ class NoteCard extends HookWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 4),
       // Only the title yields space to delete. The preview spans the card.
       child: Stack(
+        clipBehavior: Clip.none,
         alignment: AlignmentDirectional.topEnd,
         children: [
           MergeSemantics(
@@ -121,45 +122,53 @@ class NoteCard extends HookWidget {
                       ),
                     ),
                   ],
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Wrap(
-                            spacing: 12,
-                            runSpacing: 6,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(
-                                date,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  color: ink,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              if (isUpdatedToday)
-                                WiredHighlight(
-                                  color: theme.markerColor,
-                                  child: Text(
-                                    'new',
-                                    style: TextStyle(
-                                      color: theme.onMarkerColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                            ],
+                  Padding(
+                    // Beside the garden, which grows up from the card's foot.
+                    padding: const EdgeInsetsDirectional.only(
+                      top: 8,
+                      end: WordGarden.width,
+                    ),
+                    child: Wrap(
+                      spacing: 12,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          date,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: ink,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ),
-                      if (words case final words?) WordGarden(words: words),
-                    ],
+                        if (isUpdatedToday)
+                          WiredHighlight(
+                            color: theme.markerColor,
+                            child: Text(
+                              'new',
+                              style: TextStyle(
+                                color: theme.onMarkerColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            end: 12,
+            // Rooted in the line of ink round the card.
+            bottom: -2.5,
+            child: IgnorePointer(
+              child: WordGarden(
+                words:
+                    words ?? WordGarden.count('${note.title} ${note.content}'),
+                wash: note.wash,
               ),
             ),
           ),

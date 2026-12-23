@@ -8,57 +8,63 @@ import 'package:skribble/skribble.dart';
 /// It is decoration, so screen readers pass over it.
 class WordGarden extends HookWidget {
   /// Creates a garden for a note of so many [words].
-  const WordGarden({required this.words, super.key});
+  const WordGarden({required this.words, required this.wash, super.key});
 
   /// How many flowers it can hold.
-  static const int size = 5;
+  static const int size = 3;
+
+  /// How wide a full garden is.
+  static const double width = 50;
 
   /// How tall the tallest flower stands.
-  static const double height = 30;
+  static const double height = 32;
 
   /// How many words the note has so far.
   final int words;
 
+  /// The note's own wash. No flower is of the same one, and notes of another
+  /// wash grow their flowers in another order and to other heights.
+  final int wash;
+
   /// How many words there are in [text].
   static int count(String text) => RegExp(r'\S+').allMatches(text).length;
 
-  /// Where each flower stands from the end of the row, and how tall, in the
-  /// order they come up: the first where the sprout was, and the rest around
-  /// it.
-  static const List<({double end, double tall})> _plot = [
-    (end: 26.0, tall: 30.0),
-    (end: 45.0, tall: 24.0),
-    (end: 8.0, tall: 25.0),
-    (end: 63.0, tall: 28.0),
-    (end: 80.0, tall: 21.0),
-  ];
+  /// How far each flower stands from the end of the row, in the order they
+  /// come up: the first where the sprout was, and the rest around it.
+  static const List<double> _plot = [15, 30, 0];
+
+  static const List<double> _heights = [32, 23, 27];
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // The leaves are mint, so no flower is.
+    final washes = [
+      for (var i = 1; i < theme.accents.length; i++)
+        if ((wash + i) % theme.accents.length != 3) wash + i,
+    ];
     return ExcludeSemantics(
       child: SizedBox(
-        width: 100,
+        width: width,
         height: height,
         child: Stack(
           children: [
-            for (final (index, (:end, :tall)) in _plot.indexed)
+            for (final (index, end) in _plot.indexed)
               PositionedDirectional(
                 end: end,
                 bottom: 0,
                 width: 20,
-                height: tall,
+                height: _heights[(index + wash) % size],
                 child: _Growing(
                   up: index < words,
                   child: _Flower(
-                    // Every wash but the leaves' own.
-                    wash: theme.accentAt(index < 3 ? index : index + 1),
-                    seed: index + 1,
+                    wash: theme.accentAt(washes[index % washes.length]),
+                    seed: index + wash,
                   ),
                 ),
               ),
             PositionedDirectional(
-              end: _plot.first.end - 1,
+              end: _plot.first - 1,
               bottom: 0,
               child: _Growing(up: words == 0, child: const _Leaves(size: 22)),
             ),

@@ -292,7 +292,7 @@ class FeedbackPage extends HookWidget {
           ShowcaseSection(
             index: 5,
             title: 'WiredBottomSheet',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Bottom sheet',
@@ -938,26 +938,43 @@ class _AnimatedIconDemo extends HookWidget {
       spacing: 16,
       children: [
         // Each pair shows both ends of the change, whichever way it is turned.
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          spacing: 28,
+          runSpacing: 12,
           children: [
             for (final (icon, from, to) in _pairs)
-              for (final reversed in const [false, true])
-                Column(
-                  spacing: 4,
-                  children: [
-                    ExcludeSemantics(
-                      child: WiredAnimatedIcon(
-                        icon: icon,
-                        progress: reversed
-                            ? ReverseAnimation(controller)
-                            : controller,
-                        size: 40,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 8,
+                children: [
+                  for (final reversed in const [false, true]) ...[
+                    if (reversed)
+                      const Padding(
+                        // Level with the icons, over their names.
+                        padding: EdgeInsets.only(bottom: 24),
+                        child: WiredSvgIcon(
+                          data: SkribbleGlyphs.arrowRight,
+                          size: 22,
+                        ),
                       ),
+                    Column(
+                      spacing: 4,
+                      children: [
+                        ExcludeSemantics(
+                          child: WiredAnimatedIcon(
+                            icon: icon,
+                            progress: reversed
+                                ? ReverseAnimation(controller)
+                                : controller,
+                            size: 40,
+                          ),
+                        ),
+                        Text(reversed == turned.value ? from : to),
+                      ],
                     ),
-                    Text(reversed == turned.value ? from : to),
                   ],
-                ),
+                ],
+              ),
           ],
         ),
         WiredOutlinedButton(
