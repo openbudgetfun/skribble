@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
 
@@ -156,6 +157,111 @@ void main() {
         tester.getRect(find.byType(ShowcaseBand)).bottom,
         lessThanOrEqualTo(tester.getRect(find.byKey(_demo)).top),
       );
+    });
+  });
+
+  group('a section with a visitor', () {
+    Future<void> pumpLawn(
+      WidgetTester tester, {
+      double position = .84,
+      double scale = 1,
+      WiredThemeData? theme,
+      TextDirection direction = TextDirection.ltr,
+    }) => pump(
+      tester,
+      SingleChildScrollView(
+        child: ShowcaseSection(
+          title: 'WiredTextButton',
+          index: 4,
+          visitor: MeadowFriend.rabbit,
+          visitorPosition: position,
+          children: const [
+            ComponentShowcase(
+              title: 'Text button',
+              description: 'Just a word and a line under it.',
+              child: SizedBox(key: _demo, width: 40, height: 40),
+            ),
+          ],
+        ),
+      ),
+      scale: scale,
+      theme: theme,
+      direction: direction,
+    );
+    final lawn = find.byType(WiredMeadow);
+    final rabbit = find.byType(MeadowFriendDrawing);
+
+    testWidgets('ends in a lawn, under its demos and up to its outline', (
+      tester,
+    ) async {
+      for (final scale in const [1.0, 2.0]) {
+        await pumpLawn(tester, scale: scale);
+        final panel = tester.getRect(find.byType(ShowcasePanel));
+        final grass = tester.getRect(lawn);
+        expect(grass.left - panel.left, inInclusiveRange(1, 4));
+        expect(panel.right - grass.right, inInclusiveRange(1, 4));
+        expect(panel.bottom - grass.bottom, inInclusiveRange(1, 4));
+        expect(
+          grass.top,
+          greaterThanOrEqualTo(tester.getRect(find.byKey(_demo)).bottom),
+        );
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('draws the outline over the grass, in the same ink', (
+      tester,
+    ) async {
+      for (final theme in [day, night]) {
+        await pumpLawn(tester, theme: theme);
+        final outline = tester.widget<WiredCanvas>(
+          find
+              .descendant(
+                of: find.byType(ShowcasePanel),
+                matching: find.byType(WiredCanvas),
+              )
+              .last,
+        );
+        expect(outline.fillerType, RoughFilter.noFiller);
+        expect(outline.seed, 5);
+        final painter = outline.painter as WiredRoundedRectangleBase;
+        final inside = WiredTheme.of(
+          tester.element(find.byType(WiredCard).first),
+        );
+        expect(
+          painter.borderColor,
+          inside.surfaceBorderColor(showcaseTint(theme, 4)),
+        );
+      }
+    });
+
+    testWidgets('has its visitor face the rest of the panel', (tester) async {
+      Future<bool> flipped(double position, TextDirection direction) async {
+        await pumpLawn(tester, position: position, direction: direction);
+        final turn = tester.widget<Transform>(
+          find.ancestor(of: rabbit, matching: find.byType(Transform)).first,
+        );
+        // The rabbit is drawn looking left.
+        final left = tester.getCenter(rabbit).dx < tester.getCenter(lawn).dx;
+        final looksRight = turn.transform.entry(0, 0) < 0;
+        expect(looksRight, left, reason: '$position $direction');
+        return looksRight;
+      }
+
+      expect(await flipped(.1, TextDirection.ltr), isTrue);
+      expect(await flipped(.9, TextDirection.ltr), isFalse);
+      expect(await flipped(.1, TextDirection.rtl), isFalse);
+      expect(await flipped(.9, TextDirection.rtl), isTrue);
+    });
+
+    testWidgets('is scenery to a screen reader', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpLawn(tester);
+      expect(
+        find.descendant(of: lawn, matching: find.bySemanticsLabel(RegExp('.'))),
+        findsNothing,
+      );
+      semantics.dispose();
     });
   });
 

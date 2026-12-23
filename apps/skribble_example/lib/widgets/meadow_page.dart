@@ -57,9 +57,6 @@ class MeadowPage extends HookWidget {
         child: WiredMeadow(
           sky: false,
           height: banner ? 84 : 152,
-          // What is left of the window above it is open air: clouds by day,
-          // stars by night.
-          clouds: !banner,
           flowerDensity: banner ? .3 : .6,
           visitors: !banner,
           // A page without a banner has a sight of its own to scroll down to.

@@ -154,3 +154,23 @@ Widget _meadowLandmark(ExampleSettings settings) => const WiredMeadow(
   landmarkPosition: .4,
   child: Text('Room to grow', style: TextStyle(fontSize: 22)),
 );
+
+/// @docs-example meadow-strip
+Widget _meadowStrip(ExampleSettings settings) => WiredCard(
+  height: null,
+  padding: const EdgeInsets.all(3),
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(13),
+    child: WiredMeadow(
+      sky: false,
+      hills: false,
+      visitors: false,
+      height: 72,
+      groundHeight: 46,
+      borderRadius: BorderRadius.zero,
+      guestPosition: .8,
+      guest: WiredEmoji.named('hedgehog', size: 48),
+      child: Text(settings.label),
+    ),
+  ),
+);

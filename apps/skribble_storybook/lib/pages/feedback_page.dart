@@ -388,6 +388,8 @@ class FeedbackPage extends HookWidget {
           ShowcaseSection(
             index: 25,
             title: 'WiredBadge',
+            visitor: MeadowFriend.chick,
+            visitorPosition: .56,
             children: [
               ComponentShowcase(
                 title: 'Badge',

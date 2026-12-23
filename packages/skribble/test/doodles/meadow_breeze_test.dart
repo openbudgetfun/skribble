@@ -125,6 +125,87 @@ void main() {
       expect(air.turn, greaterThan(early));
     });
 
+    testWidgets('petals fly up from a tap, flutter down, and are gone', (
+      tester,
+    ) async {
+      await open(tester);
+      expect(air.petals, isEmpty);
+      air.scatter(.3, .5);
+      expect(air.petals, hasLength(9));
+      expect(air.petals.every((petal) => petal.x == .3), isTrue);
+      expect(air.petals.every((petal) => petal.up == .5), isTrue);
+      expect(air.petals.map((petal) => petal.wash).toSet(), hasLength(9));
+
+      await wait(tester, const Duration(milliseconds: 200));
+      expect(air.petals.every((petal) => petal.up > .5), isTrue);
+      // To both sides, and turning as they go.
+      expect(air.petals.any((petal) => petal.aside < -.2), isTrue);
+      expect(air.petals.any((petal) => petal.aside > .2), isTrue);
+      expect(air.petals.map((petal) => petal.angle).toSet(), hasLength(9));
+      expect(air.petals.every((petal) => petal.size == 1), isTrue);
+
+      final high = [for (final petal in air.petals) petal.up];
+      await wait(tester, const Duration(milliseconds: 700));
+      for (final (i, petal) in air.petals.indexed) {
+        expect(petal.up, lessThan(high[i] + 1));
+      }
+      while (!air.still) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(air.petals, isEmpty);
+    });
+
+    testWidgets('fast taps never fill the air with petals', (tester) async {
+      await open(tester);
+      for (var i = 0; i < 40; i++) {
+        air.scatter(.5, .5);
+      }
+      expect(air.petals.length, inInclusiveRange(40, 72));
+      air.calm();
+      expect(air.petals, isEmpty);
+    });
+
+    testWidgets('a gust makes things jump: the nearer, the sooner and higher', (
+      tester,
+    ) async {
+      await open(tester);
+      expect(air.hopAt(.5), 0);
+      air.gust(.5, reach: .1);
+      var (near, far) = (0.0, 0.0);
+      int? nearAt;
+      int? farAt;
+      for (var i = 0; i < 120 && !air.still; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        final here = air.hopAt(.5);
+        final there = air.hopAt(.9);
+        expect(here, inInclusiveRange(0, .2));
+        if (here > 0) nearAt ??= i;
+        if (there > 0) farAt ??= i;
+        near = near < here ? here : near;
+        far = far < there ? there : far;
+      }
+      expect(near, greaterThan(.1));
+      expect(far, inExclusiveRange(0, near));
+      expect(farAt, greaterThan(nearAt!));
+      expect(air.hopAt(.5), 0);
+      air.calm();
+    });
+
+    testWidgets('a second tap waits until everything has landed', (
+      tester,
+    ) async {
+      await open(tester);
+      air.gust(.5, reach: .1);
+      await wait(tester, const Duration(milliseconds: 200));
+      final before = air.hopAt(.5);
+      expect(before, greaterThan(.05));
+      // Not thrown back to the ground, nor twice as high.
+      air.gust(.5, reach: .1);
+      expect(air.hopAt(.5), before);
+      air.calm();
+      expect(air.hopAt(.5), 0);
+    });
+
     testWidgets('calm stills it at once and says so', (tester) async {
       await open(tester);
       var heard = 0;
