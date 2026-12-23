@@ -206,15 +206,19 @@ void main() {
         isChecked: true,
         isEnabled: true,
         hasEnabledState: true,
+        isFocusable: true,
         hasTapAction: true,
+        hasFocusAction: true,
       ),
     );
-    final focusable = find
-        .descendant(of: checkbox, matching: find.byType(Focus))
-        .first;
-    Focus.of(
-      tester.element(find.byWidget(tester.widget<Focus>(focusable).child)),
-    ).requestFocus();
+    tester
+        .widgetList<Focus>(
+          find.descendant(of: checkbox, matching: find.byType(Focus)),
+        )
+        .map((focus) => focus.focusNode)
+        .nonNulls
+        .single
+        .requestFocus();
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
     await tester.pumpAndSettle();
