@@ -11,7 +11,7 @@ const double _width = 1600;
 
 /// The top or the bottom of a coloured band: a line of hills in the band's own
 /// colour, inked along the ridge, with a tuft of grass on a crest here and
-/// there and a little flower in a dip.
+/// there and flowers in the dips, which stand taller than the edge does.
 ///
 /// Every edge rolls differently, seeded by [seed] as every other sketch on the
 /// page is, so no two sections are cut with the same scissors.
@@ -93,10 +93,10 @@ class _Ridge {
     'Z',
   ].join();
 
-  /// The dips with a flower in them. The rest of the ridge is grass.
+  /// The dips with flowers in them. The rest of the ridge is grass.
   late final Set<int> _sown = {
     for (var i = 1; i < _tops.length - 1; i++)
-      if (_tops[i].$2 >= 29 && _random.nextDouble() < .7) i,
+      if (_tops[i].$2 >= 28 && _random.nextDouble() < .85) i,
   };
 
   /// Three blades to a tuft, growing where the hill is about level.
@@ -105,40 +105,93 @@ class _Ridge {
       if (!_sown.contains(i) && _random.nextDouble() < .7) _tuft(i),
   ].join();
 
-  /// Five round petals on a stem, small enough to stand in a dip.
+  /// The flowers in the dips, a clump in most and one alone in the others.
   late final String flowers = [
-    for (final i in _sown) _flower(i),
+    for (final i in _sown) ..._clump(i),
   ].join();
 
   static const _petals = ['pink', 'sun', 'lilac', 'tangerine', 'sky'];
 
-  String _flower(int i) {
-    final (x, y, _) = _tops[i];
-    final foot = x + _between(-26, 26);
-    final (atX, atY) = (foot + _between(-3, 3), y - _between(18, 20));
-    final petal = _petals[_random.nextInt(_petals.length)];
-    final heart = petal == 'sun' ? 'pink' : 'sun';
-    final turn = _random.nextDouble() * math.pi;
-    final petals = StringBuffer();
-    for (var i = 0; i < 5; i++) {
-      final angle = turn + i * math.pi * 2 / 5;
-      petals.write(
-        'M${_n(atX + 4.8 * math.cos(angle))} '
-        '${_n(atY + 4.8 * math.sin(angle))}h0',
-      );
-    }
+  /// A tall flower in the dip at [i] with a shorter one or two beside it, no
+  /// two of a colour.
+  List<String> _clump(int i) {
+    final beside = _random.nextDouble() < .8 ? 1 + _random.nextInt(2) : 0;
+    final side = _random.nextBool() ? 1 : -1;
+    var petal = _random.nextInt(_petals.length);
+    final middle = _tops[i].$1 + _between(-16, 16);
+    final places = [
+      (middle, beside == 0 ? _between(1.3, 1.7) : _between(1.9, 2.3)),
+      if (beside > 0) (middle + side * _between(25, 31), _between(1.1, 1.4)),
+      if (beside > 1) (middle - side * _between(29, 36), _between(1.4, 1.7)),
+    ];
+    return [
+      for (final (at, tall) in places)
+        // Never on the sides of a phone's window, which shows the middle of
+        // the edge and would cut one in half.
+        if ((at - _width / 2).abs() < 158 || (at - _width / 2).abs() > 232)
+          _flower(
+            at,
+            _heightAt(at) + 2,
+            tall,
+            _petals[petal++ % _petals.length],
+            tulip: _random.nextInt(3) == 0,
+          ),
+    ];
+  }
+
+  /// How far down the ridge is at [x].
+  double _heightAt(double x) {
+    final next = _tops.indexWhere((top) => top.$1 > x);
+    if (next < 1) return _tops.last.$2;
+    final (fromX, from, _) = _tops[next - 1];
+    final (toX, to, _) = _tops[next];
+    final u = (x - fromX) / (toX - fromX);
+    return from + (to - from) * u * u * (3 - 2 * u);
+  }
+
+  /// A daisy or a [tulip] with its foot at ([x], [y]), about 24 pixels high
+  /// times [tall].
+  String _flower(
+    double x,
+    double y,
+    double tall,
+    String petal, {
+    required bool tulip,
+  }) {
+    final (atX, atY) = (_between(-2, 2), -_between(18, 20));
     final side = _random.nextBool() ? 1 : -1;
     final stem =
-        'M${_n(foot)} ${_n(y + 1)}Q${_n(foot)} ${_n(y - 9)} '
-        '${_n(atX)} ${_n(atY)}'
-        'M${_n(foot)} ${_n(y - 2)}q${3 * side} -5 ${9 * side} -5';
-    return [
-      '<g class="band-flower"><path d="$stem"/>',
-      '<path stroke="var(--rim)" stroke-width="8.6" d="$petals"/>',
-      '<path stroke="var(--$petal)" stroke-width="6" d="$petals"/>',
-      '<path stroke="var(--$heart)" stroke-width="5" ',
-      'd="M${_n(atX)} ${_n(atY)}h0"/></g>',
-    ].join();
+        'M0 0Q0 -10 ${_n(atX)} ${_n(atY)}'
+        'M0 -3q${3 * side} -5 ${8 * side} -5';
+    final head = StringBuffer();
+    if (tulip) {
+      head.write(
+        '<path fill="var(--$petal)" stroke="var(--rim)" stroke-width="1.1" '
+        'stroke-linejoin="round" d="M${_n(atX - 5.6)} ${_n(atY - 7)}'
+        'c-1.6 7 1 11 5.6 11s7.2-4 5.6-11l-3 3.4-2.6-4.6-2.6 4.6z"/>',
+      );
+    } else {
+      final heart = petal == 'sun' ? 'pink' : 'sun';
+      final turn = _random.nextDouble() * math.pi;
+      final petals = StringBuffer();
+      for (var i = 0; i < 5; i++) {
+        final angle = turn + i * math.pi * 2 / 5;
+        petals.write(
+          'M${_n(atX + 4.4 * math.cos(angle))} '
+          '${_n(atY + 4.4 * math.sin(angle))}h0',
+        );
+      }
+      final heartAt = 'M${_n(atX)} ${_n(atY)}h0';
+      head
+        ..write('<path stroke="var(--rim)" stroke-width="7.8" d="$petals"/>')
+        ..write('<path stroke="var(--$petal)" stroke-width="5.8" d="$petals"/>')
+        ..write('<path stroke="var(--rim)" stroke-width="5.4" d="$heartAt"/>')
+        ..write(
+          '<path stroke="var(--$heart)" stroke-width="3.8" d="$heartAt"/>',
+        );
+    }
+    return '<g class="band-flower" transform="translate(${_n(x)} ${_n(y)}) '
+        'scale(${tall.toStringAsFixed(2)})"><path d="$stem"/>$head</g>';
   }
 
   String _tuft(int i) {

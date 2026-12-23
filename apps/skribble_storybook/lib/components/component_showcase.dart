@@ -567,7 +567,6 @@ class ShowcasePage extends HookWidget {
     required this.children,
     super.key,
     this.padding = const EdgeInsets.fromLTRB(16, 16, 16, 24),
-    this.lawn = true,
   });
 
   /// Which flowers grow at the foot of the page.
@@ -575,10 +574,6 @@ class ShowcasePage extends HookWidget {
 
   /// The space around the content.
   final EdgeInsets padding;
-
-  /// Whether the page ends in a lawn. A page that already shows a landscape
-  /// of its own leaves it out.
-  final bool lawn;
 
   /// The page's content, stacked from the top.
   final List<Widget> children;
@@ -590,11 +585,10 @@ class ShowcasePage extends HookWidget {
         padding: padding,
         sliver: SliverList.list(children: children),
       ),
-      if (lawn)
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: ShowcaseLawn(seed: seed),
-        ),
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: ShowcaseLawn(seed: seed),
+      ),
     ],
   );
 }
@@ -918,7 +912,6 @@ class ShowcaseMeadow extends HookWidget {
             : const [.84, .8, .9, .8])[seed % 4],
         trees: switch (landmark) {
           WiredMeadowLandmark.pines || WiredMeadowLandmark.windmill => 0,
-          WiredMeadowLandmark.fence => wide ? 2 : 0,
           _ => wide ? 1 : 0,
         },
         rainbow: rainbow,

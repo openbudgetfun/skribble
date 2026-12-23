@@ -82,6 +82,8 @@ enum Pen {
           hachureGap: gap,
           hachureAngle: angle,
           dashOffset: gap,
+          // Wide enough to read as dashes from across a card.
+          dashGap: gap * .75,
           zigzagOffset: gap * 0.6,
         ),
       ),

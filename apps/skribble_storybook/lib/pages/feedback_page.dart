@@ -392,20 +392,24 @@ class FeedbackPage extends HookWidget {
               ComponentShowcase(
                 title: 'Badge',
                 description: 'A count or a dot on the corner of an icon.',
-                child: const Row(
-                  children: [
-                    WiredBadge(
-                      label: '3',
-                      child: WiredIcon(icon: Icons.mail_outline, size: 32),
-                    ),
-                    SizedBox(width: 24),
-                    WiredBadge(
-                      child: WiredIcon(
-                        icon: Icons.notifications_none,
-                        size: 32,
+                // The count stands over its icon, towards the words above.
+                child: const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Row(
+                    children: [
+                      WiredBadge(
+                        label: '3',
+                        child: WiredIcon(icon: Icons.mail_outline, size: 32),
                       ),
-                    ),
-                  ],
+                      SizedBox(width: 24),
+                      WiredBadge(
+                        child: WiredIcon(
+                          icon: Icons.notifications_none,
+                          size: 32,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

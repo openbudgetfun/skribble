@@ -7,6 +7,7 @@ import 'design_tokens.g.dart';
 import 'doodles/doodle_geometry.dart';
 import 'doodles/doodle_raster.dart';
 import 'doodles/landmark_geometry.dart';
+import 'doodles/meadow_breeze.dart';
 import 'motion/wired_boil.dart';
 import 'motion/wired_curves.dart';
 import 'motion/wired_motion.dart';
@@ -42,9 +43,10 @@ import 'wired_theme_scope.dart';
 ///
 /// The sun rises and the flowers spring up once when the meadow first
 /// appears, then it rests. With motion off ([WiredMotion] or the platform's
-/// reduced-motion setting) it is simply there. The scenery ignores pointer
-/// events and stays silent to assistive technology unless it has a
-/// [semanticLabel].
+/// reduced-motion setting) it is simply there. A pointer that brushes past
+/// sways the flowers and a tap sends a gust through them, but the scenery
+/// never takes a pointer event from anything else, and it stays silent to
+/// assistive technology unless it has a [semanticLabel].
 class WiredMeadow extends HookWidget {
   /// Creates a meadow.
   const WiredMeadow({
@@ -59,6 +61,7 @@ class WiredMeadow extends HookWidget {
     this.trees = 0,
     this.clouds,
     this.visitors = true,
+    this.breeze = true,
     this.rainbow = false,
     this.skyWash,
     this.guest,
@@ -121,6 +124,10 @@ class WiredMeadow extends HookWidget {
   /// Whether a butterfly and birds visit by day, and fireflies by night.
   /// Turn them off in a small scene, or one of several side by side.
   final bool visitors;
+
+  /// Whether the flowers sway as a pointer brushes past them, and a tap sends
+  /// a gust through the meadow. The air is always still with motion off.
+  final bool breeze;
 
   /// Whether a rainbow of the theme's washes stands behind the hills by day.
   /// It keeps to the end half of the scene, on the side with more sky, and
@@ -191,6 +198,15 @@ class WiredMeadow extends HookWidget {
       return null;
     }, [grows]);
 
+    final vsync = useSingleTickerProvider();
+    final air = useMemoized(() => MeadowBreeze(vsync), [vsync]);
+    useEffect(() => air.dispose, [air]);
+    final blows = breeze && WiredMotion.enabledOf(context);
+    useEffect(() {
+      if (!blows) air.calm();
+      return null;
+    }, [air, blows]);
+
     final theme = WiredTheme.of(context);
     final colors = _MeadowColors.of(theme, skyWash);
     final child = this.child;
@@ -202,6 +218,7 @@ class WiredMeadow extends HookWidget {
           size: Size.infinite,
           painter: _MeadowPainter(
             growth: growth,
+            air: air,
             cache: scenes,
             spec: _MeadowSpec(
               ground: groundHeight,
@@ -237,7 +254,23 @@ class WiredMeadow extends HookWidget {
 
     final label = semanticLabel;
 
-    return ConstrainedBox(
+    /// Where [event] is along the width, and a ground height as a part of it.
+    /// Null above the flowers, where nothing would feel it.
+    (double, double)? touched(PointerEvent event) {
+      final size = context.size;
+      if (size == null || size.isEmpty) return null;
+      final at = event.localPosition;
+      if (at.dy < size.height - groundHeight * 1.2) return null;
+      return (at.dx / size.width, groundHeight / size.width);
+    }
+
+    void brush(PointerEvent event) {
+      if (touched(event) case (final x, final reach)) {
+        air.brush(x, event.localDelta.dx / groundHeight, reach: reach);
+      }
+    }
+
+    final meadow = ConstrainedBox(
       constraints: BoxConstraints(minHeight: height),
       child: Stack(
         fit: StackFit.passthrough,
@@ -269,7 +302,20 @@ class WiredMeadow extends HookWidget {
                           strokeWidth: theme.controlStrokeWidth,
                           seed: seed,
                         ),
-                        child: FittedBox(child: guest),
+                        // It rocks on its feet, which the grass hides.
+                        child: ListenableBuilder(
+                          listenable: air,
+                          builder: (context, child) => Transform.rotate(
+                            angle:
+                                air.leanAt(
+                                  rtl ? 1 - guestPosition : guestPosition,
+                                ) *
+                                .3,
+                            alignment: Alignment.bottomCenter,
+                            child: child,
+                          ),
+                          child: FittedBox(child: guest),
+                        ),
                       ),
                     ),
                   ),
@@ -292,6 +338,21 @@ class WiredMeadow extends HookWidget {
             ),
         ],
       ),
+    );
+
+    return Listener(
+      // It feels pointers without taking them from whatever is behind.
+      behavior: HitTestBehavior.translucent,
+      onPointerHover: blows ? brush : null,
+      onPointerMove: blows ? brush : null,
+      onPointerDown: blows
+          ? (event) {
+              if (touched(event) case (final x, final reach)) {
+                air.gust(x, reach: reach);
+              }
+            }
+          : null,
+      child: meadow,
     );
   }
 }
@@ -725,18 +786,20 @@ class _SceneCache {
 class _MeadowPainter extends CustomPainter {
   _MeadowPainter({
     required this.growth,
+    required this.air,
     required this.cache,
     required this.spec,
-  }) : super(repaint: growth);
+  }) : super(repaint: Listenable.merge([growth, air]));
 
   final Animation<double> growth;
+  final MeadowBreeze air;
   final _SceneCache cache;
   final _MeadowSpec spec;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    cache.of(spec, size).paint(canvas, size, growth.value);
+    cache.of(spec, size).paint(canvas, size, growth.value, air);
   }
 
   @override
@@ -753,6 +816,9 @@ class _Actor {
     this.from = Offset.zero,
     this.grows = false,
     this.lean = 0,
+    this.flex = 0,
+    this.drift = 0,
+    this.turns = false,
   });
 
   final RoughDrawing ink;
@@ -773,15 +839,27 @@ class _Actor {
   /// Its resting tilt, in radians.
   final double lean;
 
-  void paint(Canvas canvas, double growth) {
+  /// How much of the breeze's lean it takes, from 0 for something stiff.
+  final double flex;
+
+  /// How far a full lean of the breeze carries it sideways, for something in
+  /// the air.
+  final double drift;
+
+  /// Whether the breeze turns it about its origin, as it does a sail.
+  final bool turns;
+
+  void paint(Canvas canvas, double growth, double width, MeadowBreeze air) {
     final t = ((growth - start) / (end - start)).clamp(0.0, 1.0);
     if (grows && t == 0) return;
     final eased = WiredCurves.springy.transform(t);
-    final position = at + from * (1 - eased);
+    final blown = flex == 0 && drift == 0 ? 0.0 : air.leanAt(at.dx / width);
+    final position =
+        at + from * (1 - eased) + Offset(blown, -blown.abs() * .4) * drift;
     canvas
       ..save()
       ..translate(position.dx, position.dy)
-      ..rotate(lean * eased);
+      ..rotate((lean + blown * flex) * eased + (turns ? air.turn : 0));
     if (grows) canvas.scale(eased);
     ink.paint(canvas);
     canvas.restore();
@@ -793,7 +871,13 @@ class _Scene {
   _Scene(this.spec, this.size)
     : _random = math.Random(spec.seed),
       _wobble = spec.drawConfig.roughness.clamp(0, 3).toDouble() {
-    if (_landmark case final landmark?) _taken.add(landmark.box);
+    if (_landmark case final landmark?) {
+      final box = landmark.box;
+      // With some air over it, so nothing perches on top.
+      _taken.add(
+        Rect.fromLTRB(box.left, box.top - _g * .14, box.right, box.bottom),
+      );
+    }
     if (spec.sky) {
       _drawSky();
     } else if (spec.hills && size.height > _g * 2.4) {
@@ -820,7 +904,7 @@ class _Scene {
   double get _horizon => size.height - _g;
   _MeadowColors get _colors => spec.colors;
 
-  void paint(Canvas canvas, Size size, double growth) {
+  void paint(Canvas canvas, Size size, double growth, MeadowBreeze air) {
     canvas.save();
     if (spec.sky) {
       canvas.clipRRect(spec.corners.toRRect((Offset.zero & size).deflate(1)));
@@ -831,7 +915,7 @@ class _Scene {
       if (_horizon > 0) _paintAir(canvas, size);
     }
     for (final actor in _actors) {
-      actor.paint(canvas, growth);
+      actor.paint(canvas, growth, size.width, air);
     }
     canvas.restore();
     _frame?.paint(canvas);
@@ -1072,7 +1156,7 @@ class _Scene {
         ),
       );
     }
-    if (spec.rainbow && !_colors.night) _drawRainbow(x);
+    if (spec.rainbow && !_colors.night) _drawRainbow();
     if (spec.clouds) _drawClouds(x);
   }
 
@@ -1102,11 +1186,12 @@ class _Scene {
     }
   }
 
-  /// A bow over the hills in the colours of the washes, on the side of
-  /// [sun] with more open sky.
-  void _drawRainbow(double sun) {
+  /// Where the rainbow stands: on the side of the sun with more open sky.
+  /// Null without one, or where the sky has no room for it.
+  late final ({double middle, double outer, double band})? _bow = () {
+    if (!spec.rainbow || !spec.sky) return null;
+    final sun = _sunX;
     final band = _g * .15;
-    final count = _colors.rainbow.length;
     final outer = math.min(
       _g * 1.5,
       // On a phone the words fill the sky, so the bow keeps under them.
@@ -1114,15 +1199,24 @@ class _Scene {
           ? (_horizon + _g * .2) * .42
           : _horizon + _g * .2 - _g * .1,
     );
-    if (outer < band * (count + 2)) return;
+    if (outer < band * (_colors.rainbow.length + 2)) return null;
     final open = spec.cloudsFrom < 0
         ? (0.0, size.width * -spec.cloudsFrom)
         : (size.width * spec.cloudsFrom, size.width);
     final middle = sun - open.$1 > open.$2 - sun
         ? math.max(open.$1 + outer * .7, sun - outer - _g * 1.1)
         : math.min(open.$2 - outer * .7, sun + outer + _g * 1.1);
+    return (middle: middle, outer: outer, band: band);
+  }();
+
+  /// A bow over the hills in the colours of the washes.
+  void _drawRainbow() {
+    final bow = _bow;
+    if (bow == null) return;
+    final (:middle, :outer, :band) = bow;
+    final count = _colors.rainbow.length;
     final foot = _horizon + _g * .2;
-    List<Op> bow(double radius) => _smooth([
+    List<Op> arc(double radius) => _smooth([
       for (var step = 0; step <= 12; step++)
         Offset.fromDirection(math.pi + math.pi * step / 12, radius),
     ], wobble: .5);
@@ -1135,14 +1229,14 @@ class _Scene {
               color: color,
               // A little overlap, so no sky shows between the bands.
               width: band * 1.12 / spec.strokeWidth,
-              strokes: [bow(outer - band * (i + .5))],
+              strokes: [arc(outer - band * (i + .5))],
             ),
           // Inked like everything else in the scene, band by band.
           _ink(
             const [],
             color: _colors.ink,
             strokes: [
-              for (var i = 0; i <= count; i++) bow(outer - band * i),
+              for (var i = 0; i <= count; i++) arc(outer - band * i),
             ],
           ),
         ]),
@@ -1428,46 +1522,69 @@ class _Scene {
     // Drawn by a hand of its own, so putting one in redraws nothing else.
     final hand = _random;
     _random = math.Random(spec.seed);
-    Offset at(LandmarkPoint p) => Offset(
-      p.$1 * tall,
-      -p.$2 * tall +
-          (ground == LandmarkGround.crest ? crest(x + p.$1 * tall) - foot : 0),
-    );
+    final airborne = ground == LandmarkGround.sky;
     _actors.add(
       _Actor(
-        RoughDrawing.layers([
-          for (final part in shape.shapes)
-            () {
-              final points = [for (final point in part.points) at(point)];
-              final ops = part.smooth
-                  ? _smooth(points, closed: part.closed, wobble: .3)
-                  : _sides(points, closed: part.closed);
-              final color = _colors.landmark(part.paint);
-              return part.closed
-                  ? _ink(
-                      [ops],
-                      fill: color,
-                      color: _colors.ink,
-                      width: part.width,
-                      outlined: part.outlined,
-                    )
-                  : _ink(
-                      const [],
-                      color: color,
-                      width: part.width,
-                      strokes: [ops],
-                    );
-            }(),
-        ]),
+        _parts(shape.shapes, (p) {
+          final bend = ground == LandmarkGround.crest
+              ? crest(x + p.$1 * tall) - foot
+              : 0.0;
+          return Offset(p.$1 * tall, -p.$2 * tall + bend);
+        }),
         Offset(x, foot),
         start: .15,
         end: .75,
-        from: ground == LandmarkGround.sky ? Offset(_g, 0) : Offset.zero,
-        grows: ground != LandmarkGround.sky,
+        from: airborne ? Offset(_g, 0) : Offset.zero,
+        grows: !airborne,
+        drift: airborne ? _g * .5 : 0,
       ),
     );
+    if (shape.sails.isNotEmpty) {
+      final hub = Offset(shape.hub.$1, -shape.hub.$2) * tall;
+      _actors.add(
+        _Actor(
+          _parts(shape.sails, (p) => Offset(p.$1, -p.$2) * tall),
+          Offset(x, foot) + hub,
+          start: .15,
+          end: .75,
+          // Up from the foot, along with what holds them.
+          from: -hub,
+          grows: true,
+          turns: true,
+        ),
+      );
+    }
     _random = hand;
   }
+
+  /// The ink of a landmark's [shapes], with each point placed by [at].
+  RoughDrawing _parts(
+    List<LandmarkShape> shapes,
+    Offset Function(LandmarkPoint point) at,
+  ) => RoughDrawing.layers([
+    for (final part in shapes)
+      () {
+        final points = [for (final point in part.points) at(point)];
+        final ops = part.smooth
+            ? _smooth(points, closed: part.closed, wobble: .3)
+            : _sides(points, closed: part.closed);
+        final color = _colors.landmark(part.paint);
+        return part.closed
+            ? _ink(
+                [ops],
+                fill: color,
+                color: _colors.ink,
+                width: part.width,
+                outlined: part.outlined,
+              )
+            : _ink(
+                const [],
+                color: color,
+                width: part.width,
+                strokes: [ops],
+              );
+      }(),
+  ]);
 
   void _drawHills() {
     if (spec.hills) _drawFarHills();
@@ -1520,8 +1637,9 @@ class _Scene {
                 tall: _between(0, 1),
               ),
       ],
-      height: (.22, .34),
+      height: (.26, .36),
       start: .25,
+      away: true,
     );
   }
 
@@ -1593,10 +1711,14 @@ class _Scene {
         continue;
       }
       if (_landmark case final landmark?
-          when landmark.shape.ground != LandmarkGround.crest &&
-              (x - landmark.x).abs() <
-                  landmark.shape.half * landmark.tall + tall * .42) {
+          when (x - landmark.x).abs() <
+              landmark.shape.half * landmark.tall + tall * .42) {
         continue;
+      }
+      // Under the middle of a rainbow or clear of it, never across its foot.
+      if (_bow case final bow?) {
+        final away = (x - bow.middle).abs();
+        if (away > bow.outer * .3 && away < bow.outer + tall * .5) continue;
       }
       if (places.any((other) => (x - other.x).abs() < tall * .8)) continue;
       places.add((x: x, tall: tall * (places.length.isEven ? 1 : .82)));
@@ -1620,7 +1742,10 @@ class _Scene {
         when _under && landmark.shape.ground != LandmarkGround.lawn)
       (x: landmark.x, reach: landmark.shape.half * landmark.tall + _g * .1)
     else if (_landmark case final landmark? when landmark.shape.clear > 0)
-      (x: landmark.x, reach: landmark.shape.clear * landmark.tall),
+      (
+        x: landmark.x,
+        reach: landmark.shape.clear * landmark.tall + (_under ? _g * .14 : 0),
+      ),
   ];
 
   /// Whether the lawn at [x] is under a pond or a path.
@@ -1653,6 +1778,7 @@ class _Scene {
           start: .2 + i * .04,
           end: (.75 + i * .04).clamp(.75, 1.0),
           grows: true,
+          flex: .16,
         ),
       );
     }
@@ -1861,17 +1987,19 @@ class _Scene {
     }
   }
 
-  /// Where every flower so far stands.
-  final List<double> _stems = [];
+  /// Where every flower so far holds its head.
+  final List<Offset> _heads = [];
 
   /// Grows a flower at each of [places] along a hill, a little unevenly, like
   /// seeds thrown by hand. [height] is the range between a low flower and a
-  /// tall one, in ground heights.
+  /// tall one, in ground heights. The smaller flowers of a hill further off
+  /// are [away].
   void _plant(
     double Function(double x) crest,
     List<({double x, double tall})> places, {
     required (double, double) height,
     required double start,
+    bool away = false,
   }) {
     if (places.isEmpty) return;
     final palette = _colors.flowers;
@@ -1881,12 +2009,19 @@ class _Scene {
       // A flower grows beside a trunk or the guest, never in front of it, and
       // leaves the sun or moon its face.
       var home = place.x;
-      for (final (:x, :reach) in [
+      final kept = [
         ..._standing,
         if (spec.sky) (x: _sunX, reach: _g * .56),
-      ]) {
+        // One further away would peep between the pickets of a fence.
+        if (_landmark case final landmark?
+            when away && landmark.shape.ground == LandmarkGround.crest)
+          (x: landmark.x, reach: landmark.shape.half * landmark.tall + _g * .2),
+      ];
+      for (final (:x, :reach) in kept) {
         if ((home - x).abs() < reach) home = home < x ? x - reach : x + reach;
       }
+      // Two that stand close leave no room between them.
+      if (kept.any((it) => (home - it.x).abs() < it.reach - _g * .08)) continue;
       // Of a few places near its own, a flower takes the clearest, so one
       // rarely hides another's face.
       var at = home;
@@ -1912,25 +2047,41 @@ class _Scene {
         at = candidate;
         room = clear;
       }
-      // Where every place is taken the seed does not sprout, so no two
-      // flowers share a stem.
-      if (_stems.any((stem) => (stem - at).abs() < _g * .2)) continue;
-      _stems.add(at);
-      // Flowers in front of the sun, the moon, or a tree stay low, so its
-      // face is clear.
+      // Flowers in front of the sun, the moon, a tree, or a landmark on the
+      // hills stay low, so its face is clear.
       final shaded =
           spec.sky && (at - _sunX).abs() < _g * .5 ||
-          _treePlaces.any((tree) => (at - tree.x).abs() < tree.tall * .5);
+          _treePlaces.any(
+            (tree) => (at - tree.x).abs() < tree.tall * .46 + _g * .16,
+          ) ||
+          switch (_landmark) {
+            final landmark?
+                when landmark.shape.ground != LandmarkGround.sky &&
+                    landmark.shape.ground != LandmarkGround.lawn =>
+              (at - landmark.x).abs() <
+                  landmark.shape.half * landmark.tall + _g * .26,
+            _ => false,
+          };
       final tall =
           _g *
           (shaded
-              ? height.$1 * .8
+              // One already far away would shrink to a speck.
+              ? height.$1 * (away ? 1 : .8)
               : height.$1 + (height.$2 - height.$1) * place.tall);
       final sprout = start + .35 * (at / size.width).clamp(0.0, 1.0);
       final root = crest(at) + _g * _between(.05, .16);
-      _taken.add(
-        Rect.fromCircle(center: Offset(at, root - tall), radius: _g * .19),
-      );
+      // Where every place is taken the seed does not sprout, so no flower
+      // shares a stem with another or hides its face.
+      final head = Offset(at, root - tall);
+      if (_heads.any(
+        (other) =>
+            (other.dx - at).abs() < _g * .2 ||
+            (other - head).distance < _g * .32,
+      )) {
+        continue;
+      }
+      _heads.add(head);
+      _taken.add(Rect.fromCircle(center: head, radius: _g * .19));
       _actors.add(
         _Actor(
           _flower(tall, palette[turn++ % palette.length], index++ % 4),
@@ -1939,6 +2090,8 @@ class _Scene {
           end: (sprout + .3).clamp(.3, 1.0),
           grows: true,
           lean: _between(-.1, .1),
+          // A tall flower bends further than a short one.
+          flex: .5 + tall / _g * .7,
         ),
       );
     }
@@ -2101,7 +2254,7 @@ class _Scene {
     for (var place = spec.crowded ? .46 : .3; place <= .9; place += .02) {
       // With content at the start, the sky past the end of its words is open.
       final open = !spec.crowded || (spec.clouds && place >= .58);
-      for (final lift in open ? [1.22, 1.32, 1.44] : [1.14, 1.02]) {
+      for (final lift in open ? [1.22, 1.32, 1.44, 1.58] : [1.14, 1.02]) {
         final at = Offset(
           size.width * (spec.rtl ? 1 - place : place),
           size.height - _g * lift,
@@ -2120,7 +2273,8 @@ class _Scene {
         }
       }
     }
-    if (bestRoom < 0) return;
+    // Where it would settle on something it flies off instead.
+    if (bestRoom < _g * .03) return;
     final wings = _colors.flowers.first;
     _actors.add(
       _Actor(
@@ -2134,6 +2288,8 @@ class _Scene {
         start: .45,
         from: Offset(-_g * 1.4, -_g * .5),
         lean: .35,
+        flex: .8,
+        drift: _g * .7,
       ),
     );
   }

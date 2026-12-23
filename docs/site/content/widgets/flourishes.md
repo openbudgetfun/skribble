@@ -88,6 +88,7 @@ const WiredMeadow(sky: false, height: 160, groundHeight: 56)
 | `landmark`         | `WiredMeadowLandmark?` | `null`               | Something that makes this meadow a place of its own, such as a cottage. See [Give each scene its own landmark](#give-each-scene-its-own-landmark). |
 | `landmarkPosition` | `double`               | `.7`                 | Where the landmark stands, as a fraction of the width from the start edge.                                                                         |
 | `clouds`           | `bool?`                | `null`               | Whether clouds and birds drift by. Null draws them only without a `child`.                                                                         |
+| `breeze`           | `bool`                 | `true`               | Whether the flowers sway as a pointer brushes past, and a tap sends a gust through them.                                                           |
 | `visitors`         | `bool`                 | `true`               | Whether a butterfly visits by day and fireflies by night. Turn them off in one of several small scenes.                                            |
 | `rainbow`          | `bool`                 | `false`              | Whether a rainbow of the theme's washes stands behind the hills by day, where the sky has room for one.                                            |
 | `skyWash`          | `Color?`               | `null`               | The wash that colours the sky, such as `theme.accentAt(0)` for a pink dawn.                                                                        |
@@ -99,7 +100,13 @@ const WiredMeadow(sky: false, height: 160, groundHeight: 56)
 | `duration`         | `Duration`             | `1400ms`             | How long the sunrise and the flowers take. Zero draws them at rest.                                                                                |
 | `semanticLabel`    | `String?`              | `null`               | A description for scenery that means something. Null keeps it silent.                                                                              |
 
-The sun rises and the flowers spring up once when the meadow first appears, then nothing moves. With motion off, or the platform's reduced-motion setting, the scene is simply there. It mirrors in right-to-left layouts, and its scenery never takes a tap.
+The sun rises and the flowers spring up once when the meadow first appears, then nothing moves until someone touches it. It mirrors in right-to-left layouts.
+
+### Brush past the flowers
+
+Move a pointer through the grass and the flowers lean with it, then swing back until they are still. A tap or a click sends a gust out both ways: the flowers bow as it passes, the guest rocks on its feet, the butterfly is carried along, and the sails of a windmill turn. Nothing ticks once the air is still, so a meadow that nobody touches costs nothing.
+
+The scenery only feels the pointer. It never takes a tap from its `child` or from anything behind it, and the open sky feels nothing. With `breeze: false`, with [motion off](/core/motion), or with the platform's reduced-motion setting, the meadow stays still, and with motion off it is also simply there, without its sunrise.
 
 Keep it to one meadow on a screen. Several side by side, or one behind running text, stop being a treat.
 
@@ -127,7 +134,7 @@ const WiredMeadow(
 | `stall`    | A market stall under a striped awning.                      |
 | `pines`    | Three pines on the hill.                                    |
 
-A landmark is drawn with the scene's own pen in the theme's washes, and it grows up with the flowers. Trees, clouds, and tall flowers leave it room, and it mirrors in right-to-left layouts. Beside a `child` that fills the width, such as a headline on a phone, it is drawn small enough to stay under the last line, and the `balloon`, which needs open sky, is left out. A scene without `hills` has ground for the `pond` and the `path` only, and a scene too low for a landmark goes without.
+A landmark is drawn with the scene's own pen in the theme's washes, and it grows up with the flowers. Trees, clouds, and tall flowers leave it room, so its face is never hidden, and it mirrors in right-to-left layouts. Beside a `child` that fills the width, such as a headline on a phone, it is drawn small enough to stay under the last line, and the `balloon`, which needs open sky, is left out. A scene without `hills` has ground for the `pond` and the `path` only, and a scene too low for a landmark goes without.
 
 ## Reveal the ink
 

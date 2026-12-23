@@ -95,10 +95,14 @@ class HomePage extends HookWidget {
             builder: (context, box) => Row(
               children: [
                 Expanded(
-                  child: WiredSearchBar(
-                    controller: searchController,
-                    hintText: 'Search notes...',
-                    onChanged: (value) => searchQuery.value = value,
+                  child: ConstrainedBox(
+                    // As tall as the button beside it.
+                    constraints: const BoxConstraints(minHeight: 56),
+                    child: WiredSearchBar(
+                      controller: searchController,
+                      hintText: 'Search notes...',
+                      onChanged: (value) => searchQuery.value = value,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -332,7 +336,7 @@ class _Tips extends HookWidget {
             const SizedBox(height: 4),
             Text(
               'Tap a note to edit it. Swipe it left, or tap its bin, to '
-              'delete it.',
+              'delete it. For night paper, look in Settings.',
               style: TextStyle(
                 fontSize: 16,
                 color: WiredTheme.of(context).secondaryTextColor,
