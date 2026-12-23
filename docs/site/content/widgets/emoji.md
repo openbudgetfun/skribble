@@ -235,6 +235,16 @@ final heart = WiredEmoji('❤️', size: 48, palette: pastel);
 
 Palettes compare by value, so building one inside `build` still reuses cached drawings.
 
+### On a dark page
+
+Emoji outlines are plum ink, which would vanish on night paper. Where nothing else shows an emoji's shape, `WiredEmoji`, `WiredAnimatedEmoji`, and `WiredEmojiText` borrow the theme's own ink:
+
+- A line drawn straight onto the page, such as all of 🫥 or 🕸️, turns light.
+- A dark shape that meets the page, such as 🖤, 🐈‍⬛, or a head of dark hair, stays dark and gets a thin light rim.
+- An emoji with colours of its own, such as 😀, looks the same by day and by night.
+
+This follows the theme, so an emoji on a bright card under `theme.inkOn(wash)` keeps its dark ink. Pass `EmojiPalette.skribble.copyWith(bareInk: color)` to choose that pen yourself.
+
 ---
 
 ## Drawing emoji yourself
@@ -252,6 +262,7 @@ void paintWink(Canvas canvas, WiredThemeData theme) {
     SkribbleEmoji.lookup('😀')!,
     size: 96,
     config: emojiDrawConfig(theme, 96),
+    palette: EmojiPalette.skribble.on(theme),
   );
   drawing.paint(
     canvas,
@@ -260,7 +271,7 @@ void paintWink(Canvas canvas, WiredThemeData theme) {
 }
 ```
 
-`drawing.parts` lists the parts a drawing has.
+`drawing.parts` lists the parts a drawing has. `EmojiPalette.on(theme)` keeps dark ink in sight on a dark page, as the widgets do.
 
 ---
 

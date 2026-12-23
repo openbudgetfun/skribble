@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show immutable, mapEquals;
+import 'package:skribble/skribble.dart' show WiredThemeData;
 
 /// A named colour in skribble's emoji palette.
 ///
@@ -352,6 +353,7 @@ final class EmojiPalette {
     required this.skins,
     required this.skinShades,
     required this.hairs,
+    this.bareInk,
   });
 
   /// Colours for every token except the person tokens.
@@ -365,6 +367,18 @@ final class EmojiPalette {
 
   /// Hair colour for each tone.
   final Map<EmojiSkinTone, Color> hairs;
+
+  /// The pen for lines drawn straight onto a dark page, or null on a light one.
+  ///
+  /// Ink over an emoji's own colours keeps [EmojiToken.ink]. A line with
+  /// nothing under it, such as the whole of a dotted-line face, is drawn in
+  /// this colour, and a dark shape that meets the page, such as a black heart
+  /// or a head of hair, gets a rim of it. Without it, dark ink vanishes on
+  /// dark paper.
+  ///
+  /// `WiredEmoji` and `WiredAnimatedEmoji` set it to the theme's ink on a dark
+  /// page, so you only need it when you draw emoji yourself.
+  final Color? bareInk;
 
   /// Resolves [token] for the first person's [tone] and the second's [tone2].
   Color colorOf(
@@ -388,7 +402,8 @@ final class EmojiPalette {
           mapEquals(colors, other.colors) &&
           mapEquals(skins, other.skins) &&
           mapEquals(skinShades, other.skinShades) &&
-          mapEquals(hairs, other.hairs);
+          mapEquals(hairs, other.hairs) &&
+          bareInk == other.bareInk;
 
   @override
   int get hashCode => Object.hash(
@@ -396,6 +411,7 @@ final class EmojiPalette {
     Object.hashAllUnordered(skins.entries.map(_entryHash)),
     Object.hashAllUnordered(skinShades.entries.map(_entryHash)),
     Object.hashAllUnordered(hairs.entries.map(_entryHash)),
+    bareInk,
   );
 
   static int _entryHash(MapEntry<Object, Color> entry) =>
@@ -410,12 +426,28 @@ final class EmojiPalette {
     Map<EmojiSkinTone, Color> skins = const {},
     Map<EmojiSkinTone, Color> skinShades = const {},
     Map<EmojiSkinTone, Color> hairs = const {},
+    Color? bareInk,
   }) => EmojiPalette(
     colors: {...this.colors, ...colors},
     skins: {...this.skins, ...skins},
     skinShades: {...this.skinShades, ...skinShades},
     hairs: {...this.hairs, ...hairs},
+    bareInk: bareInk ?? this.bareInk,
   );
+
+  /// This palette on [theme]'s page: with the theme's ink as [bareInk] when
+  /// that ink is light, and unchanged when it is dark or [bareInk] is already
+  /// set.
+  EmojiPalette on(WiredThemeData theme) =>
+      bareInk != null || theme.textColor.computeLuminance() < 0.4
+      ? this
+      : EmojiPalette(
+          colors: colors,
+          skins: skins,
+          skinShades: skinShades,
+          hairs: hairs,
+          bareInk: theme.textColor,
+        );
 
   /// skribble's marker palette.
   static const EmojiPalette skribble = EmojiPalette(

@@ -165,31 +165,39 @@ class WiredLoadingPage extends HookWidget {
                 description:
                     'One pencilled block. Line a few up in the shape of what '
                     'is coming.',
-                child: Column(
-                  spacing: 16,
-                  children: [
-                    for (final lines in const [
-                      [.7, .95],
-                      [.5, .8],
-                      [.62, .9],
-                    ])
-                      Row(
-                        spacing: 14,
-                        children: [
-                          const WiredSkeleton(
-                            width: 44,
-                            height: 44,
-                            borderRadius: BorderRadius.all(Radius.circular(22)),
-                          ),
-                          Expanded(
-                            child: SizedBox(
-                              height: 38,
-                              child: _SkeletonLines(lines),
+                child: WiredCard(
+                  height: null,
+                  color: theme.fillColor,
+                  seed: 3,
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    spacing: 16,
+                    children: [
+                      for (final lines in const [
+                        [.7, .95],
+                        [.5, .8],
+                        [.62, .9],
+                      ])
+                        Row(
+                          spacing: 14,
+                          children: [
+                            const WiredSkeleton(
+                              width: 44,
+                              height: 44,
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(22),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                  ],
+                            Expanded(
+                              child: SizedBox(
+                                height: 38,
+                                child: _SkeletonLines(lines),
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ],

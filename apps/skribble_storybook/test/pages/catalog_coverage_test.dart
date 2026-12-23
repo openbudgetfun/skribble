@@ -198,7 +198,18 @@ void main() {
       expect(sample().style!.fontVariations!.first.value, 750);
       await press(tester, 'Cursive');
       expect(sample().style!.fontVariations!.last.value, 1);
-      await press(tester, 'Reset axes');
+      final slant = tester
+          .widgetList<WiredSlider>(find.byType(WiredSlider))
+          .last;
+      expect(slant.value, 0, reason: 'upright is an empty slider');
+      slant.onChanged!(15);
+      await tester.pump();
+      expect(find.text('Slant: 15°'), findsOneWidget);
+      expect(sample().style!.fontVariations![3].value, -15);
+      await press(tester, 'Poster');
+      expect(sample().style!.fontVariations!.first.value, 900);
+      expect(sample().style!.fontVariations![3].value, 0);
+      await press(tester, 'Plain');
       expect(sample().style!.fontVariations!.first.value, 400);
       expect(sample().style!.fontVariations!.last.value, 0.5);
       expect(tester.takeException(), isNull);

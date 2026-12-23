@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
+
 void main() {
   testWidgets('small solid icons have stable, seed-dependent contours', (
     tester,
@@ -190,6 +192,35 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull, reason: 'gap $gap');
+    }
+  });
+
+  testWidgets('a set with a larger viewBox takes the same pen', (tester) async {
+    // The same key, on a 24-unit grid and on one 40 times as fine.
+    const small = WiredSvgIconData(
+      width: 24,
+      height: 24,
+      primitives: [WiredSvgPrimitive.path('M4 4h16v16h-16z')],
+    );
+    const large = WiredSvgIconData(
+      width: 960,
+      height: 960,
+      primitives: [WiredSvgPrimitive.path('M160 160h640v640h-640z')],
+    );
+    for (final style in WiredIconFillStyle.values) {
+      Future<PaintedPixels> draw(WiredSvgIconData data) => paintWired(
+        tester,
+        WiredSvgIcon(
+          data: data,
+          size: 48,
+          color: const Color(0xFF000000),
+          markerColor: const Color(0xFFFFDD00),
+          fillStyle: style,
+        ),
+      );
+      final pixels = await draw(small);
+      expect(pixels.count(const Color(0xFF000000)), greaterThan(60));
+      expect((await draw(large)).bytes, pixels.bytes, reason: style.name);
     }
   });
 }

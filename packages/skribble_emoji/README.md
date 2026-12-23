@@ -13,7 +13,7 @@ const WiredEmojiText('Shipped it 🚀 and the team ❤️ it');
 - `WiredEmoji` draws one emoji and reads its Unicode name to screen readers. Text that is not an emoji falls back to the platform's rendering.
 - `WiredEmojiText` draws text with every emoji in it replaced by a `WiredEmoji` sized to the font.
 - `SkribbleEmoji` is the catalog: `lookup`, `named`, `inGroup`, `search`, and `withTone`.
-- `EmojiPalette` restyles every emoji at once by changing what each colour role (`ink`, `yellow`, `skin`, …) looks like.
+- `EmojiPalette` restyles every emoji at once by changing what each colour role (`ink`, `yellow`, `skin`, …) looks like. On a dark theme, ink that would vanish into the page is drawn light instead.
 - `EmojiDrawing` prepares an emoji for your own painters, with named parts (`eyes`, `mouth`, `hand`, …) that a pose can move.
 
 See the [emoji guide](https://openbudgetfun.github.io/skribble/widgets/emoji) for live examples.

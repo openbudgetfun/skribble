@@ -175,13 +175,14 @@ class _WiredAnimatedEmojiState extends State<WiredAnimatedEmoji>
     final theme = WiredTheme.of(context);
     final config = widget.drawConfig ?? emojiDrawConfig(theme, widget.size);
     final weight = emojiPenWeight(context, theme, widget.weight);
+    final palette = widget.palette.on(theme);
     final inkings = [
       for (var inking = 0; inking < (widget.boil ? _boilInkings : 1); inking++)
         emojiDrawingFor(
           entry,
           size: widget.size,
           config: config,
-          palette: widget.palette,
+          palette: palette,
           weight: weight,
           inking: inking,
         ),

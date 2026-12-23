@@ -1433,22 +1433,7 @@ const Map<String, List<String>> _svgAliases = <String, List<String>>{
 _GeneratedIconData _parseSvgIcon(File file) {
   final document = XmlDocument.parse(file.readAsStringSync());
   final root = document.rootElement;
-  final viewBox = root.getAttribute('viewBox');
-
-  var width = _parseDouble(root.getAttribute('width')) ?? 24;
-  var height = _parseDouble(root.getAttribute('height')) ?? 24;
-
-  if (viewBox != null) {
-    final parts = viewBox
-        .split(RegExp(r'[\s,]+'))
-        .where((part) => part.isNotEmpty)
-        .toList(growable: false);
-
-    if (parts.length == 4) {
-      width = double.parse(parts[2]);
-      height = double.parse(parts[3]);
-    }
-  }
+  final size = _resolveSvgSize(root);
 
   final primitives = _collectPrimitives(
     root,
@@ -1456,11 +1441,99 @@ _GeneratedIconData _parseSvgIcon(File file) {
   );
 
   return _GeneratedIconData(
-    width: width,
-    height: height,
-    primitives: primitives,
+    width: size.width,
+    height: size.height,
+    // Icon data has no origin of its own, so a viewBox that starts anywhere
+    // else, as Material Symbols' `0 -960 960 960` does, moves its drawing.
+    primitives: size.minX == 0 && size.minY == 0
+        ? primitives
+        : [
+            for (final primitive in primitives)
+              primitive.shifted(-size.minX, -size.minY),
+          ],
   );
 }
+
+/// SVG path [data] moved by [dx] and [dy].
+///
+/// Only absolute coordinates change, and the first command, which is absolute
+/// however it is written.
+String movePathDataForTest(String data, double dx, double dy) =>
+    _movePathData(data, dx, dy);
+
+String _movePathData(String data, double dx, double dy) {
+  // Which axis each of a command's arguments is on, or null for one that is
+  // not a coordinate.
+  const x = 0;
+  const y = 1;
+  const arguments = <String, List<int?>>{
+    'M': [x, y],
+    'L': [x, y],
+    'H': [x],
+    'V': [y],
+    'C': [x, y, x, y, x, y],
+    'S': [x, y, x, y],
+    'Q': [x, y, x, y],
+    'T': [x, y],
+    'A': [null, null, null, null, null, x, y],
+  };
+  final moved = StringBuffer();
+  var first = true;
+  for (final segment in RegExp(
+    '([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)',
+  ).allMatches(data)) {
+    final command = segment[1]!;
+    final rest = segment[2]!;
+    final axes = arguments[command];
+    if (axes == null && !first) {
+      moved.write(segment[0]);
+      continue;
+    }
+    // A leading `m` is absolute, and any pairs after it are relative lines.
+    final layout = axes ?? arguments['M']!;
+    final numbers = _pathNumbers(rest, arc: command == 'A');
+    moved
+      ..write(command)
+      ..writeAll([
+        for (final (index, value) in numbers.indexed)
+          _pathNumber(
+            value +
+                switch (axes == null && index >= 2
+                    ? null
+                    : layout[index % layout.length]) {
+                  x => dx,
+                  y => dy,
+                  _ => 0,
+                },
+          ),
+      ], ' ');
+    first = false;
+  }
+  return moved.toString();
+}
+
+/// The numbers after one path command. An [arc]'s two flags may run into the
+/// number after them.
+List<double> _pathNumbers(String arguments, {required bool arc}) {
+  final number = RegExp(r'[\s,]*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)');
+  final flag = RegExp(r'[\s,]*([01])');
+  final numbers = <double>[];
+  var at = 0;
+  while (true) {
+    final slot = numbers.length % 7;
+    final next = (arc && (slot == 3 || slot == 4) ? flag : number)
+        .matchAsPrefix(arguments, at);
+    if (next == null) return numbers;
+    numbers.add(double.parse(next[1]!));
+    at = next.end;
+  }
+}
+
+/// [value] to four decimals, as short as it can be written.
+String _pathNumber(double value) => value
+    .toStringAsFixed(4)
+    .replaceFirst(RegExp(r'\.?0+$'), '')
+    .replaceFirst(RegExp(r'^-0$'), '0');
 
 List<_PrimitiveData> _collectPrimitives(
   XmlElement element, {
@@ -2530,7 +2603,8 @@ String _normalizeSvgForRough({
   final group = XmlElement(XmlName('g'), <XmlAttribute>[
     XmlAttribute(
       XmlName('transform'),
-      'scale(${_formatDouble(scaleX)} ${_formatDouble(scaleY)})',
+      'scale(${_formatDouble(scaleX)} ${_formatDouble(scaleY)}) '
+      'translate(${_formatDouble(0 - size.minX)} ${_formatDouble(0 - size.minY)})',
     ),
   ], wrappedChildren);
   root.children.add(group);
@@ -2589,6 +2663,8 @@ void _scaleRoughSvgBackToTarget({
 _ResolvedSvgSize _resolveSvgSize(XmlElement root) {
   var width = _parseDouble(root.getAttribute('width')) ?? 24;
   var height = _parseDouble(root.getAttribute('height')) ?? 24;
+  var minX = 0.0;
+  var minY = 0.0;
 
   final viewBox = root.getAttribute('viewBox');
 
@@ -2599,12 +2675,19 @@ _ResolvedSvgSize _resolveSvgSize(XmlElement root) {
         .toList(growable: false);
 
     if (parts.length == 4) {
+      minX = double.parse(parts[0]);
+      minY = double.parse(parts[1]);
       width = double.parse(parts[2]);
       height = double.parse(parts[3]);
     }
   }
 
-  return _ResolvedSvgSize(width: width, height: height);
+  return _ResolvedSvgSize(
+    width: width,
+    height: height,
+    minX: minX,
+    minY: minY,
+  );
 }
 
 Future<void> _runRoughCli({
@@ -2759,8 +2842,15 @@ final class ParsedManifestIconDeclaration {
 }
 
 final class _ResolvedSvgSize {
-  const _ResolvedSvgSize({required this.width, required this.height});
+  const _ResolvedSvgSize({
+    required this.width,
+    required this.height,
+    this.minX = 0,
+    this.minY = 0,
+  });
 
+  final double minX;
+  final double minY;
   final double width;
   final double height;
 }
@@ -2788,6 +2878,9 @@ sealed class _PrimitiveData {
 
   String render();
 
+  /// This primitive moved by [dx] and [dy].
+  _PrimitiveData shifted(double dx, double dy);
+
   String renderFillRule() {
     if (fillRule == _SvgFillRule.nonZero) {
       return '';
@@ -2802,6 +2895,10 @@ final class _PathPrimitiveData extends _PrimitiveData {
     : super(fillRule);
 
   final String data;
+
+  @override
+  _PathPrimitiveData shifted(double dx, double dy) =>
+      _PathPrimitiveData(data: _movePathData(data, dx, dy), fillRule: fillRule);
 
   @override
   String render() {
@@ -2822,6 +2919,14 @@ final class _CirclePrimitiveData extends _PrimitiveData {
   final double cx;
   final double cy;
   final double radius;
+
+  @override
+  _CirclePrimitiveData shifted(double dx, double dy) => _CirclePrimitiveData(
+    cx: cx + dx,
+    cy: cy + dy,
+    radius: radius,
+    fillRule: fillRule,
+  );
 
   @override
   String render() {
@@ -2846,6 +2951,15 @@ final class _EllipsePrimitiveData extends _PrimitiveData {
   final double cy;
   final double radiusX;
   final double radiusY;
+
+  @override
+  _EllipsePrimitiveData shifted(double dx, double dy) => _EllipsePrimitiveData(
+    cx: cx + dx,
+    cy: cy + dy,
+    radiusX: radiusX,
+    radiusY: radiusY,
+    fillRule: fillRule,
+  );
 
   @override
   String render() {

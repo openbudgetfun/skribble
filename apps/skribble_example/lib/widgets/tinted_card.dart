@@ -45,8 +45,12 @@ class TintedCard extends HookWidget {
     );
     if (!night) return card;
     return WiredTheme(
-      // After dark the outline is what says which wash the card is.
-      data: theme.copyWith(borderColor: colour),
+      // After dark the outline is what says which wash the card is, so it is
+      // drawn in the whole wash, with the fine pen that cards have by day.
+      data: theme.copyWith(
+        borderColor: colour,
+        strokeWidth: theme.surfaceStrokeWidth,
+      ),
       child: card,
     );
   }

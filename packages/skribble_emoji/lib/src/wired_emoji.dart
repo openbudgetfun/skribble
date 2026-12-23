@@ -115,6 +115,9 @@ class WiredEmoji extends StatelessWidget {
   final String? semanticLabel;
 
   /// The colours the emoji is drawn with.
+  ///
+  /// On a dark page, lines and dark shapes that would vanish take the theme's
+  /// ink; see [EmojiPalette.bareInk].
   final EmojiPalette palette;
 
   /// Pen weight from 100 to 700, as for icons. Defaults to
@@ -159,7 +162,7 @@ class WiredEmoji extends StatelessWidget {
       entry,
       size: widget.size,
       config: widget.drawConfig ?? emojiDrawConfig(theme, widget.size),
-      palette: widget.palette,
+      palette: widget.palette.on(theme),
       weight: emojiPenWeight(context, theme, widget.weight),
     );
     return emojiSemantics(
@@ -177,7 +180,7 @@ class WiredEmoji extends StatelessWidget {
       widget._art!,
       size: widget.size,
       config: widget.drawConfig ?? emojiDrawConfig(theme, widget.size),
-      palette: widget.palette,
+      palette: widget.palette.on(theme),
       weight: emojiPenWeight(context, theme, widget.weight),
     );
     return emojiSemantics(

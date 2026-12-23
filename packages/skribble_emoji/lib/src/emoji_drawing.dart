@@ -499,38 +499,95 @@ List<_Prepared<P>> _prepare<P>(
       bounds: bounds,
     ),
   );
-  var index = 0;
-  for (final shape in art.shapes) {
-    if (shape.variant != null && shape.variant != variant) continue;
+  final drawn = [
+    for (final shape in art.shapes)
+      if (shape.variant == null || shape.variant == variant) shape,
+  ];
+  Color? resolve(EmojiPaint? paint) =>
+      paint?.resolve(palette, tone: tone, tone2: tone2);
+  P inkOutline(
+    List<WaveredContour> contours,
+    int shapeIndex, {
+    required double width,
+  }) {
+    final tolerance = math.min(_maxEmojiOutlineTolerance, width * 0.08);
+    return output.ink((sink) {
+      for (final (contourIndex, contour) in contours.indexed) {
+        contour
+            .toInkStroke(
+              width: width,
+              pen: config.pen,
+              seed:
+                  config.seed * 7919 +
+                  inking * 104729 +
+                  shapeIndex * 131 +
+                  contourIndex,
+            )
+            .writeOutline(sink, tolerance: tolerance);
+      }
+    });
+  }
+
+  final bareInk = palette.bareInk;
+  final bare = bareInk == null
+      ? const <_Bareness>[]
+      : _barenessOf(
+          [
+            for (final shape in drawn)
+              (
+                contours: waverFor(shape.d),
+                fill: resolve(shape.fill),
+                stroke: resolve(shape.stroke),
+                strokeWidth: shape.width * scale * weight,
+                evenOdd: shape.evenOdd,
+                clipped: shape.clip != null,
+              ),
+          ],
+          scale: scale,
+          pen: config.pen,
+        );
+  // Rims go under everything, so only their outer edge shows and an emoji's
+  // own colours cover the rest.
+  for (final (index, bareness) in bare.indexed) {
+    if (bareness != _Bareness.rim) continue;
+    final shape = drawn[index];
+    final line = shape.stroke == null ? 0.0 : shape.width * scale * weight;
+    shapes.add(
+      _Prepared(
+        part: shape.part,
+        fill: null,
+        fillColor: null,
+        ink: inkOutline(
+          waverFor(shape.d),
+          index,
+          width: line + 2 * math.max(_rimWidth * scale, _minRimWidth),
+        ),
+        inkColor: bareInk,
+        clip: null,
+        evenOdd: false,
+      ),
+    );
+  }
+  for (final (index, shape) in drawn.indexed) {
     final contours = waverFor(shape.d);
-    final shapeIndex = index;
-    final strokeWidth = shape.width * scale * weight;
-    final tolerance = math.min(_maxEmojiOutlineTolerance, strokeWidth * 0.08);
+    final onPage = bareInk != null && bare[index] == _Bareness.line;
     shapes.add(
       _Prepared(
         part: shape.part,
         fill: shape.fill == null
             ? null
             : output.polygons(contours, evenOdd: shape.evenOdd, shift: drift),
-        fillColor: shape.fill?.resolve(palette, tone: tone, tone2: tone2),
+        fillColor: shape.fill == null || !onPage
+            ? resolve(shape.fill)
+            : bareInk,
         ink: shape.stroke == null
             ? null
-            : output.ink((sink) {
-                for (final (contourIndex, contour) in contours.indexed) {
-                  contour
-                      .toInkStroke(
-                        width: strokeWidth,
-                        pen: config.pen,
-                        seed:
-                            config.seed * 7919 +
-                            inking * 104729 +
-                            shapeIndex * 131 +
-                            contourIndex,
-                      )
-                      .writeOutline(sink, tolerance: tolerance);
-                }
-              }),
-        inkColor: shape.stroke?.resolve(palette, tone: tone, tone2: tone2),
+            : inkOutline(
+                contours,
+                index,
+                width: shape.width * scale * weight,
+              ),
+        inkColor: onPage ? bareInk : resolve(shape.stroke),
         clip: switch (shape.clip) {
           null => null,
           final clip => output.polygons(
@@ -541,7 +598,131 @@ List<_Prepared<P>> _prepare<P>(
         evenOdd: shape.evenOdd,
       ),
     );
-    index++;
   }
   return shapes;
+}
+
+/// How far a rim of [EmojiPalette.bareInk] shows past a dark shape, in art
+/// units, and the least it shows on a small emoji, in logical pixels.
+const double _rimWidth = 0.9;
+const double _minRimWidth = 0.7;
+
+/// The longest side of a dot, in art units: small enough to be part of a line
+/// drawing, as the eyes of a dotted-line face are.
+const double _dotSize = 8;
+
+/// How a shape's dark ink meets a dark page.
+enum _Bareness {
+  /// It is not dark, or it sits on the emoji's own colours.
+  covered,
+
+  /// A line, or a dot beside one, with nothing but page beneath it.
+  line,
+
+  /// A dark shape, or a line partly over colour, whose edge meets the page.
+  rim,
+}
+
+typedef _InkedShape = ({
+  List<WaveredContour> contours,
+  Color? fill,
+  Color? stroke,
+  double strokeWidth,
+  bool evenOdd,
+  bool clipped,
+});
+
+/// Where each of [shapes] meets the page with nothing but dark ink.
+///
+/// [scale] is the size of an art unit in logical pixels.
+List<_Bareness> _barenessOf(
+  List<_InkedShape> shapes, {
+  required double scale,
+  required RoughPen pen,
+}) {
+  bool isDark(Color color) => color.computeLuminance() < 0.08;
+  final colours = <Path>[];
+  final solids = <(_InkedShape, Path)>[];
+  for (final shape in shapes) {
+    if (shape.fill case final fill? when fill.a > 0.5) {
+      final area = waveredPolygons(
+        shape.contours,
+        fillType: shape.evenOdd ? PathFillType.evenOdd : PathFillType.nonZero,
+      );
+      isDark(fill) ? solids.add((shape, area)) : colours.add(area);
+    }
+    if (shape.stroke case final stroke? when stroke.a > 0.5) {
+      if (isDark(stroke)) continue;
+      final line = PathInkOutline();
+      for (final contour in shape.contours) {
+        contour
+            .toInkStroke(width: shape.strokeWidth, pen: pen)
+            .writeOutline(line);
+      }
+      colours.add(line.path);
+    }
+  }
+
+  // An outline runs along the edge of the colour it encloses, not inside it,
+  // so a colour this near counts as beneath the line.
+  final near = [
+    Offset.zero,
+    for (var turn = 0; turn < 8; turn++)
+      Offset.fromDirection(turn * math.pi / 4, 1.4 * scale),
+  ];
+  // The share of a shape's edge with none of [colours] beneath it, nor any
+  // other solid when [overSolids] is false.
+  double bareShare(_InkedShape shape, {required bool overSolids}) {
+    var seen = 0;
+    var bare = 0;
+    for (final contour in shape.contours) {
+      final points = contour.points;
+      for (
+        var i = 0;
+        i < points.length;
+        i += math.max(1, points.length ~/ 24)
+      ) {
+        final point = points[i];
+        seen++;
+        if (colours.any((area) => near.any((s) => area.contains(point + s)))) {
+          continue;
+        }
+        if (!overSolids && solids.any((solid) => solid.$2.contains(point))) {
+          continue;
+        }
+        bare++;
+      }
+    }
+    return seen == 0 ? 0 : bare / seen;
+  }
+
+  final result = [
+    for (final shape in shapes)
+      () {
+        // A clip already holds the shape inside another one.
+        if (shape.clipped) return _Bareness.covered;
+        final solid = shape.fill != null;
+        final colour = shape.fill ?? shape.stroke;
+        if (colour == null || !isDark(colour)) return _Bareness.covered;
+        if (bareShare(shape, overSolids: true) <= 0.1) {
+          return _Bareness.covered;
+        }
+        // A rim is safe where a line only partly meets the page, or runs over
+        // or along a dark solid: whatever covers it is painted later.
+        return !solid && bareShare(shape, overSolids: false) >= 0.9
+            ? _Bareness.line
+            : _Bareness.rim;
+      }(),
+  ];
+  if (result.contains(_Bareness.line)) {
+    for (final (index, shape) in shapes.indexed) {
+      if (result[index] != _Bareness.rim || shape.fill == null) continue;
+      final area = waveredPolygons(shape.contours).getBounds();
+      if (area.longestSide <= _dotSize * scale &&
+          bareShare(shape, overSolids: true) == 1) {
+        result[index] = _Bareness.line;
+      }
+    }
+  }
+  return result;
 }
