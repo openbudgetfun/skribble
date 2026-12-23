@@ -36,9 +36,24 @@ void main() {
         skribbleCss,
         contains(
           '--skribble-font: "SkribbleNoto", "Skribble Noto", '
-          'system-ui, sans-serif',
+          '"SkribbleNoto Fallback", system-ui, sans-serif',
         ),
       );
+    });
+
+    test('declares a metric-matched fallback that downloads nothing', () {
+      final rule = RegExp(
+        r'@font-face\{font-family:"SkribbleNoto Fallback";([^}]*)\}',
+      ).firstMatch(skribbleCss);
+      expect(rule, isNotNull);
+      final body = rule![1]!;
+      expect(body, isNot(contains('url(')));
+      expect(body, contains('local("Arial")'));
+      expect(body, contains('local("Roboto")'));
+      expect(body, matches(RegExp(r'size-adjust:1\d\d\.\d\d%')));
+      expect(body, contains('ascent-override:'));
+      expect(body, contains('descent-override:'));
+      expect(body, contains('line-gap-override:'));
     });
 
     test('switches palettes for dark mode', () {

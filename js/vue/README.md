@@ -40,6 +40,18 @@ const seed = ref(1);
 const drawing = useSketch({ type: "circle", x: 50, y: 50, diameter: 80 }, () => ({ seed: seed.value }));
 ```
 
+## Letter the first frame
+
+Pass `skribbleFontHeadTags()` to `useHead` (Nuxt, or [unhead](https://unhead.unjs.io)) to draw the first frame in skribble Noto, with no flash and no layout shift, and letter text with `skribbleFontStack`:
+
+```js
+import { skribbleFontHeadTags } from "@skribble.dev/vue";
+
+useHead(skribbleFontHeadTags({ fontUrl: "/fonts/SkribbleNoto-Regular.ttf" }));
+```
+
+`skribbleFontHead()` returns the same content as HTML, for an `index.html`. See [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint).
+
 ## License
 
 MIT

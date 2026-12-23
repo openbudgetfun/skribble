@@ -36,6 +36,10 @@ Requires React 19 or newer on React Native 0.76 or newer.
 
 - `useSketch(shape, options)` returns the drawing if you want to paint the paths yourself.
 
+## The first frame
+
+`<Sketch>` draws on its first render: it takes its size from props and measures nothing, so ink never pops in. Text in a custom font can, so keep the splash screen up until the font has loaded, for example with [`expo-splash-screen`](https://docs.expo.dev/versions/latest/sdk/splash-screen/), or embed the font in the app. See [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint).
+
 ## License
 
 MIT

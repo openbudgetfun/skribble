@@ -49,6 +49,11 @@ pub mod maps;
 mod scribble;
 mod theme;
 mod tokens;
+pub mod web_font;
+// Generated, with one long line for each constant: `tool/sync_web_font.dart`
+// owns its layout, so rustfmt leaves it alone.
+#[rustfmt::skip]
+mod web_font_data;
 
 pub use drawing::InkDrawing;
 pub use drawing::InkPaint;

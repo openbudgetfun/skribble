@@ -443,9 +443,12 @@ import 'package:skribble_jaspr/skribble_jaspr.dart';
 | `SketchLayer`                          | One shape in a `WiredSketch.layers` scene, with its own ink, fill, and wobble   |
 | `skribbleGuideScript`                  | Optional browser helper that moves a butterfly between HTML targets             |
 | `skribbleCss`                          | The base stylesheet: positioning, custom properties, motion, focus              |
+| `SkribbleHead`, `SkribbleFonts`        | `<head>` content that inks and letters the first frame                          |
+| `skribbleInlineFontScript`             | The same for a small font of your own                                           |
+| `skribbleFontFaceCss`                  | An `@font-face` rule for characters outside the embedded core                   |
 | `RoughFillStyle`                       | Re-exported from `skribble_rough`                                               |
 
-Components render on the server with zero client JavaScript. See [Using skribble on Jaspr](/guides/jaspr).
+Components render on the server and need no client JavaScript. See [Using skribble on Jaspr](/guides/jaspr) and [No flash on first load](/guides/first-paint).
 
 ## npm packages
 
@@ -454,19 +457,20 @@ The `js/` workspace publishes skribble's rough engine to npm. See [Using skribbl
 | Package                      | Main exports                                                                                                            |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `@skribble.dev/rough`        | `sketch`, `toSvgString`, `rough` (`canvas`, `svg`, `generator`), `drawOnCanvas`, `Generator`, `RoughPen`, `DrawableInk` |
-| `@skribble.dev/react`        | `Sketch`, `useSketch`                                                                                                   |
+| `@skribble.dev/rough/font`   | `skribbleFontHead`, `skribbleFontHeadTags`, `skribbleFontStack`, `skribbleFontFaceCss`                                  |
+| `@skribble.dev/react`        | `Sketch`, `useSketch`, `SkribbleFonts`, `skribbleFontStack`                                                             |
 | `@skribble.dev/react-native` | `Sketch`, `useSketch`                                                                                                   |
-| `@skribble.dev/vue`          | `Sketch`, `useSketch`                                                                                                   |
-| `@skribble.dev/svelte`       | `Sketch`, `sketch`                                                                                                      |
+| `@skribble.dev/vue`          | `Sketch`, `useSketch`, `skribbleFontHeadTags`, `skribbleFontHead`, `skribbleFontStack`                                  |
+| `@skribble.dev/svelte`       | `Sketch`, `sketch`, `SkribbleFonts`, `skribbleFontStack`                                                                |
 
 ## Rust crates
 
 The `rust/` workspace ports the rough engine to Rust (`skribble_rough`) and builds `skribble_core` on it: colourways, component ink, scribbles, charts, and maps with no UI framework. See [skribble for Rust](/guides/rust). leptoskit's [`leptoskit_skribble`](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit) crate turns them into leptoskit components; see [Using skribble with leptoskit](/guides/leptoskit).
 
-| Crate            | Main exports                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `skribble_rough` | `sketch`, `Shape`, `SketchOptions`, `Generator`, `DrawConfig`, `Filler`, `FillStyle`, `RoughPen`, `DrawableInk`, `InkStroke`, `RoughSvgPaths`                                                                                                                                                                                                                                 |
-| `skribble_core`  | `Theme`, `Palette`, `Tone`, `colorway` (`Rgba`, `Colorway`, `Appearance`, `swatch`), `components`, `Ink`, `InkDrawing`, `Scribble`, `charts` (`CandlestickChart`, `LineChart`, `BarChart`, `ChartTheme`, `indicators`), `maps` (`Camera`, `LatLng`, `MapFeature`, `MapStyle`, `PinCategory`), `icons` (`Icon`, `IconPath`; `icons::lucide` behind the `icons-lucide` feature) |
+| Crate            | Main exports                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skribble_rough` | `sketch`, `Shape`, `SketchOptions`, `Generator`, `DrawConfig`, `Filler`, `FillStyle`, `RoughPen`, `DrawableInk`, `InkStroke`, `RoughSvgPaths`                                                                                                                                                                                                                                                                         |
+| `skribble_core`  | `Theme`, `Palette`, `Tone`, `colorway` (`Rgba`, `Colorway`, `Appearance`, `swatch`), `components`, `Ink`, `InkDrawing`, `Scribble`, `charts` (`CandlestickChart`, `LineChart`, `BarChart`, `ChartTheme`, `indicators`), `maps` (`Camera`, `LatLng`, `MapFeature`, `MapStyle`, `PinCategory`), `icons` (`Icon`, `IconPath`; `icons::lucide` behind the `icons-lucide` feature), `web_font` (`head_html`, `FONT_STACK`) |
 
 ## API documentation
 

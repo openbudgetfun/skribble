@@ -68,3 +68,21 @@ describe("<Sketch> for Svelte", () => {
     expect(body).toContain("<title>Hovered</title>");
   });
 });
+
+describe("<SkribbleFonts> for Svelte", () => {
+  it("letters the first frame from <svelte:head>", async () => {
+    const { SkribbleFonts, skribbleFontStack } = await import("../src/lib/index.js");
+    const { head, body } = render(SkribbleFonts, { props: { fontUrl: "/fonts/Noto.woff2", nonce: "abc" } });
+    const markup = head.replace(/<!--[^>]*-->/g, "");
+    expect(body.replace(/<!--[^>]*-->/g, "")).toBe("");
+    expect(markup).toMatch(/^<style nonce="abc">@font-face\{font-family:"SkribbleNoto Fallback"/);
+    expect(markup).toContain('src:url("/fonts/Noto.woff2") format("woff2")');
+    expect(markup).toContain('<script nonce="abc">(function(){');
+    expect(skribbleFontStack).toContain('"SkribbleNoto Fallback"');
+  });
+
+  it("renders the same sketch markup every time, so hydration keeps it", () => {
+    const props = { shape, width: 100, height: 50, seed: 7, fill: "gold", fillStyle: "zigzag" };
+    expect(html(props)).toBe(html(props));
+  });
+});

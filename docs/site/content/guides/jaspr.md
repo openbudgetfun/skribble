@@ -5,7 +5,7 @@ description: Server-rendered hand-drawn components for Jaspr sites with skribble
 
 # Using skribble on Jaspr (Web)
 
-[`skribble_jaspr`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_jaspr) brings skribble's hand-drawn look to [Jaspr](https://jaspr.site) sites. Its components draw rough borders, sketched fills, highlights, and doodles while Jaspr renders HTML, so static and server-rendered pages ship plain SVG and **no client JavaScript**.
+[`skribble_jaspr`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_jaspr) brings skribble's hand-drawn look to [Jaspr](https://jaspr.site) sites. Its components draw rough borders, sketched fills, highlights, and doodles while Jaspr renders HTML, so static and server-rendered pages ship plain SVG and need **no client JavaScript**.
 
 The ink comes from [`skribble_rough`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_rough), the same pure-Dart [rough engine](../core/rough-engine) the Flutter widgets paint with. The same seed always draws the same shape, so a static build produces identical markup every time.
 
@@ -34,7 +34,7 @@ Pin both `ref` values to one commit SHA for reproducible builds.
 
 ## 2. Add the stylesheet
 
-`skribbleCss` is a `String` constant. It positions every ink overlay, maps the ink to theme custom properties, and adds hover, focus, and reduced-motion behaviour. Inline it in the document head, or write it to a file in `web/` during your build:
+Put `SkribbleHead` in the document head:
 
 ```dart
 // Static example: setup
@@ -44,12 +44,14 @@ import 'package:skribble_jaspr/skribble_jaspr.dart';
 
 Document(
   title: 'Sketchbook',
-  head: [
-    Component.element(tag: 'style', children: [RawText(skribbleCss)]),
-  ],
+  head: [const SkribbleHead()],
   body: App(),
 )
 ```
+
+It inlines `skribbleCss`, which positions every ink overlay, maps the ink to theme custom properties, and adds hover, focus, and reduced-motion behaviour. It also carries the letters skribble Noto needs for English text, so the first frame is already sketched and lettered: nothing waits for a stylesheet or a font, and nothing moves when they arrive. See [No flash on first load](first-paint).
+
+`skribbleCss` is a `String` constant, so you can also write it to a file in `web/` during your build and link it. Keep `SkribbleFonts()` in the head when you do. If your Content Security Policy asks for nonces, pass `nonce` to either component.
 
 Add `class="skribble-page"` to `<body>` for the paper background, ink colour, and hand-drawn font. From a component, `const Document.body(attributes: {'class': 'skribble-page'})` sets it.
 
@@ -268,17 +270,16 @@ Under `forced-colors: active` (Windows High Contrast, for example) the styleshee
 
 ## 5. The skribble webfont
 
-The stylesheet loads no fonts. The default lettering, skribble Noto, is [`packages/skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_font_noto/assets/fonts) (OFL license). Self-host it and declare the `SkribbleNoto` family, which `--skribble-font` lists first. It has one Regular face; browsers synthesise bold and italic.
+The default lettering is skribble Noto. `SkribbleHead` and `SkribbleFonts` embed its Latin core (ASCII, curly quotes, dashes, and a few symbols, 14 KB) in the page. For any other character, such as ü or ł, serve the full [`SkribbleNoto-Regular.ttf`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_font_noto/assets/fonts) (OFL license) from your own site and name it. The browser downloads it only when a page needs it:
 
-```css
-@font-face {
-  font-family: 'SkribbleNoto';
-  src: url('/fonts/SkribbleNoto-Regular.ttf') format('truetype');
-  font-weight: 400;
-}
+```dart
+// Static example: setup
+const SkribbleHead(fontUrl: '/fonts/SkribbleNoto-Regular.ttf')
 ```
 
-For other scripts, add files from the skribble Noto font kit on the [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) and list them after it, for example `--skribble-font: "SkribbleNoto", "SkribbleNotoJP", system-ui, sans-serif;`. The default stack falls back to the system sans serif. Opt into Recursive Mono for code by setting `--skribble-font` on that element only.
+`--skribble-font` lists `SkribbleNoto` first and then `SkribbleNoto Fallback`, a system font scaled to the same size. Keep the fallback in the list if you set the property yourself. The font has one Regular face; browsers synthesise bold and italic.
+
+For other scripts, add files from the skribble Noto font kit on the [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest) and list them after it, for example `--skribble-font: "SkribbleNoto", "SkribbleNotoJP", "SkribbleNoto Fallback", system-ui, sans-serif;`. Opt into Recursive Mono for code by setting `--skribble-font` on that element only.
 
 ## A complete example
 

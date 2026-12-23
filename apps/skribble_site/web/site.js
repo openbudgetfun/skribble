@@ -37,11 +37,7 @@
     });
   }
   }
-  if (root.classList.contains("inking")) {
-    document.addEventListener("skribble:inked", startReveals, { once: true });
-  } else {
-    startReveals();
-  }
+  startReveals();
 
   // The clouds lean towards the pointer: each moves by its own depth, so the
   // sky drifts apart like layers of paper. Only for a fine pointer, and never
@@ -82,7 +78,6 @@
         isDark() ? "Switch to light paper" : "Switch to dark paper",
       );
     };
-    toggle.hidden = false;
     label();
     toggle.addEventListener("click", function () {
       root.dataset.theme = isDark() ? "light" : "dark";

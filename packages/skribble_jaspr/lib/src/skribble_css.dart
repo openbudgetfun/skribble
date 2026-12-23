@@ -1,4 +1,7 @@
 import 'package:skribble_jaspr/src/design_tokens.g.dart';
+import 'package:skribble_jaspr/src/skribble_head.dart'
+    show SkribbleFonts, SkribbleHead;
+import 'package:skribble_jaspr/src/web_font.g.dart';
 
 /// How much of the pen's width an outline's second pass keeps.
 const double _kRepeat = 0.5;
@@ -6,11 +9,11 @@ const double _kRepeat = 0.5;
 /// The base stylesheet for skribble's Jaspr components.
 ///
 /// Put it on every page that renders wired components, either inline or as
-/// a file:
+/// a file. [SkribbleHead] inlines it together with the lettering:
 ///
 /// ```dart
 /// Document(
-///   head: [Component.element(tag: 'style', children: [RawText(skribbleCss)])],
+///   head: [const SkribbleHead()],
 ///   body: App(),
 /// )
 /// ```
@@ -84,12 +87,16 @@ const double _kRepeat = 0.5;
 /// declared with `:where(:root)`, so any rule of yours overrides them, and
 /// switch to a dark palette under `prefers-color-scheme: dark`.
 ///
-/// The stylesheet loads no fonts. Self-host `SkribbleNoto-Regular.ttf`
-/// from `skribble_font_noto` and declare `@font-face` for the
-/// `SkribbleNoto` family to use the default lettering. A locally
-/// installed "Skribble Noto" and system fonts are fallbacks.
+/// The stylesheet downloads no fonts. It declares `SkribbleNoto Fallback`,
+/// a local Arial (or Helvetica, Liberation Sans, or Roboto) scaled to take
+/// up exactly the room skribble Noto does, so text never moves when the
+/// lettering arrives. Add [SkribbleFonts] (or use [SkribbleHead], which
+/// includes this stylesheet) to letter the first frame by hand. A locally
+/// installed "Skribble Noto" comes before the fallback.
 const String skribbleCss =
     '''
+$kSkribbleFontFallbackCss
+
 :where(:root) {
   color-scheme: light dark;
   --skribble-ink: $kSkribbleInk;
@@ -117,7 +124,7 @@ const String skribbleCss =
   --skribble-night-tint-5: $kSkribbleNightTint5;
   --skribble-night-tint-6: $kSkribbleNightTint6;
   --skribble-stroke-width: $kSkribbleStrokeWidthCss;
-  --skribble-font: "$kSkribbleFontFamily", "Skribble Noto", system-ui, sans-serif;
+  --skribble-font: "$kSkribbleFontFamily", "Skribble Noto", "$kSkribbleFontFallbackFamily", system-ui, sans-serif;
 }
 
 /* Browsers without light-dark() switch on the system appearance. */

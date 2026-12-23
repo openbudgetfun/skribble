@@ -89,6 +89,21 @@ cargo run -p leptoskit_skribble --example charts -- charts.html
 cargo run -p leptoskit_skribble --example map -- map.html
 ```
 
+### The first frame
+
+The ink is in the server's HTML. Put the lettering there too, where your app sets the document's title, and a server-rendered page never flashes or moves:
+
+```rust,ignore
+use leptoskit::web::{MetaContext, RawHtml};
+use leptoskit_skribble::web_font;
+
+if let Some(meta) = MetaContext::current() {
+	meta.add_head_node(RawHtml::trusted(web_font::head_html(None, None)));
+}
+```
+
+[No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint) shows how to declare the same font for the native apps.
+
 ## Learn more
 
 - [skribble for Rust](https://openbudgetfun.github.io/skribble/guides/rust)
