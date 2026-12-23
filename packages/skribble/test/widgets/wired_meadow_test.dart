@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/widgets.dart';
@@ -132,6 +133,54 @@ void main() {
         pixels.at(box.bottomLeft + const Offset(40, -6)),
         isNot(theme.fillColor),
       );
+    });
+
+    testWidgets('fills deep air to the top, and shallow air not at all', (
+      tester,
+    ) async {
+      Future<int> drawn(
+        WiredThemeData theme, {
+        double height = 480,
+        bool clouds = true,
+      }) async {
+        final size = Size(360, height);
+        final pixels = await paintWired(
+          tester,
+          WiredMeadow(
+            height: height,
+            groundHeight: 54,
+            sky: false,
+            clouds: clouds,
+            visitors: false,
+            flowerDensity: 0,
+            duration: _still,
+          ),
+          theme: theme,
+          surfaceSize: size,
+        );
+        final box = tester.getRect(_meadow);
+        // Well over the hills, how many pixels stand out from the one beside
+        // them, as a star or a cloud's outline does and a wash does not.
+        final top = math.min(height * .5, height - 54 * 1.4);
+        var edges = 0;
+        for (var y = box.top + 4; y < box.top + top; y += 2) {
+          for (var x = box.left + 4; x < box.right - 8; x += 2) {
+            final (a, b) = (
+              pixels.at(Offset(x, y)),
+              pixels.at(Offset(x + 2, y)),
+            );
+            if ((a.computeLuminance() - b.computeLuminance()).abs() > .1) {
+              edges++;
+            }
+          }
+        }
+        return edges;
+      }
+
+      expect(await drawn(WiredThemeData()), greaterThan(20));
+      expect(await drawn(_night), greaterThan(8));
+      expect(await drawn(WiredThemeData(), clouds: false), 0);
+      expect(await drawn(WiredThemeData(), height: 96), 0);
     });
 
     testWidgets('inks its child to read on the sky', (tester) async {
@@ -649,6 +698,74 @@ void main() {
         expect(tester.getTopLeft(guest).dx, greaterThan(top.dx + 1));
         await tester.pumpAndSettle();
         expect(tester.getTopLeft(guest), top);
+      });
+
+      testWidgets('a guest jumps at a tap and lands where it stood', (
+        tester,
+      ) async {
+        await paintWired(
+          tester,
+          meadow(guest: const SizedBox.square(key: Key('guest'), dimension: 9)),
+          surfaceSize: field,
+        );
+        final guest = find.byKey(const Key('guest'));
+        final start = tester.getRect(guest);
+        await tester.tapAt(
+          Offset(start.center.dx, tester.getRect(_meadow).bottom - 10),
+        );
+        await tester.pump();
+        var top = start.top;
+        while (tester.hasRunningAnimations) {
+          await tester.pump(const Duration(milliseconds: 16));
+          top = math.min(top, tester.getRect(guest).top);
+        }
+        expect(top, lessThan(start.top - 8));
+        expect(tester.getRect(guest), start);
+      });
+
+      testWidgets('petals fly up from a tap, behind the guest', (tester) async {
+        final before = await paintWired(
+          tester,
+          meadow(
+            guest: const ColoredBox(
+              key: Key('guest'),
+              color: Color(0xFF123456),
+              child: SizedBox.square(dimension: 84),
+            ),
+          ),
+          surfaceSize: field,
+        );
+        final guest = tester.getRect(find.byKey(const Key('guest')));
+        await tester.tapAt(
+          Offset(guest.center.dx, tester.getRect(_meadow).bottom - 40),
+        );
+        await tester.pump();
+        for (var i = 0; i < 26; i++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        final during = await repaintedPixels(tester, painted);
+        // Beside it, over the hills, where nothing else moves.
+        var loose = 0;
+        for (var y = guest.top - 30; y < guest.bottom - 40; y++) {
+          for (final x in [
+            for (var dx = 12.0; dx < 90; dx++) ...[
+              guest.left - dx,
+              guest.right + dx,
+            ],
+          ]) {
+            final at = Offset(x, y);
+            if (during.at(at) != before.at(at)) loose++;
+          }
+        }
+        expect(loose, greaterThan(40));
+        final now = tester.getRect(find.byKey(const Key('guest'))).deflate(12);
+        for (var x = now.left; x < now.right; x += 3) {
+          for (var y = now.top; y < now.bottom - 20; y += 3) {
+            expect(during.at(Offset(x, y)), const Color(0xFF123456));
+          }
+        }
+        await tester.pumpAndSettle();
+        expect(moved(before, await repaintedPixels(tester, painted)), 0);
       });
 
       testWidgets('turns the sails of a windmill, and not its tower', (

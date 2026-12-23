@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -77,6 +78,65 @@ void main() {
       await pumpWired(tester, const WiredCircularProgressIndicator());
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.binding.hasScheduledFrame, isTrue);
+    });
+
+    testWidgets('fills in sky blue, edged in ink, as far as the value', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      Future<(int, int)> halves(double value) async {
+        final painted = await paintWired(
+          tester,
+          WiredCircularProgressIndicator(value: value, size: 80),
+          theme: theme,
+        );
+        final box = tester.getRect(findWired<WiredCircularProgressIndicator>());
+        final middle = box.center.dx;
+        return (
+          painted.count(
+            theme.activeColor,
+            within: Rect.fromLTRB(middle + 4, box.top, box.right, box.bottom),
+          ),
+          painted.count(
+            theme.activeColor,
+            within: Rect.fromLTRB(box.left, box.top, middle - 4, box.bottom),
+          ),
+        );
+      }
+
+      expect(await halves(0), (0, 0));
+      // Clockwise from the top.
+      final (right, left) = await halves(.5);
+      expect(right, greaterThan(80));
+      expect(left, 0);
+      final full = await halves(1);
+      expect(full.$2, greaterThan(80));
+    });
+
+    testWidgets('takes a colour of its own, and a track', (tester) async {
+      const tomato = Color(0xFFFF0000);
+      const track = Color(0xFF00FF00);
+      final painted = await paintWired(
+        tester,
+        const WiredCircularProgressIndicator(
+          value: .5,
+          size: 80,
+          color: tomato,
+          backgroundColor: track,
+        ),
+      );
+      expect(painted.count(tomato), greaterThan(80));
+      expect(painted.count(track), greaterThan(80));
+    });
+
+    testWidgets('has nothing to draw in a space too small for it', (
+      tester,
+    ) async {
+      await pumpWired(
+        tester,
+        const WiredCircularProgressIndicator(value: .5, size: 4),
+      );
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('clamps out-of-range values without error', (tester) async {

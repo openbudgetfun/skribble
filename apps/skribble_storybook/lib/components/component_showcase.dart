@@ -7,6 +7,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 
 /// A reusable showcase wrapper that displays a component with a title
 /// and optional description.
@@ -600,14 +601,8 @@ class ShowcaseList extends HookWidget {
   /// The page's welcome, written in the meadow's sky.
   final String tagline;
 
-  /// Which meadow grows at the top of the page.
-  final int seed;
-
-  /// Who stands in that meadow.
-  final MeadowFriend? guest;
-
-  /// What else is to be seen there.
-  final WiredMeadowLandmark? landmark;
+  /// Where the page is set.
+  final PageScene scene;
 
   /// The sections, in reading order.
   final List<Widget> children;
@@ -615,34 +610,18 @@ class ShowcaseList extends HookWidget {
   /// Creates a page of sections.
   const ShowcaseList({
     required this.tagline,
-    required this.seed,
+    required this.scene,
     required this.children,
     super.key,
-    this.guest,
-    this.landmark,
-    this.sky,
-    this.rainbow = false,
   });
-
-  /// Which of the theme's washes colours that meadow's sky, or null for blue.
-  final int? sky;
-
-  /// Whether a rainbow stands over it.
-  final bool rainbow;
 
   @override
   Widget build(BuildContext context) {
+    final seed = scene.seed;
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= kShowcaseTwoColumnWidth;
-        final meadow = ShowcaseMeadow(
-          tagline: tagline,
-          seed: seed,
-          guest: guest,
-          landmark: landmark,
-          sky: sky,
-          rainbow: rainbow,
-        );
+        final meadow = ShowcaseMeadow(tagline: tagline, scene: scene);
         if (!wide) {
           return ShowcasePage(
             seed: seed,
@@ -678,8 +657,8 @@ class ShowcaseList extends HookWidget {
   }
 }
 
-/// A flower bed seen from above, at the foot of a short column, or nothing
-/// where there is no room for one.
+/// A patch of meadow at the foot of a short column, or nothing where there is
+/// no room for one.
 class _Garden extends HookWidget {
   const _Garden({required this.seed});
 
@@ -692,33 +671,16 @@ class _Garden extends HookWidget {
       builder: (context, constraints) {
         final height = constraints.maxHeight;
         if (height <= 0) return const SizedBox.shrink();
-        final bloom = math.min(height * .62, constraints.maxWidth * .42);
-        Widget flower(Alignment at, double scale, int wash) => Align(
-          alignment: at,
-          child: WiredDoodle(
-            kind: WiredDoodleKind.flower,
-            size: bloom * scale,
-            seed: seed + wash,
-            strokeWidth: theme.controlStrokeWidth,
-            color: theme.borderColor,
-            fillColor: theme.accentAt(wash),
-          ),
-        );
-        return WiredCard(
+        return WiredMeadow(
           height: height,
-          color: showcaseTint(theme, 3),
+          groundHeight: math.min(height * .44, 130),
           seed: seed,
-          padding: const EdgeInsets.all(20),
-          child: WiredTheme(
-            data: theme,
-            child: Stack(
-              children: [
-                flower(const Alignment(-.9, .7), .8, 0),
-                flower(const Alignment(0, -.6), 1, seed.isEven ? 4 : 5),
-                flower(const Alignment(.9, .8), .7, 1),
-              ],
-            ),
-          ),
+          skyWash: theme.accentAt(const [1, 0, 5, 4][seed % 4]),
+          sunPosition: seed.isEven ? .76 : .24,
+          trees: 1,
+          // With enough sky for something to be up in it.
+          landmark: height >= 260 ? WiredMeadowLandmark.balloon : null,
+          landmarkPosition: seed.isEven ? .3 : .7,
         );
       },
     );
@@ -863,20 +825,10 @@ class ShowcaseMeadow extends HookWidget {
   /// Creates a page's meadow.
   const ShowcaseMeadow({
     required this.tagline,
-    required this.seed,
+    required this.scene,
     super.key,
     this.caption,
-    this.guest,
-    this.landmark,
-    this.sky,
-    this.rainbow = false,
   });
-
-  /// Which of the theme's washes colours the sky, or null for blue.
-  final int? sky;
-
-  /// Whether it has just stopped raining.
-  final bool rainbow;
 
   /// The page's welcome.
   final String tagline;
@@ -884,14 +836,8 @@ class ShowcaseMeadow extends HookWidget {
   /// A smaller line under the [tagline].
   final String? caption;
 
-  /// Which meadow grows here.
-  final int seed;
-
-  /// Who stands in the grass, so each page has a view of its own.
-  final MeadowFriend? guest;
-
-  /// Where that friend lives: a pond for the frog, a market for the bull.
-  final WiredMeadowLandmark? landmark;
+  /// Where the page is set.
+  final PageScene scene;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -899,6 +845,7 @@ class ShowcaseMeadow extends HookWidget {
       final width = constraints.maxWidth;
       final wide = width >= 900;
       final roomy = width >= 640;
+      final PageScene(:seed, :landmark) = scene;
       return WiredMeadow(
         seed: seed,
         height: 0,
@@ -914,25 +861,12 @@ class ShowcaseMeadow extends HookWidget {
           WiredMeadowLandmark.pines || WiredMeadowLandmark.windmill => 0,
           _ => wide ? 1 : 0,
         },
-        rainbow: rainbow,
-        skyWash: switch (sky) {
-          null => null,
-          // A peach sunrise turns to a rosy dusk, where its own tint would be
-          // a red sky.
-          5 when isNightTheme(WiredTheme.of(context)) => WiredPalette.mix(
-            WiredTheme.of(context).accentAt(0),
-            WiredTheme.of(context).accentAt(5),
-            .6,
-          ),
-          final index => WiredTheme.of(context).accentAt(index),
-        },
-        guest: switch (guest) {
-          null => null,
-          // The page's title already says where you are.
-          final guest => ExcludeSemantics(
-            child: MeadowFriendDrawing(guest, size: wide ? 114 : 84),
-          ),
-        },
+        rainbow: scene.rainbow,
+        skyWash: scene.skyWash(WiredTheme.of(context)),
+        // The page's title already says where you are.
+        guest: ExcludeSemantics(
+          child: MeadowFriendDrawing(scene.guest, size: wide ? 114 : 84),
+        ),
         landmark: landmark,
         landmarkPosition: switch (landmark) {
           // A fence is long, so it starts beside the friend it keeps in.
@@ -1067,11 +1001,14 @@ class ShowcasePanel extends HookWidget {
     super.key,
     this.padding = _panelPadding,
     this.sketched = false,
-    this.vivid = false,
+    this.framed = false,
   });
 
   /// Which of the theme's washes colours the panel.
   final int index;
+
+  /// Whether to draw the outline over [child], for one that reaches it.
+  final bool framed;
 
   /// The room around [child].
   final EdgeInsets padding;
@@ -1080,10 +1017,6 @@ class ShowcasePanel extends HookWidget {
   /// keyboard is on it.
   final bool sketched;
 
-  /// Whether the panel takes the whole wash rather than a tint of it. After
-  /// dark it keeps the tint, so it doesn't shine like a window left open.
-  final bool vivid;
-
   /// The demos inside, which keep the page's own ink.
   final Widget child;
 
@@ -1091,8 +1024,7 @@ class ShowcasePanel extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final night = isNightTheme(theme);
-    final bright = vivid && !night;
-    final panel = bright ? theme.accentAt(index) : showcaseTint(theme, index);
+    final panel = showcaseTint(theme, index);
     final card = WiredCard(
       height: null,
       color: panel,
@@ -1100,15 +1032,37 @@ class ShowcasePanel extends HookWidget {
       seed: index + 1,
       padding: padding,
       child: WiredTheme(
-        data: bright || night ? theme.inkOn(panel) : theme,
+        data: night ? theme.inkOn(panel) : theme,
         child: child,
       ),
     );
-    if (!night) return card;
+    // After dark the outline is what says which wash the panel is.
+    final outlined = night
+        ? theme.copyWith(borderColor: theme.accentAt(index))
+        : theme;
     return WiredTheme(
-      // After dark the outline is what says which wash the panel is.
-      data: theme.copyWith(borderColor: theme.accentAt(index)),
-      child: card,
+      data: outlined,
+      child: framed
+          ? Stack(
+              children: [
+                card,
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: WiredCanvas(
+                      // The card's own outline, in the same hand.
+                      painter: WiredRoundedRectangleBase(
+                        borderRadius: card.borderRadius,
+                        strokeWidth: outlined.surfaceStrokeWidth,
+                        borderColor: outlined.surfaceBorderColor(panel),
+                      ),
+                      fillerType: RoughFilter.noFiller,
+                      seed: index + 1,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : card,
     );
   }
 }
@@ -1214,7 +1168,7 @@ class ShowcaseBand extends HookWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 13, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 11, 13, 9),
             // As wide as the panel, whatever the heading measures.
             child: SizedBox(
               width: double.infinity,
@@ -1279,8 +1233,10 @@ class ShowcaseSection extends HookWidget {
     required this.index,
     super.key,
     this.lead = false,
-    this.vivid = false,
+    this.banded = false,
     this.aside,
+    this.visitor,
+    this.visitorPosition = .84,
   });
 
   /// Whether this is the page's feature: a band of the full wash runs across
@@ -1288,18 +1244,24 @@ class ShowcaseSection extends HookWidget {
   /// side by side. Each page has one, under the meadow.
   final bool lead;
 
-  /// Whether the panel takes the whole wash by day rather than a tint of it. One
-  /// panel further down each page does, so the eye has somewhere to land
-  /// after the [lead].
-  final bool vivid;
+  /// Whether the band runs across a panel of one column. One panel further
+  /// down each page has it, so the eye has somewhere to land after the [lead].
+  final bool banded;
 
   /// What stands beside the demos of a [lead] where there is room for it.
   final Widget? aside;
 
+  /// Who has wandered down from the meadow at the top of the page, to a strip
+  /// of lawn along the foot of this panel. One panel a page has a visitor.
+  final MeadowFriend? visitor;
+
+  /// Where along the lawn the [visitor] stands, from 0 to 1. On the first half
+  /// it turns to face the rest of the panel.
+  final double visitorPosition;
+
   @override
   Widget build(BuildContext context) {
     final page = WiredTheme.of(context);
-    final wash = page.accentAt(index);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: kShowcaseMaxWidth),
@@ -1309,8 +1271,12 @@ class ShowcaseSection extends HookWidget {
             width: double.infinity,
             child: ShowcasePanel(
               index: index,
-              vivid: vivid,
-              padding: lead ? EdgeInsets.zero : _panelPadding,
+              framed: visitor != null,
+              padding: lead || banded
+                  ? EdgeInsets.zero
+                  : visitor == null
+                  ? _panelPadding
+                  : EdgeInsets.only(top: _panelPadding.top),
               child: _PanelHeading(
                 name: title,
                 alone: children.length == 1,
@@ -1318,31 +1284,49 @@ class ShowcaseSection extends HookWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (lead) ...[
+                    if (lead || banded) ...[
                       ShowcaseBand(title: title, index: index),
                       Padding(
                         padding: _panelPadding.copyWith(top: 0),
-                        child: _LeadDemos(aside: aside, children: children),
+                        child: lead
+                            ? _LeadDemos(aside: aside, children: children)
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: children,
+                              ),
                       ),
-                    ] else ...[
+                    ] else
                       Padding(
-                        padding: const EdgeInsetsDirectional.only(
-                          start: 15,
-                          end: 12,
+                        // What the panel leaves out, so a lawn can reach
+                        // its sides.
+                        padding: EdgeInsets.symmetric(
+                          horizontal: visitor == null ? 0 : _panelPadding.left,
                         ),
-                        child: ShowcaseTitle(
-                          title,
-                          // On its own wash the name goes on paper, as it
-                          // does on a lead's band.
-                          mark: vivid && !isNightTheme(page)
-                              ? page.inkOn(wash).fillColor
-                              : wash,
-                          doodle: doodleFor(index),
-                          seed: index,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                start: 15,
+                                end: 12,
+                              ),
+                              child: ShowcaseTitle(
+                                title,
+                                mark: page.accentAt(index),
+                                doodle: doodleFor(index),
+                                seed: index,
+                              ),
+                            ),
+                            ...children,
+                          ],
                         ),
                       ),
-                      ...children,
-                    ],
+                    if (visitor case final visitor?)
+                      _PanelLawn(
+                        visitor: visitor,
+                        position: visitorPosition,
+                        index: index,
+                      ),
                   ],
                 ),
               ),
@@ -1352,4 +1336,52 @@ class ShowcaseSection extends HookWidget {
       ),
     );
   }
+}
+
+/// The lawn along the foot of a panel, with a few flowers and a [visitor].
+class _PanelLawn extends HookWidget {
+  const _PanelLawn({
+    required this.visitor,
+    required this.position,
+    required this.index,
+  });
+
+  final MeadowFriend visitor;
+
+  /// Where along the lawn the [visitor] stands.
+  final double position;
+
+  /// Which of the theme's washes colours the panel, and which flowers grow.
+  final int index;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    // Up to the panel's outline, which is drawn over it.
+    padding: const EdgeInsets.fromLTRB(2.5, 0, 2.5, 2.5),
+    child: ClipRRect(
+      // A card's own corners, less the inset.
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(13.5)),
+      child: WiredMeadow(
+        sky: false,
+        hills: false,
+        height: 72,
+        groundHeight: 46,
+        visitors: false,
+        clouds: false,
+        borderRadius: BorderRadius.zero,
+        seed: index + 20,
+        skyWash: WiredTheme.of(context).accentAt(index),
+        guestPosition: position,
+        guest: ExcludeSemantics(
+          child: Transform.flip(
+            // Drawn looking left.
+            flipX:
+                position < .5 !=
+                (Directionality.of(context) == TextDirection.rtl),
+            child: MeadowFriendDrawing(visitor, size: 57),
+          ),
+        ),
+      ),
+    ),
+  );
 }

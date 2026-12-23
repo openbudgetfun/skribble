@@ -44,6 +44,13 @@ const MAX_CACHED_DRAWING_PATHS: usize = 8;
 /// Maximum combined SVG path byte length for caching arbitrary `InkDrawing` values.
 const MAX_CACHED_DRAWING_BYTES: usize = 8192;
 
+/// The most path data drawn by one element. A native app refuses an element
+/// whose properties take more than 64 KiB, and a chart of hatched bars can
+/// have more ink than that.
+const MAX_ELEMENT_BYTES: usize = 32 * 1024;
+/// What a path's paint, width and caps take beside its data, at most.
+const PATH_FIELDS_BYTES: usize = 128;
+
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum ShapeKey {
 	Rectangle,
@@ -216,6 +223,61 @@ pub fn tone_class(utility: &str, tone: Tone) -> String {
 	}
 }
 
+/// `paths` shared out over what one element each can carry, in order.
+fn elements_of(paths: &[InkPath]) -> Vec<Vec<VectorPath>> {
+	let mut elements = vec![Vec::new()];
+	let mut bytes = 0;
+
+	for path in paths {
+		for data in pieces_of(path) {
+			let more = data.len() + PATH_FIELDS_BYTES;
+
+			if bytes > 0 && bytes + more > MAX_ELEMENT_BYTES {
+				elements.push(Vec::new());
+				bytes = 0;
+			}
+
+			bytes += more;
+
+			if let Some(element) = elements.last_mut() {
+				element.push(vector_path(data, path.paint));
+			}
+		}
+	}
+
+	elements
+}
+
+/// The data of `path`, cut between its lines when it is too much for one
+/// element. The hatching of a whole chart is one path. A fill stays whole:
+/// its outlines decide together what is inside.
+fn pieces_of(path: &InkPath) -> Vec<&str> {
+	let data = path.data.as_str();
+	let whole = data.len() <= MAX_ELEMENT_BYTES
+		|| matches!(path.paint, InkPaint::Fill(_))
+		|| data.contains('m');
+
+	if whole {
+		return vec![data];
+	}
+
+	let mut pieces = Vec::new();
+	let (mut start, mut end) = (0, 0);
+	let lines = data.match_indices('M').map(|(at, _)| at);
+
+	for at in lines.chain([data.len()]) {
+		if at - start > MAX_ELEMENT_BYTES && end > start {
+			pieces.push(&data[start..end]);
+			start = end;
+		}
+
+		end = at;
+	}
+
+	pieces.push(&data[start..]);
+	pieces
+}
+
 fn build_runs(drawing: &InkDrawing) -> Arc<[(String, Drawing)]> {
 	let view_box = ViewBox::new(0.0, 0.0, drawing.width as f32, drawing.height as f32)
 		.expect("ink is drawn on a positive, finite canvas");
@@ -225,14 +287,14 @@ fn build_runs(drawing: &InkDrawing) -> Arc<[(String, Drawing)]> {
 	};
 	let runs: Vec<(String, Drawing)> = drawing
 		.runs()
-		.map(|run| {
-			let vector = run
-				.paths
-				.iter()
-				.fold(Drawing::new(view_box).scaling(scaling), |vector, path| {
-					vector.path(vector_path(path))
-				});
-			(tone_class("text", run.tone), vector)
+		.flat_map(|run| {
+			let class = tone_class("text", run.tone);
+			elements_of(run.paths).into_iter().map(move |paths| {
+				let vector = paths
+					.into_iter()
+					.fold(Drawing::new(view_box).scaling(scaling), Drawing::path);
+				(class.clone(), vector)
+			})
 		})
 		.collect();
 	runs.into()
@@ -319,6 +381,7 @@ fn layer_from_runs(runs: &[(String, Drawing)]) -> Element {
 ///
 /// Each run of paths in one tone becomes one `Vector` painting with
 /// `currentColor`, so a `dark:` text colour recolours it on every platform.
+/// A run with more ink than one native element can carry becomes several.
 /// The runs stack in order, so fills stay under outlines.
 ///
 /// # Panics
@@ -337,12 +400,12 @@ pub fn layer(drawing: &InkDrawing) -> Element {
 	layer_from_runs(&runs)
 }
 
-/// `path` as a vector path painted with the element's text colour.
-fn vector_path(path: &InkPath) -> VectorPath {
-	let data = PathData::parse(&path.data).expect("the rough engine writes valid path data");
+/// `data` as a vector path painted with the element's text colour.
+fn vector_path(data: &str, paint: InkPaint) -> VectorPath {
+	let data = PathData::parse(data).expect("the rough engine writes valid path data");
 	let vector = VectorPath::new(data);
 
-	match path.paint {
+	match paint {
 		InkPaint::Fill(_) => vector.fill(Paint::CurrentColor),
 		InkPaint::Stroke { width, .. } => vector.stroke(
 			Stroke::new(Paint::CurrentColor, width)
@@ -416,6 +479,44 @@ mod tests {
 		let layer = layer(&filled.drawing());
 		assert_eq!(layer.children.len(), 2);
 		assert_eq!(layer.props.aria().hidden, Some(true));
+	}
+
+	/// How many lines each element of `drawing` holds, in order, after
+	/// checking that a native app takes every one.
+	fn lines_of_each_element(drawing: &InkDrawing) -> Vec<usize> {
+		vectors(drawing)
+			.iter()
+			.map(|vector| {
+				let paths = vector.props.drawing.as_ref().expect("a drawing").paths();
+				let data: Vec<String> = paths.iter().map(|path| path.data().to_string()).collect();
+				let bytes: usize = data.iter().map(|data| data.len() + PATH_FIELDS_BYTES).sum();
+				assert!(bytes <= 64 * 1024, "{bytes}");
+				data.iter().map(|data| data.matches('M').count()).sum()
+			})
+			.collect()
+	}
+
+	#[test]
+	fn a_drawing_with_much_ink_is_drawn_by_several_elements() {
+		let tone = Theme::SKRIBBLE.marker();
+		let line = "M0.12 0.34 C1.23 4.56 7.89 1.23 9.87 6.54 ";
+		let mut many = InkDrawing::new(10.0, 10.0, InkScaling::Fit);
+
+		for _ in 0..2_000 {
+			many.push_stroke(line.to_owned(), tone, 1.5);
+		}
+
+		let each = lines_of_each_element(&many);
+		assert!(each.len() > 4, "{each:?}");
+		assert_eq!(each.iter().sum::<usize>(), 2_000);
+		assert_eq!(layer(&many).children.len(), each.len());
+
+		// The same lines as one path, as hatching comes.
+		let mut one = InkDrawing::new(10.0, 10.0, InkScaling::Fit);
+		one.push_stroke(line.repeat(2_000), tone, 1.5);
+		let each = lines_of_each_element(&one);
+		assert!(each.len() > 1, "{each:?}");
+		assert_eq!(each.iter().sum::<usize>(), 2_000);
 	}
 
 	#[test]

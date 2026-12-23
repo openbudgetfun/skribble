@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
+import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
 
@@ -76,7 +78,7 @@ void main() {
   }) => pump(
     tester,
     ShowcaseList(
-      seed: 1,
+      scene: PageScene.inputs,
       tagline: 'Hello, spring.',
       children: [
         ShowcaseSection(
@@ -156,6 +158,147 @@ void main() {
         tester.getRect(find.byType(ShowcaseBand)).bottom,
         lessThanOrEqualTo(tester.getRect(find.byKey(_demo)).top),
       );
+    });
+
+    testWidgets('can wear the band without leading', (tester) async {
+      for (final theme in [day, night]) {
+        await pump(
+          tester,
+          const SingleChildScrollView(
+            child: ShowcaseSection(
+              title: 'WiredScaffold',
+              index: 3,
+              banded: true,
+              children: [
+                ComponentShowcase(
+                  title: 'Paper',
+                  description: 'For a page.',
+                  child: SizedBox(key: _demo, width: 40, height: 40),
+                ),
+              ],
+            ),
+          ),
+          theme: theme,
+        );
+        final band = tester.getRect(find.byType(ShowcaseBand));
+        final panel = tester.getRect(find.byType(ShowcasePanel));
+        expect(band.width, panel.width);
+        expect(band.top, panel.top);
+        // The rest of it is the tint every other panel has, and its demos keep
+        // the usual room from the sides.
+        expect(
+          tester.widget<WiredCard>(card).color,
+          showcaseTint(theme, 3),
+        );
+        final demo = tester.getRect(find.byKey(_demo));
+        expect(demo.top, greaterThan(band.bottom));
+        expect(demo.left - panel.left, greaterThanOrEqualTo(12));
+      }
+    });
+  });
+
+  group('a section with a visitor', () {
+    Future<void> pumpLawn(
+      WidgetTester tester, {
+      double position = .84,
+      double scale = 1,
+      WiredThemeData? theme,
+      TextDirection direction = TextDirection.ltr,
+    }) => pump(
+      tester,
+      SingleChildScrollView(
+        child: ShowcaseSection(
+          title: 'WiredTextButton',
+          index: 4,
+          visitor: MeadowFriend.rabbit,
+          visitorPosition: position,
+          children: const [
+            ComponentShowcase(
+              title: 'Text button',
+              description: 'Just a word and a line under it.',
+              child: SizedBox(key: _demo, width: 40, height: 40),
+            ),
+          ],
+        ),
+      ),
+      scale: scale,
+      theme: theme,
+      direction: direction,
+    );
+    final lawn = find.byType(WiredMeadow);
+    final rabbit = find.byType(MeadowFriendDrawing);
+
+    testWidgets('ends in a lawn, under its demos and up to its outline', (
+      tester,
+    ) async {
+      for (final scale in const [1.0, 2.0]) {
+        await pumpLawn(tester, scale: scale);
+        final panel = tester.getRect(find.byType(ShowcasePanel));
+        final grass = tester.getRect(lawn);
+        expect(grass.left - panel.left, inInclusiveRange(1, 4));
+        expect(panel.right - grass.right, inInclusiveRange(1, 4));
+        expect(panel.bottom - grass.bottom, inInclusiveRange(1, 4));
+        expect(
+          grass.top,
+          greaterThanOrEqualTo(tester.getRect(find.byKey(_demo)).bottom),
+        );
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('draws the outline over the grass, in the same ink', (
+      tester,
+    ) async {
+      for (final theme in [day, night]) {
+        await pumpLawn(tester, theme: theme);
+        final outline = tester.widget<WiredCanvas>(
+          find
+              .descendant(
+                of: find.byType(ShowcasePanel),
+                matching: find.byType(WiredCanvas),
+              )
+              .last,
+        );
+        expect(outline.fillerType, RoughFilter.noFiller);
+        expect(outline.seed, 5);
+        final painter = outline.painter as WiredRoundedRectangleBase;
+        final inside = WiredTheme.of(
+          tester.element(find.byType(WiredCard).first),
+        );
+        expect(
+          painter.borderColor,
+          inside.surfaceBorderColor(showcaseTint(theme, 4)),
+        );
+      }
+    });
+
+    testWidgets('has its visitor face the rest of the panel', (tester) async {
+      Future<bool> flipped(double position, TextDirection direction) async {
+        await pumpLawn(tester, position: position, direction: direction);
+        final turn = tester.widget<Transform>(
+          find.ancestor(of: rabbit, matching: find.byType(Transform)).first,
+        );
+        // The rabbit is drawn looking left.
+        final left = tester.getCenter(rabbit).dx < tester.getCenter(lawn).dx;
+        final looksRight = turn.transform.entry(0, 0) < 0;
+        expect(looksRight, left, reason: '$position $direction');
+        return looksRight;
+      }
+
+      expect(await flipped(.1, TextDirection.ltr), isTrue);
+      expect(await flipped(.9, TextDirection.ltr), isFalse);
+      expect(await flipped(.1, TextDirection.rtl), isFalse);
+      expect(await flipped(.9, TextDirection.rtl), isTrue);
+    });
+
+    testWidgets('is scenery to a screen reader', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpLawn(tester);
+      expect(
+        find.descendant(of: lawn, matching: find.bySemanticsLabel(RegExp('.'))),
+        findsNothing,
+      );
+      semantics.dispose();
     });
   });
 
@@ -449,29 +592,23 @@ void main() {
   });
 
   group('ShowcasePanel', () {
-    testWidgets('takes its whole wash by day only', (tester) async {
-      Future<Color?> panel(WiredThemeData theme, {bool vivid = true}) async {
+    testWidgets('is tinted by day and by night, with labels that read', (
+      tester,
+    ) async {
+      for (final theme in [day, night]) {
         await pump(
           tester,
-          ShowcasePanel(
+          const ShowcasePanel(
             index: 3,
-            vivid: vivid,
-            child: const SizedBox(key: _demo, height: 40),
+            child: SizedBox(key: _demo, height: 40),
           ),
           theme: theme,
         );
-        return tester.widget<WiredCard>(card).color;
+        final tint = showcaseTint(theme, 3);
+        expect(tester.widget<WiredCard>(card).color, tint);
+        final ink = WiredTheme.of(tester.element(find.byKey(_demo)));
+        expect(_contrast(ink.textColor, tint), greaterThan(4.5));
       }
-
-      expect(await panel(day), day.accentAt(3));
-      expect(await panel(day, vivid: false), showcaseTint(day, 3));
-      expect(await panel(night), showcaseTint(night, 3));
-      // Labels inside read on whichever it is.
-      final ink = WiredTheme.of(tester.element(find.byKey(_demo)));
-      expect(
-        _contrast(ink.textColor, showcaseTint(night, 3)),
-        greaterThan(4.5),
-      );
     });
   });
 
@@ -493,7 +630,7 @@ void main() {
   group('ShowcaseList', () {
     Widget page({List<double> heights = const [600, 60, 60, 60]}) =>
         ShowcaseList(
-          seed: 2,
+          scene: PageScene.buttons,
           tagline: 'Hello, spring.',
           children: [
             for (final (i, height) in heights.indexed)
@@ -545,14 +682,12 @@ void main() {
     });
 
     testWidgets('plants a garden where a column ends early', (tester) async {
-      final flowers = find.byWidgetPredicate(
-        (widget) =>
-            widget is WiredDoodle && widget.kind == WiredDoodleKind.flower,
-      );
       await pump(tester, page(), width: 1280, height: 2000);
-      // The banner, and the lawn at the foot.
-      expect(find.byType(WiredMeadow), findsNWidgets(2));
-      final planted = flowers.evaluate().length;
+      // The banner, the lawn at the foot, and at least one short column.
+      expect(
+        find.byType(WiredMeadow).evaluate().length,
+        greaterThan(2),
+      );
       await pump(
         tester,
         page(heights: const [60]),
@@ -560,7 +695,6 @@ void main() {
         height: 2000,
       );
       expect(find.byType(WiredMeadow), findsNWidgets(2));
-      expect(planted, greaterThanOrEqualTo(flowers.evaluate().length + 3));
     });
 
     testWidgets('ends in a lawn at the foot of the window', (tester) async {
@@ -573,7 +707,7 @@ void main() {
     ) async {
       const aside = Key('aside');
       Widget feature() => const ShowcaseList(
-        seed: 1,
+        scene: PageScene.inputs,
         tagline: 'Hello, spring.',
         children: [
           ShowcaseSection(

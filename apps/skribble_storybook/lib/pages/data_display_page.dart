@@ -5,6 +5,7 @@ import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
@@ -34,10 +35,7 @@ class DataDisplayPage extends HookWidget {
         title: const PageTitle('Data display'),
       ),
       body: ShowcaseList(
-        seed: 8,
-        guest: MeadowFriend.sheep,
-        landmark: WiredMeadowLandmark.fence,
-        sky: 4,
+        scene: PageScene.dataDisplay,
         tagline: 'Dates, steps, and tables, all in bloom.',
         children: [
           ShowcaseSection(
@@ -95,6 +93,7 @@ class DataDisplayPage extends HookWidget {
           ShowcaseSection(
             index: 24,
             title: 'WiredDatePicker',
+            visitor: MeadowFriend.sheep,
             children: [
               ComponentShowcase(
                 title: 'Date picker',
@@ -177,7 +176,7 @@ class DataDisplayPage extends HookWidget {
           ShowcaseSection(
             index: 5,
             title: 'WiredDataTable',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Data table',

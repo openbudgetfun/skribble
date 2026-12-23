@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 
 import 'package:skribble_example/models/note.dart';
+import 'package:skribble_example/widgets/word_garden.dart';
 
 /// A reusable card widget for displaying a note preview in the list.
 ///
@@ -17,6 +18,7 @@ class NoteCard extends HookWidget {
     super.key,
     this.onTap,
     this.onDelete,
+    this.words,
   });
 
   /// The note to show.
@@ -27,6 +29,10 @@ class NoteCard extends HookWidget {
 
   /// Called by the separate delete button. Omit to hide it.
   final VoidCallback? onDelete;
+
+  /// How many words the garden in the corner flowers with. Defaults to those
+  /// in the [note].
+  final int? words;
 
   /// The day it was written as a friend would say it: "Today", then the name
   /// of the day for a week, and the date after that.
@@ -74,6 +80,7 @@ class NoteCard extends HookWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 4),
       // Only the title yields space to delete. The preview spans the card.
       child: Stack(
+        clipBehavior: Clip.none,
         alignment: AlignmentDirectional.topEnd,
         children: [
           MergeSemantics(
@@ -115,35 +122,53 @@ class NoteCard extends HookWidget {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 6,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        date,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: ink,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      if (isUpdatedToday)
-                        WiredHighlight(
-                          color: theme.markerColor,
-                          child: Text(
-                            'new',
-                            style: TextStyle(
-                              color: theme.onMarkerColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
+                  Padding(
+                    // Beside the garden, which grows up from the card's foot.
+                    padding: const EdgeInsetsDirectional.only(
+                      top: 8,
+                      end: WordGarden.width,
+                    ),
+                    child: Wrap(
+                      spacing: 12,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          date,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: ink,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                    ],
+                        if (isUpdatedToday)
+                          WiredHighlight(
+                            color: theme.markerColor,
+                            child: Text(
+                              'new',
+                              style: TextStyle(
+                                color: theme.onMarkerColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            end: 12,
+            // Rooted in the line of ink round the card.
+            bottom: -2.5,
+            child: IgnorePointer(
+              child: WordGarden(
+                words:
+                    words ?? WordGarden.count('${note.title} ${note.content}'),
+                wash: note.wash,
               ),
             ),
           ),

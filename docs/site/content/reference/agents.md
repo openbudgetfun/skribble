@@ -232,6 +232,8 @@ void main() {
 
 Add a showcase entry in the appropriate page under `apps/skribble_storybook/lib/pages/`. For example, if it's a button, add to `buttons_page.dart`.
 
+Each page is a `ShowcaseList` of `ShowcaseSection`s, or a `ShowcaseGallery` for one long grid that is built as it scrolls. A new page needs an entry of its own in `PageScene` (`lib/components/page_scene.dart`): a meadow, a sky, and an animal no other page has. Give the page's list and its entry in `home_page.dart` the same scene, so its card on the home page shares the page's colour and, where it is a postcard, its picture. Add the page to `neighbours_test.dart`, which checks that sections side by side never share a colour or a drawing, and to `breathing_room_test.dart`.
+
 ### Step 5: Add dartdoc comment
 
 Every public class and constructor parameter must have a `///` doc comment. The class comment should:

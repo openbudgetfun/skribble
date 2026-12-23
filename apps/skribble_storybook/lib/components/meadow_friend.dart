@@ -11,7 +11,8 @@ import 'package:skribble_storybook/components/component_showcase.dart';
 /// Who stands in the meadow at the top of a storybook page.
 ///
 /// Each is drawn flat, in the ink and washes the flowers around it are, so it
-/// lives in the field instead of being stuck on it.
+/// lives in the field instead of being stuck on it. Some are drawn for the
+/// storybook, and the rest are skribble's emoji in the same colours.
 enum MeadowFriend {
   /// A white rabbit, sitting up.
   rabbit(
@@ -887,12 +888,52 @@ enum MeadowFriend {
         width: 0.58,
       ),
     ]),
-  );
+  ),
 
-  const MeadowFriend(this.art);
+  /// A tortoise with a mint shell.
+  tortoise.emoji('🐢', drop: .13),
 
-  /// The drawing, before the theme colours it.
-  final EmojiArt art;
+  /// A peacock with its tail spread.
+  peacock.emoji('🦚', drop: .03),
+
+  /// A tangerine cat.
+  cat.emoji('🐈', drop: .08),
+
+  /// A grape owl.
+  owl.emoji('🦉', coat: 4, drop: .03),
+
+  /// A rooster, up early.
+  rooster.emoji('🐓', drop: .04),
+
+  /// A tangerine horse at a gallop.
+  horse.emoji('🐎', drop: .12),
+
+  /// A flamingo on one leg.
+  flamingo.emoji('🦩'),
+
+  /// A giraffe, as far down as the grass shows it.
+  giraffe.emoji('🦒'),
+
+  /// A cream dog with one tangerine spot.
+  dog.emoji('🐕', drop: .07);
+
+  const MeadowFriend(EmojiArt this.art) : emoji = '', coat = 5, drop = 0;
+
+  const MeadowFriend.emoji(this.emoji, {this.coat = 5, this.drop = 0})
+    : art = null;
+
+  /// The drawing, before the theme colours it, or null for an [emoji].
+  final EmojiArt? art;
+
+  /// The emoji that is the drawing, where there is no [art].
+  final String emoji;
+
+  /// Which of the theme's washes an animal that is brown in the emoji wears.
+  final int coat;
+
+  /// How far to lower the drawing to stand it in the grass, as a share of its
+  /// size.
+  final double drop;
 }
 
 /// A [friend], coloured by the theme.
@@ -928,6 +969,23 @@ class MeadowFriendDrawing extends HookWidget {
           EmojiToken.purple: theme.accentAt(4),
           EmojiToken.orange: theme.accentAt(5),
           EmojiToken.coral: theme.accentColor,
+          if (friend.art == null) ...{
+            // Flat, with no shaded side.
+            EmojiToken.pinkShade: theme.accentAt(0),
+            EmojiToken.blue: theme.accentAt(1),
+            EmojiToken.blueShade: theme.accentAt(1),
+            EmojiToken.yellowShade: theme.accentAt(2),
+            EmojiToken.greenShade: theme.accentAt(3),
+            EmojiToken.leaf: theme.accentAt(3),
+            EmojiToken.teal: theme.accentAt(3),
+            EmojiToken.lime: theme.accentAt(2),
+            EmojiToken.orangeShade: theme.accentAt(5),
+            EmojiToken.brown: theme.accentAt(friend.coat),
+            EmojiToken.brownShade: theme.accentAt(friend.coat),
+            EmojiToken.red: theme.accentColor,
+            EmojiToken.redShade: theme.accentColor,
+            EmojiToken.cheek: theme.accentAt(0),
+          },
           EmojiToken.cream: WiredPalette.mix(
             theme.accentAt(5),
             const Color(0xFFFFFFFF),
@@ -935,12 +993,20 @@ class MeadowFriendDrawing extends HookWidget {
           ),
         },
       ),
-      [theme],
+      [theme, friend],
     );
-    return WiredEmoji.art(
-      friend.art,
-      size: size,
-      palette: palette,
+    return Transform.translate(
+      offset: Offset(0, size * friend.drop),
+      child: switch (friend.art) {
+        final art? => WiredEmoji.art(art, size: size, palette: palette),
+        // With a finer pen, as an emoji is drawn to be read when it is small.
+        null => WiredEmoji(
+          friend.emoji,
+          size: size,
+          palette: palette,
+          weight: 160,
+        ),
+      },
     );
   }
 }

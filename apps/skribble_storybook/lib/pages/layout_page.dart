@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -25,10 +26,7 @@ class LayoutPage extends HookWidget {
         title: const PageTitle('Layout'),
       ),
       body: ShowcaseList(
-        sky: 2,
-        seed: 7,
-        guest: MeadowFriend.hedgehog,
-        landmark: WiredMeadowLandmark.windmill,
+        scene: PageScene.layout,
         tagline: 'Room for everything to grow.',
         children: [
           ShowcaseSection(
@@ -296,6 +294,8 @@ class LayoutPage extends HookWidget {
           ShowcaseSection(
             index: 25,
             title: 'WiredExpansionTile',
+            visitor: MeadowFriend.hedgehog,
+            visitorPosition: .3,
             children: [
               ComponentShowcase(
                 tail: 11,
@@ -320,7 +320,7 @@ class LayoutPage extends HookWidget {
           ShowcaseSection(
             index: 9,
             title: 'WiredScaffold',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Material shell',

@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
 import 'package:skribble_storybook/testing/map_keys.dart';
 
@@ -68,21 +69,21 @@ class HomePage extends HookWidget {
                     ],
                   ),
                 ),
-                for (final (heading, first, last) in _groups) ...[
+                for (final group in _groups) ...[
                   SizedBox(height: wide ? 40 : 32),
                   Padding(
                     padding: const EdgeInsetsDirectional.only(start: 3),
                     child: Text(
-                      heading,
+                      group.$1,
                       style: _sectionTitle.copyWith(fontSize: wide ? 28 : 24),
                     ),
                   ),
                   const SizedBox(height: 12),
                   _CategoryGrid(
                     // Two ways in share the row between them.
-                    columns: math.min(columns, last - first),
-                    first: first,
-                    last: last,
+                    columns: math.min(columns, group.$3 - group.$2),
+                    group: group,
+                    postcards: columns > 1,
                   ),
                 ],
               ],
@@ -257,7 +258,6 @@ class _Playground extends HookWidget {
                             child: Text('Size'),
                           ),
                         ),
-                        const SizedBox(height: 8),
                         WiredSlider(
                           value: sticker.size.toDouble(),
                           min: 1,
@@ -269,7 +269,6 @@ class _Playground extends HookWidget {
                             return true;
                           },
                         ),
-                        const SizedBox(height: 14),
                         Wrap(
                           spacing: 8,
                           crossAxisAlignment: WrapCrossAlignment.center,
@@ -380,20 +379,23 @@ class _StickerArt extends HookWidget {
 class _CategoryGrid extends StatelessWidget {
   const _CategoryGrid({
     required this.columns,
-    required this.first,
-    required this.last,
+    required this.group,
+    required this.postcards,
   });
 
   final int columns;
 
-  /// The cards shown, from [first] up to but not including [last].
-  final int first;
-  final int last;
+  /// The cards shown.
+  final _Group group;
+
+  /// Whether there is room for each card to be a postcard.
+  final bool postcards;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      const gap = 12.0;
+      final (_, first, last, look) = group;
+      const gap = 14.0;
       final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
       // Cards in a row share the height of the tallest.
       return Column(
@@ -410,8 +412,9 @@ class _CategoryGrid extends StatelessWidget {
                       width: width,
                       child: _CategoryCard(
                         category: _categories[i],
-                        // Only the ways in take their whole wash.
-                        loud: first == 0,
+                        look: look == _Look.postcard && !postcards
+                            ? _Look.badge
+                            : look,
                       ),
                     ),
                   // A short last row ends in the garden.
@@ -428,18 +431,25 @@ class _CategoryGrid extends StatelessWidget {
   );
 }
 
-/// One category, washed in its own colour: its emoji comes alive while the
-/// card is hovered or focused.
+/// How a category's card is laid out.
+enum _Look {
+  /// Washed in its whole colour, as one of the ways in.
+  loud,
+
+  /// The page's scene across the top, with its name and a stamp under it.
+  postcard,
+
+  /// Its emoji on a blot of its colour, for a phone or a longer list.
+  badge,
+}
+
+/// One category, in its own colour, with a picture of the page it leads to.
+/// Its emoji comes alive while the card is hovered or focused.
 class _CategoryCard extends HookWidget {
-  const _CategoryCard({
-    required this.category,
-    this.loud = false,
-  });
+  const _CategoryCard({required this.category, required this.look});
 
   final _Category category;
-
-  /// Whether the whole card takes the wash, as one of the ways in.
-  final bool loud;
+  final _Look look;
 
   @override
   Widget build(BuildContext context) {
@@ -447,8 +457,29 @@ class _CategoryCard extends HookWidget {
     final hovered = useState(false);
     final focused = useState(false);
     final wash = theme.accentAt(category.wash);
+    final postcard = look == _Look.postcard;
     // The emoji sits on the wash or, where that is the whole card, on paper.
-    final disc = loud ? theme.inkOn(wash).fillColor : wash;
+    final disc = look == _Look.loud ? theme.inkOn(wash).fillColor : wash;
+    final emoji = WiredAnimatedEmoji(
+      category.emoji,
+      size: postcard ? 30 : 44,
+      animating: hovered.value || focused.value,
+    );
+    final words = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          category.title,
+          style: TextStyle(
+            fontSize: postcard ? 20 : 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 4),
+        ShowcaseCaption(category.description),
+      ],
+    );
     final tile = InkWell(
       key: switch (category.route) {
         '/charts' => ChartDemoKeys.category,
@@ -458,73 +489,77 @@ class _CategoryCard extends HookWidget {
       onTap: () => Navigator.pushNamed(context, category.route),
       onHover: (value) => hovered.value = value,
       onFocusChange: (value) => focused.value = value,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            // The title names the category; the emoji is decoration.
-            ExcludeSemantics(
-              child: SizedBox.square(
-                dimension: 72,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Positioned.fill(
-                      child: WiredCanvas(
-                        painter: WiredCircleBase(
-                          diameterRatio: .96,
-                          strokeWidth: theme.surfaceStrokeWidth,
-                          fillColor: disc,
-                          borderColor: theme.surfaceBorderColor(disc),
-                        ),
-                        seed: category.title.length,
-                        fillerType: RoughFilter.solidFiller,
+      child: postcard
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Scene(category.scene!),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    16,
+                    12,
+                    12,
+                    16,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 12,
+                    children: [
+                      Expanded(child: words),
+                      _Stamp(seed: category.title.length, child: emoji),
+                    ],
+                  ),
+                ),
+              ],
+            )
+          : Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  // The title names the category; the emoji is decoration.
+                  ExcludeSemantics(
+                    child: SizedBox.square(
+                      dimension: 72,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Positioned.fill(
+                            child: WiredCanvas(
+                              painter: WiredCircleBase(
+                                diameterRatio: .96,
+                                strokeWidth: theme.surfaceStrokeWidth,
+                                fillColor: disc,
+                                borderColor: theme.surfaceBorderColor(disc),
+                              ),
+                              seed: category.title.length,
+                              fillerType: RoughFilter.solidFiller,
+                            ),
+                          ),
+                          emoji,
+                        ],
                       ),
                     ),
-                    WiredAnimatedEmoji(
-                      category.emoji,
-                      size: 44,
-                      animating: hovered.value || focused.value,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(child: words),
+                  if (look == _Look.loud &&
+                      MediaQuery.sizeOf(context).width >= 1040) ...[
+                    const SizedBox(width: 16),
+                    ExcludeSemantics(
+                      child: category.route == '/promo'
+                          ? const _Film()
+                          : const _Notes(),
                     ),
                   ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    category.title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  ShowcaseCaption(category.description),
                 ],
               ),
             ),
-            if (loud && MediaQuery.sizeOf(context).width >= 1040) ...[
-              const SizedBox(width: 16),
-              ExcludeSemantics(
-                child: category.route == '/promo'
-                    ? const _Film()
-                    : const _Notes(),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
 
-    // The ways in glow in a whole wash. Every other tile is a soft tint with
-    // its wash gathered behind the emoji, so the page has somewhere to look
-    // first. Keyboard focus redraws a tile in pencil strokes.
-    if (loud) {
+    // The ways in glow in a whole wash. Every other card is a soft tint under
+    // its scene or its emoji, so the page has somewhere to look first. Keyboard
+    // focus redraws a card in pencil strokes.
+    if (look == _Look.loud) {
       return WiredCard(
         height: null,
         color: wash,
@@ -536,9 +571,83 @@ class _CategoryCard extends HookWidget {
     }
     return ShowcasePanel(
       index: category.wash,
+      framed: postcard,
       padding: EdgeInsets.zero,
       sketched: focused.value,
       child: tile,
+    );
+  }
+}
+
+/// The meadow a card's page opens on, up to the card's own edge.
+class _Scene extends StatelessWidget {
+  const _Scene(this.scene);
+
+  final PageScene scene;
+
+  @override
+  Widget build(BuildContext context) {
+    // Under the card's outline, wherever the hand wanders, and a card's own
+    // corners, less that inset.
+    const inset = 2.5;
+    final theme = WiredTheme.of(context);
+    return ExcludeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(inset, inset, inset, 0),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(13.5)),
+          child: Stack(
+            children: [
+              ScenePostcard(scene),
+              // The edge between the picture and the words.
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 2,
+                child: WiredCanvas(
+                  painter: WiredLineBase(
+                    x1: 0,
+                    y1: 1,
+                    x2: double.infinity,
+                    y2: 1,
+                    strokeWidth: theme.surfaceStrokeWidth,
+                    borderColor: theme.surfaceBorderColor(),
+                  ),
+                  seed: scene.index,
+                  fillerType: RoughFilter.noFiller,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A postage stamp, a little crooked, with [child] printed on it.
+class _Stamp extends StatelessWidget {
+  const _Stamp({required this.seed, required this.child});
+
+  final int seed;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    return ExcludeSemantics(
+      child: Transform.rotate(
+        angle: seed.isEven ? .05 : -.04,
+        child: WiredCard(
+          height: null,
+          color: isNightTheme(theme) ? WiredPalette.paper : theme.fillColor,
+          seed: seed,
+          borderRadius: const BorderRadius.all(Radius.circular(5)),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          child: child,
+        ),
+      ),
     );
   }
 }
@@ -623,25 +732,33 @@ class _Category {
     required this.title,
     required this.description,
     required this.route,
-    required this.wash,
     required this.emoji,
+    this.scene,
+    this._wash,
   });
 
   final String title;
   final String description;
   final String route;
 
-  /// Which of the theme's washes colours its card, and the sky of the meadow
-  /// on its page.
-  final int wash;
+  /// The place on its page, which its card is a picture of.
+  final PageScene? scene;
+  final int? _wash;
+
+  /// Which of the theme's washes colours its card: the colour of the sky over
+  /// its page.
+  int get wash => _wash ?? scene?.sky ?? 1;
   final String emoji;
 }
 
-/// The headings over [_categories], each with the range it covers.
-const _groups = [
-  ('Start here', 0, 2),
-  ('Widgets', 2, 11),
-  ('Drawing, type, and data', 11, 20),
+/// A heading over some of [_categories], the range of them it covers, and how
+/// their cards look.
+typedef _Group = (String heading, int first, int last, _Look look);
+
+const List<_Group> _groups = [
+  ('Start here', 0, 2, _Look.loud),
+  ('Widgets', 2, 11, _Look.postcard),
+  ('Drawing, type, and data', 11, 20, _Look.badge),
 ];
 
 const _categories = [
@@ -663,126 +780,126 @@ const _categories = [
     title: 'Buttons',
     description: 'Filled, outlined, text, icon, and floating buttons.',
     route: '/buttons',
-    wash: 1,
+    scene: PageScene.buttons,
     emoji: '👆',
   ),
   _Category(
     title: 'Inputs',
     description: 'Text fields, sliders, radios, and switches.',
     route: '/inputs',
-    wash: 5,
+    scene: PageScene.inputs,
     emoji: '✍️',
   ),
   _Category(
     title: 'Navigation',
     description: 'App bars, tabs, drawers, and navigation rails.',
     route: '/navigation',
-    wash: 4,
+    scene: PageScene.navigation,
     emoji: '🧭',
   ),
   _Category(
     title: 'Selection',
     description: 'Chips, segments, and date and colour pickers.',
     route: '/selection',
-    wash: 0,
+    scene: PageScene.selection,
     emoji: '✅',
   ),
   _Category(
     title: 'Feedback',
     description: 'Progress, dialogs, banners, and snack bars.',
     route: '/feedback',
-    wash: 3,
+    scene: PageScene.feedback,
     emoji: '💬',
   ),
   _Category(
     title: 'Layout',
     description: 'Cards, dividers, list tiles, and expansion tiles.',
     route: '/layout',
-    wash: 2,
+    scene: PageScene.layout,
     emoji: '📐',
   ),
   _Category(
     title: 'Glass',
     description: 'Hand-drawn glass for bars, sidebars, and floating controls.',
     route: '/glass',
-    wash: 1,
+    scene: PageScene.glass,
     emoji: '🫧',
   ),
   _Category(
     title: 'Data display',
     description: 'Calendars, time pickers, steppers, and tables.',
     route: '/data-display',
-    wash: 4,
+    scene: PageScene.dataDisplay,
     emoji: '📅',
   ),
   _Category(
     title: 'Loading and skeletons',
     description: 'Loaders, skeletons, and a sketched loading screen.',
     route: '/loading',
-    wash: 3,
+    scene: PageScene.loading,
     emoji: '⏳',
   ),
   _Category(
     title: 'Doodles and fills',
     description: 'Hatching, dots, and freehand doodles.',
     route: '/drawing',
-    wash: 0,
+    scene: PageScene.drawing,
     emoji: '🖍️',
   ),
   _Category(
     title: 'Emoji',
     description: 'Every Unicode emoji, drawn for skribble and inked live.',
     route: '/emoji',
-    wash: 3,
+    scene: PageScene.emoji,
     emoji: '😀',
   ),
   _Category(
     title: 'skribble icons',
     description: 'Glyphs, Material, Lucide, Simple Icons, and more, inked.',
     route: '/skribble-icons',
-    wash: 5,
+    scene: PageScene.icons,
     emoji: '⭐',
   ),
   _Category(
     title: 'Rough icons',
     description: 'Every generated Material icon in one gallery.',
     route: '/rough-icons',
-    wash: 4,
+    scene: PageScene.roughIcons,
     emoji: '✏️',
   ),
   _Category(
     title: 'Ink in motion',
     description: 'Borders that draw themselves and ink that responds.',
     route: '/motion',
-    wash: 2,
+    scene: PageScene.motion,
     emoji: '🎬',
   ),
   _Category(
     title: 'Font specimen',
     description: 'Every glyph of the bundled hand-drawn typeface.',
     route: '/font-specimen',
-    wash: 3,
+    scene: PageScene.fontSpecimen,
     emoji: '🔤',
   ),
   _Category(
     title: 'Variable fonts',
     description: 'Casual, linear, and mono, on every axis.',
     route: '/variable-fonts',
-    wash: 5,
+    scene: PageScene.variableFonts,
     emoji: '🎚️',
   ),
   _Category(
     title: 'Financial charts',
     description: 'Precise candles, inked indicators, and your own notes.',
     route: '/charts',
-    wash: 4,
+    scene: PageScene.charts,
     emoji: '📈',
   ),
   _Category(
     title: 'Maps',
     description: 'Clear maps with hand-drawn routes, areas, and pins.',
     route: '/maps',
-    wash: 1,
+    scene: PageScene.maps,
     emoji: '🗺️',
   ),
 ];

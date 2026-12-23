@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -41,10 +42,7 @@ class InputsPage extends HookWidget {
         title: const PageTitle('Inputs'),
       ),
       body: ShowcaseList(
-        sky: 5,
-        seed: 3,
-        guest: MeadowFriend.mailbox,
-        landmark: WiredMeadowLandmark.cottage,
+        scene: PageScene.inputs,
         tagline: 'Type, tick, slide, and switch.',
         children: [
           ShowcaseSection(
@@ -132,7 +130,7 @@ class InputsPage extends HookWidget {
           ShowcaseSection(
             index: 19,
             title: 'WiredForm',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Validated form',
@@ -248,7 +246,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 10,
+            index: 65,
             title: 'WiredRadio',
             children: [
               ComponentShowcase(
@@ -287,6 +285,8 @@ class InputsPage extends HookWidget {
           ShowcaseSection(
             index: 20,
             title: 'WiredToggle',
+            visitor: MeadowFriend.mailbox,
+            visitorPosition: .1,
             children: [
               ComponentShowcase(
                 tail: 6,
@@ -389,15 +389,12 @@ class InputsPage extends HookWidget {
               ComponentShowcase(
                 title: 'Slider',
                 description: 'Slide the thumb along the pen line.',
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 6, bottom: 10),
-                  child: WiredSlider(
-                    value: sliderValue.value,
-                    onChanged: (v) {
-                      sliderValue.value = v;
-                      return true;
-                    },
-                  ),
+                child: WiredSlider(
+                  value: sliderValue.value,
+                  onChanged: (v) {
+                    sliderValue.value = v;
+                    return true;
+                  },
                 ),
               ),
             ],

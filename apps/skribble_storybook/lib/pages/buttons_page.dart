@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -66,10 +67,7 @@ class _ButtonsGallery extends HookWidget {
         title: const PageTitle('Buttons'),
       ),
       body: ShowcaseList(
-        sky: 1,
-        seed: 2,
-        guest: MeadowFriend.rabbit,
-        rainbow: true,
+        scene: PageScene.buttons,
         tagline: 'Big, friendly buttons that love a press.',
         children: [
           ShowcaseSection(
@@ -187,6 +185,8 @@ class _ButtonsGallery extends HookWidget {
           ShowcaseSection(
             index: 4,
             title: 'WiredTextButton',
+            visitor: MeadowFriend.rabbit,
+            visitorPosition: .14,
             children: [
               ComponentShowcase(
                 tail: 8,
@@ -284,7 +284,7 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 6,
+            index: 50,
             title: 'WiredIconButton',
             children: [
               ComponentShowcase(
@@ -379,7 +379,7 @@ class _ButtonsGallery extends HookWidget {
           ShowcaseSection(
             index: 7,
             title: 'WiredFloatingActionButton',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'FAB',
@@ -401,16 +401,19 @@ class _ButtonsGallery extends HookWidget {
                     WiredFloatingActionButton.small(
                       icon: Icons.local_florist,
                       tooltip: 'Plant',
+                      backgroundColor: theme.accentAt(0),
                       onPressed: demo('Add'),
                     ),
                     WiredFloatingActionButton(
                       icon: Icons.water_drop,
                       tooltip: 'Water',
+                      backgroundColor: theme.accentAt(3),
                       onPressed: demo('Water'),
                     ),
                     WiredFloatingActionButton.large(
                       icon: Icons.wb_sunny,
                       tooltip: 'Shine',
+                      backgroundColor: theme.accentAt(4),
                       onPressed: demo('Add'),
                     ),
                   ],

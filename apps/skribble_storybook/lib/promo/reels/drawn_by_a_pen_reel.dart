@@ -428,9 +428,10 @@ class _Trio extends StatelessWidget {
                           WiredSwitch(value: true, onChanged: (_) {}),
                         ],
                       ),
-                      const SizedBox(height: 8),
-                      WiredSlider(value: .55, onChanged: (_) => true),
-                      const SizedBox(height: 8),
+                      SizedBox(
+                        height: 24,
+                        child: WiredSlider(value: .55, onChanged: (_) => true),
+                      ),
                       WiredButton(
                         onPressed: () {},
                         child: const Text('Press me'),

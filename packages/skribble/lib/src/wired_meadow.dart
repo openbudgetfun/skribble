@@ -39,12 +39,14 @@ import 'wired_theme_scope.dart';
 /// ```
 ///
 /// With [sky] false the sun and the frame are left out, and the sky fades
-/// into whatever paper is behind the scene, for the foot of a page.
+/// into whatever paper is behind the scene, for the foot of a page. Deep air
+/// over the hills fills with clouds by day and stars by night.
 ///
 /// The sun rises and the flowers spring up once when the meadow first
 /// appears, then it rests. With motion off ([WiredMotion] or the platform's
 /// reduced-motion setting) it is simply there. A pointer that brushes past
-/// sways the flowers and a tap sends a gust through them, but the scenery
+/// sways the flowers. A tap sends a gust through them, throws up a few petals,
+/// and makes the [guest] jump. The scenery
 /// never takes a pointer event from anything else, and it stays silent to
 /// assistive technology unless it has a [semanticLabel].
 class WiredMeadow extends HookWidget {
@@ -126,7 +128,7 @@ class WiredMeadow extends HookWidget {
   final bool visitors;
 
   /// Whether the flowers sway as a pointer brushes past them, and a tap sends
-  /// a gust through the meadow. The air is always still with motion off.
+  /// a gust and a few petals through the meadow and makes the [guest] jump. The air is always still with motion off.
   final bool breeze;
 
   /// Whether a rainbow of the theme's washes stands behind the hills by day.
@@ -212,6 +214,34 @@ class WiredMeadow extends HookWidget {
     final child = this.child;
     final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
 
+    final spec = _MeadowSpec(
+      ground: groundHeight,
+      sky: sky,
+      hills: hills,
+      clouds: clouds ?? child == null,
+      crowded: child != null,
+      cloudsFrom: child == null ? 0 : (rtl ? -.6 : .6),
+      sunPosition: rtl ? 1 - sunPosition : sunPosition,
+      density: flowerDensity,
+      trees: trees,
+      visitors: visitors,
+      rainbow: rainbow,
+      guest: switch (guest) {
+        null => null,
+        _ when rtl => 1 - guestPosition,
+        _ => guestPosition,
+      },
+      landmark: landmark,
+      landmarkPosition: rtl ? 1 - landmarkPosition : landmarkPosition,
+      rtl: rtl,
+      seed: seed + WiredBoil.seedOffsetOf(context),
+      corners: borderRadius,
+      drawConfig: theme.drawConfig,
+      strokeWidth: theme.strokeWidth,
+      frameWidth: theme.surfaceStrokeWidth,
+      colors: colors,
+    );
+
     final scenery = IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(
@@ -220,33 +250,7 @@ class WiredMeadow extends HookWidget {
             growth: growth,
             air: air,
             cache: scenes,
-            spec: _MeadowSpec(
-              ground: groundHeight,
-              sky: sky,
-              hills: hills,
-              clouds: clouds ?? child == null,
-              crowded: child != null,
-              cloudsFrom: child == null ? 0 : (rtl ? -.6 : .6),
-              sunPosition: rtl ? 1 - sunPosition : sunPosition,
-              density: flowerDensity,
-              trees: trees,
-              visitors: visitors,
-              rainbow: rainbow,
-              guest: switch (guest) {
-                null => null,
-                _ when rtl => 1 - guestPosition,
-                _ => guestPosition,
-              },
-              landmark: landmark,
-              landmarkPosition: rtl ? 1 - landmarkPosition : landmarkPosition,
-              rtl: rtl,
-              seed: seed + WiredBoil.seedOffsetOf(context),
-              corners: borderRadius,
-              drawConfig: theme.drawConfig,
-              strokeWidth: theme.strokeWidth,
-              frameWidth: theme.surfaceStrokeWidth,
-              colors: colors,
-            ),
+            spec: spec,
           ),
         ),
       ),
@@ -280,6 +284,16 @@ class WiredMeadow extends HookWidget {
                 ? ExcludeSemantics(child: scenery)
                 : Semantics(image: true, label: label, child: scenery),
           ),
+          if (blows)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _PetalPainter(air: air, cache: scenes, spec: spec),
+                  ),
+                ),
+              ),
+            ),
           if (guest case final guest?)
             Positioned.fill(
               child: Align(
@@ -305,15 +319,17 @@ class WiredMeadow extends HookWidget {
                         // It rocks on its feet, which the grass hides.
                         child: ListenableBuilder(
                           listenable: air,
-                          builder: (context, child) => Transform.rotate(
-                            angle:
-                                air.leanAt(
-                                  rtl ? 1 - guestPosition : guestPosition,
-                                ) *
-                                .3,
-                            alignment: Alignment.bottomCenter,
-                            child: child,
-                          ),
+                          builder: (context, child) {
+                            final at = rtl ? 1 - guestPosition : guestPosition;
+                            return Transform.translate(
+                              offset: Offset(0, -air.hopAt(at) * groundHeight),
+                              child: Transform.rotate(
+                                angle: air.leanAt(at) * .3,
+                                alignment: Alignment.bottomCenter,
+                                child: child,
+                              ),
+                            );
+                          },
                           child: FittedBox(child: guest),
                         ),
                       ),
@@ -348,7 +364,10 @@ class WiredMeadow extends HookWidget {
       onPointerDown: blows
           ? (event) {
               if (touched(event) case (final x, final reach)) {
-                air.gust(x, reach: reach);
+                final up = context.size!.height - event.localPosition.dy;
+                air
+                  ..gust(x, reach: reach)
+                  ..scatter(x, up / groundHeight);
               }
             }
           : null,
@@ -806,6 +825,26 @@ class _MeadowPainter extends CustomPainter {
   bool shouldRepaint(_MeadowPainter oldDelegate) => oldDelegate.spec != spec;
 }
 
+/// The petals in the air, over the scene and behind the guest, so they never
+/// hide its face.
+class _PetalPainter extends CustomPainter {
+  _PetalPainter({required this.air, required this.cache, required this.spec})
+    : super(repaint: air);
+
+  final MeadowBreeze air;
+  final _SceneCache cache;
+  final _MeadowSpec spec;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty || air.petals.isEmpty) return;
+    cache.of(spec, size).paintPetals(canvas, air);
+  }
+
+  @override
+  bool shouldRepaint(_PetalPainter oldDelegate) => oldDelegate.spec != spec;
+}
+
 /// One prepared drawing that moves into place as the meadow grows.
 class _Actor {
   const _Actor(
@@ -921,11 +960,59 @@ class _Scene {
     _frame?.paint(canvas);
   }
 
+  /// One petal in each of the flowers' colours, drawn with its tip upwards.
+  late final List<RoughDrawing> _loose = [
+    for (final color in _colors.flowers)
+      _ink(
+        [
+          _smooth(
+            [
+              for (final (x, y) in const [
+                (0.0, 1.0),
+                (-.62, .1),
+                (-.5, -.72),
+                (0.0, -1.0),
+                (.5, -.72),
+                (.62, .1),
+              ])
+                Offset(x, y) * _g * .08,
+            ],
+            closed: true,
+            wobble: .2,
+          ),
+        ],
+        fill: color,
+        color: _colors.ink,
+        width: .7,
+      ),
+  ];
+
+  /// The petals a tap knocked loose, in front of the flowers.
+  void paintPetals(Canvas canvas, MeadowBreeze air) {
+    canvas.save();
+    if (spec.sky) {
+      canvas.clipRRect(spec.corners.toRRect((Offset.zero & size).deflate(1)));
+    }
+    for (final petal in air.petals) {
+      canvas
+        ..save()
+        ..translate(
+          petal.x * size.width + petal.aside * _g,
+          size.height - petal.up * _g,
+        )
+        ..rotate(petal.angle)
+        ..scale(petal.size);
+      _loose[petal.wash % _loose.length].paint(canvas);
+      canvas.restore();
+    }
+    canvas.restore();
+  }
+
   /// A breath of the sky's colour, brightest along the hills and gone well
   /// before the top of the box, so a meadow at the foot of a page never grows
-  /// out of bare paper.
+  /// out of bare paper. Deep air is coloured most of the way up.
   void _paintAir(Canvas canvas, Size size) {
-    final top = math.max(0.0, _horizon - _g * 2.6);
+    final top = math.max(0.0, _horizon - math.max(_g * 2.6, _horizon * .85));
     final air = Rect.fromLTRB(0, top, size.width, size.height);
     canvas.drawRect(
       air,
@@ -1179,10 +1266,12 @@ class _Scene {
   /// Above a meadow with no sky of its own, a tall scene still has stars at
   /// night and a few clouds by day, so the paper over the hills is not bare.
   void _drawOpenAir() {
+    // The deeper the air, the more there is in it, all the way up.
+    final layers = (_horizon / (_g * 1.8)).floor().clamp(1, 4);
     if (_colors.night) {
-      _drawStars(-_g);
-    } else if (spec.visitors) {
-      _drawClouds(-_g * 4);
+      _drawStars(-_g, layers: layers);
+    } else if (spec.clouds && (spec.visitors || layers > 1)) {
+      _drawClouds(-_g * 4, layers: layers);
     }
   }
 
@@ -1311,10 +1400,10 @@ class _Scene {
     );
   }
 
-  void _drawStars(double moon) {
-    final count = (size.width / 90).clamp(3, 14).round();
-    for (var i = 0; i < count; i++) {
-      final x = size.width * (i + _between(.2, .8)) / count;
+  void _drawStars(double moon, {int layers = 1}) {
+    final across = (size.width / 90).clamp(3, 14).round();
+    for (var i = 0; i < across * layers; i++) {
+      final x = size.width * (i % across + _between(.2, .8)) / across;
       if ((x - moon).abs() < _g * .55) continue;
       final side = _g * _between(.1, .2);
       _actors.add(
@@ -1329,18 +1418,30 @@ class _Scene {
           Offset(
             x,
             !spec.crowded
-                ? _between(_g * .16, math.max(_g * .2, _horizon - _g * .1))
+                ? _layer(
+                    i ~/ across,
+                    layers,
+                    _g * .16,
+                    math.max(_g * .2, _horizon - _g * .1),
+                  )
                 : _horizon - _g * _between(.14, .32),
           ),
-          start: .2 + i * .02,
-          end: .6 + i * .02,
+          start: .2 + i % across * .02,
+          end: .6 + i % across * .02,
           grows: true,
         ),
       );
     }
   }
 
-  void _drawClouds(double sun) {
+  /// Somewhere in the [index]th of so many [layers] of air from [low] to
+  /// [high].
+  double _layer(int index, int layers, double low, double high) {
+    final deep = (high - low) / layers;
+    return low + deep * (index + _random.nextDouble());
+  }
+
+  void _drawClouds(double sun, {int layers = 1}) {
     final room = _horizon - _g * .1;
     if (room < _g * .4) return;
     final from = spec.cloudsFrom;
@@ -1349,17 +1450,22 @@ class _Scene {
     final count = (span / 300).clamp(1, 4).round();
     final crowns = _treePlaces.map(_crown).toList();
     _taken.addAll(crowns);
-    for (var i = 0; i < count; i++) {
+    for (var i = 0; i < count * layers; i++) {
       final wide = math.min(_g * _between(.62, .95), size.width * .3);
       // Try a few places in this cloud's part of the sky, and leave the
       // cloud out when a tree or the sun fills them all.
       for (var attempt = 0; attempt < 8; attempt++) {
         final at = Offset(
-          left + span * (i + _between(.2, .8)) / count,
+          left + span * (i % count + _between(.2, .8)) / count,
           // Well under the top edge, never grazing it.
-          _between(
+          _layer(
+            i ~/ count,
+            layers,
             wide * .29 + _g * .12,
-            math.max(wide * .31 + _g * .12, room * .5),
+            math.max(
+              wide * .31 + _g * .12,
+              room * (layers == 1 ? .5 : .85),
+            ),
           ),
         );
         final box = Rect.fromLTRB(

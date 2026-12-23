@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -35,10 +36,7 @@ class NavigationPage extends HookWidget {
         title: const PageTitle('Navigation'),
       ),
       body: ShowcaseList(
-        sky: 4,
-        seed: 4,
-        guest: MeadowFriend.snail,
-        landmark: WiredMeadowLandmark.path,
+        scene: PageScene.navigation,
         tagline: 'Find your way, one path at a time.',
         children: [
           ShowcaseSection(
@@ -185,6 +183,8 @@ class NavigationPage extends HookWidget {
           ShowcaseSection(
             index: 48,
             title: 'WiredTabBar',
+            visitor: MeadowFriend.snail,
+            visitorPosition: .7,
             children: [
               ComponentShowcase(
                 tail: 10,
@@ -260,51 +260,59 @@ class NavigationPage extends HookWidget {
                 description:
                     'Labels beside the icons. The menu button springs it '
                     'open and closed.',
-                child: SizedBox(
-                  height: MediaQuery.textScalerOf(context).scale(297),
-                  child: LayoutBuilder(
-                    builder: (context, box) => Row(
-                      children: [
-                        WiredNavigationRail(
-                          extended: railExtended.value,
-                          showDivider:
-                              !railExtended.value || box.maxWidth >= 480,
-                          // On a phone the open rail takes the whole width, like
-                          // a drawer, and closes to show the pane again.
-                          minExtendedWidth: box.maxWidth < 480
-                              ? box.maxWidth
-                              : 220,
-                          selectedIndex: railIndex.value,
-                          onDestinationSelected: (i) => railIndex.value = i,
-                          leading: WiredIconButton(
-                            icon: Icons.menu,
-                            tooltip: railExtended.value ? 'Collapse' : 'Expand',
-                            onPressed: () =>
-                                railExtended.value = !railExtended.value,
+                child: WiredCard(
+                  height: null,
+                  color: WiredTheme.of(context).fillColor,
+                  seed: 7,
+                  padding: const EdgeInsets.all(8),
+                  child: SizedBox(
+                    height: MediaQuery.textScalerOf(context).scale(297),
+                    child: LayoutBuilder(
+                      builder: (context, box) => Row(
+                        children: [
+                          WiredNavigationRail(
+                            extended: railExtended.value,
+                            showDivider:
+                                !railExtended.value || box.maxWidth >= 480,
+                            // On a phone the open rail takes the whole width, like
+                            // a drawer, and closes to show the pane again.
+                            minExtendedWidth: box.maxWidth < 480
+                                ? box.maxWidth
+                                : 220,
+                            selectedIndex: railIndex.value,
+                            onDestinationSelected: (i) => railIndex.value = i,
+                            leading: WiredIconButton(
+                              icon: Icons.menu,
+                              tooltip: railExtended.value
+                                  ? 'Collapse'
+                                  : 'Expand',
+                              onPressed: () =>
+                                  railExtended.value = !railExtended.value,
+                            ),
+                            destinations: const [
+                              WiredNavigationRailDestination(
+                                icon: Icons.inbox_outlined,
+                                label: 'Inbox',
+                                badge: '12',
+                              ),
+                              WiredNavigationRailDestination(
+                                icon: Icons.send_outlined,
+                                label: 'Sent',
+                              ),
+                              WiredNavigationRailDestination(
+                                icon: Icons.drafts_outlined,
+                                label: 'Drafts',
+                              ),
+                              WiredNavigationRailDestination(
+                                icon: Icons.lock_outline,
+                                label: 'Locked',
+                                disabled: true,
+                              ),
+                            ],
                           ),
-                          destinations: const [
-                            WiredNavigationRailDestination(
-                              icon: Icons.inbox_outlined,
-                              label: 'Inbox',
-                              badge: '12',
-                            ),
-                            WiredNavigationRailDestination(
-                              icon: Icons.send_outlined,
-                              label: 'Sent',
-                            ),
-                            WiredNavigationRailDestination(
-                              icon: Icons.drafts_outlined,
-                              label: 'Drafts',
-                            ),
-                            WiredNavigationRailDestination(
-                              icon: Icons.lock_outline,
-                              label: 'Locked',
-                              disabled: true,
-                            ),
-                          ],
-                        ),
-                        _RailPaneSlot(index: railIndex.value),
-                      ],
+                          _RailPaneSlot(index: railIndex.value),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -400,7 +408,7 @@ class NavigationPage extends HookWidget {
           ShowcaseSection(
             index: 42,
             title: 'WiredCupertinoTabBar',
-            vivid: true,
+            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Cupertino tab bar',

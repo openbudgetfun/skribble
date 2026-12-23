@@ -568,6 +568,11 @@ final Map<String, ExampleDefinition> examples = {
     source: "const WiredMeadow(\n  landmark: WiredMeadowLandmark.windmill,\n  landmarkPosition: .4,\n  child: Text('Room to grow', style: TextStyle(fontSize: 22)),\n)",
     edits: [],
   ),
+  'meadow-strip': ExampleDefinition(
+    builder: _meadowStrip,
+    source: "WiredCard(\n  height: null,\n  padding: const EdgeInsets.all(3),\n  child: ClipRRect(\n    borderRadius: BorderRadius.circular(13),\n    child: WiredMeadow(\n      sky: false,\n      hills: false,\n      visitors: false,\n      height: 72,\n      groundHeight: 46,\n      borderRadius: BorderRadius.zero,\n      guestPosition: .8,\n      guest: WiredEmoji.named('hedgehog', size: 48),\n      child: Text(settings.label),\n    ),\n  ),\n)",
+    edits: [ExampleEdit(390, 404, ExampleParameter.label)],
+  ),
   'app-bar': ExampleDefinition(
     builder: _appBar,
     source: "WiredAppBar(title: Text(settings.label))",
@@ -715,8 +720,8 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'accessible-inputs': ExampleDefinition(
     builder: _accessibleInputs,
-    source: "HookBuilder(\n  builder: (context) {\n    final checked = useState(false);\n    return Column(\n      children: [\n        WiredCheckbox(\n          value: checked.value,\n          onChanged: (value) => checked.value = value ?? false,\n          semanticLabel: 'Accept terms and conditions',\n        ),\n        const SizedBox(height: 16),\n        WiredSlider(\n          value: settings.amount,\n          onChanged: (value) => true,\n          semanticLabel: 'Volume control',\n        ),\n      ],\n    );\n  },\n)",
-    edits: [ExampleEdit(370, 385, ExampleParameter.amount)],
+    source: "HookBuilder(\n  builder: (context) {\n    final checked = useState(false);\n    return Column(\n      children: [\n        WiredCheckbox(\n          value: checked.value,\n          onChanged: (value) => checked.value = value ?? false,\n          semanticLabel: 'Accept terms and conditions',\n        ),\n        WiredSlider(\n          value: settings.amount,\n          onChanged: (value) => true,\n          semanticLabel: 'Volume control',\n        ),\n      ],\n    );\n  },\n)",
+    edits: [ExampleEdit(334, 349, ExampleParameter.amount)],
   ),
   'expanding-decoration': ExampleDefinition(
     builder: _expandingDecoration,

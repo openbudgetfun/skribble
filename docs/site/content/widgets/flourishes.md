@@ -34,7 +34,7 @@ WiredDoodle(
 )
 ```
 
-Available kinds are `butterfly`, `heart`, `smile`, `flower`, `sparkle`, `scribble`, `leaf`, `cloud`, `sun`, `moon`, `rainbow`, `comet`, `balloon`, `mushroom`, `cupcake`, `bird`, `sprout`, `wave`, and `confetti`. `fillColor` adds a solid wash only inside closed contours. The pen defaults to two logical pixels at the requested size. A smaller parent scales the whole drawing down without stretching it.
+Available kinds are `butterfly`, `heart`, `smile`, `flower`, `sparkle`, `scribble`, `leaf`, `cloud`, `sun`, `moon`, `rainbow`, `comet`, `balloon`, `mushroom`, `cupcake`, `bird`, `sprout`, `wave`, and `confetti`. `fillColor` adds a solid wash inside closed contours. A drawing made only of open lines (`rainbow`, `comet`, `wave`, `confetti`, and `scribble`) has nothing to colour in, so there it is a swipe of marker under the lines. The pen defaults to two logical pixels at the requested size. A smaller parent scales the whole drawing down without stretching it.
 
 The surrounding `WiredThemeData.roughnessLevel` controls the amount of curve variation. Gentle, playful, and expressive remain smooth; these drawings vary long curves instead of introducing short, jagged segments. Scribbles use the seed to choose a different angle and two to four loops, so they are useful as a small background accent without looking stamped out.
 
@@ -104,11 +104,41 @@ The sun rises and the flowers spring up once when the meadow first appears, then
 
 ### Brush past the flowers
 
-Move a pointer through the grass and the flowers lean with it, then swing back until they are still. A tap or a click sends a gust out both ways: the flowers bow as it passes, the guest rocks on its feet, the butterfly is carried along, and the sails of a windmill turn. Nothing ticks once the air is still, so a meadow that nobody touches costs nothing.
+Move a pointer through the grass and the flowers lean with it, then swing back until they are still. A tap or a click knocks a handful of petals loose, which fly up behind the guest and flutter down, and sends a gust out both ways: the flowers bow as it passes, the guest jumps and lands where it stood, the butterfly is carried along, and the sails of a windmill turn. Nothing ticks once the air is still, so a meadow that nobody touches costs nothing.
 
 The scenery only feels the pointer. It never takes a tap from its `child` or from anything behind it, and the open sky feels nothing. With `breeze: false`, with [motion off](/core/motion), or with the platform's reduced-motion setting, the meadow stays still, and with motion off it is also simply there, without its sunrise.
 
 Keep it to one meadow on a screen. Several side by side, or one behind running text, stop being a treat.
+
+### Let a little of it grow further down
+
+Where a page opens on a meadow, a strip of the same lawn along the foot of one card carries the spring down to the rest of it. Leave out the `sky`, the `hills`, and the `visitors`, and let the guest from the header turn up again:
+
+```dart
+// Live example: meadow-strip
+WiredCard(
+  height: null,
+  padding: const EdgeInsets.all(3),
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(13),
+    child: WiredMeadow(
+      sky: false,
+      hills: false,
+      visitors: false,
+      height: 72,
+      groundHeight: 46,
+      borderRadius: BorderRadius.zero,
+      guestPosition: .8,
+      guest: WiredEmoji.named('hedgehog', size: 48),
+      child: Text('Make something lovely'),
+    ),
+  ),
+)
+```
+
+On a coloured card, pass its wash as `skyWash` to tint the air to match. The clip keeps the grass inside the card's corners.
+
+At the foot of a page, `sky: false` with the hills left in fills whatever the window leaves above it. The deeper that air is, the more there is in it: clouds by day unless `clouds` is false, and stars by night.
 
 ### Give each scene its own landmark
 
@@ -157,7 +187,7 @@ WiredBoil(
 
 ## Mark the words that matter
 
-`WiredHighlight` swipes the theme's marker behind a word or phrase, or underlines it in the accent with `style: WiredHighlightStyle.underline`, and draws itself on when it appears. See [Ink motion](/core/motion#highlights) and [Vivid and alive](/guides/vivid-design).
+`WiredHighlight` swipes the theme's marker behind a word or phrase, or underlines it in the accent with `style: WiredHighlightStyle.underline`, and draws itself on when it appears. The marker's round ends reach a few pixels past the widget's box, so in the middle of a sentence wrap it in a `Padding` of about 5 pixels at the sides. See [Ink motion](/core/motion#highlights) and [Vivid and alive](/guides/vivid-design).
 
 ## The logo: inked brackets
 

@@ -10,13 +10,27 @@ const double _height = 44;
 const double _width = 1600;
 
 /// The top or the bottom of a coloured band: a line of hills in the band's own
-/// colour, inked along the ridge, with a tuft of grass on a crest here and
-/// there and flowers in the dips, which stand taller than the edge does.
+/// colour, inked along the ridge, with a strip of lawn behind it and a paler
+/// hill behind that. A tuft of grass grows on a crest here and there, tall
+/// flowers stand in the dips, and small ones far off along the top of the lawn.
+/// By night there are fireflies over it.
 ///
 /// Every edge rolls differently, seeded by [seed] as every other sketch on the
 /// page is, so no two sections are cut with the same scissors.
 Component bandEdge(int seed, {bool foot = false}) {
   final ridge = _Ridge(math.Random(seed * 97 + (foot ? 41 : 0)));
+  final lawn = _Ridge(
+    math.Random(seed * 89 + (foot ? 53 : 7)),
+    crests: (-20, -11),
+    dips: (-7, 0),
+    ends: (-14, -5),
+  );
+  final hill = _Ridge(
+    math.Random(seed * 83 + (foot ? 61 : 3)),
+    crests: (-46, -34),
+    dips: (-19, -8),
+    ends: (-34, -14),
+  );
   final base = foot ? -1 : _height.round() + 1;
   final box = 'viewBox="0 0 ${_width.round()} ${_height.round()}"';
   return RawText(
@@ -25,9 +39,15 @@ Component bandEdge(int seed, {bool foot = false}) {
       'aria-hidden="true">',
       '<svg $box preserveAspectRatio="none">',
       '<path class="band-fill" d="${ridge.line}V${base}H0Z"/>',
+      '<path class="band-hill" d="${hill.line}${ridge.back}Z"/>',
+      '<path class="band-crest" d="${hill.ink}"/>',
+      '<path class="band-lawn" d="${lawn.line}${ridge.back}Z"/>',
+      '<path class="band-crest" d="${lawn.ink}"/>',
+      lawn.farFlowers,
       '<path class="band-ink" d="${ridge.ink}"/>',
       '<path class="band-grass" d="${ridge.grass}"/>',
       ridge.flowers,
+      lawn.fireflies,
       '</svg></div>',
     ].join(),
   );
@@ -40,16 +60,21 @@ String _n(double value) {
 
 /// A line of low hills from one side to the other, no two the same width.
 class _Ridge {
-  _Ridge(this._random) {
+  _Ridge(
+    this._random, {
+    (double, double) crests = (6, 16),
+    (double, double) dips = (28, 38),
+    (double, double) ends = (14, 30),
+  }) {
     var up = _random.nextBool();
-    _tops.add((0, _between(14, 30), _between(1.2, 2.4)));
+    _tops.add((0, _between(ends.$1, ends.$2), _between(1.2, 2.4)));
     while (_tops.last.$1 < _width) {
       var x = _tops.last.$1 + _between(150, 330);
       // A last hill too narrow to roll joins the one before it.
       if (_width - x < 130) x = _width;
       _tops.add((
         x,
-        up ? _between(6, 16) : _between(28, 38),
+        up ? _between(crests.$1, crests.$2) : _between(dips.$1, dips.$2),
         _between(.9, 2.7),
       ));
       up = !up;
@@ -76,6 +101,18 @@ class _Ridge {
     'M0 ${_n(_tops.first.$2)}',
     for (var i = 1; i < _tops.length; i++)
       _roll(_tops[i - 1].$1, _tops[i - 1].$2, _tops[i].$1, _tops[i].$2),
+  ].join();
+
+  /// The ridge from its far end to its start, joined on by an upright.
+  late final String back = [
+    'V${_n(_tops.last.$2)}',
+    for (var i = _tops.length - 1; i > 0; i--)
+      _roll(
+        _tops[i].$1,
+        _tops[i].$2,
+        _tops[i - 1].$1,
+        _tops[i - 1].$2,
+      ),
   ].join();
 
   /// The pen's line along the ridge: out along its upper side and back along
@@ -105,20 +142,86 @@ class _Ridge {
       if (!_sown.contains(i) && _random.nextDouble() < .7) _tuft(i),
   ].join();
 
+  /// Small flowers far off, one or two together, with their feet in the lawn.
+  late final String farFlowers = () {
+    final flowers = StringBuffer();
+    var petal = _random.nextInt(_petals.length);
+    var x = _between(30, 130);
+    while (x < _width - 20) {
+      if (!_cut(x)) {
+        flowers.write(
+          _flower(
+            x,
+            _heightAt(x) + _between(2, 5),
+            _between(.7, 1),
+            _petals[petal++ % _petals.length],
+            tulip: _random.nextInt(3) == 0,
+            far: true,
+          ),
+        );
+      }
+      x += _random.nextInt(3) == 0 ? _between(17, 24) : _between(90, 210);
+    }
+    return flowers.toString();
+  }();
+
+  /// Whether a flower at [x] would stand on the sides of a phone's window,
+  /// which shows the middle of the edge and would cut it in half.
+  bool _cut(double x) {
+    final away = (x - _width / 2).abs();
+    return away >= 158 && away <= 232;
+  }
+
   /// The flowers in the dips, a clump in most and one alone in the others.
-  late final String flowers = [
-    for (final i in _sown) ..._clump(i),
-  ].join();
+  /// Where none is near the middle, which is all that a phone shows, one more
+  /// grows there, on whatever slope it finds.
+  late final String flowers = () {
+    const middle = _width / 2;
+    final near = [
+      for (final i in _sown)
+        if ((_tops[i].$1 - middle).abs() < 110) i,
+    ];
+    return [
+      for (final i in _sown)
+        if (near.isNotEmpty || (_tops[i].$1 - middle).abs() > 270)
+          ..._clump(_tops[i].$1),
+      if (near.isEmpty)
+        ..._clump(
+          middle + (_random.nextBool() ? 1 : -1) * _between(40, 104),
+          full: true,
+        ),
+    ].join();
+  }();
+
+  /// Lights over the grass, no more than a phone's width apart. The stylesheet
+  /// puts them out by day.
+  late final String fireflies = () {
+    final flies = StringBuffer();
+    var x = _between(40, 120);
+    while (x < _width) {
+      final y = _heightAt(x) - _between(-6, 28);
+      flies.write(
+        '<circle class="band-fly" cx="${_n(x)}" cy="${_n(y)}" '
+        'r="${_n(_between(1.4, 2.3))}"/>',
+      );
+      x += _between(60, 190);
+    }
+    return flies.toString();
+  }();
 
   static const _petals = ['pink', 'sun', 'lilac', 'tangerine', 'sky'];
 
-  /// A tall flower in the dip at [i] with a shorter one or two beside it, no
-  /// two of a colour.
-  List<String> _clump(int i) {
-    final beside = _random.nextDouble() < .8 ? 1 + _random.nextInt(2) : 0;
+  /// A tall flower about [x] with a shorter one or two beside it, no two of a
+  /// colour. A [full] clump always has both.
+  List<String> _clump(double x, {bool full = false}) {
+    final beside = full
+        ? 2
+        : _random.nextDouble() < .8
+        ? 1 + _random.nextInt(2)
+        : 0;
     final side = _random.nextBool() ? 1 : -1;
     var petal = _random.nextInt(_petals.length);
-    final middle = _tops[i].$1 + _between(-16, 16);
+    final middle = x + _between(-16, 16);
     final places = [
       (middle, beside == 0 ? _between(1.3, 1.7) : _between(1.9, 2.3)),
       if (beside > 0) (middle + side * _between(25, 31), _between(1.1, 1.4)),
@@ -126,9 +229,7 @@ class _Ridge {
     ];
     return [
       for (final (at, tall) in places)
-        // Never on the sides of a phone's window, which shows the middle of
-        // the edge and would cut one in half.
-        if ((at - _width / 2).abs() < 158 || (at - _width / 2).abs() > 232)
+        if (!_cut(at))
           _flower(
             at,
             _heightAt(at) + 2,
@@ -150,13 +251,14 @@ class _Ridge {
   }
 
   /// A daisy or a [tulip] with its foot at ([x], [y]), about 24 pixels high
-  /// times [tall].
+  /// times [tall]. One [far] off stands behind the ridge and the tall ones.
   String _flower(
     double x,
     double y,
     double tall,
     String petal, {
     required bool tulip,
+    bool far = false,
   }) {
     final (atX, atY) = (_between(-2, 2), -_between(18, 20));
     final side = _random.nextBool() ? 1 : -1;
@@ -190,7 +292,8 @@ class _Ridge {
           '<path stroke="var(--$heart)" stroke-width="3.8" d="$heartAt"/>',
         );
     }
-    return '<g class="band-flower" transform="translate(${_n(x)} ${_n(y)}) '
+    final kind = far ? 'band-flower band-flower--far' : 'band-flower';
+    return '<g class="$kind" transform="translate(${_n(x)} ${_n(y)}) '
         'scale(${tall.toStringAsFixed(2)})"><path d="$stem"/>$head</g>';
   }
 

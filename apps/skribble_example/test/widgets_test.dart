@@ -5,6 +5,7 @@ import 'package:skribble_example/app.dart';
 import 'package:skribble_example/widgets/meadow_page.dart';
 import 'package:skribble_example/widgets/panel_title.dart';
 import 'package:skribble_example/widgets/tinted_card.dart';
+import 'package:skribble_example/widgets/word_garden.dart';
 
 void main() {
   final day = dayPaper(roughness: 1.2);
@@ -62,6 +63,99 @@ void main() {
       await pump(tester, page(100), size: const Size(1200, 800));
       expect(tester.getSize(find.byKey(content)).width, 300);
       expect(tester.getSize(meadow).width, 1200);
+    });
+  });
+
+  group('WordGarden', () {
+    /// How many flowers stand, each springing up from nothing.
+    int standing(WidgetTester tester) => tester
+        .widgetList<ScaleTransition>(
+          find.ancestor(
+            of: find.byWidgetPredicate(
+              (widget) =>
+                  widget is WiredDoodle &&
+                  widget.kind == WiredDoodleKind.flower,
+            ),
+            matching: find.byType(ScaleTransition),
+          ),
+        )
+        .where((flower) => flower.scale.value > .9)
+        .length;
+
+    testWidgets('counts words, however they are spaced', (tester) async {
+      expect(WordGarden.count(''), 0);
+      expect(WordGarden.count('  \n '), 0);
+      expect(WordGarden.count(' Tulip  bulbs,\nbread '), 3);
+    });
+
+    testWidgets('grows a flower for each word, up to three', (tester) async {
+      for (final (words, flowers) in const [(0, 0), (1, 1), (3, 3), (40, 3)]) {
+        await pump(tester, Center(child: WordGarden(words: words, wash: 0)));
+        expect(standing(tester), flowers, reason: '$words words');
+        expect(
+          tester.getSize(find.byType(WordGarden)).height,
+          WordGarden.height,
+        );
+      }
+      // Rubbed out again, back to a sprout.
+      await pump(tester, const Center(child: WordGarden(words: 0, wash: 0)));
+      expect(standing(tester), 0);
+    });
+
+    testWidgets(
+      'never plants a flower of the note’s own wash, nor a leaf-green '
+      'one',
+      (tester) async {
+        for (var wash = 0; wash < day.accents.length; wash++) {
+          await pump(tester, Center(child: WordGarden(words: 3, wash: wash)));
+          final fills = tester
+              .widgetList<WiredDoodle>(find.byType(WiredDoodle))
+              .where((doodle) => doodle.kind == WiredDoodleKind.flower)
+              .map((doodle) => doodle.fillColor)
+              .toSet();
+          expect(fills, hasLength(WordGarden.size));
+          expect(fills, isNot(contains(day.accentAt(wash))));
+          expect(fills, isNot(contains(day.accentAt(3))));
+        }
+      },
+    );
+
+    testWidgets('is still with motion off', (tester) async {
+      Widget garden(int words) => WiredMotion(
+        enabled: false,
+        child: Center(child: WordGarden(words: words, wash: 0)),
+      );
+      await pump(tester, garden(0));
+      await tester.pumpWidget(
+        WiredMaterialApp(wiredTheme: day, home: garden(3)),
+      );
+      await tester.pump();
+      expect(standing(tester), 3);
+    });
+
+    testWidgets('comes up in the middle first, then to either side', (
+      tester,
+    ) async {
+      for (final direction in TextDirection.values) {
+        await pump(
+          tester,
+          Directionality(
+            textDirection: direction,
+            child: const Center(child: WordGarden(words: 3, wash: 0)),
+          ),
+        );
+        final flowers = find.byWidgetPredicate(
+          (widget) =>
+              widget is WiredDoodle && widget.kind == WiredDoodleKind.flower,
+        );
+        final [first, second, third] = [
+          for (var i = 0; i < WordGarden.size; i++)
+            tester.getCenter(flowers.at(i)).dx,
+        ];
+        final ltr = direction == TextDirection.ltr;
+        expect(second < first, ltr, reason: '$direction');
+        expect(third > first, ltr, reason: '$direction');
+      }
     });
   });
 

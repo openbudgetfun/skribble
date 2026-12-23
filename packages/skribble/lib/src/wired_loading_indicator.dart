@@ -46,10 +46,12 @@ class WiredLoadingIndicator extends HookWidget {
   );
 }
 
-/// A hand-drawn circular progress indicator.
+/// A slim, hand-drawn circular progress indicator, like `WiredSlider`'s track
+/// bent round.
 ///
-/// Displays a sketchy circular progress that fills based on [value], or a
-/// sweeping arc while [value] is null. The sweep stops once a value arrives.
+/// A ribbon in the theme's `activeColor`, edged in ink, runs round a thin ink
+/// circle as far as [value], or sweeps while [value] is null. The sweep stops
+/// once a value arrives. `WiredCircularProgress` is the broader ring.
 ///
 /// ## Example
 ///
@@ -66,13 +68,14 @@ class WiredCircularProgressIndicator extends HookWidget {
   /// The size of the progress indicator in logical pixels.
   final double size;
 
-  /// The color of the progress indicator. Defaults to theme border color.
+  /// The color of the finished part. Defaults to the theme's `activeColor`.
   final Color? color;
 
-  /// The background color of the track.
+  /// The color of the track, as broad as the finished part. Without one the
+  /// track is a thin line of ink.
   final Color? backgroundColor;
 
-  /// The stroke width of the hand-drawn circle.
+  /// The width of the finished part, inside its ink.
   final double strokeWidth;
 
   /// Accessible description, such as "Uploading photos".
@@ -92,8 +95,6 @@ class WiredCircularProgressIndicator extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final effectiveColor = color ?? theme.borderColor;
-    final effectiveBgColor = backgroundColor ?? theme.fillColor;
 
     final controller = useAnimationController(
       duration: const Duration(milliseconds: 1200),
@@ -120,9 +121,12 @@ class WiredCircularProgressIndicator extends HookWidget {
           child: CustomPaint(
             painter: _WiredCircularProgressPainter(
               value: value ?? controller.value,
-              color: effectiveColor,
-              backgroundColor: effectiveBgColor,
+              color: color ?? theme.activeColor,
+              backgroundColor: backgroundColor,
               strokeWidth: strokeWidth,
+              ink: theme.borderColor,
+              inkWidth: theme.controlStrokeWidth,
+              seed: theme.drawConfig.seed,
               isIndeterminate: indeterminate,
             ),
           ),
@@ -138,74 +142,90 @@ class WiredCircularProgressIndicator extends HookWidget {
   }
 }
 
-/// Painter for the hand-drawn circular progress indicator.
+/// Paints the ring. Its radius wanders a little on the way round, as a circle
+/// drawn by hand does.
 class _WiredCircularProgressPainter extends CustomPainter {
-  final double value;
-  final Color color;
-  final Color backgroundColor;
-  final double strokeWidth;
-  final bool isIndeterminate;
-
   _WiredCircularProgressPainter({
     required this.value,
     required this.color,
     required this.backgroundColor,
     required this.strokeWidth,
+    required this.ink,
+    required this.inkWidth,
+    required this.seed,
     required this.isIndeterminate,
   });
 
+  final double value;
+  final Color color;
+  final Color? backgroundColor;
+  final double strokeWidth;
+
+  /// The pen around the finished part, and along the rest of the way.
+  final Color ink;
+  final double inkWidth;
+  final int seed;
+  final bool isIndeterminate;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = (size.shortestSide - strokeWidth) / 2;
+    final centre = size.center(Offset.zero);
+    final room = size.shortestSide / 2 - strokeWidth / 2 - inkWidth;
+    if (room <= 0) return;
+    final wander = math.min(1.2, room * .03);
+    final radius = room - wander;
+    final phase = seed * 1.7;
 
-    // Draw background track
-    final bgPaint = Paint()
-      ..color = backgroundColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    canvas.drawCircle(center, radius, bgPaint);
-
-    // Draw progress arc with hand-drawn effect
-    final progressPaint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    final path = Path();
-    const segments = 24;
-    const segmentAngle = 2 * math.pi / segments;
-    final sweepAngle = isIndeterminate ? math.pi * 1.5 : 2 * math.pi * value;
-    final startAngle = isIndeterminate ? value * 2 * math.pi : -math.pi / 2;
-
-    for (int i = 0; i <= segments; i++) {
-      final angle = startAngle + (i * segmentAngle);
-
-      if (angle > startAngle + sweepAngle) break;
-
-      // Add slight jitter for hand-drawn feel
-      final jitter = (i % 2 == 0 ? 1.0 : -1.0) * 1.0;
-      final x = center.dx + (radius + jitter) * math.cos(angle);
-      final y = center.dy + (radius + jitter) * math.sin(angle);
-
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
+    /// The circle from [start] through [sweep], in steps too short to see.
+    Path arc(double start, double sweep, {bool close = false}) {
+      final steps = math.max(2, (sweep.abs() * 12).ceil());
+      return Path()..addPolygon([
+        for (var i = 0; i <= steps; i++)
+          () {
+            final angle = start + sweep * i / steps;
+            final r =
+                radius +
+                wander *
+                    (.45 * math.sin(2 * angle + phase) +
+                        .55 * math.sin(3 * angle + 2.3 * phase));
+            return centre + Offset(math.cos(angle), math.sin(angle)) * r;
+          }(),
+      ], close);
     }
 
-    canvas.drawPath(path, progressPaint);
+    Paint pen(Color color, double width) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    canvas.drawPath(
+      arc(0, 2 * math.pi, close: true),
+      switch (backgroundColor) {
+        final track? => pen(track, strokeWidth),
+        null => pen(ink, inkWidth),
+      },
+    );
+    final sweep = isIndeterminate
+        ? math.pi * 1.5
+        : 2 * math.pi * value.clamp(0, 1);
+    if (sweep <= 0) return;
+    final start = isIndeterminate ? value * 2 * math.pi : -math.pi / 2;
+    final done = arc(start, sweep, close: sweep >= 2 * math.pi);
+    canvas
+      ..drawPath(done, pen(ink, strokeWidth + inkWidth * 2))
+      ..drawPath(done, pen(color, strokeWidth));
   }
 
   @override
-  bool shouldRepaint(_WiredCircularProgressPainter oldDelegate) {
-    return value != oldDelegate.value ||
-        color != oldDelegate.color ||
-        backgroundColor != oldDelegate.backgroundColor ||
-        strokeWidth != oldDelegate.strokeWidth ||
-        isIndeterminate != oldDelegate.isIndeterminate;
-  }
+  bool shouldRepaint(_WiredCircularProgressPainter oldDelegate) =>
+      value != oldDelegate.value ||
+      color != oldDelegate.color ||
+      backgroundColor != oldDelegate.backgroundColor ||
+      strokeWidth != oldDelegate.strokeWidth ||
+      ink != oldDelegate.ink ||
+      inkWidth != oldDelegate.inkWidth ||
+      seed != oldDelegate.seed ||
+      isIndeterminate != oldDelegate.isIndeterminate;
 }
