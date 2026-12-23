@@ -78,6 +78,95 @@ void main() {
       expect(night.computeLuminance(), lessThan(.1));
     });
 
+    testWidgets('has a yellow sun and green grass in every colourway', (
+      tester,
+    ) async {
+      for (final way in WiredColorway.values) {
+        if (way == WiredColorway.quiet) continue;
+        final pixels = await paintWired(
+          tester,
+          const WiredMeadow(
+            clouds: false,
+            visitors: false,
+            flowerDensity: 0,
+            duration: _still,
+          ),
+          theme: WiredThemeData.colorway(way),
+          surfaceSize: _size,
+        );
+        final box = tester.getRect(_meadow);
+        expect(
+          pixels.boundsOf(WiredPalette.sunshine, within: box),
+          isNotNull,
+          reason: way.name,
+        );
+        // Olive is as red as it is green.
+        final grass = pixels.at(box.bottomLeft + const Offset(60, -8));
+        expect(grass.g - grass.r, greaterThan(.25), reason: way.name);
+      }
+    });
+
+    testWidgets('has greener leaves than its grass in the quiet colourway', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.colorway(WiredColorway.quiet);
+      final pixels = await paintWired(
+        tester,
+        const WiredMeadow(
+          landmark: WiredMeadowLandmark.pines,
+          landmarkPosition: .5,
+          clouds: false,
+          visitors: false,
+          flowerDensity: 0,
+          duration: _still,
+        ),
+        theme: theme,
+        surfaceSize: _size,
+      );
+      final pines = tester.getRect(_meadow);
+      final greens = [
+        for (var y = pines.top; y < pines.bottom - 84; y += 4)
+          for (var x = pines.left + 20; x < pines.right - 20; x += 4)
+            HSVColor.fromColor(pixels.at(Offset(x, y))),
+      ].where((color) => (color.hue - 115).abs() < 20 && color.value < .75);
+      expect(greens, isNotEmpty);
+      expect(
+        greens.map((color) => color.saturation).reduce(math.max),
+        greaterThan(HSVColor.fromColor(theme.activeColor).saturation),
+      );
+    });
+
+    testWidgets('has a bluer sky in the ocean than among the berries', (
+      tester,
+    ) async {
+      Future<double> hueAt(WiredColorway way, Brightness brightness) async {
+        final pixels = await paintWired(
+          tester,
+          const WiredMeadow(clouds: false, visitors: false, duration: _still),
+          theme: WiredThemeData.colorway(way, brightness: brightness),
+          surfaceSize: _size,
+        );
+        return HSVColor.fromColor(
+          pixels.at(tester.getTopLeft(_meadow) + const Offset(40, 30)),
+        ).hue;
+      }
+
+      expect(
+        await hueAt(WiredColorway.ocean, Brightness.light),
+        inInclusiveRange(205, 230),
+      );
+      expect(
+        await hueAt(WiredColorway.berry, Brightness.light),
+        inInclusiveRange(170, 200),
+      );
+      // Midnight blue, and a violet night.
+      expect(await hueAt(WiredColorway.ocean, Brightness.dark), lessThan(250));
+      expect(
+        await hueAt(WiredColorway.berry, Brightness.dark),
+        greaterThan(255),
+      );
+    });
+
     testWidgets('mirrors the sun in a right-to-left layout', (tester) async {
       Future<Rect> sunIn(TextDirection direction) async {
         final pixels = await paintWired(

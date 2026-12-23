@@ -30,7 +30,7 @@
   --mint: #2feda1;
   --sky: #60ccfc;
   --pink: #fc7eb3;
-  --magenta: #fb39bb;
+  --magenta: #f857c0;
   --tangerine: #fca35a;
   --rule: #dfcde3;
   --on-coral: #2a1a40;
@@ -171,7 +171,7 @@
       --mint: oklch(84% 0.249 160);
       --sky: oklch(80% 0.13 230);
       --pink: oklch(75% 0.212 355);
-      --magenta: oklch(68% 0.307 345);
+      --magenta: oklch(70% 0.268 344);
       --tangerine: oklch(79% 0.174 58);
     }
   }

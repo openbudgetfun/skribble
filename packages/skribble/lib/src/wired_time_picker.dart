@@ -12,7 +12,9 @@ import 'wired_dialog.dart';
 import 'wired_doodle.dart';
 import 'wired_doodle_kind.dart';
 import 'wired_filled_button.dart';
+import 'wired_hue.dart';
 import 'wired_outlined_button.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
 
 /// The two halves of a time, either of which the clock face can set.
@@ -178,7 +180,7 @@ class _Sky extends HookWidget {
             child: WiredDoodle(
               kind: day ? WiredDoodleKind.sun : WiredDoodleKind.moon,
               size: 40,
-              fillColor: theme.markerColor,
+              fillColor: theme.accentLike(WiredPalette.sunshine),
               strokeWidth: theme.controlStrokeWidth,
             ),
           ),
@@ -357,8 +359,15 @@ class _ClockFace extends HookWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = min(constraints.maxWidth, constraints.maxHeight);
-        // The face takes the colour of the sky at that hour.
-        final paper = theme.tintAt(_isDay(time.hour) ? 1 : 4);
+        // The face takes the colour of the sky at that hour, paler than a
+        // panel of the same wash, so it shows on one.
+        final wash = wiredNearestHue(
+          theme.accents,
+          _isDay(time.hour) ? 200 : 262,
+        );
+        final paper = theme.fillColor.computeLuminance() < .2
+            ? WiredPalette.nightTint(wash, theme.fillColor, amount: .1)
+            : WiredPalette.mix(wash, theme.fillColor, .16);
         void turn(Offset touch) => _turnTo(touch, size);
         final face = SizedBox(
           width: size,

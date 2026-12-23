@@ -219,6 +219,8 @@ final class _Tokens {
     required this.warmHueTo,
     required this.warmHueScale,
     required this.warmChromaDivisor,
+    required this.warmPastelStrength,
+    required this.warmPastelChroma,
     required this.warmChroma,
     required this.warmLightnessLift,
     required this.defaultFontFamily,
@@ -260,6 +262,8 @@ final class _Tokens {
   final double warmHueTo;
   final double warmHueScale;
   final double warmChromaDivisor;
+  final double warmPastelStrength;
+  final double warmPastelChroma;
   final double warmChroma;
   final double warmLightnessLift;
   final String defaultFontFamily;
@@ -514,6 +518,8 @@ _Tokens _parseTokens(String source, String sourceName) {
       'warmHueTo',
       'warmHueScale',
       'warmChromaDivisor',
+      'warmPastelStrength',
+      'warmPastelChroma',
       'warmChroma',
       'warmLightnessLift',
     ],
@@ -670,6 +676,16 @@ _Tokens _parseTokens(String source, String sourceName) {
       nightTint['warmChromaDivisor'],
       sourceName,
       'tint.night.warmChromaDivisor',
+    ),
+    warmPastelStrength: _asDouble(
+      nightTint['warmPastelStrength'],
+      sourceName,
+      'tint.night.warmPastelStrength',
+    ),
+    warmPastelChroma: _asDouble(
+      nightTint['warmPastelChroma'],
+      sourceName,
+      'tint.night.warmPastelChroma',
     ),
     warmChroma: _asDouble(
       nightTint['warmChroma'],
@@ -921,6 +937,8 @@ String _renderFlutterTokens(_Tokens tokens) {
   number('kSkribbleNightTintWarmHueTo', tokens.warmHueTo);
   number('kSkribbleNightTintWarmHueScale', tokens.warmHueScale);
   number('kSkribbleNightTintWarmChromaDivisor', tokens.warmChromaDivisor);
+  number('kSkribbleNightTintWarmPastelStrength', tokens.warmPastelStrength);
+  number('kSkribbleNightTintWarmPastelChroma', tokens.warmPastelChroma);
   number('kSkribbleNightTintWarmChroma', tokens.warmChroma);
   number('kSkribbleNightTintWarmLightnessLift', tokens.warmLightnessLift);
 
@@ -1130,6 +1148,8 @@ String _renderRustTokens(_Tokens tokens) {
   number('NIGHT_TINT_WARM_HUE_TO', 'f64', tokens.warmHueTo);
   number('NIGHT_TINT_WARM_HUE_SCALE', 'f64', tokens.warmHueScale);
   number('NIGHT_TINT_WARM_CHROMA_DIVISOR', 'f64', tokens.warmChromaDivisor);
+  number('NIGHT_TINT_WARM_PASTEL_STRENGTH', 'f64', tokens.warmPastelStrength);
+  number('NIGHT_TINT_WARM_PASTEL_CHROMA', 'f64', tokens.warmPastelChroma);
   number('NIGHT_TINT_WARM_CHROMA', 'f64', tokens.warmChroma);
   number('NIGHT_TINT_WARM_LIGHTNESS_LIFT', 'f64', tokens.warmLightnessLift);
 
@@ -1290,7 +1310,11 @@ int _nightTint(int wash, int night, _Tokens tokens) {
         math.pi /
         180;
     final strength =
-        math.min(1, washChroma / tokens.warmChromaDivisor) *
+        math.max(
+          math.min(1, washChroma / tokens.warmChromaDivisor),
+          tokens.warmPastelStrength *
+              math.min(1, washChroma / tokens.warmPastelChroma),
+        ) *
         math.min(1, t / tokens.nightTintAmount);
     final chroma = tokens.warmChroma * strength;
     return _fromOklab(

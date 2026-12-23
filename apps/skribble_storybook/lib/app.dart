@@ -34,8 +34,10 @@ class SkribbleStorybookApp extends HookWidget {
     final roughness = useState(WiredRoughness.playful);
     final font = useState(WiredFont.noto);
     final night = useState(false);
-    // skribble's own palette, the same one the docs and Figma kit use.
-    WiredThemeData paper(Brightness brightness) => WiredThemeData.cuddly(
+    final colorway = useState(WiredColorway.sunny);
+    // skribble's own palettes, the same ones the docs and Figma kit use.
+    WiredThemeData paper(Brightness brightness) => WiredThemeData.colorway(
+      colorway.value,
       brightness: brightness,
       roughnessLevel: roughness.value,
     ).copyWith(font: font.value);
@@ -78,7 +80,13 @@ class SkribbleStorybookApp extends HookWidget {
         ),
       ),
       routes: {
-        '/': (context) => const HomePage(),
+        '/': (context) => ValueListenableBuilder(
+          valueListenable: colorway,
+          builder: (context, way, _) => HomePage(
+            colorway: way,
+            onColorwayChanged: (value) => colorway.value = value,
+          ),
+        ),
         '/motion': (context) => const WiredMotionPage(),
         '/drawing': (context) => const WiredDrawingPage(),
         '/loading': (context) => const WiredLoadingPage(),

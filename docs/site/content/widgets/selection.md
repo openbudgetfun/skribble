@@ -276,7 +276,7 @@ Builder(
 ### Notes
 
 - The hour is picked first: its field takes the theme's `markerColor`, and its hand ends in a knob of the same colour. Tap the face or drag round it to turn that hand. Tap the minutes to turn the other one. The hour hand keeps the half of the day it is in; the fields count all 24 hours.
-- The clock face has pen ticks at the hours and numerals at 12, 3, 6, and 9. It is sky blue by day and night blue from six in the evening until six in the morning.
+- The clock face has pen ticks at the hours and numerals at 12, 3, 6, and 9. It is pale sky blue by day and night blue from six in the evening until six in the morning, and a panel in the same wash still shows its edge.
 - A sun or a moon beside the time says which half of the day it is. Press it to move the time by twelve hours.
 - `showWiredTimePicker` opens a dialog containing `WiredTimePicker` plus hand-drawn Cancel/OK buttons; it returns the selected `TimeOfDay`, or `null` when cancelled or dismissed.
 - Hours wrap modulo 24 (23 → 00) and minutes modulo 60 (00 → 59) when dragged.

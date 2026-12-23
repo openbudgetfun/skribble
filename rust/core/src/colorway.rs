@@ -229,7 +229,12 @@ pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
 			- (wash_hue - tokens::NIGHT_TINT_WARM_HUE_FROM).max(0.0)
 				* tokens::NIGHT_TINT_WARM_HUE_SCALE)
 			.to_radians();
-		let strength = (wash_chroma / tokens::NIGHT_TINT_WARM_CHROMA_DIVISOR).min(1.0)
+		// A pastel stays gentle, but not so faint that a peach comes out brown.
+		let pastel = tokens::NIGHT_TINT_WARM_PASTEL_STRENGTH
+			* (wash_chroma / tokens::NIGHT_TINT_WARM_PASTEL_CHROMA).min(1.0);
+		let strength = (wash_chroma / tokens::NIGHT_TINT_WARM_CHROMA_DIVISOR)
+			.min(1.0)
+			.max(pastel)
 			* (t / tokens::NIGHT_TINT_AMOUNT).min(1.0);
 		let chroma = tokens::NIGHT_TINT_WARM_CHROMA * strength;
 		return from_oklab(
@@ -296,7 +301,8 @@ pub mod swatch {
 	pub const SAGE: Rgba = Rgba::hex(tokens::SWATCH_SAGE);
 	/// A pale butter wash.
 	pub const BUTTER: Rgba = Rgba::hex(tokens::SWATCH_BUTTER);
-	/// A deep violet wash: the quiet colourway's marker on night.
+	/// A deep violet, a little lighter than night, for a wash that keeps
+	/// paper ink.
 	pub const DUSK: Rgba = Rgba::hex(tokens::SWATCH_DUSK);
 	/// A soft coral.
 	pub const CORAL: Rgba = Rgba::hex(tokens::SWATCH_CORAL);
@@ -311,15 +317,15 @@ pub mod swatch {
 	pub const TANGERINE: Rgba = Rgba::hex(tokens::SWATCH_TANGERINE);
 	/// A clear sky blue.
 	pub const SKY: Rgba = Rgba::hex(tokens::SWATCH_SKY);
-	/// A glowing aqua.
+	/// A clear aqua, like shallow water.
 	pub const AQUA: Rgba = Rgba::hex(tokens::SWATCH_AQUA);
 	/// A fresh mint green.
 	pub const MINT: Rgba = Rgba::hex(tokens::SWATCH_MINT);
-	/// An acid lime.
+	/// A zesty lime.
 	pub const LIME: Rgba = Rgba::hex(tokens::SWATCH_LIME);
 	/// A bubblegum pink.
 	pub const BUBBLEGUM: Rgba = Rgba::hex(tokens::SWATCH_BUBBLEGUM);
-	/// A shocking magenta, `oklch(68% 0.254 345)`: the loudest colour.
+	/// A hot magenta: the loudest colour.
 	pub const MAGENTA: Rgba = Rgba::hex(tokens::SWATCH_MAGENTA);
 	/// A grape violet.
 	pub const GRAPE: Rgba = Rgba::hex(tokens::SWATCH_GRAPE);
@@ -402,7 +408,7 @@ const OCEAN_DARK: [Rgba; 6] = rgba_array(tokens::COLORWAY_OCEAN_WASHES_DARK);
 const CITRUS_LIGHT: [Rgba; 6] = rgba_array(tokens::COLORWAY_CITRUS_WASHES_LIGHT);
 const CITRUS_DARK: [Rgba; 6] = rgba_array(tokens::COLORWAY_CITRUS_WASHES_DARK);
 const QUIET_LIGHT: [Rgba; 4] = rgba_array(tokens::COLORWAY_QUIET_WASHES_LIGHT);
-const QUIET_DARK: [Rgba; 1] = rgba_array(tokens::COLORWAY_QUIET_WASHES_DARK);
+const QUIET_DARK: [Rgba; 4] = rgba_array(tokens::COLORWAY_QUIET_WASHES_DARK);
 
 const fn appearance_color(light: u32, dark: u32, appearance: Appearance) -> Rgba {
 	let value = match appearance {
@@ -425,13 +431,13 @@ pub enum Colorway {
 	/// grape, and tangerine washes. The default.
 	#[default]
 	Sunny,
-	/// Bubblegum pink, grape violet, and electric aqua, with magenta,
+	/// Bubblegum pink, grape violet, and clear aqua, with magenta,
 	/// tangerine, and sunshine.
 	Berry,
-	/// Electric aqua, cobalt blue, and neon mint, with lime, grape, and a
+	/// Clear aqua, cobalt blue, and mint, with sunshine, grape, and a
 	/// tangerine spark.
 	Ocean,
-	/// Acid lime, juicy tangerine, and hot magenta, with sunshine, bubblegum,
+	/// Zesty lime, juicy tangerine, and hot magenta, with sunshine, bubblegum,
 	/// and sky.
 	Citrus,
 	/// Lilac, peach, sage, and butter washes, for apps that want to whisper.
@@ -448,8 +454,8 @@ impl Colorway {
 		Self::Quiet,
 	];
 
-	/// The highlighter under selected and active things. Vivid colourways glow
-	/// the same on night; the quiet one dims to dusk.
+	/// The highlighter under selected and active things. It glows the same on
+	/// night.
 	pub const fn marker(self, appearance: Appearance) -> Rgba {
 		match self {
 			Self::Sunny => appearance_color(
@@ -624,7 +630,7 @@ mod tests {
 		let sunny = Colorway::Sunny;
 		assert_eq!(sunny.wash(Appearance::Light, 0), swatch::BUBBLEGUM);
 		assert_eq!(sunny.wash(Appearance::Light, 7), swatch::SKY);
-		assert_eq!(Colorway::Quiet.wash(Appearance::Dark, 3), swatch::DUSK);
+		assert_eq!(Colorway::Quiet.wash(Appearance::Dark, 4), swatch::LILAC);
 		for colorway in Colorway::ALL {
 			for appearance in Appearance::ALL {
 				assert!(!colorway.washes(appearance).is_empty());

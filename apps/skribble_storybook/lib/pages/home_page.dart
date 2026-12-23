@@ -8,11 +8,22 @@ import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/testing/chart_keys.dart';
 import 'package:skribble_storybook/testing/map_keys.dart';
+import 'package:skribble_storybook/widgets/colorway_picker.dart';
 
 /// The storybook's sticker maker and category gallery.
 class HomePage extends HookWidget {
   /// Creates the page.
-  const HomePage({super.key});
+  const HomePage({
+    super.key,
+    this.colorway = WiredColorway.sunny,
+    this.onColorwayChanged,
+  });
+
+  /// The colours the storybook is wearing.
+  final WiredColorway colorway;
+
+  /// Called when other colours are picked. The page has no picker without it.
+  final ValueChanged<WiredColorway>? onColorwayChanged;
 
   /// The key of the hero's headline, for tests that look for the page.
   static const Key titleKey = ValueKey('home-title');
@@ -69,16 +80,12 @@ class HomePage extends HookWidget {
                     ],
                   ),
                 ),
+                if (onColorwayChanged case final change?) ...[
+                  _GroupTitle('Pick your colours', wide: wide),
+                  ColorwayPicker(value: colorway, onChanged: change),
+                ],
                 for (final group in _groups) ...[
-                  SizedBox(height: wide ? 40 : 32),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 3),
-                    child: Text(
-                      group.$1,
-                      style: _sectionTitle.copyWith(fontSize: wide ? 28 : 24),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
+                  _GroupTitle(group.$1, wide: wide),
                   _CategoryGrid(
                     // Two ways in share the row between them.
                     columns: math.min(columns, group.$3 - group.$2),
@@ -99,6 +106,23 @@ const TextStyle _sectionTitle = TextStyle(
   fontSize: 22,
   fontWeight: FontWeight.bold,
 );
+
+/// The name of a group of cards, with the room above and below it.
+class _GroupTitle extends StatelessWidget {
+  const _GroupTitle(this.title, {required this.wide});
+
+  final String title;
+  final bool wide;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsetsDirectional.fromSTEB(3, wide ? 40 : 32, 0, 12),
+    child: Text(
+      title,
+      style: _sectionTitle.copyWith(fontSize: wide ? 28 : 24),
+    ),
+  );
+}
 
 class _Hero extends HookWidget {
   const _Hero({required this.wide});

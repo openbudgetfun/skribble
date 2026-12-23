@@ -184,9 +184,8 @@ void main() {
     return la > lb ? (la + 0.05) / (lb + 0.05) : (lb + 0.05) / (la + 0.05);
   }
 
-  test('every vivid wash reads with ink and night lettering', () {
+  test('every wash reads with ink and night lettering', () {
     for (final colorway in WiredColorway.values) {
-      if (colorway == WiredColorway.quiet) continue;
       for (final wash in [
         colorway.marker,
         colorway.accent,
@@ -235,7 +234,7 @@ void main() {
     }
     expect(
       WiredColorway.quiet.markerFor(Brightness.dark),
-      WiredPalette.dusk,
+      WiredPalette.lilac,
     );
     expect(
       WiredColorway.sunny.markerFor(Brightness.dark),
@@ -285,9 +284,8 @@ void main() {
     });
   });
 
-  test('each vivid colourway gives every role its own colour', () {
+  test('each colourway gives every role its own colour', () {
     for (final colorway in WiredColorway.values) {
-      if (colorway == WiredColorway.quiet) continue;
       for (final brightness in Brightness.values) {
         final roles = {
           colorway.markerFor(brightness),
@@ -297,10 +295,6 @@ void main() {
         expect(roles, hasLength(3), reason: '$colorway $brightness');
       }
     }
-    expect(
-      WiredColorway.quiet.activeFor(Brightness.dark),
-      WiredPalette.dusk,
-    );
   });
 
   test('the sunny washes do not start with the marker', () {
@@ -308,6 +302,25 @@ void main() {
   });
 
   group('nightTint', () {
+    test('turns a peach into a rosy berry, not a brown', () {
+      final tint = WiredPalette.nightTint(
+        WiredPalette.peach,
+        WiredPalette.night,
+      );
+      // A brown is redder than it is blue, and greener than this.
+      expect(tint.b, greaterThan(tint.g));
+      expect(HSVColor.fromColor(tint).hue, inInclusiveRange(320, 345));
+      // It stays gentler than the tint of a vivid orange.
+      final vivid = WiredPalette.nightTint(
+        WiredPalette.tangerine,
+        WiredPalette.night,
+      );
+      expect(
+        HSVColor.fromColor(tint).saturation,
+        lessThan(HSVColor.fromColor(vivid).saturation),
+      );
+    });
+
     const night = WiredPalette.night;
 
     double contrast(Color a, Color b) {

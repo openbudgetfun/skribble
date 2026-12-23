@@ -71,9 +71,9 @@ Most apps start from a colourway instead of the constructor: `WiredThemeData.col
 
 <!-- {/docsWiredThemeDataParameters} -->
 
-`WiredThemeData.cuddly(brightness: Brightness.dark)` switches the palette to night paper and uses `WiredPalette.dusk` for the marker.
+`WiredThemeData.cuddly(brightness: Brightness.dark)` switches the palette to night paper and paper ink, and keeps the same vivid washes.
 
-The defaults above are the branded warm-paper palette (`WiredThemeData.cuddly()` for light mode is the same palette with explicit light/dark switching). Reach for the `WiredPalette` constants — `ink`, `paper`, `night`, `mutedInk`, `mutedPaper`, plus the `lilac`, `peach`, `sage`, `butter`, and `coral` accent washes, `dusk` for night markers, and `blush` for the logo's cheeks — so custom themes stay consistent with the kit.
+The defaults above are the branded warm-paper palette (`WiredThemeData.cuddly()` for light mode is the same palette with explicit light/dark switching). Reach for the `WiredPalette` constants — `ink`, `paper`, `night`, `mutedInk`, `mutedPaper`, plus the `lilac`, `peach`, `sage`, `butter`, and `coral` accent washes, `dusk` for a deep wash on night paper, and `blush` for the logo's cheeks — so custom themes stay consistent with the kit.
 
 ### copyWith
 

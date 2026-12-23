@@ -94,9 +94,9 @@ skribble's colour lives in its colourways. Each keeps deep indigo ink on clean p
 | --------- | ----------- | ----------- | --------- | ------------------------------------------------ | ---------------------------- |
 | `sunny`   | `sunshine`  | `tomato`    | `sky`     | bubblegum, sky, sunshine, mint, grape, tangerine | The default: bright and warm |
 | `berry`   | `bubblegum` | `grape`     | `aqua`    | magenta, grape, tangerine, aqua, sunshine, mint  | Sweet and playful            |
-| `ocean`   | `aqua`      | `cobalt`    | `mint`    | aqua, cobalt, mint, tangerine, lime, grape       | Fresh and cool               |
+| `ocean`   | `aqua`      | `cobalt`    | `mint`    | aqua, cobalt, mint, tangerine, sunshine, grape   | Fresh and cool               |
 | `citrus`  | `lime`      | `tangerine` | `magenta` | lime, tangerine, sunshine, bubblegum, sky, mint  | Loud and zesty               |
-| `quiet`   | `lilac`     | `lilac`     | `sage`    | lilac, peach, sage, butter (dusk on night)       | Calm: for briefs that ask    |
+| `quiet`   | `lilac`     | `peach`     | `sage`    | lilac, peach, sage, butter                       | Calm: for briefs that ask    |
 
 ```dart
 // Static example: configuration
@@ -108,15 +108,17 @@ final night = WiredThemeData.colorway(
 );
 ```
 
-Every vivid wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you. It darkens the quieter inks too, so a caption keeps 5:1 on a deep wash wherever the ink itself can, and it keeps `errorColor` red while making it dark or bright enough to read.
+To see them side by side, open the [storybook](https://openbudgetfun.github.io/skribble/storybook/) and pick your colours on its home page.
+
+Every wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you. It darkens the quieter inks too, so a caption keeps 5:1 on a deep wash wherever the ink itself can, and it keeps `errorColor` red while making it dark or bright enough to read.
 
 On a dark panel, such as one coloured with `WiredPalette.nightTint`, `inkOn` keeps the light ink and mixes 30% of the panel into the paper, so the fields and buttons inside sit on the panel instead of looking cut out of it. Labels on a marker or an accent there still take the page's darkest ink, through `washInkColor`.
 
-`WiredThemeData.cuddly(brightness: ...)` is the sunny colourway at either brightness. `WiredPalette` exposes every colour by name: the paper, night, ink, and muted inks, the vivid sunshine, tomato, tangerine, sky, aqua, mint, lime, bubblegum, magenta, grape, cobalt, and cherry, and the quiet lilac, peach, sage, butter, and dusk washes from the Figma kit. See [Vivid and alive](/guides/vivid-design) for how to use them.
+`WiredThemeData.cuddly(brightness: ...)` is the sunny colourway at either brightness. `WiredPalette` exposes every colour by name: the paper, night, ink, and muted inks, the vivid sunshine, tomato, tangerine, sky, aqua, mint, lime, bubblegum, magenta, grape, cobalt, and cherry, the quiet lilac, peach, sage, and butter, and a deep dusk for a wash that keeps paper ink on night paper. See [Vivid and alive](/guides/vivid-design) for how to use them.
 
 ### Modern colour: OKLCH, Display P3, and tints
 
-Every vivid colour is defined in OKLCH, the perceptual colour space of modern CSS (`oklch(L C h)`), and sits at the edge of the sRGB gamut for its lightness: the most saturated colour a screen can show there. Each constant's dartdoc gives its `oklch()` value, and the `skribble_jaspr` stylesheet pushes the same lightness and hue further into the Display P3 gamut on screens that can show it.
+Every vivid colour is defined in OKLCH, the perceptual colour space of modern CSS (`oklch(L C h)`). Most sit at the edge of the sRGB gamut for their lightness: the most saturated colour a screen can show there. Aqua, lime, and magenta stop a little short of it, because at full strength they glare beside the others. Each constant's dartdoc gives its `oklch()` value, and the `skribble_jaspr` stylesheet pushes the same lightness and hue further into the Display P3 gamut on screens that can show it.
 
 For big surfaces such as page sections, panels, and banners, a full wash shouts. `theme.tintAt(index)` mixes the wash into the paper instead, 38% by default:
 
@@ -133,7 +135,7 @@ final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
 
 `WiredPalette.mix` blends in the OKLab colour space, the same as CSS `color-mix(in oklab, grape 15%, paper)`, so a tint keeps its hue instead of greying out the way an sRGB blend does. Indigo ink reads on every tint in light and dark themes.
 
-On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a deep indigo and tangerine a berry red. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one.
+On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a deep indigo and tangerine a berry red. A pastel gets a gentler share of the same colours. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one.
 
 ```dart
 // Static example: configuration
@@ -143,6 +145,19 @@ final panel = night
     ? WiredPalette.nightTint(theme.accentAt(2), theme.fillColor)
     : theme.tintAt(2);
 ```
+
+### Paint by hue
+
+`accentAt` counts through the washes, so `accentAt(2)` is yellow in sunny and orange in berry. That suits a list. A picture needs its sun to be yellow and its leaves to be green, so ask for a colour by name with `accentLike`. It returns the theme's own colour that is nearest in hue:
+
+```dart
+// Static example: configuration
+final theme = WiredTheme.of(context);
+final sun = theme.accentLike(WiredPalette.sunshine);
+final leaf = theme.accentLike(WiredPalette.mint);
+```
+
+It looks through the washes, the marker, the accent, and the active colour. `WiredMeadow`, the animals in it, and the sun beside `WiredTimePicker` are painted this way, so a chick is yellow in every vivid colourway and butter in quiet.
 
 `paperBackgroundColor` lifts light paper softly toward white and leaves dark paper as it is: mixing white into the night would grey it out.
 

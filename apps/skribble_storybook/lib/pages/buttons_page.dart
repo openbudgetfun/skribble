@@ -490,7 +490,7 @@ class _ButtonsGallery extends HookWidget {
             children: [
               ComponentShowcase(
                 title: 'Segmented',
-                description: 'One choice from a row, marked in yellow.',
+                description: 'One choice from a row, under the highlighter.',
                 child: WiredSegmentedButton<String>(
                   segments: const [
                     WiredButtonSegment(value: 'day', label: Text('Day')),

@@ -59,6 +59,12 @@ class WiredLogo extends WiredBaseWidget {
           theme.textColor == WiredPalette.paper;
       final face =
           faceColor ?? (night ? WiredPalette.nightFace : theme.markerColor);
+      final ink = color ?? theme.textColor;
+      // The eyes and the smile are drawn on the marker, not on the paper, so
+      // on night paper a bright marker takes dark ones.
+      final smile = color != null || night || face.a == 0
+          ? ink
+          : theme.onColor(face);
       Widget layer(_LogoLayer layer, Color color) => WiredCanvas(
         painter: _LogoPainter(layer, color),
         fillerType: RoughFilter.noFiller,
@@ -70,7 +76,12 @@ class WiredLogo extends WiredBaseWidget {
           children: [
             if (face.a > 0) layer(_LogoLayer.face, face),
             if (cheekColor.a > 0) layer(_LogoLayer.cheeks, cheekColor),
-            layer(_LogoLayer.ink, color ?? theme.textColor),
+            if (smile == ink)
+              layer(_LogoLayer.ink, ink)
+            else ...[
+              layer(_LogoLayer.frame, ink),
+              layer(_LogoLayer.smile, smile),
+            ],
           ],
         ),
       );
@@ -82,8 +93,8 @@ class WiredLogo extends WiredBaseWidget {
   );
 }
 
-/// One colour of the logo.
-enum _LogoLayer { face, cheeks, ink }
+/// One colour of the logo. The ink is its frame and its smile together.
+enum _LogoLayer { face, cheeks, frame, smile, ink }
 
 /// Paints one layer of the logo in its 100-unit design space, centred in
 /// the largest square that fits.
@@ -151,11 +162,15 @@ class _LogoPainter extends WiredPainterBase {
         Paint()..color = _none,
         fill,
       ),
-      _LogoLayer.ink => RoughDrawing(
+      _LogoLayer.frame || _LogoLayer.smile || _LogoLayer.ink => RoughDrawing(
         Drawable(
           options: _pen,
           sets: [
-            for (final stroke in logoGeometry()) set(stroke, OpSetType.path),
+            // The brackets and the round of the head come first.
+            for (final (index, stroke) in logoGeometry().indexed)
+              if (layer == _LogoLayer.ink ||
+                  (index < 3) == (layer == _LogoLayer.frame))
+                set(stroke, OpSetType.path),
           ],
         ),
         WiredBase.pathPainter(_inkWidth * scale, color: color),

@@ -130,8 +130,9 @@ void main() {
     );
     expect(card('The reel').fill, isFalse);
 
-    // Size, Sparkles, Next design and Stamp it! come before the gallery.
-    for (var i = 0; i < 5; i++) {
+    // Size, Sparkles, Next design, Stamp it!, and the five colourways come
+    // before the gallery.
+    for (var i = 0; i < 10; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump(const Duration(milliseconds: 100));
     }

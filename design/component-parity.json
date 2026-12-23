@@ -421,18 +421,18 @@
     "berry": {
       "dark": {
         "tintAt": [
-          "#672763",
+          "#652e65",
           "#4a3678",
           "#64474a",
-          "#2f5e78",
+          "#335a74",
           "#625947",
           "#2d5f5d"
         ],
         "mix": {
           "accentIntoFill30": "#3f2e68",
           "markerIntoFill46": "#78426b",
-          "activeIntoFill70": "#37a6b8",
-          "wash0IntoFill85": "#d536a5"
+          "activeIntoFill70": "#449db1",
+          "wash0IntoFill85": "#d34da9"
         },
         "onColor": {
           "marker": "#181232",
@@ -448,18 +448,18 @@
       },
       "light": {
         "tintAt": [
-          "#ffbee6",
+          "#ffc4e7",
           "#dcceff",
           "#ffddc3",
-          "#c5fafd",
+          "#c7f5f9",
           "#fdf3c0",
           "#c4fadb"
         ],
         "mix": {
           "accentIntoFill30": "#e3d8ff",
           "markerIntoFill46": "#ffc5db",
-          "activeIntoFill70": "#8cf5fa",
-          "wash0IntoFill85": "#ff62c5"
+          "activeIntoFill70": "#92ecf3",
+          "wash0IntoFill85": "#fc75ca"
         },
         "onColor": {
           "marker": "#2a1a40",
@@ -477,45 +477,45 @@
     "quiet": {
       "dark": {
         "tintAt": [
-          "#271e44",
-          "#271e44",
-          "#271e44",
-          "#271e44",
-          "#271e44",
-          "#271e44"
+          "#585178",
+          "#645465",
+          "#4c595f",
+          "#625b5b",
+          "#585178",
+          "#645465"
         ],
         "mix": {
-          "accentIntoFill30": "#241b40",
-          "markerIntoFill46": "#2a2147",
-          "activeIntoFill70": "#342953",
-          "wash0IntoFill85": "#3a2e5a"
+          "accentIntoFill30": "#52455a",
+          "markerIntoFill46": "#675f87",
+          "activeIntoFill70": "#7e9c84",
+          "wash0IntoFill85": "#b6a9d7"
         },
         "onColor": {
-          "marker": "#ffffff",
-          "accent": "#ffffff",
-          "active": "#ffffff",
-          "wash0": "#ffffff",
-          "wash1": "#ffffff",
-          "wash2": "#ffffff",
-          "wash3": "#ffffff",
-          "wash4": "#ffffff",
-          "wash5": "#ffffff"
+          "marker": "#181232",
+          "accent": "#181232",
+          "active": "#181232",
+          "wash0": "#181232",
+          "wash1": "#181232",
+          "wash2": "#181232",
+          "wash3": "#181232",
+          "wash4": "#181232",
+          "wash5": "#181232"
         }
       },
       "light": {
         "tintAt": [
-          "#f5f2fb",
-          "#fcf3ef",
-          "#f2f7f0",
-          "#fcf6e1",
-          "#f5f2fb",
-          "#fcf3ef"
+          "#efeafd",
+          "#feede5",
+          "#e2f3de",
+          "#fdf4d8",
+          "#efeafd",
+          "#feede5"
         ],
         "mix": {
-          "accentIntoFill30": "#f7f5fc",
-          "markerIntoFill46": "#f3effa",
-          "activeIntoFill70": "#e7f0e4",
-          "wash0IntoFill85": "#e9e2f6"
+          "accentIntoFill30": "#fef1ea",
+          "markerIntoFill46": "#ece6fc",
+          "activeIntoFill70": "#c9e9c1",
+          "wash0IntoFill85": "#dcd0f9"
         },
         "onColor": {
           "marker": "#2a1a40",

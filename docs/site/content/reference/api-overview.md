@@ -496,6 +496,7 @@ SVG path primitives also accept `strokeDashArray`, `strokeDashOffset`, `strokeCa
 ## Ink motion
 
 - [`WiredGuide.butterfly`](../widgets/flourishes#guide-the-next-step) tracks a vertical position from 0 to 1, including mid-flight changes.
+- `WiredThemeData.accentLike(color)`: the theme's own colour nearest in hue, for drawings that need [a yellow sun or a green leaf](../core/theme-system#paint-by-hue) in any colourway.
 - `WiredThemeData.surfaceStrokeWidth` and `controlStrokeWidth` scale with `strokeWidth` for Notebook surfaces and controls.
 
 - `WiredDraw`: opt-in, one-time drawing entrance.
