@@ -18,12 +18,14 @@ void main() {
       contains('<title>skribble — make something delightful</title>'),
     );
     expect(shell, contains('Getting the pens ready…'));
-    expect(
-      shell,
-      contains(
-        'assets/packages/skribble_font_noto/assets/fonts/SkribbleNoto-Regular.ttf',
-      ),
-    );
+  });
+
+  test('letters its first frame without waiting for a font file', () {
+    final head = shell.substring(0, shell.indexOf('<body'));
+    expect(head, contains('new FontFace("SkribbleNoto"'));
+    expect(head, contains('font-family:"SkribbleNoto Fallback"'));
+    expect(shell, contains('"SkribbleNoto", "SkribbleNoto Fallback"'));
+    expect(shell, isNot(contains('SkribbleNoto-Regular.ttf')));
   });
 
   test('fades out on the first Flutter frame', () {
