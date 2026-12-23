@@ -18,6 +18,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    Future<void> press(WidgetTester tester, Finder style) async {
+      await tester.ensureVisible(style);
+      await tester.pumpAndSettle();
+      await tester.tap(style);
+    }
+
     testWidgets('renders RoughIconsPage', (tester) async {
       await navigateToRoughIcons(tester);
 
@@ -46,28 +52,79 @@ void main() {
       expect(find.byType(WiredAppBar), findsOneWidget);
     });
 
-    testWidgets('separates icon names from their style', (tester) async {
+    testWidgets('puts the styles of an icon on one card', (tester) async {
       await navigateToRoughIcons(tester);
 
       expect(find.byType(WiredIcon), findsWidgets);
-      expect(find.text('Abc'), findsNWidgets(4));
-      expect(find.text('Outlined'), findsWidgets);
-      expect(find.text('Rounded'), findsWidgets);
-      expect(find.text('Sharp'), findsWidgets);
+      expect(find.text('Abc'), findsOneWidget);
+      final names = [
+        for (final style in ['Regular', 'Outlined', 'Rounded', 'Sharp'])
+          tester.getCenter(find.text(style).first),
+      ];
+      for (final (left, right) in [
+        (names[0], names[1]),
+        (names[1], names[2]),
+        (names[2], names[3]),
+      ]) {
+        expect(right.dx, greaterThan(left.dx));
+        expect(right.dy, left.dy);
+      }
     });
 
-    testWidgets('shows icon count text', (tester) async {
+    testWidgets('counts the icons and their drawings', (tester) async {
       await navigateToRoughIcons(tester);
 
       expect(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is Text &&
-              widget.data != null &&
-              RegExp(r'^\d+ icons$').hasMatch(widget.data!),
-        ),
+        find.textContaining(RegExp(r'^\d,\d{3} icons, \d,\d{3} drawings$')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('names a style with its icon for a screen reader', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await navigateToRoughIcons(tester);
+
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Abc, Outlined')),
+        isSemantics(isButton: true, hasTapAction: true),
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('keeps an icon with one style in its first place', (
+      tester,
+    ) async {
+      await navigateToRoughIcons(tester);
+      final first = tester.getCenter(find.text('Regular').first).dx;
+
+      await tester.enterText(find.byType(TextField), 'add_call');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Add call'), findsOneWidget);
+      expect(find.text('Outlined'), findsNothing);
+      expect(
+        tester.getCenter(find.text('Regular')).dx,
+        moreOrLessEquals(first, epsilon: 1),
+      );
+    });
+
+    testWidgets('fits larger text on a phone', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(
+        WiredMaterialApp(
+          wiredTheme: WiredThemeData(),
+          home: const RoughIconsPage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Abc'), findsOneWidget);
     });
 
     testWidgets('renders a search input', (tester) async {
@@ -83,7 +140,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'ac_unit');
       await tester.pumpAndSettle();
 
-      expect(find.text('Ac unit'), findsNWidgets(4));
+      expect(find.text('Ac unit'), findsOneWidget);
       expect(find.text('Abc'), findsNothing);
     });
 
@@ -93,7 +150,7 @@ void main() {
       await navigateToRoughIcons(tester);
       await tester.enterText(find.byType(TextField), 'Access alarm rounded');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Access alarm'));
+      await press(tester, find.text('Rounded'));
       await tester.pumpAndSettle();
       expect(find.text('access_alarm_rounded'), findsOneWidget);
     });
@@ -118,7 +175,7 @@ void main() {
     testWidgets('opens a preview popup when an icon is tapped', (tester) async {
       await navigateToRoughIcons(tester);
 
-      await tester.tap(find.text('Abc').first);
+      await press(tester, find.text('Regular').first);
       await tester.pumpAndSettle();
 
       expect(find.byType(Dialog), findsOneWidget);
@@ -131,7 +188,7 @@ void main() {
     testWidgets('popup dismisses on outside tap', (tester) async {
       await navigateToRoughIcons(tester);
 
-      await tester.tap(find.text('Abc').first);
+      await press(tester, find.text('Regular').first);
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsOneWidget);
 

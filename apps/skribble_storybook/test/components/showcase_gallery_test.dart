@@ -92,7 +92,6 @@ void main() {
               child: GalleryTile(
                 index: 0,
                 label: name,
-                detail: 'Round',
                 onTap: () {},
                 child: const SizedBox.square(dimension: 20),
               ),
@@ -108,7 +107,6 @@ void main() {
     );
     expect(tile(0).height, GalleryTile.height);
     expect(tile(1).height, GalleryTile.height);
-    expect(find.text('Round'), findsNWidgets(2));
   });
 
   testWidgets('a long row of controls scrolls on a phone and wraps nowhere', (

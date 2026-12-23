@@ -992,7 +992,7 @@ Color showcaseTint(WiredThemeData theme, int index) {
 }
 
 /// A panel tinted with one of the theme's washes, for the demos of one
-/// widget. On night paper its outline glows in the full wash.
+/// widget. On night paper its outline glows in the wash.
 class ShowcasePanel extends HookWidget {
   /// Creates a panel around [child].
   const ShowcasePanel({
@@ -1036,9 +1036,13 @@ class ShowcasePanel extends HookWidget {
         child: child,
       ),
     );
-    // After dark the outline is what says which wash the panel is.
+    // After dark the outline is what says which wash the panel is. It keeps
+    // the fine pen that panels have by day.
     final outlined = night
-        ? theme.copyWith(borderColor: theme.accentAt(index))
+        ? theme.copyWith(
+            borderColor: theme.accentAt(index),
+            softenBorders: true,
+          )
         : theme;
     return WiredTheme(
       data: outlined,

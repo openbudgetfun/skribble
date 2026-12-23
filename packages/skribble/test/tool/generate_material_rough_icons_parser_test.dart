@@ -3125,6 +3125,32 @@ class Icons {
     },
   );
 
+  group('movePathDataForTest', () {
+    String moved(String data) => tool.movePathDataForTest(data, 0, 960);
+
+    test('moves absolute commands and leaves relative ones', () {
+      expect(
+        moved('M652-524v-128H524V-80l3-4C1-2 3-4 5-6Z'),
+        'M652 436v-128H524V880l3-4C1 958 3 956 5 954Z',
+      );
+    });
+
+    test('treats a leading m as absolute, and the pairs after it as lines', () {
+      expect(moved('m321-292 159-72ZM1-1'), 'm321 668 159 -72ZM1 959');
+    });
+
+    test('reads arc flags that run into the next number', () {
+      expect(moved('M0-9A5 5 0 01.5-9'), 'M0 951A5 5 0 0 1 0.5 951');
+    });
+
+    test('moves both ways at once', () {
+      expect(
+        tool.movePathDataForTest('M1.5 2S1 2 3 4T5 6Q1 1 2 2', -1, .25),
+        'M0.5 2.25S0 2.25 2 4.25T4 6.25Q0 1.25 1 2.25',
+      );
+    });
+  });
+
   group('parseSvgManifestDeclarationsForTest', () {
     late Directory tempDirectory;
 

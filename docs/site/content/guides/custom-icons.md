@@ -13,7 +13,7 @@ The pipeline runs in these stages:
 
 1. **Resolve declarations** -- load icon identifiers and code points from a provider
 2. **Resolve SVG sources** -- find the source SVG file for each icon
-3. **Normalize** -- scale source SVGs to a larger viewBox for better rough detail
+3. **Normalize** -- scale source SVGs to a larger viewBox for better rough detail, and move a drawing whose viewBox doesn't start at zero, such as a Material Symbol's `0 -960 960 960`, into place
 4. **Rough** -- run `svg2roughjs` (via a Deno wrapper) to produce sketchy SVG output
 5. **Scale down** -- scale rough output back to original icon dimensions
 6. **Generate outputs** -- emit Dart maps, rough SVG files, icon fonts, and reports

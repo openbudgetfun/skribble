@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -13,10 +12,10 @@ import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Lazy-rendered gallery of every precomputed roughened Material icon.
 ///
-/// Renders only the visible rows of the grid via `SliverGrid.builder`, so the
-/// full icon catalog stays scrollable on low-end devices. Cells are
-/// tappable and open a hand-drawn preview dialog with the icon drawn at
-/// 24/48/96 px alongside its identifier.
+/// Each icon has a card with its four styles side by side. Only the visible
+/// rows of the grid are built, so the full catalogue stays scrollable on
+/// low-end devices. Pressing a style opens a hand-drawn preview dialog with
+/// it drawn at 24/48/96 px alongside its identifier.
 class RoughIconsPage extends HookWidget {
   /// Creates the page.
   const RoughIconsPage({super.key});
@@ -25,32 +24,27 @@ class RoughIconsPage extends HookWidget {
   Widget build(BuildContext context) {
     final searchQuery = useState('');
 
-    final sortedEntries = useMemoized(() {
-      final entries = materialRoughFontCodePoints.entries.toList()
-        ..sort((a, b) => a.key.compareTo(b.key));
-      return entries;
-    });
-
-    final filteredEntries = useMemoized(
-      () {
-        final query = searchQuery.value.trim().toLowerCase().replaceAll(
-          ' ',
-          '_',
-        );
-        if (query.isEmpty) {
-          return sortedEntries;
-        }
-        return sortedEntries
-            .where(
-              (entry) => _matchesQuery(entry.key, entry.value, query),
-            )
-            .toList(growable: false);
-      },
-      [searchQuery.value, sortedEntries],
+    final families = useMemoized(_iconFamilies);
+    final total = useMemoized(
+      () => families.fold(0, (sum, family) => sum + family.styles.length),
+      [families],
     );
-
-    final totalCount = sortedEntries.length;
-    final labelSize = MediaQuery.textScalerOf(context).scale(13);
+    final query = searchQuery.value.trim();
+    final shown = useMemoized(
+      () {
+        final wanted = query.toLowerCase().replaceAll(' ', '_');
+        return [
+          for (final family in families)
+            if (wanted.isEmpty ||
+                family.styles.any(
+                  (style) => _matchesQuery(style.id, style.codePoint, wanted),
+                ))
+              family,
+        ];
+      },
+      [query, families],
+    );
+    final scaler = MediaQuery.textScalerOf(context);
 
     return WiredScaffold(
       appBar: WiredAppBar(
@@ -61,7 +55,8 @@ class RoughIconsPage extends HookWidget {
       body: ShowcaseGallery(
         scene: PageScene.roughIcons,
         tagline: 'Material icons, with the edges roughed up',
-        caption: '$totalCount icons',
+        caption:
+            '${_grouped(families.length)} icons, ${_grouped(total)} drawings',
         index: 2,
         controls: WiredInput(
           hintText: 'Search icons by name or codepoint…',
@@ -69,48 +64,50 @@ class RoughIconsPage extends HookWidget {
           onChanged: (value) => searchQuery.value = value,
         ),
         slivers: [
-          if (filteredEntries.isEmpty)
+          if (shown.isEmpty)
             SliverToBoxAdapter(
               child: GalleryEmpty(
-                'No icons match "${searchQuery.value.trim()}"',
+                'No icons match "$query"',
               ),
             )
           else
             SliverGrid.builder(
               gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: math.max(112, 8.5 * labelSize),
-                mainAxisExtent: GalleryTile.height + 8 + 4.1 * labelSize,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 14,
+                maxCrossAxisExtent: scaler.scale(312),
+                mainAxisExtent:
+                    _FamilyCard.chrome +
+                    scaler.scale(_FamilyCard.nameSize * 1.3) +
+                    scaler.scale(_FamilyCard.styleSize * 1.3),
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
               ),
-              itemCount: filteredEntries.length,
-              itemBuilder: (context, index) {
-                final MapEntry(key: name, value: codePoint) =
-                    filteredEntries[index];
-                final face = _iconFace(name);
-                return GalleryTile(
-                  index: face.wash,
-                  label: face.name,
-                  detail: face.variant,
-                  onTap: () => _showPreview(context, name, codePoint),
-                  child: _RoughIcon(codePoint, size: 36, wash: face.wash),
-                );
-              },
+              itemCount: shown.length,
+              itemBuilder: (context, index) => _FamilyCard(
+                shown[index],
+                onOpen: (style) => _showPreview(
+                  context,
+                  style,
+                  wash: shown[index].wash,
+                ),
+              ),
             ),
         ],
       ),
     );
   }
 
-  /// Opens a hand-drawn preview dialog showing the icon at 24/48/96 px.
-  void _showPreview(BuildContext context, String identifier, int codePoint) {
-    final wash = _iconFace(identifier).wash;
+  /// Opens a hand-drawn preview dialog showing [style] at 24/48/96 px.
+  void _showPreview(
+    BuildContext context,
+    _IconStyle style, {
+    required int wash,
+  }) {
     unawaited(
       showDialog<void>(
         context: context,
         builder: (dialogContext) => GalleryPreview(
-          title: identifier,
-          detail: _formatCodePoint(codePoint),
+          title: style.id,
+          detail: _formatCodePoint(style.codePoint),
           children: [
             PreviewRow(
               index: wash,
@@ -118,10 +115,10 @@ class RoughIconsPage extends HookWidget {
                 for (final size in const [24.0, 48.0, 96.0])
                   (
                     _RoughIcon(
-                      codePoint,
+                      style.codePoint,
                       size: size,
                       wash: wash,
-                      semanticLabel: identifier,
+                      semanticLabel: style.id,
                     ),
                     '${size.round()}px',
                   ),
@@ -163,24 +160,189 @@ class _RoughIcon extends StatelessWidget {
   );
 }
 
-// A style keeps its marker colour when search changes the order of the grid.
-({String name, String variant, int wash}) _iconFace(String identifier) {
-  final split = identifier.lastIndexOf('_');
-  final (variant, wash) = switch (identifier.substring(split + 1)) {
-    'outlined' => ('Outlined', 1),
-    'rounded' => ('Rounded', 2),
-    'sharp' => ('Sharp', 3),
-    _ => ('Regular', 0),
-  };
-  final name = wash == 0 || split < 0
-      ? identifier
-      : identifier.substring(0, split);
-  return (
-    name: name[0].toUpperCase() + name.substring(1).replaceAll('_', ' '),
-    variant: variant,
-    wash: wash,
+/// One icon on a card of its own, in each of the styles it is drawn in.
+class _FamilyCard extends StatelessWidget {
+  const _FamilyCard(this.family, {required this.onOpen});
+
+  /// The card's height, less its two lines of text.
+  static const double chrome = 14 + 8 + _StyleButton.chrome + 8;
+
+  static const double nameSize = 16;
+  static const double styleSize = 13;
+
+  final _IconFamily family;
+
+  /// Opens a closer look at one style.
+  final ValueChanged<_IconStyle> onOpen;
+
+  @override
+  Widget build(BuildContext context) => ShowcasePanel(
+    index: family.wash,
+    padding: const EdgeInsets.fromLTRB(8, 14, 8, 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(
+            family.name,
+            style: const TextStyle(
+              fontSize: nameSize,
+              fontWeight: FontWeight.bold,
+              height: 1.3,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: Row(
+            children: [
+              for (final style in family.styles)
+                Expanded(
+                  child: _StyleButton(
+                    style,
+                    family: family,
+                    onTap: () => onOpen(style),
+                  ),
+                ),
+              // An icon with fewer styles leaves the rest of its card free.
+              if (family.styles.length < 4)
+                Spacer(flex: 4 - family.styles.length),
+            ],
+          ),
+        ),
+      ],
+    ),
   );
 }
+
+/// One style of an icon, with its name under it.
+class _StyleButton extends HookWidget {
+  const _StyleButton(this.style, {required this.family, required this.onTap});
+
+  /// The button's height, less its line of text.
+  static const double chrome = 8 + _iconSize + 6 + 8;
+
+  static const double _iconSize = 40;
+
+  final _IconStyle style;
+  final _IconFamily family;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final lit = useState(false);
+    return Semantics(
+      button: true,
+      label: '${family.name}, ${style.name}',
+      child: FocusableActionDetector(
+        mouseCursor: SystemMouseCursors.click,
+        onShowHoverHighlight: (over) => lit.value = over,
+        onShowFocusHighlight: (focused) => lit.value = focused,
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) => onTap(),
+          ),
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Stack(
+            children: [
+              if (lit.value)
+                Positioned.fill(
+                  child: WiredCanvas(
+                    painter: WiredRoundedRectangleBase(
+                      borderRadius: BorderRadius.circular(12),
+                      strokeWidth: theme.controlStrokeWidth,
+                      borderColor: theme.borderColor,
+                      fillColor: theme.fillColor,
+                    ),
+                    fillerType: RoughFilter.solidFiller,
+                    seed: family.wash + 1,
+                  ),
+                ),
+              Center(
+                child: ExcludeSemantics(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 6,
+                    children: [
+                      _RoughIcon(
+                        style.codePoint,
+                        size: _iconSize,
+                        wash: family.wash,
+                      ),
+                      Text(
+                        style.name,
+                        style: TextStyle(
+                          fontSize: _FamilyCard.styleSize,
+                          height: 1.3,
+                          color: theme.secondaryTextColor,
+                        ),
+                        maxLines: 1,
+                        softWrap: false,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One drawing of an icon: its identifier, such as `alarm_outlined`, the
+/// name of its style, and its codepoint.
+typedef _IconStyle = ({String id, String name, int codePoint});
+
+/// An icon in every style it is drawn in, with the wash its card takes. The
+/// wash stays the same when a search moves the card.
+typedef _IconFamily = ({String name, int wash, List<_IconStyle> styles});
+
+const Map<String, String> _styleNames = {
+  'outlined': 'Outlined',
+  'rounded': 'Rounded',
+  'sharp': 'Sharp',
+};
+
+/// The catalogue by name, with an icon's styles together.
+List<_IconFamily> _iconFamilies() {
+  final styles = <String, List<_IconStyle>>{};
+  for (final MapEntry(key: id, value: codePoint)
+      in materialRoughFontCodePoints.entries) {
+    final split = id.lastIndexOf('_');
+    final style = _styleNames[id.substring(split + 1)];
+    final icon = style == null || split < 0 ? id : id.substring(0, split);
+    (styles[icon] ??= []).add(
+      (id: id, name: style ?? 'Regular', codePoint: codePoint),
+    );
+  }
+  const order = ['Regular', 'Outlined', 'Rounded', 'Sharp'];
+  return [
+    for (final (index, icon) in (styles.keys.toList()..sort()).indexed)
+      (
+        name: icon[0].toUpperCase() + icon.substring(1).replaceAll('_', ' '),
+        wash: index % 6,
+        styles: styles[icon]!
+          ..sort(
+            (a, b) => order.indexOf(a.name).compareTo(order.indexOf(b.name)),
+          ),
+      ),
+  ];
+}
+
+/// [count] with a comma between its thousands.
+String _grouped(int count) => '$count'.replaceAllMapped(
+  RegExp(r'(\d)(?=(\d{3})+$)'),
+  (digits) => '${digits[1]},',
+);
 
 /// Returns whether [query] matches the icon [identifier] or its raw
 /// [codePoint] (with or without the `0x` prefix).

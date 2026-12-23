@@ -67,6 +67,25 @@ class WiredVariableFontsPage extends HookWidget {
                         cursive: cursive.value,
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    const Text('Cursive letterforms'),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        for (final (value, label) in const [
+                          (0.0, 'Roman'),
+                          (0.5, 'Auto'),
+                          (1.0, 'Cursive'),
+                        ])
+                          WiredChoiceChip(
+                            label: Text(label),
+                            selected: cursive.value == value,
+                            onSelected: (_) => cursive.value = value,
+                          ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -94,24 +113,6 @@ class WiredVariableFontsPage extends HookWidget {
                         },
                       ),
                     ],
-                    const Text('Cursive letterforms'),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        for (final (value, label) in const [
-                          (0.0, 'Roman'),
-                          (0.5, 'Auto'),
-                          (1.0, 'Cursive'),
-                        ])
-                          WiredChoiceChip(
-                            label: Text(label),
-                            selected: cursive.value == value,
-                            onSelected: (_) => cursive.value = value,
-                          ),
-                      ],
-                    ),
                     const SizedBox(height: 12),
                     WiredOutlinedButton(
                       onPressed: () {
@@ -180,7 +181,8 @@ class WiredVariableFontsPage extends HookWidget {
                   spacing: 2,
                   children: [
                     _Specimen('illuminate()', size: 28),
-                    _Specimen('illuminate()', size: 28, mono: .5),
+                    _Specimen('illuminate()', size: 28, mono: .3),
+                    _Specimen('illuminate()', size: 28, mono: .6),
                     _Specimen('illuminate()', size: 28, mono: 1),
                   ],
                 ),

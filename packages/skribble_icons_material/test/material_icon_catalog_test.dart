@@ -126,6 +126,31 @@ void main() {
       );
     });
 
+    test('draws every icon inside its box', () {
+      final outside = <String>[];
+      for (final MapEntry(key: name, value: codePoint)
+          in materialRoughFontCodePoints.entries) {
+        final icon = lookupMaterialRoughIcon(
+          // ignore: non_const_argument_for_const_parameter
+          IconData(codePoint, fontFamily: 'MaterialIcons'),
+        );
+        if (icon == null) continue;
+        // Bounds take in a curve's control points, which may lie outside it.
+        final box = (Offset.zero & Size(icon.width, icon.height)).inflate(
+          icon.width * .2,
+        );
+        for (final primitive in icon.primitives) {
+          final shape = primitive.buildPath().getBounds();
+          if (!box.contains(shape.topLeft) ||
+              !box.contains(shape.bottomRight)) {
+            outside.add(name);
+            break;
+          }
+        }
+      }
+      expect(outside, isEmpty);
+    });
+
     test('MaterialRoughIcons exposes tree-shakeable constants and aliases', () {
       expect(
         MaterialRoughIcons.search,

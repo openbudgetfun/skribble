@@ -166,7 +166,6 @@ class GalleryTile extends HookWidget {
     super.key,
     this.quiet = false,
     this.label,
-    this.detail,
   });
 
   /// How tall the tile over a [label] is.
@@ -183,9 +182,6 @@ class GalleryTile extends HookWidget {
 
   /// Its name.
   final String? label;
-
-  /// A quieter word after the [label], such as a style.
-  final String? detail;
 
   /// Opens a closer look.
   final VoidCallback onTap;
@@ -246,18 +242,6 @@ class GalleryTile extends HookWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
-              if (detail case final detail?)
-                Text(
-                  detail,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.25,
-                    color: theme.secondaryTextColor,
-                  ),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
             ],
           ),
         ),

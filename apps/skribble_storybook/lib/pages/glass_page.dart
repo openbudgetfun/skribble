@@ -558,7 +558,7 @@ class _Variants extends HookWidget {
     final variants = [
       (WiredGlassVariant.regular, 'Regular', null),
       (WiredGlassVariant.clear, 'Clear', null),
-      (WiredGlassVariant.tinted, 'Tinted', theme.accentAt(2)),
+      (WiredGlassVariant.tinted, 'Tinted', theme.accentAt(4)),
       (WiredGlassVariant.prominent, 'Prominent', null),
     ];
     return LayoutBuilder(
@@ -588,7 +588,7 @@ class _Variants extends HookWidget {
                       alignment: Alignment.center,
                       children: [
                         for (final (side, wash) in [
-                          (-1, const [0, 5, 4, 3][i]),
+                          (-1, const [0, 5, 0, 3][i]),
                           (1, const [2, 0, 1, 5][i]),
                         ])
                           Transform.translate(
