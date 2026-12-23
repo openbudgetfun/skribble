@@ -232,8 +232,13 @@ fn line_and_bar_charts_keep_their_promised_sizes() {
 }
 
 #[test]
-fn tiny_and_large_charts_do_not_overflow() {
-	for (width, height) in [(1.0, 1.0), (4000.0, 2400.0)] {
+fn a_chart_keeps_its_size_and_shrinks_whole_where_there_is_less_room() {
+	for ((width, height), laid_out) in [
+		((1.0, 1.0), (1.0, 1.0)),
+		((300.0, 180.0), (300.0, 180.0)),
+		// The screen is 390 pixels wide, and the chart keeps its proportions.
+		((4000.0, 2400.0), (390.0, 234.0)),
+	] {
 		let tester = mount(move || {
 			WiredCandlestickChart::builder()
 				.candles(rising())
@@ -246,7 +251,7 @@ fn tiny_and_large_charts_do_not_overflow() {
 		let chart = tester
 			.find(&Finder::aria_role(Role::Img, "Size"))
 			.expect("one chart");
-		assert_eq!((chart.frame.width, chart.frame.height), (width, height));
+		assert_eq!((chart.frame.width, chart.frame.height), laid_out);
 	}
 }
 

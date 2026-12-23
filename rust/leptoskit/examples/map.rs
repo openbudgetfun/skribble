@@ -11,76 +11,111 @@
 use std::path::PathBuf;
 
 use leptoskit::prelude::*;
-use leptoskit_skribble::HighlightKind;
-use leptoskit_skribble::Palette;
-use leptoskit_skribble::SkribblePage;
 use leptoskit_skribble::Theme;
-use leptoskit_skribble::WiredBadge;
-use leptoskit_skribble::WiredCard;
-use leptoskit_skribble::WiredHighlight;
-use leptoskit_skribble::colorway::Rgba;
+use leptoskit_skribble::*;
 use leptoskit_web::render_element_to_string;
 // leptoskit grew a `Camera` widget of its own, so the glob alone would leave
 // the name ambiguous; the explicit import keeps this crate's projection type.
 use leptoskit_skribble::maps::Camera;
 use leptoskit_skribble::maps::*;
 
-/// The subject of the page: a walk through a made-up city square.
+/// The page's colours, from skribble's sunny colourway.
+const THEME: Theme = Theme::SKRIBBLE;
+
+/// The washes of the colourway, in the order `Theme::accent_at` takes them.
+const PINK: usize = 0;
+const SKY: usize = 1;
+const MINT: usize = 3;
+const GRAPE: usize = 4;
+
+/// The subject of the page: a walk through a made-up city, along its river.
 const START: LatLng = LatLng::new(51.5074, -0.1278);
-const FINISH: LatLng = LatLng::new(51.5160, -0.1100);
+const MARKET: LatLng = LatLng::new(51.5088, -0.1182);
+const GALLERY: LatLng = LatLng::new(51.5142, -0.1196);
+const FINISH: LatLng = LatLng::new(51.5168, -0.1100);
 
-/// A warmer accent for the park, so the page shows a custom theme.
-const MEADOW: Theme = Theme {
-	light: Palette {
-		accent: Rgba::new(0x9d, 0xd4, 0x8f, 0xff),
-		..Palette::LIGHT
-	},
-	dark: Palette {
-		accent: Rgba::new(0x6f, 0xa8, 0x63, 0xff),
-		..Palette::DARK
-	},
-	..Theme::SKRIBBLE
-};
-
-fn header() -> Element {
-	View()
-		.class("gap-3")
-		.child(
-			View()
-				.class("flex-row flex-wrap items-center gap-2")
-				.child(Heading(1, "skribble").class("text-4xl font-bold"))
-				.child(
-					WiredHighlight::builder()
-						.kind(HighlightKind::Marker)
-						.seed(2)
-						.children(Fragment::new().with(Text("maps").class("text-4xl font-bold")))
-						.build()
-						.into_view(),
-				),
-		)
-		.child(
-			Text("One sketch map, projected from coordinates and drawn by hand.").class("text-lg"),
-		)
+/// `elements` as a component's children.
+fn of(elements: impl IntoIterator<Item = Element>) -> Fragment {
+	elements.into_iter().collect()
 }
 
-fn park() -> MapFeature {
-	MapFeature::area(vec![
-		LatLng::new(51.5040, -0.1400),
-		LatLng::new(51.5040, -0.1250),
-		LatLng::new(51.5080, -0.1180),
-		LatLng::new(51.5130, -0.1240),
-	])
-	.with_tone(MEADOW.accent())
+fn header() -> Element {
+	let title = View()
+		.class("flex-row flex-wrap items-center gap-x-2 gap-y-1")
+		.child(Heading(1, "skribble").class("text-3xl md:text-4xl font-bold"))
+		.child(
+			WiredHighlight::builder()
+				.kind(HighlightKind::Marker)
+				.seed(2)
+				.children(of([Text("maps").class("text-3xl md:text-4xl font-bold")]))
+				.build(),
+		);
+	WiredMeadow::builder()
+		.seed(2)
+		.rainbow(true)
+		.class("gap-3")
+		.children(of([
+			title,
+			Text("Projected from coordinates and drawn by hand, without a tile in sight.")
+				.class("text-lg max-w-[420px]"),
+		]))
+		.build()
+}
+
+/// A park round `centre`, `tall` by `wide` degrees, with a hand-drawn edge.
+fn park(centre: LatLng, tall: f64, wide: f64, wobble: f64) -> MapFeature {
+	let edge = (0..32)
+		.map(|step| {
+			let angle = f64::from(step) * std::f64::consts::TAU / 32.0;
+			let reach = 0.5 + 0.05 * (3.0 * angle + wobble).sin() + 0.03 * (5.0 * angle).cos();
+			LatLng::new(
+				centre.lat + tall * reach * angle.sin(),
+				centre.lng + wide * reach * angle.cos(),
+			)
+		})
+		.collect::<Vec<_>>();
+	MapFeature::area(edge)
+}
+
+/// The river, winding from west to east with both its banks.
+fn river() -> MapFeature {
+	let bank = |offset: f64| {
+		(0..=48).map(move |step| {
+			let along = f64::from(step) / 48.0;
+			let bend = 0.0010 * (along * 14.0).sin() + 0.0004 * (along * 31.0).cos();
+			LatLng::new(51.5053 + bend + offset, -0.1750 + 0.1200 * along)
+		})
+	};
+	let near = bank(-0.0010).collect::<Vec<_>>();
+	MapFeature::area(
+		bank(0.0010)
+			.chain(near.into_iter().rev())
+			.collect::<Vec<_>>(),
+	)
+}
+
+/// The parks and the river of the city, in list order from the bottom up.
+fn city() -> Vec<MapFeature> {
+	vec![
+		river().with_tone(THEME.accent_at(SKY)),
+		park(LatLng::new(51.5134, -0.1370), 0.0070, 0.0170, 0.0).with_tone(THEME.accent_at(MINT)),
+		park(LatLng::new(51.5116, -0.1000), 0.0050, 0.0110, 2.0).with_tone(THEME.accent_at(PINK)),
+	]
 }
 
 fn route() -> MapFeature {
 	MapFeature::route(vec![
 		START,
-		LatLng::new(51.5095, -0.1240),
-		LatLng::new(51.5110, -0.1205),
-		LatLng::new(51.5140, -0.1140),
+		LatLng::new(51.5086, -0.1240),
+		MARKET,
+		LatLng::new(51.5112, -0.1164),
+		LatLng::new(51.5126, -0.1204),
+		GALLERY,
+		LatLng::new(51.5158, -0.1172),
+		LatLng::new(51.5160, -0.1124),
 		FINISH,
 	])
+	.with_tone(THEME.accent())
 }
 
 fn pins() -> Vec<MapPin> {
@@ -88,147 +123,133 @@ fn pins() -> Vec<MapPin> {
 		MapPin::new(START, "Coffee first")
 			.with_category(PinCategory::Coffee)
 			.with_on_press(|| println!("start the walk")),
-		MapPin::new(LatLng::new(51.5110, -0.1205), "Market").with_category(PinCategory::Market),
-		MapPin::new(LatLng::new(51.5140, -0.1140), "Gallery").with_category(PinCategory::Gallery),
+		MapPin::new(MARKET, "Market").with_category(PinCategory::Market),
+		MapPin::new(GALLERY, "Gallery").with_category(PinCategory::Gallery),
 		MapPin::new(FINISH, "Finish").with_category(PinCategory::Favorite),
 	]
 }
 
-fn map_paper() -> Element {
+/// A card tinted with one wash, with a map inside it.
+fn card(
+	title: &'static str,
+	words: &'static str,
+	wash: usize,
+	seed: i64,
+	content: Element,
+) -> Element {
 	WiredCard::builder()
-		.seed(11)
-		.class("flex-1 min-w-[320px] overflow-hidden")
-		.children(
-			Fragment::new()
-				.with(
-					View()
-						.class("flex-row items-center justify-between")
-						.child(Heading(2, "Paper with a graticule").class("text-xl font-bold"))
-						.child(
-							WiredBadge::builder()
-								.seed(12)
-								.children(Fragment::new().with(Text("MapStyle::PAPER")))
-								.build()
-								.into_view(),
-						),
-				)
-				.with(
-					WiredMap::builder()
-						.camera(Camera::fit(
-							LatLngBounds::new(LatLng::new(51.5040, -0.1400), FINISH),
-							480.0,
-							330.0,
-							72.0,
-						))
-						.width(480.0)
-						.height(330.0)
-						.features(vec![park(), route(), MapFeature::point(FINISH)])
-						.pins(pins())
-						.theme(MEADOW)
-						.label("A sketch map of a city walk")
-						.build(),
-				),
-		)
+		.seed(seed)
+		.fill_style(FillStyle::Solid)
+		.fill(THEME.tint_at(wash))
+		.class("gap-4")
+		.children(of([
+			View()
+				.class("gap-1")
+				.child(Heading(2, title).class("text-2xl font-bold"))
+				.child(Text(words)),
+			content,
+		]))
 		.build()
 }
 
-fn map_night() -> Element {
-	WiredCard::builder()
-		.seed(21)
-		.class("flex-1 min-w-[320px] overflow-hidden")
-		.children(
-			Fragment::new()
-				.with(
-					View()
-						.class("flex-row items-center justify-between")
-						.child(Heading(2, "Night paper").class("text-xl font-bold"))
-						.child(
-							WiredBadge::builder()
-								.seed(22)
-								.children(Fragment::new().with(Text("MapStyle::DARK")))
-								.build()
-								.into_view(),
-						),
-				)
-				.with(
-					WiredMap::builder()
-						.camera(Camera::fit(
-							LatLngBounds::new(START, FINISH),
-							480.0,
-							330.0,
-							72.0,
-						))
-						.width(480.0)
-						.height(330.0)
-						.features(vec![route()])
-						.pins(pins())
-						.background(MapStyle::DARK)
-						.theme(MEADOW)
-						.seed(3)
-						.label("The same walk on night paper")
-						.build(),
-				),
-		)
+/// The walk on a map `width` by `height` pixels, close enough to see all of
+/// it with `room` pixels round it.
+fn walk(width: f32, height: f32, room: f32, style: MapStyle, label: &'static str) -> Element {
+	let mut features = city();
+	features.push(route());
+	WiredMap::builder()
+		.camera(Camera::fit(
+			LatLngBounds::new(START, FINISH),
+			width,
+			height,
+			room,
+		))
+		.width(width)
+		.height(height)
+		.features(features)
+		.pins(pins())
+		.background(style)
+		.theme(THEME)
+		.label(label)
 		.build()
 }
 
-fn controls() -> Element {
-	WiredCard::builder()
-		.seed(31)
-		.class("w-full")
-		.children(
-			Fragment::new()
-				.with(Heading(2, "Zoom controls").class("text-xl font-bold"))
-				.with(Text(
-					"A controlled pair: they show the zoom and propose the next one.",
-				))
-				.with(
-					View()
-						.class("flex-row items-center gap-6")
-						.child(
-							WiredMapZoomControls::builder()
-								.zoom(14.0)
-								.on_zoom(|next: f64| println!("zoom to {next}"))
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredMap::builder()
-								.camera(Camera::new(FINISH, 16.0))
-								.width(280.0)
-								.height(180.0)
-								.features(vec![MapFeature::point(FINISH)])
-								.pins(vec![
-									MapPin::new(FINISH, "Close up")
-										.with_category(PinCategory::Person),
-								])
-								.background(MapStyle::PLAIN)
-								.label("A close-up of the finish")
-								.build()
-								.into_view(),
-						),
-				),
-		)
-		.build()
+/// A map drawn for each width of screen. A map keeps its size, so a phone gets
+/// one of its own shape, with every pin in sight.
+fn on_each_screen(wide: Element, phone: Element) -> Element {
+	View()
+		.child(View().class("hidden md:flex").child(wide))
+		.child(View().class("md:hidden").child(phone))
+}
+
+fn zoom() -> Element {
+	let controls = WiredMapZoomControls::builder()
+		.zoom(16.0)
+		.on_zoom(|next: f64| println!("zoom to {next}"))
+		.class("absolute right-3 top-3")
+		.build();
+	let map = WiredMap::builder()
+		.camera(Camera::new(LatLng::new(51.5169, -0.1100), 16.0))
+		.width(420.0)
+		.height(340.0)
+		.features(vec![
+			park(LatLng::new(51.5158, -0.1124), 0.0024, 0.0044, 1.0)
+				.with_tone(THEME.accent_at(MINT)),
+			park(LatLng::new(51.5178, -0.1078), 0.0018, 0.0044, 3.0)
+				.with_tone(THEME.accent_at(PINK)),
+			route(),
+		])
+		.pins(vec![
+			MapPin::new(FINISH, "Meet here").with_category(PinCategory::Person),
+		])
+		.background(MapStyle::tinted(THEME.tint_at(GRAPE), THEME))
+		.theme(THEME)
+		.label("A close-up of the finish")
+		.build();
+	View().child(map).child(controls)
 }
 
 fn atlas() -> Element {
-	SkribblePage::builder()
-		.class("items-center px-4 py-10")
-		.children(
-			Fragment::new().with(
-				View()
-					.class("w-full max-w-[1120px] gap-8")
-					.child(header())
-					.child(
-						View()
-							.class("flex-row flex-wrap gap-6")
-							.child(map_paper())
-							.child(map_night()),
-					)
-					.child(controls()),
+	const NIGHT: &str = "The same walk on night paper";
+	const DAY: &str = "A sketch map of a walk along the river";
+	let maps = View()
+		.class("w-full max-w-[992px] px-4 gap-6")
+		.child(header())
+		.child(card(
+			"A walk by the river",
+			"Areas, a route, and pins that stay where the map puts them.",
+			MINT,
+			11,
+			on_each_screen(
+				walk(912.0, 420.0, 80.0, MapStyle::PAPER, DAY),
+				walk(280.0, 360.0, 46.0, MapStyle::PAPER, DAY),
 			),
-		)
+		))
+		.child(
+			View()
+				.class("grid grid-cols-1 md:grid-cols-2 gap-6")
+				.child(card(
+					"Night paper",
+					"MapStyle::DARK keeps the night on its paper.",
+					GRAPE,
+					21,
+					on_each_screen(
+						walk(420.0, 340.0, 74.0, MapStyle::DARK, NIGHT),
+						walk(280.0, 360.0, 46.0, MapStyle::DARK, NIGHT),
+					),
+				))
+				.child(card(
+					"Zoom controls",
+					"They show the zoom and propose the next one.",
+					PINK,
+					31,
+					zoom(),
+				)),
+		);
+
+	SkribblePage::builder()
+		.class("items-center justify-between gap-10 pt-6 md:pt-10")
+		.children(of([maps, WiredHills::builder().seed(88).trees(2).build()]))
 		.build()
 }
 
@@ -239,22 +260,25 @@ const FONT_DIR: &str = concat!(
 );
 const FONT_FILE: &str = "SkribbleNoto-Regular.ttf";
 
-/// leptoskit has no font-family utility yet, so the page sets skribble's
-/// lettering itself, on every element so it reaches the root view's own
-/// system-font declaration.
-const PAGE_CSS: &str = "html,body{margin:0;height:100%}@font-face{font-family:'SkribbleNoto'\
-                        ;src:url('SkribbleNoto-Regular.ttf') format('truetype')}body \
-                        *{font-family:'SkribbleNoto','Segoe Print','Bradley Hand',cursive}";
+/// The page fills the window. leptoskit has no font-family utility yet, so
+/// `main` letters every element with `web_font::FONT_STACK` itself, which
+/// reaches the root view's own system-font declaration.
+const PAGE_CSS: &str = "html,body{margin:0;height:100%}";
 
 fn main() -> std::io::Result<()> {
 	let path = std::env::args_os()
 		.nth(1)
 		.map_or_else(|| PathBuf::from("map.html"), PathBuf::from);
 	let body = render_element_to_string(atlas());
+	// The first frame is lettered by hand: the Latin core of skribble Noto is
+	// inlined, and the full font only loads for other characters.
+	let fonts = web_font::head_html(Some(FONT_FILE), None);
+	let stack = web_font::FONT_STACK;
 	let page = format!(
 		"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" \
 		 content=\"width=device-width, initial-scale=1\"><title>skribble maps for \
-		 leptoskit</title><style>{PAGE_CSS}</style></head><body>{body}</body></html>"
+		 leptoskit</title>{fonts}<style>{PAGE_CSS}body \
+		 *{{font-family:{stack}}}</style></head><body>{body}</body></html>"
 	);
 	std::fs::write(&path, page)?;
 	std::fs::copy(

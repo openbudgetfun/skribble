@@ -7,7 +7,8 @@ use skribble_core::components::HighlightKind;
 
 use crate::Theme;
 use crate::Tone;
-use crate::ink::ink_layer;
+use crate::ink::frame;
+use crate::ink::hug;
 use crate::ink::tone_class;
 use crate::ink::with_class;
 
@@ -62,19 +63,27 @@ pub fn WiredHighlight(
 ) -> Element {
 	let mark = components::highlight(kind, color, seed, theme);
 	let padding = match kind {
-		HighlightKind::Underline => "pb-2",
+		HighlightKind::Underline => "",
 		HighlightKind::Strikethrough => "px-0.5",
 		// Enough room that the corners of the text stay inside the ellipse.
 		HighlightKind::Circle => "px-4 py-2.5",
-		HighlightKind::Box => "px-1.5 py-0.5",
-		HighlightKind::Marker => "px-1 py-0.5",
+		HighlightKind::Box | HighlightKind::Marker => "px-1.5 py-0.5",
 	};
-	let ink = ink_layer(&mark.ink);
+	let ink = frame(&mark.ink);
+	let ink = match kind {
+		// The line hangs under the words without lifting them out of the row
+		// they stand in.
+		HighlightKind::Underline => View()
+			.class("absolute top-0 left-0 right-0 -bottom-1.5")
+			.child(ink),
+		// The round ends of a broad marker run past the words they cover.
+		HighlightKind::Marker => View()
+			.class("absolute top-0 -left-1.5 -right-1.5 bottom-0")
+			.child(ink),
+		_ => ink,
+	};
 
-	let highlight = View()
-		.class("self-start")
-		.class(padding)
-		.class(tone_class("text", mark.text));
+	let highlight = View().class(padding).class(tone_class("text", mark.text));
 	// A strike crosses the text, so it paints over it; every other mark sits
 	// behind.
 	let highlight = if mark.over_text {
@@ -82,5 +91,7 @@ pub fn WiredHighlight(
 	} else {
 		highlight.child(ink).children(children)
 	};
-	with_class(highlight, class)
+	// The mark is as wide as the words, and the view round it follows the row or
+	// column it stands in.
+	with_class(View().child(hug(highlight)), class)
 }

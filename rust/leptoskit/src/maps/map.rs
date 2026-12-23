@@ -26,8 +26,9 @@ use crate::ink::with_class;
 /// sticker edge over a pastel category fill.
 ///
 /// The map takes its size in logical pixels and draws in that coordinate
-/// space, so a feature never drifts from the pin that marks it. Features and
-/// pins outside the viewport are culled.
+/// space, so a feature never drifts from the pin that marks it. A narrower
+/// parent, such as a phone, crops its sides and keeps the camera's centre in
+/// the middle. Features and pins outside the viewport are culled.
 ///
 /// A `label` makes the map an image with that name. Without one the map is
 /// decorative, while its pressable pins keep their own names.
@@ -98,29 +99,42 @@ pub fn WiredMap(
 
 	let style = background.unwrap_or(MapStyle::PAPER);
 	let theme = style.inked(theme);
-	let mut map = View()
-		.class("relative overflow-hidden")
-		.class(tone_class("bg", style.paper))
-		.class(tone_class("text", theme.ink()));
+	let mut sheet = View();
 
 	if let Some(tone) = style.graticule {
 		let grid = graticule(camera, width, height, tone, seed);
 		if !grid.is_empty() {
-			map = map.child(layer(&grid));
+			sheet = sheet.child(layer(&grid));
 		}
 	}
 
 	let features = features_drawing(camera, width, height, &features, theme, seed);
 	if !features.is_empty() {
-		map = map.child(layer(&features));
+		sheet = sheet.child(layer(&features));
 	}
 
-	map = map.children(pin_elements(camera, width, height, &pins, theme, seed));
+	let sheet = sheet
+		.children(pin_elements(camera, width, height, &pins, theme, seed))
+		// The pins stand in front of each other inside the sheet, and never in
+		// front of what the caller lays over the map.
+		.z_index(0)
+		.with_style(|style| {
+			style.width = Dimension::Points(width);
+			style.height = Dimension::Points(height);
+		});
 
-	map = map.with_style(|style| {
-		style.width = Dimension::Points(width);
-		style.height = Dimension::Points(height);
-	});
+	// The sheet keeps its size, so a narrower parent crops its sides and the
+	// middle of the map stays in the middle.
+	let mut map = View()
+		.class("relative overflow-hidden items-center rounded-[10px]")
+		.class(tone_class("bg", style.paper))
+		.class(tone_class("text", theme.ink()))
+		.child(sheet)
+		.with_style(|style| {
+			style.width = Dimension::Points(width);
+			style.max_width = Dimension::Percent(1.0);
+			style.height = Dimension::Points(height);
+		});
 
 	if let Some(label) = label {
 		map = map.role(Role::Img).aria_label(label);

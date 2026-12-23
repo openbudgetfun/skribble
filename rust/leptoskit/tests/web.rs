@@ -10,6 +10,9 @@ fn html(element: Element) -> String {
 	render_element_to_string(element)
 }
 
+/// A frame is drawn by four corners and four edges.
+const FRAME: usize = 8;
+
 /// Every inline ink drawing in `html`, as its `<svg>` markup.
 fn ink_svgs(html: &str) -> Vec<&str> {
 	html.match_indices("<svg ")
@@ -27,17 +30,19 @@ fn a_button_is_a_real_button_with_decorative_ink() {
 	assert!(html.contains("aria-label=\"Save\""), "{html}");
 
 	let svgs = ink_svgs(&html);
-	assert_eq!(svgs.len(), 2, "a fill and an outline: {html}");
+	assert_eq!(svgs.len(), FRAME, "an outline: {html}");
 	for svg in &svgs {
 		assert!(svg.contains("aria-hidden=\"true\""), "{svg}");
-		assert!(svg.contains("preserveAspectRatio=\"none\""), "{svg}");
+		assert!(svg.contains("stroke=\"currentColor\""), "{svg}");
 	}
-	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
+	let stretched = svgs
+		.iter()
+		.filter(|svg| svg.contains("preserveAspectRatio=\"none\""));
+	assert_eq!(stretched.count(), 4, "only the edges stretch: {html}");
 	assert!(
-		svgs[0].contains("fill=\"currentColor\"") && html.contains("text-[#fb6a50]"),
+		html.contains("bg-[#fb6a50]"),
 		"the primary button is filled with the tomato accent: {html}"
 	);
-	assert!(svgs[1].contains("stroke=\"currentColor\""), "{}", svgs[1]);
 }
 
 #[test]
@@ -49,7 +54,7 @@ fn ink_follows_dark_mode_through_its_text_colour() {
 	);
 	assert!(ink_svgs(&html)[0].contains("currentColor"), "{html}");
 	// The box's text and its ink both keep the full indigo ink and paper ink.
-	assert_eq!(html.matches("text-[#2a1a40]").count(), 2, "{html}");
+	assert_eq!(html.matches("text-[#2a1a40]").count(), 1 + FRAME, "{html}");
 	assert!(
 		html.contains("dark:text-[#ffffff]"),
 		"paper ink on night: {html}"
@@ -88,7 +93,7 @@ fn buttons_keep_primary_ink_and_use_softened_disabled_styling() {
 	let primary = html(WiredButton::builder().label("Save").on_press(|| {}).build());
 	assert_eq!(
 		primary.matches("text-[#2a1a40]").count(),
-		2,
+		1 + FRAME,
 		"the label and outline keep full ink: {primary}"
 	);
 	assert!(primary.contains("dark:text-[#ffffff]"), "{primary}");
@@ -254,6 +259,18 @@ fn a_primary_label_flips_to_dark_on_the_accent_at_night() {
 }
 
 #[test]
+fn a_marker_runs_past_the_words_it_covers() {
+	let html = html(
+		WiredHighlight::builder()
+			.kind(HighlightKind::Marker)
+			.children(Fragment::new().with(Text("Hi")))
+			.build(),
+	);
+	assert!(html.contains("-left-1.5"), "{html}");
+	assert!(html.contains("-right-1.5"), "{html}");
+}
+
+#[test]
 fn marks_use_the_sunshine_marker_and_controls_use_the_sky_active_colour() {
 	for element in [
 		WiredHighlight::builder()
@@ -284,11 +301,12 @@ fn marks_use_the_sunshine_marker_and_controls_use_the_sky_active_colour() {
 			.on(true)
 			.on_toggle(|_: bool| {})
 			.build(),
-		WiredProgress::builder().label("Half").value(0.5).build(),
 	] {
 		let html = html(element);
 		assert!(html.contains("text-[#60ccfc]"), "{html}");
 	}
+	let progress = html(WiredProgress::builder().label("Half").value(0.5).build());
+	assert!(progress.contains("bg-[#60ccfc]"), "{progress}");
 }
 
 #[test]
@@ -308,10 +326,7 @@ fn colour_coded_cards_take_their_wash_and_readable_ink() {
 		.collect();
 	for (index, html) in washes.iter().enumerate() {
 		let wash = theme.accent_at(index).light;
-		let hex = format!(
-			"text-[#{:02x}{:02x}{:02x}]",
-			wash.red, wash.green, wash.blue
-		);
+		let hex = format!("bg-[#{:02x}{:02x}{:02x}]", wash.red, wash.green, wash.blue);
 		assert!(
 			html.contains(&hex),
 			"card {index} is washed with {hex}: {html}"
@@ -333,7 +348,7 @@ fn another_colourway_recolours_every_component() {
 			.theme(theme)
 			.build(),
 	);
-	assert!(html.contains("text-[#5497fa]"), "a cobalt primary: {html}");
+	assert!(html.contains("bg-[#5497fa]"), "a cobalt primary: {html}");
 	let html = self::html(
 		WiredHighlight::builder()
 			.kind(HighlightKind::Marker)
@@ -518,14 +533,17 @@ fn server_rendering_is_byte_stable() {
 #[test]
 fn progress_fills_solid_at_its_share_of_the_track() {
 	let quarter = html(WiredProgress::builder().label("Upload").value(0.25).build());
-	let svgs = ink_svgs(&quarter);
-	assert_eq!(svgs.len(), 2, "a filling and a track");
-	// The filling's canvas is a quarter of the 240-unit track, so it stretches
-	// by the same factor as the track does.
-	assert!(svgs[0].contains("viewBox=\"0 0 60 20\""), "{}", svgs[0]);
-	assert!(svgs[0].contains("fill=\"currentColor\""), "{}", svgs[0]);
-	assert!(!svgs[0].contains("stroke=\"currentColor\""), "{}", svgs[0]);
-	assert!(svgs[1].contains("viewBox=\"0 0 240 20\""), "{}", svgs[1]);
+	// The filling is flat colour under the track's line.
+	assert_eq!(ink_svgs(&quarter).len(), FRAME, "a track: {quarter}");
+	assert!(quarter.contains("width:25%"), "{quarter}");
+	let filling = quarter.find("bg-[#60ccfc] ").expect("a sky filling");
+	assert!(
+		filling < quarter.find("<svg ").expect("a track"),
+		"{quarter}"
+	);
+
+	let empty = html(WiredProgress::builder().label("Upload").value(0.0).build());
+	assert!(!empty.contains("bg-[#60ccfc]"), "{empty}");
 }
 
 #[test]
@@ -580,4 +598,23 @@ fn glass_blurs_what_is_behind_it_on_the_web() {
 		assert!(svg.contains("aria-hidden=\"true\""), "{svg}");
 	}
 	assert!(html.contains("Weekend"), "{html}");
+}
+
+#[test]
+fn a_meadow_paints_a_day_and_a_night_behind_its_words() {
+	let html = html(
+		WiredMeadow::builder()
+			.seed(6)
+			.rabbit(true)
+			.children(Fragment::new().with(Heading(1, "Good morning")))
+			.build(),
+	);
+	assert!(html.contains("dark:hidden"), "a day: {html}");
+	assert!(html.contains("dark:flex h-full hidden"), "a night: {html}");
+	assert!(html.contains("<h1"), "{html}");
+	for svg in ink_svgs(&html) {
+		assert!(svg.contains("aria-hidden=\"true\""), "{svg}");
+	}
+	let hills = "preserveAspectRatio=\"xMidYMax slice\"";
+	assert!(html.contains(hills), "the hills stand on the foot: {html}");
 }

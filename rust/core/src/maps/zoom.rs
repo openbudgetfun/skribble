@@ -41,8 +41,8 @@ pub fn zoom_steps(zoom: f64, step: f64) -> Option<(f64, f64)> {
 	})
 }
 
-/// The rounded, rough border of one zoom button, [`ZOOM_BUTTON_SIZE`]
-/// square.
+/// The paper and the rounded, rough border of one zoom button,
+/// [`ZOOM_BUTTON_SIZE`] square.
 pub fn zoom_button_drawing(seed: i64, theme: Theme) -> InkDrawing {
 	let options = DrawOptions {
 		seed,
@@ -53,7 +53,7 @@ pub fn zoom_button_drawing(seed: i64, theme: Theme) -> InkDrawing {
 	let mut generator = Generator::new(
 		DrawConfig::new(options),
 		Filler::new(
-			FillStyle::None,
+			FillStyle::Solid,
 			FillOptions::default(),
 			DrawConfig::new(options),
 		),
@@ -65,6 +65,7 @@ pub fn zoom_button_drawing(seed: i64, theme: Theme) -> InkDrawing {
 	);
 	let size = f64::from(ZOOM_BUTTON_SIZE);
 	let mut drawing = InkDrawing::new(size, size, InkScaling::Fit);
+	drawing.push_fill(paths.solid, theme.paper());
 	drawing.push_stroke(paths.outline, theme.ink(), theme.stroke_width);
 	drawing
 }
@@ -82,10 +83,11 @@ mod tests {
 	}
 
 	#[test]
-	fn a_button_border_is_one_ink_stroke() {
+	fn a_button_is_paper_inside_one_ink_stroke() {
 		let drawing = zoom_button_drawing(1, Theme::SKRIBBLE);
-		assert_eq!(drawing.paths.len(), 1);
-		assert_eq!(drawing.paths[0].paint.tone(), Theme::SKRIBBLE.ink());
+		assert_eq!(drawing.paths.len(), 2);
+		assert_eq!(drawing.paths[0].paint.tone(), Theme::SKRIBBLE.paper());
+		assert_eq!(drawing.paths[1].paint.tone(), Theme::SKRIBBLE.ink());
 		assert_eq!(drawing.width, f64::from(ZOOM_BUTTON_SIZE));
 		assert_ne!(drawing, zoom_button_drawing(2, Theme::SKRIBBLE));
 	}

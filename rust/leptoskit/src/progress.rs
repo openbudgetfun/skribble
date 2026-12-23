@@ -7,7 +7,7 @@ use leptoskit::yoga::Dimension;
 use skribble_core::components;
 
 use crate::Theme;
-use crate::ink::ink_layer;
+use crate::ink::frame;
 use crate::ink::with_class;
 
 /// A progress bar drawn by hand: a 20-pixel-tall rough track that fills solid
@@ -48,7 +48,7 @@ pub fn WiredProgress(
 		View()
 			.class("absolute top-0 left-0 h-full")
 			.with_style(|style| style.width = Dimension::Percent(done as f32))
-			.child(ink_layer(&filling))
+			.child(frame(&filling))
 	});
 
 	// Screen readers announce the value as a percentage of the range.
@@ -60,6 +60,6 @@ pub fn WiredProgress(
 		.aria_value_now(ink.percent)
 		.class("w-full h-5")
 		.children(filling)
-		.child(ink_layer(&ink.track));
+		.child(frame(&ink.track));
 	with_class(bar, class)
 }

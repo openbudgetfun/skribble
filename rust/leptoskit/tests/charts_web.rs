@@ -61,17 +61,31 @@ fn a_candlestick_chart_keeps_its_size_and_ink() {
 
 #[test]
 fn ink_follows_dark_mode_through_its_text_colour() {
-	let html = html(
-		WiredCandlestickChart::builder()
-			.candles(candles())
-			.width(240.0)
-			.height(140.0)
-			.build(),
-	);
-	assert!(html.contains("text-[#0e9f6e]"), "rising ink: {html}");
+	let chart = |kind| {
+		html(
+			WiredCandlestickChart::builder()
+				.candles(candles())
+				.width(240.0)
+				.height(140.0)
+				.kind(kind)
+				.build(),
+		)
+	};
+	// A bar is all line, so it takes a colour that reads on each paper.
+	let bars = chart(SeriesKind::Ohlc);
+	assert!(bars.contains("text-[#0e9f6e]"), "rising ink: {bars}");
 	assert!(
-		html.contains("dark:text-[#2feda1]"),
-		"rising dark ink: {html}"
+		bars.contains("dark:text-[#2feda1]"),
+		"rising dark ink: {bars}"
+	);
+
+	// A candle is coloured in with the mint wash and outlined in ink.
+	let html = chart(SeriesKind::Candles);
+	assert!(html.contains(" text-[#2feda1]"), "rising wash: {html}");
+	assert!(html.contains("text-[#2a1a40]"), "an ink outline: {html}");
+	assert!(
+		html.contains("dark:text-[#ffffff]"),
+		"paper ink at night: {html}"
 	);
 	assert!(html.contains("text-[#ffffff]"), "notebook paper: {html}");
 	assert!(

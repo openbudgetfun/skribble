@@ -12,6 +12,7 @@ use skribble_rough::format_number;
 
 use crate::Tone;
 use crate::colorway::Appearance;
+use crate::colorway::Rgba;
 
 /// How one path is painted.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -57,6 +58,11 @@ pub enum InkScaling {
 	/// borders of boxes, buttons, and fields use this, so one drawing fits a
 	/// component at any size.
 	Stretch,
+	/// Scale evenly until the drawing covers the box, standing in the middle
+	/// of its foot, while strokes keep their width. What reaches past the box
+	/// is for the renderer to clip. A [`Meadow`](crate::Meadow) uses this, so
+	/// its hills fill a panel of any width.
+	Cover,
 }
 
 /// A finished drawing: paths in paint order, in a `width` by `height`
@@ -84,6 +90,18 @@ pub struct InkDrawing {
 	pub scaling: InkScaling,
 	/// The paths, bottom first.
 	pub paths: Vec<InkPath>,
+}
+
+/// One path of a drawing in the finished colours of one appearance: see
+/// [`InkDrawing::painted`].
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PaintedPath<'a> {
+	/// SVG path data in the drawing's coordinate space.
+	pub data: &'a str,
+	/// The colour inside the path.
+	pub fill: Option<Rgba>,
+	/// The colour of the line along the path, and its width in logical pixels.
+	pub stroke: Option<(Rgba, f32)>,
 }
 
 /// A run of neighbouring paths that share one tone.
@@ -145,44 +163,78 @@ impl InkDrawing {
 			})
 	}
 
-	/// The drawing as a standalone SVG document in `appearance`'s colours,
-	/// `width` by `height` pixels.
+	/// What shows in `appearance`, bottom first, in finished colours.
 	///
-	/// A [`InkScaling::Stretch`] drawing keeps its stroke widths through
-	/// `vector-effect`, so it can be stretched with CSS.
+	/// A fill and the line round it are one path with two paints, and a path
+	/// whose tone is clear in `appearance`, such as a moon by day, is left out.
+	/// A scene of many tones costs a renderer one element this way, where
+	/// [`Self::runs`] would cost it one for each change of tone.
+	pub fn painted(&self, appearance: Appearance) -> Vec<PaintedPath<'_>> {
+		let mut painted: Vec<PaintedPath<'_>> = Vec::new();
+		for path in &self.paths {
+			let color = path.paint.tone().get(appearance);
+			if color.alpha == 0 {
+				continue;
+			}
+			match path.paint {
+				InkPaint::Fill(_) => painted.push(PaintedPath {
+					data: &path.data,
+					fill: Some(color),
+					stroke: None,
+				}),
+				InkPaint::Stroke { width, .. } => {
+					let stroke = Some((color, width));
+					match painted.last_mut() {
+						Some(last) if last.stroke.is_none() && last.data == path.data => {
+							last.stroke = stroke;
+						}
+						_ => painted.push(PaintedPath {
+							data: &path.data,
+							fill: None,
+							stroke,
+						}),
+					}
+				}
+			}
+		}
+		painted
+	}
+
+	/// The drawing as a standalone SVG document in `appearance`'s colours,
+	/// `width` by `height` pixels. Paths that are clear in `appearance` are
+	/// left out.
+	///
+	/// [`InkScaling::Stretch`] and [`InkScaling::Cover`] drawings keep their
+	/// stroke widths through `vector-effect`, so they can be resized with CSS.
 	pub fn to_svg(&self, appearance: Appearance) -> String {
 		let width = format_number(self.width, 2);
 		let height = format_number(self.height, 2);
 		let aspect = match self.scaling {
 			InkScaling::Fit => "",
 			InkScaling::Stretch => r#" preserveAspectRatio="none""#,
+			// Tall things in a scene stand a little over the top of their sheet.
+			InkScaling::Cover => r#" preserveAspectRatio="xMidYMax slice" overflow="visible""#,
 		};
 		let mut svg = format!(
 			r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}"{aspect} aria-hidden="true">"#
 		);
-		for path in &self.paths {
-			let data = escape_attribute(&path.data);
-			match path.paint {
-				InkPaint::Fill(tone) => {
-					let _ = write!(
-						svg,
-						r#"<path d="{data}" fill="{}"/>"#,
-						tone.get(appearance).css_hex()
-					);
-				}
-				InkPaint::Stroke { tone, width } => {
-					let effect = match self.scaling {
-						InkScaling::Fit => "",
-						InkScaling::Stretch => r#" vector-effect="non-scaling-stroke""#,
-					};
-					let _ = write!(
-						svg,
-						r#"<path d="{data}" fill="none" stroke="{}" stroke-width="{}" stroke-linecap="round" stroke-linejoin="round"{effect}/>"#,
-						tone.get(appearance).css_hex(),
-						format_number(f64::from(width), 2),
-					);
-				}
+		let effect = match self.scaling {
+			InkScaling::Fit => "",
+			InkScaling::Stretch | InkScaling::Cover => r#" vector-effect="non-scaling-stroke""#,
+		};
+		for path in self.painted(appearance) {
+			let data = escape_attribute(path.data);
+			let fill = path.fill.map_or_else(|| "none".to_owned(), Rgba::css_hex);
+			let _ = write!(svg, r#"<path d="{data}" fill="{fill}""#);
+			if let Some((color, width)) = path.stroke {
+				let _ = write!(
+					svg,
+					r#" stroke="{}" stroke-width="{}" stroke-linecap="round" stroke-linejoin="round"{effect}"#,
+					color.css_hex(),
+					format_number(f64::from(width), 2),
+				);
 			}
+			svg.push_str("/>");
 		}
 		svg.push_str("</svg>");
 		svg
@@ -243,5 +295,53 @@ mod tests {
 		let svg = drawing.to_svg(Appearance::Light);
 		assert!(svg.contains(r#"preserveAspectRatio="none""#));
 		assert!(svg.contains(r#"vector-effect="non-scaling-stroke""#));
+	}
+
+	#[test]
+	fn a_covering_svg_stands_on_its_foot_and_keeps_its_stroke_width() {
+		let drawing = InkDrawing {
+			scaling: InkScaling::Cover,
+			..drawing()
+		};
+		let svg = drawing.to_svg(Appearance::Light);
+		assert!(svg.contains(r#"preserveAspectRatio="xMidYMax slice""#));
+		assert!(svg.contains(r#"vector-effect="non-scaling-stroke""#));
+	}
+
+	#[test]
+	fn a_fill_and_the_line_round_it_are_painted_as_one_path() {
+		let theme = Theme::SKRIBBLE;
+		let mut drawing = InkDrawing::new(10.0, 10.0, InkScaling::Fit);
+		drawing.push_fill("M0 0 L9 0 L9 9 Z".to_owned(), theme.marker());
+		drawing.push_stroke("M0 0 L9 0 L9 9 Z".to_owned(), theme.ink(), 1.0);
+		drawing.push_stroke("M0 0 L9 0 L9 9 Z".to_owned(), theme.ink(), 2.0);
+		drawing.push_fill("M0 0 L5 0 L5 5 Z".to_owned(), theme.accent());
+		drawing.push_stroke("M1 1 L5 5".to_owned(), theme.ink(), 1.0);
+
+		let painted = drawing.painted(Appearance::Light);
+		let shapes: Vec<_> = painted
+			.iter()
+			.map(|path| (path.fill, path.stroke))
+			.collect();
+		let ink = theme.light.ink;
+		assert_eq!(
+			shapes,
+			[
+				(Some(theme.light.marker), Some((ink, 1.0))),
+				(None, Some((ink, 2.0))),
+				(Some(theme.light.accent), None),
+				(None, Some((ink, 1.0))),
+			]
+		);
+	}
+
+	#[test]
+	fn what_only_shows_by_night_is_left_out_by_day() {
+		let star = Theme::SKRIBBLE.marker().dark;
+		let mut drawing = InkDrawing::new(10.0, 10.0, InkScaling::Fit);
+		drawing.push_fill("M0 0 L9 0 L9 9 Z".to_owned(), Tone::by_night(star));
+		assert!(drawing.painted(Appearance::Light).is_empty());
+		assert_eq!(drawing.painted(Appearance::Dark)[0].fill, Some(star));
+		assert!(!drawing.to_svg(Appearance::Light).contains("<path"));
 	}
 }

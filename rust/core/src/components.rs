@@ -23,6 +23,7 @@ use skribble_rough::FillStyle;
 use crate::Canvas;
 use crate::Ink;
 use crate::InkShape;
+use crate::Meadow;
 use crate::Theme;
 use crate::Tone;
 use crate::tokens;
@@ -36,7 +37,7 @@ pub const CARD_CANVAS: Canvas = Canvas::new(320.0, 200.0).gap(10.0);
 /// The canvas a circle is drawn on.
 pub const CIRCLE_CANVAS: Canvas = Canvas::new(120.0, 120.0).inset(4.0);
 /// The canvas a badge's capsule is drawn on.
-pub const BADGE_CANVAS: Canvas = Canvas::new(96.0, 32.0).inset(2.5).gap(5.0);
+pub const BADGE_CANVAS: Canvas = Canvas::new(96.0, 28.0).inset(2.5).gap(5.0);
 /// The canvas a text field's frame is drawn on.
 pub const INPUT_CANVAS: Canvas = Canvas::new(280.0, 44.0).inset(2.5);
 /// The canvas a divider is drawn on.
@@ -161,6 +162,20 @@ pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) 
 	)
 	.outlined(theme.surface_border(bordered_wash))
 	.filled(fill_style, wash)
+}
+
+/// The frame of a panel with a [`Meadow`] in it: a card's, in the ink of the
+/// sky. The meadow is its fill, inside the line.
+pub fn meadow_frame(meadow: &Meadow) -> Ink {
+	Ink::outline(
+		InkShape::RoundedRectangle {
+			radius: CARD_RADIUS,
+		},
+		CARD_CANVAS,
+		meadow.seed,
+		surface(meadow.theme),
+	)
+	.outlined(meadow.theme.surface_border(Some(meadow.sky())))
 }
 
 /// A rough ellipse around content, optionally filled; the fill defaults to
@@ -427,7 +442,7 @@ pub fn highlight(
 		HighlightKind::Marker => {
 			let wash = pen(theme.marker());
 			(
-				Ink::outline(InkShape::Rectangle, LOOP_CANVAS, seed, theme)
+				Ink::outline(InkShape::Marker, LOOP_CANVAS, seed, theme)
 					.without_outline()
 					.filled(FillStyle::Solid, wash),
 				theme.on(wash),

@@ -9,7 +9,7 @@ use skribble_core::components;
 use crate::Theme;
 use crate::focus::FocusOutline;
 use crate::focus::INPUT_RING_RADIUS;
-use crate::ink::cached_ink;
+use crate::ink::frame;
 use crate::ink::tone_class;
 use crate::ink::with_class;
 
@@ -65,9 +65,8 @@ pub fn WiredInput(
 	class: Option<String>,
 ) -> Element {
 	let ink = components::input(seed, theme);
-	let (_, border) = cached_ink(&ink);
 	let focus = focus.unwrap_or_else(|| theme.ink());
-	let outline = FocusOutline::ring_at_base_pen(
+	let outline = FocusOutline::frame_at_base_pen(
 		&ink,
 		focus,
 		INPUT_RING_RADIUS,
@@ -77,9 +76,10 @@ pub fn WiredInput(
 	);
 	let field = if secret { PasswordInput() } else { TextInput() };
 	// A transparent background replaces the platform's own frame, so only the
-	// drawn one shows.
+	// drawn one shows. The line is tall enough for the dots of a password,
+	// which often come from another font, so every field is the same height.
 	let field = field
-		.class("w-full border-0 bg-[#00000000] text-base")
+		.class("w-full border-0 bg-[#00000000] text-base leading-[1.75]")
 		.class(tone_class("text", theme.ink()))
 		.aria_label(label)
 		.value(value)
@@ -90,10 +90,10 @@ pub fn WiredInput(
 		None => field,
 	};
 
-	let frame = View()
-		.class("justify-center min-h-11 px-4 py-3")
-		.child(border)
+	let element = View()
+		.class("justify-center min-h-11 px-4 py-2")
+		.child(frame(&ink))
 		.child(outline.indicator())
 		.child(field);
-	with_class(frame, class)
+	with_class(element, class)
 }

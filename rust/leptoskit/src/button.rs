@@ -11,7 +11,8 @@ use skribble_core::components::ButtonVariant;
 use crate::Theme;
 use crate::focus::BUTTON_RING_RADIUS;
 use crate::focus::FocusOutline;
-use crate::ink::cached_ink;
+use crate::ink::frame;
+use crate::ink::hug;
 use crate::ink::tone_class;
 use crate::ink::with_class;
 
@@ -87,9 +88,8 @@ pub fn WiredButton(
 	} else {
 		ink.content_tone()
 	};
-	let (_, border) = cached_ink(&ink);
 	let focus = focus.unwrap_or_else(|| theme.ink());
-	let outline = FocusOutline::ring_at_base_pen(
+	let outline = FocusOutline::frame_at_base_pen(
 		&ink,
 		focus,
 		BUTTON_RING_RADIUS,
@@ -99,13 +99,13 @@ pub fn WiredButton(
 	);
 
 	let button = Pressable(label.clone())
-		.class("self-start items-center justify-center min-h-11 px-5 py-3")
+		.class("items-center justify-center min-h-11 px-5 py-3")
 		.class(tone_class("text", label_tone))
 		.enabled(!disabled)
-		.child(border)
+		.child(frame(&ink))
 		.child(outline.indicator())
 		.child(Text(label).class("text-[17px] font-semibold text-center"))
 		.on_press(on_press);
 	let button = outline.control(button);
-	with_class(button, class)
+	with_class(hug(button), class)
 }

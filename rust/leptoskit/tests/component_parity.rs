@@ -22,16 +22,20 @@ use leptoskit::prelude::*;
 use leptoskit::reactive::Owner;
 use leptoskit::yoga::NodeId;
 use leptoskit_skribble::Theme;
-use leptoskit_skribble::focus::FOCUS;
-use leptoskit_skribble::focus::focus_ring;
+use leptoskit_skribble::focus::RING_BAND;
+use leptoskit_skribble::focus::RING_GAP;
 use leptoskit_skribble::skribble_core::Canvas;
 use leptoskit_skribble::skribble_core::Ink;
+use leptoskit_skribble::skribble_core::InkDrawing;
 use leptoskit_skribble::skribble_core::InkShape;
 use leptoskit_skribble::skribble_core::components;
 use leptoskit_skribble::skribble_core::components::ButtonVariant;
 use leptoskit_skribble::*;
 use leptoskit_testing::WidgetTester;
 use serde_json::Value;
+
+/// The seed every focus ring is drawn from, which `focus.rs` keeps private.
+const RING_SEED: i64 = 7;
 
 /// One rendered component recipe in the fixture's shape.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -419,78 +423,108 @@ fn find_node(
 	None
 }
 
+/// The recipe of a component drawn by `vectors` over an optional `solid`
+/// background, whose outline must be made of exactly the `expected` lines. The
+/// other strokes are its hatching.
 fn recipe_from_vectors(
 	vectors: &[VectorInfo],
+	solid: Option<String>,
 	content: Option<String>,
-	expected_outline: &PathData,
+	expected: &[PathData],
 	expected_radius: &str,
 ) -> Recipe {
-	let mut outline_index = None;
-	let mut best_width = 0.0_f32;
-	for (index, vector) in vectors.iter().enumerate() {
-		let width = vector
+	let (outline, rest): (Vec<_>, Vec<_>) = vectors.iter().partition(|vector| {
+		vector
 			.paths
 			.iter()
-			.filter_map(|path| path.stroke)
-			.fold(0.0_f32, f32::max);
-		if width > 0.0 && width > best_width {
-			best_width = width;
-			outline_index = Some(index);
-		}
-	}
-	let outline_index = outline_index.expect("an outline vector");
-	let outline_vector = &vectors[outline_index];
-	let outline_path = outline_vector
-		.paths
+			.any(|path| path.stroke.is_some() && expected.contains(&path.data))
+	});
+	let lines: Vec<&PathInfo> = outline.iter().flat_map(|vector| &vector.paths).collect();
+	let traced = lines.len() == expected.len()
+		&& expected
+			.iter()
+			.all(|data| lines.iter().any(|line| line.data == *data));
+	let color = outline.first().map(|vector| vector.color.clone());
+	assert!(
+		outline
+			.iter()
+			.all(|vector| Some(&vector.color) == color.as_ref()),
+		"an outline is one colour"
+	);
+	// The pen goes over a line again more lightly, so its width is the widest.
+	let width = lines
 		.iter()
-		.find(|path| path.stroke.is_some())
-		.expect("an outline stroke");
-	let radius = if outline_path.data == *expected_outline {
-		expected_radius.to_owned()
-	} else {
-		"outline geometry mismatch".to_owned()
-	};
-	let (fill_style, fill) = if let Some(vector) = vectors
+		.filter_map(|line| line.stroke)
+		.fold(0.0_f32, f32::max);
+	let painted = rest
 		.iter()
 		.find(|vector| vector.paths.iter().any(|path| path.fill))
-	{
-		("solid".to_owned(), Some(vector.color.clone()))
-	} else if let Some((_, vector)) = vectors.iter().enumerate().find(|(index, vector)| {
-		*index != outline_index && vector.paths.iter().any(|path| path.stroke.is_some())
-	}) {
-		("hachure".to_owned(), Some(vector.color.clone()))
+		.map(|vector| vector.color.clone());
+	let (fill_style, fill) = if let Some(solid) = solid.or(painted) {
+		("solid".to_owned(), Some(solid))
+	} else if let Some(hatching) = rest.first() {
+		("hachure".to_owned(), Some(hatching.color.clone()))
 	} else {
 		("none".to_owned(), None)
 	};
 	Recipe {
-		outline: Some(outline_vector.color.clone()),
-		outline_width: number(f64::from(best_width)),
+		outline: color,
+		outline_width: number(f64::from(width)),
 		fill_style,
 		fill,
-		radius,
+		radius: if traced {
+			expected_radius.to_owned()
+		} else {
+			"outline geometry mismatch".to_owned()
+		},
 		content,
 		gap: None,
 	}
 }
 
-fn rounded_outline(canvas: Canvas, seed: i64, radius: f64) -> PathData {
-	let ink = Ink::outline(
+/// The flat colour inside the frame that is the first child of `root`, after
+/// checking that its corners turn with a line of radius `radius`.
+fn solid_fill(tester: &WidgetTester, root: NodeId, radius: f64) -> Option<String> {
+	let surface = tester.surface();
+	let frame = surface.children(root)[0];
+	let first = *surface.children(frame).first()?;
+	let props = surface.props(first);
+	let fill = color_hex(props.background?);
+	assert_eq!(props.corner_radius, Some(radius as f32));
+	Some(fill)
+}
+
+/// Every line `ink` draws, as one stretched drawing.
+fn drawn_lines(ink: &Ink) -> Vec<PathData> {
+	parsed(&ink.drawing())
+}
+
+/// Every line in the corners and the edges of `ink`'s frame.
+fn framed_lines(ink: &Ink) -> Vec<PathData> {
+	let frame = ink.frame().expect("a frame");
+	assert_eq!(frame.pieces.len(), 8);
+	frame
+		.pieces
+		.iter()
+		.flat_map(|piece| parsed(&piece.drawing))
+		.collect()
+}
+
+fn parsed(drawing: &InkDrawing) -> Vec<PathData> {
+	drawing
+		.paths
+		.iter()
+		.map(|path| PathData::parse(&path.data).expect("valid outline path"))
+		.collect()
+}
+
+fn rounded(canvas: Canvas, radius: f64) -> Ink {
+	Ink::outline(
 		InkShape::RoundedRectangle { radius },
 		canvas,
-		seed,
+		1,
 		Theme::SKRIBBLE,
-	);
-	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
-}
-
-fn ellipse_outline(canvas: Canvas, seed: i64) -> PathData {
-	let ink = Ink::outline(InkShape::Ellipse, canvas, seed, Theme::SKRIBBLE);
-	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
-}
-
-fn capsule_outline(canvas: Canvas, seed: i64) -> PathData {
-	let ink = Ink::outline(InkShape::Capsule, canvas, seed, Theme::SKRIBBLE);
-	PathData::parse(&ink.drawing().paths[0].data).expect("valid outline path")
+	)
 }
 
 fn capsule_radius(canvas: Canvas) -> f64 {
@@ -521,9 +555,13 @@ fn check_button_case(
 			.color
 			.expect("button label colour"),
 	);
-	let vectors = collect_vectors(&tester, root);
-	let expected = rounded_outline(components::BUTTON_CANVAS, 1, radius);
-	let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+	let recipe = recipe_from_vectors(
+		&collect_vectors(&tester, root),
+		solid_fill(&tester, root, radius),
+		Some(content),
+		&framed_lines(&rounded(components::BUTTON_CANVAS, radius)),
+		&number(radius),
+	);
 	checker.check_recipe(case, key, &recipe);
 }
 
@@ -547,8 +585,8 @@ fn check_checkbox_case(
 			.find(|vector| vector.paths.iter().any(|path| path.stroke.is_some()))
 			.map(|vector| vector.color)
 	});
-	let expected = rounded_outline(components::MARK_CANVAS, 1, radius);
-	let recipe = recipe_from_vectors(&main, content, &expected, &number(radius));
+	let expected = drawn_lines(&rounded(components::MARK_CANVAS, radius));
+	let recipe = recipe_from_vectors(&main, None, content, &expected, &number(radius));
 	checker.check_recipe(case, key, &recipe);
 }
 
@@ -572,8 +610,13 @@ fn check_radio_case(
 			.find(|vector| vector.paths.iter().any(|path| path.fill))
 			.map(|vector| vector.color)
 	});
-	let expected = ellipse_outline(components::MARK_CANVAS, 1);
-	let recipe = recipe_from_vectors(&main, content, &expected, &number(radius));
+	let expected = drawn_lines(&Ink::outline(
+		InkShape::Ellipse,
+		components::MARK_CANVAS,
+		1,
+		Theme::SKRIBBLE,
+	));
+	let recipe = recipe_from_vectors(&main, None, content, &expected, &number(radius));
 	checker.check_recipe(case, key, &recipe);
 }
 
@@ -595,9 +638,14 @@ fn check_switch_case(
 			.find(|vector| vector.paths.iter().any(|path| path.fill))
 			.map(|vector| vector.color)
 	});
-	let expected = capsule_outline(components::TRACK_CANVAS, 1);
+	let expected = drawn_lines(&Ink::outline(
+		InkShape::Capsule,
+		components::TRACK_CANVAS,
+		1,
+		Theme::SKRIBBLE,
+	));
 	let radius = number(capsule_radius(components::TRACK_CANVAS));
-	let recipe = recipe_from_vectors(&main, content, &expected, &radius);
+	let recipe = recipe_from_vectors(&main, None, content, &expected, &radius);
 	checker.check_recipe(case, key, &recipe);
 }
 
@@ -698,9 +746,13 @@ fn rendered_components_match_flutter() {
 					.color
 					.expect("card content colour"),
 			);
-			let vectors = collect_vectors(&tester, root);
-			let expected = rounded_outline(components::CARD_CANVAS, 1, radius);
-			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+			let recipe = recipe_from_vectors(
+				&collect_vectors(&tester, root),
+				solid_fill(&tester, root, radius),
+				Some(content),
+				&framed_lines(&rounded(components::CARD_CANVAS, radius)),
+				&number(radius),
+			);
 			checker.check_recipe(case, key, &recipe);
 		}
 
@@ -828,9 +880,13 @@ fn rendered_components_match_flutter() {
 					.color
 					.expect("input text colour"),
 			);
-			let vectors = collect_vectors(&tester, root);
-			let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
-			let recipe = recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+			let recipe = recipe_from_vectors(
+				&collect_vectors(&tester, root),
+				solid_fill(&tester, root, radius),
+				Some(content),
+				&framed_lines(&rounded(components::INPUT_CANVAS, radius)),
+				&number(radius),
+			);
 			checker.check_recipe(case, key, &recipe);
 		}
 
@@ -885,9 +941,13 @@ fn rendered_components_match_flutter() {
 				let mut vectors = collect_vectors(&tester, root);
 				// The ring is drawn after the frame, and the text draws none.
 				vectors.truncate(vectors.len() - ring.len());
-				let expected = rounded_outline(components::INPUT_CANVAS, 1, radius);
-				let recipe =
-					recipe_from_vectors(&vectors, Some(content), &expected, &number(radius));
+				let recipe = recipe_from_vectors(
+					&vectors,
+					solid_fill(&tester, root, radius),
+					Some(content),
+					&framed_lines(&rounded(components::INPUT_CANVAS, radius)),
+					&number(radius),
+				);
 				checker.check_recipe(case, key, &recipe);
 			});
 		}
@@ -901,9 +961,16 @@ fn rendered_components_match_flutter() {
 				appearance,
 			);
 			let root = component_root(&tester);
-			let vectors = collect_vectors(&tester, root);
-			let expected = rounded_outline(components::PROGRESS_CANVAS, 1, radius);
-			let recipe = recipe_from_vectors(&vectors, None, &expected, &number(radius));
+			let [filling, _track] = *tester.surface().children(root) else {
+				panic!("the filled part under the track");
+			};
+			let recipe = recipe_from_vectors(
+				&collect_vectors(&tester, root),
+				solid_fill(&tester, filling, radius),
+				None,
+				&framed_lines(&rounded(components::PROGRESS_CANVAS, radius)),
+				&number(radius),
+			);
 			checker.check_recipe(case, key, &recipe);
 		}
 
@@ -944,24 +1011,38 @@ fn rendered_components_match_flutter() {
 				let indicator =
 					find_node(&tester, root, |props, _| props.focus_indicator().is_some())
 						.expect("focus indicator");
-				let vectors = collect_vectors(&tester, indicator);
-				let expected_ink = components::button(ButtonVariant::Primary, 1, Theme::SKRIBBLE);
-				let expected_ring = focus_ring(&expected_ink, FOCUS, radius);
-				let [_, band, line] = vectors.as_slice() else {
-					panic!("paper, a band and a line, not {} vectors", vectors.len());
+				let surface = tester.surface();
+				let mark = surface.children(indicator)[0];
+				let [_paper, band, _line] = *surface.children(mark) else {
+					panic!("paper, a band of colour, and a line");
 				};
-				let expected_line = expected_ring.paths.last().expect("a line");
-				let expected_path = PathData::parse(&expected_line.data).expect("ring path");
+				// The band of colour inside the line, turning its corners with it.
+				let props = surface.props(band);
+				let half_pen = Theme::SKRIBBLE.stroke_width / 2.0;
+				assert_eq!(props.border_width, Some(RING_BAND + half_pen));
+				assert_eq!(props.corner_radius, Some(radius as f32 + half_pen));
+				let band = color_hex(props.border_color.expect("a band colour"));
+				let gap = f64::from(RING_GAP) * 2.0;
+				let button = components::BUTTON_CANVAS;
+				let ring = Ink {
+					seed: RING_SEED,
+					..rounded(
+						Canvas {
+							width: button.width + gap,
+							height: button.height + gap,
+							inset: 0.0,
+							..button
+						},
+						radius,
+					)
+				};
 				let mut recipe = recipe_from_vectors(
-					std::slice::from_ref(line),
+					&collect_vectors(&tester, indicator),
+					Some(band),
 					None,
-					&expected_path,
+					&framed_lines(&ring),
 					&number(radius),
 				);
-				// The band of colour inside the line.
-				recipe.fill_style = "solid".to_owned();
-				recipe.fill = Some(band.color.clone());
-				let surface = tester.surface();
 				let owner = surface.parent(indicator).expect("ring owner");
 				let owner_frame = surface.frame(owner).expect("owner frame");
 				let ring_frame = surface.frame(indicator).expect("ring frame");

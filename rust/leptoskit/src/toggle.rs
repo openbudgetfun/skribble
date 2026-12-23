@@ -19,6 +19,7 @@ use skribble_core::components;
 use crate::Theme;
 use crate::focus::CONTROL_RING_RADIUS;
 use crate::focus::FocusOutline;
+use crate::ink::hug;
 use crate::ink::ink_layer;
 use crate::ink::tone_class;
 use crate::ink::with_class;
@@ -70,7 +71,7 @@ fn toggle_row(
 		.role(role)
 		.aria_checked(checked)
 		.enabled(!disabled)
-		.class("self-start flex-row items-center gap-3 min-h-11")
+		.class("flex-row items-center gap-3 min-h-11")
 		.class(tone_class(
 			"text",
 			if disabled {
@@ -82,7 +83,7 @@ fn toggle_row(
 		.child(drawing)
 		.child(Text(label).class("text-base"))
 		.on_press(on_press);
-	outline.control(row)
+	hug(outline.control(row))
 }
 
 /// A checkbox drawn by hand: a rough square that gets a tick.

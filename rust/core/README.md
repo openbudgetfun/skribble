@@ -36,7 +36,19 @@ let drawing = save.drawing();
 let svg = drawing.to_svg(Appearance::Light);
 ```
 
-Give neighbouring components different seeds so their wobbles differ. The same seed always draws the same ink.
+Give neighbouring components different seeds so their wobbles differ. The same seed always draws the same ink. `save.frame()` gives the same border as four corners and four edges, so the corners keep their shape however wide the button is.
+
+## Grow a meadow
+
+`Meadow` is skribble's spring day, for a header, an empty state, or the foot of a page. By night the sun is a moon, and the butterfly makes way for fireflies.
+
+```rust
+use skribble_core::colorway::Appearance;
+use skribble_core::{Meadow, Theme};
+
+let meadow = Meadow { rabbit: true, ..Meadow::new(6, Theme::SKRIBBLE) };
+let hills = meadow.hills().to_svg(Appearance::Light);
+```
 
 ## Draw a chart or a map
 
@@ -83,13 +95,13 @@ The first argument names the full font on your own server, for characters outsid
 
 skribble does not ship components for a Rust UI framework. Each framework integrates these primitives on its own schedule, so a fast-moving framework never holds skribble back and skribble never pins a framework version. An integration needs three things:
 
-1. **Paint an `InkDrawing`.** Draw each entry of `drawing.runs()` as one vector element in the run's tone. `InkScaling::Stretch` drawings stretch to their parent with strokes at their width; `InkScaling::Fit` drawings keep their proportions.
+1. **Paint an `InkDrawing`.** Draw each entry of `drawing.runs()` as one vector element in the run's tone. `InkScaling::Stretch` drawings stretch to their parent with strokes at their width; `InkScaling::Fit` drawings keep their proportions; and `InkScaling::Cover` drawings cover their parent from the middle of its foot. Lay out `Ink::frame`'s pieces instead for a border whose corners keep their shape.
 2. **Follow the appearance.** Pick `tone.light` or `tone.dark` with the host's light or dark mode, or emit both as a dark-mode class.
 3. **Lay out each component.** Put the recipe's ink behind real, accessible controls, and give the ink room:
 
 <!-- {=rustInkRoom} -->
 
-Buttons and controls are at least 44 pixels tall and grow with their text. Content keeps at least 12 pixels from the ink at the sides and 8 above and below. The padding also covers the few pixels the outline sits inside its component, which grow as the ink stretches, so a box pads 20 at the sides and 12 above and below, and buttons and fields pad 12 above and below.
+Buttons and controls are at least 44 pixels tall and grow with their text. Content keeps at least 12 pixels from the ink at the sides and 8 above and below. The padding also covers the few pixels the outline sits inside its component, so a box or a button pads 20 at the sides and 12 above and below, and a field pads 16 at the sides.
 
 <!-- {/rustInkRoom} -->
 

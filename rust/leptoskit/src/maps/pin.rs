@@ -119,6 +119,19 @@ pub(crate) fn elements(
 	theme: Theme,
 	seed: i64,
 ) -> Vec<Element> {
+	// A pin further south stands in front of those behind it, so no label
+	// covers its neighbour's head. The elements keep the order of the list, for
+	// the keyboard and for assistive technology.
+	let mut from_the_north: Vec<usize> = (0..pins.len()).collect();
+	from_the_north.sort_by(|one, other| {
+		let latitude = |index: usize| pins[index].position.lat;
+		latitude(*other).total_cmp(&latitude(*one))
+	});
+	let mut depths = vec![0; pins.len()];
+	for (depth, index) in from_the_north.into_iter().enumerate() {
+		depths[index] = depth as i32 + 1;
+	}
+
 	pins.iter()
 		.enumerate()
 		.filter_map(|(index, pin)| {
@@ -163,7 +176,8 @@ pub(crate) fn elements(
 			if !pin.label.is_empty() {
 				children.push(label(pin, theme));
 			}
-			Some(container.children(children).with_style(|style| {
+			let container = container.children(children).z_index(depths[index]);
+			Some(container.with_style(|style| {
 				style.position = PositionType::Absolute;
 				style.width = Dimension::Points(PIN_WIDTH);
 				style.height = Dimension::Points(PIN_HEIGHT);
@@ -174,13 +188,15 @@ pub(crate) fn elements(
 		.collect()
 }
 
-/// The pin's short label, centred under the tip.
+/// The pin's short label, centred under the tip on a scrap of the map's paper,
+/// so a route under it never strikes it out.
 fn label(pin: &MapPin, theme: Theme) -> Element {
 	View()
 		.class("items-center")
 		.child(
 			Text(pin.label.clone())
-				.class("text-xs text-center")
+				.class("text-xs leading-tight text-center px-1 rounded-full")
+				.class(tone_class("bg", theme.paper()))
 				.class(tone_class("text", theme.ink())),
 		)
 		.with_style(|style| {

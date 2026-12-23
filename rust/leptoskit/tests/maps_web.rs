@@ -120,6 +120,45 @@ fn a_pin_label_is_visible_text_and_its_button_has_a_name() {
 }
 
 #[test]
+fn a_pin_further_south_stands_in_front_and_the_list_keeps_its_order() {
+	let html = html(
+		WiredMap::builder()
+			.camera(camera())
+			.width(320.0)
+			.height(200.0)
+			.pins(vec![
+				MapPin::new(LatLng::new(51.5054, -0.1278), "South"),
+				MapPin::new(LatLng::new(51.5094, -0.1278), "North"),
+				MapPin::new(london(), "Between"),
+			])
+			.build(),
+	);
+	let place = |label: &str| {
+		html.find(&format!(">{label}<"))
+			.unwrap_or_else(|| panic!("{label} is missing: {html}"))
+	};
+	assert!(place("South") < place("North"), "{html}");
+	assert!(place("North") < place("Between"), "{html}");
+
+	// Each pin's own class carries its depth, in the style sheet of the page.
+	let depth_of = |class: &str| {
+		let rule = html.split(&format!(".{class}){{")).nth(1)?;
+		let depth = rule.split('}').next()?.split("z-index:").nth(1)?;
+		depth.split(';').next()?.parse::<i32>().ok()
+	};
+	let depth = |label: &str| {
+		html[..place(label)]
+			.rsplit("lk-")
+			.find_map(|rest| depth_of(&format!("lk-{}", rest.get(..16)?)))
+			.expect("a pin has a depth")
+	};
+	assert_eq!(
+		[depth("North"), depth("Between"), depth("South")],
+		[1, 2, 3]
+	);
+}
+
+#[test]
 fn a_plain_map_draws_no_graticule() {
 	let paper = html(
 		WiredMap::builder()
@@ -178,7 +217,7 @@ fn zoom_controls_are_named_buttons_with_drawn_borders() {
 	assert!(html.contains("<button"), "{html}");
 	assert!(html.contains("aria-label=\"Zoom in\""), "{html}");
 	assert!(html.contains("aria-label=\"Zoom out\""), "{html}");
-	assert_eq!(svgs(&html).len(), 2, "one border each: {html}");
+	assert_eq!(svgs(&html).len(), 4, "paper and a border each: {html}");
 	assert!(html.contains(">+<"), "{html}");
 	assert!(html.contains(">−<"), "{html}");
 }

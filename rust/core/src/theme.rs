@@ -6,7 +6,9 @@ use crate::colorway::ROUGHNESS;
 use crate::colorway::Rgba;
 use crate::colorway::STROKE_WIDTH;
 use crate::colorway::alpha_blend;
+use crate::colorway::hue;
 use crate::colorway::mix;
+use crate::colorway::nearest_hue;
 use crate::colorway::night_tint;
 use crate::colorway::readable_on;
 use crate::tokens;
@@ -68,6 +70,25 @@ impl Palette {
 	pub fn on(&self, background: Rgba) -> Rgba {
 		readable_on(background, self.ink, self.paper)
 	}
+
+	/// Whether the paper is dark, so tints are lifted rather than mixed.
+	pub(crate) fn is_night(&self) -> bool {
+		self.paper.luminance() < 0.2
+	}
+
+	/// A soft tint of `wash` on this palette's paper, for a large surface.
+	///
+	/// On light paper this mixes 38% of the wash into the paper in `OKLab`. On
+	/// dark paper it is Flutter's `WiredPalette.nightTint`: a 24% mix with
+	/// 1.8× chroma lift and warm-hue remapping, so a tinted surface stays
+	/// colourful while light ink keeps its contrast.
+	pub fn tint(&self, wash: Rgba) -> Rgba {
+		if self.is_night() {
+			night_tint(wash, self.paper, tokens::NIGHT_TINT_AMOUNT)
+		} else {
+			mix(wash, self.paper, tokens::TINT_AMOUNT)
+		}
+	}
 }
 
 /// One colour role in both appearances.
@@ -89,6 +110,24 @@ impl Tone {
 	pub const fn fixed(color: Rgba) -> Self {
 		Self {
 			light: color,
+			dark: color,
+		}
+	}
+
+	/// `color` in the light appearance and nothing in the dark one, for a part
+	/// of a drawing that only shows by day.
+	pub const fn by_day(color: Rgba) -> Self {
+		Self {
+			light: color,
+			dark: Rgba::CLEAR,
+		}
+	}
+
+	/// `color` in the dark appearance and nothing in the light one, for a part
+	/// of a drawing that only shows by night.
+	pub const fn by_night(color: Rgba) -> Self {
+		Self {
+			light: Rgba::CLEAR,
 			dark: color,
 		}
 	}
@@ -233,26 +272,46 @@ impl Theme {
 		}
 	}
 
-	/// A soft tint of [`Self::accent_at`] for large surfaces such as page
-	/// sections, panels, and banners.
+	/// The theme's own colour nearest in hue to `color`, for a drawing that
+	/// needs a yellow sun or a green leaf whatever colourway it is in. It looks
+	/// through the washes, the marker, the accent, and the active colour, as
+	/// Flutter's `WiredThemeData.accentLike` does.
 	///
-	/// In light mode this mixes 30% of the wash into paper in `OKLab`, matching
-	/// Flutter's `WiredThemeData.tintAt`. In dark mode this uses Flutter's
-	/// `WiredPalette.nightTint` (24% mix with 1.8× chroma lift and warm-hue
-	/// remapping) so tinted surfaces stay colourful on night paper while
-	/// keeping paper ink readable.
-	pub fn tint_at(&self, index: usize) -> Tone {
+	/// ```
+	/// use skribble_core::Theme;
+	/// use skribble_core::colorway::Rgba;
+	/// use skribble_core::colorway::swatch;
+	///
+	/// let sea_green = Rgba::hex(0x2e_8b_57);
+	/// let leaf = Theme::SKRIBBLE.accent_like(sea_green);
+	/// assert_eq!(leaf.light, swatch::MINT);
+	/// ```
+	pub fn accent_like(&self, color: Rgba) -> Tone {
+		let hue = hue(color);
+		let nearest = |palette: &Palette| {
+			let mut washes = palette.washes.to_vec();
+			washes.extend([palette.marker, palette.accent, palette.active]);
+			nearest_hue(&washes, hue)
+		};
 		Tone {
-			light: mix(
-				self.light.wash(index),
-				self.light.paper,
-				tokens::TINT_AMOUNT,
-			),
-			dark: night_tint(
-				self.dark.wash(index),
-				self.dark.paper,
-				tokens::NIGHT_TINT_AMOUNT,
-			),
+			light: nearest(&self.light),
+			dark: nearest(&self.dark),
+		}
+	}
+
+	/// A soft tint of [`Self::accent_at`] for large surfaces such as page
+	/// sections, panels, and banners, matching Flutter's
+	/// `WiredThemeData.tintAt`. [`Self::tint`] says how it is mixed.
+	pub fn tint_at(&self, index: usize) -> Tone {
+		self.tint(self.accent_at(index))
+	}
+
+	/// A soft tint of any `wash` for a large surface, mixed into the paper of
+	/// each appearance by [`Palette::tint`].
+	pub fn tint(&self, wash: Tone) -> Tone {
+		Tone {
+			light: self.light.tint(wash.light),
+			dark: self.dark.tint(wash.dark),
 		}
 	}
 
