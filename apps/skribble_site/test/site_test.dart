@@ -248,6 +248,13 @@ void main() {
       expect(inline, isNot(contains('setTimeout(show')));
     });
 
+    test('draws the theme button in the first frame', () {
+      // Showing it from a script moved the menu to make room for it.
+      final toggle = page.querySelector('.theme-toggle')!;
+      expect(toggle.attributes, isNot(contains('hidden')));
+      expect(toggle.attributes['aria-label'], isNotEmpty);
+    });
+
     test('inlines the code face the build hands it', () async {
       final withMono = await _render(
         LandingPage(

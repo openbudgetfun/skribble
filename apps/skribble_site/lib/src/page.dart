@@ -282,7 +282,6 @@ class SiteHeader extends StatelessComponent {
         {
           'type': 'button',
           'aria-label': 'Switch between light and dark paper',
-          'hidden': '',
         },
       ),
     ], 'site-header');

@@ -78,7 +78,6 @@
         isDark() ? "Switch to light paper" : "Switch to dark paper",
       );
     };
-    toggle.hidden = false;
     label();
     toggle.addEventListener("click", function () {
       root.dataset.theme = isDark() ? "light" : "dark";

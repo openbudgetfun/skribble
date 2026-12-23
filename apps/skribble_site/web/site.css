@@ -711,8 +711,11 @@ svg {
   cursor: pointer;
 }
 
-.theme-toggle[hidden] {
-  display: none;
+/* Drawn in the first frame, so the menu never moves to make room for it. */
+@media (scripting: none) {
+  .theme-toggle {
+    visibility: hidden;
+  }
 }
 
 .theme-toggle .ink {
