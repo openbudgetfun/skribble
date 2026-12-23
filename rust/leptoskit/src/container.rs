@@ -8,19 +8,23 @@ use skribble_core::components;
 
 use crate::Theme;
 use crate::Tone;
-use crate::ink::ink_layer;
+use crate::ink::frame;
+use crate::ink::hug;
 use crate::ink::tone_class;
 use crate::ink::with_class;
 
 /// A column with `ink` behind `children`. Text is in the theme's ink, or in
 /// whichever of its ink and paper reads on a solid fill.
 pub(crate) fn inked(ink: Ink, layout: &str, class: Option<String>, children: Children) -> Element {
-	let element = View()
+	with_class(framed(ink, layout, children), class)
+}
+
+fn framed(ink: Ink, layout: &str, children: Children) -> Element {
+	View()
 		.class(layout)
 		.class(tone_class("text", ink.content_tone()))
-		.child(ink_layer(&ink))
-		.children(children);
-	with_class(element, class)
+		.child(frame(&ink))
+		.children(children)
 }
 
 /// The root of a skribble screen: the theme's paper behind everything, and
@@ -58,10 +62,10 @@ pub fn SkribblePage(
 /// Wraps content in a hand-drawn rectangle, optionally filled with a
 /// sketched pattern.
 ///
-/// The border stretches with the box, so the box can be any size. Content
-/// keeps at least 12 pixels from the ink at the sides and 8 above and below:
-/// the padding also covers the few pixels the outline sits inside the box,
-/// which grow as the border stretches.
+/// The edges stretch with the box and its corners keep their shape, so the box
+/// can be any size. Content keeps at least 12 pixels from the ink at the sides
+/// and 8 above and below: the padding also covers the few pixels the outline
+/// sits inside the box.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -190,10 +194,10 @@ pub fn WiredBadge(
 	children: Children,
 ) -> Element {
 	let ink = components::badge(seed, fill_style, fill, theme);
-	inked(
+	let badge = framed(
 		ink,
-		"self-start items-center justify-center px-3 py-1 text-xs font-semibold",
-		class,
+		"items-center justify-center min-h-7 px-3 py-1 text-xs font-semibold",
 		children,
-	)
+	);
+	with_class(hug(badge), class)
 }

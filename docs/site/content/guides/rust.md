@@ -24,7 +24,7 @@ The crate depends on nothing but `skribble_rough` and builds for every target, i
 
 ## 2. Draw a component's ink
 
-Each skribble component has a recipe in `skribble_core::components` that says what it draws. A recipe returns an `Ink`: a shape, the nominal canvas it is drawn on, its outline, and its fill. Its drawing stretches to the component it sits behind, with strokes kept at their width.
+Each skribble component has a recipe in `skribble_core::components` that says what it draws. A recipe returns an `Ink`: a shape, the nominal canvas it is drawn on, its outline, and its fill. Its `drawing()` stretches to the component it sits behind, with strokes kept at their width, and its `frame()` comes in pieces whose corners never stretch.
 
 ```rust
 use skribble_core::Theme;
@@ -42,28 +42,48 @@ let drawing = save.drawing();
 let svg = drawing.to_svg(Appearance::Light);
 ```
 
-| Recipe      | Draws                                                                                                 |
-| ----------- | ----------------------------------------------------------------------------------------------------- |
-| `button`    | A rough rounded rectangle, filled with the accent for the primary action and with paper for the rest  |
-| `boxed`     | A rough rounded rectangle, optionally filled; the fill defaults to the marker                         |
-| `card`      | A roomier rounded rectangle for grouped content, with a softened surface border                       |
-| `circle`    | A rough ellipse, for stickers and step numbers                                                        |
-| `badge`     | A small capsule filled with the first content accent                                                  |
-| `input`     | A rounded sheet of paper behind a text field, framed in the idle control border tone                  |
-| `divider`   | A rough horizontal rule in the softened surface border tone                                           |
-| `checkbox`  | A rough rounded square that fills with the active colour and gets a tick when checked; paper when not |
-| `radio`     | A rough circle that fills with the active colour and gets a dot when selected; paper when not         |
-| `switch`    | A capsule that fills with the active colour (paper when off), and a knob that slides to the end       |
-| `progress`  | A 20 px rough track with rounded ends and a solid active filling as wide as the share done            |
-| `highlight` | An accent underline, circle, box, strike, or marker around text                                       |
+| Recipe         | Draws                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------- |
+| `button`       | A rough rounded rectangle, filled with the accent for the primary action and with paper for the rest  |
+| `boxed`        | A rough rounded rectangle, optionally filled; the fill defaults to the marker                         |
+| `card`         | A roomier rounded rectangle for grouped content, with a softened surface border                       |
+| `circle`       | A rough ellipse, for stickers and step numbers                                                        |
+| `badge`        | A small capsule filled with the first content accent                                                  |
+| `input`        | A rounded sheet of paper behind a text field, framed in the idle control border tone                  |
+| `divider`      | A rough horizontal rule in the softened surface border tone                                           |
+| `checkbox`     | A rough rounded square that fills with the active colour and gets a tick when checked; paper when not |
+| `radio`        | A rough circle that fills with the active colour and gets a dot when selected; paper when not         |
+| `switch`       | A capsule that fills with the active colour (paper when off), and a knob that slides to the end       |
+| `progress`     | A 20 px rough track with rounded ends and a solid active filling as wide as the share done            |
+| `highlight`    | An accent underline, circle, box, strike, or marker around text                                       |
+| `meadow_frame` | The line round a spring meadow, on the colour of its sky                                              |
 
 Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build. An underline highlight defaults to the theme's accent colour and draws at twice `Theme::stroke_width` (4 px with Notebook's 2 px pen) as a slightly rising, bowed cubic, scaling with a custom pen; other pen marks default to ink at the base pen and marker highlights to the marker. A stretched underline does not know its final text height, so the recipe omits Flutter's 8%-of-height floor.
 
 <!-- {=rustInkRoom} -->
 
-Buttons and controls are at least 44 pixels tall and grow with their text. Content keeps at least 12 pixels from the ink at the sides and 8 above and below. The padding also covers the few pixels the outline sits inside its component, which grow as the ink stretches, so a box pads 20 at the sides and 12 above and below, and buttons and fields pad 12 above and below.
+Buttons and controls are at least 44 pixels tall and grow with their text. Content keeps at least 12 pixels from the ink at the sides and 8 above and below. The padding also covers the few pixels the outline sits inside its component, so a box or a button pads 20 at the sides and 12 above and below, and a field pads 16 at the sides.
 
 <!-- {/rustInkRoom} -->
+
+### Corners that keep their shape
+
+A drawing stretched over a wide, low box flattens its corners into ovals. `Ink::frame` cuts the same rectangle or capsule into four corners and four edges instead. Draw a corner at its own size, and stretch an edge only along its length:
+
+```rust
+use skribble_core::{FillStyle, FrameSide, Theme, components};
+
+let frame = components::card(4, FillStyle::None, None, Theme::SKRIBBLE)
+	.frame()
+	.expect("a card has corners");
+for piece in &frame.pieces {
+	// `across` and `down` say which corner or edge this is.
+	let stretches = piece.across == FrameSide::Middle || piece.down == FrameSide::Middle;
+	let drawing = &piece.drawing;
+}
+```
+
+`corner`, `band`, `outset`, and `overlap` say how large each piece is and where it goes, in whole pixels, because a browser rounds an element's place to them. Fill the box `inset` pixels in with `solid` or `sketch`, and round it by `radius`. An ink without corners, such as an ellipse, returns `None`: stretch its `drawing()`.
 
 ## 3. Colour it
 
@@ -95,7 +115,7 @@ pub const MINT_ACTIONS: Theme = Theme {
 };
 ```
 
-Every colour is a `Tone`: one `Rgba` for the light appearance and one for the dark. Labels on a wash use `theme.on(wash)`, which picks the ink or paper with the better contrast in each appearance, and `Ink::content_tone` does this for solid fills. Colour-coded cards, hatched or solid, take their surface border from the wash; a bare card keeps the plain paper outline. Large surfaces can use `theme.tint_at(index)` for a 38% OKLab wash tint on paper or Flutter's lifted `nightTint` on night paper. The `colorway` module holds the named `swatch`es (the same values as Flutter's `WiredPalette`), the `Colorway`s, WCAG contrast helpers, and the OKLab `mix` and `night_tint` functions.
+Every colour is a `Tone`: one `Rgba` for the light appearance and one for the dark. Labels on a wash use `theme.on(wash)`, which picks the ink or paper with the better contrast in each appearance, and `Ink::content_tone` does this for solid fills. Colour-coded cards, hatched or solid, take their surface border from the wash; a bare card keeps the plain paper outline. Large surfaces can use `theme.tint_at(index)` for a 38% OKLab wash tint on paper or Flutter's lifted `nightTint` on night paper, and `theme.tint(wash)` does the same for a colour of your own. `theme.accent_like(color)` finds the theme's own colour nearest in hue, so a drawing gets a yellow sun and green leaves from any colourway. The `colorway` module holds the named `swatch`es (the same values as Flutter's `WiredPalette`), the `Colorway`s, WCAG contrast helpers, and the OKLab `mix` and `night_tint` functions.
 
 ## 4. Scribble
 
@@ -114,7 +134,27 @@ let drawing = arrow.drawing()?;
 
 It returns an error for a size that is not positive and finite, or a shape the engine cannot draw.
 
-## 5. Charts
+## 5. Grow a meadow
+
+`Meadow` is skribble's spring day: rolling hills with flowers, a sun, and a butterfly, and the same hills by night with a moon and fireflies. The same seed grows the same flowers as `skribble_jaspr`'s [`WiredMeadow`](jaspr).
+
+```rust
+use skribble_core::colorway::Appearance;
+use skribble_core::{Meadow, Theme};
+
+let meadow = Meadow {
+	rabbit: true,
+	rainbow: true,
+	..Meadow::new(6, Theme::SKRIBBLE)
+};
+let sky = meadow.sky();
+let hills = meadow.hills().to_svg(Appearance::Light);
+let clouds = meadow.air().clouds;
+```
+
+`hills()` is an `InkScaling::Cover` drawing: it stands on the foot of its panel and fills the width. Paint the panel in `sky()`, and place the clouds and stars of `air()` where the layout has room.
+
+## 6. Charts
 
 The `charts` module draws candlesticks, OHLC bars, lines, areas, bars, volume, and SMA, EMA, and Bollinger overlays. Charts draw at an explicit size, so price geometry stays exact: candle bodies and wicks keep the open, high, low, and close positions the data gives them, and only the texture wobbles.
 
@@ -130,9 +170,9 @@ let chart = CandlestickChart {
 let drawing = chart.drawing(360.0, 220.0)?;
 ```
 
-`LineChart` draws a line through values or points, and `BarChart` draws bars growing from zero (lay its `labels()` out under the plot yourself). `ChartTheme` holds the paper, grid, rise, fall, and indicator tones; its default `ChartTheme::SKRIBBLE` is Notebook's white paper and indigo ink, and `ChartTheme::from_theme(theme)` matches Flutter's `WiredChartStyle.fromTheme`. The `indicators` module computes `sma`, `ema`, `bollinger`, `rsi`, and `macd` with the same numbers as the Flutter [`skribble_charts`](charts) package.
+Candles and bars at least six pixels wide are coloured in like the rest of skribble: `rise_wash` under hatching for a rise, a flat `fall_wash` for a fall, and an ink `outline` round both, so the two differ in texture as well as colour. Narrower ones draw their lines in `rise` and `fall`. `LineChart` draws a line through values or points, and marks each one where there is room, and `BarChart` draws bars growing from zero (lay its `labels()` out under the plot yourself). `ChartTheme` holds the paper, grid, rise, fall, and indicator tones; its default `ChartTheme::SKRIBBLE` is Notebook's white paper and indigo ink with lilac rules, and `ChartTheme::from_theme(theme)` matches Flutter's `WiredChartStyle.fromTheme`. The `indicators` module computes `sma`, `ema`, `bollinger`, `rsi`, and `macd` with the same numbers as the Flutter [`skribble_charts`](charts) package.
 
-## 6. Maps
+## 7. Maps
 
 The `maps` module draws its own vector maps: there are no tiles and no network. A `Camera` projects geographic coordinates into a flat Web Mercator viewport, north up, and the rough engine inks areas, routes, and dots on paper.
 
@@ -156,9 +196,9 @@ let ink = features_drawing(
 );
 ```
 
-`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `pin_drawing` draws a pastel `PinCategory` pin with a cream sticker edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
+`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `MapStyle::tinted(paper, theme)` draws a map on coloured land, such as `theme.tint_at(3)`. `pin_drawing` draws a pastel `PinCategory` pin with a cream sticker edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
 
-## 7. Icons
+## 8. Icons
 
 Turn on the `icons-lucide` feature for the 2,056 Lucide outline icons as path data, with the same hand-drawn geometry as the Flutter [`skribble_icons_lucide`](/widgets/icons) package. Each icon is a constant named after it in upper snake case, so the linker keeps only the icons an app names:
 
@@ -179,7 +219,7 @@ let picked = lucide::by_name("calendar-days"); // keeps every icon in the build
 
 `a-arrow-down` is `A_ARROW_DOWN`, and an underscore keeps two numbers apart, so `arrow-down-0-1` is `ARROW_DOWN_0_1` and `arrow-down-01` is `ARROW_DOWN_01`. `lucide::NAMES` lists every name. The module is generated from the Dart catalog, and `melos run icons-check` fails when the two differ.
 
-## 8. Letter the first frame
+## 9. Letter the first frame
 
 `web_font::head_html(font_url, nonce)` returns the `<head>` content that draws a server-rendered page's first frame in skribble Noto, and `web_font::FONT_STACK` is the `font-family` list to use with it. Nothing flashes and nothing moves. See [No flash on first load](first-paint).
 
@@ -189,9 +229,10 @@ Everything above ends in an `InkDrawing`: a `width` by `height` coordinate space
 
 - `to_svg(appearance)` writes a standalone SVG document. Use it on a server, in an email, or to check a drawing by eye.
 - `runs()` groups neighbouring paths that share a tone. A UI framework draws each run as one vector element in that tone. Painting a run with the element's text colour, and switching that colour with the appearance, recolours the ink for dark mode without redrawing it.
-- `InkScaling::Stretch` drawings (component ink) stretch to their parent on both axes with strokes at their width. `InkScaling::Fit` drawings (scribbles, charts, maps, pins) keep their proportions.
+- `painted(appearance)` joins a fill with the line round it and leaves out what the appearance does not show, in finished colours. A scene of many tones needs far fewer elements this way.
+- `InkScaling::Stretch` drawings (component ink) stretch to their parent on both axes with strokes at their width. `InkScaling::Fit` drawings (scribbles, charts, maps, pins) keep their proportions. `InkScaling::Cover` drawings (a meadow's hills) cover the box from the middle of its foot, and the renderer clips the rest.
 
-Components cannot always measure themselves, so each recipe draws into a box near its usual proportions; very wide or tall components stretch the wobble with them. The ink is decorative: names, roles, and states come from the controls an integration draws it behind.
+Components cannot always measure themselves, so each recipe draws into a box near its usual proportions; very wide or tall components stretch the wobble with them. `Ink::frame` avoids that for anything with corners. The ink is decorative: names, roles, and states come from the controls an integration draws it behind.
 
 ## Drawing with the engine directly
 

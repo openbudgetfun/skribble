@@ -2,8 +2,8 @@
 //!
 //! This crate holds the primitives every Rust renderer of skribble shares:
 //! the [colourways](colorway) and [`Theme`], the ink behind each
-//! [component](components), freehand [`Scribble`]s, [`charts`], and
-//! [`maps`]. Everything ends in an [`InkDrawing`]: SVG path data plus a
+//! [component](components), freehand [`Scribble`]s, [`charts`],
+//! [`maps`], and the spring [`meadow`]. Everything ends in an [`InkDrawing`]: SVG path data plus a
 //! light and dark [`Tone`] for each path. A framework adapter turns that into
 //! its own vector elements, and anything else can call
 //! [`InkDrawing::to_svg`].
@@ -43,9 +43,12 @@ pub mod charts;
 pub mod colorway;
 pub mod components;
 mod drawing;
+pub mod frame;
+mod hand;
 pub mod icons;
 mod ink;
 pub mod maps;
+pub mod meadow;
 mod scribble;
 mod theme;
 mod tokens;
@@ -60,10 +63,15 @@ pub use drawing::InkPaint;
 pub use drawing::InkPath;
 pub use drawing::InkRun;
 pub use drawing::InkScaling;
+pub use drawing::PaintedPath;
+pub use frame::FramePiece;
+pub use frame::FrameSide;
+pub use frame::InkFrame;
 pub use ink::Canvas;
 pub use ink::Ink;
 pub use ink::InkFill;
 pub use ink::InkShape;
+pub use meadow::Meadow;
 pub use scribble::Scribble;
 pub use scribble::ScribbleError;
 pub use skribble_rough as rough;

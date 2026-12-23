@@ -63,6 +63,8 @@
 //! | [`WiredProgress`](fn@WiredProgress)   | A rough track that fills solid in the active colour               |
 //! | [`WiredHighlight`](fn@WiredHighlight) | An underline, circle, box, strike, or marker around text          |
 //! | [`WiredDivider`](fn@WiredDivider)     | A rough horizontal rule                                           |
+//! | [`WiredMeadow`](fn@WiredMeadow)       | A spring day with rolling hills behind a screen's focal place     |
+//! | [`WiredHills`](fn@WiredHills)         | The meadow's hills alone, for the foot of a page                  |
 //! | [`Sketch`](fn@Sketch)                 | Any [`Shape`] at an explicit size: arrows, scribbles, annotations |
 //! | [`WiredGlass`](fn@WiredGlass)         | A pane of glass with a rough rim, for bars and floating controls  |
 //!
@@ -120,6 +122,7 @@ mod highlight;
 pub mod ink;
 mod input;
 pub mod maps;
+mod meadow;
 mod progress;
 mod sketch;
 mod toggle;
@@ -137,6 +140,8 @@ pub use glass::WiredGlass;
 pub use highlight::WiredHighlight;
 pub use input::WiredInput;
 pub use leptoskit::native::FocusIndicator;
+pub use meadow::WiredHills;
+pub use meadow::WiredMeadow;
 pub use progress::WiredProgress;
 pub use sketch::Sketch;
 pub use skribble_core;
@@ -157,3 +162,8 @@ pub use skribble_core::web_font;
 pub use toggle::WiredCheckbox;
 pub use toggle::WiredRadio;
 pub use toggle::WiredSwitch;
+
+/// Compiles the code in the README, so its examples stay right.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

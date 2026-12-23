@@ -50,6 +50,32 @@ impl Randomizer {
 		(high * 134_217_728 + low) as f64 / 9_007_199_254_740_992.0
 	}
 
+	/// The next whole number from zero up to, but not including, `max`, as
+	/// Dart's `Random.nextInt` draws it. Zero for a `max` of zero.
+	///
+	/// ```
+	/// let mut random = skribble_rough::Randomizer::new(42);
+	/// assert!((0..100).all(|_| random.next_int(6) < 6));
+	/// ```
+	pub fn next_int(&mut self, max: u32) -> u32 {
+		if max == 0 {
+			return 0;
+		}
+		let max = u64::from(max);
+		if max.is_power_of_two() {
+			return (self.advance() & (max - 1)) as u32;
+		}
+		loop {
+			let drawn = self.advance();
+			let result = drawn % max;
+			// A draw from the short last stretch of the range would favour the
+			// low numbers, so Dart draws again.
+			if drawn - result + max <= 1 << 32 {
+				return result as u32;
+			}
+		}
+	}
+
 	/// Rewinds the stream to its first value.
 	pub fn reset(&mut self) {
 		self.state = self.initial;
@@ -87,6 +113,21 @@ mod tests {
 		random.reset();
 		let second: Vec<f64> = (0..5).map(|_| random.next_double()).collect();
 		assert_eq!(first, second);
+	}
+
+	#[test]
+	fn whole_numbers_are_the_ones_dart_draws() {
+		// `Random(seed).nextInt(max)` on the Dart VM.
+		let limits = [6, 5, 8, 3, 2, 1_000_003, 3_000_000_000, 1, 7, 5];
+		for (seed, expected) in [
+			(1, [0, 2, 7, 0, 1, 933_968, 1_270_779_848, 0, 5, 1]),
+			(42, [1, 3, 4, 1, 1, 243_184, 283_265_935, 0, 3, 3]),
+			(-3, [4, 1, 3, 1, 1, 806_256, 196_666_864, 0, 4, 3]),
+		] {
+			let mut random = Randomizer::new(seed);
+			assert_eq!(limits.map(|max| random.next_int(max)), expected, "{seed}");
+		}
+		assert_eq!(Randomizer::new(1).next_int(0), 0);
 	}
 
 	#[test]

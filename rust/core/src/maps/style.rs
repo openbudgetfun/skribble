@@ -15,6 +15,7 @@ use crate::Palette;
 use crate::Theme;
 use crate::Tone;
 use crate::colorway::Rgba;
+use crate::colorway::mix;
 use crate::colorway::swatch;
 use crate::maps::Camera;
 use crate::maps::LatLng;
@@ -88,22 +89,47 @@ impl MapStyle {
 }
 
 impl MapStyle {
-	/// `theme` with this style's ink, when it has one.
+	/// A map on `paper`, such as a green tint for the land round a park, with
+	/// a graticule in its own shade.
+	///
+	/// ```
+	/// use skribble_core::Theme;
+	/// use skribble_core::maps::MapStyle;
+	///
+	/// let theme = Theme::SKRIBBLE;
+	/// let land = MapStyle::tinted(theme.tint_at(3), theme);
+	/// assert_eq!(land.paper, theme.tint_at(3));
+	/// ```
+	#[must_use]
+	pub fn tinted(paper: Tone, theme: Theme) -> Self {
+		let ink = theme.ink();
+		let line = |ink: Rgba, paper: Rgba| mix(ink, paper, 0.18);
+		Self {
+			paper,
+			graticule: Some(Tone {
+				light: line(ink.light, paper.light),
+				dark: line(ink.dark, paper.dark),
+			}),
+			ink: None,
+		}
+	}
+
+	/// `theme` on this style's paper, in this style's ink when it has one.
 	#[must_use]
 	pub fn inked(self, theme: Theme) -> Theme {
-		match self.ink {
-			Some(ink) => Theme {
-				light: Palette {
-					ink: ink.light,
-					..theme.light
-				},
-				dark: Palette {
-					ink: ink.dark,
-					..theme.dark
-				},
-				..theme
+		let ink = self.ink.unwrap_or(theme.ink());
+		Theme {
+			light: Palette {
+				paper: self.paper.light,
+				ink: ink.light,
+				..theme.light
 			},
-			None => theme,
+			dark: Palette {
+				paper: self.paper.dark,
+				ink: ink.dark,
+				..theme.dark
+			},
+			..theme
 		}
 	}
 }
@@ -329,5 +355,21 @@ mod ink_tests {
 		assert_ne!(chalk, theme.ink());
 		assert_eq!(MapStyle::PAPER.inked(theme), theme);
 		assert_eq!(MapStyle::PLAIN.inked(theme), theme);
+	}
+
+	#[test]
+	fn a_map_is_drawn_on_its_own_paper() {
+		let theme = Theme::SKRIBBLE;
+		let land = MapStyle::tinted(theme.tint_at(3), theme);
+		assert_eq!(land.inked(theme).paper(), theme.tint_at(3));
+		assert_eq!(land.inked(theme).ink(), theme.ink());
+		assert_eq!(
+			MapStyle::DARK.inked(theme).paper(),
+			Tone::fixed(swatch::NIGHT)
+		);
+		// The graticule is a darker shade by day and a lighter one by night.
+		let line = land.graticule.expect("a grid");
+		assert!(line.light.luminance() < land.paper.light.luminance());
+		assert!(line.dark.luminance() > land.paper.dark.luminance());
 	}
 }

@@ -16,10 +16,12 @@ use skribble_rough::Filler;
 use skribble_rough::Generator;
 use skribble_rough::Op;
 use skribble_rough::OpSet;
+use skribble_rough::OpSetKind;
 use skribble_rough::Point;
 use skribble_rough::Randomizer;
 use skribble_rough::RoughPen;
 use skribble_rough::RoughSvgPaths;
+use skribble_rough::op_set_to_svg_path;
 
 use crate::InkDrawing;
 use crate::InkScaling;
@@ -50,6 +52,9 @@ pub enum InkShape {
 	Underline,
 	/// A rough tick.
 	Check,
+	/// Two overlapping strokes of a broad highlighter, each a little tilted.
+	/// It is all fill, and has no outline.
+	Marker,
 }
 
 /// The nominal space ink is drawn in before it stretches to its parent.
@@ -118,7 +123,8 @@ pub struct InkFill {
 /// 	.filled(FillStyle::Solid, theme.accent());
 /// let drawing = ink.drawing();
 /// assert_eq!(drawing.scaling, InkScaling::Stretch);
-/// assert_eq!(drawing.paths.len(), 2);
+/// // The fill, the line round it, and the lighter pass over that line.
+/// assert_eq!(drawing.paths.len(), 3);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Ink {
@@ -190,10 +196,14 @@ impl Ink {
 		}
 	}
 
-	/// The drawing this ink makes: fills under the outline, stretched to its
-	/// parent.
+	/// The drawing this ink makes: fills under the outline, and a lighter
+	/// second pass over it, stretched to its parent.
+	///
+	/// The corners stretch too. Use [`Self::frame`] for a box that can be much
+	/// wider or taller than its canvas.
 	pub fn drawing(&self) -> InkDrawing {
-		let paths = RoughSvgPaths::from_drawable(&self.drawable());
+		let drawable = self.drawable();
+		let paths = RoughSvgPaths::from_drawable(&drawable);
 		let stroke_width = self.theme.stroke_width;
 		let mut drawing =
 			InkDrawing::new(self.canvas.width, self.canvas.height, InkScaling::Stretch);
@@ -202,7 +212,11 @@ impl Ink {
 			drawing.push_stroke(paths.sketch, fill.tone, stroke_width * SKETCH_WEIGHT);
 		}
 		if let Some(tone) = self.outline {
-			drawing.push_stroke(paths.outline, tone, stroke_width);
+			let [first, repeat] = passes(&drawable);
+			drawing.push_stroke(first, tone, stroke_width);
+			// The hand goes over a line again more lightly.
+			let lighter = RoughPen::INK.repeat_width as f32;
+			drawing.push_stroke(repeat, tone, stroke_width * lighter);
 		}
 		drawing
 	}
@@ -249,15 +263,85 @@ impl Ink {
 		}
 	}
 
+	/// Two overlapping passes of a broad chisel marker, each a little tilted
+	/// and starting and stopping where it likes, the ones `skribble_jaspr`
+	/// draws from the same seed.
+	fn marker_drawable(&self) -> Drawable {
+		let mut random = Randomizer::new(self.seed);
+		let mut near = |at: f64, reach: f64| at + (random.next_double() * 2.0 - 1.0) * reach;
+		// The strokes are drawn 100 units long, on a canvas 40 units tall.
+		let place = |x: f64, y: f64| {
+			Point::new(x * self.canvas.width / 100.0, y * self.canvas.height / 40.0)
+		};
+		let mut pass = |top: f64, foot: f64| {
+			let tilt = near(0.0, 1.6);
+			let (start, end) = (near(1.4, 1.2), near(98.6, 1.2));
+			let (left, right) = (top + tilt, top - tilt);
+			let tall = foot - top;
+			let curve = |one: (f64, f64), two: (f64, f64), end: (f64, f64)| Op::CurveTo {
+				control1: place(one.0, one.1),
+				control2: place(two.0, two.1),
+				end: place(end.0, end.1),
+			};
+			let ops = vec![
+				Op::Move {
+					to: place(start + 6.0, left),
+					pass: 0,
+				},
+				curve(
+					(34.0, near(left, 0.8)),
+					(66.0, near(right, 0.8)),
+					(end - 6.0, right),
+				),
+				curve(
+					(end + 1.0, right),
+					(end + 1.0, right + tall),
+					(end - 6.0, right + tall),
+				),
+				curve(
+					(66.0, near(right + tall, 0.8)),
+					(34.0, near(left + tall, 0.8)),
+					(start + 6.0, left + tall),
+				),
+				curve(
+					(start - 1.0, left + tall),
+					(start - 1.0, left),
+					(start + 6.0, left),
+				),
+			];
+			OpSet {
+				kind: OpSetKind::FillPath,
+				ops,
+			}
+		};
+		Drawable {
+			sets: vec![pass(2.0, 26.0), pass(14.0, 38.0)],
+			pen: RoughPen::UNIFORM,
+			seed: self.seed,
+		}
+	}
+
+	/// How far the hand wanders. A small circle at full strength comes out as
+	/// a pentagon, so the wobble shrinks with it, as Flutter's circles do.
+	fn roughness(&self) -> f64 {
+		let shortest = self.canvas.width.min(self.canvas.height);
+		match self.shape {
+			InkShape::Ellipse => self.theme.roughness * (shortest / 60.0).min(1.0),
+			_ => self.theme.roughness,
+		}
+	}
+
 	/// Draws this ink with the rough engine.
 	fn drawable(&self) -> Drawable {
-		if self.shape == InkShape::Underline {
-			return self.underline_drawable();
+		match self.shape {
+			InkShape::Underline => return self.underline_drawable(),
+			InkShape::Marker => return self.marker_drawable(),
+			_ => {}
 		}
 		let canvas = self.canvas;
 		let options = DrawOptions {
 			seed: self.seed,
-			roughness: self.theme.roughness,
+			roughness: self.roughness(),
 			// The drawing stretches, so it keeps plain centrelines; the pen only
 			// shapes ink drawn at its final size.
 			pen: RoughPen::UNIFORM,
@@ -297,7 +381,9 @@ impl Ink {
 				let middle = height / 2.0;
 				generator.line(inset, middle + 0.5, width - inset, middle - 0.5)
 			}
-			InkShape::Underline => unreachable!("underline has its own cubic drawable"),
+			InkShape::Underline | InkShape::Marker => {
+				unreachable!("pen strokes under text have drawables of their own")
+			}
 			InkShape::Check => generator.linear_path(
 				&[
 					Point::new(width * 0.2, height * 0.52),
@@ -310,6 +396,26 @@ impl Ink {
 	}
 }
 
+/// The path data of `drawable`'s outline, split into its first pass and the
+/// ones that go over it again.
+fn passes(drawable: &Drawable) -> [String; 2] {
+	let (mut first, mut repeat) = (Vec::new(), Vec::new());
+	for set in &drawable.sets {
+		if set.kind != OpSetKind::Path {
+			continue;
+		}
+		let mut again = false;
+		for op in &set.ops {
+			if let Op::Move { pass, .. } = op {
+				again = *pass != 0;
+			}
+			let ops = if again { &mut repeat } else { &mut first };
+			ops.push(*op);
+		}
+	}
+	[first, repeat].map(|ops| op_set_to_svg_path(&OpSet::path(ops)))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -320,18 +426,46 @@ mod tests {
 	}
 
 	#[test]
-	fn an_outline_is_one_stretched_stroke_in_the_ink() {
+	fn an_outline_is_a_stretched_stroke_and_a_lighter_pass_over_it() {
 		let drawing = ink(InkShape::Rectangle).drawing();
 		assert_eq!(drawing.scaling, InkScaling::Stretch);
 		assert_eq!((drawing.width, drawing.height), (120.0, 40.0));
+		let theme = Theme::SKRIBBLE;
+		let strokes = [1.0, RoughPen::INK.repeat_width as f32].map(|weight| InkPaint::Stroke {
+			tone: theme.ink(),
+			width: theme.stroke_width * weight,
+		});
+		let paints: Vec<InkPaint> = drawing.paths.iter().map(|path| path.paint).collect();
+		assert_eq!(paints, strokes);
+		assert_ne!(drawing.paths[0].data, drawing.paths[1].data);
+	}
+
+	#[test]
+	fn a_marker_goes_over_the_words_twice_without_an_outline() {
+		let theme = Theme::SKRIBBLE;
+		let marker = ink(InkShape::Marker)
+			.without_outline()
+			.filled(FillStyle::Solid, theme.marker());
+		let drawing = marker.drawing();
 		assert_eq!(drawing.paths.len(), 1);
-		assert_eq!(
-			drawing.paths[0].paint,
-			InkPaint::Stroke {
-				tone: Theme::SKRIBBLE.ink(),
-				width: Theme::SKRIBBLE.stroke_width,
-			}
-		);
+		assert_eq!(drawing.paths[0].paint, InkPaint::Fill(theme.marker()));
+		assert_eq!(drawing.paths[0].data.matches('M').count(), 2);
+	}
+
+	#[test]
+	fn a_small_circle_wobbles_less_than_a_large_one() {
+		let circle = |size: f64| {
+			Ink::outline(
+				InkShape::Ellipse,
+				Canvas::new(size, size),
+				3,
+				Theme::SKRIBBLE,
+			)
+			.roughness()
+		};
+		assert_eq!(circle(24.0), Theme::SKRIBBLE.roughness * 0.4);
+		assert_eq!(circle(60.0), Theme::SKRIBBLE.roughness);
+		assert_eq!(circle(200.0), Theme::SKRIBBLE.roughness);
 	}
 
 	#[test]
@@ -340,7 +474,7 @@ mod tests {
 		let drawing = ink(InkShape::Rectangle)
 			.filled(FillStyle::Solid, theme.accent())
 			.drawing();
-		assert_eq!(drawing.paths.len(), 2);
+		assert_eq!(drawing.paths.len(), 3);
 		assert_eq!(drawing.paths[0].paint, InkPaint::Fill(theme.accent()));
 		assert_eq!(drawing.paths[1].paint.tone(), theme.ink());
 	}

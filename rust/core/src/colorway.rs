@@ -42,6 +42,9 @@ pub struct Rgba {
 }
 
 impl Rgba {
+	/// No colour at all.
+	pub const CLEAR: Self = Self::new(0, 0, 0, 0);
+
 	/// A colour from its four channels.
 	pub const fn new(red: u8, green: u8, blue: u8, alpha: u8) -> Self {
 		Self {
@@ -250,6 +253,55 @@ pub fn night_tint(wash: Rgba, night: Rgba, amount: f64) -> Rgba {
 		(bb + (ba - bb) * t) * tokens::NIGHT_TINT_LIFT,
 		night_alpha,
 	)
+}
+
+/// The hue and the saturation of `color`, as Flutter's `HSVColor` measures
+/// them: degrees round the colour wheel, and a share from 0 to 1.
+fn hue_and_saturation(color: Rgba) -> (f64, f64) {
+	let [red, green, blue] =
+		[color.red, color.green, color.blue].map(|channel| f64::from(channel) / 255.0);
+	let most = red.max(green).max(blue);
+	let spread = most - red.min(green).min(blue);
+	if spread == 0.0 {
+		return (0.0, 0.0);
+	}
+	let turn = if most == red {
+		((green - blue) / spread).rem_euclid(6.0)
+	} else if most == green {
+		(blue - red) / spread + 2.0
+	} else {
+		(red - green) / spread + 4.0
+	};
+	(turn * 60.0, spread / most)
+}
+
+/// How strong the hue of `color` is, from 0, a grey, to 1.
+pub(crate) fn saturation(color: Rgba) -> f64 {
+	hue_and_saturation(color).1
+}
+
+/// The hue of `color`, in degrees round the colour wheel.
+pub(crate) fn hue(color: Rgba) -> f64 {
+	hue_and_saturation(color).0
+}
+
+/// How far `color` is from `degrees` round the colour wheel.
+pub(crate) fn hue_gap(color: Rgba, degrees: f64) -> f64 {
+	let gap = (hue(color) - degrees).abs() % 360.0;
+	gap.min(360.0 - gap)
+}
+
+/// The one of `washes` nearest to `degrees` round the colour wheel, so a
+/// drawing finds its own yellow or green in any colourway. The first wins a
+/// tie.
+pub(crate) fn nearest_hue(washes: &[Rgba], degrees: f64) -> Rgba {
+	let mut nearest = washes[0];
+	for wash in &washes[1..] {
+		if hue_gap(*wash, degrees) < hue_gap(nearest, degrees) {
+			nearest = *wash;
+		}
+	}
+	nearest
 }
 
 /// Whichever of `ink` and `paper` reads better on `background`: the colour

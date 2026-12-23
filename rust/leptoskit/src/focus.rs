@@ -14,9 +14,12 @@
 //! 1. It keeps one [`FocusOutline`]. Text fields, buttons, toggles, and
 //!    pressable map pins draw a separate hand-drawn ring 4 logical pixels
 //!    outside, over a band of the theme's active colour, with
-//!    [`FocusOutline::ring`] (or [`FocusOutline::ring_drawn`]), so focus stays
-//!    visible even when the control's own outline is already full ink. Map zoom buttons thicken their own outline in full ink with
-//!    [`FocusOutline::drawn`], matching Flutter's map controls.
+//!    [`FocusOutline::ring_frame`] round a [`frame`](crate::ink::frame), or
+//!    [`FocusOutline::ring`] (or [`FocusOutline::ring_drawn`]) round a drawing
+//!    of a fixed size, so focus stays visible even when the control's own
+//!    outline is already full ink. Map zoom buttons thicken their own outline
+//!    in full ink with [`FocusOutline::drawn`], matching Flutter's map
+//!    controls.
 //! 2. It puts [`FocusOutline::indicator`] right after its border, or inside
 //!    the control it surrounds. The ring is positioned outside its parent and
 //!    never moves layout.
@@ -34,18 +37,25 @@
 //! use leptoskit::prelude::*;
 //! use leptoskit_skribble::FocusIndicator;
 //! use leptoskit_skribble::Theme;
+//! use leptoskit_skribble::focus::BUTTON_RING_RADIUS;
 //! use leptoskit_skribble::focus::FOCUS;
 //! use leptoskit_skribble::focus::FocusOutline;
-//! use leptoskit_skribble::ink::layer;
+//! use leptoskit_skribble::ink::frame;
 //! use leptoskit_skribble::skribble_core::components;
 //!
 //! // A tag that can be pressed, framed like a button.
 //! let ink = components::button(Default::default(), 4, Theme::SKRIBBLE);
-//! let focus = FocusOutline::new(&ink, FOCUS, FocusIndicator::WhileFocusVisible, "Groceries");
+//! let focus = FocusOutline::ring_frame(
+//! 	&ink,
+//! 	FOCUS,
+//! 	BUTTON_RING_RADIUS,
+//! 	FocusIndicator::WhileFocusVisible,
+//! 	"Groceries",
+//! );
 //! let tag = focus.control(
 //! 	Pressable("Groceries")
 //! 		.class("items-center px-4 py-2")
-//! 		.child(layer(&ink.drawing()))
+//! 		.child(frame(&ink))
 //! 		.child(focus.indicator())
 //! 		.child(Text("Groceries")),
 //! );
@@ -61,6 +71,7 @@ use leptoskit::native::NativeEventSlot;
 use leptoskit::native::reactive::Get;
 use leptoskit::native::reactive::Set;
 use leptoskit::native::reactive::Show;
+use leptoskit::prelude::View;
 use leptoskit::reactive::ArcRwSignal;
 use leptoskit::reactive::Owner;
 use leptoskit::remember::remember_keyed;
@@ -77,7 +88,9 @@ use skribble_core::colorway::swatch;
 use skribble_core::components;
 
 use crate::ink::COVER;
+use crate::ink::frame;
 use crate::ink::layer;
+use crate::ink::tone_class;
 
 /// The default focus pen: the full ink of skribble's Notebook theme, indigo
 /// on paper and paper ink on the night, the same as Flutter's `borderColor`.
@@ -152,31 +165,16 @@ pub fn focus_width(stroke_width: f32) -> f32 {
 ///
 /// let ink = components::input(1, Theme::SKRIBBLE);
 /// let focus = focus_drawing(&ink, FOCUS);
-/// assert_eq!(focus.paths.len(), 1);
-/// // The frame's paper comes first, then its outline.
-/// let outline = ink.drawing().paths.pop().expect("an outline");
-/// assert_eq!(focus.paths[0].data, outline.data);
+/// // The outline, and the lighter pass over it.
+/// assert_eq!(focus.paths.len(), 2);
+/// // The field's paper comes first, then its outline.
+/// assert_eq!(focus.paths[0].data, ink.drawing().paths[1].data);
 /// assert!(matches!(focus.paths[0].paint, InkPaint::Stroke { width, .. } if width == focus_width(ink.theme.stroke_width)));
 /// ```
 pub fn focus_drawing(ink: &Ink, tone: Tone) -> InkDrawing {
-	let drawing = crate::ink::cached_drawing(ink);
-	focus_drawing_from(ink, &drawing, tone, ink.theme.stroke_width)
-}
-
-/// Like [`focus_drawing`], reusing an already-computed `drawing` of `ink` so
-/// controls do not run rough geometry generation twice. `base_width` is the
-/// full base pen before a component recipe scaled `ink.theme.stroke_width`.
-pub(crate) fn focus_drawing_from(
-	ink: &Ink,
-	drawing: &InkDrawing,
-	tone: Tone,
-	base_width: f32,
-) -> InkDrawing {
-	if ink.outline.is_none() {
-		return InkDrawing::new(drawing.width, drawing.height, drawing.scaling);
-	}
-
-	outline_focus(drawing, tone, focus_width(base_width))
+	let outline = Ink { fill: None, ..*ink };
+	let drawing = crate::ink::cached_drawing(&outline);
+	outline_focus(&drawing, tone, focus_width(ink.theme.stroke_width))
 }
 
 /// The separate hand-drawn focus ring `RING_GAP` logical pixels outside
@@ -243,26 +241,7 @@ fn ring_drawing_from_canvas(
 	radius: f64,
 	stroke_width: f32,
 ) -> InkDrawing {
-	let gap = f64::from(RING_GAP);
-	let ring_canvas = Canvas {
-		width: canvas.width + gap * 2.0,
-		height: canvas.height + gap * 2.0,
-		// The ring path sits on the ring frame edge, `RING_GAP` outside the
-		// control, with its stroke centred on that path like Flutter's ring.
-		inset: 0.0,
-		gap: canvas.gap,
-	};
-	let ring_theme = Theme {
-		stroke_width,
-		..theme
-	};
-	let ring = Ink::outline(
-		InkShape::RoundedRectangle { radius },
-		ring_canvas,
-		RING_SEED,
-		ring_theme,
-	)
-	.outlined(tone);
+	let ring = ring_line(canvas, theme, tone, radius, stroke_width);
 
 	// An even stroke under the line, `depth` pixels in. It starts at the line's
 	// outer edge, so the two stay together when a wide control stretches the
@@ -274,7 +253,7 @@ fn ring_drawing_from_canvas(
 			InkShape::RoundedRectangle {
 				radius: radius - inset,
 			},
-			ring_canvas.inset(inset),
+			ring.canvas.inset(inset),
 			RING_SEED,
 			Theme {
 				stroke_width: depth + half_pen,
@@ -287,31 +266,114 @@ fn ring_drawing_from_canvas(
 	let paper = even(RING_BAND + RING_PAPER, theme.paper());
 	let band = even(RING_BAND, theme.active());
 
-	let mut drawing = (*crate::ink::cached_drawing(&paper)).clone();
-	for layer in [&band, &ring] {
-		drawing
-			.paths
-			.extend(crate::ink::cached_drawing(layer).paths.iter().cloned());
-	}
+	// A band is one even stroke. Only the line has a lighter pass over it.
+	let mut drawing = (*crate::ink::cached_drawing(&ring)).clone();
+	let bands = [paper, band].map(|band| crate::ink::cached_drawing(&band).paths[0].clone());
+	drawing.paths.splice(0..0, bands);
 	drawing
 }
 
+/// The line of a focus ring `RING_GAP` outside a control on `canvas`, without
+/// the bands inside it.
+fn ring_line(canvas: Canvas, theme: Theme, tone: Tone, radius: f64, stroke_width: f32) -> Ink {
+	let gap = f64::from(RING_GAP);
+	let ring_canvas = Canvas {
+		width: canvas.width + gap * 2.0,
+		height: canvas.height + gap * 2.0,
+		// The ring path sits on the ring frame edge, `RING_GAP` outside the
+		// control, with its stroke centred on that path like Flutter's ring.
+		inset: 0.0,
+		gap: canvas.gap,
+	};
+	Ink::outline(
+		InkShape::RoundedRectangle { radius },
+		ring_canvas,
+		RING_SEED,
+		Theme {
+			stroke_width,
+			..theme
+		},
+	)
+	.outlined(tone)
+}
+
 /// The focus outline of a finished drawing whose outline is its last stroke,
-/// as every skribble border is: that path alone, in `tone`, `width` thick.
-/// Use it for drawings that are not an [`Ink`], such as a map's zoom button.
+/// as every skribble border is: that line alone, with the lighter pass over it
+/// if it has one, in `tone`, `width` thick. Use it for drawings that are not an
+/// [`Ink`], such as a map's zoom button.
 pub fn outline_focus(drawing: &InkDrawing, tone: Tone, width: f32) -> InkDrawing {
 	let mut focus = InkDrawing::new(drawing.width, drawing.height, drawing.scaling);
-	let outline = drawing
+	let mut strokes = drawing
 		.paths
 		.iter()
 		.rev()
-		.find(|path| matches!(path.paint, InkPaint::Stroke { .. }));
+		.filter_map(|path| match path.paint {
+			InkPaint::Stroke { tone, width } => Some((&path.data, tone, width)),
+			InkPaint::Fill(_) => None,
+		});
+	let Some((last, own_tone, last_width)) = strokes.next() else {
+		return focus;
+	};
 
-	if let Some(outline) = outline {
-		focus.push_stroke(outline.data.clone(), tone, width);
+	match strokes.next() {
+		// The pen goes over its line again more lightly, so the line itself is
+		// the wider stroke before the last.
+		Some((line, before, line_width)) if before == own_tone && line_width > last_width => {
+			focus.push_stroke(line.clone(), tone, width);
+			focus.push_stroke(last.clone(), tone, width * last_width / line_width);
+		}
+		_ => focus.push_stroke(last.clone(), tone, width),
 	}
 
 	focus
+}
+
+/// What a [`FocusOutline`] shows.
+#[derive(Clone)]
+enum Mark {
+	/// A finished drawing, stretched to the control.
+	Drawing(InkDrawing),
+	/// A ring whose corners keep their shape at any size. It is drawn from the
+	/// ring's line, with its bands of paper and colour inside.
+	Frame(Box<Ink>),
+}
+
+impl Mark {
+	fn element(&self) -> Element {
+		let line = match self {
+			Self::Drawing(drawing) => return layer(drawing),
+			Self::Frame(line) => line,
+		};
+		let InkShape::RoundedRectangle { radius } = line.shape else {
+			return frame(line);
+		};
+		let theme = line.theme;
+		let half_pen = theme.stroke_width / 2.0;
+		// An even band under the line, `depth` pixels in from it. It starts at
+		// the line's outer edge.
+		let band = |depth: f32, tone: Tone| {
+			View()
+				.class(format!(
+					"border-[{}px] rounded-[{}px]",
+					depth + half_pen,
+					radius + f64::from(half_pen)
+				))
+				.class(tone_class("border", tone))
+				.with_style(|style| {
+					style.position = PositionType::Absolute;
+					style.inset.top = Dimension::Points(-half_pen);
+					style.inset.right = Dimension::Points(-half_pen);
+					style.inset.bottom = Dimension::Points(-half_pen);
+					style.inset.left = Dimension::Points(-half_pen);
+				})
+		};
+		View()
+			.class(COVER)
+			.aria_hidden(true)
+			.child(band(RING_BAND + RING_PAPER, theme.paper()))
+			.child(band(RING_BAND, theme.active()))
+			.child(frame(line))
+	}
 }
 
 /// Where a [`FocusOutline`]'s indicator sits relative to its parent.
@@ -329,7 +391,7 @@ enum Placement {
 #[derive(Clone)]
 pub struct FocusOutline {
 	focused: ArcRwSignal<bool>,
-	drawing: InkDrawing,
+	mark: Mark,
 	placement: Placement,
 	shows: FocusIndicator,
 }
@@ -372,6 +434,36 @@ impl FocusOutline {
 		)
 	}
 
+	/// The separate focus ring of a control drawn with a
+	/// [`frame`](crate::ink::frame) of `ink`, in `tone`, with `radius` corners
+	/// in logical pixels that keep their shape as the control's own do.
+	///
+	/// [`BUTTON_RING_RADIUS`] suits a button, and [`INPUT_RING_RADIUS`] a text
+	/// field.
+	pub fn ring_frame(
+		ink: &Ink,
+		tone: Tone,
+		radius: f64,
+		shows: FocusIndicator,
+		key: impl Hash,
+	) -> Self {
+		Self::frame_at_base_pen(ink, tone, radius, ink.theme.stroke_width, shows, key)
+	}
+
+	/// [`Self::ring_frame`] for a control whose recipe scaled its outline,
+	/// drawn at the theme's full base pen `stroke_width`.
+	pub(crate) fn frame_at_base_pen(
+		ink: &Ink,
+		tone: Tone,
+		radius: f64,
+		stroke_width: f32,
+		shows: FocusIndicator,
+		key: impl Hash,
+	) -> Self {
+		let line = ring_line(ink.canvas, ink.theme, tone, radius, stroke_width);
+		Self::with_placement(Mark::Frame(Box::new(line)), Placement::Ring, shows, key)
+	}
+
 	/// The control's own outline redrawn in `tone` at the full pen, for a
 	/// control with no room round it for a separate ring.
 	pub fn outline(ink: &Ink, tone: Tone, shows: FocusIndicator, key: impl Hash) -> Self {
@@ -381,18 +473,18 @@ impl FocusOutline {
 	/// A focus outline that draws `drawing`, made with [`focus_drawing`] or
 	/// [`outline_focus`]; `key` is as for [`new`](Self::new).
 	pub fn drawn(drawing: InkDrawing, shows: FocusIndicator, key: impl Hash) -> Self {
-		Self::with_placement(drawing, Placement::Cover, shows, key)
+		Self::with_placement(Mark::Drawing(drawing), Placement::Cover, shows, key)
 	}
 
 	/// A separate ring that draws `drawing`, made with [`focus_ring`] or
 	/// [`ring_drawing`], positioned [`RING_GAP`] pixels outside its parent;
 	/// `key` is as for [`new`](Self::new).
 	pub fn ring_drawn(drawing: InkDrawing, shows: FocusIndicator, key: impl Hash) -> Self {
-		Self::with_placement(drawing, Placement::Ring, shows, key)
+		Self::with_placement(Mark::Drawing(drawing), Placement::Ring, shows, key)
 	}
 
 	fn with_placement(
-		drawing: InkDrawing,
+		mark: Mark,
 		placement: Placement,
 		shows: FocusIndicator,
 		key: impl Hash,
@@ -409,7 +501,7 @@ impl FocusOutline {
 
 		Self {
 			focused,
-			drawing,
+			mark,
 			placement,
 			shows,
 		}
@@ -420,8 +512,8 @@ impl FocusOutline {
 	/// control's border, or inside the control a ring surrounds.
 	pub fn indicator(&self) -> Element {
 		let focused = self.focused.clone();
-		let drawing = self.drawing.clone();
-		let shown = Show(move || focused.get(), move || layer(&drawing))
+		let mark = self.mark.clone();
+		let shown = Show(move || focused.get(), move || mark.element())
 			.aria_hidden(true)
 			.focus_indicator(self.shows);
 		match self.placement {
@@ -493,10 +585,12 @@ mod tests {
 		let theme = Theme::SKRIBBLE;
 		let ink = components::input(1, theme);
 		let drawing = ink.drawing();
-		let focus = focus_drawing_from(&ink, &drawing, FOCUS, theme.stroke_width);
-		let outline = &drawing.paths.last().expect("an outline").data;
-		assert_eq!(focus.paths.len(), 1);
-		assert_eq!(&focus.paths[0].data, outline);
+		let full = Ink { theme, ..ink };
+		let focus = focus_drawing(&full, FOCUS);
+		// The field's paper, its outline, and the lighter pass over it.
+		assert_eq!((drawing.paths.len(), focus.paths.len()), (3, 2));
+		assert_eq!(focus.paths[0].data, drawing.paths[1].data);
+		assert_eq!(focus.paths[1].data, drawing.paths[2].data);
 		assert!(matches!(
 			focus.paths[0].paint,
 			InkPaint::Stroke { tone, width } if tone == FOCUS && width == theme.stroke_width
@@ -510,10 +604,10 @@ mod tests {
 		let ink = components::button(ButtonVariant::Primary, 3, Theme::SKRIBBLE);
 		let drawing = ink.drawing();
 		let ring = focus_ring(&ink, FOCUS, BUTTON_RING_RADIUS);
-		let [_, band, line] = ring.paths.as_slice() else {
+		let [_, band, line, _] = ring.paths.as_slice() else {
 			panic!("paper, a band and a line, not {} paths", ring.paths.len());
 		};
-		assert_ne!(line.data, drawing.paths.last().expect("an outline").data);
+		assert_ne!(line.data, drawing.paths[1].data);
 		assert!(matches!(
 			line.paint,
 			InkPaint::Stroke { tone, width } if tone == FOCUS && width == ink.theme.stroke_width

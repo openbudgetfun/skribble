@@ -11,10 +11,13 @@ use skribble_rough::RoughSvgPaths;
 
 use crate::InkDrawing;
 use crate::InkScaling;
+use crate::Palette;
 use crate::Theme;
 use crate::Tone;
+use crate::colorway::Rgba;
 use crate::maps::Camera;
 use crate::maps::LatLng;
+use crate::tokens;
 
 /// One geographic feature painted over the map.
 ///
@@ -37,11 +40,13 @@ use crate::maps::LatLng;
 /// ```
 #[derive(Debug, Clone, PartialEq)]
 pub enum MapFeature {
-	/// A closed area, drawn with a rough outline and a light hachure fill.
+	/// A closed area, drawn with a rough outline, a soft tint, and hachure
+	/// over it.
 	Area {
 		/// The ring of geographic points that closes the area.
 		ring: Vec<LatLng>,
-		/// The hachure colour. Defaults to the theme's marker.
+		/// The hachure colour, which the tint is mixed from. Defaults to the
+		/// theme's marker.
 		tone: Option<Tone>,
 	},
 	/// A route through ordered points, drawn as a round-capped line with a
@@ -138,14 +143,19 @@ pub fn features_drawing(
 				if points.len() < 3 || !visible(&points, width, height) || !has_area(&points) {
 					continue;
 				}
-				let mut generator = generator(feature_seed, theme, FillStyle::Hachure);
-				let paths = RoughSvgPaths::from_drawable(&generator.polygon(&points));
+				let wash = tone.unwrap_or(theme.marker());
+				let fill = |style: FillStyle| {
+					let mut generator = generator(feature_seed, theme, style);
+					RoughSvgPaths::from_drawable(&generator.polygon(&points))
+				};
+				let paths = fill(FillStyle::Hachure);
+				drawing.push_fill(fill(FillStyle::Solid).solid, ground(wash, theme));
+				drawing.push_stroke(paths.sketch, wash, sketch_weight(theme));
 				drawing.push_stroke(
-					paths.sketch,
-					tone.unwrap_or(theme.marker()),
-					sketch_weight(theme),
+					paths.outline,
+					theme.ink(),
+					theme.stroke_width * tokens::PEN_CONTROL,
 				);
-				drawing.push_stroke(paths.outline, theme.ink(), theme.stroke_width);
 			}
 			MapFeature::Route {
 				points: route,
@@ -178,6 +188,23 @@ pub fn features_drawing(
 		}
 	}
 	drawing
+}
+
+/// The colour of the ground under the hachure of an area in `wash`: its tint on
+/// Notebook's own paper, so a green park stays green on land of another colour.
+fn ground(wash: Tone, theme: Theme) -> Tone {
+	let tint = |palette: Palette, wash: Rgba| {
+		let paper = if palette.is_night() {
+			Palette::DARK.paper
+		} else {
+			Palette::LIGHT.paper
+		};
+		Palette { paper, ..palette }.tint(wash)
+	};
+	Tone {
+		light: tint(theme.light, wash.light),
+		dark: tint(theme.dark, wash.dark),
+	}
 }
 
 /// A generator with the map's restrained wobble.
@@ -269,7 +296,7 @@ fn has_area(points: &[Point]) -> bool {
 mod tests {
 	use super::*;
 	use crate::InkPaint;
-	use crate::Palette;
+	use crate::maps::MapStyle;
 
 	const SIZE: (f32, f32) = (320.0, 200.0);
 
@@ -286,12 +313,28 @@ mod tests {
 	}
 
 	#[test]
-	fn an_area_draws_a_hachure_fill_under_an_outline() {
+	fn a_park_keeps_its_colour_on_land_of_another() {
+		let theme = Theme::SKRIBBLE;
+		let mint = theme.accent_at(3);
+		let land = MapStyle::tinted(theme.tint_at(2), theme).inked(theme);
+		assert_eq!(ground(mint, land), theme.tint(mint));
+		// Night paper wears the night tint by day too.
+		let night = MapStyle::DARK.inked(theme);
+		assert_eq!(ground(mint, night), Tone::fixed(theme.tint(mint).dark));
+	}
+
+	#[test]
+	fn an_area_draws_a_tint_and_hachure_under_an_outline() {
 		let drawing = features_drawing(camera(), SIZE.0, SIZE.1, &[park()], Theme::SKRIBBLE, 3);
 		assert!(!drawing.is_empty());
 		let tones: Vec<_> = drawing.paths.iter().map(|path| path.paint.tone()).collect();
-		assert_eq!(tones, vec![Theme::SKRIBBLE.marker(), Theme::SKRIBBLE.ink()]);
-		assert!(matches!(drawing.paths[0].paint, InkPaint::Stroke { .. }));
+		let theme = Theme::SKRIBBLE;
+		assert_eq!(
+			tones,
+			vec![theme.tint(theme.marker()), theme.marker(), theme.ink()]
+		);
+		assert!(matches!(drawing.paths[0].paint, InkPaint::Fill(_)));
+		assert!(matches!(drawing.paths[1].paint, InkPaint::Stroke { .. }));
 	}
 
 	#[test]
@@ -369,7 +412,8 @@ mod tests {
 			Theme::SKRIBBLE,
 			9,
 		);
-		assert_eq!(drawing.paths[0].paint.tone(), tone);
+		assert_eq!(drawing.paths[0].paint.tone(), Theme::SKRIBBLE.tint(tone));
+		assert_eq!(drawing.paths[1].paint.tone(), tone);
 	}
 
 	#[test]

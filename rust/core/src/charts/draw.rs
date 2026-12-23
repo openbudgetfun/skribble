@@ -6,6 +6,7 @@ use skribble_rough::FillStyle;
 use skribble_rough::Point;
 
 use crate::InkDrawing;
+use crate::Palette;
 use crate::Tone;
 use crate::charts::ChartTheme;
 use crate::charts::data::Candle;
@@ -22,9 +23,23 @@ use crate::charts::geometry::values_range;
 use crate::charts::indicators;
 use crate::charts::ink::ChartInk;
 use crate::charts::ink::LAYER_GRID;
+use crate::charts::ink::SKETCH_WEIGHT;
+use crate::colorway::Rgba;
 
 /// Vertical grid lines across the price pane.
 const GRID_STEPS: [f64; 3] = [0.25, 0.5, 0.75];
+
+/// The narrowest candle or bar with room for its own outline.
+const ROOMY: f64 = 6.0;
+
+/// The width of a chart's own line, and of the overlays over its candles.
+const LINE_WIDTH: f32 = 2.2;
+
+/// The least room between two values for a dot on each of them.
+const DOT_ROOM: f64 = 16.0;
+
+/// How strongly the pen that hatches a rising candle covers its marker, of 255.
+const HATCH_ALPHA: u8 = 0xb3;
 
 /// A chart was asked to draw at a size that is not a positive, finite number.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -151,7 +166,7 @@ impl CandlestickChart {
 
 		let mut ink = ChartInk::new(width, height);
 		ink.background(theme.background);
-		draw_grid(&mut ink, &geometry, theme);
+		draw_rules(&mut ink, geometry.plot, theme);
 		if show_volume {
 			draw_volume(&mut ink, &candles, &geometry, theme, seed);
 		}
@@ -223,7 +238,8 @@ impl LineChart {
 		let mut ink = ChartInk::new(width, height);
 		ink.background(theme.background);
 		let plot = ChartGeometry::plot_only(f64::from(width), f64::from(height));
-		draw_plot_frame(&mut ink, plot, theme);
+		draw_rules(&mut ink, plot, theme);
+		draw_rule(&mut ink, plot, plot.bottom(), theme.grid);
 
 		match &self.series {
 			LineSeries::Values(values) => {
@@ -242,10 +258,19 @@ impl LineChart {
 					&values.iter().copied().map(Some).collect::<Vec<_>>(),
 					&geometry,
 					theme.rise,
-					1.6,
+					LINE_WIDTH,
 					seed,
 					theme.roughness,
 				);
+				let points: Vec<Point> = values
+					.iter()
+					.enumerate()
+					.filter(|(_, value)| value.is_finite())
+					.map(|(index, value)| {
+						Point::new(geometry.index.x(index as f64), geometry.price.y(*value))
+					})
+					.collect();
+				draw_dots(&mut ink, &points, theme, seed);
 			}
 			LineSeries::Points(points) => {
 				let finite: Vec<(f64, f64)> = points
@@ -265,7 +290,15 @@ impl LineChart {
 						.iter()
 						.map(|(x, y)| Point::new(x_scale.position(*x), y_scale.y(*y)))
 						.collect();
-					draw_line_runs(&mut ink, &mapped, theme.rise, 1.6, seed, theme.roughness);
+					draw_line_runs(
+						&mut ink,
+						&mapped,
+						theme.rise,
+						LINE_WIDTH,
+						seed,
+						theme.roughness,
+					);
+					draw_dots(&mut ink, &mapped, theme, seed);
 				}
 			}
 		}
@@ -349,24 +382,24 @@ impl BarChart {
 
 		let mut ink = ChartInk::new(width, height);
 		ink.background(theme.background);
-		draw_plot_frame(&mut ink, plot, theme);
+		draw_rules(&mut ink, plot, theme);
+		draw_rule(
+			&mut ink,
+			plot,
+			baseline,
+			theme.outline.unwrap_or(theme.grid),
+		);
 		for (index, value) in values.iter().enumerate() {
 			let x = plot.x + slot * (index as f64 + 0.5);
 			let top = price.y(value.max(0.0)).min(baseline);
 			let bottom = price.y(value.min(0.0)).max(baseline);
 			let height = (bottom - top).max(0.75);
-			let tone = if *value >= 0.0 {
-				theme.rise
-			} else {
-				theme.fall
-			};
-			ink.shape(
+			draw_body(
+				&mut ink,
+				Rect::new(x - bar_width / 2.0, top, bar_width, height),
+				*value >= 0.0,
+				theme,
 				seed.wrapping_add(index as i64 * 7919),
-				theme.roughness,
-				FillStyle::Hachure,
-				Some(tone),
-				Some((tone, theme.stroke_width)),
-				|generator| generator.rectangle(x - bar_width / 2.0, top, bar_width, height),
 			);
 		}
 		Ok(ink.finish())
@@ -388,19 +421,19 @@ fn overlay_lines(overlays: &[Overlay], closes: &[f64], theme: ChartTheme) -> Vec
 			Overlay::Sma(period) => lines.push(OverlayLine {
 				values: indicators::sma(closes, period),
 				tone,
-				width: 1.35,
+				width: LINE_WIDTH,
 			}),
 			Overlay::Ema(period) => lines.push(OverlayLine {
 				values: indicators::ema(closes, period),
 				tone,
-				width: 1.35,
+				width: LINE_WIDTH,
 			}),
 			Overlay::Bollinger { period, deviations } => {
 				let bands = indicators::bollinger(closes, period, deviations);
 				for (values, width) in [
-					(bands.upper, 1.15),
-					(bands.middle, 1.35),
-					(bands.lower, 1.15),
+					(bands.upper, LINE_WIDTH * 0.7),
+					(bands.middle, LINE_WIDTH),
+					(bands.lower, LINE_WIDTH * 0.7),
 				] {
 					lines.push(OverlayLine {
 						values,
@@ -429,22 +462,100 @@ fn extend_bounds(bounds: Option<(f64, f64)>, values: &[Option<f64>]) -> Option<(
 	bounds
 }
 
-fn draw_grid(ink: &mut ChartInk, geometry: &ChartGeometry, theme: ChartTheme) {
-	let plot = geometry.plot;
+/// The ruled lines behind the data.
+fn draw_rules(ink: &mut ChartInk, plot: Rect, theme: ChartTheme) {
 	for step in GRID_STEPS {
-		let y = plot.y + plot.height * step;
-		ink.exact_line((plot.x, y), (plot.right(), y), theme.grid, 1.0, LAYER_GRID);
+		draw_rule(ink, plot, plot.y + plot.height * step, theme.grid);
 	}
 }
 
-fn draw_plot_frame(ink: &mut ChartInk, plot: Rect, theme: ChartTheme) {
-	ink.exact_line(
-		(plot.x, plot.bottom()),
-		(plot.right(), plot.bottom()),
-		theme.grid,
-		1.0,
-		LAYER_GRID,
+fn draw_rule(ink: &mut ChartInk, plot: Rect, y: f64, tone: Tone) {
+	ink.exact_line((plot.x, y), (plot.right(), y), tone, 1.0, LAYER_GRID);
+}
+
+/// `tone` at `alpha` of 255.
+fn faded(tone: Tone, alpha: u8) -> Tone {
+	let fade = |color: Rgba| Rgba { alpha, ..color };
+	Tone {
+		light: fade(tone.light),
+		dark: fade(tone.dark),
+	}
+}
+
+/// The tint of `wash` that a large area of the chart's `paper` takes.
+fn tint(wash: Tone, paper: Tone) -> Tone {
+	let on = |paper: Rgba, wash: Rgba| {
+		Palette {
+			paper,
+			..Palette::LIGHT
+		}
+		.tint(wash)
+	};
+	Tone {
+		light: on(paper.light, wash.light),
+		dark: on(paper.dark, wash.dark),
+	}
+}
+
+/// Draws a candle's body or a bar. Direction never rests on hue alone: a
+/// falling one is filled in solid, the way a trader's pen does, and a rising
+/// one is hatched.
+fn draw_body(ink: &mut ChartInk, body: Rect, rises: bool, theme: ChartTheme, seed: i64) {
+	let build = |generator: &mut skribble_rough::Generator| {
+		generator.rectangle(body.x, body.y, body.width, body.height)
+	};
+	let (tone, wash) = if rises {
+		(theme.rise, theme.rise_wash)
+	} else {
+		(theme.fall, theme.fall_wash)
+	};
+	let outline = theme.outline.filter(|_| body.width >= ROOMY);
+	let (fill, line, hatch) = match outline {
+		Some(outline) => (Some(wash), outline, (faded(outline, HATCH_ALPHA), 1.2)),
+		None => ((!rises).then_some(tone), tone, (tone, SKETCH_WEIGHT)),
+	};
+	let roughness = theme.roughness;
+	ink.shape(
+		seed,
+		roughness,
+		FillStyle::Solid,
+		fill,
+		0.0,
+		Some((line, theme.stroke_width)),
+		build,
 	);
+	if rises {
+		let (tone, width) = hatch;
+		ink.shape(
+			seed,
+			roughness,
+			FillStyle::Hachure,
+			Some(tone),
+			width,
+			None,
+			build,
+		);
+	}
+}
+
+/// Marks each value of a line that has room for it with a dot.
+fn draw_dots(ink: &mut ChartInk, points: &[Point], theme: ChartTheme, seed: i64) {
+	let Some(outline) = theme.outline else { return };
+	let roomy = points
+		.windows(2)
+		.all(|pair| (pair[1].x - pair[0].x).abs() >= DOT_ROOM);
+	if points.len() < 2 || !roomy {
+		return;
+	}
+	for (index, point) in points.iter().enumerate() {
+		ink.dot(
+			seed.wrapping_add(index as i64 * 7919),
+			theme.roughness,
+			*point,
+			theme.rise_wash,
+			(outline, theme.stroke_width),
+		);
+	}
 }
 
 fn draw_candles(
@@ -463,6 +574,11 @@ fn draw_candles(
 		} else {
 			theme.fall
 		};
+		// A roomy candle is coloured in between ink lines.
+		let line = match theme.outline {
+			Some(outline) if kind == SeriesKind::Candles && width >= ROOMY => outline,
+			_ => tone,
+		};
 		let shape_seed = seed.wrapping_add(index as i64 * 7919);
 		let high = geometry.price.y(candle.high);
 		let low = geometry.price.y(candle.low);
@@ -471,7 +587,8 @@ fn draw_candles(
 			theme.roughness,
 			FillStyle::None,
 			None,
-			Some((tone, theme.stroke_width)),
+			0.0,
+			Some((line, theme.stroke_width)),
 			|generator| generator.line(x, high, x, low),
 		);
 		if kind == SeriesKind::Ohlc {
@@ -482,6 +599,7 @@ fn draw_candles(
 				theme.roughness,
 				FillStyle::None,
 				None,
+				0.0,
 				Some((tone, theme.stroke_width)),
 				|generator| generator.line(x - width / 2.0, open, x, open),
 			);
@@ -490,6 +608,7 @@ fn draw_candles(
 				theme.roughness,
 				FillStyle::None,
 				None,
+				0.0,
 				Some((tone, theme.stroke_width)),
 				|generator| generator.line(x, close, x + width / 2.0, close),
 			);
@@ -505,17 +624,17 @@ fn draw_candles(
 					theme.roughness,
 					FillStyle::None,
 					None,
-					Some((tone, theme.stroke_width)),
+					0.0,
+					Some((line, theme.stroke_width)),
 					|generator| generator.line(x - width / 2.0, top, x + width / 2.0, top),
 				);
 			} else {
-				ink.shape(
+				draw_body(
+					ink,
+					Rect::new(x - width / 2.0, top, width, body),
+					candle.is_bullish(),
+					theme,
 					shape_seed.wrapping_add(1),
-					theme.roughness,
-					FillStyle::Hachure,
-					Some(tone),
-					Some((tone, theme.stroke_width)),
-					|generator| generator.rectangle(x - width / 2.0, top, width, body),
 				);
 			}
 		}
@@ -551,14 +670,26 @@ fn draw_close_series(
 				ink.shape(
 					seed,
 					theme.roughness,
-					FillStyle::Hachure,
-					Some(theme.rise),
-					Some((theme.rise, 1.6)),
+					FillStyle::Solid,
+					Some(tint(theme.rise_wash, theme.background)),
+					0.0,
+					None,
 					|generator| generator.polygon(&polygon),
 				);
+				ink.shape(
+					seed,
+					theme.roughness,
+					FillStyle::Hachure,
+					Some(theme.rise_wash),
+					1.0,
+					None,
+					|generator| generator.polygon(&polygon),
+				);
+				let line = &polygon[..polygon.len() - 2];
+				draw_line_runs(ink, line, theme.rise, LINE_WIDTH, seed, theme.roughness);
 			}
 		}
-		_ => draw_line_runs(ink, &points, theme.rise, 1.6, seed, theme.roughness),
+		_ => draw_line_runs(ink, &points, theme.rise, LINE_WIDTH, seed, theme.roughness),
 	}
 }
 
@@ -641,20 +772,20 @@ fn draw_volume(
 		let x = geometry.index.x(index as f64);
 		let height = candle.volume / peak * volume.height;
 		let top = volume.bottom() - height.max(0.75);
-		let tone = if candle.is_bullish() {
-			theme.rise
-		} else {
-			theme.fall
-		};
-		ink.shape(
+		draw_body(
+			ink,
+			Rect::new(x - width / 2.0, top, width, height.max(0.75)),
+			candle.is_bullish(),
+			theme,
 			seed.wrapping_add(index as i64 * 7919),
-			theme.roughness * 0.8,
-			FillStyle::Hachure,
-			Some(tone),
-			Some((tone, theme.stroke_width * 0.6)),
-			|generator| generator.rectangle(x - width / 2.0, top, width, height.max(0.75)),
 		);
 	}
+	draw_rule(
+		ink,
+		volume,
+		volume.bottom(),
+		theme.outline.unwrap_or(theme.grid),
+	);
 }
 
 #[cfg(test)]
@@ -684,8 +815,60 @@ mod tests {
 		assert_eq!(drawing.scaling, InkScaling::Fit);
 		assert_eq!(drawing.paths[0].paint, InkPaint::Fill(theme.background));
 		let tones = tones(&drawing);
-		assert!(tones.contains(&theme.rise));
-		assert!(tones.contains(&theme.fall));
+		// Coloured in with marker between ink lines.
+		assert!(tones.contains(&theme.rise_wash));
+		assert!(tones.contains(&theme.fall_wash));
+		assert!(tones.contains(&theme.outline.expect("ink")));
+		assert!(!tones.contains(&theme.rise));
+	}
+
+	#[test]
+	fn candles_without_room_or_an_outline_draw_in_their_own_colours() {
+		let theme = ChartTheme::SKRIBBLE;
+		let narrow = CandlestickChart::new(candles())
+			.drawing(36.0, 200.0)
+			.expect("valid");
+		let plain = CandlestickChart {
+			theme: ChartTheme {
+				outline: None,
+				..theme
+			},
+			..CandlestickChart::new(candles())
+		}
+		.drawing(320.0, 200.0)
+		.expect("valid");
+		for drawing in [narrow, plain] {
+			let tones = tones(&drawing);
+			assert!(tones.contains(&theme.rise));
+			assert!(tones.contains(&theme.fall));
+			assert!(!tones.contains(&theme.rise_wash));
+		}
+	}
+
+	#[test]
+	fn a_rising_candle_is_hatched_and_a_falling_one_is_not() {
+		let strokes = |open: f64, close: f64| {
+			let candle = Candle::new(1, open, 12.0, 9.0, close, 100.0);
+			let drawing = CandlestickChart::new(vec![candle])
+				.drawing(320.0, 200.0)
+				.expect("valid");
+			let hatch = faded(ChartTheme::SKRIBBLE.outline.expect("ink"), HATCH_ALPHA);
+			tones(&drawing).contains(&hatch)
+		};
+		assert!(strokes(10.0, 11.0));
+		assert!(!strokes(11.0, 10.0));
+	}
+
+	#[test]
+	fn a_line_marks_its_values_when_they_have_room() {
+		let dots = |values: usize| {
+			let drawing = LineChart::new(vec![1.0; values])
+				.drawing(320.0, 200.0)
+				.expect("valid");
+			tones(&drawing).contains(&ChartTheme::SKRIBBLE.rise_wash)
+		};
+		assert!(dots(8));
+		assert!(!dots(60));
 	}
 
 	#[test]
@@ -759,8 +942,8 @@ mod tests {
 		assert_eq!(chart.labels().collect::<Vec<_>>(), ["Up", "Down"]);
 		let drawing = chart.drawing(200.0, 100.0).expect("valid");
 		let tones = tones(&drawing);
-		assert!(tones.contains(&ChartTheme::SKRIBBLE.rise));
-		assert!(tones.contains(&ChartTheme::SKRIBBLE.fall));
+		assert!(tones.contains(&ChartTheme::SKRIBBLE.rise_wash));
+		assert!(tones.contains(&ChartTheme::SKRIBBLE.fall_wash));
 	}
 
 	#[test]

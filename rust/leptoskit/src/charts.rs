@@ -5,7 +5,8 @@
 //! same as skribble's Flutter and Jaspr charts. These components size the ink,
 //! lay out bar labels, and describe each chart for assistive technology.
 //! Charts take an explicit `width` and `height` in logical pixels, so candle
-//! bodies and wicks keep the exact positions the data gives them.
+//! bodies and wicks keep the exact positions the data gives them. A parent
+//! with less room, such as a phone, scales the whole chart down.
 //!
 //! | Component                                           | Draws                                                  |
 //! | --------------------------------------------------- | ------------------------------------------------------ |
@@ -76,7 +77,8 @@ use crate::ink::with_class;
 pub fn WiredCandlestickChart(
 	/// The intervals to draw, usually oldest first.
 	candles: Vec<Candle>,
-	/// Width in logical pixels.
+	/// Width in logical pixels, and the most it takes: a narrower parent scales
+	/// the whole chart down.
 	width: f32,
 	/// Height in logical pixels.
 	height: f32,
@@ -153,7 +155,8 @@ pub fn WiredLineChart(
 	/// The values or points to draw.
 	#[prop(into)]
 	series: LineSeries,
-	/// Width in logical pixels.
+	/// Width in logical pixels, and the most it takes: a narrower parent scales
+	/// the whole chart down.
 	width: f32,
 	/// Height in logical pixels.
 	height: f32,
@@ -216,7 +219,8 @@ pub fn WiredLineChart(
 pub fn WiredBarChart(
 	/// Bars as `(label, value)` pairs, drawn left to right.
 	bars: Vec<(String, f64)>,
-	/// Width in logical pixels.
+	/// Width in logical pixels, and the most it takes: a narrower parent scales
+	/// the whole chart down.
 	width: f32,
 	/// Height in logical pixels, before the label row.
 	height: f32,
@@ -249,21 +253,30 @@ pub fn WiredBarChart(
 		.children(chart.labels().map(|label| {
 			Text(label.to_owned()).class("flex-1 text-center text-xs overflow-hidden")
 		}))
-		.with_style(|style| style.width = Dimension::Points(width));
+		// The labels stand under the bars, inside the plot's own padding.
+		.class("px-2 pt-1");
 	let chart_view = View()
 		.class("flex-col")
 		.child(plot_view)
 		.child(labels)
-		.with_style(|style| style.width = Dimension::Points(width));
+		.with_style(|style| {
+			style.width = Dimension::Points(width);
+			style.max_width = Dimension::Percent(1.0);
+		});
 	let chart_view = accessible(chart_view, label);
 	with_class(chart_view, class)
 }
 
+/// `element` at the chart's size, or as wide as its parent and as much lower
+/// where there is less room, with corners like a card's.
 fn sized(element: Element, width: f32, height: f32) -> Element {
-	element.with_style(|style| {
-		style.width = Dimension::Points(width);
-		style.height = Dimension::Points(height);
-	})
+	element
+		.class("overflow-hidden rounded-[10px]")
+		.with_style(|style| {
+			style.width = Dimension::Points(width);
+			style.max_width = Dimension::Percent(1.0);
+			style.aspect_ratio = Some(width / height);
+		})
 }
 
 fn accessible(element: Element, label: Option<String>) -> Element {

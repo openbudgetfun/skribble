@@ -9,6 +9,7 @@
 //! commits, rendered by leptoskit's web renderer, so it doubles as a visual
 //! check of the ink in light and dark mode.
 
+use std::f64::consts::TAU;
 use std::path::PathBuf;
 
 use leptoskit::native::Role;
@@ -17,149 +18,147 @@ use leptoskit_skribble::Theme;
 use leptoskit_skribble::*;
 use leptoskit_web::render_element_to_string;
 
-/// A numbered section heading, with the number circled by hand.
-#[component]
-fn Section(
+/// The page's colours, from skribble's sunny colourway.
+const THEME: Theme = Theme::SKRIBBLE;
+
+/// The washes of the colourway, in the order `Theme::accent_at` takes them.
+const PINK: usize = 0;
+const SUNSHINE: usize = 2;
+const MINT: usize = 3;
+const GRAPE: usize = 4;
+const TANGERINE: usize = 5;
+
+/// `elements` as a component's children.
+fn of(elements: impl IntoIterator<Item = Element>) -> Fragment {
+	elements.into_iter().collect()
+}
+
+/// A card tinted with one wash, under a heading whose number is circled in the
+/// same wash at full strength.
+fn section(
 	number: &'static str,
-	#[prop(into)] title: String,
-	#[prop(default = 1)] seed: i64,
+	title: &'static str,
+	wash: usize,
+	seed: i64,
+	content: impl IntoIterator<Item = Element>,
 ) -> Element {
-	View()
+	let circle = WiredCircle::builder()
+		.seed(seed + 1)
+		.fill_style(FillStyle::Solid)
+		.fill(THEME.accent_at(wash))
+		.class("size-11 px-0 py-0")
+		.children(of([Text(number).class("text-base font-bold")]))
+		.build();
+	let heading = View()
 		.class("flex-row items-center gap-3")
-		.child(
-			WiredCircle::builder()
-				.seed(seed)
-				.class("size-11 px-0 py-0")
-				.children(Fragment::new().with(Text(number).class("text-base font-bold")))
-				.build()
-				.into_view(),
-		)
-		.child(Heading(2, title).class("text-xl font-bold"))
-}
+		.child(circle)
+		.child(Heading(2, title).class("flex-1 text-2xl font-bold"));
 
-fn header() -> Element {
-	View()
-		.class("gap-3")
-		.child(
-			View()
-				.class("flex-row flex-wrap items-center gap-2")
-				.child(Heading(1, "skribble").class("text-4xl font-bold"))
-				.child(
-					WiredHighlight::builder()
-						.kind(HighlightKind::Marker)
-						.seed(2)
-						.children(
-							Fragment::new().with(Text("for leptoskit").class("text-4xl font-bold")),
-						)
-						.build()
-						.into_view(),
-				),
-		)
-		.child(
-			View()
-				.class("flex-row flex-wrap items-center gap-1")
-				.child(Text("One interface, written once, drawn by").class("text-lg"))
-				.child(
-					WiredHighlight::builder()
-						.kind(HighlightKind::Underline)
-						.seed(7)
-						.children(Fragment::new().with(Text("hand").class("text-lg")))
-						.build()
-						.into_view(),
-				)
-				.child(Text("on the web and every native platform.").class("text-lg")),
-		)
-}
-
-fn sign_up() -> Element {
 	WiredCard::builder()
-		.seed(11)
-		.class("flex-1 min-w-[300px]")
-		.children(
-			Fragment::new()
-				.with(Section("1", "Controls".into(), 12))
-				.with(
-					WiredInput::builder()
-						.label("Name")
-						.value("Ada Lovelace")
-						.on_change(|_: &str| {})
-						.seed(13)
-						.build(),
-				)
-				.with(
-					WiredInput::builder()
-						.label("Password")
-						.value("analytical")
-						.secret(true)
-						.on_change(|_: &str| {})
-						.seed(14)
-						.build(),
-				)
-				.with(
-					WiredCheckbox::builder()
-						.label("Email me new sketches")
-						.checked(true)
-						.on_toggle(|_: bool| {})
-						.seed(15)
-						.build(),
-				)
-				.with(
-					WiredSwitch::builder()
-						.label("Dark paper")
-						.on(true)
-						.on_toggle(|_: bool| {})
-						.seed(16)
-						.build(),
-				)
-				.with(
-					View()
-						.role(Role::RadioGroup)
-						.aria_label("Tool")
-						.class("flex-row flex-wrap gap-4")
-						.child(
-							WiredRadio::builder()
-								.label("Pencil")
-								.selected(true)
-								.on_select(|| {})
-								.seed(17)
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredRadio::builder()
-								.label("Brush")
-								.selected(false)
-								.on_select(|| {})
-								.seed(18)
-								.build()
-								.into_view(),
-						),
-				)
-				.with(
-					View()
-						.class("flex-row flex-wrap gap-3 pt-2")
-						.child(
-							WiredButton::builder()
-								.label("Start sketching")
-								.on_press(|| {})
-								.seed(19)
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredButton::builder()
-								.label("Later")
-								.variant(ButtonVariant::Secondary)
-								.on_press(|| {})
-								.seed(20)
-								.build()
-								.into_view(),
-						),
-				),
-		)
+		.seed(seed)
+		.fill_style(FillStyle::Solid)
+		.fill(THEME.tint_at(wash))
+		.class("gap-5")
+		.children(of(std::iter::once(heading).chain(content)))
 		.build()
 }
 
+fn marked(kind: HighlightKind, seed: i64, words: Element) -> Element {
+	WiredHighlight::builder()
+		.kind(kind)
+		.seed(seed)
+		.children(of([words]))
+		.build()
+}
+
+fn header() -> Element {
+	let title = View()
+		.class("flex-row flex-wrap items-center gap-x-2 gap-y-1")
+		.child(Heading(1, "skribble").class("text-4xl font-bold"))
+		.child(marked(
+			HighlightKind::Marker,
+			2,
+			Text("for leptoskit").class("text-4xl font-bold"),
+		));
+	let words =
+		"One interface, written once and drawn by hand on the web and every native platform.";
+
+	WiredMeadow::builder()
+		.seed(6)
+		.rabbit(true)
+		.class("gap-3")
+		.children(of([title, Text(words).class("text-lg max-w-[420px]")]))
+		.build()
+}
+
+fn controls() -> Element {
+	let name = WiredInput::builder()
+		.label("Name")
+		.value("Ada Lovelace")
+		.on_change(|_: &str| {})
+		.seed(13)
+		.build();
+	let password = WiredInput::builder()
+		.label("Password")
+		.value("analytical")
+		.secret(true)
+		.on_change(|_: &str| {})
+		.seed(14)
+		.build();
+	let email = WiredCheckbox::builder()
+		.label("Email me new sketches")
+		.checked(true)
+		.on_toggle(|_: bool| {})
+		.seed(15)
+		.build();
+	let paper = WiredSwitch::builder()
+		.label("Dark paper")
+		.on(true)
+		.on_toggle(|_: bool| {})
+		.seed(16)
+		.build();
+	let tool = |label: &'static str, selected: bool, seed: i64| {
+		WiredRadio::builder()
+			.label(label)
+			.selected(selected)
+			.on_select(|| {})
+			.seed(seed)
+			.build()
+	};
+	let tools = View()
+		.role(Role::RadioGroup)
+		.aria_label("Tool")
+		.class("flex-row flex-wrap gap-x-6")
+		.child(tool("Pencil", true, 17))
+		.child(tool("Brush", false, 18));
+	let button = |label: &'static str, variant: ButtonVariant, seed: i64| {
+		WiredButton::builder()
+			.label(label)
+			.variant(variant)
+			.on_press(|| {})
+			.seed(seed)
+			.build()
+	};
+	let actions = View()
+		.class("flex-row flex-wrap gap-3")
+		.child(button("Start sketching", ButtonVariant::Primary, 19))
+		.child(button("Later", ButtonVariant::Secondary, 20));
+
+	section(
+		"1",
+		"Controls",
+		GRAPE,
+		11,
+		[
+			name,
+			password,
+			View().class("gap-1").children([email, paper, tools]),
+			actions,
+		],
+	)
+}
+
+/// Six boxes in six patterns and six washes, and the marks a pen makes.
 fn fills() -> Element {
 	let swatches = [
 		(FillStyle::Hachure, "hachure"),
@@ -173,184 +172,187 @@ fn fills() -> Element {
 	.zip(30..)
 	.enumerate()
 	.map(|(index, ((style, name), seed))| {
-		// Colour-code the swatches: six boxes, six washes.
-		let wash = Theme::SKRIBBLE.accent_at(index);
+		let swatch = WiredBox::builder()
+			.seed(seed)
+			.fill_style(style)
+			.fill(THEME.accent_at(index + 1))
+			.class("w-full h-[76px]")
+			.children(Fragment::new())
+			.build();
 		View()
 			.class("items-center gap-1")
-			.child(
-				WiredBox::builder()
-					.seed(seed)
-					.fill_style(style)
-					.fill(wash)
-					.class("w-[104px] h-[64px]")
-					.children(Fragment::new())
-					.build()
-					.into_view(),
-			)
+			.child(swatch)
 			.child(Text(name).class("text-sm"))
 	});
+	let badges = ["New", "Beta", "Popular", "In stock", "Draft", "Hot"]
+		.into_iter()
+		.zip(50..)
+		.enumerate()
+		.map(|(index, (name, seed))| {
+			WiredBadge::builder()
+				.seed(seed)
+				.fill(THEME.accent_at(index))
+				.children(of([Text(name)]))
+				.build()
+		});
+	let marks = View()
+		.class("flex-row flex-wrap items-center gap-x-1.5 gap-y-2")
+		.children([
+			marked(HighlightKind::Circle, 40, Text("Circle")),
+			Text("it,"),
+			marked(HighlightKind::Box, 41, Text("box")),
+			Text("it,"),
+			marked(HighlightKind::Strikethrough, 42, Text("cross")),
+			Text("it out, or"),
+			marked(HighlightKind::Underline, 43, Text("underline")),
+			Text("it."),
+		]);
 
-	WiredCard::builder()
-		.seed(21)
-		.class("flex-1 min-w-[300px]")
-		.children(
-			Fragment::new()
-				.with(Section("2", "Fills and marks".into(), 22))
-				.with(
-					View()
-						.class("flex-row flex-wrap gap-3")
-						.children(swatches.collect::<Fragment>()),
-				)
-				.with(
-					View()
-						.class("flex-row flex-wrap items-center gap-3 pt-2")
-						.child(
-							WiredHighlight::builder()
-								.kind(HighlightKind::Circle)
-								.seed(40)
-								.children(Fragment::new().with(Text("circled")))
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredHighlight::builder()
-								.kind(HighlightKind::Box)
-								.seed(41)
-								.children(Fragment::new().with(Text("boxed")))
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredHighlight::builder()
-								.kind(HighlightKind::Strikethrough)
-								.seed(42)
-								.children(Fragment::new().with(Text("struck")))
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredBadge::builder()
-								.seed(43)
-								.children(Fragment::new().with(Text("New")))
-								.build()
-								.into_view(),
-						)
-						.child(
-							WiredBadge::builder()
-								.seed(44)
-								.fill_style(FillStyle::None)
-								.children(Fragment::new().with(Text("Beta")))
-								.build()
-								.into_view(),
-						),
-				),
-		)
-		.build()
+	section(
+		"2",
+		"Fills and marks",
+		PINK,
+		21,
+		[
+			View()
+				.class("grid grid-cols-2 sm:grid-cols-3 gap-3")
+				.children(swatches),
+			marks,
+			View().class("flex-row flex-wrap gap-2").children(badges),
+		],
+	)
 }
 
-fn progress_and_doodles() -> Element {
-	let arrow =
-		Shape::curve([(6.0, 70.0), (60.0, 18.0), (120.0, 58.0), (184.0, 14.0)]).with_arrowhead();
-	let star = Shape::Polygon {
-		points: [
-			(40.0, 4.0),
-			(50.0, 30.0),
-			(78.0, 30.0),
-			(55.0, 47.0),
-			(64.0, 74.0),
-			(40.0, 57.0),
-			(16.0, 74.0),
-			(25.0, 47.0),
-			(2.0, 30.0),
-			(30.0, 30.0),
-		]
-		.map(Point::from)
-		.to_vec(),
-	};
+/// The corners of a doodle 80 pixels square, `count` steps round it.
+fn around(count: u32, place: impl Fn(u32, f64) -> (f64, f64)) -> Shape {
+	Shape::Polygon {
+		points: (0..count)
+			.map(|step| Point::from(place(step, f64::from(step) / f64::from(count) * TAU)))
+			.collect(),
+	}
+}
 
-	WiredCard::builder()
-		.seed(51)
-		.class("w-full")
-		.children(
-			Fragment::new()
-				.with(Section("3", "Progress and doodles".into(), 52))
-				.with(
-					View()
-						.class("gap-3")
-						.child(
-							View()
-								.class("flex-row justify-between")
-								.child(Text("Inking the sketchbook"))
-								.child(Text("64%").class("font-semibold")),
-						)
-						.child(
-							WiredProgress::builder()
-								.label("Inking the sketchbook")
-								.value(0.64)
-								.seed(53)
-								.build()
-								.into_view(),
-						),
-				)
-				.with(WiredDivider::builder().seed(54).class("my-2").build())
-				.with(
-					View()
-						.class("flex-row flex-wrap items-center gap-6")
-						.child(
-							Sketch::builder()
-								.width(190.0)
-								.height(80.0)
-								.shapes(vec![arrow])
-								.seed(55)
-								.label("An arrow pointing right")
-								.build()
-								.into_view(),
-						)
-						.child(
-							Sketch::builder()
-								.width(80.0)
-								.height(80.0)
-								.shapes(vec![star])
-								.seed(56)
-								.fill_style(FillStyle::Hachure)
-								.label("A star")
-								.build()
-								.into_view(),
-						)
-						.child(
-							Sketch::builder()
-								.width(120.0)
-								.height(80.0)
-								.shapes(vec![Shape::ellipse(60.0, 40.0, 110.0, 64.0)])
-								.seed(57)
-								.pen(RoughPen::BRUSH)
-								.fill_style(FillStyle::CrossHatch)
-								.label("A brush-drawn ellipse")
-								.build()
-								.into_view(),
-						),
-				),
+fn star() -> Vec<Shape> {
+	vec![around(10, |step, angle| {
+		let reach = if step % 2 == 0 { 38.0 } else { 17.0 };
+		(40.0 + reach * angle.sin(), 42.0 - reach * angle.cos())
+	})]
+}
+
+fn heart() -> Vec<Shape> {
+	vec![around(36, |_, angle| {
+		let across = 16.0 * angle.sin().powi(3);
+		let up = 13.0 * angle.cos()
+			- 5.0 * (angle * 2.0).cos()
+			- 2.0 * (angle * 3.0).cos()
+			- (angle * 4.0).cos();
+		(40.0 + across * 2.2, 39.0 - up * 2.2)
+	})]
+}
+
+fn sun() -> Vec<Shape> {
+	let rays = (0..8).map(|ray| {
+		let angle = f64::from(ray) / 8.0 * TAU;
+		let at = |reach: f64| Point::from((40.0 + reach * angle.cos(), 40.0 + reach * angle.sin()));
+		Shape::Line {
+			from: at(26.0),
+			to: at(37.0),
+			arrowhead: false,
+		}
+	});
+	let disc = Shape::Circle {
+		x: 40.0,
+		y: 40.0,
+		diameter: 38.0,
+	};
+	std::iter::once(disc).chain(rays).collect()
+}
+
+fn doodles() -> Element {
+	let progress = View()
+		.class("gap-2")
+		.child(
+			View()
+				.class("flex-row justify-between")
+				.child(Text("Inking the sketchbook"))
+				.child(Text("64%").class("font-semibold")),
 		)
-		.build()
+		.child(
+			WiredProgress::builder()
+				.label("Inking the sketchbook")
+				.value(0.64)
+				.seed(53)
+				.build(),
+		);
+	let doodle = |label: &'static str, shapes: Vec<Shape>, wash: usize, seed: i64| {
+		Sketch::builder()
+			.width(80.0)
+			.height(80.0)
+			.shapes(shapes)
+			.seed(seed)
+			.pen(RoughPen::UNIFORM)
+			.fill_style(FillStyle::Solid)
+			.fill(THEME.accent_at(wash))
+			.label(label)
+			.build()
+	};
+	let ellipse = Sketch::builder()
+		.width(80.0)
+		.height(80.0)
+		.shapes(vec![Shape::ellipse(40.0, 40.0, 74.0, 54.0)])
+		.seed(58)
+		.pen(RoughPen::BRUSH)
+		.fill_style(FillStyle::CrossHatch)
+		.fill(THEME.accent_at(TANGERINE))
+		.label("An ellipse drawn with a brush")
+		.build();
+	let arrow = Sketch::builder()
+		.width(152.0)
+		.height(80.0)
+		.shapes(vec![
+			Shape::curve([(6.0, 62.0), (48.0, 16.0), (92.0, 54.0), (142.0, 14.0)]).with_arrowhead(),
+		])
+		.seed(59)
+		.pen(RoughPen::BRUSH)
+		.label("An arrow pointing right")
+		.build();
+	let row = View()
+		.class("flex-row flex-wrap items-center justify-between gap-4")
+		.children([
+			doodle("A sun", sun(), SUNSHINE, 55),
+			doodle("A heart", heart(), PINK, 56),
+			doodle("A star", star(), GRAPE, 57),
+			ellipse,
+			arrow,
+		]);
+
+	section(
+		"3",
+		"Progress and doodles",
+		MINT,
+		51,
+		[progress, WiredDivider::builder().seed(54).build(), row],
+	)
 }
 
 fn notebook() -> Element {
-	SkribblePage::builder()
-		.class("items-center px-4 py-10")
-		.children(
-			Fragment::new().with(
-				View()
-					.class("w-full max-w-[960px] gap-8")
-					.child(header())
-					.child(
-						View()
-							.class("flex-row flex-wrap gap-6")
-							.child(sign_up())
-							.child(fills()),
-					)
-					.child(progress_and_doodles()),
-			),
+	let page = View()
+		.class("w-full max-w-[992px] px-4 gap-6")
+		.child(header())
+		.child(
+			View()
+				.class("grid grid-cols-1 md:grid-cols-2 gap-6")
+				.child(controls())
+				.child(fills()),
 		)
+		.child(doodles());
+
+	SkribblePage::builder()
+		.class("items-center justify-between gap-10 pt-6 md:pt-10")
+		.children(of([
+			page,
+			WiredHills::builder().seed(498).rainbow(true).build(),
+		]))
 		.build()
 }
 

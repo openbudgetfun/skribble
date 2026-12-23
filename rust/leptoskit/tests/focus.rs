@@ -344,6 +344,26 @@ fn pen_strokes(tester: &WidgetTester, indicator: NodeId, pen: Color) -> Vec<(Str
 	found
 }
 
+/// How wide the bands of paper and colour inside a focus ring's line are. A
+/// ring of a fixed size draws them, and a frame borders its box with them.
+fn bands(tester: &WidgetTester, indicator: NodeId, pen: Color) -> Vec<f32> {
+	let surface = tester.surface();
+	let mut found: Vec<f32> = pen_strokes(tester, indicator, pen)
+		.iter()
+		.filter(|(.., in_pen)| !in_pen)
+		.map(|(_, width, _)| *width)
+		.collect();
+	let mut pending = vec![indicator];
+
+	while let Some(id) = pending.pop() {
+		let props = surface.props(id);
+		found.extend(props.border_width.filter(|_| props.border_color.is_some()));
+		pending.extend(surface.children(id).iter().copied());
+	}
+
+	found
+}
+
 /// Every path a node's subtree draws, outside its focus indicators.
 fn drawn_paths(tester: &WidgetTester, root: NodeId) -> Vec<String> {
 	let surface = tester.surface();
@@ -427,8 +447,12 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 				let indicator = indicator_of(tester, id);
 				let drawn = pen_strokes(tester, indicator, pen);
 				let focus: Vec<_> = drawn.iter().filter(|(.., in_pen)| *in_pen).collect();
-				assert_eq!(focus.len(), 1, "{}: one focus stroke", control.name);
-				let (path, width, _) = focus[0];
+				// The pen goes over its line again more lightly, so the line is
+				// the widest stroke.
+				let width = focus
+					.iter()
+					.map(|(_, width, _)| *width)
+					.fold(0.0_f32, f32::max);
 				assert!(
 					(width - expected_width).abs() < f32::EPSILON,
 					"{}: width {width}, expected {expected_width}",
@@ -436,15 +460,15 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 				);
 				// A ring has its band of colour inside the line, with paper under
 				// it, and nothing else.
-				let band: Vec<_> = drawn.iter().filter(|(.., in_pen)| !in_pen).collect();
-				match (control.style, band.as_slice()) {
+				let bands = bands(tester, indicator, pen);
+				match (control.style, bands.as_slice()) {
 					(FocusStyle::HeavierOutline, []) => {}
-					(FocusStyle::Ring, [(_, one, _), (_, other, _)]) => assert!(
+					(FocusStyle::Ring, [one, other]) => assert!(
 						one.min(*other) >= RING_BAND && one != other,
 						"{}: the band and its paper are {one} and {other} wide",
 						control.name
 					),
-					(_, band) => panic!("{}: unexpected strokes {band:?}", control.name),
+					(_, bands) => panic!("{}: unexpected bands {bands:?}", control.name),
 				}
 
 				let surface = tester.surface();
@@ -453,7 +477,7 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 				match control.style {
 					FocusStyle::HeavierOutline => {
 						assert!(
-							owner_paths.contains(path),
+							focus.iter().all(|(path, ..)| owner_paths.contains(path)),
 							"{}: the focus outline is not the control's own outline",
 							control.name
 						);
@@ -473,7 +497,7 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 					}
 					FocusStyle::Ring => {
 						assert!(
-							!owner_paths.contains(path),
+							!focus.iter().any(|(path, ..)| owner_paths.contains(path)),
 							"{}: the focus ring must not trace the control's outline",
 							control.name
 						);
@@ -602,9 +626,18 @@ fn focus_is_visible_in_light_and_dark_for_idle_checked_and_primary_controls() {
 					"{name}: focus colour in {appearance:?}"
 				);
 				assert_eq!(
-					drawn.iter().filter(|(.., in_pen)| *in_pen).count(),
-					1,
-					"{name}: focus is one line in the theme's full ink in {appearance:?}: {drawn:?}"
+					drawn
+						.iter()
+						.filter(|(.., in_pen)| *in_pen)
+						.map(|(_, width, _)| *width)
+						.fold(0.0_f32, f32::max),
+					focus_width(theme.stroke_width),
+					"{name}: focus is a line in the theme's full ink in {appearance:?}: {drawn:?}"
+				);
+				assert_eq!(
+					bands(tester, indicator, pen).len(),
+					2,
+					"{name}: paper and a band of colour inside the line in {appearance:?}"
 				);
 				assert!(
 					theme

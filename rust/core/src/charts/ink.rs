@@ -17,16 +17,18 @@ use crate::InkScaling;
 use crate::Tone;
 
 /// Sketched fill lines are a little lighter than outlines.
-const SKETCH_WEIGHT: f32 = 0.65;
+pub(crate) const SKETCH_WEIGHT: f32 = 0.65;
 
 /// Paint order: the paper goes down first, then the grid, fills, hatch
-/// strokes, outlines, and finally overlay lines.
+/// strokes, outlines, overlay lines, and finally the dots on them.
 pub(crate) const LAYER_BACKGROUND: u8 = 0;
 pub(crate) const LAYER_GRID: u8 = 1;
 pub(crate) const LAYER_FILL: u8 = 2;
 pub(crate) const LAYER_SKETCH: u8 = 3;
 pub(crate) const LAYER_OUTLINE: u8 = 4;
 pub(crate) const LAYER_OVERLAY: u8 = 5;
+pub(crate) const LAYER_DOT: u8 = 6;
+pub(crate) const LAYER_DOT_LINE: u8 = 7;
 
 /// How one path is painted.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -83,13 +85,16 @@ impl ChartInk {
 		self.add(&path, PaintKind::Stroke(tone, width), layer);
 	}
 
-	/// Draws one rough shape with a sketched fill and an outline.
+	/// Draws one rough shape with a fill and an outline. A sketched fill is
+	/// drawn `hatch` wide.
+	#[allow(clippy::too_many_arguments, reason = "one shape's whole recipe")]
 	pub(crate) fn shape(
 		&mut self,
 		seed: i64,
 		roughness: f64,
 		style: FillStyle,
 		fill: Option<Tone>,
+		hatch: f32,
 		outline: Option<(Tone, f32)>,
 		build: impl FnOnce(&mut Generator) -> Drawable,
 	) {
@@ -107,11 +112,7 @@ impl ChartInk {
 		let paths = RoughSvgPaths::from_drawable(&drawable);
 		if let Some(tone) = fill {
 			self.add(&paths.solid, PaintKind::Fill(tone), LAYER_FILL);
-			self.add(
-				&paths.sketch,
-				PaintKind::Stroke(tone, SKETCH_WEIGHT),
-				LAYER_SKETCH,
-			);
+			self.add(&paths.sketch, PaintKind::Stroke(tone, hatch), LAYER_SKETCH);
 		}
 		if let Some((tone, width)) = outline {
 			self.add(
@@ -120,6 +121,27 @@ impl ChartInk {
 				LAYER_OUTLINE,
 			);
 		}
+	}
+
+	/// Marks one point of a line with a small, coloured dot, above the line.
+	pub(crate) fn dot(
+		&mut self,
+		seed: i64,
+		roughness: f64,
+		at: Point,
+		fill: Tone,
+		(line, width): (Tone, f32),
+	) {
+		let config = || DrawConfig::new(rough_options(seed, roughness));
+		let filler = Filler::new(FillStyle::Solid, FillOptions::default(), config());
+		let drawable = Generator::new(config(), filler).ellipse(at.x, at.y, 7.0, 7.0);
+		let paths = RoughSvgPaths::from_drawable(&drawable);
+		self.add(&paths.solid, PaintKind::Fill(fill), LAYER_DOT);
+		self.add(
+			&paths.outline,
+			PaintKind::Stroke(line, width),
+			LAYER_DOT_LINE,
+		);
 	}
 
 	/// Draws a hand-drawn line through `points`, above the price ink.

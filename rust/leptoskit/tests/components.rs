@@ -11,6 +11,7 @@ use std::sync::atomic::Ordering;
 use leptoskit::native::Color;
 use leptoskit::native::Drawing;
 use leptoskit::native::Element;
+use leptoskit::native::Frame;
 use leptoskit::native::NativeKind;
 use leptoskit::native::Role;
 use leptoskit::native::Tristate;
@@ -67,8 +68,9 @@ fn ink_colors(tester: &WidgetTester, root: NodeId) -> Vec<Color> {
 	colors
 }
 
-/// The ink a `WiredBox` commits at `seed`, as the native renderer drew it.
-fn box_ink(seed: i64) -> Drawing {
+/// The corners and edges a `WiredBox` commits at `seed`, as the native
+/// renderer drew them.
+fn box_ink(seed: i64) -> Vec<Drawing> {
 	let tester = mount(move || {
 		View().class("w-full p-4").child(
 			WiredBox::builder()
@@ -80,10 +82,17 @@ fn box_ink(seed: i64) -> Drawing {
 	});
 	let surface = tester.surface();
 	let root = surface.root().expect("a committed root");
-	let ink = surface.children(root)[0];
-	let ink = surface.children(ink)[0];
-	assert_eq!(surface.kind(ink), NativeKind::Vector, "ink is a vector");
-	surface.props(ink).drawing.clone().expect("a drawing")
+	let framed = surface.children(root)[0];
+	let frame = surface.children(framed)[0];
+	surface
+		.children(frame)
+		.iter()
+		.map(|piece| {
+			let ink = surface.children(*piece)[0];
+			assert_eq!(surface.kind(ink), NativeKind::Vector, "ink is a vector");
+			surface.props(ink).drawing.clone().expect("a drawing")
+		})
+		.collect()
 }
 
 #[test]
@@ -327,19 +336,92 @@ fn ink_covers_its_component_and_is_hidden_from_assistive_technology() {
 }
 
 #[test]
-fn native_ink_commits_a_stretched_vector_of_the_rough_path_for_a_seed() {
+fn native_ink_commits_the_rough_corners_and_edges_of_a_seed() {
 	let first = box_ink(7);
 	let again = box_ink(7);
 	let other = box_ink(8);
 
-	assert_eq!(first.vector_scaling(), VectorScaling::Stretch);
-	let outline = first.paths().first().expect("an outline path");
-	let stroke = outline.stroke_style().expect("a stroked outline");
-	assert_eq!(stroke.width(), Theme::SKRIBBLE.stroke_width);
-	assert!(!outline.data().is_empty(), "the rough engine drew a path");
+	assert_eq!(first.len(), 8, "four corners and four edges");
+	let corners = first
+		.iter()
+		.filter(|piece| piece.vector_scaling() == VectorScaling::Fit);
+	assert_eq!(corners.count(), 4, "corners keep their shape");
+	for piece in &first {
+		let outline = piece.paths().first().expect("an outline path");
+		let stroke = outline.stroke_style().expect("a stroked outline");
+		assert_eq!(stroke.width(), Theme::SKRIBBLE.stroke_width);
+		assert!(!outline.data().is_empty(), "the rough engine drew a path");
+	}
 
-	assert_eq!(first.paths(), again.paths(), "a seed repeats its wobble");
-	assert_ne!(first.paths(), other.paths(), "another seed wobbles anew");
+	assert_eq!(first, again, "a seed repeats its wobble");
+	assert_ne!(first, other, "another seed wobbles anew");
+}
+
+/// Where a `WiredBox` as wide and tall as `class` says lays its pieces out.
+fn box_pieces(class: &'static str) -> Vec<Frame> {
+	let tester = mount(move || {
+		View().child(
+			WiredBox::builder()
+				.class(class)
+				.children(Fragment::new().with(Text("Box")))
+				.build(),
+		)
+	});
+	let surface = tester.surface();
+	let root = surface.root().expect("a committed root");
+	let frame = surface.children(surface.children(root)[0])[0];
+	surface
+		.children(frame)
+		.iter()
+		.map(|piece| surface.frame(*piece).expect("a piece laid out"))
+		.collect()
+}
+
+#[test]
+fn a_frame_keeps_its_corners_at_any_size() {
+	let small = box_pieces("w-[80px] h-[60px]");
+	let wide = box_pieces("w-[380px] h-[60px]");
+	let tall = box_pieces("w-[80px] h-[500px]");
+	let corners = |pieces: &[Frame]| {
+		pieces
+			.iter()
+			.filter(|piece| (piece.width - piece.height).abs() < 0.01)
+			.map(|piece| piece.width)
+			.collect::<Vec<_>>()
+	};
+	assert_eq!(corners(&small).len(), 4);
+	assert_eq!(corners(&small), corners(&wide));
+	assert_eq!(corners(&small), corners(&tall));
+
+	let longest =
+		|pieces: &[Frame], side: fn(&Frame) -> f32| pieces.iter().map(side).fold(0.0_f32, f32::max);
+	let grown = longest(&wide, |piece| piece.width) - longest(&small, |piece| piece.width);
+	assert!((grown - 300.0).abs() < 0.01, "an edge grew {grown}");
+	let grown = longest(&tall, |piece| piece.height) - longest(&small, |piece| piece.height);
+	assert!((grown - 440.0).abs() < 0.01, "an edge grew {grown}");
+}
+
+#[test]
+fn text_and_password_fields_are_as_tall_as_a_button() {
+	let field = |secret: bool| {
+		let tester = mount(move || {
+			View().child(
+				WiredInput::builder()
+					.label("Field")
+					.value("Ada")
+					.secret(secret)
+					.on_change(|_: &str| {})
+					.build(),
+			)
+		});
+		let surface = tester.surface();
+		let root = surface.root().expect("a committed root");
+		surface
+			.frame(surface.children(root)[0])
+			.expect("a field laid out")
+			.height
+	};
+	assert_eq!((field(false), field(true)), (44.0, 44.0));
 }
 
 #[test]
@@ -1137,13 +1219,17 @@ fn glass_matches_notebook_frost_rim_and_tinted_surface() {
 			"tinted rim in {appearance:?}"
 		);
 		let drawing = surface.props(rim).drawing.as_ref().expect("rim drawing");
-		assert_eq!(drawing.paths().len(), 1, "no hachure strokes over the tint");
+		assert_eq!(
+			drawing.paths().len(),
+			2,
+			"a line and the lighter pass over it, with no hachure over the tint"
+		);
 		assert!(
 			drawing
 				.paths()
 				.iter()
 				.all(|path| path.stroke_style().is_some()),
-			"the tinted rim is a single stroke"
+			"the tinted rim is all line"
 		);
 
 		let tester = pane(GlassVariant::Prominent, appearance);
@@ -1157,4 +1243,84 @@ fn glass_matches_notebook_frost_rim_and_tinted_surface() {
 			"prominent rim is full ink in {appearance:?}"
 		);
 	}
+}
+
+#[test]
+fn a_meadows_words_stand_clear_of_its_hills() {
+	for (width, hills) in [(360.0, 96.0), (800.0, 128.0), (1200.0, 160.0)] {
+		let tester = WidgetTester::new(
+			|| {
+				View().class("w-full").child(
+					WiredMeadow::builder()
+						.seed(6)
+						.trees(3)
+						.rainbow(true)
+						.rabbit(true)
+						.children(Fragment::new().with(Text("Good morning, garden")))
+						.build(),
+				)
+			},
+			width,
+			800.0,
+		)
+		.expect("the screen mounts");
+		let surface = tester.surface();
+		let root = surface.root().expect("a committed root");
+		let meadow = surface.children(root)[0];
+		let panel = surface.frame(meadow).expect("a meadow laid out");
+		assert!((panel.width - width).abs() < 0.01);
+
+		let words = tester
+			.find(&Finder::text("Good morning, garden"))
+			.expect("the words");
+		let sky = panel.height - (words.frame.y + words.frame.height);
+		assert!(sky > hills, "{sky} of sky over {hills} of hills at {width}");
+
+		// All of the scene is decoration, and none of it is in the way.
+		for decoration in &surface.children(meadow)[..2] {
+			assert_eq!(surface.props(*decoration).aria().hidden, Some(true));
+			assert_eq!(
+				surface.frame(*decoration).expect("laid out").x.min(0.0),
+				0.0
+			);
+		}
+	}
+}
+
+#[test]
+fn hills_stand_alone_at_the_foot_of_a_page() {
+	let tester = mount(|| {
+		View()
+			.class("w-full")
+			.child(WiredHills::builder().seed(17).rainbow(true).build())
+	});
+	let surface = tester.surface();
+	let root = surface.root().expect("a committed root");
+	let hills = surface.children(root)[0];
+	let frame = surface.frame(hills).expect("hills laid out");
+	assert_eq!((frame.width, frame.height), (390.0, 96.0));
+	assert_eq!(surface.props(hills).aria().hidden, Some(true));
+}
+
+#[test]
+fn a_meadow_is_painted_from_its_seed_and_its_theme() {
+	let drawings = |seed: i64, theme: Theme| {
+		let tester =
+			mount(move || View().child(WiredHills::builder().seed(seed).theme(theme).build()));
+		let surface = tester.surface();
+		let mut pending = vec![surface.root().expect("a committed root")];
+		let mut found = Vec::new();
+		while let Some(id) = pending.pop() {
+			found.extend(surface.props(id).drawing.clone());
+			pending.extend(surface.children(id).iter().copied());
+		}
+		found
+	};
+	let sunny = Theme::SKRIBBLE;
+	assert_eq!(drawings(4, sunny), drawings(4, sunny));
+	assert_ne!(drawings(4, sunny), drawings(5, sunny));
+	assert_ne!(
+		drawings(4, sunny),
+		drawings(4, Theme::colorway(Colorway::Berry))
+	);
 }
