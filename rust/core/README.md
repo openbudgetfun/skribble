@@ -63,6 +63,22 @@ let walk = features_drawing(
 );
 ```
 
+## Letter the first frame
+
+`web_font::head_html` returns the `<head>` content that draws a server-rendered page's first frame in skribble Noto: the font's Latin core (14 KB) inline, and a fallback of the same size. Nothing flashes and nothing moves.
+
+```rust
+use skribble_core::web_font;
+
+let head = web_font::head_html(Some("/fonts/SkribbleNoto-Regular.ttf"), None);
+let page = format!(
+	"<!doctype html><html lang=\"en\"><head>{head}<style>body{{font-family:{}}}</style></head></html>",
+	web_font::FONT_STACK,
+);
+```
+
+The first argument names the full font on your own server, for characters outside the core. The second is a Content Security Policy nonce. See [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint).
+
 ## Use it from a UI framework
 
 skribble does not ship components for a Rust UI framework. Each framework integrates these primitives on its own schedule, so a fast-moving framework never holds skribble back and skribble never pins a framework version. An integration needs three things:

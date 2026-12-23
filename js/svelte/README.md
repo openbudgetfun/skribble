@@ -33,6 +33,21 @@ The package also re-exports `sketch()` for drawing paths yourself.
 
 Requires Svelte 5 (the component uses runes) and ships as compiled ESM source, the distribution every Svelte bundler consumes.
 
+## `<SkribbleFonts>`
+
+Place it once, in the root layout, to letter the first frame in skribble Noto, with no flash and no layout shift:
+
+```svelte
+<script>
+  import { SkribbleFonts, skribbleFontStack } from "@skribble.dev/svelte";
+</script>
+
+<SkribbleFonts fontUrl="/fonts/SkribbleNoto-Regular.ttf" />
+<main style:font-family={skribbleFontStack}>Draw it differently</main>
+```
+
+`fontUrl` is optional: the full font on your own server, for characters outside the embedded Latin core. See [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint).
+
 ## License
 
 MIT

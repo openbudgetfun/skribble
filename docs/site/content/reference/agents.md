@@ -644,7 +644,22 @@ Platform design constants come from one authored file, `design/tokens.json`: the
 
 Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them, and `--check` (or `lint:tokens`, part of `lint:all` and `fix:all`) to verify they are current. A look change starts in `design/tokens.json`: change the value there, regenerate, and commit the generated files. Never edit a generated constants file by hand. Where a platform deliberately differs from Flutter, such as Jaspr's CSS spacing units, the value stays hand-written beside that platform's code. A swatch with a `p3` value needs both its `hex` and `p3` changed together; the generator rejects a `p3` lightness, hue, or chroma that no longer matches its `hex`.
 
+The lettering web pages embed is generated too. `dart run tool/sync_web_font.dart` (also part of `fix:tokens` and `lint:tokens`) reads `SkribbleNoto-Regular.ttf` and `design/fonts/SkribbleNoto-core.woff2`, and writes the font constants for Jaspr, Rust, and JavaScript and the block in `docs/site/web/index.html`. When the TTF changes, run it with `--subset` inside `devenv shell` to rebuild the WOFF2 first; the check fails until you do.
+
 <!-- {/docsDesignTokens} -->
+
+### First paint on the web
+
+<!-- {=docsFirstPaintRule} -->
+
+A server-rendered page is finished in its first frame. Keep it that way in every web package, both sites, and the examples:
+
+- Draw ink while rendering, from a fixed seed. Never measure the DOM, or wait for an effect or a font, before drawing or showing something.
+- Put `SkribbleHead`, `SkribbleFonts`, `skribbleFontHead()`, or `web_font::head_html` in the `<head>` of every page, and list `"SkribbleNoto Fallback"` after `"SkribbleNoto"` wherever you write a font stack by hand.
+- Don't hide content until a script or a font arrives. Start an entrance from the finished page, and only when the script that ends it is running.
+- When you change a page's head, record its load with the fonts slowed down: the first frame with text must be lettered in skribble Noto, and the layout shift must stay at 0.
+
+<!-- {/docsFirstPaintRule} -->
 
 ### Component parity
 

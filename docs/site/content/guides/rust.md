@@ -179,6 +179,10 @@ let picked = lucide::by_name("calendar-days"); // keeps every icon in the build
 
 `a-arrow-down` is `A_ARROW_DOWN`, and an underscore keeps two numbers apart, so `arrow-down-0-1` is `ARROW_DOWN_0_1` and `arrow-down-01` is `ARROW_DOWN_01`. `lucide::NAMES` lists every name. The module is generated from the Dart catalog, and `melos run icons-check` fails when the two differ.
 
+## 8. Letter the first frame
+
+`web_font::head_html(font_url, nonce)` returns the `<head>` content that draws a server-rendered page's first frame in skribble Noto, and `web_font::FONT_STACK` is the `font-family` list to use with it. Nothing flashes and nothing moves. See [No flash on first load](first-paint).
+
 ## Painting an `InkDrawing`
 
 Everything above ends in an `InkDrawing`: a `width` by `height` coordinate space, a scaling, and paths in paint order, each filled or stroked with a `Tone`.

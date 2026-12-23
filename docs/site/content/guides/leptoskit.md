@@ -45,6 +45,21 @@ pub fn welcome(on_start: impl Fn() + Send + Sync + 'static) -> Element {
 }
 ```
 
+## Letter the first frame
+
+A server-rendered page can carry skribble Noto's letters with it, so the first frame is already hand-lettered and nothing moves afterwards. Add this where your app sets the document's title:
+
+```rust
+use leptoskit::web::{MetaContext, RawHtml};
+use leptoskit_skribble::web_font;
+
+if let Some(meta) = MetaContext::current() {
+	meta.add_head_node(RawHtml::trusted(web_font::head_html(None, None)));
+}
+```
+
+[No flash on first load](first-paint#rust-and-leptoskit) shows how to declare the same font for the native apps.
+
 ## Moving from `skribble_leptoskit`
 
 The `skribble_leptoskit`, `skribble_leptoskit_charts`, and `skribble_leptoskit_maps` crates published from this repository are replaced by `leptoskit_skribble`. The components keep their names, so most apps only change their imports:

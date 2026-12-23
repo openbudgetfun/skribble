@@ -200,8 +200,9 @@ in
       exec = ''
         set -e
         dart run tool/sync_design_tokens.dart
+        dart run tool/sync_web_font.dart
       '';
-      description = "Sync the generated design token constants.";
+      description = "Sync the generated design token and web font constants.";
     };
     "lint:all" = {
       exec = ''
@@ -264,8 +265,9 @@ in
       exec = ''
         set -e
         dart run tool/sync_design_tokens.dart --check
+        dart run tool/sync_web_font.dart --check
       '';
-      description = "Check the generated design token constants are current.";
+      description = "Check the generated design token and web font constants are current.";
     };
     "test:all" = {
       exec = ''

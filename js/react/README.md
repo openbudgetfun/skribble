@@ -42,6 +42,23 @@ Requires React 19 or newer; `ref` behaves as a normal prop.
 const { paths } = useSketch({ type: "circle", x: 50, y: 50, diameter: 80 }, { seed: 3, fill: "gold" });
 ```
 
+## `<SkribbleFonts>`
+
+Render it inside `<head>` to letter the first frame in skribble Noto, with no flash and no layout shift:
+
+```jsx
+import { SkribbleFonts, skribbleFontStack } from "@skribble.dev/react";
+
+<html lang="en">
+  <head>
+    <SkribbleFonts fontUrl="/fonts/SkribbleNoto-Regular.ttf" />
+  </head>
+  <body style={{ fontFamily: skribbleFontStack }}>{children}</body>
+</html>;
+```
+
+`fontUrl` is optional: the full font on your own server, for characters outside the embedded Latin core. Pass `nonce` if your Content Security Policy asks for one. React doesn't run scripts it creates in the browser, so an app without server rendering puts `skribbleFontHead()` from `@skribble.dev/rough/font` in its `index.html` instead. See [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint).
+
 ## License
 
 MIT

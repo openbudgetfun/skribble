@@ -113,6 +113,20 @@ What is different:
 
 Path data is validated before it is interpolated into an SVG string: `assertSafePathData` (called by `pathsToSvgElements`, `toPathElements`, and `toSvgString`) rejects anything beyond SVG commands and numbers, so hand-assembled path data can never smuggle markup into a document.
 
+## Letter the first frame
+
+`@skribble.dev/rough/font` puts skribble's lettering in a page's `<head>`, so a server-rendered page never shows missing text or a system font first, and nothing moves:
+
+```js
+import { skribbleFontHead, skribbleFontStack } from "@skribble.dev/rough/font";
+
+const page = `<!doctype html><html lang="en">
+<head>${skribbleFontHead({ fontUrl: "/fonts/SkribbleNoto-Regular.ttf" })}</head>
+<body style='font-family:${skribbleFontStack}'>Draw it differently</body></html>`;
+```
+
+It embeds the font's Latin core (14 KB) and a fallback of the same size. `fontUrl` names the full font on your own server, for characters outside the core. It is a separate entry point, so a bundle that only sketches doesn't carry the font. See [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint).
+
 ## The low-level engine
 
 The Dart engine's classes are exported unchanged in spirit: `DrawConfig`, `Generator`, `FillerConfig` and the fillers, `RoughPen`, `InkStroke`, `DrawableInk`, `opSetToSvgPath`, and `toSvgPaths`/`toPathElements` (Dart's `RoughSvg`).

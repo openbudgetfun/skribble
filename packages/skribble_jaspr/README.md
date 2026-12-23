@@ -35,9 +35,9 @@ dependency_overrides:
 
 Pin `ref` to a commit SHA for reproducible builds.
 
-## Add the stylesheet
+## Add the stylesheet and the lettering
 
-`skribbleCss` positions the ink and maps it to the theme. Include it once per page:
+`SkribbleHead` holds everything a page needs before its first frame: `skribbleCss`, which positions the ink and maps it to the theme, and the letters skribble Noto needs for English text. Include it once per page:
 
 ```dart
 import 'package:jaspr/dom.dart';
@@ -46,14 +46,12 @@ import 'package:skribble_jaspr/skribble_jaspr.dart';
 
 Document(
   title: 'Sketchbook',
-  head: [
-    Component.element(tag: 'style', children: [RawText(skribbleCss)]),
-  ],
+  head: [const SkribbleHead()],
   body: App(),
 )
 ```
 
-Add `class="skribble-page"` to `<body>` for the paper background and casual font.
+Add `class="skribble-page"` to `<body>` for the paper background and casual font. The first frame is already inked and lettered, with no flash and no layout shift; [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint) explains how, and how to serve the font's other characters.
 
 ## Components
 

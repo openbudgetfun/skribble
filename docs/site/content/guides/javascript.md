@@ -76,11 +76,15 @@ The React Native component has the same props and paints with `react-native-svg`
 
 All four memoise on what a sketch draws, not on object identity: an inline `shape` or option object that is rebuilt on every render does not redraw, and neither does a change to `class`, `style`, or a label. Vue needs 3.4 or newer for this.
 
+## Letter the first frame
+
+Sketches are in the server's HTML, so the ink never flashes. For the same with skribble's lettering, render `SkribbleFonts` in the document head (React and Svelte), or pass `skribbleFontHeadTags()` to `useHead` (Vue), and set `font-family` to `skribbleFontStack`. `skribbleFontHead()` from `@skribble.dev/rough/font` returns the same head content as HTML for anything else. See [No flash on first load](first-paint).
+
 ## Pens and ink
 
 By default outlines and sketched fills are drawn as filled pen shapes: a light touchdown, gentle pressure swells, a lift that thins out, and a lighter second pass. Choose a preset with `pen: "fineliner"`, `"ink"`, `"brush"`, or `"uniform"`, or pass your own pen values.
 
-Ink is drawn at a fixed size. For drawings that stretch with their container, pass `ink: false` to paint plain centrelines, and add `vector-effect="non-scaling-stroke"` to keep strokes even.
+Ink is drawn at a fixed size. For drawings that stretch with their container, pass `ink: false` to paint plain centrelines, and add `vector-effect="non-scaling-stroke"` to keep strokes even. [Frames that fit their content](first-paint#frames-that-fit-their-content) has the full recipe.
 
 ## Parity with Dart
 
