@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -9,6 +10,9 @@ import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/components/showcase_gallery.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
+
+/// The space between two cards.
+const double _gap = 16;
 
 /// Lazy-rendered gallery of every precomputed roughened Material icon.
 ///
@@ -71,23 +75,30 @@ class RoughIconsPage extends HookWidget {
               ),
             )
           else
-            SliverGrid.builder(
-              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: scaler.scale(312),
-                mainAxisExtent:
-                    _FamilyCard.chrome +
-                    scaler.scale(_FamilyCard.nameSize * 1.3) +
-                    scaler.scale(_FamilyCard.styleSize * 1.3),
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
-              itemCount: shown.length,
-              itemBuilder: (context, index) => _FamilyCard(
-                shown[index],
-                onOpen: (style) => _showPreview(
-                  context,
-                  style,
-                  wash: shown[index].wash,
+            SliverLayoutBuilder(
+              builder: (context, constraints) => SliverGrid.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  // As many as leave every style name room in its card.
+                  crossAxisCount: math.max(
+                    1,
+                    (constraints.crossAxisExtent + _gap) ~/
+                        (scaler.scale(_FamilyCard.minWidth) + _gap),
+                  ),
+                  mainAxisExtent:
+                      _FamilyCard.chrome +
+                      scaler.scale(_FamilyCard.nameSize * 1.3) +
+                      scaler.scale(_FamilyCard.styleSize * 1.3),
+                  crossAxisSpacing: _gap,
+                  mainAxisSpacing: _gap,
+                ),
+                itemCount: shown.length,
+                itemBuilder: (context, index) => _FamilyCard(
+                  shown[index],
+                  onOpen: (style) => _showPreview(
+                    context,
+                    style,
+                    wash: shown[index].wash,
+                  ),
                 ),
               ),
             ),
@@ -167,6 +178,9 @@ class _FamilyCard extends StatelessWidget {
   /// The card's height, less its two lines of text.
   static const double chrome = 14 + 8 + _StyleButton.chrome + 8;
 
+  /// The narrowest card with room for four style names side by side.
+  static const double minWidth = 272;
+
   static const double nameSize = 16;
   static const double styleSize = 13;
 
@@ -178,12 +192,12 @@ class _FamilyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ShowcasePanel(
     index: family.wash,
-    padding: const EdgeInsets.fromLTRB(8, 14, 8, 8),
+    padding: const EdgeInsets.fromLTRB(12, 14, 12, 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
             family.name,
             style: const TextStyle(

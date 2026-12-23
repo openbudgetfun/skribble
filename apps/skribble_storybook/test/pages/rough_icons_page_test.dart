@@ -5,6 +5,8 @@ import 'package:skribble_storybook/app.dart';
 import 'package:skribble_storybook/pages/rough_icons_page.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
+import '../support/skribble_fonts.dart';
+
 void main() {
   group('RoughIconsPage', () {
     Future<void> navigateToRoughIcons(WidgetTester tester) async {
@@ -51,6 +53,38 @@ void main() {
 
       expect(find.byType(WiredAppBar), findsOneWidget);
     });
+
+    for (final width in [320.0, 412.0, 768.0, 1040.0]) {
+      testWidgets('has room for every style name at $width pixels', (
+        tester,
+      ) async {
+        await loadSkribbleFonts();
+        tester.view.physicalSize = Size(width, 1400);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          WiredMaterialApp(
+            wiredTheme: WiredThemeData(),
+            home: const RoughIconsPage(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final names = find.descendant(
+          of: find.text('Outlined'),
+          matching: find.byType(RichText),
+        );
+        expect(names, findsWidgets);
+        for (final name in tester.renderObjectList<RenderBox>(names)) {
+          expect(
+            name.size.width,
+            greaterThanOrEqualTo(
+              name.getMaxIntrinsicWidth(double.infinity).floor(),
+            ),
+          );
+        }
+      });
+    }
 
     testWidgets('puts the styles of an icon on one card', (tester) async {
       await navigateToRoughIcons(tester);
