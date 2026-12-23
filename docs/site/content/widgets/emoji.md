@@ -247,6 +247,42 @@ This follows the theme, so an emoji on a bright card under `theme.inkOn(wash)` k
 
 ---
 
+## Friends for a meadow
+
+An emoji has colours and shading of its own, so in a field of flat, inked flowers it can look stuck on. `WiredMeadowFriend` draws an animal in the same ink and washes as the [meadow](/widgets/flourishes) around it, by day and by night:
+
+```dart
+// Live example: meadow-friend
+const WiredMeadow(
+  guest: WiredMeadowFriend(MeadowFriend.owl),
+  guestPosition: .75,
+  child: Text('A quiet evening', style: TextStyle(fontSize: 22)),
+)
+```
+
+`MeadowFriend` holds seventeen animals and a mailbox. Give each page a different one and it becomes the page's own mascot, as on this site.
+
+```dart
+// Live example: meadow-friends
+Wrap(
+  spacing: 12,
+  runSpacing: 12,
+  alignment: WrapAlignment.center,
+  children: [
+    for (final friend in MeadowFriend.values)
+      WiredMeadowFriend(friend, semanticLabel: friend.name),
+  ],
+)
+```
+
+| Parameter       | Type           | Default  | Description                                                            |
+| --------------- | -------------- | -------- | ---------------------------------------------------------------------- |
+| `friend`        | `MeadowFriend` | required | Who to draw.                                                           |
+| `size`          | `double`       | `84`     | The side of the square it fills, in logical pixels.                    |
+| `semanticLabel` | `String?`      | `null`   | A description for a friend that means something. Null keeps it silent. |
+
+---
+
 ## Drawing emoji yourself
 
 `EmojiDrawing` prepares an emoji once and paints it onto any canvas, which is how you put emoji into custom painters, charts, or animations. Drawings are split into named parts (`eyes`, `mouth`, `hand`, `flame`, …), and `paint` takes a pose that moves parts as rigid groups:

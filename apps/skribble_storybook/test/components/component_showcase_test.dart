@@ -4,9 +4,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
-import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
@@ -226,7 +226,7 @@ void main() {
       direction: direction,
     );
     final lawn = find.byType(WiredMeadow);
-    final rabbit = find.byType(MeadowFriendDrawing);
+    final rabbit = find.byType(WiredMeadowFriend);
 
     testWidgets('ends in a lawn, under its demos and up to its outline', (
       tester,

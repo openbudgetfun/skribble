@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_emoji/skribble_emoji.dart';
 
-import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 
 /// A reusable showcase wrapper that displays a component with a title
@@ -865,7 +865,7 @@ class ShowcaseMeadow extends HookWidget {
         skyWash: scene.skyWash(WiredTheme.of(context)),
         // The page's title already says where you are.
         guest: ExcludeSemantics(
-          child: MeadowFriendDrawing(scene.guest, size: wide ? 114 : 84),
+          child: WiredMeadowFriend(scene.guest, size: wide ? 114 : 84),
         ),
         landmark: landmark,
         landmarkPosition: switch (landmark) {
@@ -1382,7 +1382,7 @@ class _PanelLawn extends HookWidget {
             flipX:
                 position < .5 !=
                 (Directionality.of(context) == TextDirection.rtl),
-            child: MeadowFriendDrawing(visitor, size: 57),
+            child: WiredMeadowFriend(visitor, size: 57),
           ),
         ),
       ),

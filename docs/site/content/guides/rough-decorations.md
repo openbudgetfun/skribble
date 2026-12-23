@@ -1,9 +1,9 @@
 ---
-title: Rough Decorations
+title: Rough decorations
 description: How to use RoughBoxDecoration as a drop-in replacement for BoxDecoration to add sketchy borders and fill patterns to any Flutter container.
 ---
 
-# Rough Decorations
+# Rough decorations
 
 `RoughBoxDecoration` is a drop-in replacement for Flutter's `BoxDecoration` that renders hand-drawn borders and fill patterns. Use it anywhere you would normally use `BoxDecoration` -- on `Container`, `DecoratedBox`, `AnimatedContainer`, and any other widget that accepts a `Decoration`.
 
@@ -17,6 +17,7 @@ Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return Container(
+      padding: kWiredInkPadding,
       decoration: BoxDecoration(
         border: Border.all(color: theme.borderColor, width: 2),
         borderRadius: BorderRadius.circular(8),
@@ -35,6 +36,7 @@ Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return Container(
+      padding: kWiredInkPadding,
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
@@ -118,10 +120,7 @@ Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.circle,
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xff456c5c),
-        ),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.accentAt(3)),
       ),
     );
   },
@@ -143,10 +142,7 @@ Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.ellipse,
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xffb2533d),
-        ),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.accentAt(5)),
       ),
     );
   },
@@ -442,10 +438,7 @@ Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
-        borderStyle: const RoughDrawingStyle(
-          width: 1.5,
-          color: Color(0xff716275),
-        ),
+        borderStyle: RoughDrawingStyle(width: 1.5, color: theme.borderColor),
         borderRadius: BorderRadius.circular(12),
       ),
       child: const Column(
@@ -467,25 +460,23 @@ Builder(
 // Live example: decoration-usage-7
 Builder(
   builder: (context) {
+    final theme = WiredTheme.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: RoughBoxDecoration(
-        borderStyle: const RoughDrawingStyle(
-          width: 2,
-          color: Color(0xff9b542d),
-        ),
-        fillStyle: const RoughDrawingStyle(width: 1, color: Color(0xfff6dfd5)),
+        borderStyle: RoughDrawingStyle(width: 2, color: theme.borderColor),
+        fillStyle: RoughDrawingStyle(width: 1, color: theme.accentAt(5)),
         filler: HachureFiller(FillerConfig.build(hachureGap: 20)),
         drawConfig: DrawConfig.build(roughness: 1.5, seed: 7),
       ),
-      child: const Row(
+      child: Row(
         children: [
           WiredIcon(
-            icon: IconData(0xe33d, fontFamily: 'MaterialIcons'),
-            color: Color(0xff9b542d),
+            icon: const IconData(0xe33d, fontFamily: 'MaterialIcons'),
+            color: theme.borderColor,
           ),
-          SizedBox(width: 12),
-          Expanded(child: Text('This is an important note.')),
+          const SizedBox(width: 12),
+          const Expanded(child: Text('This is an important note.')),
         ],
       ),
     );
@@ -522,20 +513,14 @@ Builder(
       decoration: RoughBoxDecoration(
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
-        borderStyle: const RoughDrawingStyle(
-          width: 1,
-          color: Color(0xff456c5c),
-        ),
-        fillStyle: const RoughDrawingStyle(
-          width: 0.5,
-          color: Color(0xffeef1df),
-        ),
+        borderStyle: RoughDrawingStyle(width: 1, color: theme.borderColor),
+        fillStyle: RoughDrawingStyle(width: 0.5, color: theme.accentAt(3)),
         filler: SolidFiller(FillerConfig.defaultConfig),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: const Text(
+      child: Text(
         'flutter',
-        style: TextStyle(color: Color(0xff456c5c), fontSize: 12),
+        style: TextStyle(color: theme.onColor(theme.accentAt(3)), fontSize: 14),
       ),
     );
   },

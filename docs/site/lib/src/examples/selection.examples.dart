@@ -115,7 +115,7 @@ Widget _calendarDatePicker(ExampleSettings settings) => WiredCalendarDatePicker(
 /// @docs-example color-picker
 Widget _colorPicker(ExampleSettings settings) => HookBuilder(
   builder: (context) {
-    final selected = useState(const Color(0xffe8957d));
+    final selected = useState(WiredPalette.tangerine);
     return WiredColorPicker(
       selectedColor: selected.value,
       onColorChanged: (color) => selected.value = color,

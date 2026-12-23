@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
-import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 
 import '../support/skribble_fonts.dart';
@@ -63,7 +63,7 @@ void main() {
         );
         expect(
           tester
-              .widget<MeadowFriendDrawing>(find.byType(MeadowFriendDrawing))
+              .widget<WiredMeadowFriend>(find.byType(WiredMeadowFriend))
               .friend,
           scene.guest,
         );

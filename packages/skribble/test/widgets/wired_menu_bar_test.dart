@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -523,7 +524,7 @@ void main() {
       );
 
       // The leading icon paints a rough circle via WiredCanvas: the outer
-      // ring and the hachure-filled inner dot when selected.
+      // ring and the inner dot when selected.
       expect(
         find.descendant(
           of: find.byType(WiredRadioMenuButton<String>),
@@ -531,6 +532,47 @@ void main() {
         ),
         findsNWidgets(2),
       );
+    });
+  });
+
+  group('the marks of a menu', () {
+    final theme = WiredThemeData.cuddly();
+
+    /// How much of the active wash the mark of the only item shows.
+    Future<int> washOf(WidgetTester tester, Widget item) async {
+      final pixels = await paintWired(tester, item, theme: theme);
+      return pixels.count(theme.activeColor);
+    }
+
+    testWidgets('a checkbox fills with the active wash once checked', (
+      tester,
+    ) async {
+      WiredCheckboxMenuButton box(bool? value, {bool enabled = true}) =>
+          WiredCheckboxMenuButton(
+            value: value,
+            tristate: true,
+            onChanged: enabled ? (_) {} : null,
+            child: const Text('Rulers'),
+          );
+      expect(await washOf(tester, box(true)), greaterThan(40));
+      expect(await washOf(tester, box(null)), greaterThan(40));
+      expect(await washOf(tester, box(false)), 0);
+      expect(await washOf(tester, box(true, enabled: false)), 0);
+    });
+
+    testWidgets('a radio fills with the active wash once selected', (
+      tester,
+    ) async {
+      WiredRadioMenuButton<int> radio(int value, {bool enabled = true}) =>
+          WiredRadioMenuButton<int>(
+            value: value,
+            groupValue: 1,
+            onChanged: enabled ? (_) {} : null,
+            child: const Text('Small'),
+          );
+      expect(await washOf(tester, radio(1)), greaterThan(80));
+      expect(await washOf(tester, radio(2)), 0);
+      expect(await washOf(tester, radio(1, enabled: false)), 0);
     });
   });
 

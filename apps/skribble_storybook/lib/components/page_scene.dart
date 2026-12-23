@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
-import 'package:skribble_storybook/components/meadow_friend.dart';
 
 /// Where a page of the storybook is set: which meadow, under what sky, and who
 /// lives there.
@@ -215,7 +215,7 @@ class ScenePostcard extends HookWidget {
       borderRadius: BorderRadius.zero,
       guestPosition: at(.15),
       guest: ExcludeSemantics(
-        child: MeadowFriendDrawing(scene.guest, size: height * .76),
+        child: WiredMeadowFriend(scene.guest, size: height * .76),
       ),
       landmark: scene.landmark,
       landmarkPosition: at(fenced ? .5 : .56),

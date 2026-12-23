@@ -38,3 +38,21 @@ Widget _emojiAnimated(ExampleSettings settings) => Wrap(
       WiredAnimatedEmoji(emoji, size: 56),
   ],
 );
+
+/// @docs-example meadow-friends
+Widget _meadowFriends(ExampleSettings settings) => Wrap(
+  spacing: 12,
+  runSpacing: 12,
+  alignment: WrapAlignment.center,
+  children: [
+    for (final friend in MeadowFriend.values)
+      WiredMeadowFriend(friend, semanticLabel: friend.name),
+  ],
+);
+
+/// @docs-example meadow-friend
+Widget _meadowFriend(ExampleSettings settings) => const WiredMeadow(
+  guest: WiredMeadowFriend(MeadowFriend.owl),
+  guestPosition: .75,
+  child: Text('A quiet evening', style: TextStyle(fontSize: 22)),
+);

@@ -2,17 +2,14 @@
 // ignore_for_file: missing_whitespace_between_adjacent_strings
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-import 'package:skribble_emoji/skribble_emoji.dart';
 
-import 'package:skribble_storybook/components/component_showcase.dart';
+import 'package:skribble_emoji/src/emoji_art.dart';
+import 'package:skribble_emoji/src/emoji_palette.dart';
+import 'package:skribble_emoji/src/generated/emoji_art.g.dart';
+import 'package:skribble_emoji/src/wired_emoji.dart';
 
-/// Who stands in the meadow at the top of a storybook page.
-///
-/// Each is drawn flat, in the ink and washes the flowers around it are, so it
-/// lives in the field instead of being stuck on it. Some are drawn for the
-/// storybook, and the rest are skribble's emoji in the same colours.
+/// Who stands in a [WiredMeadow], drawn by [WiredMeadowFriend].
 enum MeadowFriend {
   /// A white rabbit, sitting up.
   rabbit(
@@ -891,55 +888,67 @@ enum MeadowFriend {
   ),
 
   /// A tortoise with a mint shell.
-  tortoise.emoji('🐢', drop: .13),
+  tortoise.emoji(SkribbleEmojiArt.turtle, drop: .13),
 
   /// A peacock with its tail spread.
-  peacock.emoji('🦚', drop: .03),
+  peacock.emoji(SkribbleEmojiArt.peacock, drop: .03),
 
   /// A tangerine cat.
-  cat.emoji('🐈', drop: .08),
+  cat.emoji(SkribbleEmojiArt.cat, drop: .08),
 
   /// A grape owl.
-  owl.emoji('🦉', coat: 4, drop: .03),
+  owl.emoji(SkribbleEmojiArt.owl, coat: 4, drop: .03),
 
   /// A rooster, up early.
-  rooster.emoji('🐓', drop: .04),
+  rooster.emoji(SkribbleEmojiArt.rooster, drop: .04),
 
   /// A tangerine horse at a gallop.
-  horse.emoji('🐎', drop: .12),
+  horse.emoji(SkribbleEmojiArt.horse, drop: .12),
 
   /// A flamingo on one leg.
-  flamingo.emoji('🦩'),
+  flamingo.emoji(SkribbleEmojiArt.flamingo),
 
   /// A giraffe, as far down as the grass shows it.
-  giraffe.emoji('🦒'),
+  giraffe.emoji(SkribbleEmojiArt.giraffe),
 
   /// A cream dog with one tangerine spot.
-  dog.emoji('🐕', drop: .07);
+  dog.emoji(SkribbleEmojiArt.dog, drop: .07);
 
-  const MeadowFriend(EmojiArt this.art) : emoji = '', coat = 5, drop = 0;
+  const MeadowFriend(this.art) : coat = null, drop = 0;
 
-  const MeadowFriend.emoji(this.emoji, {this.coat = 5, this.drop = 0})
-    : art = null;
+  const MeadowFriend.emoji(this.art, {int this.coat = 5, this.drop = 0});
 
-  /// The drawing, before the theme colours it, or null for an [emoji].
-  final EmojiArt? art;
+  /// The drawing, before the theme colours it.
+  final EmojiArt art;
 
-  /// The emoji that is the drawing, where there is no [art].
-  final String emoji;
-
-  /// Which of the theme's washes an animal that is brown in the emoji wears.
-  final int coat;
+  /// Which of the theme's washes the brown of an emoji becomes, or null for
+  /// a drawing made for the meadow, which has no brown.
+  final int? coat;
 
   /// How far to lower the drawing to stand it in the grass, as a share of its
   /// size.
   final double drop;
 }
 
-/// A [friend], coloured by the theme.
-class MeadowFriendDrawing extends HookWidget {
+/// An animal or a mailbox for the `guest` of a [WiredMeadow].
+///
+/// ```dart
+/// const WiredMeadow(
+///   guest: WiredMeadowFriend(MeadowFriend.rabbit),
+/// )
+/// ```
+///
+/// It is drawn flat, in the ink and washes of the flowers around it, so it
+/// lives in the field by day and by night, where a [WiredEmoji] with its own
+/// colours and shading would look stuck on.
+class WiredMeadowFriend extends StatelessWidget {
   /// Creates a drawing of [friend].
-  const MeadowFriendDrawing(this.friend, {super.key, this.size = 100});
+  const WiredMeadowFriend(
+    this.friend, {
+    super.key,
+    this.size = 84,
+    this.semanticLabel,
+  });
 
   /// Who to draw.
   final MeadowFriend friend;
@@ -947,65 +956,67 @@ class MeadowFriendDrawing extends HookWidget {
   /// The side of the square it fills, in logical pixels.
   final double size;
 
+  /// A description for a friend that means something. Null keeps it silent,
+  /// as the rest of the scenery is.
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
-    final night = isNightTheme(theme);
-    final palette = useMemoized(
-      () => EmojiPalette.skribble.copyWith(
-        colors: {
-          EmojiToken.ink: night
-              ? theme.onColor(theme.markerColor)
-              : theme.borderColor,
-          // Lines against the sky, which is dark at night.
-          EmojiToken.black: theme.borderColor,
-          EmojiToken.white: night
-              ? WiredPalette.mix(theme.textColor, theme.accentAt(4), .86)
-              : theme.fillColor,
-          EmojiToken.pink: theme.accentAt(0),
-          EmojiToken.sky: theme.accentAt(1),
-          EmojiToken.yellow: theme.accentAt(2),
-          EmojiToken.green: theme.accentAt(3),
-          EmojiToken.purple: theme.accentAt(4),
-          EmojiToken.orange: theme.accentAt(5),
-          EmojiToken.coral: theme.accentColor,
-          if (friend.art == null) ...{
-            // Flat, with no shaded side.
-            EmojiToken.pinkShade: theme.accentAt(0),
-            EmojiToken.blue: theme.accentAt(1),
-            EmojiToken.blueShade: theme.accentAt(1),
-            EmojiToken.yellowShade: theme.accentAt(2),
-            EmojiToken.greenShade: theme.accentAt(3),
-            EmojiToken.leaf: theme.accentAt(3),
-            EmojiToken.teal: theme.accentAt(3),
-            EmojiToken.lime: theme.accentAt(2),
-            EmojiToken.orangeShade: theme.accentAt(5),
-            EmojiToken.brown: theme.accentAt(friend.coat),
-            EmojiToken.brownShade: theme.accentAt(friend.coat),
-            EmojiToken.red: theme.accentColor,
-            EmojiToken.redShade: theme.accentColor,
-            EmojiToken.cheek: theme.accentAt(0),
-          },
-          EmojiToken.cream: WiredPalette.mix(
-            theme.accentAt(5),
-            const Color(0xFFFFFFFF),
-            .34,
-          ),
-        },
-      ),
-      [theme, friend],
-    );
+    final MeadowFriend(:art, :coat, :drop) = friend;
     return Transform.translate(
-      offset: Offset(0, size * friend.drop),
-      child: switch (friend.art) {
-        final art? => WiredEmoji.art(art, size: size, palette: palette),
+      offset: Offset(0, size * drop),
+      child: WiredEmoji.art(
+        art,
+        size: size,
+        semanticLabel: semanticLabel ?? '',
+        palette: _palette(WiredTheme.of(context), coat),
         // With a finer pen, as an emoji is drawn to be read when it is small.
-        null => WiredEmoji(
-          friend.emoji,
-          size: size,
-          palette: palette,
-          weight: 160,
+        weight: coat == null ? null : 160,
+      ),
+    );
+  }
+
+  static EmojiPalette _palette(WiredThemeData theme, int? coat) {
+    final night = theme.fillColor.computeLuminance() < .2;
+    return EmojiPalette.skribble.copyWith(
+      colors: {
+        EmojiToken.ink: night
+            ? theme.onColor(theme.markerColor)
+            : theme.borderColor,
+        // Lines against the sky, which is dark at night.
+        EmojiToken.black: theme.borderColor,
+        EmojiToken.white: night
+            ? WiredPalette.mix(theme.textColor, theme.accentAt(4), .86)
+            : theme.fillColor,
+        EmojiToken.pink: theme.accentAt(0),
+        EmojiToken.sky: theme.accentAt(1),
+        EmojiToken.yellow: theme.accentAt(2),
+        EmojiToken.green: theme.accentAt(3),
+        EmojiToken.purple: theme.accentAt(4),
+        EmojiToken.orange: theme.accentAt(5),
+        EmojiToken.coral: theme.accentColor,
+        EmojiToken.cream: WiredPalette.mix(
+          theme.accentAt(5),
+          WiredPalette.paper,
+          .34,
         ),
+        if (coat != null) ...{
+          // Flat, with no shaded side.
+          EmojiToken.pinkShade: theme.accentAt(0),
+          EmojiToken.blue: theme.accentAt(1),
+          EmojiToken.blueShade: theme.accentAt(1),
+          EmojiToken.yellowShade: theme.accentAt(2),
+          EmojiToken.greenShade: theme.accentAt(3),
+          EmojiToken.leaf: theme.accentAt(3),
+          EmojiToken.teal: theme.accentAt(3),
+          EmojiToken.lime: theme.accentAt(2),
+          EmojiToken.orangeShade: theme.accentAt(5),
+          EmojiToken.brown: theme.accentAt(coat),
+          EmojiToken.brownShade: theme.accentAt(coat),
+          EmojiToken.red: theme.accentColor,
+          EmojiToken.redShade: theme.accentColor,
+          EmojiToken.cheek: theme.accentAt(0),
+        },
       },
     );
   }

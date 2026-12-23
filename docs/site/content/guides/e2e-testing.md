@@ -1,9 +1,9 @@
 ---
-title: End-to-End Testing
+title: End-to-end testing
 description: Run Storybook journeys in a real browser, on Android, and in an iOS simulator.
 ---
 
-# End-to-End Testing
+# End-to-end testing
 
 The storybook uses Patrol for real-browser interaction tests. Run from the repository root:
 

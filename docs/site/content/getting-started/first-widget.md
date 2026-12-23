@@ -1,16 +1,16 @@
 ---
-title: Your First Widget
+title: Your first widget
 description: Add WiredButton, WiredInput, and WiredCard to your app step by step. Learn how widgets read from the theme and handle events.
 order: 3
 ---
 
-# Your First Widget
+# Your first widget
 
 This guide walks through adding individual skribble widgets to your app, one at a time. You will learn how each widget reads its appearance from `WiredTheme.of(context)`, how to handle user events, and how to compose widgets into a form layout.
 
 ## Before you start
 
-Make sure you have a working `SkribbleApp`. If not, follow the [Quick Start](/getting-started/quick-start) first. The examples use `HookBuilder`, so add [flutter_hooks](https://pub.dev/packages/flutter_hooks) if you have not yet:
+Make sure you have a working `SkribbleApp`. If not, follow the [Quick start](/getting-started/quick-start) first. The examples use `HookBuilder`, so add [flutter_hooks](https://pub.dev/packages/flutter_hooks) if you have not yet:
 
 ```bash
 flutter pub add flutter_hooks
@@ -93,7 +93,6 @@ WiredInput(
 // Live example: card
 WiredCard(
   color: const Color(0xffff6b4a),
-  fill: true,
   child: Center(child: Text('Make something lovely')),
 )
 ```

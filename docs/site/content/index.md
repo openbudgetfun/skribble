@@ -54,8 +54,8 @@ Use **Find** in the header, or press Command-F on macOS or Ctrl+F elsewhere, to 
 Work through these pages in order to go from zero to a fully themed skribble app:
 
 1. [Installation](/getting-started/installation) -- add the package or set up the workspace for contributing
-2. [Quick Start](/getting-started/quick-start) -- build a minimal app with `SkribbleApp`
-3. [Your First Widget](/getting-started/first-widget) -- add buttons, inputs, and cards step by step
+2. [Quick start](/getting-started/quick-start) -- build a minimal app with `SkribbleApp`
+3. [Your first widget](/getting-started/first-widget) -- add buttons, inputs, and cards step by step
 4. [Theming](/getting-started/theming) -- customize colors, stroke width, roughness, and dark mode
 
 ## Common workflows

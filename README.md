@@ -125,7 +125,7 @@ See [Notebook patterns for forms, lists and multi-step tasks](https://openbudget
 
 <!-- {/docsNotebookStart} -->
 
-The [Quick Start](https://openbudgetfun.github.io/skribble/getting-started/quick-start) builds a full form and a widget test from here, and [Installation](https://openbudgetfun.github.io/skribble/getting-started/installation) covers other typefaces, icons, maps, and charts.
+The [Quick start](https://openbudgetfun.github.io/skribble/getting-started/quick-start) builds a full form and a widget test from here, and [Installation](https://openbudgetfun.github.io/skribble/getting-started/installation) covers other typefaces, icons, maps, and charts.
 
 ## Design with skribble
 

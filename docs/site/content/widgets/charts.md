@@ -94,7 +94,8 @@ HookBuilder(
                 : WiredPriceSeries.candlesticks,
             overlays: indicators.value ? const [WiredSma(period: 5)] : const [],
             panes: const [WiredVolumePane()],
-            style: WiredChartStyle(
+            style: WiredChartStyle.fromTheme(
+              WiredTheme.of(context),
               handDrawn: ink.value,
               roughness: .6 / 2,
             ),

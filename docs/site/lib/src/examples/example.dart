@@ -162,6 +162,10 @@ class LiveExample extends HookWidget {
   /// Compiled expression and generated source metadata.
   final ExampleDefinition definition;
 
+  /// The theme washes a stage can take: neither the code panel's grape, nor
+  /// the yellow that marks a selection.
+  static const _washes = [0, 1, 3, 5];
+
   @override
   Widget build(BuildContext context) {
     final settings = useMemoized(ExampleSettings.new, [id]);
@@ -182,6 +186,13 @@ class LiveExample extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _Stage(
+                  // The same example is always on the same colour, one that
+                  // stands apart from the code below it.
+                  wash:
+                      _washes[id.codeUnits.fold(
+                        0,
+                        (sum, unit) => (sum + unit) % _washes.length,
+                      )],
                   child: Container(
                     key: DocsKeys.preview(id),
                     constraints: const BoxConstraints(minHeight: 120),
@@ -232,30 +243,35 @@ class LiveExample extends HookWidget {
 
 /// Dotted drafting paper behind a live preview, labelled as interactive.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const _Stage({required this.wash, required this.child});
+
+  /// Which of the theme's washes the paper is tinted with.
+  final int wash;
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     return Container(
-      decoration: docsSurface(
-        context,
-        color: WiredTheme.of(context).tintAt(1, amount: .10),
-      ),
+      decoration: docsSurface(context, color: theme.docsPanel(wash)),
       child: Stack(
         children: [
-          const Positioned.fill(
-            child: CustomPaint(painter: _PaperDotsPainter()),
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _PaperDotsPainter(
+                theme.textColor.withValues(alpha: .16),
+              ),
+            ),
           ),
           child,
-          const Positioned(
+          Positioned(
             left: 14,
             top: 10,
             child: ExcludeSemantics(
               child: Text(
                 'Live · try it',
-                style: TextStyle(fontSize: 11, color: docsQuietInk),
+                style: TextStyle(fontSize: 13, color: theme.docsQuietInk),
               ),
             ),
           ),
@@ -266,13 +282,15 @@ class _Stage extends StatelessWidget {
 }
 
 class _PaperDotsPainter extends CustomPainter {
-  const _PaperDotsPainter();
+  const _PaperDotsPainter(this.color);
+
+  final Color color;
 
   static const double _spacing = 16;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0x2e2a1a40);
+    final paint = Paint()..color = color;
     for (var y = _spacing / 2; y < size.height; y += _spacing) {
       for (var x = _spacing / 2; x < size.width; x += _spacing) {
         canvas.drawCircle(Offset(x, y), .9, paint);
@@ -281,7 +299,24 @@ class _PaperDotsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PaperDotsPainter oldDelegate) => false;
+  bool shouldRepaint(_PaperDotsPainter oldDelegate) =>
+      color != oldDelegate.color;
+}
+
+/// The name over an editor, the same for a field and for a choice.
+class _ParameterName extends StatelessWidget {
+  const _ParameterName(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(left: 2, bottom: 4),
+    child: Text(
+      name,
+      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+    ),
+  );
 }
 
 class _ParameterEditor extends HookWidget {
@@ -310,14 +345,26 @@ class _ParameterEditor extends HookWidget {
     final error = useState<String?>(null);
 
     if (parameter == ExampleParameter.enabled) {
-      return DocsAction(
-        dense: true,
-        selected: settings.enabled,
-        onPressed: () {
-          settings.enabled = !settings.enabled;
-          onChanged();
-        },
-        child: Text('enabled: ${settings.enabled}'),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _ParameterName(parameter.name),
+          Wrap(
+            children: [
+              for (final enabled in [true, false])
+                DocsAction(
+                  key: DocsKeys.choice(id, parameter.name, '$enabled'),
+                  dense: true,
+                  selected: settings.enabled == enabled,
+                  onPressed: () {
+                    settings.enabled = enabled;
+                    onChanged();
+                  },
+                  child: Text('$enabled'),
+                ),
+            ],
+          ),
+        ],
       );
     }
 
@@ -325,10 +372,7 @@ class _ParameterEditor extends HookWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            parameter.name,
-            style: const TextStyle(fontSize: 13, color: docsQuietInk),
-          ),
+          _ParameterName(parameter.name),
           Wrap(
             children: [
               for (final MapEntry(key: name, value: pen) in examplePens.entries)
@@ -340,7 +384,7 @@ class _ParameterEditor extends HookWidget {
                     settings.pen = pen;
                     onChanged();
                   },
-                  child: Text(name, style: const TextStyle(fontSize: 12)),
+                  child: Text(name, style: const TextStyle(fontSize: 13)),
                 ),
             ],
           ),
@@ -359,10 +403,7 @@ class _ParameterEditor extends HookWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            parameter.name,
-            style: const TextStyle(fontSize: 13, color: docsQuietInk),
-          ),
+          _ParameterName(parameter.name),
           Wrap(
             children: [
               for (final value in values)
@@ -384,7 +425,7 @@ class _ParameterEditor extends HookWidget {
                     }
                     onChanged();
                   },
-                  child: Text(value.name, style: const TextStyle(fontSize: 12)),
+                  child: Text(value.name, style: const TextStyle(fontSize: 13)),
                 ),
             ],
           ),
@@ -395,9 +436,9 @@ class _ParameterEditor extends HookWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _ParameterName(parameter.name),
         WiredInput(
           controller: controller,
-          labelText: parameter.name,
           semanticLabel: 'Edit ${parameter.name}',
           onChanged: (value) {
             if (parameter == ExampleParameter.label) {
@@ -441,7 +482,10 @@ class _ParameterEditor extends HookWidget {
         if (error.value case final String message)
           Text(
             message,
-            style: const TextStyle(color: Color(0xff95372c), fontSize: 12),
+            style: TextStyle(
+              color: WiredTheme.of(context).errorColor,
+              fontSize: 13,
+            ),
           ),
       ],
     );

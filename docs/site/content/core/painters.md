@@ -23,7 +23,7 @@ Builder(
         painter: WiredRoundedRectangleBase(
           borderRadius: BorderRadius.circular(8),
           borderColor: theme.borderColor,
-          fillColor: const Color(0xffde987d),
+          fillColor: theme.accentAt(5),
           strokeWidth: theme.strokeWidth,
         ),
         fillerType: RoughFilter.hachureFiller,
@@ -145,7 +145,7 @@ Builder(
       height: 140,
       child: WiredCanvas(
         painter: WiredRectangleBase(
-          fillColor: const Color(0xfff6dfd5),
+          fillColor: theme.accentAt(0),
           borderColor: theme.borderColor,
           leftIndent: 10,
           rightIndent: 10,
@@ -206,13 +206,15 @@ Usage:
 // Live example: painter-usage-2
 Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 80,
       height: 80,
       child: WiredCanvas(
         painter: WiredCircleBase(
           diameterRatio: 0.9,
-          fillColor: Color(0xffebc569),
+          fillColor: theme.accentAt(2),
+          borderColor: theme.borderColor,
         ),
         fillerType: RoughFilter.solidFiller,
       ),
@@ -342,18 +344,20 @@ Usage:
 // Live example: painter-usage-4
 Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 240,
       height: 140,
       child: WiredCanvas(
         painter: WiredRoundedRectangleBase(
-          borderRadius: BorderRadius.only(
+          borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20),
             bottomRight: Radius.circular(20),
           ),
-          fillColor: Color(0xFFF5F0E1),
+          fillColor: theme.accentAt(4),
+          borderColor: theme.borderColor,
         ),
-        fillerType: RoughFilter.noFiller,
+        fillerType: RoughFilter.solidFiller,
       ),
     );
   },
@@ -406,8 +410,8 @@ Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
     return SizedBox(
-      width: 16,
-      height: 10,
+      width: 48,
+      height: 30,
       child: WiredCanvas(
         painter: WiredInvertedTriangleBase(
           borderColor: theme.borderColor,
@@ -474,11 +478,15 @@ class WiredCanvas extends HookWidget {
 // Live example: painter-usage-6
 Builder(
   builder: (context) {
-    return const SizedBox(
+    final theme = WiredTheme.of(context);
+    return SizedBox(
       width: 200,
       height: 100,
       child: WiredCanvas(
-        painter: WiredRectangleBase(),
+        painter: WiredRectangleBase(
+          fillColor: theme.accentAt(3),
+          borderColor: theme.borderColor,
+        ),
         fillerType: RoughFilter.hachureFiller,
       ),
     );
@@ -498,7 +506,7 @@ Builder(
       height: 140,
       child: WiredCanvas(
         painter: WiredCircleBase(
-          fillColor: const Color(0xffaecfda),
+          fillColor: theme.accentAt(1),
           borderColor: theme.borderColor,
         ),
         fillerType: RoughFilter.zigZagFiller,

@@ -1,9 +1,9 @@
 ---
-title: App Shell
+title: App shell
 description: SkribbleApp is a widgets-based application shell — the Material-free root for a Skribble app, including its theme, navigation, router, and localization behaviour.
 ---
 
-# App Shell
+# App shell
 
 `SkribbleApp` is the root widget for a Skribble application. It is built on Flutter's widgets-layer `WidgetsApp`, so it does not need `package:flutter/material.dart` or `package:flutter/cupertino.dart` anywhere above your app's home widget. The design system stays a peer of Material and Cupertino instead of a skin over them, and your app no longer has to pretend to be a Material app to run.
 

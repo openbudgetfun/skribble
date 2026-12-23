@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -21,6 +22,21 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WiredDrawer), findsOneWidget);
+    });
+
+    testWidgets("is made of the theme's paper, by day and by night", (
+      tester,
+    ) async {
+      for (final brightness in Brightness.values) {
+        final theme = WiredThemeData.cuddly(brightness: brightness);
+        final pixels = await paintWired(
+          tester,
+          const WiredDrawer(width: 200, child: SizedBox.expand()),
+          theme: theme,
+        );
+        final drawer = tester.getRect(find.byType(WiredDrawer));
+        expect(pixels.at(drawer.center), theme.fillColor);
+      }
     });
 
     testWidgets('renders child content', (tester) async {

@@ -1,12 +1,12 @@
 ---
-title: Code Examples
+title: Code examples
 description: Common patterns and code examples for building apps with skribble's hand-drawn design system.
 order: 5
 ---
 
-# Code Examples
+# Code examples
 
-This page provides code examples for common patterns when building apps with skribble. Each example runs the Flutter expression shown below it. Place the expression inside the page from [Your First Widget](/getting-started/first-widget), a `SkribbleApp` with the `WiredMaterialTheme` builder. Import `package:flutter/widgets.dart`, `package:flutter_hooks/flutter_hooks.dart`, and `package:skribble/skribble.dart`. These examples use local sample data; forms do not submit information and loading does not contact a service.
+This page provides code examples for common patterns when building apps with skribble. Each example runs the Flutter expression shown below it. Place the expression inside the page from [Your first widget](/getting-started/first-widget), a `SkribbleApp` with the `WiredMaterialTheme` builder. Import `package:flutter/widgets.dart`, `package:flutter_hooks/flutter_hooks.dart`, and `package:skribble/skribble.dart`. These examples use local sample data; forms do not submit information and loading does not contact a service.
 
 ## Basic App Structure
 
@@ -329,4 +329,4 @@ LayoutBuilder(
 - [Theming Guide](/getting-started/theming) - Customize the hand-drawn palette
 - [Widget Catalog](/widgets/buttons) - Browse all available Wired widgets
 - [Core Concepts](/core/architecture) - Understand the rough engine and painting system
-- [Migration Guide](/getting-started/migration) - Migrate from Material to skribble
+- [Migration guide](/getting-started/migration) - Migrate from Material to skribble

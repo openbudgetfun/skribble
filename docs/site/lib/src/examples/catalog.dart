@@ -8,10 +8,12 @@ import 'package:skribble_docs_site/src/examples/example.dart';
 import 'package:skribble_emoji/skribble_emoji.dart'
     show
         EmojiSkinTone,
+        MeadowFriend,
         SkribbleEmoji,
         WiredAnimatedEmoji,
         WiredEmoji,
-        WiredEmojiText;
+        WiredEmojiText,
+        WiredMeadowFriend;
 import 'package:skribble_icons_material/skribble_icons_material.dart'
     show MaterialRoughIcons, kMaterialRoughIconsFontFamily;
 import 'package:skribble_maps/skribble_maps.dart';

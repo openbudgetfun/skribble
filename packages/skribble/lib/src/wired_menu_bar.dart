@@ -203,6 +203,7 @@ class WiredCheckboxMenuButton extends HookWidget {
       leadingIcon: _WiredMenuCheckboxIcon(
         tristate: tristate,
         value: value,
+        enabled: onChanged != null,
         semanticLabel: semanticLabel,
       ),
       closeOnActivate: closeOnActivate,
@@ -284,6 +285,7 @@ class WiredRadioMenuButton<T> extends HookWidget {
       leadingIcon: _WiredMenuRadioIcon<T>(
         value: value,
         groupValue: groupValue,
+        enabled: onChanged != null,
         semanticLabel: semanticLabel,
       ),
       closeOnActivate: closeOnActivate,
@@ -297,39 +299,48 @@ class WiredRadioMenuButton<T> extends HookWidget {
 
 /// Controlled hand-drawn checkbox icon for [WiredCheckboxMenuButton].
 ///
-/// Reuses the visual language of `WiredCheckbox` — a rough rectangle
-/// with a transparent scaled Material checkbox inside — but is fully
-/// controlled by [value] (no internal state) so the menu item can drive it.
+/// Reuses the visual language of `WiredCheckbox`, which fills with the
+/// theme's active wash once checked, but is fully controlled by [value] (no
+/// internal state) so the menu item can drive it.
 class _WiredMenuCheckboxIcon extends HookWidget {
   const _WiredMenuCheckboxIcon({
     required this.value,
     required this.tristate,
+    required this.enabled,
     this.semanticLabel,
   });
 
   final bool? value;
   final bool tristate;
+  final bool enabled;
   final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // A tristate box holding null is marked too, with a dash.
+    final marked = value ?? true;
+    final ink = _menuMarkInk(theme, marked: marked, enabled: enabled);
     return Semantics(
       label: semanticLabel,
       checked: value ?? false,
       child: buildWiredElement(
         child: Container(
           padding: EdgeInsets.zero,
-          height: 20.0,
-          width: 27.0,
+          height: 24.0,
+          width: 24.0,
           decoration: RoughBoxDecoration(
             progress: WiredDrawTransition.progressOf(context),
             pressure: WiredInkResponse.pressureOf(context),
             drawConfig: theme.drawConfig,
-            shape: RoughBoxShape.rectangle,
+            shape: RoughBoxShape.roundedRectangle,
+            // Tighter than a full-size checkbox's corners, so a small one
+            // is not mistaken for a radio.
+            borderRadius: BorderRadius.circular(kSkribbleRadiusCheckbox / 2),
+            color: marked && enabled ? theme.activeColor : null,
             borderStyle: RoughDrawingStyle(
-              width: theme.strokeWidth,
-              color: theme.borderColor,
+              width: marked ? theme.strokeWidth : theme.controlStrokeWidth,
+              color: ink,
             ),
           ),
           child: SizedBox(
@@ -337,8 +348,9 @@ class _WiredMenuCheckboxIcon extends HookWidget {
             child: Transform.scale(
               scale: 1.1,
               child: Checkbox(
+                side: BorderSide.none,
                 fillColor: WidgetStateProperty.all(Colors.transparent),
-                checkColor: theme.borderColor,
+                checkColor: marked && enabled ? theme.onActiveColor : ink,
                 tristate: tristate,
                 value: value,
                 onChanged: null,
@@ -351,43 +363,67 @@ class _WiredMenuCheckboxIcon extends HookWidget {
   }
 }
 
+/// The ink of a menu item's checkbox or radio: the full pen's when [marked],
+/// the control pen's when idle, and muted when the item is disabled.
+Color _menuMarkInk(
+  WiredThemeData theme, {
+  required bool marked,
+  required bool enabled,
+}) => !enabled
+    ? theme.disabledTextColor
+    : marked
+    ? theme.borderColor
+    : theme.controlBorderColor;
+
 /// Controlled hand-drawn radio icon for [WiredRadioMenuButton].
 ///
-/// Reuses the visual language of `WiredRadio` — a rough circle with a
-/// hachure-filled selected state — but is fully controlled by
+/// Reuses the visual language of `WiredRadio`, which fills with the theme's
+/// active wash once selected, but is fully controlled by
 /// [groupValue]/[value] (no internal state or gestures).
 class _WiredMenuRadioIcon<T> extends HookWidget {
   const _WiredMenuRadioIcon({
     required this.value,
     required this.groupValue,
+    required this.enabled,
     this.semanticLabel,
   });
 
   final T value;
   final T? groupValue;
+  final bool enabled;
   final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final isSelected = value == groupValue;
+    final dotInk = enabled ? theme.onActiveColor : theme.disabledTextColor;
     return Semantics(
       label: semanticLabel,
       checked: isSelected,
       child: buildWiredElement(
         child: SizedBox(
           height: 24,
-          width: 32,
+          width: 24,
           child: Stack(
             alignment: Alignment.center,
             children: [
               WiredCanvas(
                 painter: WiredCircleBase(
-                  strokeWidth: theme.strokeWidth,
+                  strokeWidth: isSelected
+                      ? theme.strokeWidth
+                      : theme.controlStrokeWidth,
                   diameterRatio: 0.9,
-                  borderColor: theme.borderColor,
+                  fillColor: theme.activeColor,
+                  borderColor: _menuMarkInk(
+                    theme,
+                    marked: isSelected,
+                    enabled: enabled,
+                  ),
                 ),
-                fillerType: RoughFilter.noFiller,
+                fillerType: isSelected && enabled
+                    ? RoughFilter.solidFiller
+                    : RoughFilter.noFiller,
               ),
               if (isSelected)
                 SizedBox(
@@ -396,12 +432,11 @@ class _WiredMenuRadioIcon<T> extends HookWidget {
                   child: WiredCanvas(
                     painter: WiredCircleBase(
                       strokeWidth: theme.strokeWidth,
-                      diameterRatio: 0.85,
-                      fillColor: theme.textColor,
-                      borderColor: theme.borderColor,
+                      diameterRatio: 0.7,
+                      fillColor: dotInk,
+                      borderColor: dotInk,
                     ),
-                    fillerType: RoughFilter.hachureFiller,
-                    fillerConfig: FillerConfig.build(hachureGap: 1.0),
+                    fillerType: RoughFilter.solidFiller,
                   ),
                 ),
             ],

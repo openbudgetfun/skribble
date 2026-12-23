@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -10,6 +11,7 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_docs_site/src/article.dart';
 import 'package:skribble_docs_site/src/comparison_fonts.dart';
 import 'package:skribble_docs_site/src/docs_keys.dart';
+import 'package:skribble_docs_site/src/docs_scene.dart';
 import 'package:skribble_docs_site/src/docs_surface.dart';
 import 'package:skribble_docs_site/src/document.dart';
 import 'package:skribble_docs_site/src/doodle_playground.dart';
@@ -18,9 +20,6 @@ import 'package:skribble_docs_site/src/font_comparison.dart';
 import 'package:skribble_docs_site/src/loading_playground.dart';
 import 'package:skribble_docs_site/src/playground.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-const Color _paper = WiredPalette.paper;
-const Color _ink = WiredPalette.ink;
 
 /// Documentation built from the same Wired components it teaches.
 class DocsApp extends HookWidget {
@@ -36,6 +35,9 @@ class DocsApp extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final roughness = useState(WiredRoughness.playful);
+    // Null follows the reader's device.
+    final brightness = useState<Brightness?>(null);
+    final menuOffset = useRef<double>(0);
     final router = useMemoized(
       () => GoRouter(
         initialLocation: initialLocation,
@@ -51,47 +53,42 @@ class DocsApp extends HookWidget {
               ),
             ),
         ],
-        errorBuilder: (context, state) => WiredScaffold(
-          backgroundColor: _paper,
-          body: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('This page wandered off.'),
-                const SizedBox(height: 20),
-                WiredButton(
-                  onPressed: () => context.go('/'),
-                  child: const Text('Back to Skribble'),
-                ),
-              ],
-            ),
-          ),
-        ),
+        errorBuilder: (context, state) => const _LostPage(),
       ),
       [documents, initialLocation],
     );
     useEffect(() => router.dispose, [router]);
 
+    // Noto has no arrows (the "Next →" links, the find buttons), so
+    // they come from the Mono face that is already loaded for code instead
+    // of a 380 KB symbols font downloaded from Google Fonts.
+    WiredThemeData theme(Brightness brightness) => WiredThemeData.cuddly(
+      brightness: brightness,
+      roughnessLevel: roughness.value,
+    ).copyWith(fontFamilyFallback: const [_arrowFallback]);
+
     return WiredMaterialApp.router(
       routerConfig: router,
       title: 'skribble — make something delightful',
-      // Noto has no arrows (the "Next →" links, the find buttons), so
-      // they come from the Mono face that is already loaded for code instead
-      // of a 380 KB symbols font downloaded from Google Fonts.
-      wiredTheme: WiredThemeData.cuddly(
-        roughnessLevel: roughness.value,
-      ).copyWith(fontFamilyFallback: const [_arrowFallback]),
+      wiredTheme: theme(
+        brightness.value ?? MediaQuery.platformBrightnessOf(context),
+      ),
       builder: (context, child) => DefaultTextStyle(
         style: TextStyle(
           // The theme's typeface by its full asset name, whichever package
           // bundles it (Noto by default).
           fontFamily: WiredTheme.of(context).qualifiedFontFamily,
           fontFamilyFallback: const [_arrowFallback],
-          color: _ink,
+          color: WiredTheme.of(context).textColor,
           fontSize: 16,
           height: 1.65,
         ),
-        child: _DocsRoughness(value: roughness, child: child!),
+        child: _DocsSettings(
+          roughness: roughness,
+          brightness: brightness,
+          menuOffset: menuOffset,
+          child: child!,
+        ),
       ),
     );
   }
@@ -100,21 +97,111 @@ class DocsApp extends HookWidget {
 /// The loaded font that draws the arrows Noto lacks.
 const _arrowFallback = 'SkribbleMonoPlayful';
 
-class _DocsRoughness extends InheritedWidget {
-  const _DocsRoughness({required this.value, required super.child});
+/// What a reader can change about every page.
+class _DocsSettings extends InheritedWidget {
+  const _DocsSettings({
+    required this.roughness,
+    required this.brightness,
+    required this.menuOffset,
+    required super.child,
+  });
 
-  final ValueNotifier<WiredRoughness> value;
+  final ValueNotifier<WiredRoughness> roughness;
+
+  /// Day or night, or null to follow the reader's device.
+  final ValueNotifier<Brightness?> brightness;
+
+  /// How far the menu is scrolled, so it stays put from page to page.
+  final ObjectRef<double> menuOffset;
+
+  static _DocsSettings of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_DocsSettings>()!;
 
   @override
-  bool updateShouldNotify(_DocsRoughness oldWidget) => value != oldWidget.value;
+  bool updateShouldNotify(_DocsSettings oldWidget) =>
+      roughness != oldWidget.roughness || brightness != oldWidget.brightness;
 }
 
-class _RoughnessPicker extends StatelessWidget {
-  const _RoughnessPicker();
+/// Turns day to night, and back.
+class _DayNightSwitch extends HookWidget {
+  const _DayNightSwitch();
 
   @override
   Widget build(BuildContext context) {
-    final state = context.dependOnInheritedWidgetOfExactType<_DocsRoughness>()!;
+    final theme = WiredTheme.of(context);
+    final night = theme.isNight;
+    return SelectionContainer.disabled(
+      child: DocsAction(
+        key: DocsKeys.dayNight,
+        onPressed: () => _DocsSettings.of(context).brightness.value = night
+            ? Brightness.light
+            : Brightness.dark,
+        child: Semantics(
+          label: night ? 'Switch to day' : 'Switch to night',
+          child: WiredDoodle(
+            kind: night ? WiredDoodleKind.sun : WiredDoodleKind.moon,
+            size: 26,
+            seed: 3,
+            fillColor: theme.markerColor,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What a link to nowhere finds.
+class _LostPage extends HookWidget {
+  const _LostPage();
+
+  @override
+  Widget build(BuildContext context) => WiredScaffold(
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(22),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 820, maxHeight: 380),
+          child: DocsHero(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'This page wandered off.',
+                  style: TextStyle(
+                    fontSize: MediaQuery.sizeOf(context).width < 720 ? 32 : 40,
+                    height: 1.15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'It may have moved. The home page has a menu of them all.',
+                  style: TextStyle(fontSize: 18, height: 1.45),
+                ),
+                const SizedBox(height: 18),
+                WiredFilledButton(
+                  onPressed: () => context.go('/'),
+                  child: const Text('Back to Skribble'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _RoughnessPicker extends StatelessWidget {
+  const _RoughnessPicker({this.dense = false});
+
+  /// Whether the choices are for a pointer rather than a finger.
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = _DocsSettings.of(context);
+    final theme = WiredTheme.of(context);
 
     return SelectionContainer.disabled(
       child: Semantics(
@@ -125,22 +212,22 @@ class _RoughnessPicker extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 2,
           children: [
-            const ExcludeSemantics(
+            ExcludeSemantics(
               child: Padding(
-                padding: EdgeInsets.only(right: 6),
+                padding: const EdgeInsets.only(right: 6),
                 child: Text(
                   'Pen',
-                  style: TextStyle(fontSize: 12, color: docsQuietInk),
+                  style: TextStyle(fontSize: 13, color: theme.docsQuietInk),
                 ),
               ),
             ),
             for (final level in WiredRoughness.values)
               DocsAction(
                 key: DocsKeys.roughness(level.name),
-                dense: true,
-                selected: WiredTheme.of(context).roughnessLevel == level,
+                dense: dense,
+                selected: theme.roughnessLevel == level,
                 onPressed: () {
-                  state.value.value = level;
+                  state.roughness.value = level;
                   unawaited(loadMonoFontsFor(level));
                 },
                 child: Text(
@@ -211,6 +298,8 @@ class _DocsPage extends HookWidget {
       },
       [document],
     );
+    final theme = WiredTheme.of(context);
+    final section = DocsSection.of(document);
     final width = MediaQuery.sizeOf(context).width;
     final wide = width >= 1050;
     final showContents = width >= 1440 && headings.isNotEmpty;
@@ -351,11 +440,75 @@ class _DocsPage extends HookWidget {
     }
 
     final navigation = _Navigation(
-      documents: documents,
+      documents: reading,
       currentPath: document.path,
+      dense: wide,
       query: query.value,
       onQuery: (value) => query.value = value,
       onNavigate: navigate,
+    );
+
+    final article = Padding(
+      padding: EdgeInsets.fromLTRB(wide ? 46 : 22, 28, wide ? 46 : 22, 28),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 820),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (document.path == '/') Playground(onNavigate: navigate),
+              Row(
+                children: [
+                  Expanded(
+                    child: document.path == '/'
+                        ? const SizedBox.shrink()
+                        : DocsSectionName(section),
+                  ),
+                  DocsAction(
+                    key: DocsKeys.copyPage,
+                    onPressed: () async {
+                      await Clipboard.setData(
+                        ClipboardData(text: document.source),
+                      );
+                      if (context.mounted) copied.value = true;
+                    },
+                    child: Text(copied.value ? 'Copied!' : 'Copy page'),
+                  ),
+                ],
+              ),
+              DocArticle(
+                document: document,
+                onLink: navigate,
+                anchors: anchors,
+                findQuery: findOpen.value ? findQuery : '',
+                blockKeys: blockKeys,
+                // What a page is about comes before its words.
+                lead: switch (document.path) {
+                  '/core/font-comparison' => const FontComparison(),
+                  '/core/motion' => const MotionPlayground(),
+                  '/widgets/loading' => const LoadingPlayground(),
+                  '/widgets/flourishes' => const DoodlePlayground(),
+                  _ => null,
+                },
+              ),
+              const SizedBox(height: 40),
+              _Pager(
+                previous: readingIndex > 0 ? reading[readingIndex - 1] : null,
+                next: readingIndex >= 0 && readingIndex < reading.length - 1
+                    ? reading[readingIndex + 1]
+                    : null,
+                onNavigate: navigate,
+              ),
+              const SizedBox(height: 28),
+              Text(
+                'Made with Skribble. Including this page.',
+                style: TextStyle(fontSize: 14, color: theme.docsQuietInk),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
 
     final findInput = WiredCupertinoSearchTextField(
@@ -395,7 +548,6 @@ class _DocsPage extends HookWidget {
     ];
 
     final page = WiredScaffold(
-      backgroundColor: _paper,
       bodyPadding: EdgeInsets.zero,
       body: SafeArea(
         child: Column(
@@ -403,9 +555,6 @@ class _DocsPage extends HookWidget {
             Container(
               height: _headerHeight,
               padding: EdgeInsets.symmetric(horizontal: wide ? 24 : 18),
-              decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: docsRule)),
-              ),
               child: LayoutBuilder(
                 builder: (context, header) => Row(
                   children: [
@@ -443,7 +592,7 @@ class _DocsPage extends HookWidget {
                           ),
                           if (width >= 1200) ...[
                             const SizedBox(width: 18),
-                            const Flexible(
+                            Flexible(
                               child: Text(
                                 'A little ink. A lot of possibility.',
                                 maxLines: 1,
@@ -451,7 +600,7 @@ class _DocsPage extends HookWidget {
                                 softWrap: false,
                                 style: TextStyle(
                                   fontSize: 13,
-                                  color: docsQuietInk,
+                                  color: theme.docsQuietInk,
                                 ),
                               ),
                             ),
@@ -472,10 +621,11 @@ class _DocsPage extends HookWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (wide) ...[
-                              const _RoughnessPicker(),
+                              const _RoughnessPicker(dense: true),
                               const SizedBox(width: 12),
                               const _HeaderRule(),
                               const SizedBox(width: 8),
+                              const _DayNightSwitch(),
                             ],
                             DocsAction(
                               key: DocsKeys.find,
@@ -510,19 +660,21 @@ class _DocsPage extends HookWidget {
                 ),
               ),
             ),
+            const DocsRule(),
             if (!wide)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 2),
-                child: _RoughnessPicker(),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [_RoughnessPicker(), _DayNightSwitch()],
+                ),
               ),
             if (findOpen.value)
-              Container(
+              Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 8,
-                ),
-                decoration: const BoxDecoration(
-                  border: Border(bottom: BorderSide(color: docsRule)),
                 ),
                 child: width < 600
                     ? Column(
@@ -543,113 +695,36 @@ class _DocsPage extends HookWidget {
                         ],
                       ),
               ),
+            if (findOpen.value) const DocsRule(),
             Expanded(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (wide) SizedBox(width: 254, child: navigation),
+                  if (wide) ...[
+                    SizedBox(width: 254, child: navigation),
+                    const DocsRule(vertical: true),
+                  ],
                   Expanded(
                     child: !wide && navigationOpen.value
                         ? navigation
-                        : SingleChildScrollView(
-                            key: const ValueKey('document-scroll'),
-                            controller: scroll,
-                            padding: EdgeInsets.fromLTRB(
-                              wide ? 46 : 22,
-                              32,
-                              wide ? 46 : 22,
-                              70,
-                            ),
-                            child: Align(
-                              alignment: Alignment.topCenter,
+                        : LayoutBuilder(
+                            builder: (context, column) => SingleChildScrollView(
+                              key: const ValueKey('document-scroll'),
+                              controller: scroll,
                               child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 820,
+                                // A short page still ends at the foot of the
+                                // window.
+                                constraints: BoxConstraints(
+                                  minHeight: column.maxHeight,
                                 ),
                                 child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    if (document.path == '/' ||
-                                        document.path == '/showcase/overview')
-                                      const Playground(),
-                                    if (document.path ==
-                                        '/core/font-comparison')
-                                      const FontComparison(),
-                                    if (document.path == '/core/motion')
-                                      const MotionPlayground(),
-                                    if (document.path == '/widgets/loading')
-                                      const LoadingPlayground(),
-                                    if (document.path == '/widgets/flourishes')
-                                      const DoodlePlayground(),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            document.path == '/'
-                                                ? ''
-                                                : document.path
-                                                      .split('/')
-                                                      .where(
-                                                        (part) =>
-                                                            part.isNotEmpty,
-                                                      )
-                                                      .join(' / '),
-                                            style: const TextStyle(
-                                              fontSize: 12,
-                                              color: docsQuietInk,
-                                            ),
-                                          ),
-                                        ),
-                                        DocsAction(
-                                          key: DocsKeys.copyPage,
-                                          onPressed: () async {
-                                            await Clipboard.setData(
-                                              ClipboardData(
-                                                text: document.source,
-                                              ),
-                                            );
-                                            if (context.mounted) {
-                                              copied.value = true;
-                                            }
-                                          },
-                                          child: Text(
-                                            copied.value
-                                                ? 'Copied!'
-                                                : 'Copy page',
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    DocArticle(
-                                      document: document,
-                                      onLink: navigate,
-                                      anchors: anchors,
-                                      findQuery: findOpen.value
-                                          ? findQuery
-                                          : '',
-                                      blockKeys: blockKeys,
-                                    ),
-                                    const SizedBox(height: 40),
-                                    _Pager(
-                                      previous: readingIndex > 0
-                                          ? reading[readingIndex - 1]
-                                          : null,
-                                      next:
-                                          readingIndex >= 0 &&
-                                              readingIndex < reading.length - 1
-                                          ? reading[readingIndex + 1]
-                                          : null,
-                                      onNavigate: navigate,
-                                    ),
-                                    const SizedBox(height: 28),
-                                    const Text(
-                                      'Made with Skribble. Including this page.',
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: docsQuietInk,
-                                      ),
-                                    ),
+                                    article,
+                                    DocsLawn(seed: document.path.length),
                                   ],
                                 ),
                               ),
@@ -658,18 +733,21 @@ class _DocsPage extends HookWidget {
                   ),
                   if (showContents)
                     SizedBox(
-                      width: 218,
+                      width: 240,
                       child: ListView(
                         padding: const EdgeInsets.fromLTRB(8, 34, 20, 16),
                         children: [
-                          const Padding(
-                            padding: EdgeInsets.only(left: 8, bottom: 10),
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              left: 8,
+                              bottom: 10,
+                            ),
                             child: Text(
                               'On this page',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                                color: docsQuietInk,
+                                fontSize: 13,
+                                color: theme.docsQuietInk,
                               ),
                             ),
                           ),
@@ -728,26 +806,12 @@ String _searchableBlock(md.Node node) {
   );
 }
 
-/// Sidebar groups in reading order, keyed by the first path segment.
-const Map<String, String> _groups = {
-  '': 'Welcome',
-  'getting-started': 'Start making',
-  'core': 'The good stuff',
-  'widgets': 'Your toolbox',
-  'guides': 'Go a little further',
-  'showcase': 'Made of possibilities',
-  'reference': 'Under the hood',
-};
-
-String _groupOf(DocDocument document) =>
-    document.path.split('/').where((part) => part.isNotEmpty).firstOrNull ?? '';
-
 /// Documents in the order the sidebar lists them, which is also the order the
 /// previous and next links walk through.
 List<DocDocument> docsReadingOrder(List<DocDocument> documents) => [
-  for (final group in _groups.keys)
+  for (final section in DocsSection.values)
     ..._inPageOrder(
-      documents.where((document) => _groupOf(document) == group),
+      documents.where((document) => DocsSection.of(document) == section),
     ),
 ];
 
@@ -773,70 +837,103 @@ class _Navigation extends HookWidget {
   const _Navigation({
     required this.documents,
     required this.currentPath,
+    required this.dense,
     required this.query,
     required this.onQuery,
     required this.onNavigate,
   });
   final List<DocDocument> documents;
   final String currentPath;
+
+  /// Whether the rows are for a pointer rather than a finger.
+  final bool dense;
   final String query;
   final ValueChanged<String> onQuery;
   final ValueChanged<String> onNavigate;
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 22, 16, 32),
-      children: [
-        WiredInput(
-          key: DocsKeys.search,
-          hintText: 'Find a page…',
-          hintStyle: const TextStyle(color: docsQuietInk),
-          semanticLabel: 'Find a documentation page',
-          onChanged: onQuery,
-        ),
-        const SizedBox(height: 8),
-        for (final group in _groups.entries) ...[
-          if (documents.any((document) => _matches(document, group.key))) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 22, 0, 4),
-              child: Text(
-                group.value,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: docsQuietInk,
-                ),
-              ),
-            ),
-            for (final document in documents.where(
-              (document) => _matches(document, group.key),
-            ))
+    final theme = WiredTheme.of(context);
+    final offset = _DocsSettings.of(context).menuOffset;
+    final scroll = useScrollController(initialScrollOffset: offset.value);
+    final current = useMemoized(GlobalKey.new);
+    useEffect(() {
+      void remember() => offset.value = scroll.offset;
+      scroll.addListener(remember);
+      // A page opened by its address may lie further down the menu.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final page = current.currentContext?.findRenderObject();
+        if (page == null || !scroll.hasClients) return;
+        final viewport = RenderAbstractViewport.of(page);
+        double reveal(double alignment) =>
+            viewport.getOffsetToReveal(page, alignment).offset;
+        if (scroll.offset > reveal(0) || scroll.offset < reveal(1)) {
+          scroll.jumpTo(
+            reveal(.5).clamp(0, scroll.position.maxScrollExtent),
+          );
+        }
+      });
+      return () => scroll.removeListener(remember);
+    }, [scroll]);
+
+    final pages = SingleChildScrollView(
+      controller: scroll,
+      padding: const EdgeInsets.fromLTRB(18, 0, 16, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final section in DocsSection.values) ...[
+            if (documents.any((document) => _matches(document, section))) ...[
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 1),
-                child: DocsAction(
-                  key: DocsKeys.page(document.path),
-                  dense: true,
-                  selected: currentPath == document.path,
-                  link: true,
-                  onPressed: () => onNavigate(document.path),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
+                padding: const EdgeInsets.fromLTRB(8, 20, 0, 4),
+                child: DocsSectionName(section),
+              ),
+              for (final document in documents.where(
+                (document) => _matches(document, section),
+              ))
+                Padding(
+                  key: document.path == currentPath ? current : null,
+                  padding: const EdgeInsets.symmetric(vertical: 1),
+                  child: DocsAction(
+                    key: DocsKeys.page(document.path),
+                    dense: dense,
+                    selected: currentPath == document.path,
+                    link: true,
+                    onPressed: () => onNavigate(document.path),
                     child: Text(
                       docsNavigationTitle(document),
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ),
                 ),
-              ),
+            ],
           ],
         ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Search stays in reach, however far down the menu a page is.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 18, 16, 14),
+          child: WiredInput(
+            key: DocsKeys.search,
+            hintText: 'Find a page…',
+            hintStyle: TextStyle(color: theme.docsQuietInk),
+            semanticLabel: 'Find a documentation page',
+            onChanged: onQuery,
+          ),
+        ),
+        const DocsRule(),
+        Expanded(child: pages),
       ],
     );
   }
 
-  bool _matches(DocDocument document, String group) =>
-      _groupOf(document) == group &&
+  bool _matches(DocDocument document, DocsSection section) =>
+      DocsSection.of(document) == section &&
       '${document.title} ${document.source}'.toLowerCase().contains(
         query.toLowerCase(),
       );
@@ -883,7 +980,10 @@ class _NavigationLink extends HookWidget {
             decoration: focused.value
                 ? RoughBoxDecoration(
                     drawConfig: WiredTheme.of(context).drawConfig,
-                    borderStyle: const RoughDrawingStyle(color: _ink, width: 2),
+                    borderStyle: RoughDrawingStyle(
+                      color: WiredTheme.of(context).borderColor,
+                      width: 2,
+                    ),
                   )
                 : null,
             child: child,
@@ -901,8 +1001,11 @@ class _HeaderRule extends StatelessWidget {
   const _HeaderRule();
 
   @override
-  Widget build(BuildContext context) =>
-      const SizedBox(width: 1, height: 24, child: ColoredBox(color: docsRule));
+  Widget build(BuildContext context) => SizedBox(
+    width: 1,
+    height: 24,
+    child: ColoredBox(color: WiredTheme.of(context).docsRule),
+  );
 }
 
 /// One "On this page" link; subsections sit indented behind a hairline.
@@ -922,6 +1025,7 @@ class _ContentsEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     final entry = _NavigationLink(
       onActivate: onActivate,
       selected: active,
@@ -929,14 +1033,14 @@ class _ContentsEntry extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: active
-            ? docsSurface(context, color: WiredPalette.sunshine, radius: 6)
+            ? docsSurface(context, color: theme.markerColor, radius: 6)
             : null,
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 13,
             height: 1.45,
-            color: active ? _ink : docsQuietInk,
+            color: active ? theme.onMarkerColor : theme.docsQuietInk,
             fontWeight: nested ? FontWeight.normal : FontWeight.w600,
           ),
         ),
@@ -949,8 +1053,8 @@ class _ContentsEntry extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(left: 10),
       padding: const EdgeInsets.only(left: 6),
-      decoration: const BoxDecoration(
-        border: Border(left: BorderSide(color: docsRule)),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: theme.docsRule)),
       ),
       child: entry,
     );
@@ -971,16 +1075,22 @@ class _Pager extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
     Widget card(DocDocument? document, {required bool forward}) {
       if (document == null) return const Expanded(child: SizedBox.shrink());
       return Expanded(
         child: Container(
-          decoration: docsFrame(context),
+          // In the colour of the section it leads to.
+          decoration: docsFrame(
+            context,
+            color: theme.docsPanel(DocsSection.of(document).wash),
+          ),
           child: DocsAction(
             key: forward ? DocsKeys.nextPage : DocsKeys.previousPage,
             link: true,
             onPressed: () => onNavigate(document.path),
-            child: Padding(
+            child: Container(
+              width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               child: Column(
                 crossAxisAlignment: forward
@@ -989,7 +1099,10 @@ class _Pager extends StatelessWidget {
                 children: [
                   Text(
                     forward ? 'Next →' : '← Previous',
-                    style: const TextStyle(fontSize: 12, color: docsQuietInk),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: theme.docsQuietInk,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(

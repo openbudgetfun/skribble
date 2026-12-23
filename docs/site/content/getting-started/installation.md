@@ -39,7 +39,7 @@ import 'package:skribble/skribble.dart';
 
 <!-- {/docsInstallSection} -->
 
-That is the whole setup. Continue with the [Quick Start](/getting-started/quick-start) to build and run your first hand-drawn screen.
+That is the whole setup. Continue with the [Quick start](/getting-started/quick-start) to build and run your first hand-drawn screen.
 
 ## Choose another typeface
 
@@ -160,6 +160,6 @@ The [Contributing](/reference/contributing) guide lists the workspace commands, 
 
 ## Next steps
 
-- [Quick Start](/getting-started/quick-start) -- build and run your first skribble app
-- [Your First Widget](/getting-started/first-widget) -- add buttons, inputs, cards, and checkboxes
+- [Quick start](/getting-started/quick-start) -- build and run your first skribble app
+- [Your first widget](/getting-started/first-widget) -- add buttons, inputs, cards, and checkboxes
 - [Theming](/getting-started/theming) -- customize the hand-drawn palette

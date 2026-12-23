@@ -1454,6 +1454,8 @@ The website deploys with releases, not with every push to `main`. `skribble_site
 1. Pages are discovered from `docs/site/content/**/*.md`; the navigation groups by the first path segment (`core/`, `guides/`, `reference/`, ...), so a new Markdown file needs no registration
 2. A new content directory must be added to the `assets:` list in `docs/site/pubspec.yaml`
 3. Update internal cross-links between pages
+4. Follow `docs/site/DESIGN.md`, and update it when the look changes. Take every colour from the theme, in live examples too, and look at the page by day, by night, and on a phone
+5. Give a new content directory a `DocsSection` in `docs/site/lib/src/docs_scene.dart`, and a new storybook page an animal in `storybookFriend`
 
 **When you change the architecture, layer boundaries, or Material dependencies:**
 

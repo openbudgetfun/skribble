@@ -4,7 +4,6 @@ part of 'catalog.dart';
 Widget _cupertinoListTile(ExampleSettings settings) => WiredCupertinoListTile(
   title: Text(settings.label),
   subtitle: const Text('Saved for a rainy day'),
-  backgroundColor: const Color(0xffdde4c9),
   onTap: () {},
 );
 

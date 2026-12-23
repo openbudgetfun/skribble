@@ -41,7 +41,7 @@ class DoodlePlayground extends HookWidget {
               seed: seed.value,
               size: 180,
               strokeWidth: 3,
-              fillColor: WiredPalette.peach,
+              fillColor: WiredTheme.of(context).accentAt(selected.value.index),
               semanticLabel: '${selected.value.name}, drawing ${seed.value}',
             ),
           ),

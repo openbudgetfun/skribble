@@ -391,7 +391,7 @@ HookBuilder(
 
 ## WiredDrawer
 
-A hand-drawn drawer panel with a sketchy border, suitable for side menus.
+A hand-drawn drawer panel with a sketchy border, suitable for side menus. It opens on the theme's paper (`fillColor`), so it matches the page by day and by night, as `WiredNavigationDrawer` does.
 
 ```dart
 // Live example: drawer
@@ -604,7 +604,7 @@ HookBuilder(
 ### Notes
 
 - The toggle follows Material's cycle: `false → true`, `true → (tristate ? null : false)`, `null → true`.
-- The icon reuses the rough-frame checkbox visual (`RoughBoxDecoration` frame around a transparent checkbox) and participates in menu anchoring via `MenuItemButton`.
+- The icon is a small `WiredCheckbox`: an idle box is outlined with the control pen, a checked or indeterminate one fills with the theme's `activeColor`, and a disabled one is muted. It participates in menu anchoring via `MenuItemButton`.
 - The item reports `checked` semantics for screen readers.
 
 ---
@@ -648,7 +648,7 @@ HookBuilder(
 
 ### Notes
 
-- The leading icon draws a rough `WiredCircleBase` ring plus a hachure-filled inner dot when selected — the same visual language as `WiredRadio`.
+- The leading icon draws a rough `WiredCircleBase` ring, and fills with the theme's `activeColor` around a dot when selected, the same visual language as `WiredRadio`. An idle ring uses the control pen, and a disabled one is muted.
 - Reports `checked` semantics so screen readers announce the group state.
 
 ---

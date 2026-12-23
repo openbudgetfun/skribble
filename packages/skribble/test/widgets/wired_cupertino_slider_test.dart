@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -101,6 +102,43 @@ void main() {
       expect(changed, isNotNull);
       final remainder = (changed! * 4).round() / 4;
       expect(remainder, changed);
+    });
+
+    testWidgets('colours in the chosen part and nothing else', (tester) async {
+      final theme = WiredThemeData.cuddly();
+      for (final (direction, chosenFirst) in [
+        (TextDirection.ltr, true),
+        (TextDirection.rtl, false),
+      ]) {
+        final pixels = await paintWired(
+          tester,
+          SizedBox(
+            width: 300,
+            child: WiredCupertinoSlider(value: .5, onChanged: (_) {}),
+          ),
+          theme: theme,
+          textDirection: direction,
+        );
+        final track = tester.getRect(find.byType(WiredCupertinoSlider));
+        final left = Rect.fromLTRB(
+          track.left,
+          track.top,
+          track.center.dx - 16,
+          track.bottom,
+        );
+        final right = Rect.fromLTRB(
+          track.center.dx + 16,
+          track.top,
+          track.right,
+          track.bottom,
+        );
+        final (chosen, rest) = chosenFirst ? (left, right) : (right, left);
+        expect(
+          pixels.count(theme.activeColor, within: chosen),
+          greaterThan(200),
+        );
+        expect(pixels.count(theme.activeColor, within: rest), 0);
+      }
     });
 
     testWidgets('renders with custom active color', (tester) async {

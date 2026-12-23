@@ -1,19 +1,19 @@
 ---
-title: Live Showcase
+title: Live showcase
 description: Preview every hand-drawn widget, icon, emoji, and font glyph live in the browser — no install required.
 ---
 
-# Live Showcase
+# Live showcase
 
 The complete skribble storybook runs as a web build on this site. Every widget category, all 8,800+ roughened Material icons, the curated icon sets, the 3,963 hand-drawn emoji, and the letters of every bundled font are interactive in your browser — no install required.
 
 ## Open the live storybook
 
-**[▶ Open the interactive storybook](../../storybook/)**
+**[Open the interactive storybook](../../storybook/)**
 
 Make a sticker on the opening screen. Pick **Next design** to swap the drawing, slide **Size** and switch **Sparkles** on or off. Press **Stamp it!** to keep a print. The last four stay side by side for comparison, newest first.
 
-Every page opens on a meadow of its own, with its own sky and its own animal. On a wide window, each card under **Widgets** is a postcard of the page it opens.
+Every page opens on a meadow of its own, with its own sky and its own animal. Pick a postcard to go there.
 
 | Section                   | Link                                               | Who lives there                  |
 | ------------------------- | -------------------------------------------------- | -------------------------------- |

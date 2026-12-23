@@ -1,9 +1,9 @@
 ---
-title: Loaders and skeletons
+title: Loading and skeletons
 description: Animated ink, moving doodles, and pencil-hatched skeletons for loading states.
 ---
 
-# Loaders and skeletons
+# Loading and skeletons
 
 Use `WiredLoader` for an unknown wait, `WiredSkeleton` to reserve space, and `WiredSkeletonOverlay` to retain a component's layout while hiding its content. For known completion percentages, use [progress indicators](/widgets/feedback).
 

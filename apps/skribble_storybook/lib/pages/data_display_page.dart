@@ -4,7 +4,6 @@ import 'package:skribble/skribble.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
-import 'package:skribble_storybook/components/meadow_friend.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/components/picked_note.dart';

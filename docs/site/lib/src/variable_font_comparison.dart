@@ -208,7 +208,7 @@ class _Preview extends HookWidget {
           key: specimenKey,
           style: style.copyWith(
             inherit: false,
-            color: const Color(0xff2a1a40),
+            color: WiredTheme.of(context).textColor,
             fontSize: 28,
             height: 1.5,
           ),

@@ -91,7 +91,7 @@ void main() {
     await tester.enterText(input, '2');
     await tester.pumpAndSettle();
     expect(tester.widget<WiredSlider>(find.byType(WiredSlider)).value, .25);
-    await tester.tap(find.text('enabled: true'));
+    await tester.tap(find.text('false'));
     await tester.pumpAndSettle();
     expect(
       tester.widget<WiredSlider>(find.byType(WiredSlider)).onChanged,
