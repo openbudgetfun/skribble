@@ -176,6 +176,8 @@ final class WiredSvgIconData {
 }
 ```
 
+`width` and `height` are the size of the source's `viewBox`, which has to start at `0 0`; the [icon generator](/guides/custom-icons) moves a drawing that starts anywhere else. The pen that outlines and fills a shape is the same at a given icon size, whether the source is drawn on 24 units or 960.
+
 ### Primitive types
 
 | Type                       | Factory                              | Description                                |

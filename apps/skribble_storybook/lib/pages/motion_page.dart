@@ -196,11 +196,15 @@ class _WiredMotionPageState extends State<WiredMotionPage>
                 }
               : null,
         ),
-        Text(
-          key: MotionKeys.status,
-          !motion
-              ? 'Motion off · every line is complete'
-              : 'Pen ${(100 * _controller.value).round()}% · $_notes ideas kept',
+        Padding(
+          padding: _besideInk,
+          child: Text(
+            key: MotionKeys.status,
+            !motion
+                ? 'Motion off · every line is complete'
+                : 'Pen ${(100 * _controller.value).round()}% · '
+                      '$_notes ideas kept',
+          ),
         ),
         const SizedBox(height: 8),
         HangingInk(
@@ -331,6 +335,9 @@ class _Note extends StatelessWidget {
   }
 }
 
+/// Words under a control start where its ink does, a little inside its box.
+const EdgeInsetsDirectional _besideInk = EdgeInsetsDirectional.only(start: 3);
+
 /// Four butterflies crossing the same field, each on a curve of its own.
 class _Race extends HookWidget {
   const _Race();
@@ -355,7 +362,7 @@ class _Race extends HookWidget {
             children: [
               SizedBox(
                 width: MediaQuery.textScalerOf(context).scale(70),
-                child: Text(name),
+                child: Padding(padding: _besideInk, child: Text(name)),
               ),
               Expanded(
                 child: ExcludeSemantics(

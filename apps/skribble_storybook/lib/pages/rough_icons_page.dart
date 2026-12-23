@@ -204,12 +204,11 @@ class _FamilyCard extends StatelessWidget {
                   child: _StyleButton(
                     style,
                     family: family,
+                    // An icon drawn only one way has the card to itself.
+                    alone: family.styles.length == 1,
                     onTap: () => onOpen(style),
                   ),
                 ),
-              // An icon with fewer styles leaves the rest of its card free.
-              if (family.styles.length < 4)
-                Spacer(flex: 4 - family.styles.length),
             ],
           ),
         ),
@@ -220,7 +219,12 @@ class _FamilyCard extends StatelessWidget {
 
 /// One style of an icon, with its name under it.
 class _StyleButton extends HookWidget {
-  const _StyleButton(this.style, {required this.family, required this.onTap});
+  const _StyleButton(
+    this.style, {
+    required this.family,
+    required this.alone,
+    required this.onTap,
+  });
 
   /// The button's height, less its line of text.
   static const double chrome = 8 + _iconSize + 6 + 8;
@@ -229,6 +233,10 @@ class _StyleButton extends HookWidget {
 
   final _IconStyle style;
   final _IconFamily family;
+
+  /// Whether the icon has no other style, so it needs no name for this one.
+  final bool alone;
+
   final VoidCallback onTap;
 
   @override
@@ -273,19 +281,20 @@ class _StyleButton extends HookWidget {
                     children: [
                       _RoughIcon(
                         style.codePoint,
-                        size: _iconSize,
+                        size: alone ? 1.4 * _iconSize : _iconSize,
                         wash: family.wash,
                       ),
-                      Text(
-                        style.name,
-                        style: TextStyle(
-                          fontSize: _FamilyCard.styleSize,
-                          height: 1.3,
-                          color: theme.secondaryTextColor,
+                      if (!alone)
+                        Text(
+                          style.name,
+                          style: TextStyle(
+                            fontSize: _FamilyCard.styleSize,
+                            height: 1.3,
+                            color: theme.secondaryTextColor,
+                          ),
+                          maxLines: 1,
+                          softWrap: false,
                         ),
-                        maxLines: 1,
-                        softWrap: false,
-                      ),
                     ],
                   ),
                 ),

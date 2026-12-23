@@ -1036,12 +1036,12 @@ class ShowcasePanel extends HookWidget {
         child: child,
       ),
     );
-    // After dark the outline is what says which wash the panel is. It keeps
-    // the fine pen that panels have by day.
+    // After dark the outline is what says which wash the panel is, so it is
+    // drawn in the whole wash, with the fine pen that panels have by day.
     final outlined = night
         ? theme.copyWith(
             borderColor: theme.accentAt(index),
-            softenBorders: true,
+            strokeWidth: theme.surfaceStrokeWidth,
           )
         : theme;
     return WiredTheme(

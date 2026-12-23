@@ -93,21 +93,28 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('keeps an icon with one style in its first place', (
+    testWidgets('draws an icon with one style larger, and unnamed', (
       tester,
     ) async {
       await navigateToRoughIcons(tester);
-      final first = tester.getCenter(find.text('Regular').first).dx;
+      double size() => tester
+          .widget<WiredIcon>(
+            find
+                .descendant(
+                  of: find.byType(SliverGrid),
+                  matching: find.byType(WiredIcon),
+                )
+                .first,
+          )
+          .size!;
+      final small = size();
 
       await tester.enterText(find.byType(TextField), 'add_call');
       await tester.pumpAndSettle();
 
       expect(find.text('Add call'), findsOneWidget);
-      expect(find.text('Outlined'), findsNothing);
-      expect(
-        tester.getCenter(find.text('Regular')).dx,
-        moreOrLessEquals(first, epsilon: 1),
-      );
+      expect(find.text('Regular'), findsNothing);
+      expect(size(), greaterThan(small));
     });
 
     testWidgets('fits larger text on a phone', (tester) async {

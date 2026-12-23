@@ -39,9 +39,14 @@ double wiredIconWeightFactor(double weight) {
   return w <= 400 ? 0.5 + 0.5 * (w - 100) / 300 : 1 + 0.75 * (w - 400) / 300;
 }
 
+/// The side of the grid that pens for silhouettes are measured on. Most icon
+/// sets are drawn on it, and one with a larger viewBox, such as Material
+/// Symbols' 960 units, takes the same pen at the same rendered size.
+const double _penGrid = 24;
+
 /// Pen width of an ambient silhouette's outline and weight adjustments, in
-/// source units. Silhouette icons are drawn as if their strokes were this
-/// wide, which is what most 24-unit icon grids use.
+/// units of [_penGrid]. Silhouette icons are drawn as if their strokes were
+/// this wide, which is what most icon sets use.
 const double _silhouettePen = 2;
 
 /// How far a filled shape's edges waver, relative to [waverPath]'s default.
@@ -67,6 +72,7 @@ final class PreparedIconPrimitive {
     required this.strokeIsAmbient,
     required this.strokeWidth,
     required this.scale,
+    required this.penScale,
   });
 
   /// Original SVG primitive in source viewBox coordinates.
@@ -124,6 +130,10 @@ final class PreparedIconPrimitive {
   /// Rendered pixels per source unit.
   final double scale;
 
+  /// Rendered pixels per unit of the 24-unit grid that a silhouette's outline
+  /// and fill strokes are measured on, whatever the source's own viewBox is.
+  final double penScale;
+
   /// Fill type matching [source]'s fill rule.
   PathFillType get fillType => switch (source.fillRule) {
     WiredSvgFillRule.nonZero => PathFillType.nonZero,
@@ -176,6 +186,7 @@ List<PreparedIconPrimitive> prepareIconPrimitives(
         strokeIsAmbient: primitive.strokeColor == 'currentColor',
         strokeWidth: primitive.strokeWidth * scale,
         scale: scale,
+        penScale: size / _penGrid,
       ),
   ];
 }
@@ -493,14 +504,14 @@ final class _PrimitiveGeometry {
 
   /// The pen width a silhouette is drawn as if it had, at this weight.
   double get _silhouetteWidth =>
-      _silhouettePen * primitive.scale * owner.weight;
+      _silhouettePen * primitive.penScale * owner.weight;
 
   /// How much the weight grows (positive) or shrinks (negative) the
   /// silhouette, in rendered pixels.
   late final double _weightChange =
-      _silhouettePen * primitive.scale * (owner.weight - 1);
+      _silhouettePen * primitive.penScale * (owner.weight - 1);
 
-  late final double _markerWidth = 2.2 * primitive.scale;
+  late final double _markerWidth = 2.2 * primitive.penScale;
   late final double _hachureWidth = math.max(0.6, _silhouetteWidth * 0.4);
 
   List<WaveredContour> _waverSource({
@@ -633,7 +644,7 @@ final class _PrimitiveGeometry {
     final span =
         bounds.width * normal.dx.abs() + bounds.height * normal.dy.abs();
     final count = (span / gap / 2).ceil() + 1;
-    final bow = 0.35 * primitive.scale * _config.roughness;
+    final bow = 0.35 * primitive.penScale * _config.roughness;
     final even = Path();
     final odd = Path();
     for (var i = -count; i <= count; i++) {
