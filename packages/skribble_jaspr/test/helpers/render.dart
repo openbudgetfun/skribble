@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:html/dom.dart' as html;
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/server_test.dart';
@@ -52,7 +54,7 @@ void expectInkOverlay(html.Element svg) {
   expect(svg.attributes['aria-hidden'], 'true');
   expect(svg.attributes['focusable'], 'false');
   expect(svg.attributes['preserveAspectRatio'], 'none');
-  expect(svg.attributes['viewBox'], matches(RegExp(r'^0 0 \d+ \d+$')));
+  expect(svg.attributes['viewBox'], matches(RegExp(r'^\d+ \d+ \d+ \d+$')));
 
   for (final path in svg.querySelectorAll('path')) {
     expect(path.attributes['d'], matches(RegExp(r'^M[-\d. MLCZmlcz]+$')));
@@ -61,6 +63,82 @@ void expectInkOverlay(html.Element svg) {
       expect(path.attributes['vector-effect'], 'non-scaling-stroke');
     }
   }
+}
+
+/// The ink [element] draws behind its content, in painting order.
+List<html.Element> inkOf(html.Element element) => [
+  for (final child in element.children)
+    if (child.classes.contains('skribble-ink')) child,
+];
+
+/// The heavier pass of a frame's line, without the ink's nested elements.
+html.Element outlineOf(html.Element ink) =>
+    single(ink, '.skribble-ink-outline:not(.skribble-ink-repeat)');
+
+/// Every stroke of the heavier pass of [ink], in drawing order.
+List<String> strokesOf(html.Element ink) => [
+  for (final stroke in outlineOf(ink).querySelectorAll('path, line'))
+    stroke.outerHtml,
+];
+
+/// Asserts that [svg] is a decorative frame that measures its corners in
+/// pixels, so it has no canvas to stretch.
+void expectInkFrame(html.Element svg) {
+  expect(svg.localName, 'svg');
+  expect(svg.classes, contains('skribble-ink'));
+  expect(svg.attributes['aria-hidden'], 'true');
+  expect(svg.attributes['focusable'], 'false');
+  expect(svg.attributes, isNot(contains('viewBox')));
+  expect(svg.attributes, isNot(contains('preserveAspectRatio')));
+  expect(svg.querySelectorAll('.skribble-ink-outline'), hasLength(2));
+
+  final heavy = outlineOf(svg);
+  expect(heavy.querySelectorAll('path'), hasLength(4), reason: 'corners');
+  expect(heavy.querySelectorAll('line'), hasLength(10), reason: 'edges');
+  for (final stroke in svg.querySelectorAll('path, line')) {
+    expect(stroke.attributes['pathLength'], '1', reason: 'draws on');
+  }
+}
+
+/// How far the line of a frame reaches in from the edges of its element, in
+/// pixels at any size, as `(x, y)`.
+///
+/// Every number is an end or control point, and a cubic stays inside its
+/// control points, so this bounds the drawn line.
+(double, double) frameReach(html.Element svg) {
+  var x = 0.0;
+  var y = 0.0;
+  double pixels(html.Element stroke, String name) =>
+      double.parse(stroke.attributes[name]!).abs();
+
+  for (final line in svg.querySelectorAll('line')) {
+    // Only the direction a stroke runs in has a percentage.
+    final upright = [
+      line.attributes['y1']!,
+      line.attributes['y2']!,
+    ].any((value) => value.endsWith('%'));
+    if (upright) {
+      x = [x, pixels(line, 'x1'), pixels(line, 'x2')].reduce(math.max);
+    } else {
+      y = [y, pixels(line, 'y1'), pixels(line, 'y2')].reduce(math.max);
+    }
+  }
+  for (final corner in svg.querySelectorAll('path')) {
+    final numbers = RegExp(r'-?\d+(?:\.\d+)?')
+        .allMatches(corner.attributes['d']!)
+        .map((match) => double.parse(match[0]!).abs())
+        .toList();
+    for (var i = 0; i + 1 < numbers.length; i += 2) {
+      final [fromSide, fromEdge] = numbers.sublist(i, i + 2);
+      if (fromSide < fromEdge) {
+        x = math.max(x, fromSide);
+      } else {
+        y = math.max(y, fromEdge);
+      }
+    }
+  }
+
+  return (x, y);
 }
 
 /// Expands the compact path data the components write (relative commands,

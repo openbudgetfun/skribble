@@ -77,9 +77,9 @@ Component.fragment([
   const WiredDivider(seed: 2),
   WiredCard(
     seed: 5,
-    fillStyle: RoughFillStyle.hachure,
-    fill: 'var(--skribble-wash-2)',
-    child: Component.text('A hatched card'),
+    fillStyle: RoughFillStyle.solid,
+    classes: 'skribble-wash-2',
+    child: Component.text('A sky-blue card'),
   ),
 ])
 ```
@@ -91,14 +91,42 @@ Component.fragment([
 | `WiredCircle`    | A rough ellipse around its child, for badges and step numbers                                                                                    |
 | `WiredButton`    | `<a>` when `href` is set, otherwise `<button type="button">`; `primary` (accent fill) or `secondary`                                             |
 | `WiredHighlight` | An inline `underline`, `circle`, `marker`, `strikethrough`, or `box` around text, coloured by `color`                                            |
+| `WiredMeadow`    | Rolling hills with flowers behind a page's header, or `.hills` for its foot                                                                      |
 | `WiredDivider`   | A rough horizontal rule with `role="separator"`                                                                                                  |
 | `WiredSketch`    | A doodle at an explicit size: `.rectangle`, `.ellipse`, `.polygon`, and `.line` or `.curve` with `arrowhead`; `.layers` for a multi-colour scene |
 
-Closed shapes accept a `RoughFillStyle`: `none`, `hachure`, `crossHatch`, `zigzag`, `dashed`, `dots`, or `solid`. Give neighbouring components different seeds so their wobbles differ.
+Closed shapes accept a `RoughFillStyle`: `none`, `hachure`, `crossHatch`, `zigzag`, `dashed`, `dots`, or `solid`. Use `solid` or a tint behind words, and keep the patterns for shapes without any: hatching makes text hard to read. Give neighbouring components different seeds so their wobbles differ.
 
 By default an underline draws in the accent colour, the marker in the marker colour, and `circle`, `strikethrough`, and `box` in ink. Pass `color` to any highlight to choose its ink.
 
 `WiredButton.attributes`, `WiredBox.attributes`, and `WiredCircle.attributes` pass through extras such as `id`, `type="submit"`, `target`, or `aria-label`. A `class` entry is added to the component's own classes and a `style` entry follows its `--skribble-fill`, so the element never repeats either attribute. The `fill` and `color` arguments take one CSS value, such as `#ffe08a` or `var(--brand)`; a value containing `;`, `{`, or `}` fails the build (Jaspr answers with status 500 and logs an `ArgumentError`) rather than injecting other declarations.
+
+### Open on a spring day
+
+`WiredMeadow` gives a page its one focal place, as [Flutter's does](/guides/vivid-design): rolling hills with flowers, clouds, a sun, and a butterfly. On night paper the same hills have a moon, stars, and fireflies. The words stand in the sky, always clear of the hills:
+
+```dart
+// Static example: api
+Component.fragment([
+  WiredMeadow(
+    seed: 6,
+    rabbit: true,
+    trees: 2,
+    child: Component.element(
+      tag: 'h1',
+      children: [Component.text('Everything is in bloom')],
+    ),
+  ),
+  // … the page …
+  const WiredMeadow.hills(seed: 498, rainbow: true),
+])
+```
+
+`WiredMeadow.hills` draws only the hills, without a sky or a frame, for the foot of a page. Another `seed` grows another meadow. `rabbit`, `rainbow`, and `trees` (up to three) add more to find, `sun: false` leaves the sun out, and `clearing: (.2, .5)` keeps that part of the width free of flowers.
+
+The scene is mixed from the page's washes, so another palette paints another meadow. Set `--skribble-meadow-height` for taller or lower hills. If your green, blue, violet, or yellow stands at another place in your list of washes, name it with `--skribble-meadow-grass`, `--skribble-meadow-blue`, `--skribble-meadow-violet`, or `--skribble-meadow-sun`.
+
+A narrow page crops the sides of the scene, so nothing in it is squashed. The flowers lean when a mouse comes over the meadow, and the clouds drift, unless the reader asks for less motion. Assistive technology hears only the words. One meadow weighs about 45 KB, or 11 KB compressed, so keep it to one or two on a page.
 
 ### Room around the content
 
@@ -180,6 +208,7 @@ Every colour and width is a custom property, so theming needs no Dart:
 | `--skribble-active`            | Switched-on and filled controls                      |
 | `--skribble-wash-1` … `6`      | Vivid washes for colour-coding content               |
 | `--skribble-on-wash`           | Text on a solid wash                                 |
+| `--skribble-wash-paper`        | Paper under a button on a solid wash                 |
 | `--skribble-tint-amount`       | How much wash a `skribble-tint-*` mixes by day (38%) |
 | `--skribble-night-tint-amount` | How much wash it mixes into night paper (24%)        |
 | `--skribble-night-tint-lift`   | How much a night tint lifts its chroma (1.8)         |
@@ -235,7 +264,7 @@ The trail is a downward arrow. Give it a clear gutter between related items. Its
 
 ### Colour and motion classes
 
-Colour-code a set of boxes with `skribble-wash-1` to `skribble-wash-6`, which set `--skribble-fill` to one of the washes. Text inside a box with a solid wash turns to `--skribble-on-wash`, so it stays readable in both appearances. Three motion classes bring a page to life:
+Colour-code a set of boxes with `skribble-wash-1` to `skribble-wash-6`, which set `--skribble-fill` to one of the washes. Text inside a box with a solid wash turns to `--skribble-on-wash`, so it stays readable in both appearances. A sketch, a button, or a divider inside it swaps ink and paper by night, like Flutter's `inkOn`, and keeps dark lines on white paper. Three motion classes bring a page to life:
 
 | Class           | Effect                                                                                    |
 | --------------- | ----------------------------------------------------------------------------------------- |
@@ -283,11 +312,15 @@ For other scripts, add files from the skribble Noto font kit on the [GitHub rele
 
 ## A complete example
 
+[`example/main.dart`](https://github.com/openbudgetfun/skribble/blob/main/packages/skribble_jaspr/example/main.dart) is a garden journal that uses every component on one page. `dart run example/main.dart journal.html` writes it to a file to open in a browser.
+
 The skribble.dev landing page is built this way. Its source in [`apps/skribble_site`](https://github.com/openbudgetfun/skribble/tree/main/apps/skribble_site) renders pages with Jaspr's `renderComponent` from a plain Dart build script, mixes `skribble_jaspr` components with doodles drawn straight from `skribble_rough`, and turns native checkboxes, radios, and range inputs into hand-drawn controls with CSS alone.
 
 ## How it works
 
-A server cannot measure an element before the browser lays it out. Each component therefore draws into a nominal `viewBox` sized near its usual proportions, and an absolutely positioned `<svg>` stretches to the element with `preserveAspectRatio="none"`. `vector-effect="non-scaling-stroke"` keeps every stroke at its CSS width at any size. The SVG sits behind the content (`z-index: -1` inside an isolated stacking context), so it never intercepts clicks or covers text.
+A server cannot measure an element before the browser lays it out. The frame of a `WiredBox`, `WiredCard`, `WiredButton`, or `WiredMeadow` therefore measures its corners in pixels, from the corner of the element they belong to, and only its edges in percentages. The browser lays it out at any size, and the corners stay as round as they were drawn.
+
+Every other shape, and the hatching inside a frame, draws into a nominal `viewBox` sized near its usual proportions and stretches to the element with `preserveAspectRatio="none"`. `vector-effect="non-scaling-stroke"` keeps every stroke at its CSS width at any size. The SVG sits behind the content (`z-index: -1` inside an isolated stacking context), so it never intercepts clicks or covers text.
 
 Paths carry `currentColor` presentation attributes, so the shapes still draw without the stylesheet. The stylesheet then maps them to the custom properties.
 
@@ -301,7 +334,7 @@ Accessibility comes from the HTML, not the ink:
 ### Limits
 
 - The ink is generated once on the server. Components register no event handlers; add your own behaviour around them if you hydrate on the client.
-- Elements much wider or taller than a component's nominal canvas stretch the wobble with them, and the line moves further in from the edge. The default padding clears the line at about the nominal size (240 by 120 for a box, 320 by 200 for a card); give very large boxes more padding, or prefer `WiredSketch` at an explicit size when the proportions matter.
+- A `WiredCircle` or a hatched fill much wider or taller than its nominal canvas stretches its wobble with it. Prefer `WiredSketch` at an explicit size when the proportions matter. The frame of a box, a card, or a button does not stretch: its line stays 3px inside the element, so the default padding clears it at any size.
 - Output is byte-stable for a given seed on the same Dart SDK. The engine's random stream comes from `dart:math`, which the SDK does not promise to keep identical across releases.
 
 ## Drawing with the engine directly

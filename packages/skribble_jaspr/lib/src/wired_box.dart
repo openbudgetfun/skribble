@@ -233,13 +233,41 @@ Component _inkBox({
   required Map<String, String>? attributes,
   required Component child,
 }) {
-  final ink = drawInkShape(
-    shape,
-    canvas,
-    seed: seed,
-    roughness: roughness,
-    fillStyle: fillStyle,
-  );
+  final layers = switch (shape) {
+    InkShape.roundedRectangle => [
+      // Only a pattern stretches. The line around it keeps its round corners.
+      if (fillStyle != RoughFillStyle.none && fillStyle != RoughFillStyle.solid)
+        inkSvg(
+          drawInkShape(
+            shape,
+            canvas,
+            seed: seed,
+            roughness: roughness,
+            fillStyle: fillStyle,
+          ),
+          canvas,
+          outline: false,
+        ),
+      inkFrame(
+        canvas,
+        seed: seed,
+        roughness: roughness,
+        solid: fillStyle == RoughFillStyle.solid,
+      ),
+    ],
+    InkShape.rectangle || InkShape.ellipse => [
+      inkSvg(
+        drawInkShape(
+          shape,
+          canvas,
+          seed: seed,
+          roughness: roughness,
+          fillStyle: fillStyle,
+        ),
+        canvas,
+      ),
+    ],
+  };
   final merged = mergeAttributes(
     classes: [baseClass, classes],
     styles: [if (fill != null) customProperty('--skribble-fill', fill, 'fill')],
@@ -250,6 +278,6 @@ Component _inkBox({
     tag: tag,
     classes: merged.classes,
     attributes: merged.attributes,
-    children: [inkSvg(ink, canvas), child],
+    children: [...layers, child],
   );
 }

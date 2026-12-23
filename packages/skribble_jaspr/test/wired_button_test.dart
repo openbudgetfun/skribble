@@ -39,7 +39,7 @@ void main() {
 
       expect(label.text, 'Join the beta');
 
-      body.querySelectorAll('svg').forEach(expectInkOverlay);
+      inkOf(single(body, 'button')).forEach(expectInkFrame);
     });
 
     testServer('draws two outline frames for the hover boil', (tester) async {
@@ -51,10 +51,8 @@ void main() {
 
       expect(frames, hasLength(2));
       expect(
-        frames.first.querySelector('.skribble-ink-outline')!.attributes['d'],
-        isNot(
-          frames.last.querySelector('.skribble-ink-outline')!.attributes['d'],
-        ),
+        strokesOf(frames.first),
+        isNot(strokesOf(frames.last)),
       );
     });
 
@@ -141,7 +139,11 @@ void main() {
 
       expect(button.attributes['aria-label'], 'Next page');
       // Every svg inside, including the icon, is hidden from the a11y tree.
-      for (final svg in button.querySelectorAll('svg')) {
+      expect(inkOf(button), hasLength(2));
+      expect(button.querySelectorAll('.skribble-sketch'), hasLength(1));
+      for (final svg in button.querySelectorAll(
+        '.skribble-ink, .skribble-sketch',
+      )) {
         expect(svg.attributes['aria-hidden'], 'true');
       }
     });

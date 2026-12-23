@@ -440,6 +440,7 @@ import 'package:skribble_jaspr/skribble_jaspr.dart';
 | `WiredBox`, `WiredCard`, `WiredCircle` | Content wrapped in a rough rectangle or ellipse, optionally filled              |
 | `WiredButton`, `WiredButtonVariant`    | A rough `<a>` or `<button>`; `primary` or `secondary`                           |
 | `WiredHighlight`, `WiredHighlightKind` | Inline underline, circle, marker, strikethrough, or box around text             |
+| `WiredMeadow`                          | Rolling hills with flowers behind a header, or `.hills` for a page's foot       |
 | `WiredDivider`                         | A rough horizontal rule                                                         |
 | `WiredGuide`                           | A brief wing beat beside the next action or a scroll-linked trail between steps |
 | `WiredSketch`, `SketchPoint`           | Standalone doodles at an explicit size, with optional arrowheads                |

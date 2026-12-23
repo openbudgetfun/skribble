@@ -176,6 +176,10 @@ void main() {
         '.skribble-wobble',
         '.skribble-divider',
         '.skribble-sketch',
+        '.skribble-meadow',
+        '.skribble-meadow__scene',
+        '.skribble-meadow__sky',
+        '.skribble-hills',
         for (final kind in WiredHighlightKind.values)
           '.skribble-highlight--${kind.name}',
       ]) {
@@ -272,7 +276,7 @@ void main() {
     test('tint classes mix a wash into the paper in oklab', () {
       for (var i = 1; i <= 6; i++) {
         expect(ruleFor(skribbleCss, '.skribble-tint-$i'), {
-          'background-color':
+          '--skribble-tint':
               'color-mix(in oklab, var(--skribble-wash-$i) '
               'var(--skribble-tint-amount), var(--skribble-paper))',
         });
@@ -292,7 +296,7 @@ void main() {
                 rule.atRules.contains('@media (prefers-color-scheme: dark)'),
           );
           expect(
-            fallback.declarations['background-color'],
+            fallback.declarations['--skribble-tint'],
             'var(--skribble-night-tint-$i)',
           );
 
@@ -302,13 +306,13 @@ void main() {
                     rule.atRules.contains(
                       '@supports (color: light-dark(#000, #fff))',
                     ) &&
-                    _squash(rule.declarations['background-color'] ?? '')
+                    _squash(rule.declarations['--skribble-tint'] ?? '')
                         .contains('light-dark('),
               )
               .toList();
           expect(pinned, hasLength(1), reason: '$i');
           expect(
-            _squash(pinned.single.declarations['background-color']!),
+            _squash(pinned.single.declarations['--skribble-tint']!),
             contains('var(--skribble-night-tint-$i)'),
             reason: '$i',
           );
@@ -318,7 +322,7 @@ void main() {
                   (at) =>
                       at.contains('light-dark') && at.contains('oklch(from'),
                 ) &&
-                _squash(rule.declarations['background-color'] ?? '')
+                _squash(rule.declarations['--skribble-tint'] ?? '')
                     .contains('light-dark('),
           );
           if (i == 3 || i == 6) {
@@ -326,7 +330,7 @@ void main() {
           } else {
             expect(computed, hasLength(1), reason: '$i');
             expect(
-              _squash(computed.single.declarations['background-color']!),
+              _squash(computed.single.declarations['--skribble-tint']!),
               contains('--skribble-night-tint-amount'),
               reason: '$i',
             );
@@ -518,7 +522,7 @@ void main() {
           skribbleCss,
           '.skribble-highlight--underline > .skribble-ink',
         );
-        expect(ink['bottom'], 'calc(-0.3em - var(--skribble-stroke-width))');
+        expect(ink['bottom'], 'calc(-0.1em - var(--skribble-stroke-width))');
         expect(ink['height'], '0.5em');
         expect(
           ruleFor(
@@ -590,6 +594,73 @@ void main() {
           '--skribble-fill': 'var(--skribble-wash-$i)',
         });
       }
+    });
+
+    test('swaps ink and paper for what is drawn on a solid wash', () {
+      final rule = cssRules(skribbleCss).singleWhere(
+        (rule) =>
+            rule.selector.contains('skribble-wash-') &&
+            rule.selector.endsWith('> :not(.skribble-ink)'),
+      );
+
+      expect(rule.selector, contains(':has(> .skribble-ink > '));
+      expect(rule.declarations, {
+        '--skribble-ink': 'var(--skribble-on-wash)',
+        '--skribble-muted-ink':
+            'color-mix(in oklab, var(--skribble-on-wash) 72%, '
+            'var(--skribble-fill))',
+        '--skribble-paper': 'var(--skribble-wash-paper)',
+      });
+      // White by day and by night, when the page's ink is white.
+      expect(
+        cssRules(skribbleCss)
+            .where((rule) => rule.selector == ':where(:root)')
+            .map((rule) => rule.declarations['--skribble-wash-paper'])
+            .nonNulls,
+        [
+          'var(--skribble-paper)',
+          'var(--skribble-ink)',
+          'light-dark(var(--skribble-paper), var(--skribble-ink))',
+        ],
+      );
+    });
+
+    test('tints a box up to its round line', () {
+      const box = '.skribble-box[class*="skribble-tint-"]';
+
+      expect(ruleFor(skribbleCss, '[class*="skribble-tint-"]'), {
+        'background-color': 'var(--skribble-tint)',
+      });
+      expect(ruleFor(skribbleCss, box), {'background-color': 'transparent'});
+      final paint = ruleFor(skribbleCss, '$box::before');
+      expect(paint, containsPair('background', 'var(--skribble-tint)'));
+      expect(paint, containsPair('inset', '3px'));
+      expect(paint, containsPair('border-radius', '12.0px'));
+      expect(
+        ruleFor(
+          skribbleCss,
+          '.skribble-card[class*="skribble-tint-"]::before',
+        ),
+        {'border-radius': '16.0px'},
+      );
+    });
+
+    test('sizes a link like a button and a lone digit like a circle', () {
+      expect(
+        ruleFor(skribbleCss, '.skribble-button'),
+        containsPair('box-sizing', 'border-box'),
+      );
+      expect(
+        ruleFor(skribbleCss, '.skribble-circle'),
+        containsPair('min-width', 'calc(1lh + 2em)'),
+      );
+    });
+
+    test('keeps a highlight to the words in loosely set text', () {
+      expect(
+        ruleFor(skribbleCss, '.skribble-highlight')['line-height'],
+        'min(1lh, 1.35em)',
+      );
     });
 
     test('draws ink on, pops, and lifts only with motion allowed', () {

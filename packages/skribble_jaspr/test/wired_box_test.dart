@@ -20,8 +20,7 @@ void main() {
 
       expect(box.localName, 'div');
       expect(box.text, contains('Inside'));
-      expectInkOverlay(single(box, 'svg'));
-      expect(box.querySelectorAll('.skribble-ink-outline'), hasLength(2));
+      expectInkFrame(inkOf(box).single);
       expect(box.querySelectorAll('.skribble-ink-hatch'), isEmpty);
       expect(box.querySelectorAll('.skribble-ink-solid'), isEmpty);
     });
@@ -68,31 +67,83 @@ void main() {
           WiredBox(fillStyle: style, child: const Component.text('Filled')),
         );
 
+        // Only the pattern stretches, inside the frame and its round corners.
+        final [hatch, frame] = inkOf(single(body, '.skribble-box'));
         expect(
-          body.querySelectorAll('.skribble-ink-hatch'),
+          hatch.querySelectorAll('.skribble-ink-hatch'),
           hasLength(1),
           reason: style.name,
         );
-        expectInkOverlay(single(body, 'svg'));
+        expect(hatch.querySelectorAll('.skribble-ink-outline'), isEmpty);
+        expectInkOverlay(hatch);
+        expect(hatch.attributes['viewBox'], '3 3 234 114');
+        expect(
+          hatch.attributes['style'],
+          'inset:3px; width:calc(100% - 6px); height:calc(100% - 6px); '
+          'overflow:hidden; border-radius:12px',
+        );
+        expectInkFrame(frame);
       }
     });
 
-    testServer('gives stroked paths a unit length for draw-on', (tester) async {
+    testServer('keeps its corners round at any size', (tester) async {
       final body = await renderBody(
         tester,
-        const WiredBox(child: Component.text('Drawn')),
+        const WiredBox(roughness: 0, child: Component.text('Wide and low')),
       );
-      final outline = single(
-        body,
-        '.skribble-ink-outline:not(.skribble-ink-repeat)',
+      final frame = inkOf(single(body, '.skribble-box')).single;
+      final corners = outlineOf(frame).querySelectorAll('path');
+
+      // Each turns 12px, 3px in from the corner of the box it belongs to.
+      expect(
+        corners.map((corner) => corner.attributes['d']),
+        [
+          'M15 3C8.4 3 3 8.4 3 15',
+          'M-15 3C-8.4 3 -3 8.4 -3 15',
+          'M15 -3C8.4 -3 3 -8.4 3 -15',
+          'M-15 -3C-8.4 -3 -3 -8.4 -3 -15',
+        ],
       );
       expect(
-        outline.attributes['pathLength'] ?? outline.attributes['pathlength'],
-        '1',
+        [
+          for (final corner in corners.skip(1))
+            (
+              corner.parent!.attributes['x'],
+              corner.parent!.attributes['y'],
+              corner.parent!.attributes['overflow'],
+            ),
+        ],
+        [
+          ('100%', null, 'visible'),
+          (null, '100%', 'visible'),
+          ('100%', '100%', 'visible'),
+        ],
       );
     });
 
-    testServer('draws solid fills as a filled path', (tester) async {
+    testServer('joins its edges to its corners and to each other', (
+      tester,
+    ) async {
+      for (var seed = 1; seed <= 20; seed++) {
+        final body = await renderBody(
+          tester,
+          WiredBox(seed: seed, child: const Component.text('Joined')),
+        );
+        final heavy = outlineOf(inkOf(single(body, '.skribble-box')).single);
+        final [corner, first, second, ...] = heavy.children;
+
+        final start = corner.attributes['d']!.substring(1).split('C').first;
+        expect(
+          '${first.attributes['x1']} ${first.attributes['y1']}',
+          start,
+          reason: 'seed $seed',
+        );
+        expect(first.attributes['x2'], second.attributes['x1']);
+        expect(first.attributes['y2'], second.attributes['y1']);
+      }
+    });
+
+    testServer('draws solid fills as a round rectangle', (tester) async {
       final body = await renderBody(
         tester,
         const WiredBox(
@@ -103,8 +154,16 @@ void main() {
       final solid = single(body, '.skribble-ink-solid');
 
       expect(solid.attributes['fill'], 'currentColor');
-      expect(solid.attributes['stroke'], 'none');
-      expect(absolutePath(solid.attributes['d']!), endsWith('Z'));
+      expect(solid.localName, 'rect');
+      expect(solid.attributes['rx'], '12');
+      // Under the line, which sits 3px inside the box.
+      expect(solid.attributes['x'], '3');
+      expect(solid.attributes['y'], '3');
+      expect(
+        solid.attributes['style'],
+        'width:calc(100% - 6px); height:calc(100% - 6px)',
+      );
+      expect(solid.parent!.children.first, solid);
     });
 
     testServer('exposes the fill colour as a custom property', (tester) async {
@@ -189,15 +248,9 @@ void main() {
       );
 
       expect(
-        single(
-          first,
-          '.skribble-ink-outline:not(.skribble-ink-repeat)',
-        ).attributes['d'],
+        strokesOf(first),
         isNot(
-          single(
-            second,
-            '.skribble-ink-outline:not(.skribble-ink-repeat)',
-          ).attributes['d'],
+          strokesOf(second),
         ),
       );
     });
@@ -218,25 +271,16 @@ void main() {
         tester,
         const WiredBox(roughness: 1, child: Component.text('Box')),
       );
-      final defaultOutline = single(
-        defaultBox,
-        '.skribble-ink-outline:not(.skribble-ink-repeat)',
-      ).attributes['d'];
+      final defaultOutline = strokesOf(defaultBox);
 
       expect(
         defaultOutline,
-        single(
-          playful,
-          '.skribble-ink-outline:not(.skribble-ink-repeat)',
-        ).attributes['d'],
+        strokesOf(playful),
       );
       expect(
         defaultOutline,
         isNot(
-          single(
-            flat,
-            '.skribble-ink-outline:not(.skribble-ink-repeat)',
-          ).attributes['d'],
+          strokesOf(flat),
         ),
       );
     });
@@ -252,23 +296,14 @@ void main() {
       );
 
       expect(
-        single(
-          calm,
-          '.skribble-ink-outline:not(.skribble-ink-repeat)',
-        ).attributes['d'],
+        strokesOf(calm),
         isNot(
-          single(
-            wild,
-            '.skribble-ink-outline:not(.skribble-ink-repeat)',
-          ).attributes['d'],
+          strokesOf(wild),
         ),
       );
       expect(
-        single(
-          calm,
-          '.skribble-ink-outline:not(.skribble-ink-repeat)',
-        ).attributes['d'],
-        startsWith('M15 3'),
+        strokesOf(calm),
+        contains(contains('d="M15 3C')),
       );
     });
   });
@@ -294,7 +329,7 @@ void main() {
       expect(card.localName, 'div');
       expect(card.classes, containsAll(['skribble-box', 'feature']));
       expect(single(card, 'h3').text, 'Feature');
-      expectInkOverlay(single(card, 'svg'));
+      expectInkFrame(inkOf(card).single);
     });
 
     testServer('supports fills', (tester) async {
@@ -315,29 +350,24 @@ void main() {
     });
 
     testServer('defaults to playful 1.1 roughness', (tester) async {
+      Future<List<String>> frame(InkCanvas canvas, double roughness) async =>
+          strokesOf(
+            await renderBody(
+              tester,
+              inkFrame(canvas, seed: 1, roughness: roughness),
+            ),
+          );
       final body = await renderBody(
         tester,
         const WiredCard(child: Component.text('Card')),
       );
-      final expected = drawInkShape(
-        InkShape.roundedRectangle,
-        WiredCard.cardCanvas,
-        seed: 1,
-        roughness: _playfulRoughness(),
-      );
-      final flat = drawInkShape(
-        InkShape.roundedRectangle,
-        const InkCanvas(320, 200, gap: 10, radius: 16),
-        seed: 1,
-        roughness: 1,
-      );
-      final outline = single(
-        body,
-        '.skribble-ink-outline:not(.skribble-ink-repeat)',
-      ).attributes['d'];
+      final outline = strokesOf(body);
 
-      expect(outline, expected.compact().outline);
-      expect(outline, isNot(flat.compact().outline));
+      expect(
+        outline,
+        await frame(WiredCard.cardCanvas, _playfulRoughness()),
+      );
+      expect(outline, isNot(await frame(WiredCard.cardCanvas, 1)));
     });
   });
 
