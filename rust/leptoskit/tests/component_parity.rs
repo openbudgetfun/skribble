@@ -68,12 +68,6 @@ struct KnownDifference {
 
 const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 	KnownDifference {
-		case: "focus_ring",
-		property: "geometry",
-		current: "hand-drawn",
-		reason: "Flutter's button focus ring is a crisp rounded rectangle while Rust's is hand-drawn; geometry is out of scope (tone, width, gap and radius are in).",
-	},
-	KnownDifference {
 		case: "switch_on",
 		property: "radius",
 		current: "11.5",
@@ -249,21 +243,6 @@ impl Checker {
 			}
 			_ => {}
 		}
-	}
-
-	fn check_extra_known(&mut self, case: &str, property: &str, actual: &str) {
-		let known = KNOWN_DIFFERENCES
-			.iter()
-			.find(|known| known.case == case && known.property == property)
-			.unwrap_or_else(|| panic!("no known difference for {case}.{property}"));
-		if actual != known.current {
-			self.failures.push(format!(
-				"{case} ({property}): known difference changed: platform is {actual}, \
-				 expected documented current value {} ({})",
-				known.current, known.reason,
-			));
-		}
-		self.used.insert((case.to_owned(), property.to_owned()));
 	}
 
 	fn finish(self) {
@@ -968,10 +947,20 @@ fn rendered_components_match_flutter() {
 				let vectors = collect_vectors(&tester, indicator);
 				let expected_ink = components::button(ButtonVariant::Primary, 1, Theme::SKRIBBLE);
 				let expected_ring = focus_ring(&expected_ink, FOCUS, radius);
-				let expected_path =
-					PathData::parse(&expected_ring.paths[0].data).expect("ring path");
-				let mut recipe =
-					recipe_from_vectors(&vectors, None, &expected_path, &number(radius));
+				let [_, band, line] = vectors.as_slice() else {
+					panic!("paper, a band and a line, not {} vectors", vectors.len());
+				};
+				let expected_line = expected_ring.paths.last().expect("a line");
+				let expected_path = PathData::parse(&expected_line.data).expect("ring path");
+				let mut recipe = recipe_from_vectors(
+					std::slice::from_ref(line),
+					None,
+					&expected_path,
+					&number(radius),
+				);
+				// The band of colour inside the line.
+				recipe.fill_style = "solid".to_owned();
+				recipe.fill = Some(band.color.clone());
 				let surface = tester.surface();
 				let owner = surface.parent(indicator).expect("ring owner");
 				let owner_frame = surface.frame(owner).expect("owner frame");
@@ -996,17 +985,6 @@ fn rendered_components_match_flutter() {
 				);
 				recipe.gap = Some(number(f64::from(gap)));
 				checker.check_recipe(case, key, &recipe);
-				let ring_data = vectors[0]
-					.paths
-					.iter()
-					.find_map(|path| path.stroke.map(|_| path.data.to_string()))
-					.expect("ring stroke");
-				let geometry = if ring_data.matches('C').count() > 1 {
-					"hand-drawn"
-				} else {
-					"crisp"
-				};
-				checker.check_extra_known(case, "geometry", geometry);
 			});
 		}
 	}

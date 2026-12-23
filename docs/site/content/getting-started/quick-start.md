@@ -266,7 +266,7 @@ Every Wired widget follows the same pattern:
 
 1. It calls `WiredTheme.of(context)` to get the active `WiredThemeData`.
 2. It uses the rough-drawing engine (`RoughBoxDecoration`, `WiredCanvas`, `WiredPainterBase`) to render sketchy borders and fills.
-3. It wraps standard Flutter interaction widgets (`TextButton`, `TextField`, `Checkbox`) so gestures, focus, and accessibility work out of the box. That Material wrapping is transitional debt: the [decoupling plan](/core/architecture#rewrite-order) replaces each wrapper with a `flutter/widgets` equivalent, and each rewrite re-verifies the semantics the wrapper supplied.
+3. It wraps standard Flutter interaction widgets (such as `TextButton` and `TextField`) so gestures, focus, and accessibility work out of the box. That Material wrapping is transitional debt: the [decoupling plan](/core/architecture#rewrite-order) replaces each wrapper with a `flutter/widgets` equivalent, and each rewrite re-verifies the semantics the wrapper supplied.
 4. It is a `HookWidget`, so local state uses `useState`, `useTextEditingController`, and other hooks instead of `setState`.
 
 ## Next steps

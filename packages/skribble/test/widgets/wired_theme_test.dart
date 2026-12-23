@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/wired_segment_wash.dart';
 
 import '../helpers/pump_app.dart';
+
+/// The contrast ratio of two colours, from 1 to 21.
+double _contrast(Color a, Color b) {
+  final (x, y) = (a.computeLuminance() + .05, b.computeLuminance() + .05);
+  return x > y ? x / y : y / x;
+}
 
 void main() {
   group('WiredThemeData', () {
@@ -720,19 +727,14 @@ void main() {
       WiredColorway.sunny,
       brightness: Brightness.dark,
     );
-    double contrast(Color a, Color b) {
-      final (x, y) = (a.computeLuminance() + .05, b.computeLuminance() + .05);
-      return x > y ? x / y : y / x;
-    }
-
     test('secondaryTextColor sits between the text and the disabled ink', () {
       for (final theme in [day, night]) {
         final paper = theme.fillColor;
-        final secondary = contrast(theme.secondaryTextColor, paper);
-        expect(secondary, lessThan(contrast(theme.textColor, paper)));
+        final secondary = _contrast(theme.secondaryTextColor, paper);
+        expect(secondary, lessThan(_contrast(theme.textColor, paper)));
         expect(
           secondary,
-          greaterThan(contrast(theme.disabledTextColor, paper)),
+          greaterThan(_contrast(theme.disabledTextColor, paper)),
         );
         expect(secondary, greaterThan(4.5));
       }
@@ -748,7 +750,7 @@ void main() {
         for (final wash in theme.accents) {
           final ink = theme.inkOn(wash);
           expect(
-            contrast(Color.alphaBlend(ink.secondaryTextColor, wash), wash),
+            _contrast(Color.alphaBlend(ink.secondaryTextColor, wash), wash),
             greaterThan(4.5),
             reason: '$wash',
           );
@@ -769,7 +771,7 @@ void main() {
       expect(onPanel.washInkColor, night.fillColor);
       expect(onPanel.onColor(WiredPalette.sunshine), night.fillColor);
       expect(
-        contrast(onPanel.disabledTextColor, panel),
+        _contrast(onPanel.disabledTextColor, panel),
         greaterThanOrEqualTo(4.5),
       );
       // The page itself is not a panel.
@@ -794,7 +796,7 @@ void main() {
         lessThan(2),
       );
       expect(error.saturation, greaterThan(.5));
-      expect(contrast(ink.errorColor, ink.fillColor), greaterThan(4.4));
+      expect(_contrast(ink.errorColor, ink.fillColor), greaterThan(4.4));
     });
 
     test('a coloured surface keeps a light rim on night paper', () {
@@ -815,6 +817,73 @@ void main() {
     test('the bundled hands are set tighter than Material tracks them', () {
       final body = day.toThemeData().textTheme.bodyMedium!;
       expect(body.letterSpacing, lessThan(.25));
+    });
+  });
+
+  group('state colours', () {
+    test('captions read on a pressed control in every colourway', () {
+      for (final colorway in WiredColorway.values) {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            colorway,
+            brightness: brightness,
+          );
+          final pressed = theme.pressedColor();
+          expect(pressed, isNot(theme.fillColor));
+          for (final ink in [theme.textColor, theme.secondaryTextColor]) {
+            expect(
+              _contrast(ink, pressed),
+              greaterThanOrEqualTo(4.5),
+              reason: '$colorway $brightness',
+            );
+          }
+        }
+      }
+    });
+
+    test('a choice that is off is a wash its label reads on', () {
+      for (final colorway in WiredColorway.values) {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            colorway,
+            brightness: brightness,
+          );
+          expect(theme.chosenOffColor, isNot(theme.fillColor));
+          expect(
+            _contrast(theme.disabledTextColor, theme.chosenOffColor),
+            greaterThanOrEqualTo(4.5),
+            reason: '$colorway $brightness',
+          );
+        }
+      }
+    });
+
+    test('a pressed fill keeps its hue and its label', () {
+      final theme = WiredThemeData();
+      final fill = theme.accentColor;
+      final pressed = theme.pressedColor(fill);
+      expect(pressed, isNot(fill));
+      expect(
+        _contrast(theme.onColor(fill), pressed),
+        greaterThanOrEqualTo(4.5),
+      );
+    });
+
+    test('an error blushes the paper and stays readable on it', () {
+      for (final colorway in WiredColorway.values) {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            colorway,
+            brightness: brightness,
+          );
+          expect(theme.errorPaper, isNot(theme.fillColor));
+          expect(
+            _contrast(theme.textColor, theme.errorPaper),
+            greaterThanOrEqualTo(7),
+            reason: '$colorway $brightness',
+          );
+        }
+      }
     });
   });
 

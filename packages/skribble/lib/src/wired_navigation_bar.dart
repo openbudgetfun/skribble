@@ -5,6 +5,7 @@ import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
+import 'wired_icon_scale.dart';
 import 'wired_navigation_indicator.dart';
 import 'wired_theme.dart';
 
@@ -183,8 +184,12 @@ class WiredNavigationBar extends HookWidget {
                 // At least [height] tall, and taller when the labels grow.
                 constraints: BoxConstraints(minHeight: height),
                 child: Padding(
-                  // An end destination's wash keeps clear of the frame.
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  // An end destination's wash keeps clear of the frame, and
+                  // large labels of the edges.
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
                   child: IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -192,6 +197,7 @@ class WiredNavigationBar extends HookWidget {
                         for (int i = 0; i < destinations.length; i++)
                           Expanded(
                             child: _buildDestination(
+                              context,
                               destinations[i],
                               i,
                               i == selectedIndex,
@@ -211,6 +217,7 @@ class WiredNavigationBar extends HookWidget {
   }
 
   Widget _buildDestination(
+    BuildContext context,
     WiredNavigationDestination dest,
     int index,
     bool selected,
@@ -246,6 +253,7 @@ class WiredNavigationBar extends HookWidget {
       label: showLabel ? null : dest.label,
       tooltip: dest.tooltip ?? (showLabel ? null : dest.label),
       child: WiredActivatable(
+        showRing: false,
         enabled: dest.enabled,
         onActivate: () => onDestinationSelected?.call(index),
         // Transparent paint makes the whole cell respond to a tap.
@@ -255,26 +263,34 @@ class WiredNavigationBar extends HookWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildIcon(dest, index, selected, iconColor, wash),
-              if (showLabel) ...[
-                const SizedBox(height: 4),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: WiredFitText(
-                    dest.label,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: labelColor,
-                      fontWeight: selected
-                          ? FontWeight.bold
-                          : FontWeight.normal,
+              WiredDestinationRing(
+                children: [
+                  _buildIcon(context, dest, index, selected, iconColor, wash),
+                  if (showLabel) ...[
+                    const SizedBox(height: 4),
+                    Padding(
+                      // Large words need more room between them.
+                      padding: EdgeInsets.symmetric(
+                        horizontal: wiredIconSize(context, 4),
+                      ),
+                      child: WiredFitText(
+                        dest.label,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: labelColor,
+                          fontWeight: selected
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+                  ],
+                ],
+              ),
+              if (showLabel)
                 // Less than over the icons, where a primary action's disc
                 // reaches up towards the bar's line.
                 const SizedBox(height: 2),
-              ],
             ],
           ),
         ),
@@ -286,6 +302,7 @@ class WiredNavigationBar extends HookWidget {
   /// and a disc standing a little proud of the bar for a primary action, so
   /// something to do never looks like somewhere you are.
   Widget _buildIcon(
+    BuildContext context,
     WiredNavigationDestination dest,
     int index,
     bool selected,
@@ -293,12 +310,15 @@ class WiredNavigationBar extends HookWidget {
     Color wash,
   ) {
     final action = dest.isPrimaryAction;
+    final pill = wiredMarkerPill(context);
+    final disc = wiredControlSize(context, _discSize);
     final indicator = WiredNavigationIndicator(
+      showRing: false,
       visible: selected || action,
       color: wash,
-      width: action ? _discSize : kWiredMarkerPill.width,
-      height: action ? _discSize : _pillHeight,
-      radius: (action ? _discSize : _pillHeight) / 2,
+      width: action ? disc : pill.width,
+      height: action ? disc : pill.height,
+      radius: (action ? disc : pill.height) / 2,
       duration: animationDuration,
       seed: index + 1,
       child: WiredNavigationIcon(
@@ -316,17 +336,16 @@ class WiredNavigationBar extends HookWidget {
       );
     }
     return SizedBox(
-      width: _discSize,
-      height: _pillHeight,
+      width: disc,
+      height: pill.height,
       child: OverflowBox(
-        minHeight: _discSize,
-        maxHeight: _discSize,
+        minHeight: disc,
+        maxHeight: disc,
         alignment: Alignment.bottomCenter,
         child: indicator,
       ),
     );
   }
 
-  static double get _pillHeight => kWiredMarkerPill.height;
   static const double _discSize = 42;
 }

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/finders.dart';
+import '../helpers/semantics.dart';
+
 void main() {
   testWidgets('slider follows right-to-left direction on first layout', (
     tester,
@@ -100,8 +103,8 @@ void main() {
         ),
       ),
     );
-    expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isFalse);
-    await tester.tap(find.byType(Checkbox));
+    expectSemantics(tester, findWired<WiredCheckbox>(), isChecked: false);
+    await tester.tap(findWired<WiredCheckbox>());
     await tester.pumpAndSettle();
     expect(changed, isTrue);
   });
@@ -167,11 +170,11 @@ void main() {
       ),
     );
     await pump(false);
-    await tester.tap(find.byType(Checkbox));
+    await tester.tap(findWired<WiredCheckbox>());
     await tester.pump();
     await pump(true);
     await pump(false);
-    expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isFalse);
+    expectSemantics(tester, findWired<WiredCheckbox>(), isChecked: false);
   });
 
   testWidgets('slider settles and follows external value changes', (

@@ -266,7 +266,7 @@ A disabled ancestor wins over nested enabled scopes. The platform's `MediaQuery.
 
 ## Interaction feedback
 
-`WiredButton`, `WiredFilledButton`, `WiredOutlinedButton`, `WiredElevatedButton`, `WiredTextButton`, and `WiredIconButton` gently reinforce the pen on hover, keyboard focus, and press. The stroke grows by up to 25% over 120 milliseconds and relaxes when the state ends. The seed and label position stay fixed. Disabled controls remain idle. Motion-off and reduced motion remove this decorative response while preserving the control's normal focus and activation behavior.
+`WiredButton`, `WiredFilledButton`, `WiredOutlinedButton`, `WiredElevatedButton`, `WiredTextButton`, and `WiredIconButton` gently reinforce the pen on hover, keyboard focus, and press. The stroke grows by up to 25% over 120 milliseconds and relaxes when the state ends, while the paper colours in with [`theme.pressedColor`](theme-system#how-controls-answer). The seed and label position stay fixed. Disabled controls remain idle. Motion-off and reduced motion remove this decorative response while preserving the control's normal focus and activation behavior.
 
 ## Custom drawing
 
@@ -282,7 +282,7 @@ RoughBoxDecoration(
 )
 ```
 
-Low-level `RoughBoxDecoration` and the internal `WiredPainter` adapter that `WiredCanvas` creates accept a borrowed `progress` and `pressure`. They have no `BuildContext` and cannot discover accessibility policy by themselves. A null progress means complete; null pressure means idle.
+Low-level `RoughBoxDecoration` and the internal `WiredPainter` adapter that `WiredCanvas` creates accept a borrowed `progress` and `pressure`, and a `wash` that moves the fill towards `washColor`. They have no `BuildContext` and cannot discover accessibility policy by themselves. A null progress means complete; null pressure and a null wash mean idle.
 
 Custom `WiredPainterBase` implementations can override `prepare` to return a `RoughDrawing`. Keep the existing `paintRough` method for direct callers. Prepared paths and contour lengths are cached per painter and size. Animation ticks repaint without rebuilding children or regenerating rough geometry. Elastic progress is clamped to zero through one; non-finite progress settles at complete. `RoughDrawing.paint` also takes an `outlineColor`, so a prepared drawing can follow a color animation, such as a focus fade, without regenerating. Painters cache per instance; the one shared cache holds the outlines of `RoughOutlinedBorder` and the rough input border, keyed by size, pen width, corner radii, and seed, never by color.
 

@@ -2,18 +2,26 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'design_tokens.g.dart';
 import 'motion/wired_curves.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_motion.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
 /// How long a navigation indicator takes to pop in and draw its ink.
 const Duration kWiredNavigationIndicatorDuration = Duration(milliseconds: 420);
 
 /// The marker pill behind the selected icon of every navigation bar and rail,
-/// so a chosen place looks the same wherever it is chosen.
+/// so a chosen place looks the same wherever it is chosen. It grows with its
+/// icon beside large text.
+Size wiredMarkerPill(BuildContext context) =>
+    kWiredMarkerPill * wiredControlSize(context, 1);
+
+/// The size of a [wiredMarkerPill] at the normal text size.
 const Size kWiredMarkerPill = Size(60, 36);
 
 /// The hand-drawn wash behind a selected navigation destination.
@@ -35,6 +43,7 @@ class WiredNavigationIndicator extends HookWidget {
     this.padding = EdgeInsets.zero,
     this.duration = kWiredNavigationIndicatorDuration,
     this.seed,
+    this.showRing = true,
   });
 
   /// Whether the wash is drawn.
@@ -64,6 +73,10 @@ class WiredNavigationIndicator extends HookWidget {
   /// Varies the hand behind the wash.
   final int? seed;
 
+  /// Whether the focus ring goes round the wash. A destination with its label
+  /// underneath wears one round both, in a [WiredDestinationRing].
+  final bool showRing;
+
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
@@ -76,6 +89,7 @@ class WiredNavigationIndicator extends HookWidget {
         borderColor: theme.borderColor,
       ),
       seed: seed,
+      washColor: theme.pressedColor(color),
       fillerType: RoughFilter.solidFiller,
     );
 
@@ -87,7 +101,23 @@ class WiredNavigationIndicator extends HookWidget {
       ),
       child: Stack(
         alignment: Alignment.center,
+        clipBehavior: Clip.none,
         children: [
+          // The pill's place reacts to the mouse before it is picked.
+          Positioned.fill(
+            child: visible
+                ? WiredFocusFrame(
+                    focused: showRing ? null : false,
+                    radius: radius,
+                    child: const SizedBox(),
+                  )
+                : WiredBacking(
+                    radius: radius,
+                    gap: kWiredFocusRingGap,
+                    showRing: showRing,
+                    child: const SizedBox(),
+                  ),
+          ),
           if (visible)
             Positioned.fill(
               child: animate
@@ -110,6 +140,43 @@ class WiredNavigationIndicator extends HookWidget {
       ),
     );
   }
+}
+
+/// A destination's icon and the label under it, with one focus ring round both.
+///
+/// Internal to the library. The destination's tap area is wider and taller;
+/// the ring hugs what is drawn in it, with room to breathe at the sides of the
+/// label and under it.
+class WiredDestinationRing extends StatelessWidget {
+  /// Puts a focus ring round [children], set one under the other.
+  const WiredDestinationRing({super.key, required this.children});
+
+  /// The indicator, and the label if it shows.
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    heightFactor: 1,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // Past the words without moving them.
+        const Positioned(
+          left: -3,
+          top: 0,
+          right: -3,
+          bottom: -4,
+          child: WiredFocusFrame(
+            radius: kSkribbleRadiusInput,
+            gap: 3,
+            paper: false,
+            child: SizedBox.expand(),
+          ),
+        ),
+        Column(mainAxisSize: MainAxisSize.min, children: children),
+      ],
+    ),
+  );
 }
 
 /// A destination's icon, with an optional badge over its top corner.
@@ -142,6 +209,7 @@ class WiredNavigationIcon extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = wiredControlSize(context, this.size);
     final glyph = WiredIcon(icon: icon, color: color, size: size);
     final badge = this.badge;
     if (badge == null) return glyph;

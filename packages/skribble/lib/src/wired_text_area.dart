@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
-import 'design_tokens.g.dart';
-import 'wired_activatable.dart';
-import 'wired_base.dart';
+import 'wired_field_frame.dart';
 import 'wired_ink_seed.dart';
 import 'wired_input.dart';
 import 'wired_selection_handles.dart';
@@ -45,6 +42,10 @@ class WiredTextArea extends HookWidget {
   /// The fewest lines the area is tall.
   final int minLines;
 
+  /// Whether the area accepts input. A disabled one loses its paper and draws
+  /// dimmed ink, like a disabled `WiredInput`.
+  final bool enabled;
+
   /// <!-- {=dartSemanticLabelOptional|trim|linePrefix:"  /// "} -->
   /// Optional semantic label for accessibility.
   /// <!-- {/dartSemanticLabelOptional} -->
@@ -62,84 +63,59 @@ class WiredTextArea extends HookWidget {
     this.onChanged,
     this.maxLines = 5,
     this.minLines = 3,
+    this.enabled = true,
     this.semanticLabel,
   });
-
-  /// As far out as a WiredInput's.
-  static const double _ringGap = kWiredFocusRingGap + 2;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final focus = useFocusNode();
-    useListenable(focus);
+    // The TextField owns `canRequestFocus`, which `useFocusNode` would reset on
+    // every rebuild.
+    final focus = useMemoized(() => FocusNode(debugLabel: 'WiredTextArea'));
+    useEffect(() => focus.dispose, [focus]);
     final area = Semantics(
       label: semanticLabel ?? labelText,
       textField: true,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          // Set off from the field, as it is from a button.
-          if (focus.hasFocus)
-            const Positioned(
-              left: -_ringGap,
-              top: -_ringGap,
-              right: -_ringGap,
-              bottom: -_ringGap,
-              child: IgnorePointer(
-                child: WiredFocusRing(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(kSkribbleRadiusInput + _ringGap),
-                  ),
-                ),
-              ),
-            ),
-          Positioned.fill(
-            child: WiredCanvas(
-              painter: WiredRoundedRectangleBase(
-                // The same soft corners as a single-line WiredInput.
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(kSkribbleRadiusInput),
-                ),
-                strokeWidth: theme.controlStrokeWidth,
-                fillColor: theme.fillColor,
-                borderColor: theme.controlBorderColor,
-              ),
-              seed: wiredTextSeed(labelText ?? hintText),
-              fillerType: RoughFilter.solidFiller,
+      enabled: enabled,
+      child: WiredFieldFrame(
+        focusNode: focus,
+        enabled: enabled,
+        seed: wiredTextSeed(labelText ?? hintText),
+        child: TextField(
+          contextMenuBuilder: wiredFieldMenu(context),
+          selectionControls: wiredSelectionHandles(theme.borderColor),
+          focusNode: focus,
+          controller: controller,
+          enabled: enabled,
+          // The theme's ink, so the value stays readable on dark paper.
+          style: TextStyle(
+            // Between a live value and a hint, so it still reads as one.
+            color: enabled ? theme.textColor : theme.secondaryTextColor,
+          ).merge(style),
+          cursorColor: theme.borderColor,
+          maxLines: maxLines,
+          minLines: minLines,
+          decoration: InputDecoration(
+            // Desktop's compact density would take 4 pixels off each side of
+            // the padding, bringing text within the ink's breathing room.
+            visualDensity: VisualDensity.standard,
+            filled: false,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            disabledBorder: InputBorder.none,
+            border: InputBorder.none,
+            hintText: hintText,
+            hintStyle: TextStyle(
+              color: theme.disabledTextColor,
+            ).merge(hintStyle),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 10,
             ),
           ),
-          TextField(
-            contextMenuBuilder: wiredFieldMenu(context),
-            selectionControls: wiredSelectionHandles(theme.borderColor),
-            focusNode: focus,
-            controller: controller,
-            // The theme's ink, so the value stays readable on dark paper.
-            style: TextStyle(color: theme.textColor).merge(style),
-            cursorColor: theme.borderColor,
-            maxLines: maxLines,
-            minLines: minLines,
-            decoration: InputDecoration(
-              // Desktop's compact density would take 4 pixels off each side of
-              // the padding, bringing text within the ink's breathing room.
-              visualDensity: VisualDensity.standard,
-              filled: false,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
-              border: InputBorder.none,
-              hintText: hintText,
-              hintStyle: TextStyle(
-                color: theme.disabledTextColor,
-              ).merge(hintStyle),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 10,
-              ),
-            ),
-            onChanged: onChanged,
-          ),
-        ],
+          onChanged: onChanged,
+        ),
       ),
     );
     if (labelText == null) return area;
@@ -155,7 +131,9 @@ class WiredTextArea extends HookWidget {
             padding: EdgeInsetsDirectional.only(start: theme.inkExtent / 2),
             child: Text(
               labelText!,
-              style: kWiredFieldLabelStyle.merge(labelStyle),
+              style: kWiredFieldLabelStyle
+                  .copyWith(color: enabled ? null : theme.disabledTextColor)
+                  .merge(labelStyle),
             ),
           ),
         ),

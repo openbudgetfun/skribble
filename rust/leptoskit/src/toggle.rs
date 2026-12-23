@@ -12,6 +12,7 @@ use leptoskit::native::Role;
 use leptoskit::prelude::*;
 use skribble_core::FillStyle;
 use skribble_core::Ink;
+use skribble_core::InkShape;
 use skribble_core::Tone;
 use skribble_core::components;
 
@@ -22,16 +23,31 @@ use crate::ink::ink_layer;
 use crate::ink::tone_class;
 use crate::ink::with_class;
 
-/// The focus ring of a toggle whose mark is drawn with `ink`.
+/// The focus ring of a toggle whose mark is drawn with `ink`. It follows the
+/// mark's shape: round for a radio, a pill for a switch.
 fn mark_focus(ink: &Ink, focus: Tone, base_width: f32, label: &str) -> FocusOutline {
+	let radius = match ink.shape {
+		InkShape::Ellipse | InkShape::Capsule => f64::from(u16::MAX),
+		_ => CONTROL_RING_RADIUS,
+	};
 	FocusOutline::ring_at_base_pen(
 		ink,
 		focus,
-		CONTROL_RING_RADIUS,
+		radius,
 		base_width,
 		FocusIndicator::WhileFocusVisible,
 		label,
 	)
+}
+
+/// The outline of a toggle that is switched off: faded, unless it is `chosen`,
+/// which keeps the heavier muted ink of a choice that was made.
+fn disabled_outline(theme: &Theme, chosen: bool) -> Tone {
+	if chosen {
+		theme.muted_ink()
+	} else {
+		theme.disabled_border()
+	}
 }
 
 /// The shared row: an accessible control with `role` and `checked`, its
@@ -115,7 +131,7 @@ pub fn WiredCheckbox(
 		ink.square = ink
 			.square
 			.filled(FillStyle::None, theme.active())
-			.outlined(theme.muted_ink());
+			.outlined(disabled_outline(&theme, checked));
 		ink.tick = ink.tick.map(|tick| tick.outlined(theme.muted_ink()));
 	}
 	let square_layer = ink_layer(&ink.square);
@@ -203,7 +219,7 @@ pub fn WiredRadio(
 		ink.ring = ink
 			.ring
 			.filled(FillStyle::None, theme.active())
-			.outlined(theme.muted_ink());
+			.outlined(disabled_outline(&theme, selected));
 		ink.dot = ink
 			.dot
 			.map(|dot| dot.filled(FillStyle::Solid, theme.muted_ink()));
@@ -275,8 +291,8 @@ pub fn WiredSwitch(
 		ink.track = ink
 			.track
 			.filled(FillStyle::None, theme.active())
-			.outlined(theme.muted_ink());
-		ink.knob = ink.knob.outlined(theme.muted_ink());
+			.outlined(disabled_outline(&theme, on));
+		ink.knob = ink.knob.outlined(disabled_outline(&theme, on));
 	}
 	let track_layer = ink_layer(&ink.track);
 	let focus = focus.unwrap_or_else(|| theme.ink());

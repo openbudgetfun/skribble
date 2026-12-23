@@ -5,6 +5,7 @@ import 'design_tokens.g.dart';
 
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
 import 'wired_tap_target.dart';
 
@@ -46,11 +47,18 @@ class WiredChipDeleteButton extends StatelessWidget {
         minSize: const Size.square(32),
         child: WiredActivatable(
           onActivate: onDeleted,
-          child: WiredSvgIcon(
-            data: SkribbleGlyphs.close,
-            size: 18,
-            color: color,
-            weight: 400,
+          showRing: false,
+          child: WiredBacking(
+            // A round one that stays inside the chip's outline.
+            radius: 16,
+            margin: const EdgeInsets.all(-4),
+            gap: -1,
+            child: WiredSvgIcon(
+              data: SkribbleGlyphs.close,
+              size: 18,
+              color: color,
+              weight: 400,
+            ),
           ),
         ),
       ),
@@ -71,6 +79,7 @@ class WiredChipContent extends HookWidget {
     required this.label,
     this.avatar,
     this.delete,
+    this.enabled = true,
   });
 
   /// The chip's label.
@@ -81,6 +90,10 @@ class WiredChipContent extends HookWidget {
 
   /// The close mark, a [WiredChipDeleteButton].
   final Widget? delete;
+
+  /// Whether the chip is switched on. A photo or drawing has no muted ink of
+  /// its own, so the avatar of a chip that is off fades.
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +115,10 @@ class WiredChipContent extends HookWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (avatar != null) ...[avatar!, const SizedBox(width: 8)],
+                if (avatar != null) ...[
+                  if (enabled) avatar! else Opacity(opacity: .6, child: avatar),
+                  const SizedBox(width: 8),
+                ],
                 Flexible(child: label),
               ],
             ),

@@ -2,10 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'generated/skribble_glyphs.g.dart';
+import 'motion/wired_ink_response.dart';
 import 'wired_activatable.dart';
 import 'wired_chevron.dart';
 import 'wired_day_mark.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
 /// The head of a month: its name at the start and both arrows at the end.
@@ -79,7 +82,7 @@ class WiredMonthHeader extends HookWidget {
               quarterTurns: open ? 2 : 0,
               child: WiredSvgIcon(
                 data: SkribbleGlyphs.chevronDown,
-                size: 20,
+                size: wiredIconSize(context, 20),
                 color: theme.textColor,
               ),
             ),
@@ -96,15 +99,19 @@ class WiredMonthHeader extends HookWidget {
         onTap: onTitle,
         child: WiredActivatable(
           onActivate: onTitle,
-          child: ColoredBox(
-            // A full touch target around the name.
-            color: const Color(0x00000000),
+          showRing: false,
+          // A full touch target around the name.
+          child: WiredBacking(
+            margin: const EdgeInsets.symmetric(vertical: 6),
             child: SizedBox(
               height: 48,
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 widthFactor: 1,
-                child: name,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: name,
+                ),
               ),
             ),
           ),
@@ -112,7 +119,7 @@ class WiredMonthHeader extends HookWidget {
       );
     }
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 12),
+      padding: EdgeInsetsDirectional.only(start: onTitle == null ? 12 : 4),
       child: SizedBox(
         height: 48,
         child: Row(
@@ -159,8 +166,10 @@ class _MonthArrow extends HookWidget {
       onTap: onTap,
       child: WiredActivatable(
         onActivate: onTap,
-        child: ColoredBox(
-          color: const Color(0x00000000),
+        showRing: false,
+        child: WiredBacking(
+          radius: 20,
+          margin: const EdgeInsets.all(4),
           child: SizedBox.square(
             dimension: 48,
             child: CustomPaint(
@@ -279,32 +288,81 @@ class WiredDayCell extends HookWidget {
         ),
       ),
     );
-    if (!selected && !today && !focused) return label;
-    return Center(
-      child: DecoratedBox(
-        decoration: ShapeDecoration(
-          color: selected ? theme.markerColor : null,
-          shape: WiredDayMark(
-            // The picked day is an inked swipe of the marker. The keyboard's
-            // own place is ringed with the finer pen.
-            ring: selected || focused
-                ? BorderSide(
-                    color: theme.borderColor,
-                    width: selected
-                        ? theme.strokeWidth
-                        : theme.controlStrokeWidth,
-                  )
-                : BorderSide.none,
-            side: today && !selected
-                ? BorderSide(
-                    color: theme.textColor,
-                    width: theme.controlStrokeWidth,
-                  )
-                : BorderSide.none,
-          ),
+    final reaction = WiredInkResponse.washOf(context);
+    final paper = selected ? theme.markerColor : null;
+    final pressed = theme.pressedColor(paper);
+    Widget mark(double wash) => DecoratedBox(
+      decoration: ShapeDecoration(
+        color: Color.lerp(paper ?? pressed.withValues(alpha: 0), pressed, wash),
+        shape: WiredDayMark(
+          // The picked day is an inked swipe of the marker.
+          ring: selected
+              ? BorderSide(color: theme.borderColor, width: theme.strokeWidth)
+              : BorderSide.none,
+          side: today && !selected
+              ? BorderSide(
+                  color: theme.textColor,
+                  width: theme.controlStrokeWidth,
+                )
+              : BorderSide.none,
         ),
-        child: label,
       ),
+      child: label,
+    );
+    return Center(
+      child: WiredFocusFrame(
+        focused: focused ? true : null,
+        radius: 14,
+        // Inside the cell, so it never crosses into the next day.
+        gap: kWiredInsideRingGap,
+        child: reaction == null
+            ? mark(0)
+            : AnimatedBuilder(
+                animation: reaction,
+                builder: (context, _) => mark(reaction.value),
+              ),
+      ),
+    );
+  }
+}
+
+/// Picks a day under the pointer, and passes its hover and press down to the
+/// [WiredDayCell] inside.
+///
+/// Internal to the library. It takes no focus: a month is one stop for the
+/// keyboard, and the arrow keys move within it.
+class WiredDayTap extends HookWidget {
+  /// Makes [child] pick a day. A null [onTap] leaves it inert.
+  const WiredDayTap({super.key, required this.onTap, required this.child});
+
+  /// Picks the day.
+  final VoidCallback? onTap;
+
+  /// The day.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final onTap = this.onTap;
+    if (onTap == null) return child;
+    return WiredInkResponse(
+      builder: (context, states) {
+        void press({required bool down}) =>
+            states.update(WidgetState.pressed, down);
+        return MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => states.update(WidgetState.hovered, true),
+          onExit: (_) => states.update(WidgetState.hovered, false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            onTapDown: (_) => press(down: true),
+            onTapUp: (_) => press(down: false),
+            onTapCancel: () => press(down: false),
+            child: child,
+          ),
+        );
+      },
     );
   }
 }
@@ -342,6 +400,7 @@ class WiredYearCell extends HookWidget {
   Widget build(BuildContext context) => Center(
     child: WiredActivatable(
       onActivate: onTap,
+      showRing: false,
       child: ColoredBox(
         color: const Color(0x00000000),
         child: WiredDayCell(

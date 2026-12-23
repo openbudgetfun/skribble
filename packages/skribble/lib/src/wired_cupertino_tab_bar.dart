@@ -8,6 +8,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_bottom_nav.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_navigation_indicator.dart';
 import 'wired_theme.dart';
 
@@ -146,12 +147,13 @@ class WiredCupertinoTabBar extends HookWidget {
                             inMutuallyExclusiveGroup: true,
                             enabled: onTap != null,
                             child: WiredActivatable(
+                              showRing: false,
                               onActivate: onTap == null
                                   ? null
                                   : () => onTap!(i),
                               child: GestureDetector(
                                 behavior: HitTestBehavior.opaque,
-                                child: _buildTabItem(i, theme),
+                                child: _buildTabItem(context, i, theme),
                               ),
                             ),
                           ),
@@ -167,7 +169,7 @@ class WiredCupertinoTabBar extends HookWidget {
     );
   }
 
-  Widget _buildTabItem(int index, WiredThemeData theme) {
+  Widget _buildTabItem(BuildContext context, int index, WiredThemeData theme) {
     final selected = index == currentIndex;
     final wash = indicatorColor ?? theme.markerColor;
     final labelColor = selected
@@ -178,10 +180,9 @@ class WiredCupertinoTabBar extends HookWidget {
         : (inactiveColor ?? theme.textColor);
     final item = items[index];
     final icon = selected ? item.activeIcon : item.icon;
-    final pill = Size(
-      kWiredMarkerPill.width,
-      math.max(kWiredMarkerPill.height, iconSize + 10),
-    );
+    final grown = wiredControlSize(context, iconSize);
+    final marker = wiredMarkerPill(context);
+    final pill = Size(marker.width, math.max(marker.height, grown + 10));
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -190,32 +191,37 @@ class WiredCupertinoTabBar extends HookWidget {
         const SizedBox(height: 11),
         // The same marker pill as WiredNavigationBar's, or a taller one round
         // a larger icon.
-        WiredNavigationIndicator(
-          visible: selected,
-          color: wash,
-          width: pill.width,
-          height: pill.height,
-          radius: pill.height / 2,
-          seed: index + 1,
-          child: IconTheme(
-            data: IconThemeData(color: iconColor, size: iconSize),
-            child: icon,
-          ),
-        ),
-        if (item.label != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              item.label!,
-              style: TextStyle(
-                fontSize: 14,
-                color: labelColor,
-                fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+        WiredDestinationRing(
+          children: [
+            WiredNavigationIndicator(
+              showRing: false,
+              visible: selected,
+              color: wash,
+              width: pill.width,
+              height: pill.height,
+              radius: pill.height / 2,
+              seed: index + 1,
+              child: IconTheme(
+                data: IconThemeData(color: iconColor, size: grown),
+                child: icon,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
-          ),
+            if (item.label != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  item.label!,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: labelColor,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+        ),
         const SizedBox(height: 12),
       ],
     );

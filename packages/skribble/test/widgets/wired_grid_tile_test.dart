@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
@@ -150,8 +151,9 @@ void main() {
       // No crash is the assertion here.
     });
 
-    testWidgets('uses WiredInkSplashFactory for the ripple', (tester) async {
-      await pumpApp(
+    testWidgets('is glazed with sky while it is held', (tester) async {
+      final theme = WiredThemeData();
+      await pumpWired(
         tester,
         SizedBox(
           width: 100,
@@ -161,36 +163,43 @@ void main() {
             child: const SizedBox.shrink(),
           ),
         ),
+        theme: theme,
       );
+      Future<Color> middle() async => (await screenPixels(
+        tester,
+      )).at(tester.getCenter(findWired<WiredGridTile>()));
 
-      final inkWell = tester.widget<InkWell>(
-        find.descendant(
-          of: find.byType(WiredGridTile),
-          matching: find.byType(InkWell),
-        ),
+      final rest = await middle();
+      final touch = await tester.startGesture(
+        tester.getCenter(findWired<WiredGridTile>()),
       );
-      expect(inkWell.splashFactory, isA<WiredInkSplashFactory>());
-      expect(inkWell.onTap, isNotNull);
+      await tester.pumpAndSettle();
+      final held = await middle();
+      expect(held, isNot(rest));
+      expect(held.b, greaterThan(held.r));
+      await touch.up();
+      await tester.pumpAndSettle();
+      expect(await middle(), rest);
     });
 
-    testWidgets('shows hand-drawn splash when tapped', (tester) async {
-      await pumpApp(
+    testWidgets('a tile that cannot be tapped does not react', (tester) async {
+      final theme = WiredThemeData();
+      await pumpWired(
         tester,
-        SizedBox(
+        const SizedBox(
           width: 100,
           height: 100,
-          child: WiredGridTile(
-            onTap: () {},
-            child: const SizedBox.shrink(),
-          ),
+          child: WiredGridTile(child: SizedBox.shrink()),
         ),
+        theme: theme,
       );
-
-      await tester.tap(find.byType(WiredGridTile));
-      // The splash is painted on the Material ink layer; pump through the
-      // 400ms splash animation and assert no crash/exception occurs.
-      await tester.pump(const Duration(milliseconds: 50));
-      await tester.pump(const Duration(milliseconds: 400));
+      final rest = (await screenPixels(tester)).bytes;
+      final touch = await tester.startGesture(
+        tester.getCenter(findWired<WiredGridTile>()),
+      );
+      await tester.pumpAndSettle();
+      expect(listEquals((await screenPixels(tester)).bytes, rest), isTrue);
+      await touch.up();
     });
 
     testWidgets('marks button semantics when onTap provided', (tester) async {

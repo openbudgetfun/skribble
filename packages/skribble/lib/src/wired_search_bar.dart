@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
-import 'wired_base.dart';
+import 'wired_field_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_selection_handles.dart';
 import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
@@ -53,75 +53,59 @@ class WiredSearchBar extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final focus = useFocusNode();
-    useListenable(focus);
     // A pill at least 48 pixels tall that grows with its text, with room
     // for the curve at each end.
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
-      child: Stack(
+      child: WiredFieldFrame(
+        focusNode: focus,
+        borderRadius: const BorderRadius.all(Radius.circular(24)),
         alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: WiredCanvas(
-              painter: WiredRoundedRectangleBase(
-                strokeWidth: focus.hasFocus
-                    ? theme.strokeWidth
-                    : theme.controlStrokeWidth,
-                borderRadius: BorderRadius.circular(24),
-                fillColor: theme.fillColor,
-                borderColor: focus.hasFocus
-                    ? theme.borderColor
-                    : theme.controlBorderColor,
-              ),
-              fillerType: RoughFilter.solidFiller,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: [
-                leading ??
-                    WiredSvgIcon(
-                      data: SkribbleGlyphs.search,
-                      color: theme.disabledTextColor,
-                      size: 20,
-                    ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    contextMenuBuilder: wiredFieldMenu(context),
-                    selectionControls: wiredSelectionHandles(theme.borderColor),
-                    focusNode: focus,
-                    controller: controller,
-                    // Every border and the fill are spelled out: the Material
-                    // bridge theme supplies outlined, filled defaults that
-                    // would otherwise draw a second box inside the ink.
-                    decoration: InputDecoration(
-                      // Desktop's compact density would take 4 pixels off each side of
-                      // the padding, bringing text within the ink's breathing room.
-                      visualDensity: VisualDensity.standard,
-                      filled: false,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
-                      hintText: hintText ?? 'Search...',
-                      hintStyle: TextStyle(color: theme.disabledTextColor),
-                      isDense: true,
-                      contentPadding: EdgeInsets.zero,
-                    ),
-                    style: TextStyle(color: theme.textColor),
-                    autofocus: autoFocus,
-                    onTap: onTap,
-                    onChanged: onChanged,
-                    onSubmitted: onSubmitted,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            children: [
+              leading ??
+                  WiredSvgIcon(
+                    data: SkribbleGlyphs.search,
+                    color: theme.disabledTextColor,
+                    size: wiredIconSize(context, 20),
                   ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  contextMenuBuilder: wiredFieldMenu(context),
+                  selectionControls: wiredSelectionHandles(theme.borderColor),
+                  focusNode: focus,
+                  controller: controller,
+                  // Every border and the fill are spelled out: the Material
+                  // bridge theme supplies outlined, filled defaults that
+                  // would otherwise draw a second box inside the ink.
+                  decoration: InputDecoration(
+                    // Desktop's compact density would take 4 pixels off each side of
+                    // the padding, bringing text within the ink's breathing room.
+                    visualDensity: VisualDensity.standard,
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    hintText: hintText ?? 'Search...',
+                    hintStyle: TextStyle(color: theme.disabledTextColor),
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  style: TextStyle(color: theme.textColor),
+                  autofocus: autoFocus,
+                  onTap: onTap,
+                  onChanged: onChanged,
+                  onSubmitted: onSubmitted,
                 ),
-                if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-              ],
-            ),
+              ),
+              if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

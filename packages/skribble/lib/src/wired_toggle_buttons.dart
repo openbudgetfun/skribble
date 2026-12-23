@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_icon_scale.dart';
 import 'wired_segment_wash.dart';
 import 'wired_theme.dart';
 
@@ -132,6 +134,11 @@ class _WiredToggleButton extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final ink = onPressed == null
+        ? theme.disabledTextColor
+        : selected
+        ? theme.onMarkerColor
+        : theme.idleLabelColor;
     return Semantics(
       container: true,
       button: true,
@@ -139,6 +146,9 @@ class _WiredToggleButton extends HookWidget {
       enabled: onPressed != null,
       child: WiredActivatable(
         onActivate: onPressed,
+        // Inside the button, so it never crosses into the next one.
+        ringRadius: 8,
+        ringGap: kWiredInsideRingGap,
         // A minimum, so a larger font or text scale grows the button
         // instead of clipping its label.
         child: ConstrainedBox(
@@ -147,15 +157,23 @@ class _WiredToggleButton extends HookWidget {
             alignment: Alignment.center,
             clipBehavior: Clip.none,
             children: [
-              if (selected)
-                Positioned.fill(
-                  child: WiredSegmentWash(
-                    color: theme.markerColor,
-                    isFirst: isFirst,
-                    isLast: isLast,
-                    outline: onPressed == null ? null : theme.borderColor,
-                  ),
+              Positioned.fill(
+                child: WiredSegmentWash(
+                  color: !selected
+                      ? null
+                      : onPressed == null
+                      ? theme.chosenOffColor
+                      : theme.markerColor,
+                  isFirst: isFirst,
+                  isLast: isLast,
+                  enabled: onPressed != null,
+                  outline: !selected
+                      ? null
+                      : onPressed == null
+                      ? theme.disabledTextColor
+                      : theme.borderColor,
                 ),
+              ),
               if (join case final join?)
                 PositionedDirectional(
                   // Centred on the join between this button and the last.
@@ -182,16 +200,16 @@ class _WiredToggleButton extends HookWidget {
                 ),
                 child: DefaultTextStyle.merge(
                   style: TextStyle(
-                    color: selected
-                        ? theme.onMarkerColor
-                        : theme.idleLabelColor,
+                    color: ink,
                     fontSize: 14,
                     fontWeight: selected ? FontWeight.w600 : null,
                   ),
                   child: IconTheme(
                     data: IconThemeData(
-                      color: selected ? theme.onMarkerColor : theme.textColor,
-                      size: 20,
+                      color: selected || onPressed == null
+                          ? ink
+                          : theme.textColor,
+                      size: wiredIconSize(context, 20),
                     ),
                     child: child,
                   ),

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -6,6 +8,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_navigation_indicator.dart';
 import 'wired_theme.dart';
 
@@ -76,6 +79,7 @@ class WiredBottomNavigationBar extends HookWidget {
                 children: [
                   for (int i = 0; i < items.length; i++)
                     _buildItem(
+                      context,
                       i,
                       items[i],
                       i == currentIndex,
@@ -92,24 +96,27 @@ class WiredBottomNavigationBar extends HookWidget {
   }
 
   Widget _buildItem(
+    BuildContext context,
     int index,
     WiredBottomNavItem item,
     bool selected,
     VoidCallback onTap,
     WiredThemeData theme,
   ) {
+    final pill = wiredMarkerPill(context);
     return Semantics(
       container: true,
       button: true,
       selected: selected,
       inMutuallyExclusiveGroup: true,
       child: WiredActivatable(
+        showRing: false,
         onActivate: onTap,
         // Transparent paint makes the whole cell respond to a tap.
         child: ColoredBox(
           color: const Color(0x00000000),
           child: SizedBox(
-            width: 64,
+            width: math.max(64, pill.width + 4),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -117,27 +124,32 @@ class WiredBottomNavigationBar extends HookWidget {
                 const SizedBox(height: 8),
                 // The same marker pill as WiredNavigationBar's. Every item
                 // reserves its height, so labels share one baseline.
-                WiredNavigationIndicator(
-                  visible: selected,
-                  color: theme.markerColor,
-                  width: kWiredMarkerPill.width,
-                  height: kWiredMarkerPill.height,
-                  radius: kWiredMarkerPill.height / 2,
-                  seed: index + 1,
-                  child: WiredIcon(
-                    icon: item.icon,
-                    color: selected ? theme.onMarkerColor : theme.textColor,
-                    size: 24,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                WiredFitText(
-                  item.label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: selected ? FontWeight.bold : null,
-                    color: theme.textColor,
-                  ),
+                WiredDestinationRing(
+                  children: [
+                    WiredNavigationIndicator(
+                      showRing: false,
+                      visible: selected,
+                      color: theme.markerColor,
+                      width: pill.width,
+                      height: pill.height,
+                      radius: pill.height / 2,
+                      seed: index + 1,
+                      child: WiredIcon(
+                        icon: item.icon,
+                        color: selected ? theme.onMarkerColor : theme.textColor,
+                        size: wiredControlSize(context, 24),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    WiredFitText(
+                      item.label,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: selected ? FontWeight.bold : null,
+                        color: theme.textColor,
+                      ),
+                    ),
+                  ],
                 ),
                 // As far from the bottom edge as WiredNavigationBar's labels.
                 const SizedBox(height: 12),

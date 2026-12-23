@@ -9,6 +9,8 @@ import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
 import 'wired_icon_button.dart';
+import 'wired_icon_scale.dart';
+import 'wired_tap_row.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn expansion panel list, corresponding to Flutter's `ExpansionPanelList`.
@@ -128,7 +130,7 @@ class WiredExpansionPanelList extends HookWidget {
             container: true,
             button: panel.canTapOnHeader,
             expanded: isExpanded,
-            child: InkWell(
+            child: WiredTapRow(
               onTap: panel.canTapOnHeader ? toggle : null,
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -143,6 +145,7 @@ class WiredExpansionPanelList extends HookWidget {
                       child: panel.canTapOnHeader
                           ? WiredSvgIcon(
                               data: SkribbleGlyphs.chevronDown,
+                              size: wiredIconSize(context, 24),
                               color: theme.textColor,
                             )
                           : WiredIconButton(

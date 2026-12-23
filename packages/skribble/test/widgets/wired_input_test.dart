@@ -2,33 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
-import 'package:skribble/src/wired_activatable.dart';
 
+import '../helpers/finders.dart';
 import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
-Finder get _ring => find.byType(WiredFocusRing);
-
 void main() {
-  // The field's own frame, and not the focus ring round it.
+  // The field's own frame.
   WiredRoundedRectangleBase frame(WidgetTester tester) =>
-      tester
-              .widgetList<WiredCanvas>(find.byType(WiredCanvas))
-              .firstWhere(
-                (canvas) => find
-                    .ancestor(
-                      of: find.byWidget(canvas),
-                      matching: _ring,
-                    )
-                    .evaluate()
-                    .isEmpty,
-              )
-              .painter
+      tester.widget<WiredCanvas>(find.byType(WiredCanvas).first).painter
           as WiredRoundedRectangleBase;
   Color outline(WidgetTester tester) => frame(tester).borderColor;
   double width(WidgetTester tester) => frame(tester).strokeWidth;
 
-  testWidgets('WiredSearchBar uses full ink only while focused', (
+  testWidgets('WiredSearchBar wears a ring only while focused', (
     tester,
   ) async {
     final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
@@ -37,11 +24,11 @@ void main() {
     expect(width(tester), theme.controlStrokeWidth);
     await tester.tap(find.byType(WiredSearchBar));
     await tester.pumpAndSettle();
-    expect(outline(tester), theme.borderColor);
-    expect(width(tester), theme.strokeWidth);
+    expect(findFocusRings(), findsOneWidget);
+    expect(outline(tester), theme.controlBorderColor);
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    expect(outline(tester), theme.controlBorderColor);
+    expect(findFocusRings(), findsNothing);
   });
 
   for (final field in const [WiredInput(), WiredTextArea()]) {
@@ -51,34 +38,22 @@ void main() {
       final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
       await pumpWired(tester, field, theme: theme);
       final size = tester.getSize(find.byWidget(field));
-      expect(_ring, findsNothing);
+      expect(findFocusRings(), findsNothing);
 
       await tester.tap(find.byWidget(field));
       await tester.pumpAndSettle();
-      expect(_ring, findsOneWidget);
-      final ring =
-          tester
-                  .widget<WiredCanvas>(
-                    find.descendant(
-                      of: _ring,
-                      matching: find.byType(WiredCanvas),
-                    ),
-                  )
-                  .painter
-              as WiredRoundedRectangleBase;
-      expect(ring.borderColor, theme.borderColor);
-      expect(ring.strokeWidth, theme.strokeWidth);
+      expect(findFocusRings(), findsOneWidget);
+      final ring = await screenPixels(tester);
+      expect(ring.count(theme.borderColor), greaterThan(200));
+      expect(ring.count(theme.activeColor), greaterThan(200));
       // The field itself does not change, or move anything beside it.
       expect(outline(tester), theme.controlBorderColor);
       expect(width(tester), theme.controlStrokeWidth);
       expect(tester.getSize(find.byWidget(field)), size);
-      final box = tester.getRect(find.byWidget(field));
-      expect(tester.getRect(_ring).left, lessThan(box.left - 3));
-      expect(tester.getRect(_ring).bottom, greaterThan(box.bottom + 3));
 
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
-      expect(_ring, findsNothing);
+      expect(findFocusRings(), findsNothing);
     });
   }
 
@@ -105,7 +80,7 @@ void main() {
       expect(filler(), RoughFilter.noFiller);
       await tester.tap(find.byType(WiredInput), warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(_ring, findsNothing);
+      expect(findFocusRings(), findsNothing);
     });
 
     testWidgets('renders TextField', (tester) async {

@@ -399,6 +399,48 @@ class WiredThemeData {
   Color tintAt(int index, {double amount = kSkribbleTintAmount}) =>
       WiredPalette.mix(accentAt(index), fillColor, amount);
 
+  /// The colour a control's [fill] turns while it is pressed. Under a mouse it
+  /// goes half way there.
+  ///
+  /// A coloured fill, such as a button's accent, deepens as if the marker went
+  /// over it again. One that is too deep for that already, such as grape, gets
+  /// lighter instead, so its label keeps 4.5:1 contrast. Bare paper, the
+  /// default, soaks up the [activeColor]: a pale sky in the sunny colourway, a
+  /// deeper blue at night. It takes no more than leaves [secondaryTextColor]
+  /// easy to read on it.
+  ///
+  /// Every skribble control uses it. Pass it to `WiredCanvas.washColor` or
+  /// `RoughBoxDecoration.washColor` for a control of your own.
+  Color pressedColor([Color? fill]) {
+    if (fill != null && fill != fillColor) {
+      final deeper = WiredPalette.overlap(WiredPalette.overlap(fill));
+      return _contrastRatio(onColor(fill), deeper) >= 4.5
+          ? deeper
+          : WiredPalette.mix(const Color(0xffffffff), fill, .3);
+    }
+    return _pressedPaper;
+  }
+
+  late final Color _pressedPaper = () {
+    final night = textColor.computeLuminance() > fillColor.computeLuminance();
+    Color soaked(double amount) => night
+        ? WiredPalette.nightTint(activeColor, fillColor, amount: amount)
+        : WiredPalette.mix(activeColor, fillColor, amount);
+    var amount = night ? .42 : .5;
+    while (amount > .2 &&
+        _contrastRatio(secondaryTextColor, soaked(amount)) < 4.5) {
+      amount -= .02;
+    }
+    return soaked(amount);
+  }();
+
+  /// The paper of a field whose value needs putting right: [fillColor] with a
+  /// blush of [errorColor], under an outline of [errorColor] itself.
+  Color get errorPaper =>
+      textColor.computeLuminance() > fillColor.computeLuminance()
+      ? WiredPalette.nightTint(errorColor, fillColor, amount: .16)
+      : WiredPalette.mix(errorColor, fillColor, .07);
+
   /// Quiet ink for rules and cards. The line picks up the card's [wash],
   /// or the paper colour when bare. Softened outlines use whichever of
   /// [borderColor] and [fillColor] contrasts more with that surface, except

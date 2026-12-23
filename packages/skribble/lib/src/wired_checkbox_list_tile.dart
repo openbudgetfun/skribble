@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'wired_checkbox.dart';
 import 'wired_control_list_tile.dart';
+import 'wired_icon_scale.dart';
 
 /// A list tile with a hand-drawn checkbox.
 ///
@@ -47,6 +48,7 @@ class WiredCheckboxListTile extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final side = wiredControlSize(context, 30);
     return WiredControlListTile(
       semanticLabel: semanticLabel,
       title: title,
@@ -55,7 +57,7 @@ class WiredCheckboxListTile extends HookWidget {
       // The room round the box hangs into the margin, so its ink ends where a
       // switch or an icon in the next tile does.
       trailing: SizedBox(
-        width: 38,
+        width: 23 + side / 2,
         height: 48,
         child: OverflowBox(
           alignment: AlignmentDirectional.centerStart,

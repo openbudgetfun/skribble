@@ -52,16 +52,24 @@ class WiredSelectionHandles extends TextSelectionControls
     TextSelectionHandleType type,
     double textLineHeight, [
     VoidCallback? onTap,
-  ]) => GestureDetector(
-    onTap: onTap,
-    behavior: HitTestBehavior.opaque,
-    child: SizedBox.fromSize(
-      size: getHandleSize(textLineHeight),
-      child: CustomPaint(
-        painter: _PinPainter(type: type, ink: ink),
+  ]) {
+    final size = getHandleSize(textLineHeight);
+    // The caret is enough for someone who came with the keyboard.
+    if (type == TextSelectionHandleType.collapsed &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional) {
+      return SizedBox.fromSize(size: size);
+    }
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox.fromSize(
+        size: size,
+        child: CustomPaint(
+          painter: _PinPainter(type: type, ink: ink),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _PinPainter extends CustomPainter {

@@ -4,7 +4,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_segment_wash.dart';
 import 'wired_theme.dart';
 
@@ -142,6 +144,11 @@ class WiredSegmentedButton<T> extends HookWidget {
 
             onChanged(newSelection);
           };
+    final ink = onActivate == null
+        ? theme.disabledTextColor
+        : isSelected
+        ? theme.onMarkerColor
+        : theme.idleLabelColor;
     return Semantics(
       button: true,
       selected: isSelected,
@@ -149,25 +156,35 @@ class WiredSegmentedButton<T> extends HookWidget {
       enabled: onActivate != null,
       child: WiredActivatable(
         onActivate: onActivate,
+        // Inside the segment, so it never crosses into the next one.
+        ringRadius: 8,
+        ringGap: kWiredInsideRingGap,
         child: Stack(
           alignment: Alignment.center,
           children: [
-            if (isSelected)
-              // A marker wash, like a selected toggle button: hachure lines
-              // ran straight through the label and hid it.
-              Positioned.fill(
-                child: WiredSegmentWash(
-                  color: theme.markerColor,
-                  isFirst: index == 0,
-                  isLast: index == segments.length - 1,
-                  outline: onActivate == null ? null : theme.borderColor,
-                ),
+            // A marker wash, like a selected toggle button: hachure lines
+            // ran straight through the label and hid it.
+            Positioned.fill(
+              child: WiredSegmentWash(
+                color: !isSelected
+                    ? null
+                    : onActivate == null
+                    ? theme.chosenOffColor
+                    : theme.markerColor,
+                isFirst: index == 0,
+                isLast: index == segments.length - 1,
+                enabled: onActivate != null,
+                outline: !isSelected
+                    ? null
+                    : onActivate == null
+                    ? theme.disabledTextColor
+                    : theme.borderColor,
               ),
+            ),
             // A selected segment's own outline takes the join's place.
             if (index > 0 &&
-                (onActivate == null ||
-                    !isSelected &&
-                        !selected.contains(segments[index - 1].value)))
+                !isSelected &&
+                !selected.contains(segments[index - 1].value))
               PositionedDirectional(
                 // Centred on the join between this segment and the last.
                 start: -4,
@@ -190,9 +207,7 @@ class WiredSegmentedButton<T> extends HookWidget {
               padding: kWiredButtonPadding,
               child: DefaultTextStyle.merge(
                 style: TextStyle(
-                  color: isSelected
-                      ? theme.onMarkerColor
-                      : theme.idleLabelColor,
+                  color: ink,
                   fontWeight: isSelected ? FontWeight.bold : null,
                 ),
                 child: Row(
@@ -202,9 +217,9 @@ class WiredSegmentedButton<T> extends HookWidget {
                     if (segment.icon != null) ...[
                       WiredIcon(
                         icon: segment.icon!,
-                        size: 18,
-                        color: isSelected
-                            ? theme.onMarkerColor
+                        size: wiredIconSize(context, 18),
+                        color: isSelected || onActivate == null
+                            ? ink
                             : theme.textColor,
                       ),
                       const SizedBox(width: 8),

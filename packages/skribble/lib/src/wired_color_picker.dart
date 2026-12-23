@@ -146,6 +146,9 @@ class _ColorSwatch extends HookWidget {
       label: 'Color #$hex',
       child: WiredActivatable(
         onActivate: onTap,
+        ringRadius: size / 2,
+        // Close round the swatch, so it stays clear of the next one.
+        ringGap: 2,
         child: SizedBox(
           width: size,
           height: size,

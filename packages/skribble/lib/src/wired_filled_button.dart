@@ -54,6 +54,8 @@ class WiredFilledButton extends WiredButtonBase {
       decorationBuilder: (context) => RoughBoxDecoration(
         progress: WiredDrawTransition.progressOf(context),
         pressure: WiredInkResponse.pressureOf(context),
+        wash: WiredInkResponse.washOf(context),
+        washColor: theme.pressedColor(wash),
         drawConfig: inkConfig(theme),
         shape: borderRadius == BorderRadius.zero
             ? RoughBoxShape.rectangle
@@ -71,6 +73,7 @@ class WiredFilledButton extends WiredButtonBase {
             ? SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig))
             : NoFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       ),
+      borderRadius: borderRadius,
       textStyle: TextButton.styleFrom(
         foregroundColor: fg,
         disabledForegroundColor: theme.disabledTextColor,

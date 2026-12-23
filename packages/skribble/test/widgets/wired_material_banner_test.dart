@@ -96,15 +96,36 @@ void main() {
         leading: const Icon(Icons.info, key: Key('below-leading')),
       );
 
-      final paddingFinder = find.byWidgetPredicate(
-        (widget) =>
-            widget is Padding &&
-            widget.padding == const EdgeInsets.only(right: 16) &&
-            widget.child is Icon &&
-            widget.child!.key == const Key('below-leading'),
-      );
+      final icon = tester.getRect(find.byKey(const Key('below-leading')));
+      final text = tester.getRect(find.text('Banner message'));
+      expect(text.left - icon.right, 16);
+    });
 
-      expect(paddingFinder, findsOneWidget);
+    testWidgets('its icon keeps clear of the words in either direction', (
+      tester,
+    ) async {
+      for (final direction in TextDirection.values) {
+        await pumpWired(
+          tester,
+          Directionality(
+            textDirection: direction,
+            child: const WiredMaterialBanner(
+              content: Text('Three things to fix'),
+              leading: Icon(Icons.info),
+              actions: [],
+            ),
+          ),
+        );
+        final icon = tester.getRect(find.byIcon(Icons.info));
+        final words = tester.getRect(find.byType(DefaultTextStyle).last);
+        expect(
+          direction == TextDirection.ltr
+              ? words.left - icon.right
+              : icon.left - words.right,
+          greaterThanOrEqualTo(16),
+          reason: '$direction',
+        );
+      }
     });
 
     testWidgets('calls onVisible on build', (tester) async {

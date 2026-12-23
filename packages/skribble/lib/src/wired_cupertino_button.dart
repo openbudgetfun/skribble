@@ -89,6 +89,7 @@ class WiredCupertinoButton extends HookWidget {
         // down, so it never competes with the tap.
         child: WiredActivatable(
           onActivate: onPressed,
+          ringRadius: effectiveRadius.topLeft.x,
           child: Listener(
             onPointerDown: enabled ? (_) => isPressed.value = true : null,
             onPointerUp: enabled ? (_) => isPressed.value = false : null,

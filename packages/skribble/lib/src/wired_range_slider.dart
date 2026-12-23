@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_host_states.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 import 'wired_track_pen.dart';
 
@@ -87,26 +91,50 @@ class WiredRangeSlider extends HookWidget {
       return null;
     }, [values]);
 
+    final enabled = onChanged != null;
+
     return Semantics(
       label: semanticLabel,
       slider: true,
       enabled: onChanged != null,
       value:
           '${currentValues.value.start.toStringAsFixed(1)} to ${currentValues.value.end.toStringAsFixed(1)}',
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          SliderTheme(
-            data: SliderThemeData(
-              trackHeight: kWiredTrackBar,
-              rangeTrackShape: _WiredRangeTrackShape(theme),
-              activeTrackColor: Colors.transparent,
-              inactiveTrackColor: Colors.transparent,
-              thumbColor: Colors.transparent,
-              overlayColor: Colors.transparent,
-              rangeThumbShape: _WiredRangeThumbShape(theme),
-              overlayShape: const _TouchRoom(),
-            ),
+      child: WiredHostStates(
+        enabled: enabled,
+        child: Builder(
+          builder: (context) => ValueListenableBuilder(
+            valueListenable: WiredInkResponse.focusOf(context)!,
+            builder: (context, focused, child) {
+              final hand = _RangeHand(
+                theme,
+                thumbSize: wiredControlSize(context, 24),
+                showRing: focused,
+              );
+              return SliderTheme(
+                data: SliderThemeData(
+                  trackHeight: kWiredTrackBar,
+                  rangeTrackShape: _WiredRangeTrackShape(
+                    theme,
+                    enabled: enabled,
+                  ),
+                  activeTrackColor: Colors.transparent,
+                  inactiveTrackColor: Colors.transparent,
+                  disabledActiveTrackColor: Colors.transparent,
+                  disabledInactiveTrackColor: Colors.transparent,
+                  disabledActiveTickMarkColor: Colors.transparent,
+                  disabledInactiveTickMarkColor: Colors.transparent,
+                  thumbColor: Colors.transparent,
+                  overlayColor: Colors.transparent,
+                  rangeThumbShape: _WiredRangeThumbShape(
+                    theme,
+                    hand,
+                    enabled: enabled,
+                  ),
+                  overlayShape: hand,
+                ),
+                child: child!,
+              );
+            },
             child: RangeSlider(
               values: currentValues.value,
               min: min,
@@ -123,7 +151,7 @@ class WiredRangeSlider extends HookWidget {
                     },
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -132,9 +160,10 @@ class WiredRangeSlider extends HookWidget {
 /// Rules the track in one line and colours the chosen part, between the two
 /// thumbs, over it in the theme's `activeColor`, like `WiredSlider`.
 class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
-  _WiredRangeTrackShape(this.theme);
+  _WiredRangeTrackShape(this.theme, {required this.enabled});
 
   final WiredThemeData theme;
+  final bool enabled;
 
   RoughDrawing? _drawing;
   Size? _drawingSize;
@@ -165,8 +194,8 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
             y1: reach / 2,
             x2: double.infinity,
             y2: reach / 2,
-            strokeWidth: theme.strokeWidth,
-            borderColor: theme.borderColor,
+            strokeWidth: enabled ? theme.strokeWidth : theme.controlStrokeWidth,
+            borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
           ).prepare(
             Size(width, reach),
             config,
@@ -215,10 +244,11 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
     if (size.width < 1) return;
     if (_drawing == null || _drawingSize != size) {
       _drawingSize = size;
-      _drawing = wiredTrackBar(theme).prepare(
+      final config = FillerConfig.build(drawConfig: theme.drawConfig);
+      _drawing = wiredTrackBar(theme, enabled: enabled).prepare(
         size,
         wiredTrackConfig(theme),
-        SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
+        enabled ? SolidFiller(config) : NoFiller(config),
       );
     }
     final canvas = context.canvas;
@@ -230,13 +260,35 @@ class _WiredRangeTrackShape extends RoundedRectRangeSliderTrackShape {
 }
 
 /// Keeps a finger's height round thumbs that travel to within half their own
-/// width of the slider's edges, and draws nothing.
-class _TouchRoom extends SliderComponentShape {
-  const _TouchRoom();
+/// width of the slider's edges, and draws the focus ring under the one that has
+/// the keyboard.
+///
+/// Material paints this under a thumb just before the thumb itself, at full
+/// strength for keyboard focus and fading in for a pointer. The fade is passed
+/// on to [_WiredRangeThumbShape], which colours the thumb with it.
+class _RangeHand extends SliderComponentShape {
+  _RangeHand(this.theme, {required this.thumbSize, required this.showRing});
+
+  final WiredThemeData theme;
+
+  /// The box round a thumb, the same as `WiredSlider`'s.
+  final double thumbSize;
+
+  /// Whether the slider is being used with the keyboard.
+  final bool showRing;
+
+  final Map<Offset, double> _washes = {};
+
+  late final WiredFocusRing _ring = WiredFocusRing(
+    theme: theme,
+    radius: thumbSize / 2,
+  );
+
+  /// How strongly the pointer is on the thumb at [center], from 0 to 1.
+  double takeWash(Offset center) => _washes.remove(center) ?? 0;
 
   @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
-      const Size(_thumbSize, 48);
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => Size(thumbSize, 48);
 
   @override
   void paint(
@@ -252,32 +304,43 @@ class _TouchRoom extends SliderComponentShape {
     required double value,
     required double textScaleFactor,
     required Size sizeWithOverflow,
-  }) {}
+  }) {
+    if (activationAnimation is! AlwaysStoppedAnimation<double>) {
+      _washes[center] = activationAnimation.value;
+    } else if (showRing) {
+      _ring.paint(
+        context.canvas,
+        Rect.fromCircle(center: center, radius: thumbSize / 2),
+      );
+    }
+  }
 }
-
-/// The box round a thumb, the same as `WiredSlider`'s.
-const double _thumbSize = 24;
 
 class _WiredRangeThumbShape extends RangeSliderThumbShape {
   final WiredThemeData theme;
 
-  _WiredRangeThumbShape(this.theme);
+  _WiredRangeThumbShape(this.theme, this.hand, {required this.enabled});
+
+  final _RangeHand hand;
+  final bool enabled;
+
+  late final Color _pressed = theme.pressedColor();
 
   late final RoughDrawing _drawing =
       WiredCircleBase(
-        borderColor: theme.borderColor,
+        borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
         diameterRatio: .98,
         fillColor: theme.fillColor,
-        strokeWidth: theme.strokeWidth,
+        strokeWidth: enabled ? theme.strokeWidth : theme.controlStrokeWidth,
       ).prepare(
-        const Size.square(_thumbSize),
+        Size.square(hand.thumbSize),
         theme.drawConfig,
         SolidFiller(FillerConfig.build(drawConfig: theme.drawConfig)),
       );
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
-      const Size.square(_thumbSize);
+      Size.square(hand.thumbSize);
 
   @override
   void paint(
@@ -295,8 +358,15 @@ class _WiredRangeThumbShape extends RangeSliderThumbShape {
   }) {
     final canvas = context.canvas;
     canvas.save();
-    canvas.translate(center.dx - _thumbSize / 2, center.dy - _thumbSize / 2);
-    _drawing.paint(canvas);
+    canvas.translate(
+      center.dx - hand.thumbSize / 2,
+      center.dy - hand.thumbSize / 2,
+    );
+    _drawing.paint(
+      canvas,
+      washColor: _pressed,
+      wash: enabled ? hand.takeWash(center) : 0,
+    );
     canvas.restore();
   }
 }

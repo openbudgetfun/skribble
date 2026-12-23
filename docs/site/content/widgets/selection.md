@@ -15,7 +15,7 @@ skribble provides selection widgets for choices, filtering, date/time picking, a
 
 A chip with a hand-drawn pill-shaped border on the theme's paper. Supports an optional avatar and delete action.
 
-Every chip (`WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, `WiredActionChip`) is at least `kWiredChipHeight` (40) tall and grows with its label, keeping 8 pixels above and below it. An idle chip is filled with paper, so it stands out from a tinted panel; a disabled one lets the panel through.
+Every chip (`WiredChip`, `WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, `WiredActionChip`) is at least `kWiredChipHeight` (40) tall and grows with its label, keeping 8 pixels above and below it. An idle chip is filled with paper, so it stands out from a tinted panel; a disabled one lets the panel through, and a disabled one that was chosen keeps a faint wash of ink inside a heavier line.
 
 ```dart
 // Live example: chip
@@ -44,7 +44,7 @@ WiredChip(label: Text('Make something lovely'))
 
 Chips use `theme.controlBorderColor` at rest. Selected choice, filter and input chips draw the full `theme.borderColor` around their marker wash and set their label in bold. The label of an unpicked one uses `theme.idleLabelColor`: the full ink by day, and a step quieter on night paper, where white ink glows.
 
-`WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, and `WiredActionChip` join focus traversal while they can be activated, toggle or fire with a tap, Enter, or Space, and draw a sketchy focus outline in the theme's `borderColor` just outside their own ink. Each reports a button with its selected and enabled state.
+`WiredChoiceChip`, `WiredFilterChip`, `WiredInputChip`, and `WiredActionChip` join focus traversal while they can be activated, toggle or fire with a tap, Enter, or Space, colour in under the mouse, and wear a pill-shaped focus ring. See [how controls answer](../core/theme-system#how-controls-answer). Each reports a button with its selected and enabled state.
 
 A chip without a callback (`onSelected: null`, `onPressed: null`, or `enabled: false` on an input chip) is disabled: it ignores taps and keys, leaves focus traversal, and offers no tap action to assistive technology.
 
@@ -324,7 +324,7 @@ HookBuilder(
 ### Notes
 
 - `crossAxisCount` (5 by default) is the most swatches in a row; narrower spaces wrap to fewer.
-- Swatches take keyboard focus and are chosen with Enter or Space. Screen readers hear each as a button named by its hex value, such as `Color #E8957D`, with its selected state.
+- Swatches take keyboard focus, with a ring round the colour, and are chosen with Enter or Space. Screen readers hear each as a button named by its hex value, such as `Color #E8957D`, with its selected state.
 
 ---
 
@@ -370,7 +370,7 @@ SizedBox(
 
 ## WiredCupertinoSegmentedControl
 
-A Cupertino-style segmented control whose segments join inside one hand-drawn outline on the theme's paper. The selected segment is washed with the theme's `markerColor` and inked in the full pen. Each segment, here and in `WiredSlidingSegmentedControl`, is a focusable button that reports whether it is selected and activates with a tap, Enter, or Space; `onValueChanged: null` disables them.
+A Cupertino-style segmented control whose segments join inside one hand-drawn outline on the theme's paper. The selected segment is washed with the theme's `markerColor` and inked in the full pen. Each segment, here and in `WiredSlidingSegmentedControl`, is a focusable button that reports whether it is selected and activates with a tap, Enter, or Space; `onValueChanged: null` disables them, and the selected one swaps its marker for a faint wash of ink.
 
 ```dart
 // Live example: cupertino-segmented-control

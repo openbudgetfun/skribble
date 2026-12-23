@@ -6,6 +6,7 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_dialog.dart';
 import 'wired_floating_paper.dart';
+import 'wired_focus_frame.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn alert dialog corresponding to `CupertinoAlertDialog`.
@@ -196,9 +197,10 @@ class WiredCupertinoDialogAction extends HookWidget {
       enabled: onPressed != null,
       child: WiredActivatable(
         onActivate: onPressed,
-        // Opaque, so the whole action is tappable, not just its label.
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        showRing: false,
+        // The paper lies just inside the rules above and below the action.
+        child: WiredBacking(
+          margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Center(

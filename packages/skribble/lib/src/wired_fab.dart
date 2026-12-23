@@ -10,6 +10,7 @@ import 'motion/wired_motion.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
 import 'wired_svg_icon_painter.dart' show WiredIconFillStyle;
 import 'wired_theme.dart';
@@ -189,8 +190,10 @@ class WiredFloatingActionButton extends HookWidget {
     // The screen's main action gets the full pen, like a filled button.
     final outline = enabled ? theme.borderColor : theme.disabledBorderColor;
     final wash = backgroundColor ?? theme.accentColor;
-    final foreground = foregroundColor ?? theme.onColor(wash);
-    final glyphColor = iconColor ?? foreground;
+    final foreground = enabled
+        ? foregroundColor ?? theme.onColor(wash)
+        : theme.disabledTextColor;
+    final glyphColor = enabled ? iconColor ?? foreground : foreground;
 
     Widget button = WiredInkResponse(
       interaction: inkInteraction,
@@ -204,12 +207,15 @@ class WiredFloatingActionButton extends HookWidget {
               alignment: Alignment.center,
               children: [
                 WiredCanvas(
+                  washColor: enabled ? theme.pressedColor(wash) : null,
                   painter: WiredCircleBase(
                     strokeWidth: theme.strokeWidth,
                     // Out to the size it promises, past the room a circle
                     // usually leaves for its wobble.
                     diameterRatio: 1.04,
-                    fillColor: wash,
+                    // Switched off, it gives up its wash like a filled button,
+                    // but keeps its paper: it floats over the page.
+                    fillColor: enabled ? wash : theme.fillColor,
                     borderColor: outline,
                   ),
                   fillerType: RoughFilter.solidFiller,
@@ -232,7 +238,8 @@ class WiredFloatingActionButton extends HookWidget {
             icon: icon,
             label: label!,
             isExtended: isExtended,
-            wash: wash,
+            wash: enabled ? wash : theme.fillColor,
+            pressed: enabled ? theme.pressedColor(wash) : null,
             foreground: foreground,
             iconColor: glyphColor,
             iconSize: iconSize ?? 24,
@@ -254,6 +261,8 @@ class WiredFloatingActionButton extends HookWidget {
                   states: states,
                   autofocus: autofocus,
                   focusNode: focusNode,
+                  ringRadius: size,
+                  ringGap: kWiredSmallRingGap,
                   child: face,
                 ),
               ),
@@ -281,6 +290,7 @@ class _ExtendedFace extends HookWidget {
     required this.label,
     required this.isExtended,
     required this.wash,
+    required this.pressed,
     required this.foreground,
     required this.iconColor,
     required this.iconSize,
@@ -293,6 +303,7 @@ class _ExtendedFace extends HookWidget {
   final Widget label;
   final bool isExtended;
   final Color wash;
+  final Color? pressed;
   final Color outline;
   final Color foreground;
   final Color iconColor;
@@ -358,6 +369,8 @@ class _ExtendedFace extends HookWidget {
         seed: 3,
         progress: WiredDrawTransition.progressOf(context),
         pressure: WiredInkResponse.pressureOf(context),
+        wash: WiredInkResponse.washOf(context),
+        washColor: pressed,
         drawConfig: theme.drawConfig,
         shape: RoughBoxShape.roundedRectangle,
         borderRadius: BorderRadius.circular(minHeight / 2),

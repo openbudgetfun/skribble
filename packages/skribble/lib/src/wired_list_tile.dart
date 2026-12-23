@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_icon_scale.dart';
+import 'wired_tap_row.dart';
 import 'wired_theme.dart';
 
 /// A list tile with a hand-drawn separator line.
@@ -41,6 +43,13 @@ class WiredListTile extends HookWidget {
   /// a control with room of its own, such as a radio button, needs less.
   final double minVerticalPadding;
 
+  /// Whether the tile is switched on. A tile that is off writes its title and
+  /// subtitle in the theme's disabled ink, ignores taps, and leaves focus
+  /// traversal. Mirrors Material's `ListTile.enabled`.
+  ///
+  /// A tile that is on but has no [onTap] is plain content and keeps its ink.
+  final bool enabled;
+
   /// Creates a list tile with a hand-drawn separator line.
   const WiredListTile({
     super.key,
@@ -52,28 +61,38 @@ class WiredListTile extends HookWidget {
     this.showDivider = true,
     this.semanticLabel,
     this.minVerticalPadding = 12,
+    this.enabled = true,
   }) : assert(minVerticalPadding >= 0);
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    Widget icon(Widget child) => WiredScaledIcons(
+      color: enabled ? null : theme.disabledTextColor,
+      child: child,
+    );
     return Semantics(
       label: semanticLabel,
       button: onTap != null,
-      onTap: onTap,
+      enabled: onTap == null && enabled ? null : enabled,
+      onTap: enabled ? onTap : null,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          InkWell(
-            onTap: onTap,
+          WiredTapRow(
+            onTap: enabled ? onTap : null,
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: minVerticalPadding,
+                // Large words need more room from the rule under them.
+                vertical: wiredControlSize(context, minVerticalPadding),
               ),
               child: Row(
                 children: [
-                  if (leading != null) ...[leading!, const SizedBox(width: 16)],
+                  if (leading != null) ...[
+                    icon(leading!),
+                    const SizedBox(width: 16),
+                  ],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +101,9 @@ class WiredListTile extends HookWidget {
                         if (title != null)
                           DefaultTextStyle.merge(
                             style: TextStyle(
-                              color: theme.textColor,
+                              color: enabled
+                                  ? theme.textColor
+                                  : theme.disabledTextColor,
                               fontSize: 16,
                             ),
                             child: title!,
@@ -91,7 +112,9 @@ class WiredListTile extends HookWidget {
                           const SizedBox(height: 2),
                           DefaultTextStyle.merge(
                             style: TextStyle(
-                              color: theme.secondaryTextColor,
+                              color: enabled
+                                  ? theme.secondaryTextColor
+                                  : theme.disabledTextColor,
                               fontSize: 14,
                             ),
                             child: subtitle!,
@@ -102,7 +125,7 @@ class WiredListTile extends HookWidget {
                   ),
                   if (trailing != null) ...[
                     const SizedBox(width: 16),
-                    trailing!,
+                    icon(trailing!),
                   ],
                 ],
               ),

@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
 import 'wired_base.dart';
+import 'wired_tap_row.dart';
 import 'wired_theme.dart';
 
 /// A column definition for [WiredDataTable].
@@ -186,7 +187,7 @@ class WiredDataTable extends HookWidget {
     WiredThemeData theme, {
     required bool last,
   }) {
-    return InkWell(
+    return WiredTapRow(
       onTap: row.onTap,
       child: Padding(
         // The last row keeps clear of the table's rounded edge.

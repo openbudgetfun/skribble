@@ -185,7 +185,7 @@ All Wired widgets follow the same three-layer structure:
 
 1. **Theme lookup** -- `final theme = WiredTheme.of(context);` pulls the active `WiredThemeData` from the widget tree.
 2. **Rough rendering** -- the widget uses `RoughBoxDecoration`, `WiredCanvas`, or `WiredPainterBase` to paint hand-drawn shapes using `theme.borderColor`, `theme.fillColor`, and `theme.strokeWidth`.
-3. **Flutter interaction** -- the widget wraps a standard Flutter widget (`TextButton`, `TextField`, `Checkbox`, `Card`) for gestures, focus management, and accessibility.
+3. **Flutter interaction** -- the widget wraps a standard Flutter widget (such as `TextButton` or `TextField`) for gestures, focus management, and accessibility.
 
 When you build your own custom Wired widgets later, you will follow this same pattern. See the [Custom Widgets](/guides/custom-widgets) guide for details.
 

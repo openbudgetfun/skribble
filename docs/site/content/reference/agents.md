@@ -471,6 +471,18 @@ The `RoughFilter` enum controls fill patterns:
 | `dashedFiller`  | Dashed lines                  |
 | `solidFiller`   | Solid color fill              |
 
+### States
+
+Every control [answers a mouse, a finger, and the keyboard the same way](/core/theme-system#how-controls-answer). The pieces are internal to `packages/skribble/lib/src/`:
+
+- `WiredActivatable` handles the tap, the keys, and focus, and tells the ink under it what is happening. Pass `ringRadius` for the shape of the focus ring, or `showRing: false` and put a `WiredFocusFrame` round the part the ring should hug.
+- Pass `washColor: theme.pressedColor(fill)` to a `WiredCanvas` or `RoughBoxDecoration` to colour it in under the mouse and when it is held. A row or a text button with no paper of its own goes on a `WiredBacking`.
+- A text field goes in a `WiredFieldFrame`.
+- A control that is off has no fill, a line in `disabledBorderColor`, and words in `disabledTextColor`. Give one that was chosen a heavier line in `disabledTextColor`, and a chip or segment `chosenOffColor` too. Never fade a control with opacity.
+- Icons beside words take `wiredIconSize`, and a control's own drawing `wiredControlSize`, so both grow with the reader's text.
+
+`test/widgets/wired_control_states_test.dart` checks these for every control in its list. Add a new control to it.
+
 ### Accessibility
 
 Every interactive widget must include accessibility support:

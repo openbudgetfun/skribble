@@ -160,8 +160,7 @@ Widget _buildWeekdaysUI({
           label: week.semanticLabel ?? week.text,
           excludeSemantics: true,
           onTap: () => onSelect(week),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          child: WiredDayTap(
             onTap: () => onSelect(week),
             child: WiredDayCell(
               week.text,

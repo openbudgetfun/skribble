@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/motion/wired_ink_response.dart';
+import 'package:skribble/src/wired_focus_frame.dart';
 
 /// Common finders for skribble widget tests.
 ///
@@ -129,3 +131,13 @@ Finder findPaper(Type owner) => find
 WiredRoundedRectangleBase paperOf(WidgetTester tester, Type owner) =>
     tester.widget<WiredCanvas>(findPaper(owner)).painter
         as WiredRoundedRectangleBase;
+
+/// Every keyboard focus ring that is showing now.
+///
+/// A control carries its [WiredFocusFrame] all the time and draws the ring
+/// while it has focus, so counting the widgets would count idle controls too.
+Finder findFocusRings() => find.byElementPredicate((element) {
+  final widget = element.widget;
+  return widget is WiredFocusFrame &&
+      (widget.focused ?? WiredInkResponse.focusOf(element)?.value ?? false);
+}, description: 'showing focus rings');

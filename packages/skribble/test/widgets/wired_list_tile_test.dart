@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
 import '../helpers/finders.dart';
+import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -165,22 +166,27 @@ void main() {
       );
     });
 
-    testWidgets('uses InkWell for tap handling', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: WiredListTile(title: const Text('Title'), onTap: () {}),
-          ),
-        ),
+    testWidgets('its paper takes a splash of sky while it is held', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      await pumpWired(
+        tester,
+        WiredListTile(title: const Text('Title'), onTap: () {}),
+        theme: theme,
       );
+      Future<int> sky() async =>
+          (await screenPixels(tester)).count(theme.pressedColor());
 
-      expect(
-        find.descendant(
-          of: find.byType(WiredListTile),
-          matching: find.byType(InkWell),
-        ),
-        findsOneWidget,
+      expect(await sky(), 0);
+      final touch = await tester.startGesture(
+        tester.getCenter(find.text('Title')),
       );
+      await tester.pumpAndSettle();
+      expect(await sky(), greaterThan(1000));
+      await touch.cancel();
+      await tester.pumpAndSettle();
+      expect(await sky(), 0);
     });
 
     testWidgets('renders all optional widgets together', (tester) async {

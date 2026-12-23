@@ -32,6 +32,8 @@ use leptoskit::prelude::*;
 use leptoskit::reactive::Owner;
 use leptoskit::yoga::NodeId;
 use leptoskit_skribble::Theme;
+use leptoskit_skribble::focus::RING_BAND;
+use leptoskit_skribble::focus::RING_GAP;
 use leptoskit_skribble::focus::focus_width;
 use leptoskit_skribble::maps::Camera;
 use leptoskit_skribble::maps::LatLng;
@@ -45,7 +47,7 @@ use leptoskit_testing::WidgetTester;
 /// How a control shows focus, matching its Flutter reference.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum FocusStyle {
-	/// A field, button, toggle, or pressable pin draws a ring 4 px outside.
+	/// A field, button, toggle, or pressable pin draws a ring just outside.
 	Ring,
 	/// Flutter's map zoom buttons thicken their own outline to
 	/// `strokeWidth * 2 + 1` in full ink.
@@ -432,12 +434,18 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 					"{}: width {width}, expected {expected_width}",
 					control.name
 				);
-				assert_eq!(
-					drawn.len(),
-					1,
-					"{}: focus is one full-ink stroke with no paper halo",
-					control.name
-				);
+				// A ring has its band of colour inside the line, with paper under
+				// it, and nothing else.
+				let band: Vec<_> = drawn.iter().filter(|(.., in_pen)| !in_pen).collect();
+				match (control.style, band.as_slice()) {
+					(FocusStyle::HeavierOutline, []) => {}
+					(FocusStyle::Ring, [(_, one, _), (_, other, _)]) => assert!(
+						one.min(*other) >= RING_BAND && one != other,
+						"{}: the band and its paper are {one} and {other} wide",
+						control.name
+					),
+					(_, band) => panic!("{}: unexpected strokes {band:?}", control.name),
+				}
 
 				let surface = tester.surface();
 				let owner = surface.parent(indicator).expect("a parent");
@@ -471,24 +479,27 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 						);
 						let owner_frame = surface.frame(owner).expect("owner laid out");
 						// `surface.frame` is relative to the indicator's parent, so
-						// the ring starts 4 px before the owner and is 8 px larger.
+						// the ring starts that far before the owner and is twice as
+						// much larger.
 						let ring_frame = surface.frame(indicator).expect("ring laid out");
 						assert!(
-							(ring_frame.x + 4.0).abs() < 0.01 && (ring_frame.y + 4.0).abs() < 0.01,
+							(ring_frame.x + RING_GAP).abs() < 0.01
+								&& (ring_frame.y + RING_GAP).abs() < 0.01,
 							"{}: ring starts outside at ({}, {})",
 							control.name,
 							ring_frame.x,
 							ring_frame.y
 						);
 						assert!(
-							(ring_frame.width - (owner_frame.width + 8.0)).abs() < 0.01,
+							(ring_frame.width - (owner_frame.width + RING_GAP * 2.0)).abs() < 0.01,
 							"{}: ring width {} vs owner {}",
 							control.name,
 							ring_frame.width,
 							owner_frame.width
 						);
 						assert!(
-							(ring_frame.height - (owner_frame.height + 8.0)).abs() < 0.01,
+							(ring_frame.height - (owner_frame.height + RING_GAP * 2.0)).abs()
+								< 0.01,
 							"{}: ring height {} vs owner {}",
 							control.name,
 							ring_frame.height,
@@ -590,9 +601,10 @@ fn focus_is_visible_in_light_and_dark_for_idle_checked_and_primary_controls() {
 					expected,
 					"{name}: focus colour in {appearance:?}"
 				);
-				assert!(
-					drawn.iter().all(|(.., in_pen)| *in_pen),
-					"{name}: focus is not the theme's full ink in {appearance:?}: {drawn:?}"
+				assert_eq!(
+					drawn.iter().filter(|(.., in_pen)| *in_pen).count(),
+					1,
+					"{name}: focus is one line in the theme's full ink in {appearance:?}: {drawn:?}"
 				);
 				assert!(
 					theme

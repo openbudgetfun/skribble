@@ -135,7 +135,9 @@ WiredListTile(
 ### Notes
 
 - Horizontal padding is 16px; vertical padding is `minVerticalPadding`, 12px.
-- Uses `InkWell` for tap feedback.
+- With `onTap`, the row colours in under the mouse and when it is held, on a slip of paper with rounded corners, and wears the [focus ring](../core/theme-system#how-controls-answer) along its edge.
+- `enabled: false` mutes the title, the subtitle, and any icon that takes the ambient colour, and drops the tap.
+- With large text the icons grow up to 1.6 times, and the room above and below the words grows, too.
 - The divider uses the surface pen, and starts and ends with the content.
 
 ---
@@ -566,7 +568,7 @@ SizedBox(
 
 ## WiredGridTile
 
-A grid tile with a hand-drawn outline and optional header/footer bars. Mirrors Material's `GridTile`: the child fills the tile while `header` and `footer` overlay its top and bottom edges. All three are cut to the outline's rounded corners, like a photo in an inked frame. Tapping the tile plays a hand-drawn ink splash.
+A grid tile with a hand-drawn outline and optional header/footer bars. Mirrors Material's `GridTile`: the child fills the tile while `header` and `footer` overlay its top and bottom edges. All three are cut to the outline's rounded corners, like a photo in an inked frame. Under the mouse and when it is held, a tile you can tap is glazed with the theme's `activeColor`.
 
 ```dart
 // Live example: grid-tile
@@ -582,13 +584,13 @@ SizedBox(
 
 ### Constructor parameters
 
-| Parameter       | Type            | Default | Description                                                                  |
-| --------------- | --------------- | ------- | ---------------------------------------------------------------------------- |
-| `child`         | `Widget`        | —       | The tile content, painted beneath the bars.                                  |
-| `header`        | `Widget?`       | `null`  | Widget overlaid on the top edge (typically `WiredGridTileBar`).              |
-| `footer`        | `Widget?`       | `null`  | Widget overlaid on the bottom edge (typically `WiredGridTileBar`).           |
-| `onTap`         | `VoidCallback?` | `null`  | Called when the tile is tapped; enables the ink splash and button semantics. |
-| `semanticLabel` | `String?`       | `null`  | Optional semantic label for accessibility.                                   |
+| Parameter       | Type            | Default | Description                                                             |
+| --------------- | --------------- | ------- | ----------------------------------------------------------------------- |
+| `child`         | `Widget`        | —       | The tile content, painted beneath the bars.                             |
+| `header`        | `Widget?`       | `null`  | Widget overlaid on the top edge (typically `WiredGridTileBar`).         |
+| `footer`        | `Widget?`       | `null`  | Widget overlaid on the bottom edge (typically `WiredGridTileBar`).      |
+| `onTap`         | `VoidCallback?` | `null`  | Called when the tile is tapped; enables the glaze and button semantics. |
+| `semanticLabel` | `String?`       | `null`  | Optional semantic label for accessibility.                              |
 
 ---
 

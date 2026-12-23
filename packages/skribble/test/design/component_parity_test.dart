@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/wired_focus_frame.dart';
 
 import '../helpers/skribble_test_support.dart';
 
@@ -55,35 +56,6 @@ class _Recipe {
   };
 }
 
-class _KnownDifference {
-  const _KnownDifference(
-    this.caseName,
-    this.property,
-    this.current,
-    this.reason,
-  );
-
-  final String caseName;
-  final String property;
-  final String current;
-  final String reason;
-}
-
-/// Differences between Flutter (the fixture's source) and this platform.
-///
-/// Flutter is the reference, so only the focus-ring geometry boundary is
-/// recorded: it is out of scope for the fixture (tone, width, gap, and radius
-/// are in), but this test still asserts the crisp rounded-rectangle geometry
-/// stays what Rust is compared against.
-const List<_KnownDifference> _knownDifferences = [
-  _KnownDifference(
-    'focus_ring',
-    'geometry',
-    'crisp rounded rectangle',
-    "Flutter's button focus ring is a crisp rounded rectangle while Rust's is hand-drawn; geometry is out of scope (tone, width, gap and radius are in).",
-  ),
-];
-
 /// Fixture cases Flutter has no widget for, with the reason. Flutter is the
 /// reference, so every fixture case is checked here.
 const Map<String, String> _unsupported = {};
@@ -95,7 +67,6 @@ bool get _updateFixture =>
 void main() {
   testWidgets('component recipes match the parity fixture', (tester) async {
     final cases = <String, Map<String, Map<String, Object?>>>{};
-    final observedExtras = <String, String>{};
 
     Future<void> record(
       String name,
@@ -444,33 +415,31 @@ void main() {
       await _settle(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
-      final paintFinder = find.descendant(
-        of: findWired<WiredFilledButton>(),
-        matching: find.byWidgetPredicate(
-          (widget) => widget is CustomPaint && widget.foregroundPainter != null,
-        ),
-      );
-      expect(paintFinder, findsOneWidget);
-      final customPaint = tester.widget<CustomPaint>(paintFinder);
-      final size = tester.getSize(paintFinder);
-      final canvas = TestRecordingCanvas();
-      customPaint.foregroundPainter!.paint(canvas, size);
-      final draw = canvas.invocations
-          .where((call) => call.invocation.memberName == #drawRRect)
+      final ring = tester
+          .widgetList<CustomPaint>(
+            find.descendant(
+              of: findFocusRings(),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is CustomPaint &&
+                    widget.foregroundPainter is WiredFocusPainter,
+              ),
+            ),
+          )
           .single;
-      observedExtras['focus_ring.geometry'] = 'crisp rounded rectangle';
-      final rrect = draw.invocation.positionalArguments[0] as RRect;
-      final paint = draw.invocation.positionalArguments[1] as Paint;
+      final painter = ring.foregroundPainter! as WiredFocusPainter;
+      final line = painter.line;
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pump();
       return _Recipe(
-        outline: _hex(paint.color),
-        outlineWidth: paint.strokeWidth,
-        fillStyle: 'none',
-        fill: null,
-        radius: rrect.tlRadiusX,
+        outline: _hex(line.borderColor),
+        outlineWidth: line.strokeWidth,
+        // The band of colour inside the line.
+        fillStyle: 'solid',
+        fill: _hex(painter.bandColor),
+        radius: line.borderRadius.topLeft.x,
         content: null,
-        gap: -rrect.outerRect.left,
+        gap: painter.gap,
       );
     });
 
@@ -554,35 +523,6 @@ void main() {
       reason: 'Checked cases missing from the fixture',
     );
 
-    // Known differences must name real cases, still carry the documented
-    // current value, and fail once the platform matches Flutter.
-    for (final difference in _knownDifferences) {
-      expect(
-        allowedCases,
-        contains(difference.caseName),
-        reason: 'Known difference names unknown case "${difference.caseName}"',
-      );
-      expect(
-        checkedCases,
-        contains(difference.caseName),
-        reason:
-            'Known difference names unchecked case "${difference.caseName}"',
-      );
-      final key = '${difference.caseName}.${difference.property}';
-      expect(
-        observedExtras,
-        contains(key),
-        reason: 'Known difference $key was never observed',
-      );
-      expect(
-        observedExtras[key],
-        difference.current,
-        reason:
-            'Known difference $key changed: Flutter is '
-            '"${observedExtras[key]}", documented as "${difference.current}" '
-            '(${difference.reason})',
-      );
-    }
     for (final caseName in _unsupported.keys) {
       expect(
         fixtureCases,
@@ -597,9 +537,6 @@ void main() {
     }
     final accounted = <String>{
       ...checkedCases.where(fixtureCases.contains),
-      ..._knownDifferences
-          .map((difference) => difference.caseName)
-          .where(fixtureCases.contains),
       ..._unsupported.keys,
     };
     final missing = fixtureCases.difference(accounted).toList()..sort();

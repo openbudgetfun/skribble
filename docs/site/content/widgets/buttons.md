@@ -9,7 +9,7 @@ skribble provides a full set of button widgets that replace their Material and C
 
 ---
 
-Notebook draws an outlined action with the 1.5px control pen and gives the primary action the 2px pen. An idle button sits on the theme's paper, so it stands out from a tinted panel or a coloured card; a disabled one lets the panel show through. Keyboard focus adds a separate solid ring. Changing focus leaves the button’s size and the label’s position unchanged.
+Notebook draws an outlined action with the 1.5px control pen and gives the primary action the 2px pen. An idle button sits on the theme's paper, so it stands out from a tinted panel or a coloured card; a disabled one lets the panel show through. A button colours in under the mouse and more when it is held, and wears a hand-drawn ring when the keyboard reaches it. See [how controls answer](../core/theme-system#how-controls-answer). None of it changes the button’s size or moves its label.
 
 ## WiredButton
 
@@ -78,6 +78,7 @@ WiredElevatedButton(
 
 - The block is solid ink in `theme.controlBorderColor`, 3 logical pixels down and right of the face.
 - A disabled button lies flat: no block, a faded outline, and no paper.
+- Held down, the face sinks onto its block.
 
 ---
 
@@ -406,7 +407,7 @@ HookBuilder(
 - Asserts that `children.length == isSelected.length` at construction time.
 - Selected buttons keep their ink text and icons, in a heavier weight, over the marker wash.
 - Labels keep 8 pixels above and below; every button in the group matches the tallest label.
-- Each button is focusable, activates with Enter or Space, and reports a button with its toggled state. `onPressed: null` disables every button and takes them out of focus traversal.
+- Each button is focusable, activates with Enter or Space, and reports a button with its toggled state. `onPressed: null` disables every button and takes them out of focus traversal. The selected ones swap the marker for a faint wash of ink, inside a heavier line.
 
 ---
 
@@ -458,7 +459,7 @@ HookBuilder(
 - The outer border and vertical dividers use `theme.controlBorderColor` when enabled.
 - A selected segment is washed with the theme's `markerColor`, inside the outline and round its corners, and inked all the way round in the full pen, with a bold label in `theme.onMarkerColor`.
 - The other segments are bare paper, with labels in `theme.idleLabelColor`: the full ink by day, and a step quieter on night paper, where white ink glows.
-- Each segment is focusable, activates with Enter or Space, and reports a button with its selected state. `onSelectionChanged: null` disables every segment.
+- Each segment is focusable, activates with Enter or Space, and reports a button with its selected state. `onSelectionChanged: null` disables every segment. The selected one swaps the marker for a faint wash of ink, inside a heavier line.
 
 ---
 
@@ -526,7 +527,7 @@ Row(
 
 Icon buttons and toggles use `theme.controlBorderColor` at rest and the full `theme.borderColor` around their wash when selected.
 
-Every button, chip, segment, and Cupertino control on this page can be reached with Tab and activated with Enter or Space. A focused control draws a sketchy outline a few pixels outside its own ink, in the theme's `borderColor`, so it shows on dark paper as well as light. The Material-backed buttons (`WiredButton`, `WiredElevatedButton`, `WiredFilledButton`, `WiredOutlinedButton`, `WiredTextButton`) mark focus by thickening their own ink instead. A disabled control leaves focus traversal and reports itself disabled.
+Every button, chip, segment, and Cupertino control on this page can be reached with Tab and activated with Enter or Space. A focused control wears the ring every skribble control wears: a line in the theme's `borderColor` and full pen, with a band of its `activeColor` inside it. The ring follows the control's shape, so a floating action button gets a circle and a chip a pill. A segment or a toggle button joined to its neighbours, and a text button, wear it along their own edge. A disabled control leaves focus traversal and reports itself disabled.
 
 <!-- {=docsWidgetInkSection} -->
 
@@ -541,8 +542,6 @@ Notebook uses `WiredThemeData.surfaceStrokeWidth` for cards and rules, `controlS
 ## Ink motion
 
 Wrap this component in `WiredDraw` or `WiredDrawTransition` to draw its rough outline and patterned fill. Button variants also reinforce their ink on hover, focus, and press. Labels and solid backgrounds stay readable. See [Ink motion](../core/motion) for timing, supported variants, and disabling motion.
-
-Disabled filled buttons retain the contrast-selected foreground at 75% opacity, so labels and icons remain legible on their opaque ink background.
 
 ## Decorative interaction styles
 

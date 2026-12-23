@@ -5,6 +5,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_host_states.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 import 'wired_track_pen.dart';
 
@@ -93,6 +96,8 @@ class WiredCupertinoSlider extends HookWidget {
       if (next != value) onChanged!(next);
     }
 
+    // Large text beside it takes the thumb along.
+    final thumb = wiredControlSize(context, _thumbSize);
     return Semantics(
       container: true,
       slider: true,
@@ -104,21 +109,21 @@ class WiredCupertinoSlider extends HookWidget {
       onIncrease: enabled ? () => nudge(step) : null,
       onDecrease: enabled ? () => nudge(-step) : null,
       child: buildWiredElement(
-        child: AnimatedOpacity(
-          opacity: enabled ? 1.0 : 0.4,
-          duration: const Duration(milliseconds: 150),
+        child: WiredHostStates(
+          enabled: enabled,
+          onStep: (direction) => nudge(step * direction),
           child: SizedBox(
-            height: _sliderHeight,
+            height: math.max(_sliderHeight, thumb),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final trackWidth = constraints.maxWidth;
-                final travel = math.max(0.0, trackWidth - _thumbSize);
+                final travel = math.max(0.0, trackWidth - thumb);
                 // Under right-to-left text the minimum sits at the right.
                 final thumbLeft = (isRtl ? 1 - fraction : fraction) * travel;
-                final activeLeft = isRtl ? thumbLeft + _thumbSize / 2 : 0.0;
+                final activeLeft = isRtl ? thumbLeft + thumb / 2 : 0.0;
                 final activeWidth = isRtl
                     ? math.max(0.0, trackWidth - activeLeft)
-                    : thumbLeft + _thumbSize / 2;
+                    : thumbLeft + thumb / 2;
 
                 return GestureDetector(
                   onHorizontalDragStart: enabled
@@ -126,6 +131,7 @@ class WiredCupertinoSlider extends HookWidget {
                           final newValue = _valueFromPosition(
                             details.localPosition.dx,
                             trackWidth,
+                            thumb: thumb,
                             isRtl: isRtl,
                           );
                           onChangeStart?.call(newValue);
@@ -137,6 +143,7 @@ class WiredCupertinoSlider extends HookWidget {
                           final newValue = _valueFromPosition(
                             details.localPosition.dx,
                             trackWidth,
+                            thumb: thumb,
                             isRtl: isRtl,
                           );
                           onChanged!(newValue);
@@ -150,12 +157,15 @@ class WiredCupertinoSlider extends HookWidget {
                           final newValue = _valueFromPosition(
                             details.localPosition.dx,
                             trackWidth,
+                            thumb: thumb,
                             isRtl: isRtl,
                           );
                           onChanged!(newValue);
                         }
                       : null,
                   child: Stack(
+                    // The focus ring reaches past the thumb.
+                    clipBehavior: Clip.none,
                     alignment: Alignment.centerLeft,
                     children: [
                       // Inactive track
@@ -169,7 +179,9 @@ class WiredCupertinoSlider extends HookWidget {
                               strokeWidth: theme.controlStrokeWidth,
                               borderRadius: BorderRadius.circular(2),
                               fillColor: effectiveInactiveColor,
-                              borderColor: theme.controlBorderColor,
+                              borderColor: enabled
+                                  ? theme.controlBorderColor
+                                  : theme.disabledTextColor,
                             ),
                             fillerType: RoughFilter.noFiller,
                           ),
@@ -186,8 +198,11 @@ class WiredCupertinoSlider extends HookWidget {
                             painter: wiredTrackBar(
                               theme,
                               color: activeColor,
+                              enabled: enabled,
                             ),
-                            fillerType: RoughFilter.solidFiller,
+                            fillerType: enabled
+                                ? RoughFilter.solidFiller
+                                : RoughFilter.noFiller,
                           ),
                         ),
                       ),
@@ -195,15 +210,26 @@ class WiredCupertinoSlider extends HookWidget {
                       Positioned(
                         left: thumbLeft,
                         child: SizedBox(
-                          width: _thumbSize,
-                          height: _thumbSize,
-                          child: WiredCanvas(
-                            painter: WiredCircleBase(
-                              strokeWidth: theme.strokeWidth,
-                              fillColor: thumbColor ?? theme.fillColor,
-                              borderColor: theme.borderColor,
+                          width: thumb,
+                          height: thumb,
+                          child: WiredFocusFrame(
+                            radius: thumb / 2,
+                            gap: kWiredSmallRingGap,
+                            child: WiredCanvas(
+                              washColor: enabled
+                                  ? theme.pressedColor(thumbColor)
+                                  : null,
+                              painter: WiredCircleBase(
+                                strokeWidth: enabled
+                                    ? theme.strokeWidth
+                                    : theme.controlStrokeWidth,
+                                fillColor: thumbColor ?? theme.fillColor,
+                                borderColor: enabled
+                                    ? theme.borderColor
+                                    : theme.disabledTextColor,
+                              ),
+                              fillerType: RoughFilter.solidFiller,
                             ),
-                            fillerType: RoughFilter.solidFiller,
                           ),
                         ),
                       ),
@@ -227,12 +253,13 @@ class WiredCupertinoSlider extends HookWidget {
   double _valueFromPosition(
     double dx,
     double trackWidth, {
+    required double thumb,
     required bool isRtl,
   }) {
-    final travel = trackWidth - _thumbSize;
+    final travel = trackWidth - thumb;
     if (travel <= 0 || max <= min) return min;
 
-    var fraction = ((dx - _thumbSize / 2) / travel).clamp(0.0, 1.0);
+    var fraction = ((dx - thumb / 2) / travel).clamp(0.0, 1.0);
     if (isRtl) fraction = 1 - fraction;
     var newValue = min + fraction * (max - min);
 

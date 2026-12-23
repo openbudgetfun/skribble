@@ -84,11 +84,17 @@ class RoughDrawing {
   /// [outlineColor], when given, inks the outline in that color for this
   /// paint only. One prepared drawing can then follow a color animation,
   /// such as a focus fade, without regenerating its geometry.
+  ///
+  /// [washColor] moves the fill towards that colour by [wash], from zero to
+  /// one, in the same way: hovering and pressing a control recolours its fill
+  /// without drawing it again.
   void paint(
     Canvas canvas, {
     double progress = 1,
     double pressure = 0,
     Color? outlineColor,
+    Color? washColor,
+    double wash = 0,
   }) {
     if (_children case final children?) {
       for (final layer in children) {
@@ -97,7 +103,27 @@ class RoughDrawing {
           progress: progress,
           pressure: pressure,
           outlineColor: outlineColor,
+          washColor: washColor,
+          wash: wash,
         );
+      }
+      return;
+    }
+    if (washColor != null && wash > 0) {
+      final resting = _fillPaint.color;
+      final washed = Color.lerp(resting, washColor, wash.clamp(0.0, 1.0))!;
+      _fillPaint.color = washed;
+      _fillInk.color = washed;
+      try {
+        paint(
+          canvas,
+          progress: progress,
+          pressure: pressure,
+          outlineColor: outlineColor,
+        );
+      } finally {
+        _fillPaint.color = resting;
+        _fillInk.color = resting;
       }
       return;
     }

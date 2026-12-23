@@ -97,10 +97,15 @@ void main() {
       String? changed;
       await pumpSubject(tester, enabled: false, onChanged: (v) => changed = v);
 
-      final opacity = tester.widget<AnimatedOpacity>(
-        find.byType(AnimatedOpacity),
+      // Bare paper under a muted outline, like a WiredInput.
+      final canvas = tester.widget<WiredCanvas>(
+        find.byType(WiredCanvas).first,
       );
-      expect(opacity.opacity, 0.4);
+      expect(canvas.fillerType, RoughFilter.noFiller);
+      expect(
+        (canvas.painter as WiredRoundedRectangleBase).borderColor,
+        WiredThemeData().disabledBorderColor,
+      );
 
       final editable = tester.widget<EditableText>(
         find.byType(EditableText),

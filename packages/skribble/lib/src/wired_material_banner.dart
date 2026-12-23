@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_icon_scale.dart';
 import 'wired_palette.dart';
 import 'wired_theme.dart';
 import 'wired_theme_scope.dart';
@@ -127,8 +128,10 @@ class WiredMaterialBanner extends HookWidget {
             children: [
               if (leading != null)
                 Padding(
-                  padding: leadingPadding ?? const EdgeInsets.only(right: 16),
-                  child: leading,
+                  padding:
+                      leadingPadding ??
+                      const EdgeInsetsDirectional.only(end: 16),
+                  child: WiredScaledIcons(child: leading!),
                 ),
               Expanded(
                 child: DefaultTextStyle.merge(
@@ -163,8 +166,9 @@ class WiredMaterialBanner extends HookWidget {
       children: [
         if (leading != null)
           Padding(
-            padding: leadingPadding ?? const EdgeInsets.only(right: 16),
-            child: leading,
+            padding:
+                leadingPadding ?? const EdgeInsetsDirectional.only(end: 16),
+            child: WiredScaledIcons(child: leading!),
           ),
         Expanded(
           child: DefaultTextStyle.merge(

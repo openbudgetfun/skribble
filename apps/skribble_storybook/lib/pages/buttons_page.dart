@@ -5,6 +5,7 @@ import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
+import 'package:skribble_storybook/components/shown_focus.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of the button family, from [WiredButton] to [WiredSegmentedButton].
@@ -139,7 +140,7 @@ class _ButtonsGallery extends HookWidget {
                 child: Padding(
                   // The ring stands four pixels outside the button.
                   padding: const EdgeInsets.all(4),
-                  child: _FocusSpecimen(
+                  child: ShownFocus(
                     child: WiredButton(
                       onPressed: demo('In focus'),
                       child: const Text('In focus'),
@@ -505,39 +506,6 @@ class _ButtonsGallery extends HookWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Draws the ring of a focused button round [child], so the page shows it
-/// without a keyboard.
-class _FocusSpecimen extends StatelessWidget {
-  const _FocusSpecimen({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        child,
-        Positioned.fill(
-          left: -4,
-          top: -4,
-          right: -4,
-          bottom: -4,
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                border: Border.all(color: theme.borderColor, width: 2),
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

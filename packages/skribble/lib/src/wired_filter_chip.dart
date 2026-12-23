@@ -8,7 +8,9 @@ import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_fit_text.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_ink_seed.dart';
+import 'wired_segment_wash.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
@@ -50,16 +52,28 @@ class WiredFilterChip extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final onActivate = onSelected == null ? null : () => onSelected!(!selected);
+    final enabled = onActivate != null;
+    final fill = switch ((enabled, selected)) {
+      (true, true) => theme.markerColor,
+      (false, true) => theme.chosenOffColor,
+      (_, false) => theme.fillColor,
+    };
+    final ink = !enabled
+        ? theme.disabledTextColor
+        : selected
+        ? theme.onMarkerColor
+        : theme.idleLabelColor;
     return Semantics(
       label: semanticLabel,
       selected: selected,
       button: true,
-      enabled: onActivate != null,
+      enabled: enabled,
       // At least 48 pixels to tap, around the drawn chip.
       child: WiredTapTarget(
         child: buildWiredElement(
           child: WiredActivatable(
             onActivate: onActivate,
+            ringRadius: kWiredChipHeight / 2,
             child: IntrinsicWidth(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: kWiredChipHeight),
@@ -75,19 +89,21 @@ class WiredFilterChip extends HookWidget {
                           borderRadius: BorderRadius.circular(
                             kWiredChipHeight / 2,
                           ),
-                          fillColor: selected
-                              ? theme.markerColor
-                              : theme.fillColor,
-                          borderColor: selected
-                              ? theme.borderColor
-                              : onActivate == null
-                              ? theme.disabledBorderColor
-                              : theme.controlBorderColor,
+                          fillColor: fill,
+                          // Switched off, a picked chip loses its marker but
+                          // keeps a faint wash and the heavier line.
+                          borderColor: switch ((enabled, selected)) {
+                            (true, true) => theme.borderColor,
+                            (true, false) => theme.controlBorderColor,
+                            (false, true) => theme.disabledTextColor,
+                            (false, false) => theme.disabledBorderColor,
+                          },
                         ),
+                        washColor: enabled ? theme.pressedColor(fill) : null,
                         seed: wiredLabelSeed(label),
                         // Bare paper keeps an unpicked chip clear of a
                         // tinted panel; a switched-off one lets it through.
-                        fillerType: selected || onActivate != null
+                        fillerType: enabled || selected
                             ? RoughFilter.solidFiller
                             : RoughFilter.noFiller,
                         fillerConfig: FillerConfig.build(hachureGap: 3.0),
@@ -101,8 +117,8 @@ class WiredFilterChip extends HookWidget {
                           if (selected) ...[
                             WiredSvgIcon(
                               data: SkribbleGlyphs.check,
-                              size: 16,
-                              color: theme.onMarkerColor,
+                              size: wiredIconSize(context, 16),
+                              color: ink,
                               weight: 600,
                             ),
                             const SizedBox(width: 4),
@@ -110,9 +126,7 @@ class WiredFilterChip extends HookWidget {
                           Flexible(
                             child: WiredFitText.wrap(
                               style: TextStyle(
-                                color: selected
-                                    ? theme.onMarkerColor
-                                    : theme.idleLabelColor,
+                                color: ink,
                                 fontSize: 14,
                                 fontWeight: selected ? FontWeight.bold : null,
                               ),

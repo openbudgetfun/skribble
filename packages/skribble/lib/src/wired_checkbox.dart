@@ -1,13 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'design_tokens.g.dart';
 import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_icon_scale.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
+import 'wired_tick.dart';
 
 /// A hand-drawn checkbox, corresponding to Flutter's `Checkbox`.
 ///
@@ -72,11 +75,15 @@ class WiredCheckbox extends HookWidget {
     final theme = WiredTheme.of(context);
     final checked = value ?? false;
     final enabled = onChanged != null;
-    final ink = !enabled
-        ? theme.disabledTextColor
-        : checked
-        ? theme.borderColor
-        : theme.controlBorderColor;
+    // Switched off, the box fades, and one that is ticked keeps the heavier
+    // line of a choice that was made.
+    final ink = switch ((enabled, checked)) {
+      (true, true) => theme.borderColor,
+      (true, false) => theme.controlBorderColor,
+      (false, true) => theme.disabledTextColor,
+      (false, false) => theme.disabledBorderColor,
+    };
+    final side = wiredControlSize(context, _side);
     // A checked box fills with the theme's active wash, so a ticked list
     // carries colour; the tick switches to whichever ink reads on it.
     final washed = checked && enabled;
@@ -84,45 +91,42 @@ class WiredCheckbox extends HookWidget {
 
     return Semantics(
       container: true,
-      excludeSemantics: true,
       label: semanticLabel,
       checked: checked,
       enabled: enabled,
-      onTap: !enabled ? null : () => onChanged!(!checked),
       child: WiredTapTarget(
         size: tapTargetSize,
-        child: buildWiredElement(
-          child: Container(
-            padding: EdgeInsets.zero,
-            height: _side,
-            width: _side,
-            decoration: RoughBoxDecoration(
-              progress: WiredDrawTransition.progressOf(context),
-              pressure: WiredInkResponse.pressureOf(context),
-              drawConfig: theme.drawConfig,
-              shape: RoughBoxShape.roundedRectangle,
-              borderRadius: borderRadius,
-              color: washed
-                  ? theme.activeColor
-                  : enabled
-                  ? theme.fillColor
-                  : null,
-              borderStyle: RoughDrawingStyle(
-                width: checked ? theme.strokeWidth : theme.controlStrokeWidth,
-                color: ink,
-              ),
-            ),
-            child: SizedBox(
-              height: double.infinity,
-              child: Transform.scale(
-                scale: 1.6,
-                child: Checkbox(
-                  side: BorderSide.none,
-                  fillColor: WidgetStateProperty.all(Colors.transparent),
-                  checkColor: tick,
-                  onChanged: !enabled ? null : onChanged,
-                  value: checked,
+        child: WiredActivatable(
+          onActivate: !enabled ? null : () => onChanged!(!checked),
+          ringRadius: borderRadius.topLeft.x,
+          child: buildWiredElement(
+            child: Builder(
+              builder: (context) => Container(
+                height: side,
+                width: side,
+                decoration: RoughBoxDecoration(
+                  progress: WiredDrawTransition.progressOf(context),
+                  pressure: WiredInkResponse.pressureOf(context),
+                  wash: WiredInkResponse.washOf(context),
+                  washColor: enabled
+                      ? theme.pressedColor(washed ? theme.activeColor : null)
+                      : null,
+                  drawConfig: theme.drawConfig,
+                  shape: RoughBoxShape.roundedRectangle,
+                  borderRadius: borderRadius,
+                  color: washed
+                      ? theme.activeColor
+                      : enabled
+                      ? theme.fillColor
+                      : null,
+                  borderStyle: RoughDrawingStyle(
+                    width: checked
+                        ? theme.strokeWidth
+                        : theme.controlStrokeWidth,
+                    color: ink,
+                  ),
                 ),
+                child: WiredTick(checked: checked, color: tick),
               ),
             ),
           ),

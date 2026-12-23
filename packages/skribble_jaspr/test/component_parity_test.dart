@@ -53,6 +53,12 @@ class _KnownDifference {
 /// Differences between Jaspr and Flutter.
 const List<_KnownDifference> _knownDifferences = [
   _KnownDifference(
+    'focus_ring',
+    'geometry',
+    'crisp',
+    "Flutter draws the focus ring's line by hand; a button's is a CSS outline, which needs no markup or script. Colours, width, gap, and radius match.",
+  ),
+  _KnownDifference(
     'sunny.dark',
     'tintAt[0]',
     '#531961',
@@ -694,29 +700,45 @@ void main() {
         expect(parts[1], 'solid');
         final width = _lengthPx(parts[0], vars, mode);
         final tone = _resolve(parts.last, vars, mode);
-        final gap = _lengthPx(
+        final offset = _lengthPx(
           _declaration('.skribble-button:focus-visible', 'outline-offset'),
           vars,
           mode,
         );
-        // CSS grows an outline's corner radius by its offset and half its
-        // stroke width; Flutter's ring radius 12 is the stroke centreline.
-        checker.checkRecipe(
-          'focus_ring',
-          mode,
-          _Recipe(
-            outline: tone,
-            outlineWidth: width,
-            fillStyle: 'none',
-            fill: null,
-            radius:
-                _cssBorderRadius('.skribble-button', vars, mode) +
-                gap +
-                width / 2,
-            content: null,
-            gap: gap,
-          ),
+        // The band's shadow, before the paper's.
+        final band = _splitWhitespace(
+          _declaration(
+            '.skribble-button:focus-visible',
+            'box-shadow',
+          ).split(', ').first,
         );
+        // The offset runs to the outline's inner edge. The recipe's gap and
+        // radius follow the middle of its stroke.
+        checker
+          ..checkRecipe(
+            'focus_ring',
+            mode,
+            _Recipe(
+              outline: tone,
+              outlineWidth: width,
+              // The band of colour inside the line.
+              fillStyle: 'solid',
+              fill: _resolve(band.last, vars, mode),
+              radius:
+                  _cssBorderRadius('.skribble-button', vars, mode) +
+                  offset +
+                  width / 2,
+              content: null,
+              gap: offset + width / 2,
+            ),
+          )
+          .._checkField(
+            'focus_ring',
+            mode,
+            'geometry',
+            parts[1] == 'solid' ? 'crisp' : parts[1],
+            'hand-drawn',
+          );
       }
 
       // Tints, resolved from the pinned light-dark() color-mix rules.

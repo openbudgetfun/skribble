@@ -185,18 +185,18 @@
         "outline": "#ffffff",
         "outlineWidth": 2,
         "gap": 4,
-        "fillStyle": "none",
-        "fill": null,
-        "radius": 12,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 17,
         "content": null
       },
       "light": {
         "outline": "#2a1a40",
         "outlineWidth": 2,
         "gap": 4,
-        "fillStyle": "none",
-        "fill": null,
-        "radius": 12,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 17,
         "content": null
       }
     },
@@ -243,7 +243,7 @@
         "fillStyle": "none",
         "fill": null,
         "radius": 12,
-        "content": "#ffffff"
+        "content": "#ddd8e9"
       },
       "light": {
         "outline": "#958ea3",
@@ -251,7 +251,7 @@
         "fillStyle": "none",
         "fill": null,
         "radius": 12,
-        "content": "#2a1a40"
+        "content": "#4a3861"
       }
     },
     "input_focused": {

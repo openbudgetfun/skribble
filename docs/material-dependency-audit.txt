@@ -1,9 +1,9 @@
-Material dependency audit — 69 core files and 5 compat files import material/cupertino
+Material dependency audit — 63 core files and 5 compat files import material/cupertino
 
-  skin     (wraps a Material/Cupertino widget): 59
+  skin     (wraps a Material/Cupertino widget): 53
   helpers  (constants/theme only):              10
   compat   (sanctioned interop layer):          5
-  core total (target: 0):                       69
+  core total (target: 0):                       63
 
 skin      material         packages/skribble/lib/src/canvas/wired_ink_splash.dart
 compat    material         packages/skribble/lib/src/compat/rough_input_border.dart
@@ -25,7 +25,6 @@ skin      material         packages/skribble/lib/src/wired_button_base.dart
 helpers   material         packages/skribble/lib/src/wired_calendar_date_picker.dart
 helpers   material         packages/skribble/lib/src/wired_card.dart
 skin      material         packages/skribble/lib/src/wired_carousel_view.dart
-skin      material         packages/skribble/lib/src/wired_checkbox.dart
 skin      material         packages/skribble/lib/src/wired_chip.dart
 skin      material         packages/skribble/lib/src/wired_choice_chip.dart
 skin      material         packages/skribble/lib/src/wired_combo.dart
@@ -37,28 +36,23 @@ helpers   cupertino        packages/skribble/lib/src/wired_cupertino_picker.dart
 skin      material         packages/skribble/lib/src/wired_cupertino_scaffold.dart
 skin      cupertino        packages/skribble/lib/src/wired_cupertino_tab_bar.dart
 skin      material+cupertino packages/skribble/lib/src/wired_cupertino_text_field.dart
-skin      material         packages/skribble/lib/src/wired_data_table.dart
 skin      material         packages/skribble/lib/src/wired_date_range_picker.dart
 skin      material         packages/skribble/lib/src/wired_dialog.dart
 skin      material         packages/skribble/lib/src/wired_dismissible.dart
 helpers   material         packages/skribble/lib/src/wired_drawer.dart
 skin      material         packages/skribble/lib/src/wired_elevated_button.dart
 skin      material         packages/skribble/lib/src/wired_expansion_panel_list.dart
-skin      material         packages/skribble/lib/src/wired_expansion_tile.dart
 skin      material         packages/skribble/lib/src/wired_filled_button.dart
 skin      material         packages/skribble/lib/src/wired_filter_chip.dart
-skin      material         packages/skribble/lib/src/wired_grid_tile.dart
 skin      material         packages/skribble/lib/src/wired_input.dart
 skin      material         packages/skribble/lib/src/wired_input_chip.dart
 skin      material         packages/skribble/lib/src/wired_license_page.dart
-skin      material         packages/skribble/lib/src/wired_list_tile.dart
 skin      material         packages/skribble/lib/src/wired_material_banner.dart
 skin      material         packages/skribble/lib/src/wired_menu_bar.dart
 skin      material         packages/skribble/lib/src/wired_mergeable_material.dart
 helpers   material         packages/skribble/lib/src/wired_navigation_drawer.dart
 skin      material         packages/skribble/lib/src/wired_outlined_button.dart
 skin      material         packages/skribble/lib/src/wired_paginated_data_table.dart
-skin      material         packages/skribble/lib/src/wired_radio.dart
 skin      material         packages/skribble/lib/src/wired_range_slider.dart
 skin      material         packages/skribble/lib/src/wired_refresh_indicator.dart
 skin      material         packages/skribble/lib/src/wired_reorderable_list_view.dart

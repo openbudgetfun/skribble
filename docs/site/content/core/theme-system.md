@@ -174,6 +174,34 @@ These inks write everything on the page:
 
 `secondaryTextColor` and `idleLabelColor` are worked out from the other two, so they follow `copyWith` and `inkOn`.
 
+### How controls answer
+
+Every control says the same things the same way, so a reader who has learned one has learned them all.
+
+| When a control is   | It                                                                                                                                                                                                                                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Under the mouse     | Colours in, half way to `theme.pressedColor(fill)`: a pale splash of the `activeColor` on bare paper, and a deeper shade of its own colour on a wash.                                                                                                                                                           |
+| Held down           | Colours in all the way to `theme.pressedColor(fill)`.                                                                                                                                                                                                                                                           |
+| Reached by keyboard | Wears a ring: a line in the full pen, 4 pixels outside its box, with a band of the `activeColor` inside the line and a sliver of paper between the two. The ring follows the control's shape, takes up no room, and moves nothing.                                                                              |
+| Holding a mistake   | Blushes: a field with an error sits on `theme.errorPaper`, inside a line of `theme.errorColor`, over a message with an icon.                                                                                                                                                                                    |
+| Switched off        | Gives up its colour. Its outline fades to `theme.disabledBorderColor` and its words to `theme.disabledTextColor`. One that was chosen keeps a heavier line in `theme.disabledTextColor`, with its tick, its dot, or a faint wash of ink, so the choice still shows. It ignores taps and leaves focus traversal. |
+
+A finger leaves no ring behind it: the ring shows when the keyboard moves the focus, and round a text field for as long as you write in it.
+
+With [motion](motion#turn-motion-off) off, the colours change at once.
+
+Use the same colours for a control of your own. `pressedColor()` on its own is the splash for bare paper. The theme's `secondaryTextColor` keeps a contrast of 4.5:1 on it in every colourway, by day and by night.
+
+```dart
+// Static example: api
+final theme = WiredTheme.of(context);
+final wash = theme.accentAt(2);
+final held = theme.pressedColor(wash);
+final hovered = Color.lerp(wash, held, .5);
+```
+
+Controls grow with the reader's text, too. The icons beside words grow up to 1.6 times, and checkboxes, radios, switches, slider thumbs, and navigation pills up to 1.4 times, so none of them looks lost beside large words.
+
 ### copyWith
 
 Derive a new theme from an existing one, overriding specific fields:

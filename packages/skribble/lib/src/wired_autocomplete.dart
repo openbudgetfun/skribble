@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
-import 'design_tokens.g.dart';
 import 'wired_base.dart';
+import 'wired_field_frame.dart';
 import 'wired_input.dart';
 import 'wired_menu_sheet.dart';
 import 'wired_selection_handles.dart';
@@ -89,58 +88,37 @@ class WiredAutocomplete<T extends Object> extends HookWidget {
                     label: labelText,
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: 48),
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: ListenableBuilder(
-                              listenable: focusNode,
-                              builder: (context, _) => WiredCanvas(
-                                painter: WiredRoundedRectangleBase(
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.circular(kSkribbleRadiusInput),
-                                  ),
-                                  strokeWidth: focusNode.hasFocus
-                                      ? theme.strokeWidth
-                                      : theme.controlStrokeWidth,
-                                  fillColor: theme.fillColor,
-                                  borderColor: focusNode.hasFocus
-                                      ? theme.borderColor
-                                      : theme.controlBorderColor,
-                                ),
-                                fillerType: RoughFilter.solidFiller,
-                              ),
+                      child: WiredFieldFrame(
+                        focusNode: focusNode,
+                        child: TextField(
+                          contextMenuBuilder: wiredFieldMenu(context),
+                          selectionControls: wiredSelectionHandles(
+                            theme.borderColor,
+                          ),
+                          controller: textEditingController,
+                          focusNode: focusNode,
+                          style: TextStyle(color: theme.textColor),
+                          cursorColor: theme.borderColor,
+                          decoration: InputDecoration(
+                            // Desktop's compact density would take 4 pixels off each side of
+                            // the padding, bringing text within the ink's breathing room.
+                            visualDensity: VisualDensity.standard,
+                            filled: false,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            disabledBorder: InputBorder.none,
+                            hintText: hintText ?? 'Start typing...',
+                            hintStyle: TextStyle(
+                              color: theme.disabledTextColor,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
                             ),
                           ),
-                          TextField(
-                            contextMenuBuilder: wiredFieldMenu(context),
-                            selectionControls: wiredSelectionHandles(
-                              theme.borderColor,
-                            ),
-                            controller: textEditingController,
-                            focusNode: focusNode,
-                            style: TextStyle(color: theme.textColor),
-                            cursorColor: theme.borderColor,
-                            decoration: InputDecoration(
-                              // Desktop's compact density would take 4 pixels off each side of
-                              // the padding, bringing text within the ink's breathing room.
-                              visualDensity: VisualDensity.standard,
-                              filled: false,
-                              border: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              disabledBorder: InputBorder.none,
-                              hintText: hintText ?? 'Start typing...',
-                              hintStyle: TextStyle(
-                                color: theme.disabledTextColor,
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 12,
-                              ),
-                            ),
-                            onSubmitted: (_) => onFieldSubmitted(),
-                          ),
-                        ],
+                          onSubmitted: (_) => onFieldSubmitted(),
+                        ),
                       ),
                     ),
                   ),

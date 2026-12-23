@@ -5,6 +5,7 @@ import 'package:skribble_emoji/skribble_emoji.dart';
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/page_scene.dart';
 import 'package:skribble_storybook/components/page_title.dart';
+import 'package:skribble_storybook/components/shown_focus.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 String _displayOption(String option) => option;
@@ -81,8 +82,9 @@ class InputsPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'In focus',
-                description: 'A second line goes round the field.',
-                child: _InFocus(
+                description: 'A ring of ink and sky goes round it.',
+                child: ShownFocus(
+                  radius: 12,
                   child: WiredInput(
                     controller: focused,
                     semanticLabel: 'A field in focus',
@@ -641,43 +643,6 @@ class _PanelFields extends HookWidget {
         inputDecorationTheme: material.inputDecorationTheme,
       ),
       child: child,
-    );
-  }
-}
-
-/// Draws the field in [child] as it looks while the keyboard is in it, so the
-/// page shows the state without taking the focus.
-class _InFocus extends StatelessWidget {
-  const _InFocus({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        child,
-        // As far out as the field draws it.
-        Positioned.fill(
-          left: -6,
-          top: -6,
-          right: -6,
-          bottom: -6,
-          child: IgnorePointer(
-            child: WiredCanvas(
-              painter: WiredRoundedRectangleBase(
-                borderRadius: BorderRadius.circular(18),
-                strokeWidth: theme.strokeWidth,
-                borderColor: theme.borderColor,
-              ),
-              seed: 7,
-              fillerType: RoughFilter.noFiller,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
