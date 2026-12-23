@@ -4,7 +4,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn M3-style navigation drawer with destination items.
@@ -161,6 +163,7 @@ class _WiredDrawerItem extends HookWidget {
       inMutuallyExclusiveGroup: true,
       child: WiredActivatable(
         onActivate: onTap,
+        showRing: false,
         // Transparent paint makes the whole row respond to a tap.
         child: ColoredBox(
           color: const Color(0x00000000),
@@ -171,16 +174,29 @@ class _WiredDrawerItem extends HookWidget {
             child: Stack(
               alignment: AlignmentDirectional.centerStart,
               children: [
-                if (isSelected)
+                // Inside the row, so it is never cut off at the drawer's edge.
+                if (!isSelected)
+                  const Positioned.fill(
+                    child: WiredBacking(
+                      radius: 24,
+                      gap: -1,
+                      child: SizedBox.expand(),
+                    ),
+                  )
+                else
                   Positioned.fill(
-                    child: WiredCanvas(
-                      painter: WiredRoundedRectangleBase(
-                        strokeWidth: theme.strokeWidth,
-                        borderRadius: BorderRadius.circular(24),
-                        fillColor: theme.markerColor,
-                        borderColor: theme.borderColor,
+                    child: WiredFocusFrame(
+                      radius: 24,
+                      child: WiredCanvas(
+                        washColor: theme.pressedColor(theme.markerColor),
+                        painter: WiredRoundedRectangleBase(
+                          strokeWidth: theme.strokeWidth,
+                          borderRadius: BorderRadius.circular(24),
+                          fillColor: theme.markerColor,
+                          borderColor: theme.borderColor,
+                        ),
+                        fillerType: RoughFilter.solidFiller,
                       ),
-                      fillerType: RoughFilter.solidFiller,
                     ),
                   ),
                 Padding(
@@ -192,7 +208,7 @@ class _WiredDrawerItem extends HookWidget {
                     children: [
                       WiredIcon(
                         icon: isSelected ? (selectedIcon ?? icon) : icon,
-                        size: 22,
+                        size: wiredIconSize(context, 22),
                         color: isSelected
                             ? theme.onMarkerColor
                             : theme.textColor,

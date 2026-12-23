@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show TextInputFormatter;
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
 import 'design_tokens.g.dart';
-import 'wired_activatable.dart';
-import 'wired_base.dart';
+import 'wired_field_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_ink_seed.dart';
 import 'wired_selection_handles.dart';
 import 'wired_selection_menu.dart';
@@ -142,10 +141,6 @@ class WiredInput extends HookWidget {
   /// neighbouring fields differ.
   final int? seed;
 
-  /// A field's ink runs along the edge of its box, where a button's sits a
-  /// little inside, so its ring stands further out to leave the same gap.
-  static const double _ringGap = kWiredFocusRingGap + 2;
-
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
@@ -153,17 +148,11 @@ class WiredInput extends HookWidget {
     // every rebuild, so a field that is switched off would rebuild forever.
     final focus = useMemoized(() => FocusNode(debugLabel: 'WiredInput'));
     useEffect(() => focus.dispose, [focus]);
-    useListenable(focus);
     // The counter below the ink reads the length from whichever controller
     // the field uses.
     final ownedController = useTextEditingController();
     final effectiveController = controller ?? ownedController;
     final hasError = errorText != null;
-    final inkColor = !enabled
-        ? theme.disabledBorderColor
-        : hasError
-        ? theme.errorColor
-        : theme.controlBorderColor;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -177,107 +166,78 @@ class WiredInput extends HookWidget {
               padding: EdgeInsetsDirectional.only(start: theme.inkExtent / 2),
               child: Text(
                 labelText!,
-                style: kWiredFieldLabelStyle.merge(labelStyle),
+                style: kWiredFieldLabelStyle
+                    .copyWith(color: enabled ? null : theme.disabledTextColor)
+                    .merge(labelStyle),
               ),
             ),
           ),
           const SizedBox(height: 8),
         ],
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            // Set off from the field, as it is from a button.
-            if (enabled && focus.hasFocus)
-              const Positioned(
-                left: -_ringGap,
-                top: -_ringGap,
-                right: -_ringGap,
-                bottom: -_ringGap,
-                child: IgnorePointer(
-                  child: WiredFocusRing(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(
-                        kSkribbleRadiusInput + _ringGap,
-                      ),
-                    ),
-                  ),
+        WiredFieldFrame(
+          focusNode: focus,
+          enabled: enabled,
+          hasError: hasError,
+          borderRadius: borderRadius,
+          seed: seed ?? wiredTextSeed(labelText ?? hintText),
+          child: Semantics(
+            container: true,
+            label: semanticLabel ?? labelText,
+            child: TextField(
+              contextMenuBuilder: wiredFieldMenu(context),
+              selectionControls: wiredSelectionHandles(theme.borderColor),
+              controller: effectiveController,
+              focusNode: focus,
+              // The theme's ink, so the value stays readable on dark paper.
+              style: TextStyle(
+                // Between a live value and a hint, so it still reads as one.
+                color: enabled ? theme.textColor : theme.secondaryTextColor,
+              ).merge(style),
+              cursorColor: theme.borderColor,
+              enabled: enabled,
+              autofocus: autofocus,
+              obscureText: obscureText,
+              keyboardType: keyboardType,
+              textInputAction: textInputAction,
+              maxLength: maxLength,
+              inputFormatters: inputFormatters,
+              onSubmitted: onSubmitted,
+              decoration: InputDecoration(
+                // Desktop's compact density would take 4 pixels off each side of
+                // the padding, bringing text within the ink's breathing room.
+                visualDensity: VisualDensity.standard,
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                hintText: hintText,
+                hintStyle: TextStyle(
+                  color: theme.disabledTextColor,
+                ).merge(hintStyle),
+                prefix: prefix,
+                suffix: suffix,
+                prefixIcon: prefixIcon,
+                suffixIcon: suffixIcon,
+                // The error and the counter are written below the ink
+                // (see the end of this column), so they never crowd the
+                // hand-drawn line.
+                counterText: '',
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
                 ),
               ),
-            Positioned.fill(
-              child: WiredCanvas(
-                painter: WiredRoundedRectangleBase(
-                  borderRadius: borderRadius,
-                  fillColor: theme.fillColor,
-                  borderColor: inkColor,
-                  // Focus draws a ring round it, as round a button, and
-                  // leaves the field's own line alone.
-                  strokeWidth: enabled && hasError
-                      ? theme.strokeWidth
-                      : theme.controlStrokeWidth,
-                ),
-                seed: seed ?? wiredTextSeed(labelText ?? hintText),
-                // A field that is switched off has no paper of its own, so it
-                // never looks like an empty one.
-                fillerType: enabled
-                    ? RoughFilter.solidFiller
-                    : RoughFilter.noFiller,
-              ),
+              onChanged: onChanged,
             ),
-            Semantics(
-              container: true,
-              label: semanticLabel ?? labelText,
-              child: TextField(
-                contextMenuBuilder: wiredFieldMenu(context),
-                selectionControls: wiredSelectionHandles(theme.borderColor),
-                controller: effectiveController,
-                focusNode: focus,
-                // The theme's ink, so the value stays readable on dark paper.
-                style: TextStyle(color: theme.textColor).merge(style),
-                cursorColor: theme.borderColor,
-                enabled: enabled,
-                autofocus: autofocus,
-                obscureText: obscureText,
-                keyboardType: keyboardType,
-                textInputAction: textInputAction,
-                maxLength: maxLength,
-                inputFormatters: inputFormatters,
-                onSubmitted: onSubmitted,
-                decoration: InputDecoration(
-                  // Desktop's compact density would take 4 pixels off each side of
-                  // the padding, bringing text within the ink's breathing room.
-                  visualDensity: VisualDensity.standard,
-                  filled: false,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  disabledBorder: InputBorder.none,
-                  hintText: hintText,
-                  hintStyle: TextStyle(
-                    color: theme.disabledTextColor,
-                  ).merge(hintStyle),
-                  prefix: prefix,
-                  suffix: suffix,
-                  prefixIcon: prefixIcon,
-                  suffixIcon: suffixIcon,
-                  // The error and the counter are written below the ink
-                  // (see the end of this column), so they never crowd the
-                  // hand-drawn line.
-                  counterText: '',
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 14,
-                  ),
-                ),
-                onChanged: onChanged,
-              ),
-            ),
-          ],
+          ),
         ),
         if (hasError || maxLength != null)
           Padding(
             padding: EdgeInsets.fromLTRB(
               hasError ? theme.inkExtent / 2 : 16,
-              6,
+              // Clear of the focus ring round the field.
+              8,
               16,
               0,
             ),
@@ -289,7 +249,8 @@ class WiredInput extends HookWidget {
                       ? Semantics(
                           liveRegion: true,
                           // In the page's ink, which reads on every wash.
-                          // The field's outline carries the error colour.
+                          // The field's outline carries the error colour, until
+                          // the field is switched off.
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             spacing: 6,
@@ -298,15 +259,19 @@ class WiredInput extends HookWidget {
                                 padding: const EdgeInsets.only(top: 1),
                                 child: WiredIcon(
                                   icon: Icons.error_outline,
-                                  size: 17,
-                                  color: theme.textColor,
+                                  size: wiredIconSize(context, 18),
+                                  color: enabled
+                                      ? theme.errorColor
+                                      : theme.disabledTextColor,
                                 ),
                               ),
                               Expanded(
                                 child: Text(
                                   errorText!,
                                   style: TextStyle(
-                                    color: theme.textColor,
+                                    color: enabled
+                                        ? theme.textColor
+                                        : theme.disabledTextColor,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                   ),

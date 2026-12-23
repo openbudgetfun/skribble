@@ -301,19 +301,15 @@ class _Days extends HookWidget {
           '${today ? ', ${words.currentDateLabel}' : ''}',
       excludeSemantics: true,
       onTap: enabled ? () => onPick(day) : null,
-      child: MouseRegion(
-        cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: enabled ? () => onPick(day) : null,
-          child: WiredDayCell(
-            number,
-            height: _rowHeight,
-            selected: day == picked,
-            today: today,
-            focused: day == cursor,
-            color: enabled ? theme.textColor : theme.disabledTextColor,
-          ),
+      child: WiredDayTap(
+        onTap: enabled ? () => onPick(day) : null,
+        child: WiredDayCell(
+          number,
+          height: _rowHeight,
+          selected: day == picked,
+          today: today,
+          focused: day == cursor,
+          color: enabled ? theme.textColor : theme.disabledTextColor,
         ),
       ),
     );

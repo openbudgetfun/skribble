@@ -350,6 +350,7 @@ class _Week extends HookWidget {
       onTap: enabled ? () => onSelect(day) : null,
       child: WiredActivatable(
         onActivate: enabled ? () => onSelect(day) : null,
+        showRing: false,
         // The number shrinks rather than wrapping when a narrow dialog or
         // large text leaves the cell too small for it.
         child: FittedBox(

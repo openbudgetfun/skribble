@@ -395,14 +395,14 @@ void main() {
     );
 
     test(
-      'rounds buttons for the 12px focus ring without changing their look',
+      'rounds buttons for the focus ring without changing their look',
       () {
         final button = ruleFor(skribbleCss, '.skribble-button');
         expect(button['background'], 'none');
         expect(button['border'], '0');
-        // Chromium draws the outline's outer radius at 7 + 4 + 2 = 13px, so
-        // the 2px stroke is centred at 7 + 4 + 1 = 12px.
-        expect(button['border-radius'], '7px');
+        // Chromium draws the outline's outer radius at 13 + 3 + 2 = 18px, so
+        // the 2px stroke is centred at 13 + 3 + 1 = 17px.
+        expect(button['border-radius'], '13px');
         expect(ruleFor(skribbleCss, '.skribble-button::before'), {
           'content': "''",
           'position': 'absolute',
@@ -410,9 +410,15 @@ void main() {
         });
         expect(
           ruleFor(skribbleCss, '.skribble-button:focus-visible'),
-          {'outline': '2px solid var(--skribble-ink)', 'outline-offset': '4px'},
+          {
+            'outline': '2px solid var(--skribble-ink)',
+            'outline-offset': '3px',
+            'box-shadow':
+                '0 0 0 4px var(--skribble-active), '
+                'inset 0 0 0 3px var(--skribble-paper)',
+          },
         );
-        // Flutter's focus ring is a 2px stroke at radius 12.
+        // Flutter's focus ring is a 2px stroke at radius 17.
         final radius =
             cssPixels(button['border-radius']!, em: 16) +
             cssPixels(
@@ -427,9 +433,38 @@ void main() {
                   em: 16,
                 ) /
                 2;
-        expect(radius, 12);
+        expect(radius, 17);
       },
     );
+
+    test('colours a button in under the mouse, and more while it is held', () {
+      final fills = {
+        for (final rule in cssRules(skribbleCss))
+          if (rule.declarations['fill'] case final fill?
+              when rule.selector.contains(RegExp(':hover|:active')))
+            rule.selector: (fill, rule.atRules),
+      };
+      const enabled =
+          '.skribble-button:not(:disabled):not([aria-disabled="true"])';
+      const solid = '> .skribble-ink > .skribble-ink-solid';
+      expect(fills.keys, ['$enabled:hover $solid', '$enabled:active $solid']);
+
+      // Half way under a mouse. A touch screen has no hover to leave behind.
+      final (hovered, hoverRules) = fills['$enabled:hover $solid']!;
+      expect(
+        hovered,
+        'color-mix(in oklab, var(--skribble-button-pressed), '
+        'var(--skribble-button-fill))',
+      );
+      expect(hoverRules.single, contains('(hover: hover)'));
+      expect(
+        fills['$enabled:active $solid']!.$1,
+        'var(--skribble-button-pressed)',
+      );
+      for (final (_, atRules) in fills.values) {
+        expect(atRules.single, contains('(forced-colors: none)'));
+      }
+    });
 
     test('swaps disabled button colours instead of fading the control', () {
       expect(skribbleCss, isNot(contains('opacity: 0.55')));

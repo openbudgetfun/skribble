@@ -6,6 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
@@ -115,16 +116,20 @@ class WiredToggle extends HookWidget {
       width: thumbRadius * 2.5,
       height: thumbRadius,
       child: WiredCanvas(
+        washColor: enabled
+            ? theme.pressedColor(value ? theme.activeColor : null)
+            : null,
         painter: WiredRoundedRectangleBase(
           strokeWidth: value ? theme.strokeWidth : theme.controlStrokeWidth,
           borderRadius: BorderRadius.circular(thumbRadius / 2),
           // Switched on, the track fills with the active colour.
-          fillColor: value ? theme.activeColor : theme.fillColor,
-          borderColor: !enabled
-              ? theme.disabledBorderColor
-              : value
-              ? theme.borderColor
-              : theme.controlBorderColor,
+          fillColor: value && enabled ? theme.activeColor : theme.fillColor,
+          borderColor: switch ((enabled, value)) {
+            (true, true) => theme.borderColor,
+            (true, false) => theme.controlBorderColor,
+            (false, true) => theme.disabledTextColor,
+            (false, false) => theme.disabledBorderColor,
+          },
         ),
         seed: seed,
         fillerType: RoughFilter.solidFiller,
@@ -135,10 +140,16 @@ class WiredToggle extends HookWidget {
       width: thumbRadius * 2,
       child: WiredCanvas(
         painter: WiredCircleBase(
-          strokeWidth: theme.strokeWidth,
+          strokeWidth: enabled || value
+              ? theme.strokeWidth
+              : theme.controlStrokeWidth,
           diameterRatio: .7,
           fillColor: theme.fillColor,
-          borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
+          borderColor: switch ((enabled, value)) {
+            (true, _) => theme.borderColor,
+            (false, true) => theme.disabledTextColor,
+            (false, false) => theme.disabledBorderColor,
+          },
         ),
         seed: seed,
         fillerType: RoughFilter.solidFiller,
@@ -154,6 +165,9 @@ class WiredToggle extends HookWidget {
           size: tapTargetSize,
           child: WiredActivatable(
             enabled: enabled,
+            // Clear of the thumb, which is taller than its track.
+            ringRadius: thumbRadius * .7,
+            ringGap: thumbRadius * .2 + kWiredFocusRingGap,
             onActivate: enabled
                 ? () {
                     final nextValue = !isSwitched.value;

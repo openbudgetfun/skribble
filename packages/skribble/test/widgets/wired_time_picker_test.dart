@@ -3,7 +3,6 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
-import 'package:skribble/src/wired_activatable.dart';
 
 import '../helpers/finders.dart';
 import '../helpers/pixels.dart';
@@ -604,14 +603,14 @@ void main() {
               .fillColor;
       expect(paper('09'), theme.markerColor);
       expect(paper('30'), theme.fillColor);
-      expect(find.byType(WiredFocusRing), findsNothing);
+      expect(findFocusRings(), findsNothing);
 
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pumpAndSettle();
       expect(paper('09'), theme.fillColor);
       expect(paper('30'), theme.markerColor);
-      expect(find.byType(WiredFocusRing), findsOneWidget);
+      expect(findFocusRings(), findsOneWidget);
     });
   });
 

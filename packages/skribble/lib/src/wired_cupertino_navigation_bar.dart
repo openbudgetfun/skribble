@@ -5,7 +5,9 @@ import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn navigation bar corresponding to [CupertinoNavigationBar].
@@ -155,21 +157,27 @@ class WiredCupertinoNavigationBar extends HookWidget
       excludeSemantics: true,
       child: WiredActivatable(
         onActivate: back,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            WiredSvgIcon(
-              data: SkribbleGlyphs.chevronLeft,
-              color: theme.borderColor,
-              size: 22,
-              flipHorizontally: Directionality.of(context) == TextDirection.rtl,
-            ),
-            if (previousPageTitle != null)
-              Text(
-                previousPageTitle!,
-                style: TextStyle(color: theme.borderColor, fontSize: 16),
+        showRing: false,
+        child: WiredBacking(
+          margin: const EdgeInsets.symmetric(vertical: 2),
+          gap: -2,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              WiredSvgIcon(
+                data: SkribbleGlyphs.chevronLeft,
+                color: theme.borderColor,
+                size: wiredIconSize(context, 22),
+                flipHorizontally:
+                    Directionality.of(context) == TextDirection.rtl,
               ),
-          ],
+              if (previousPageTitle != null)
+                Text(
+                  previousPageTitle!,
+                  style: TextStyle(color: theme.borderColor, fontSize: 16),
+                ),
+            ],
+          ),
         ),
       ),
     );

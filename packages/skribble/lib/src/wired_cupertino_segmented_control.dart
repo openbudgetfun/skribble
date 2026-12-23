@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_segment_wash.dart';
 import 'wired_theme.dart';
 
@@ -140,25 +141,35 @@ class _SegmentTile<T> extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final wash = isSelected ? selectedColor : unselectedColor;
+    // Switched off, every segment is bare but the picked one.
+    final wash = switch ((onTap != null, isSelected)) {
+      (true, true) => selectedColor,
+      (true, false) => unselectedColor,
+      (false, true) => theme.chosenOffColor,
+      (false, false) => null,
+    };
     // Neighbours with a wash of their own would paint over the full pen.
-    final inked = onTap != null && unselectedColor == null;
+    final inked = onTap == null || unselectedColor == null;
     return _SegmentSemantics(
       selected: isSelected,
       onTap: onTap,
       child: Stack(
         fit: StackFit.passthrough,
         children: [
-          if (wash != null)
-            Positioned.fill(
-              child: WiredSegmentWash(
-                color: wash,
-                isFirst: isFirst,
-                isLast: isLast,
-                radius: _segmentRadius,
-                outline: inked && isSelected ? theme.borderColor : null,
-              ),
+          Positioned.fill(
+            child: WiredSegmentWash(
+              color: wash,
+              isFirst: isFirst,
+              isLast: isLast,
+              radius: _segmentRadius,
+              enabled: onTap != null,
+              outline: !inked || !isSelected
+                  ? null
+                  : onTap == null
+                  ? theme.disabledTextColor
+                  : theme.borderColor,
             ),
+          ),
           // A selected segment's own outline takes the join's place.
           if (!isFirst && !(inked && (isSelected || followsSelected)))
             PositionedDirectional(
@@ -184,7 +195,11 @@ class _SegmentTile<T> extends HookWidget {
             child: Center(
               child: DefaultTextStyle.merge(
                 style: TextStyle(
-                  color: wash == null ? theme.textColor : theme.onColor(wash),
+                  color: onTap == null
+                      ? theme.disabledTextColor
+                      : wash == null
+                      ? theme.textColor
+                      : theme.onColor(wash),
                   fontSize: 15,
                   fontWeight: isSelected ? FontWeight.bold : null,
                 ),
@@ -222,6 +237,8 @@ class _SegmentSemantics extends StatelessWidget {
       enabled: onTap != null,
       child: WiredActivatable(
         onActivate: onTap,
+        ringRadius: _segmentRadius,
+        ringGap: kWiredInsideRingGap,
         // Opaque, so the whole segment is tappable, not just its label.
         child: GestureDetector(behavior: HitTestBehavior.opaque, child: child),
       ),
@@ -272,6 +289,7 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
 
     final effectiveThumbColor = thumbColor ?? theme.markerColor;
     final effectiveBgColor = backgroundColor ?? theme.fillColor;
+    final enabled = onValueChanged != null;
 
     return buildWiredElement(
       child: Stack(
@@ -283,9 +301,13 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
                 strokeWidth: theme.controlStrokeWidth,
                 borderRadius: BorderRadius.circular(_segmentRadius),
                 fillColor: effectiveBgColor,
-                borderColor: theme.controlBorderColor,
+                borderColor: enabled
+                    ? theme.controlBorderColor
+                    : theme.disabledBorderColor,
               ),
-              fillerType: RoughFilter.solidFiller,
+              fillerType: enabled
+                  ? RoughFilter.solidFiller
+                  : RoughFilter.noFiller,
             ),
           ),
           // Segments
@@ -297,21 +319,36 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
                   Expanded(
                     child: _SegmentSemantics(
                       selected: i == selectedIndex,
-                      onTap: onValueChanged != null
-                          ? () => onValueChanged!(keys[i])
-                          : null,
+                      onTap: enabled ? () => onValueChanged!(keys[i]) : null,
                       child: Stack(
                         children: [
-                          if (i == selectedIndex)
+                          if (i != selectedIndex)
+                            Positioned.fill(
+                              child: WiredSegmentWash(
+                                color: null,
+                                isFirst: i == 0,
+                                isLast: i == keys.length - 1,
+                                radius: _segmentRadius,
+                                enabled: enabled,
+                              ),
+                            )
+                          else
                             Positioned.fill(
                               child: Padding(
                                 padding: const EdgeInsets.all(3),
                                 child: WiredCanvas(
+                                  washColor: enabled
+                                      ? theme.pressedColor(effectiveThumbColor)
+                                      : null,
                                   painter: WiredRoundedRectangleBase(
                                     strokeWidth: theme.strokeWidth,
                                     borderRadius: BorderRadius.circular(8),
-                                    fillColor: effectiveThumbColor,
-                                    borderColor: theme.borderColor,
+                                    fillColor: enabled
+                                        ? effectiveThumbColor
+                                        : theme.chosenOffColor,
+                                    borderColor: enabled
+                                        ? theme.borderColor
+                                        : theme.disabledTextColor,
                                   ),
                                   fillerType: RoughFilter.solidFiller,
                                 ),
@@ -322,7 +359,9 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
                             child: Center(
                               child: DefaultTextStyle.merge(
                                 style: TextStyle(
-                                  color: i == selectedIndex
+                                  color: !enabled
+                                      ? theme.disabledTextColor
+                                      : i == selectedIndex
                                       ? theme.onColor(effectiveThumbColor)
                                       : theme.textColor,
                                   fontSize: 15,

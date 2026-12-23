@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'wired_control_list_tile.dart';
+import 'wired_icon_scale.dart';
 import 'wired_radio.dart';
 
 /// A list tile with a hand-drawn radio button.
@@ -51,6 +52,8 @@ class WiredRadioListTile<T> extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ink = wiredControlSize(context, 30);
+    final room = wiredControlSize(context, 28);
     return WiredControlListTile(
       semanticLabel: semanticLabel,
       title: title,
@@ -59,10 +62,10 @@ class WiredRadioListTile<T> extends HookWidget {
       // The room round the radio's ink hangs into the margin, so the ring
       // lines up with everything else in the column.
       leading: SizedBox(
-        width: 28,
+        width: room,
         height: 48,
         child: OverflowBox(
-          alignment: const AlignmentDirectional(-.1, 0),
+          alignment: AlignmentDirectional((48 - ink) / (48 - room) - 1, 0),
           maxWidth: 48,
           child: WiredRadio<T>(
             value: value,

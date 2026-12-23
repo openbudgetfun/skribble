@@ -60,6 +60,7 @@ void main() {
         tester,
         WiredToggleButtons(
           isSelected: const [true, false],
+          onPressed: (_) {},
           children: const [Text('On'), Text('Off')],
         ),
       );
@@ -76,6 +77,17 @@ void main() {
       expect(style('On').color, ink);
       expect(style('On').fontWeight, FontWeight.w600);
       expect(style('Off').color, ink);
+
+      // Switched off, both write in the muted ink.
+      await pumpWired(
+        tester,
+        WiredToggleButtons(
+          isSelected: const [true, false],
+          children: const [Text('On'), Text('Off')],
+        ),
+      );
+      expect(style('On').color, WiredThemeData().disabledTextColor);
+      expect(style('Off').color, WiredThemeData().disabledTextColor);
     });
 
     testWidgets('supports icons as children', (tester) async {

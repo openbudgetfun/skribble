@@ -5,7 +5,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
+import 'motion/wired_ink_response.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
 import 'wired_theme.dart';
 
@@ -76,6 +79,7 @@ class WiredStepper extends HookWidget {
     WiredThemeData theme,
     TextScaler textScaler,
   ) {
+    final onStepTapped = this.onStepTapped;
     final isActive = index == currentStep;
     final isCompleted = index < currentStep;
     final isLast = index == steps.length - 1;
@@ -93,15 +97,24 @@ class WiredStepper extends HookWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                WiredCanvas(
-                  painter: WiredCircleBase(
-                    strokeWidth: theme.strokeWidth,
-                    fillColor: isCompleted || isActive
-                        ? theme.activeColor
-                        : theme.fillColor,
-                    borderColor: theme.borderColor,
+                WiredFocusFrame(
+                  radius: circle / 2,
+                  gap: -1,
+                  child: WiredCanvas(
+                    washColor: onStepTapped == null
+                        ? null
+                        : theme.pressedColor(
+                            isCompleted || isActive ? theme.activeColor : null,
+                          ),
+                    painter: WiredCircleBase(
+                      strokeWidth: theme.strokeWidth,
+                      fillColor: isCompleted || isActive
+                          ? theme.activeColor
+                          : theme.fillColor,
+                      borderColor: theme.borderColor,
+                    ),
+                    fillerType: RoughFilter.solidFiller,
                   ),
-                  fillerType: RoughFilter.solidFiller,
                 ),
                 if (isCompleted)
                   WiredSvgIcon(
@@ -148,7 +161,8 @@ class WiredStepper extends HookWidget {
                 if (isActive)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: step.content,
+                    // Its own controls answer for themselves.
+                    child: WiredInkRest(child: step.content),
                   ),
               ],
             ),
@@ -157,9 +171,10 @@ class WiredStepper extends HookWidget {
       ),
     );
 
-    return GestureDetector(
-      onTap: () => onStepTapped?.call(index),
-      behavior: HitTestBehavior.opaque,
+    return WiredActivatable(
+      onActivate: onStepTapped == null ? null : () => onStepTapped(index),
+      // Round the step's circle.
+      showRing: false,
       child: isLast
           ? row
           : Stack(

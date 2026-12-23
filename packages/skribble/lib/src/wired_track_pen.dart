@@ -10,15 +10,18 @@ const double kWiredTrackBar = 13;
 /// The chosen part of a slider's track: the theme's `activeColor` between two
 /// lines of the control pen, as a progress bar is filled.
 ///
-/// A [color] of the caller's own fills it instead.
+/// A [color] of the caller's own fills it instead. One that is not [enabled]
+/// keeps only its outline, in the theme's disabled ink; draw it without a
+/// filler.
 WiredRoundedRectangleBase wiredTrackBar(
   WiredThemeData theme, {
   Color? color,
+  bool enabled = true,
 }) => WiredRoundedRectangleBase(
   strokeWidth: theme.controlStrokeWidth,
   borderRadius: BorderRadius.circular(5),
   fillColor: color ?? theme.activeColor,
-  borderColor: theme.borderColor,
+  borderColor: enabled ? theme.borderColor : theme.disabledTextColor,
 );
 
 /// The hand that rules a slider's track.

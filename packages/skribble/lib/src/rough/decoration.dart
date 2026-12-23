@@ -95,8 +95,8 @@ enum RoughBoxShape {
 ///
 /// Two decorations with the same values are equal, so a parent that rebuilds
 /// with an equal decoration keeps the prepared drawing instead of preparing a
-/// new one. [filler] compares by value; [drawConfig], [progress], and
-/// [pressure] compare by identity, so pass a shared instance such as the
+/// new one. [filler] compares by value; [drawConfig], [progress], [pressure],
+/// and [wash] compare by identity, so pass a shared instance such as the
 /// theme's `drawConfig`. Prepared drawings without gradients are also shared
 /// through a bounded cache across equal decorations. Decorations of the same
 /// [shape] interpolate, so an `AnimatedContainer` can move between two
@@ -108,6 +108,15 @@ class RoughBoxDecoration extends Decoration {
 
   /// Optional pen pressure for interaction feedback, from zero to one.
   final Animation<double>? pressure;
+
+  /// How far the fill has moved from its own colour to [washColor], from zero
+  /// to one. Resolve ambient motion policy before supplying it.
+  final Animation<double>? wash;
+
+  /// The colour [wash] moves the fill towards, such as a control's colour
+  /// while it is pressed. It recolours both [color] and the [filler]'s strokes.
+  /// Null leaves the fill alone.
+  final Color? washColor;
 
   /// The outline drawn around the box. Defaults to
   /// [RoughBoxShape.rectangle].
@@ -149,6 +158,8 @@ class RoughBoxDecoration extends Decoration {
   const RoughBoxDecoration({
     this.progress,
     this.pressure,
+    this.wash,
+    this.washColor,
     this.borderStyle,
     this.drawConfig,
     this.fillStyle,
@@ -214,6 +225,8 @@ class RoughBoxDecoration extends Decoration {
     return RoughBoxDecoration(
       progress: near.progress,
       pressure: near.pressure,
+      wash: near.wash,
+      washColor: Color.lerp(a.washColor, b.washColor, t),
       shape: b.shape,
       color: Color.lerp(a.color, b.color, t),
       borderStyle: RoughDrawingStyle.lerp(a.borderStyle, b.borderStyle, t),
@@ -238,6 +251,8 @@ class RoughBoxDecoration extends Decoration {
       other is RoughBoxDecoration &&
       identical(other.progress, progress) &&
       identical(other.pressure, pressure) &&
+      identical(other.wash, wash) &&
+      other.washColor == washColor &&
       other.shape == shape &&
       other.color == color &&
       other.borderStyle == borderStyle &&
@@ -251,6 +266,8 @@ class RoughBoxDecoration extends Decoration {
   int get hashCode => Object.hash(
     progress,
     pressure,
+    wash,
+    washColor,
     shape,
     color,
     borderStyle,
@@ -350,11 +367,11 @@ class RoughDecorationPainter extends BoxPainter {
   Set<Animation<double>> get _animations => {
     ?roughDecoration.progress,
     ?roughDecoration.pressure,
+    if (roughDecoration.washColor != null) ?roughDecoration.wash,
   };
   Size? _size;
   late RoughDrawing _drawing;
   Path? _fill;
-  late final Paint _fillPaint = Paint()..color = roughDecoration.color!;
 
   @override
   void dispose() {
@@ -383,13 +400,21 @@ class RoughDecorationPainter extends BoxPainter {
     }
     canvas.save();
     canvas.translate(offset.dx, offset.dy);
+    final washColor = roughDecoration.washColor;
+    final wash = washColor == null ? 0.0 : roughDecoration.wash?.value ?? 0;
     if (_fill case final fill?) {
-      canvas.drawPath(fill, _fillPaint);
+      final color = roughDecoration.color!;
+      canvas.drawPath(
+        fill,
+        Paint()..color = Color.lerp(color, washColor ?? color, wash)!,
+      );
     }
     _drawing.paint(
       canvas,
       progress: roughDecoration.progress?.value ?? 1,
       pressure: roughDecoration.pressure?.value ?? 0,
+      washColor: washColor,
+      wash: wash,
     );
     canvas.restore();
   }

@@ -253,11 +253,16 @@ $kSkribbleFontFallbackCss
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
-  /* Browsers expand an outline's radius by its offset and width, so 7px
-     renders the 2px focus ring 4px out with a 12px corner radius, like
-     Flutter. The box itself has no painted background or border. */
-  border-radius: 7px;
+  /* Browsers expand an outline's radius by its offset and width, so 13px
+     draws the line of the 2px focus ring 4px out with a 17px corner radius,
+     like Flutter. The box itself has no painted background or border. */
+  border-radius: 13px;
   cursor: pointer;
+  /* What the fill turns while the button is held, and half way there under a
+     mouse, like Flutter's `pressedColor`. A coloured fill deepens as if the
+     marker went over it again. */
+  --skribble-button-fill: var(--skribble-fill, var(--skribble-accent));
+  --skribble-button-pressed: color-mix(in oklab, var(--skribble-button-fill) 94%, black);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -276,6 +281,9 @@ $kSkribbleFontFallbackCss
 
 .skribble-button--secondary {
   font-weight: 500;
+  /* Bare paper soaks up the active colour. */
+  --skribble-button-fill: var(--skribble-paper);
+  --skribble-button-pressed: color-mix(in oklab, var(--skribble-active) 50%, var(--skribble-paper));
 }
 
 /* Bare paper under a secondary action, so it stands off a tinted page. */
@@ -285,6 +293,33 @@ $kSkribbleFontFallbackCss
 
 .skribble-button > .skribble-ink + .skribble-ink {
   visibility: hidden;
+}
+
+/* Mixing with black, or into night paper, dulls a colour, so browsers with
+   relative colours put the chroma back. */
+@supports (color: light-dark(oklch(from red l c h), red)) {
+  .skribble-button {
+    --skribble-button-pressed: oklch(from var(--skribble-button-fill) calc(l - 0.046) calc(c * 1.18) h);
+  }
+
+  .skribble-button--secondary {
+    --skribble-button-pressed: light-dark(
+      color-mix(in oklab, var(--skribble-active) 50%, var(--skribble-paper)),
+      oklch(from color-mix(in oklab, var(--skribble-active) 42%, var(--skribble-paper)) l calc(c * var(--skribble-night-tint-lift)) h)
+    );
+  }
+}
+
+@media (hover: hover) and (forced-colors: none) {
+  .skribble-button:not(:disabled):not([aria-disabled="true"]):hover > .skribble-ink > .skribble-ink-solid {
+    fill: color-mix(in oklab, var(--skribble-button-pressed), var(--skribble-button-fill));
+  }
+}
+
+@media (forced-colors: none) {
+  .skribble-button:not(:disabled):not([aria-disabled="true"]):active > .skribble-ink > .skribble-ink-solid {
+    fill: var(--skribble-button-pressed);
+  }
 }
 
 .skribble-button:disabled,
@@ -320,6 +355,10 @@ $kSkribbleFontFallbackCss
 @media (prefers-reduced-motion: no-preference) {
   .skribble-wobble > .skribble-ink {
     transition: transform 0.18s ease-out;
+  }
+
+  .skribble-button > .skribble-ink > .skribble-ink-solid {
+    transition: fill 0.18s ease-out;
   }
 
   .skribble-button:not(:disabled):not([aria-disabled="true"]):active > .skribble-ink,
@@ -683,7 +722,10 @@ $kSkribbleFontFallbackCss
 
 .skribble-button:focus-visible {
   outline: 2px solid var(--skribble-ink);
-  outline-offset: 4px;
+  outline-offset: 3px;
+  /* The band of colour inside the line, then paper up to the button's own
+     line, so the ring stays clean on a coloured card. */
+  box-shadow: 0 0 0 4px var(--skribble-active), inset 0 0 0 3px var(--skribble-paper);
 }
 
 .skribble-button[aria-pressed="true"] > .skribble-ink > .skribble-ink-outline,

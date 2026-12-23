@@ -2,8 +2,22 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'motion/wired_ink_response.dart';
 import 'wired_base.dart';
+import 'wired_palette.dart';
 import 'wired_theme.dart';
+
+/// The look of a choice that was made and then switched off.
+///
+/// Internal to the library.
+extension WiredSwitchedOffChoice on WiredThemeData {
+  /// The wash of a chosen chip or segment that is switched off: a breath of
+  /// [disabledTextColor] on the paper, so it still stands out beside its
+  /// neighbours once the marker is gone. A control with a tick, a dot, or a
+  /// knob shows its choice without one.
+  Color get chosenOffColor =>
+      WiredPalette.mix(disabledTextColor, fillColor, .16);
+}
 
 /// The bare paper under a row of joined segments, so the row stands out from
 /// a tinted panel.
@@ -32,7 +46,8 @@ class WiredSegmentPaper extends HookWidget {
   );
 }
 
-/// The wash behind a selected segment in a row of joined segments.
+/// The wash behind a segment in a row of joined segments: the marker on a
+/// selected one, and nothing on the others until they are hovered or held.
 ///
 /// Internal to the library. The wash sits just inside the row's ink outline
 /// and follows its rounded ends, so its colour never pokes past the pen.
@@ -48,10 +63,15 @@ class WiredSegmentWash extends HookWidget {
     required this.isLast,
     this.radius = 8,
     this.outline,
+    this.enabled = true,
   });
 
-  /// The colour of the wash.
-  final Color color;
+  /// The colour of the wash. Null leaves the row's paper bare.
+  final Color? color;
+
+  /// Whether the segment can be picked, and so reacts to being hovered and
+  /// held.
+  final bool enabled;
 
   /// Whether this is the row's first segment, with rounded start corners.
   final bool isFirst;
@@ -71,6 +91,18 @@ class WiredSegmentWash extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final corner = Radius.circular(radius);
+    final theme = WiredTheme.of(context);
+    final pressed = !enabled ? null : theme.pressedColor(color);
+    final reaction = pressed == null ? null : WiredInkResponse.washOf(context);
+    Widget paper(Color? color) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadiusDirectional.horizontal(
+          start: isFirst ? corner : Radius.zero,
+          end: isLast ? corner : Radius.zero,
+        ),
+      ),
+    );
     final wash = Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
         isFirst ? _inset : 0,
@@ -78,15 +110,18 @@ class WiredSegmentWash extends HookWidget {
         isLast ? _inset : 0,
         _inset,
       ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadiusDirectional.horizontal(
-            start: isFirst ? corner : Radius.zero,
-            end: isLast ? corner : Radius.zero,
-          ),
-        ),
-      ),
+      child: reaction == null
+          ? paper(color)
+          : AnimatedBuilder(
+              animation: reaction,
+              builder: (context, _) => paper(
+                Color.lerp(
+                  color ?? pressed!.withValues(alpha: 0),
+                  pressed,
+                  reaction.value,
+                ),
+              ),
+            ),
     );
     final outline = this.outline;
     if (outline == null) return wash;
@@ -105,7 +140,7 @@ class WiredSegmentWash extends HookWidget {
           bottom: 0,
           child: WiredCanvas(
             painter: WiredRoundedRectangleBase(
-              strokeWidth: WiredTheme.of(context).strokeWidth,
+              strokeWidth: theme.strokeWidth,
               borderRadius: BorderRadiusDirectional.horizontal(
                 start: isFirst ? corner : const Radius.circular(2),
                 end: isLast ? corner : const Radius.circular(2),

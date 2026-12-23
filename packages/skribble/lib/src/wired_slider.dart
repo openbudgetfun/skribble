@@ -3,6 +3,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_host_states.dart';
+import 'wired_icon_scale.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_track_pen.dart';
@@ -72,6 +75,9 @@ class WiredSlider extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final enabled = onChanged != null;
+    final ink = enabled ? theme.borderColor : theme.disabledTextColor;
+    final thumb = wiredControlSize(context, 24);
     final currentSliderValue = useState(value);
     useEffect(() {
       currentSliderValue.value = value;
@@ -117,113 +123,132 @@ class WiredSlider extends HookWidget {
                 currentSliderValue.value = newValue;
               }
             },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            // A zero-width slot (a collapsed panel, an entrance animation at
-            // its first frame) has no track to lay the thumb on. Material's
-            // Slider asserts while painting in that case, so bail out before
-            // building it.
-            if (constraints.maxWidth <= 0) {
-              return const SizedBox.shrink();
-            }
+      child: WiredHostStates(
+        enabled: enabled,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: thumb / 2),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              // A zero-width slot (a collapsed panel, an entrance animation at
+              // its first frame) has no track to lay the thumb on. Material's
+              // Slider asserts while painting in that case, so bail out before
+              // building it.
+              if (constraints.maxWidth <= 0) {
+                return const SizedBox.shrink();
+              }
 
-            final fraction = max == min
-                ? 0.0
-                : (currentSliderValue.value - min) / (max - min);
-            final rtl = Directionality.of(context) == TextDirection.rtl;
-            final visualFraction = rtl ? 1 - fraction : fraction;
-            return Stack(
-              // The outer 12px padding reserves space for both endpoint thumbs.
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                // The rest of the track, one line of the pen from the thumb on.
-                Positioned(
-                  left: rtl ? -_overhang : constraints.maxWidth * fraction,
-                  right: rtl ? constraints.maxWidth * fraction : -_overhang,
-                  height: theme.inkExtent,
-                  child: WiredCanvas(
-                    drawConfig: wiredTrackConfig(theme),
-                    painter: WiredLineBase(
-                      x1: 0,
-                      y1: theme.inkExtent / 2,
-                      x2: double.infinity,
-                      y2: theme.inkExtent / 2,
-                      strokeWidth: theme.strokeWidth,
-                      borderColor: theme.borderColor,
-                    ),
-                    fillerType: RoughFilter.hatchFiller,
-                  ),
-                ),
-                // The chosen part, coloured in between two lines, so its end
-                // shows against any panel.
-                Positioned(
-                  left: rtl
-                      ? constraints.maxWidth * visualFraction
-                      : -_overhang,
-                  width: constraints.maxWidth * fraction + _overhang,
-                  height: kWiredTrackBar,
-                  child: WiredCanvas(
-                    drawConfig: wiredTrackConfig(theme),
-                    painter: wiredTrackBar(theme),
-                    fillerType: RoughFilter.solidFiller,
-                  ),
-                ),
-                Positioned(
-                  left: constraints.maxWidth * visualFraction - 12,
-                  child: SizedBox(
-                    height: 24.0,
-                    width: 24.0,
+              final fraction = max == min
+                  ? 0.0
+                  : (currentSliderValue.value - min) / (max - min);
+              final rtl = Directionality.of(context) == TextDirection.rtl;
+              final visualFraction = rtl ? 1 - fraction : fraction;
+              return Stack(
+                // The padding outside reserves space for both endpoint thumbs.
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  // The rest of the track, one line of the pen from the thumb on.
+                  Positioned(
+                    left: rtl ? -_overhang : constraints.maxWidth * fraction,
+                    right: rtl ? constraints.maxWidth * fraction : -_overhang,
+                    height: theme.inkExtent,
                     child: WiredCanvas(
-                      painter: WiredCircleBase(
-                        strokeWidth: theme.strokeWidth,
-                        diameterRatio: .98,
-                        fillColor: theme.fillColor,
-                        borderColor: theme.borderColor,
+                      drawConfig: wiredTrackConfig(theme),
+                      painter: WiredLineBase(
+                        x1: 0,
+                        y1: theme.inkExtent / 2,
+                        x2: double.infinity,
+                        y2: theme.inkExtent / 2,
+                        strokeWidth: enabled
+                            ? theme.strokeWidth
+                            : theme.controlStrokeWidth,
+                        borderColor: ink,
                       ),
-                      fillerType: RoughFilter.solidFiller,
+                      fillerType: RoughFilter.hatchFiller,
                     ),
                   ),
-                ),
-                // Flutter's slider is only as tall as its track once it draws
-                // no thumb, so the whole thumb and the room for a finger round
-                // it are claimed here.
-                SizedBox(
-                  height: kWiredMinTapTarget,
-                  child: SliderTheme(
-                    data: SliderThemeData(
-                      trackShape: CustomTrackShape(),
-                      thumbShape: SliderComponentShape.noThumb,
-                      overlayShape: SliderComponentShape.noOverlay,
+                  // The chosen part, coloured in between two lines, so its end
+                  // shows against any panel.
+                  Positioned(
+                    left: rtl
+                        ? constraints.maxWidth * visualFraction
+                        : -_overhang,
+                    width: constraints.maxWidth * fraction + _overhang,
+                    height: kWiredTrackBar,
+                    child: WiredCanvas(
+                      drawConfig: wiredTrackConfig(theme),
+                      painter: wiredTrackBar(theme, enabled: enabled),
+                      fillerType: enabled
+                          ? RoughFilter.solidFiller
+                          : RoughFilter.noFiller,
                     ),
-                    child: Slider(
-                      value: currentSliderValue.value,
-                      min: min,
-                      max: max,
-                      activeColor: Colors.transparent,
-                      inactiveColor: Colors.transparent,
-                      divisions: divisions,
-                      label: label,
-                      onChanged: onChanged == null
-                          ? null
-                          : (value) {
-                              bool result = false;
-                              if (onChanged != null) {
-                                result = onChanged!(value);
-                              }
+                  ),
+                  Positioned(
+                    left: constraints.maxWidth * visualFraction - thumb / 2,
+                    child: SizedBox(
+                      height: thumb,
+                      width: thumb,
+                      child: WiredFocusFrame(
+                        radius: thumb / 2,
+                        gap: kWiredSmallRingGap,
+                        child: WiredCanvas(
+                          washColor: enabled ? theme.pressedColor() : null,
+                          painter: WiredCircleBase(
+                            strokeWidth: enabled
+                                ? theme.strokeWidth
+                                : theme.controlStrokeWidth,
+                            diameterRatio: .98,
+                            fillColor: theme.fillColor,
+                            borderColor: ink,
+                          ),
+                          fillerType: RoughFilter.solidFiller,
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Flutter's slider is only as tall as its track once it draws
+                  // no thumb, so the whole thumb and the room for a finger round
+                  // it are claimed here.
+                  SizedBox(
+                    height: kWiredMinTapTarget,
+                    child: SliderTheme(
+                      data: SliderThemeData(
+                        trackShape: CustomTrackShape(),
+                        // Material greys a slider that is off. The ink says so.
+                        disabledActiveTrackColor: Colors.transparent,
+                        disabledInactiveTrackColor: Colors.transparent,
+                        disabledActiveTickMarkColor: Colors.transparent,
+                        disabledInactiveTickMarkColor: Colors.transparent,
+                        thumbShape: SliderComponentShape.noThumb,
+                        overlayShape: SliderComponentShape.noOverlay,
+                      ),
+                      child: Slider(
+                        value: currentSliderValue.value,
+                        min: min,
+                        max: max,
+                        activeColor: Colors.transparent,
+                        inactiveColor: Colors.transparent,
+                        divisions: divisions,
+                        label: label,
+                        onChanged: onChanged == null
+                            ? null
+                            : (value) {
+                                bool result = false;
+                                if (onChanged != null) {
+                                  result = onChanged!(value);
+                                }
 
-                              if (result) {
-                                currentSliderValue.value = value;
-                              }
-                            },
+                                if (result) {
+                                  currentSliderValue.value = value;
+                                }
+                              },
+                      ),
                     ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

@@ -52,9 +52,15 @@ class WiredControlListTile extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       showDivider: showDivider,
-      leading: leading,
-      trailing: trailing,
+      leading: _control(leading),
+      trailing: _control(trailing),
+      enabled: onTap != null,
       onTap: onTap,
     );
   }
+
+  /// The row and its control do the same thing, so the keyboard stops at the
+  /// row alone, as it does in Material's tiles.
+  Widget? _control(Widget? control) =>
+      control == null ? null : ExcludeFocus(child: control);
 }

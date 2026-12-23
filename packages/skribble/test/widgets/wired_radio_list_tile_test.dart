@@ -119,8 +119,8 @@ void main() {
         ),
       );
 
-      // Tap the InkWell area (the list tile).
-      await tester.tap(find.byType(InkWell));
+      // Tap the row, away from the radio.
+      await tester.tap(find.byType(Text).first);
       await tester.pump();
 
       expect(receivedValue, 'a');
@@ -141,8 +141,7 @@ void main() {
         ),
       );
 
-      // Tap the internal Radio widget.
-      await tester.tap(find.byType(Radio<String>));
+      await tester.tap(findWired<WiredRadio<String>>());
       await tester.pump();
 
       expect(receivedValue, 'a');
@@ -269,7 +268,7 @@ void main() {
       );
 
       // Tapping should not throw.
-      await tester.tap(find.byType(InkWell));
+      await tester.tap(find.byType(Text).first);
       await tester.pump();
 
       expect(find.byType(WiredRadioListTile<String>), findsOneWidget);
@@ -291,7 +290,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byType(InkWell));
+      await tester.tap(find.byType(Text).first);
       await tester.pump();
 
       expect(receivedValue, 42);

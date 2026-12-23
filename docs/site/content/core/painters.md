@@ -471,6 +471,9 @@ class WiredCanvas extends HookWidget {
 | `drawConfig`   | no       | `DrawConfig.defaultValues`   | Drawing configuration override                   |
 | `fillerConfig` | no       | `FillerConfig.defaultConfig` | Fill configuration override                      |
 | `size`         | no       | `Size.infinite`              | Custom canvas size                               |
+| `washColor`    | no       | `null`                       | The fill's colour while its control is held down |
+
+Inside a skribble control, a canvas with a `washColor` moves its fill half way to that colour under the mouse, and all the way when the control is held. Pass [`theme.pressedColor(fill)`](theme-system#how-controls-answer).
 
 ### Minimal Example
 

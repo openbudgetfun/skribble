@@ -1,7 +1,7 @@
 //! Focus, drawn by hand.
 //!
 //! <!-- {=skribbleFocusRule|trim|linePrefix:"//! ":true} -->
-//! A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, and pressable map pins keep their own outline and gain a separate hand-drawn ring 4 px outside it, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
+//! A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, and pressable map pins keep their own outline and gain a separate hand-drawn ring 4 px outside them, with a band of the theme's active colour inside its line, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
 //! <!-- {/skribbleFocusRule} -->
 //!
 //! A platform's focus ring is a crisp rounded rectangle; a skribble frame is
@@ -13,9 +13,9 @@
 //!
 //! 1. It keeps one [`FocusOutline`]. Text fields, buttons, toggles, and
 //!    pressable map pins draw a separate hand-drawn ring 4 logical pixels
-//!    outside with [`FocusOutline::ring`] (or [`FocusOutline::ring_drawn`]),
-//!    so focus stays visible even when the control's own outline is already
-//!    full ink. Map zoom buttons thicken their own outline in full ink with
+//!    outside, over a band of the theme's active colour, with
+//!    [`FocusOutline::ring`] (or [`FocusOutline::ring_drawn`]), so focus stays
+//!    visible even when the control's own outline is already full ink. Map zoom buttons thicken their own outline in full ink with
 //!    [`FocusOutline::drawn`], matching Flutter's map controls.
 //! 2. It puts [`FocusOutline::indicator`] right after its border, or inside
 //!    the control it surrounds. The ring is positioned outside its parent and
@@ -74,6 +74,7 @@ use skribble_core::InkShape;
 use skribble_core::Theme;
 use skribble_core::Tone;
 use skribble_core::colorway::swatch;
+use skribble_core::components;
 
 use crate::ink::COVER;
 use crate::ink::layer;
@@ -85,24 +86,36 @@ pub const FOCUS: Tone = Tone {
 	dark: swatch::PAPER,
 };
 
-/// How far a focus ring sits outside the control it surrounds, in logical
-/// pixels, matching Flutter's `WiredFocusRing` and button focus ring.
+/// How far the line of a focus ring runs outside the box of the control it
+/// surrounds, in logical pixels, matching Flutter's focus ring.
 pub const RING_GAP: f32 = 4.0;
+
+/// The width of the band of colour inside a focus ring's line, in logical
+/// pixels. The band is the theme's active colour, and leaves a sliver of paper
+/// between itself and the control's own outline.
+pub const RING_BAND: f32 = 4.0;
+
+/// The width of the sliver of paper inside the band. The ring is drawn over the
+/// control, so it stops short of the wobble of the control's own line.
+const RING_PAPER: f32 = 1.5;
+
+/// The room between a control's own line and its ring's, which makes the
+/// ring's corners rounder so the two run side by side. The control's line runs
+/// about 3 pixels inside its box.
+const RING_ROOM: f64 = RING_GAP as f64 + 3.0;
 
 /// The corner radius of a button's focus ring, in logical pixels, matching
 /// Flutter's button focus ring.
-pub const BUTTON_RING_RADIUS: f64 = 12.0;
+pub const BUTTON_RING_RADIUS: f64 = components::BUTTON_RADIUS + RING_ROOM;
 
-/// The corner radius of a text field's focus ring, in logical pixels: the
-/// field's own corners, [`RING_GAP`] further out.
-pub const INPUT_RING_RADIUS: f64 = 16.0;
+/// The corner radius of a text field's focus ring, in logical pixels.
+pub const INPUT_RING_RADIUS: f64 = components::INPUT_RADIUS + RING_ROOM;
 
-/// The corner radius of the other controls' focus ring, in logical pixels,
-/// matching Flutter's `WiredFocusRing`.
-pub const CONTROL_RING_RADIUS: f64 = 10.0;
+/// The corner radius of the focus ring of a checkbox and other small square
+/// controls, in logical pixels.
+pub const CONTROL_RING_RADIUS: f64 = components::CHECKBOX_RADIUS + RING_ROOM;
 
-/// The seed that gives every `WiredFocusRing` its own wobble, matching
-/// Flutter's focus ring.
+/// The seed that gives every focus ring its own wobble, matching Flutter's.
 const RING_SEED: i64 = 7;
 
 /// The width of the focus outline for a theme whose base pen is
@@ -168,6 +181,9 @@ pub(crate) fn focus_drawing_from(
 
 /// The separate hand-drawn focus ring `RING_GAP` logical pixels outside
 /// `ink`'s control, in `tone` at the theme's full pen, with `radius` corners.
+/// Its first path is a sliver of the theme's paper, which parts the ring from
+/// the control on a coloured card too. Its second is the [`RING_BAND`] of the
+/// theme's active colour, and its last is the line.
 ///
 /// The ring is drawn on a canvas larger by twice the gap so it stretches to
 /// the ring frame around the control; it never traces the control's own
@@ -183,7 +199,9 @@ pub(crate) fn focus_drawing_from(
 /// let ink = components::checkbox(true, 1, Theme::SKRIBBLE).square;
 /// let ring = focus_ring(&ink, FOCUS, CONTROL_RING_RADIUS);
 /// assert_eq!(ring.width, ink.canvas.width + f64::from(leptoskit_skribble::focus::RING_GAP) * 2.0);
-/// assert_eq!(ring.paths.len(), 1);
+/// assert_eq!(ring.paths[0].paint.tone(), Theme::SKRIBBLE.paper());
+/// assert_eq!(ring.paths[1].paint.tone(), Theme::SKRIBBLE.active());
+/// assert_eq!(ring.paths[2].paint.tone(), FOCUS);
 /// ```
 pub fn focus_ring(ink: &Ink, tone: Tone, radius: f64) -> InkDrawing {
 	ring_drawing_from_canvas(ink.canvas, ink.theme, tone, radius, ink.theme.stroke_width)
@@ -245,7 +263,37 @@ fn ring_drawing_from_canvas(
 		ring_theme,
 	)
 	.outlined(tone);
-	(*crate::ink::cached_drawing(&ring)).clone()
+
+	// An even stroke under the line, `depth` pixels in. It starts at the line's
+	// outer edge, so the two stay together when a wide control stretches the
+	// drawing.
+	let half_pen = stroke_width / 2.0;
+	let even = |depth: f32, tone: Tone| {
+		let inset = f64::from(depth - half_pen) / 2.0;
+		Ink::outline(
+			InkShape::RoundedRectangle {
+				radius: radius - inset,
+			},
+			ring_canvas.inset(inset),
+			RING_SEED,
+			Theme {
+				stroke_width: depth + half_pen,
+				roughness: 0.0,
+				..theme
+			},
+		)
+		.outlined(tone)
+	};
+	let paper = even(RING_BAND + RING_PAPER, theme.paper());
+	let band = even(RING_BAND, theme.active());
+
+	let mut drawing = (*crate::ink::cached_drawing(&paper)).clone();
+	for layer in [&band, &ring] {
+		drawing
+			.paths
+			.extend(crate::ink::cached_drawing(layer).paths.iter().cloned());
+	}
+	drawing
 }
 
 /// The focus outline of a finished drawing whose outline is its last stroke,
@@ -462,14 +510,17 @@ mod tests {
 		let ink = components::button(ButtonVariant::Primary, 3, Theme::SKRIBBLE);
 		let drawing = ink.drawing();
 		let ring = focus_ring(&ink, FOCUS, BUTTON_RING_RADIUS);
-		assert_eq!(ring.paths.len(), 1);
-		assert_ne!(
-			ring.paths[0].data,
-			drawing.paths.last().expect("an outline").data
-		);
+		let [_, band, line] = ring.paths.as_slice() else {
+			panic!("paper, a band and a line, not {} paths", ring.paths.len());
+		};
+		assert_ne!(line.data, drawing.paths.last().expect("an outline").data);
 		assert!(matches!(
-			ring.paths[0].paint,
+			line.paint,
 			InkPaint::Stroke { tone, width } if tone == FOCUS && width == ink.theme.stroke_width
+		));
+		assert!(matches!(
+			band.paint,
+			InkPaint::Stroke { tone, width } if tone == ink.theme.active() && width >= RING_BAND
 		));
 		assert_eq!(ring.width, ink.canvas.width + f64::from(RING_GAP) * 2.0);
 		assert_eq!(ring.height, ink.canvas.height + f64::from(RING_GAP) * 2.0);
@@ -494,7 +545,7 @@ mod tests {
 			let ring = focus_ring(&ink, FOCUS, CONTROL_RING_RADIUS);
 			assert!(!ring.is_empty());
 			assert_ne!(
-				ring.paths[0].data,
+				ring.paths.last().expect("a line").data,
 				own.paths.last().expect("an outline").data,
 				"a ring must not trace the control's own outline"
 			);

@@ -1,8 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn radio button, corresponding to Flutter's `Radio`.
@@ -62,75 +65,86 @@ class WiredRadio<T> extends HookWidget {
     final enabled = onChanged != null;
     // A disabled radio draws its ring and selected dot in muted ink with no
     // active wash, matching WiredCheckbox.
-    final ink = !enabled
-        ? theme.disabledTextColor
-        : isSelected
-        ? theme.borderColor
-        : theme.controlBorderColor;
+    final ink = switch ((enabled, isSelected)) {
+      (true, true) => theme.borderColor,
+      (true, false) => theme.controlBorderColor,
+      (false, true) => theme.disabledTextColor,
+      (false, false) => theme.disabledBorderColor,
+    };
+    final grown = wiredControlSize(context, 1);
     final dotInk = enabled ? theme.onActiveColor : theme.disabledTextColor;
 
-    // One node: the label and state here merge with the inner control's
-    // focus and tap actions.
-    return MergeSemantics(
-      child: Semantics(
-        label: semanticLabel,
-        checked: isSelected,
-        inMutuallyExclusiveGroup: true,
-        enabled: onChanged != null,
+    return Semantics(
+      container: true,
+      label: semanticLabel,
+      checked: isSelected,
+      inMutuallyExclusiveGroup: true,
+      enabled: enabled,
+      child: WiredActivatable(
+        // A radio is picked, never unpicked, so the chosen one keeps its focus
+        // and reports nothing.
+        onActivate: !enabled
+            ? null
+            : () {
+                if (!isSelected) onChanged!(value);
+              },
+        // Round the circle, not the room for a finger about it.
+        showRing: false,
         child: buildWiredElement(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                height: 48.0,
-                width: 48.0,
-                child: WiredCanvas(
-                  painter: WiredCircleBase(
-                    strokeWidth: isSelected
-                        ? theme.strokeWidth
-                        : theme.controlStrokeWidth,
-                    diameterRatio: .62,
-                    // A selected radio fills with the active wash, an idle
-                    // one with bare paper.
-                    fillColor: isSelected ? theme.activeColor : theme.fillColor,
-                    borderColor: ink,
+          child: SizedBox.square(
+            dimension: 48,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox.square(
+                  dimension: 30 * grown,
+                  child: WiredFocusFrame(
+                    radius: 15 * grown,
+                    gap: kWiredSmallRingGap,
+                    child: const SizedBox.expand(),
                   ),
-                  seed: seed,
-                  fillerType: enabled
-                      ? RoughFilter.solidFiller
-                      : RoughFilter.noFiller,
                 ),
-              ),
-              if (isSelected)
-                SizedBox(
-                  height: 24.0,
-                  width: 24.0,
+                Positioned.fill(
                   child: WiredCanvas(
+                    washColor: enabled
+                        ? theme.pressedColor(
+                            isSelected ? theme.activeColor : null,
+                          )
+                        : null,
                     painter: WiredCircleBase(
-                      strokeWidth: theme.strokeWidth,
-                      diameterRatio: .52,
-                      fillColor: dotInk,
-                      borderColor: dotInk,
+                      strokeWidth: isSelected
+                          ? theme.strokeWidth
+                          : theme.controlStrokeWidth,
+                      diameterRatio: .62 * grown,
+                      // A selected radio fills with the active wash, an idle
+                      // one with bare paper.
+                      fillColor: isSelected
+                          ? theme.activeColor
+                          : theme.fillColor,
+                      borderColor: ink,
                     ),
                     seed: seed,
-                    fillerType: RoughFilter.solidFiller,
+                    fillerType: enabled
+                        ? RoughFilter.solidFiller
+                        : RoughFilter.noFiller,
                   ),
                 ),
-              SizedBox(
-                height: 48.0,
-                width: 48.0,
-                child: Radio<T>(
-                  value: value,
-                  groupValue: groupValue,
-                  fillColor: WidgetStateProperty.all(Colors.transparent),
-                  // Null when disabled, so the inner control leaves focus
-                  // traversal and reports itself disabled too.
-                  onChanged: onChanged == null
-                      ? null
-                      : (newValue) => onChanged!(newValue),
-                ),
-              ),
-            ],
+                if (isSelected)
+                  SizedBox.square(
+                    dimension: 24 * grown,
+                    child: WiredCanvas(
+                      painter: WiredCircleBase(
+                        strokeWidth: theme.strokeWidth,
+                        diameterRatio: .52,
+                        fillColor: dotInk,
+                        borderColor: dotInk,
+                      ),
+                      seed: seed,
+                      fillerType: RoughFilter.solidFiller,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

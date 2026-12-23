@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
+import 'wired_tap_row.dart';
 import 'wired_theme.dart';
 
 /// An expandable tile with a hand-drawn border.
@@ -67,7 +69,7 @@ class WiredExpansionTile extends HookWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
+          WiredTapRow(
             onTap: () => isExpanded.value = !isExpanded.value,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -105,6 +107,7 @@ class WiredExpansionTile extends HookWidget {
                     duration: const Duration(milliseconds: 200),
                     child: WiredSvgIcon(
                       data: SkribbleGlyphs.chevronDown,
+                      size: wiredIconSize(context, 24),
                       color: theme.textColor,
                     ),
                   ),

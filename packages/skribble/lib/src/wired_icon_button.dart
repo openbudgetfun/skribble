@@ -6,7 +6,9 @@ import 'motion/wired_ink_interaction.dart';
 import 'motion/wired_ink_response.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_svg_icon_painter.dart' show WiredIconFillStyle;
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
@@ -203,7 +205,6 @@ class WiredIconButton extends HookWidget {
     final theme = WiredTheme.of(context);
     final enabled = onPressed != null;
     final selected = isSelected ?? false;
-    final effectiveIconSize = iconSize ?? size * 0.5;
 
     // Filled and tonal buttons are washed unless toggled off; the others
     // only when toggled on.
@@ -212,6 +213,9 @@ class WiredIconButton extends HookWidget {
       _Variant.standard || _Variant.outlined || _Variant.bare => selected,
     };
     final ringed = washed || _variant != _Variant.bare;
+    // With no ring to fill, the glyph grows with the reader's text.
+    final glyph = iconSize ?? size * 0.5;
+    final effectiveIconSize = ringed ? glyph : wiredControlSize(context, glyph);
     final loud = enabled && washed && _variant == _Variant.filled;
     final Color? wash = washed
         ? fillColor ??
@@ -250,15 +254,37 @@ class WiredIconButton extends HookWidget {
                   states: states,
                   autofocus: autofocus,
                   focusNode: focusNode,
+                  // Round, like the button, and close enough to a bare one
+                  // to stay inside a toolbar.
+                  ringRadius: size,
+                  ringGap: ringed ? 2 : kWiredInsideRingGap,
                   child: SizedBox(
                     width: size,
                     height: size,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
+                        if (!ringed && enabled)
+                          Positioned.fill(
+                            child: WiredCanvas(
+                              painter: WiredCircleBase(
+                                strokeWidth: 0,
+                                diameterRatio: 0.85,
+                                fillColor: theme.pressedColor().withValues(
+                                  alpha: 0,
+                                ),
+                                borderColor: const Color(0x00000000),
+                              ),
+                              washColor: theme.pressedColor(),
+                              fillerType: RoughFilter.solidFiller,
+                            ),
+                          ),
                         if (ringed)
                           Positioned.fill(
                             child: WiredCanvas(
+                              washColor: paintedWash == null
+                                  ? null
+                                  : theme.pressedColor(paintedWash),
                               painter: WiredCircleBase(
                                 // The loud button and a toggled one take the
                                 // full pen, as a filled button does.

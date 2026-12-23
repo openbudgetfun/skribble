@@ -311,6 +311,7 @@ class WiredNavigationRail extends HookWidget {
         // beside the icon, so it keeps the compact layout until there is
         // room.
         final wide = extended && constraints.maxWidth >= 120;
+        final pill = wiredMarkerPill(context);
         final showLabel =
             wide ||
             switch (labelType) {
@@ -376,23 +377,28 @@ class WiredNavigationRail extends HookWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                WiredNavigationIndicator(
-                  visible: washed,
-                  color: wash,
-                  width: kWiredMarkerPill.width,
-                  height: kWiredMarkerPill.height,
-                  radius: kWiredMarkerPill.height / 2,
-                  duration: animationDuration,
-                  seed: index + 1,
-                  child: icon,
+                WiredDestinationRing(
+                  children: [
+                    WiredNavigationIndicator(
+                      showRing: false,
+                      visible: washed,
+                      color: wash,
+                      width: pill.width,
+                      height: pill.height,
+                      radius: pill.height / 2,
+                      duration: animationDuration,
+                      seed: index + 1,
+                      child: icon,
+                    ),
+                    if (showLabel) ...[
+                      const SizedBox(height: 2),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: label(13),
+                      ),
+                    ],
+                  ],
                 ),
-                if (showLabel) ...[
-                  const SizedBox(height: 2),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: label(13),
-                  ),
-                ],
               ],
             ),
           );
@@ -410,6 +416,7 @@ class WiredNavigationRail extends HookWidget {
             label: showLabel ? null : dest.label,
             tooltip: dest.tooltip ?? (showLabel ? null : dest.label),
             child: WiredActivatable(
+              showRing: false,
               enabled: !dest.disabled,
               onActivate: () => onDestinationSelected?.call(index),
               // Transparent paint makes the whole cell respond to a tap.

@@ -63,7 +63,7 @@ void main() {
         WiredCheckbox(value: false, onChanged: (v) => lastValue = v),
       );
 
-      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(WiredCheckbox));
       await tester.pump();
       expect(lastValue, isTrue);
     });

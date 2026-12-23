@@ -6,6 +6,7 @@ import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_search_bar.dart';
 import 'wired_theme.dart';
 
@@ -231,13 +232,14 @@ class _WiredSearchView extends HookWidget {
                           label: 'Back',
                           child: WiredActivatable(
                             onActivate: controller.closeView,
+                            ringGap: 2,
                             child: WiredSvgIcon(
                               data: SkribbleGlyphs.arrowLeft,
                               flipHorizontally:
                                   Directionality.of(context) ==
                                   TextDirection.rtl,
                               color: theme.disabledTextColor,
-                              size: 20,
+                              size: wiredIconSize(context, 20),
                             ),
                           ),
                         ),

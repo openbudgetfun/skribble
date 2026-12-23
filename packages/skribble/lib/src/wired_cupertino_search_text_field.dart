@@ -6,6 +6,8 @@ import 'canvas/wired_canvas.dart';
 import 'canvas/wired_painter_base.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_field_frame.dart';
+import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn search text field corresponding to Flutter's
@@ -53,7 +55,7 @@ class WiredCupertinoSearchTextField extends HookWidget {
   final Widget? suffixWidget;
 
   /// Whether the field is enabled. Disabled fields ignore input and
-  /// render at reduced opacity.
+  /// render in muted ink.
   final bool enabled;
 
   /// Whether to request focus on first build.
@@ -121,81 +123,69 @@ class WiredCupertinoSearchTextField extends HookWidget {
       label: semanticLabel,
       textField: true,
       enabled: enabled,
-      child: AnimatedOpacity(
-        opacity: enabled ? 1.0 : 0.4,
-        duration: const Duration(milliseconds: 150),
-        // A disabled field takes neither pointer input nor keyboard focus.
-        child: ExcludeFocus(
-          excluding: !enabled,
-          child: IgnorePointer(
-            ignoring: !enabled,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: WiredCanvas(
-                    painter: WiredRoundedRectangleBase(
-                      strokeWidth: theme.controlStrokeWidth,
-                      borderRadius: effectiveBorderRadius,
-                      fillColor: theme.fillColor,
-                      borderColor: theme.controlBorderColor,
-                    ),
-                    fillerType: RoughFilter.solidFiller,
-                  ),
-                ),
-                Padding(
-                  padding: kWiredInkPadding,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: height - 16),
-                    child: Row(
-                      children: [
-                        prefixWidget ?? const _SearchGlyph(),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Stack(
-                            // The placeholder starts where typed text starts,
-                            // including under right-to-left text.
-                            alignment: AlignmentDirectional.centerStart,
-                            children: [
-                              if (showPlaceholder)
-                                Text(
-                                  placeholder!,
-                                  style:
-                                      placeholderStyle ??
-                                      TextStyle(
-                                        color: theme.disabledTextColor,
-                                        fontSize: 17,
-                                      ),
+      // A disabled field takes neither pointer input nor keyboard focus.
+      child: ExcludeFocus(
+        excluding: !enabled,
+        child: IgnorePointer(
+          ignoring: !enabled,
+          child: WiredFieldFrame(
+            focusNode: effectiveFocusNode,
+            enabled: enabled,
+            borderRadius: effectiveBorderRadius,
+            child: Padding(
+              padding: kWiredInkPadding,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: height - 16),
+                child: Row(
+                  children: [
+                    prefixWidget ?? const _SearchGlyph(),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Stack(
+                        // The placeholder starts where typed text starts,
+                        // including under right-to-left text.
+                        alignment: AlignmentDirectional.centerStart,
+                        children: [
+                          if (showPlaceholder)
+                            Text(
+                              placeholder!,
+                              style:
+                                  placeholderStyle ??
+                                  TextStyle(
+                                    color: theme.disabledTextColor,
+                                    fontSize: 17,
+                                  ),
+                            ),
+                          EditableText(
+                            controller: effectiveController,
+                            focusNode: effectiveFocusNode,
+                            autofocus: autofocus,
+                            readOnly: !enabled,
+                            style:
+                                style ??
+                                TextStyle(
+                                  color: enabled
+                                      ? theme.textColor
+                                      : theme.secondaryTextColor,
+                                  fontSize: 17,
                                 ),
-                              EditableText(
-                                controller: effectiveController,
-                                focusNode: effectiveFocusNode,
-                                autofocus: autofocus,
-                                readOnly: !enabled,
-                                style:
-                                    style ??
-                                    TextStyle(
-                                      color: theme.textColor,
-                                      fontSize: 17,
-                                    ),
-                                cursorColor: theme.borderColor,
-                                backgroundCursorColor: theme.disabledTextColor,
-                                onChanged: enabled ? onChanged : null,
-                                onSubmitted: enabled ? onSubmitted : null,
-                                textInputAction:
-                                    textInputAction ?? TextInputAction.search,
-                              ),
-                            ],
+                            cursorColor: theme.borderColor,
+                            backgroundCursorColor: theme.disabledTextColor,
+                            onChanged: enabled ? onChanged : null,
+                            onSubmitted: enabled ? onSubmitted : null,
+                            textInputAction:
+                                textInputAction ?? TextInputAction.search,
                           ),
-                        ),
-                        if (suffixWidget != null) ...[
-                          const SizedBox(width: 6),
-                          suffixWidget!,
                         ],
-                      ],
+                      ),
                     ),
-                  ),
+                    if (suffixWidget != null) ...[
+                      const SizedBox(width: 6),
+                      suffixWidget!,
+                    ],
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
@@ -213,8 +203,8 @@ class _SearchGlyph extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return SizedBox(
-      width: 18,
-      height: 18,
+      width: wiredIconSize(context, 18),
+      height: wiredIconSize(context, 18),
       child: WiredCanvas(
         painter: _RoughMagnifierPainter(borderColor: theme.disabledTextColor),
         fillerType: RoughFilter.noFiller,

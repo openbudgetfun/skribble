@@ -323,11 +323,12 @@ void main() {
     testWidgets('a focused chip shows a hand-drawn ring in the theme ink', (
       tester,
     ) async {
-      const ink = Color(0xFFF4EFE6);
+      const ink = Color(0xFFB00020);
+      final theme = WiredThemeData(borderColor: ink);
       await pumpWired(
         tester,
         WiredChoiceChip(label: const Text('A'), onSelected: (_) {}),
-        theme: WiredThemeData(borderColor: ink),
+        theme: theme,
       );
       FocusManager.instance.highlightStrategy =
           FocusHighlightStrategy.alwaysTraditional;
@@ -338,31 +339,10 @@ void main() {
 
       await tab(tester);
 
-      final ring = find.descendant(
-        of: findWired<WiredChoiceChip>(),
-        matching: find.byWidgetPredicate(
-          (w) =>
-              w is WiredCanvas &&
-              w.painter is WiredRoundedRectangleBase &&
-              w.seed == 7,
-        ),
-      );
-      expect(ring, findsOneWidget);
-      final painter =
-          tester.widget<WiredCanvas>(ring).painter as WiredRoundedRectangleBase;
-      expect(painter.borderColor, ink);
-      // The ring surrounds the drawn chip rather than tracing its outline.
-      final chip = tester.getRect(
-        find
-            .descendant(
-              of: find.byType(WiredTapTarget),
-              matching: find.byType(RepaintBoundary),
-            )
-            .first,
-      );
-      final ringRect = tester.getRect(ring);
-      expect(ringRect.left, lessThan(chip.left));
-      expect(ringRect.bottom, greaterThan(chip.bottom));
+      final pixels = await screenPixels(tester);
+      expect(findFocusRings(), findsOneWidget);
+      expect(pixels.count(ink), greaterThan(100));
+      expect(pixels.count(theme.activeColor), greaterThan(100));
     });
   });
 

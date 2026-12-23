@@ -2,9 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
-import 'wired_base.dart';
-import 'wired_theme.dart';
+import 'motion/wired_ink_response.dart';
+import 'wired_focus_frame.dart';
 
 /// Keyboard, focus, and hover chrome for hand-rolled tappable controls.
 ///
@@ -14,6 +13,10 @@ import 'wired_theme.dart';
 /// pulling in Material, so a sketchy control stays activatable from a
 /// keyboard and traversable by focus even before its Material wrapper is
 /// retired.
+///
+/// It also passes the control's states down to its ink: a `WiredCanvas` or a
+/// `RoughBoxDecoration` inside it presses its pen harder, and moves its fill
+/// towards its `washColor`, while the control is hovered or held.
 ///
 /// It is deliberately internal (not exported from the barrel): the public
 /// widgets own their own semantics and simply forward an activation callback.
@@ -30,12 +33,28 @@ class WiredActivatable extends HookWidget {
     this.autofocus = false,
     this.focusNode,
     this.states,
+    this.ringRadius = 10,
+    this.ringGap = kWiredFocusRingGap,
+    this.showRing = true,
   });
 
   /// Receives the control's pressed, hovered, focused, and disabled states,
-  /// so a `WiredInkResponse` can drive pen pressure without a Material
-  /// control underneath.
+  /// for a control that sets up its own `WiredInkResponse`. Null makes this
+  /// widget set one up.
   final WidgetStatesController? states;
+
+  /// The corner radius of the drawn control, which the focus ring follows. A
+  /// large one makes the ring a pill or a circle.
+  final double ringRadius;
+
+  /// How far the focus ring's line runs outside [child]. Negative brings it
+  /// inside.
+  final double ringGap;
+
+  /// Whether to draw the focus ring round the whole of [child]. False leaves
+  /// it to a [WiredFocusFrame] further in, round the part that stands for the
+  /// control, such as the marker pill of a tab.
+  final bool showRing;
 
   /// The control being wrapped.
   final Widget child;
@@ -54,7 +73,27 @@ class WiredActivatable extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canActivate = enabled && onActivate != null;
+    final states = this.states;
+    return states == null
+        ? WiredInkResponse(
+            builder: (context, states) => _Detector(this, states),
+          )
+        : _Detector(this, states);
+  }
+}
+
+/// The focus, keyboard, and pointer half of [WiredActivatable].
+class _Detector extends HookWidget {
+  const _Detector(this.control, this.states);
+
+  final WiredActivatable control;
+  final WidgetStatesController states;
+
+  @override
+  Widget build(BuildContext context) {
+    final onActivate = control.onActivate;
+    final focusNode = control.focusNode;
+    final canActivate = control.enabled && onActivate != null;
     // The detector below owns `canRequestFocus`. `useFocusNode` would reset it
     // on every rebuild, so a control that cannot be activated would flip its
     // node on each rebuild and notify listeners, scheduling another frame.
@@ -64,39 +103,41 @@ class WiredActivatable extends HookWidget {
     useEffect(() => ownNode.dispose, [ownNode]);
     final resolvedNode = focusNode ?? ownNode;
     final isFocused = useState(false);
-    final isHovered = useState(false);
+
+    // Only the control itself: a chip does not light up along with the close
+    // mark inside it.
+    void showFocus() {
+      isFocused.value = resolvedNode.hasPrimaryFocus;
+      states.update(WidgetState.focused, resolvedNode.hasPrimaryFocus);
+    }
 
     // Rebuild when the node's primary focus changes so the ring repaints even
     // if the caller owns the node and we never see a focus callback.
     useEffect(() {
-      void listener() => isFocused.value = resolvedNode.hasFocus;
-      resolvedNode.addListener(listener);
-      return () => resolvedNode.removeListener(listener);
-    }, [resolvedNode]);
+      resolvedNode.addListener(showFocus);
+      return () => resolvedNode.removeListener(showFocus);
+    }, [resolvedNode, states]);
 
     useEffect(() {
-      states?.update(WidgetState.disabled, !canActivate);
-      if (!canActivate) states?.update(WidgetState.pressed, false);
+      states.update(WidgetState.disabled, !canActivate);
+      if (!canActivate) {
+        states
+          ..update(WidgetState.pressed, false)
+          ..update(WidgetState.hovered, false);
+      }
       return null;
     }, [states, canActivate]);
 
-    void setPressed(bool value) => states?.update(WidgetState.pressed, value);
+    void setPressed(bool value) => states.update(WidgetState.pressed, value);
 
     return FocusableActionDetector(
       enabled: canActivate,
       focusNode: resolvedNode,
-      autofocus: autofocus,
+      autofocus: control.autofocus,
       mouseCursor: canActivate
           ? SystemMouseCursors.click
           : SystemMouseCursors.basic,
-      onShowFocusHighlight: (v) {
-        isFocused.value = v;
-        states?.update(WidgetState.focused, v);
-      },
-      onShowHoverHighlight: (v) {
-        isHovered.value = v;
-        states?.update(WidgetState.hovered, v);
-      },
+      onShowFocusHighlight: (_) => showFocus(),
       actions: <Type, Action<Intent>>{
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (intent) {
@@ -115,76 +156,29 @@ class WiredActivatable extends HookWidget {
         SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
         SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
       },
-      child: GestureDetector(
-        // A control without a drawn frame still takes a tap anywhere in it,
-        // rather than handing the gaps in its ink to whatever is underneath.
-        behavior: HitTestBehavior.opaque,
-        onTap: canActivate ? onActivate : null,
-        onTapDown: canActivate && states != null
-            ? (_) => setPressed(true)
-            : null,
-        onTapUp: canActivate && states != null
-            ? (_) => setPressed(false)
-            : null,
-        onTapCancel: canActivate && states != null
-            ? () => setPressed(false)
-            : null,
-        // Decorative overlay only; the actual control paints beneath it.
-        child: Stack(
-          // The wrapper is transparent to layout: the control receives the
-          // same constraints it would without it, so a row can stretch it.
-          fit: StackFit.passthrough,
-          clipBehavior: Clip.none,
-          children: [
-            child,
-            if (isFocused.value)
-              // Drawn just outside the control so it never sits on top of
-              // the control's own outline.
-              const Positioned(
-                left: -kWiredFocusRingGap,
-                top: -kWiredFocusRingGap,
-                right: -kWiredFocusRingGap,
-                bottom: -kWiredFocusRingGap,
-                child: IgnorePointer(child: WiredFocusRing()),
-              ),
-          ],
+      child: MouseRegion(
+        // Not the detector's own hover callback, which waits until a mouse has
+        // been clicked on a device that is mostly touched.
+        onEnter: (_) => states.update(WidgetState.hovered, canActivate),
+        onExit: (_) => states.update(WidgetState.hovered, false),
+        child: GestureDetector(
+          // A control without a drawn frame still takes a tap anywhere in it,
+          // rather than handing the gaps in its ink to whatever is underneath.
+          behavior: HitTestBehavior.opaque,
+          onTap: canActivate ? onActivate : null,
+          onTapDown: canActivate ? (_) => setPressed(true) : null,
+          onTapUp: canActivate ? (_) => setPressed(false) : null,
+          onTapCancel: canActivate ? () => setPressed(false) : null,
+          child: control.showRing
+              ? WiredFocusFrame(
+                  focused: isFocused.value,
+                  radius: control.ringRadius,
+                  gap: control.ringGap,
+                  child: control.child,
+                )
+              : control.child,
         ),
       ),
-    );
-  }
-}
-
-/// How far the focus ring sits outside the focused control.
-const double kWiredFocusRingGap = 4;
-
-/// The hand-drawn outline that marks keyboard focus on a skribble control.
-///
-/// Internal to the library. It is a sketchy rounded rectangle in the theme's
-/// border colour, so it stays visible on dark paper as well as light, and
-/// reads as the same pen as the control it surrounds. Size it with a
-/// `Positioned` a few pixels outside the control.
-class WiredFocusRing extends StatelessWidget {
-  /// Creates a focus ring.
-  const WiredFocusRing({
-    super.key,
-    this.borderRadius = const BorderRadius.all(Radius.circular(10)),
-  });
-
-  /// The ring's corners, a little rounder than those of what it surrounds.
-  final BorderRadius borderRadius;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
-    return WiredCanvas(
-      painter: WiredRoundedRectangleBase(
-        borderRadius: borderRadius,
-        strokeWidth: theme.strokeWidth,
-        borderColor: theme.borderColor,
-      ),
-      // Its own wobble, so the ring does not trace the control's outline.
-      seed: 7,
-      fillerType: RoughFilter.noFiller,
     );
   }
 }

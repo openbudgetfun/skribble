@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_icon_scale.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_thumb_animation.dart';
@@ -56,11 +58,15 @@ class WiredSwitch extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // Large text beside it takes the switch along.
+    final trackWidth = wiredControlSize(context, _trackWidth);
+    final trackHeight = wiredControlSize(context, _trackHeight);
+    final thumbSize = wiredControlSize(context, _thumbSize);
     final animation = useWiredThumbOffset(
       context: context,
       value: value,
       begin: 0,
-      end: _trackWidth - _thumbSize,
+      end: trackWidth - thumbSize,
     );
 
     final enabled = onChanged != null;
@@ -76,30 +82,38 @@ class WiredSwitch extends HookWidget {
         child: WiredActivatable(
           enabled: onChanged != null,
           onActivate: onChanged == null ? null : () => onChanged!(!value),
+          ringRadius: trackHeight / 2,
+          ringGap: kWiredSmallRingGap,
           child: SizedBox(
-            width: _trackWidth,
-            height: _thumbSize,
+            width: trackWidth,
+            height: thumbSize,
             child: Stack(
               clipBehavior: Clip.none,
               alignment: Alignment.centerLeft,
               children: [
                 SizedBox(
-                  width: _trackWidth,
-                  height: _trackHeight,
+                  width: trackWidth,
+                  height: trackHeight,
                   child: WiredCanvas(
+                    washColor: enabled
+                        ? theme.pressedColor(
+                            value ? effectiveActiveColor : inactiveColor,
+                          )
+                        : null,
                     painter: WiredRoundedRectangleBase(
                       strokeWidth: value
                           ? theme.strokeWidth
                           : theme.controlStrokeWidth,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(trackHeight / 2),
                       fillColor: value
                           ? effectiveActiveColor
                           : effectiveInactiveColor,
-                      borderColor: !enabled
-                          ? theme.disabledTextColor
-                          : value
-                          ? theme.borderColor
-                          : theme.controlBorderColor,
+                      borderColor: switch ((enabled, value)) {
+                        (true, true) => theme.borderColor,
+                        (true, false) => theme.controlBorderColor,
+                        (false, true) => theme.disabledTextColor,
+                        (false, false) => theme.disabledBorderColor,
+                      },
                     ),
                     // The off track is bare paper unless a colour is given.
                     // A disabled switch keeps no wash at all.
@@ -111,16 +125,20 @@ class WiredSwitch extends HookWidget {
                 Positioned(
                   left: animation,
                   child: SizedBox(
-                    width: _thumbSize,
-                    height: _thumbSize,
+                    width: thumbSize,
+                    height: thumbSize,
                     child: WiredCanvas(
                       painter: WiredCircleBase(
-                        strokeWidth: theme.strokeWidth,
+                        strokeWidth: enabled || value
+                            ? theme.strokeWidth
+                            : theme.controlStrokeWidth,
                         diameterRatio: 1,
                         fillColor: theme.fillColor,
-                        borderColor: enabled
-                            ? theme.borderColor
-                            : theme.disabledTextColor,
+                        borderColor: switch ((enabled, value)) {
+                          (true, _) => theme.borderColor,
+                          (false, true) => theme.disabledTextColor,
+                          (false, false) => theme.disabledBorderColor,
+                        },
                       ),
                       fillerType: RoughFilter.solidFiller,
                     ),

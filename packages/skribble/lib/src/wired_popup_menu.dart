@@ -6,6 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
 import 'wired_menu_sheet.dart';
 import 'wired_theme.dart';
@@ -99,15 +100,22 @@ class WiredPopupMenuButton<T> extends HookWidget {
         label: 'Show menu',
         child: WiredActivatable(
           onActivate: () => unawaited(show()),
+          showRing: false,
           child: SizedBox.square(
             dimension: 48,
-            child: Center(
-              child:
-                  icon ??
-                  WiredSvgIcon(
-                    data: SkribbleGlyphs.moreVertical,
-                    color: theme.textColor,
-                  ),
+            // A round piece of paper, as behind a WiredIconButton.
+            child: WiredBacking(
+              radius: 20,
+              margin: const EdgeInsets.all(4),
+              gap: -1,
+              child: Center(
+                child:
+                    icon ??
+                    WiredSvgIcon(
+                      data: SkribbleGlyphs.moreVertical,
+                      color: theme.textColor,
+                    ),
+              ),
             ),
           ),
         ),

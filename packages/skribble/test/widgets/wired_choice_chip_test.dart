@@ -7,7 +7,7 @@ import '../helpers/pump_app.dart';
 
 void main() {
   group('WiredChoiceChip', () {
-    testWidgets('disabled outlines fade and selection keeps full ink', (
+    testWidgets('disabled outlines fade and a selection takes full ink', (
       tester,
     ) async {
       final theme = WiredThemeData();
@@ -15,7 +15,7 @@ void main() {
         (false, true, theme.controlBorderColor),
         (false, false, theme.disabledBorderColor),
         (true, true, theme.borderColor),
-        (true, false, theme.borderColor),
+        (true, false, theme.disabledTextColor),
       ]) {
         await pumpWired(
           tester,

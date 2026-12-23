@@ -91,7 +91,7 @@ HookBuilder(
 - Pads itself above the home indicator and other bottom insets of notched phones.
 - The selected icon sits on a pill of the theme's `markerColor`, the same size (`kWiredMarkerPill`, 60 by 36) in every skribble bar and rail, with a bold label.
 - Unselected icons and labels use the full `theme.textColor`; the pill and the weight mark the selection.
-- Each item takes keyboard focus (Enter or Space selects it) and is announced as a selectable button with its label.
+- Each item takes keyboard focus (Enter or Space selects it), with a ring round its icon and label, and is announced as a selectable button with its label.
 
 ---
 
@@ -198,7 +198,8 @@ HookBuilder(
 - The selection indicator is a 60x36 pill (`kWiredMarkerPill`) washed with `markerColor` (or the destination's colour), with the icon in `theme.onColor(wash)` on top. It pops in on a spring while its ink draws on, and appears at once when motion is off.
 - A primary action stands on a round disc a little proud of the bar, so something to do never looks like somewhere you are.
 - Labels are 13 pixels in the full `theme.textColor`, bold when selected.
-- Each destination takes keyboard focus and is announced as a selectable button with its label. A hidden label is still announced, with the label as its tooltip.
+- Under the mouse, a destination's pill shows as a pale splash. With large text the pill and icon grow up to 1.4 times, and a label too long for its place shrinks to fit.
+- Each destination takes keyboard focus, with a ring round its icon and label, and is announced as a selectable button with its label. A hidden label is still announced, with the label as its tooltip.
 
 ---
 

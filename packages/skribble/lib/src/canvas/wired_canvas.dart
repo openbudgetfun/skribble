@@ -44,6 +44,13 @@ class WiredCanvas extends HookWidget {
   /// theme's seed.
   final int? seed;
 
+  /// The fill's colour while the control this shape belongs to is pressed.
+  /// Under a mouse the fill goes half way there. Null, the default, leaves the
+  /// fill alone.
+  ///
+  /// `WiredThemeData.pressedColor` picks it for a given fill.
+  final Color? washColor;
+
   /// Creates a canvas that draws [painter] with the [fillerType] fill.
   const WiredCanvas({
     super.key,
@@ -53,6 +60,7 @@ class WiredCanvas extends HookWidget {
     this.fillerConfig,
     this.size,
     this.seed,
+    this.washColor,
   });
 
   /// Per-element painter cache capacity: holds every drawing of a `WiredBoil`
@@ -87,6 +95,7 @@ class WiredCanvas extends HookWidget {
     );
     final progress = WiredDrawTransition.progressOf(context);
     final pressure = WiredInkResponse.pressureOf(context);
+    final wash = washColor == null ? null : WiredInkResponse.washOf(context);
     final cache = useRef<LinkedHashMap<_WiredCanvasKey, WiredPainter>>(
       LinkedHashMap<_WiredCanvasKey, WiredPainter>(),
     ).value;
@@ -96,6 +105,8 @@ class WiredCanvas extends HookWidget {
       painter,
       progress,
       pressure,
+      wash,
+      washColor,
     );
     final cached = cache.remove(key);
     final wiredPainter =
@@ -106,6 +117,8 @@ class WiredCanvas extends HookWidget {
           painter,
           progress: progress,
           pressure: pressure,
+          wash: wash,
+          washColor: washColor,
         );
     cache[key] = wiredPainter;
     if (cache.length > _painterCacheCapacity) {
@@ -125,6 +138,8 @@ final class _WiredCanvasKey {
     this.painter,
     this.progress,
     this.pressure,
+    this.wash,
+    this.washColor,
   );
 
   final DrawConfig drawConfig;
@@ -132,6 +147,8 @@ final class _WiredCanvasKey {
   final WiredPainterBase painter;
   final Animation<double>? progress;
   final Animation<double>? pressure;
+  final Animation<double>? wash;
+  final Color? washColor;
 
   @override
   bool operator ==(Object other) =>
@@ -141,7 +158,9 @@ final class _WiredCanvasKey {
           other.filler == filler &&
           other.painter == painter &&
           identical(other.progress, progress) &&
-          identical(other.pressure, pressure);
+          identical(other.pressure, pressure) &&
+          identical(other.wash, wash) &&
+          other.washColor == washColor;
 
   @override
   int get hashCode => Object.hash(
@@ -150,6 +169,8 @@ final class _WiredCanvasKey {
     painter,
     identityHashCode(progress),
     identityHashCode(pressure),
+    identityHashCode(wash),
+    washColor,
   );
 }
 

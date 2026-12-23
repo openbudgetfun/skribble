@@ -113,6 +113,7 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
       inMutuallyExclusiveGroup: true,
       label: '$label, tab ${index + 1} of ${tabs.length}',
       child: WiredActivatable(
+        showRing: false,
         onActivate: () => onTap?.call(index),
         // Transparent paint makes the whole cell, not just its letters,
         // respond to a tap.

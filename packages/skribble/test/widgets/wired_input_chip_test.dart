@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
-import '../helpers/finders.dart';
-
-import '../helpers/pump_app.dart';
+import '../helpers/skribble_test_support.dart';
 
 void main() {
   group('WiredInputChip', () {
@@ -71,16 +69,34 @@ void main() {
       expect(find.byType(CircleAvatar), findsOneWidget);
     });
 
-    testWidgets('disabled state reduces opacity', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: WiredInputChip(label: Text('Off'), enabled: false),
+    testWidgets('a disabled chip mutes its ink and fades its avatar', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      for (final (selected, line) in [
+        (false, theme.disabledBorderColor),
+        (true, theme.disabledTextColor),
+      ]) {
+        await pumpWired(
+          tester,
+          WiredInputChip(
+            label: const Text('Off'),
+            avatar: const SizedBox.square(dimension: 20),
+            selected: selected,
+            enabled: false,
           ),
-        ),
-      );
-      final opacity = tester.widget<Opacity>(find.byType(Opacity));
-      expect(opacity.opacity, 0.65);
+          theme: theme,
+        );
+        final painter =
+            tester.widget<WiredCanvas>(findWiredCanvas).painter
+                as WiredRoundedRectangleBase;
+        expect(painter.borderColor, line);
+        expect(
+          DefaultTextStyle.of(tester.element(find.text('Off'))).style.color,
+          theme.disabledTextColor,
+        );
+        expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, .6);
+      }
     });
   });
 

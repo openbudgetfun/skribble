@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_icon_scale.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_thumb_animation.dart';
@@ -63,11 +64,15 @@ class WiredCupertinoSwitch extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // Large text beside it takes the switch along.
+    final trackWidth = wiredControlSize(context, _trackWidth);
+    final trackHeight = wiredControlSize(context, _trackHeight);
+    final thumbSize = wiredControlSize(context, _thumbSize);
     final animation = useWiredThumbOffset(
       context: context,
       value: value,
       begin: 2,
-      end: _trackWidth - _thumbSize - 2,
+      end: trackWidth - thumbSize - 2,
     );
 
     final enabled = onChanged != null;
@@ -84,31 +89,40 @@ class WiredCupertinoSwitch extends HookWidget {
         size: tapTargetSize,
         child: WiredActivatable(
           onActivate: enabled ? () => onChanged!(!value) : null,
+          ringRadius: trackHeight / 2,
           child: buildWiredElement(
             child: SizedBox(
-              width: _trackWidth,
-              height: _trackHeight,
+              width: trackWidth,
+              height: trackHeight,
               child: Stack(
                 alignment: Alignment.centerLeft,
                 children: [
                   // Track
                   SizedBox(
-                    width: _trackWidth,
-                    height: _trackHeight,
+                    width: trackWidth,
+                    height: trackHeight,
                     child: WiredCanvas(
+                      washColor: enabled
+                          ? theme.pressedColor(
+                              value
+                                  ? effectiveActiveColor
+                                  : effectiveInactiveColor,
+                            )
+                          : null,
                       painter: WiredRoundedRectangleBase(
                         strokeWidth: value
                             ? theme.strokeWidth
                             : theme.controlStrokeWidth,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(trackHeight / 2),
                         fillColor: value
                             ? effectiveActiveColor
                             : effectiveInactiveColor,
-                        borderColor: !enabled
-                            ? theme.disabledTextColor
-                            : value
-                            ? theme.borderColor
-                            : theme.controlBorderColor,
+                        borderColor: switch ((enabled, value)) {
+                          (true, true) => theme.borderColor,
+                          (true, false) => theme.controlBorderColor,
+                          (false, true) => theme.disabledTextColor,
+                          (false, false) => theme.disabledBorderColor,
+                        },
                       ),
                       // A disabled switch keeps no wash, like WiredSwitch.
                       fillerType: enabled
@@ -120,19 +134,23 @@ class WiredCupertinoSwitch extends HookWidget {
                   Positioned(
                     left: animation,
                     child: SizedBox(
-                      width: _thumbSize,
-                      height: _thumbSize,
+                      width: thumbSize,
+                      height: thumbSize,
                       child: WiredCanvas(
                         painter: WiredCircleBase(
-                          strokeWidth: theme.strokeWidth,
+                          strokeWidth: enabled || value
+                              ? theme.strokeWidth
+                              : theme.controlStrokeWidth,
                           // Paper that lets the panel through, so it does not
                           // look ready to slide.
                           fillColor: enabled
                               ? effectiveThumbColor
                               : effectiveThumbColor.withValues(alpha: .35),
-                          borderColor: enabled
-                              ? theme.borderColor
-                              : theme.disabledTextColor,
+                          borderColor: switch ((enabled, value)) {
+                            (true, _) => theme.borderColor,
+                            (false, true) => theme.disabledTextColor,
+                            (false, false) => theme.disabledBorderColor,
+                          },
                         ),
                         fillerType: RoughFilter.solidFiller,
                       ),

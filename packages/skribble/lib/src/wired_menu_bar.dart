@@ -10,7 +10,11 @@ import 'motion/wired_draw.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
+import 'wired_button_base.dart';
+import 'wired_focus_frame.dart';
+import 'wired_host_states.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_menu_paper.dart';
 import 'wired_theme.dart';
 import 'wired_theme_scope.dart';
@@ -487,6 +491,7 @@ class WiredDropdownMenu<T> extends HookWidget {
     final isOpen = useState(false);
     final chevron = WiredSvgIcon(
       data: SkribbleGlyphs.chevronDown,
+      size: wiredIconSize(context, 24),
       color: theme.textColor,
     );
     final height = math.max(
@@ -494,71 +499,84 @@ class WiredDropdownMenu<T> extends HookWidget {
       MediaQuery.textScalerOf(context).scale(24) + 24,
     );
     return buildWiredElement(
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: WiredCanvas(
-              painter: WiredRoundedRectangleBase(
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(kSkribbleRadiusInput),
+      child: WiredHostStates(
+        enabled: true,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: WiredFocusFrame(
+                radius: kSkribbleRadiusInput,
+                child: WiredCanvas(
+                  washColor: theme.pressedColor(),
+                  painter: WiredRoundedRectangleBase(
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(kSkribbleRadiusInput),
+                    ),
+                    // The open field takes the full pen, as a WiredCombo does.
+                    strokeWidth: isOpen.value
+                        ? theme.strokeWidth
+                        : theme.controlStrokeWidth,
+                    fillColor: theme.fillColor,
+                    borderColor: isOpen.value
+                        ? theme.borderColor
+                        : theme.controlBorderColor,
+                  ),
+                  fillerType: RoughFilter.solidFiller,
                 ),
-                // The open field takes the full pen, as a WiredCombo does.
-                strokeWidth: isOpen.value
-                    ? theme.strokeWidth
-                    : theme.controlStrokeWidth,
-                fillColor: theme.fillColor,
-                borderColor: isOpen.value
-                    ? theme.borderColor
-                    : theme.controlBorderColor,
               ),
-              fillerType: RoughFilter.solidFiller,
             ),
-          ),
-          DropdownMenu<T>(
-            alignmentOffset: const Offset(0, 4),
-            dropdownMenuEntries: [
-              for (final entry in dropdownMenuEntries)
-                DropdownMenuEntry(
-                  value: entry.value,
-                  label: entry.label,
-                  labelWidget: entry.labelWidget,
-                  leadingIcon: entry.leadingIcon,
-                  trailingIcon: entry.trailingIcon,
-                  enabled: entry.enabled,
-                  style: entry.style ?? _menuRow(paper, marked: true),
+            // The field shows its states. Material's grey veil behind the
+            // chevron goes.
+            IconButtonTheme(
+              data: IconButtonThemeData(style: wiredBareButtonStyle),
+              child: DropdownMenu<T>(
+                alignmentOffset: const Offset(0, 4),
+                dropdownMenuEntries: [
+                  for (final entry in dropdownMenuEntries)
+                    DropdownMenuEntry(
+                      value: entry.value,
+                      label: entry.label,
+                      labelWidget: entry.labelWidget,
+                      leadingIcon: entry.leadingIcon,
+                      trailingIcon: entry.trailingIcon,
+                      enabled: entry.enabled,
+                      style: entry.style ?? _menuRow(paper, marked: true),
+                    ),
+                ],
+                initialSelection: initialSelection,
+                onSelected: onSelected,
+                hintText: hintText,
+                label: label != null ? Text(label!) : null,
+                width: width,
+                trailingIcon: chevron,
+                selectedTrailingIcon: _WhileOpen(
+                  onChanged: ({required open}) =>
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (context.mounted) isOpen.value = open;
+                      }),
+                  child: Transform.flip(flipY: true, child: chevron),
                 ),
-            ],
-            initialSelection: initialSelection,
-            onSelected: onSelected,
-            hintText: hintText,
-            label: label != null ? Text(label!) : null,
-            width: width,
-            trailingIcon: chevron,
-            selectedTrailingIcon: _WhileOpen(
-              onChanged: ({required open}) =>
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    if (context.mounted) isOpen.value = open;
-                  }),
-              child: Transform.flip(flipY: true, child: chevron),
+                menuStyle: _menuPaper(paper),
+                inputDecorationTheme: InputDecorationTheme(
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  hintStyle: TextStyle(color: theme.disabledTextColor),
+                  // As tall as the other fields it stands beside. A label floats
+                  // in the room Material leaves for it.
+                  constraints: label == null
+                      ? BoxConstraints.tightFor(height: height)
+                      : null,
+                  // The text starts where a WiredInput's and a WiredCombo's does.
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                ),
+              ),
             ),
-            menuStyle: _menuPaper(paper),
-            inputDecorationTheme: InputDecorationTheme(
-              filled: false,
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
-              hintStyle: TextStyle(color: theme.disabledTextColor),
-              // As tall as the other fields it stands beside. A label floats
-              // in the room Material leaves for it.
-              constraints: label == null
-                  ? BoxConstraints.tightFor(height: height)
-                  : null,
-              // The text starts where a WiredInput's and a WiredCombo's does.
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -602,7 +620,12 @@ ButtonStyle _menuRow(
       ? null
       : marked && states.contains(WidgetState.focused)
       ? theme.markerColor
-      : theme.tintAt(1);
+      : !onBar
+      ? theme.tintAt(1)
+      // A button, which answers like every other one.
+      : states.contains(WidgetState.pressed)
+      ? theme.pressedColor()
+      : Color.lerp(theme.fillColor, theme.pressedColor(), .5);
   final ink = WidgetStateProperty.resolveWith(
     (states) => states.contains(WidgetState.disabled)
         ? theme.disabledTextColor

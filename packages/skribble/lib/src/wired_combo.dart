@@ -11,6 +11,7 @@ import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_icon_scale.dart';
 import 'wired_menu_sheet.dart';
 import 'wired_theme.dart';
 
@@ -120,10 +121,12 @@ class WiredCombo<T> extends HookWidget {
         expanded: open.value,
         child: WiredActivatable(
           onActivate: items.isEmpty ? null : () => unawaited(show()),
+          ringRadius: kSkribbleRadiusInput,
           child: SizedBox(
             height: height,
             width: double.infinity,
             child: Stack(
+              clipBehavior: Clip.none,
               children: [
                 Positioned.fill(child: _border(theme, open: open.value)),
                 Positioned.fill(
@@ -154,7 +157,10 @@ class WiredCombo<T> extends HookWidget {
                           flipY: open.value,
                           child: WiredSvgIcon(
                             data: SkribbleGlyphs.chevronDown,
-                            color: theme.textColor,
+                            size: wiredIconSize(context, 24),
+                            color: items.isEmpty
+                                ? theme.disabledTextColor
+                                : theme.textColor,
                           ),
                         ),
                       ],
@@ -177,6 +183,7 @@ class WiredCombo<T> extends HookWidget {
 
   Widget _border(WiredThemeData theme, {required bool open}) => IgnorePointer(
     child: WiredCanvas(
+      washColor: items.isEmpty ? null : theme.pressedColor(),
       painter: WiredRoundedRectangleBase(
         borderRadius: const BorderRadius.all(
           Radius.circular(kSkribbleRadiusInput),
@@ -184,9 +191,17 @@ class WiredCombo<T> extends HookWidget {
         // The open field takes the full pen, as a focused one does.
         strokeWidth: open ? theme.strokeWidth : theme.controlStrokeWidth,
         fillColor: theme.fillColor,
-        borderColor: open ? theme.borderColor : theme.controlBorderColor,
+        borderColor: items.isEmpty
+            ? theme.disabledBorderColor
+            : open
+            ? theme.borderColor
+            : theme.controlBorderColor,
       ),
-      fillerType: RoughFilter.solidFiller,
+      // With nothing to choose from it has no paper of its own, like a field
+      // that is switched off.
+      fillerType: items.isEmpty
+          ? RoughFilter.noFiller
+          : RoughFilter.solidFiller,
     ),
   );
 }

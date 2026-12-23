@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -5,6 +7,7 @@ import 'motion/wired_ink_interaction.dart';
 import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_element.dart';
+import 'wired_focus_frame.dart';
 import 'wired_ink_seed.dart';
 import 'wired_paint.dart';
 import 'wired_theme.dart';
@@ -20,6 +23,15 @@ final ButtonStyle _layout = TextButton.styleFrom(
   minimumSize: const Size(64, 0),
   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   visualDensity: VisualDensity.standard,
+);
+
+/// Leaves hovering, pressing, and focus to the ink.
+///
+/// Internal to the library. Material's own grey veils are cut to a perfect
+/// shape that spills past a hand-drawn outline.
+final ButtonStyle wiredBareButtonStyle = ButtonStyle(
+  overlayColor: const WidgetStatePropertyAll(Color(0x00000000)),
+  splashFactory: NoSplash.splashFactory,
 );
 
 /// Gives a skribble button exactly one semantics node.
@@ -97,15 +109,17 @@ abstract class WiredButtonBase extends HookWidget {
   /// Builds the shared button chrome around [decorationBuilder].
   ///
   /// Both builders run inside the ink response so their decorations can read
-  /// the control's draw progress and pen pressure from the nearest ancestors.
-  /// [backgroundBuilder] paints behind the decorated surface; elevated
-  /// buttons use it for the offset shadow. Labels are 16 pixels at medium
-  /// weight; a [labelWeight] sets a heavier weight, for labels drawn on a
-  /// saturated wash.
+  /// the control's draw progress, pen pressure, and wash from the nearest
+  /// ancestors. [backgroundBuilder] paints behind the decorated surface, which
+  /// sinks towards it while the button is held; elevated buttons use it for
+  /// the offset shadow. The focus ring follows [borderRadius]. Labels are 16
+  /// pixels at medium weight; a [labelWeight] sets a heavier weight, for labels
+  /// drawn on a saturated wash.
   Widget buildWiredButton({
     required RoughBoxDecoration Function(BuildContext context)
     decorationBuilder,
     required ButtonStyle textStyle,
+    required BorderRadius borderRadius,
     Widget Function(BuildContext context)? backgroundBuilder,
     FontWeight? labelWeight,
   }) {
@@ -126,7 +140,8 @@ abstract class WiredButtonBase extends HookWidget {
               decoration: decorationBuilder(context),
               child: TextButton(
                 statesController: states,
-                style: textStyle.merge(_layout),
+                // First, so no style brings Material's veils back.
+                style: wiredBareButtonStyle.merge(textStyle).merge(_layout),
                 onPressed: onPressed,
                 // Labels are 16 pixels at medium weight with no extra
                 // tracking, so they read at a glance in the hand-drawn
@@ -144,14 +159,16 @@ abstract class WiredButtonBase extends HookWidget {
             );
 
             return buildWiredElement(
-              child: CustomPaint(
-                foregroundPainter: _FocusRing(
-                  states,
-                  WiredTheme.of(context).borderColor,
-                ),
+              child: WiredFocusFrame(
+                radius: borderRadius.topLeft.x,
                 child: background == null
                     ? surface
-                    : Stack(children: [background, surface]),
+                    : Stack(
+                        children: [
+                          background,
+                          _Sink(child: surface),
+                        ],
+                      ),
               ),
             );
           },
@@ -161,33 +178,30 @@ abstract class WiredButtonBase extends HookWidget {
   }
 }
 
-// The button updates its states during build, so listen only for paint.
-// Keyboard focus stays clear even when decorative ink feedback is off.
-class _FocusRing extends CustomPainter {
-  _FocusRing(this.states, this.ink) : super(repaint: states);
+/// Moves a raised face down onto its shadow while the button is held.
+class _Sink extends StatelessWidget {
+  const _Sink({required this.child});
 
-  final WidgetStatesController states;
-  final Color ink;
+  final Widget child;
+
+  /// How far the face travels: nearly to the shadow, which stays in sight.
+  static const double _depth = 2;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    if (!states.value.contains(WidgetState.focused) ||
-        states.value.contains(WidgetState.disabled)) {
-      return;
-    }
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        (Offset.zero & size).inflate(4),
-        const Radius.circular(12),
+  Widget build(BuildContext context) {
+    final wash = WiredInkResponse.washOf(context);
+    if (wash == null) return child;
+    return AnimatedBuilder(
+      animation: wash,
+      child: child,
+      builder: (context, child) => Transform.translate(
+        // Hovering only colours the face. The second half of the way sinks it.
+        offset: Offset.zero.translate(
+          math.max(0, wash.value * 2 - 1) * _depth,
+          math.max(0, wash.value * 2 - 1) * _depth,
+        ),
+        child: child,
       ),
-      Paint()
-        ..color = ink
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
     );
   }
-
-  @override
-  bool shouldRepaint(_FocusRing oldDelegate) =>
-      oldDelegate.states != states || oldDelegate.ink != ink;
 }

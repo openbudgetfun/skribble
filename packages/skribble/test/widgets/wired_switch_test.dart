@@ -252,7 +252,8 @@ void main() {
               (canvas) => canvas.painter is WiredRoundedRectangleBase,
             );
             final track = trackCanvas.painter as WiredRoundedRectangleBase;
-            expect(track.borderColor, muted);
+            final line = on ? muted : theme.disabledBorderColor;
+            expect(track.borderColor, line);
             expect(
               track.strokeWidth,
               on ? theme.strokeWidth : theme.controlStrokeWidth,
@@ -267,9 +268,12 @@ void main() {
               (canvas) => canvas.painter is WiredCircleBase,
             );
             final knob = knobCanvas.painter as WiredCircleBase;
-            expect(knob.borderColor, muted);
+            expect(knob.borderColor, line);
             expect(knob.fillColor, theme.fillColor);
-            expect(knob.strokeWidth, theme.strokeWidth);
+            expect(
+              knob.strokeWidth,
+              on ? theme.strokeWidth : theme.controlStrokeWidth,
+            );
             expect(knobCanvas.fillerType, RoughFilter.solidFiller);
           }
         }
@@ -429,13 +433,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('is unaffected by doubled text scale', (tester) async {
+    testWidgets('grows with doubled text, but only so far', (tester) async {
       await pumpWiredScaled(
         tester,
         WiredSwitch(value: true, onChanged: (_) {}),
       );
 
-      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(60, 48));
+      expectRenders(tester, findWired<WiredSwitch>(), size: const Size(84, 48));
       expect(tester.takeException(), isNull);
     });
   });

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../design_tokens.g.dart';
@@ -8,9 +9,14 @@ import 'wired_draw.dart';
 import 'wired_ink_interaction.dart';
 import 'wired_motion.dart';
 
-/// Internal bridge from Flutter button states to paint-only pen pressure.
+/// Internal bridge from a control's states to its ink.
 ///
-/// The underlying control retains gesture, focus, and semantics ownership.
+/// It turns the states into two animations for the ink below it: the pen's
+/// pressure ([pressureOf]) and how far the fill has moved towards its pressed
+/// colour ([washOf]). It also says whether the control has keyboard focus
+/// ([focusOf]), for a control that draws its focus ring round one part of
+/// itself. The underlying control keeps gesture, focus, and semantics
+/// ownership.
 class WiredInkResponse extends StatefulWidget {
   /// Builds a control using the supplied states controller.
   const WiredInkResponse({super.key, required this.builder, this.interaction});
@@ -33,6 +39,19 @@ class WiredInkResponse extends StatefulWidget {
     return AlwaysStoppedAnimation(pressure.value);
   }
 
+  /// How far the nearest control's fill has moved towards its pressed colour:
+  /// half way under a mouse, and all the way while it is held.
+  ///
+  /// This is feedback, not decoration, so it still answers when motion is off
+  /// or the theme's ink interaction is `none`. It then changes at once instead
+  /// of fading.
+  static Animation<double>? washOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_InkPressure>()?.wash;
+
+  /// Whether the nearest control has keyboard focus. Null outside a control.
+  static ValueListenable<bool>? focusOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_InkPressure>()?.focus;
+
   @override
   State<WiredInkResponse> createState() => _WiredInkResponseState();
 }
@@ -44,6 +63,11 @@ class _WiredInkResponseState extends State<WiredInkResponse>
     vsync: this,
     duration: const Duration(milliseconds: kSkribbleMotionPressMs),
   );
+  late final AnimationController _wash = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: kSkribbleMotionPressMs),
+  );
+  final _focus = ValueNotifier<bool>(false);
   bool _enabled = true;
   bool _pressed = false;
   WiredInkInteraction _interaction = WiredInkInteraction.pressure;
@@ -87,10 +111,23 @@ class _WiredInkResponseState extends State<WiredInkResponse>
 
   void _updatePressure() {
     final states = _states.value;
-    final idle =
-        !_enabled ||
-        states.contains(WidgetState.disabled) ||
-        _interaction == WiredInkInteraction.none;
+    final off = states.contains(WidgetState.disabled);
+    _focus.value = !off && states.contains(WidgetState.focused);
+    final wash = off
+        ? 0.0
+        : states.contains(WidgetState.pressed)
+        ? 1.0
+        : states.contains(WidgetState.hovered)
+        ? 0.5
+        : 0.0;
+
+    if (_enabled) {
+      _wash.animateTo(wash, curve: Curves.easeOutCubic);
+    } else {
+      _wash.value = wash;
+    }
+
+    final idle = !_enabled || off || _interaction == WiredInkInteraction.none;
     final pressed = states.contains(WidgetState.pressed);
 
     if (idle || _interaction != WiredInkInteraction.redraw) {
@@ -120,7 +157,9 @@ class _WiredInkResponseState extends State<WiredInkResponse>
   void dispose() {
     _states.removeListener(_updatePressure);
     _states.dispose();
+    _focus.dispose();
     _controller.dispose();
+    _wash.dispose();
     _redraw.dispose();
     super.dispose();
   }
@@ -128,6 +167,8 @@ class _WiredInkResponseState extends State<WiredInkResponse>
   @override
   Widget build(BuildContext context) => _InkPressure(
     pressure: _controller,
+    wash: _wash,
+    focus: _focus,
     child: WiredDrawTransition(
       progress: _combinedProgress ?? _drawProgress,
       child: Builder(builder: (context) => widget.builder(context, _states)),
@@ -143,11 +184,35 @@ class _InkProgress extends CompoundAnimation<double> {
   double get value => math.min(first.value, next.value);
 }
 
+/// Shields what a control holds from the control's own feedback.
+///
+/// A pressed row reacts with its paper. The switch at its end and the pictures
+/// in it are drawn with a resting pen.
+class WiredInkRest extends StatelessWidget {
+  /// Draws [child] with a resting pen inside a control.
+  const WiredInkRest({super.key, required this.child});
+
+  /// What the control holds.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => _InkPressure(child: child);
+}
+
 class _InkPressure extends InheritedWidget {
-  const _InkPressure({required this.pressure, required super.child});
-  final Animation<double> pressure;
+  const _InkPressure({
+    this.pressure,
+    this.wash,
+    this.focus,
+    required super.child,
+  });
+  final Animation<double>? pressure;
+  final Animation<double>? wash;
+  final ValueListenable<bool>? focus;
 
   @override
   bool updateShouldNotify(_InkPressure oldWidget) =>
-      pressure != oldWidget.pressure;
+      pressure != oldWidget.pressure ||
+      wash != oldWidget.wash ||
+      focus != oldWidget.focus;
 }

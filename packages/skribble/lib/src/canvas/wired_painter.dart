@@ -18,7 +18,13 @@ class WiredPainter extends CustomPainter {
     this.painter, {
     this.progress,
     this.pressure,
-  }) : super(repaint: Listenable.merge({?progress, ?pressure}.toList()));
+    this.wash,
+    this.washColor,
+  }) : super(
+         repaint: Listenable.merge(
+           {?progress, ?pressure, if (washColor != null) ?wash}.toList(),
+         ),
+       );
 
   /// The pen settings used to draw the outline.
   final DrawConfig drawConfig;
@@ -34,6 +40,13 @@ class WiredPainter extends CustomPainter {
 
   /// Optional interaction emphasis, borrowed from its owner.
   final Animation<double>? pressure;
+
+  /// How far the fill has moved towards [washColor], borrowed from its owner.
+  final Animation<double>? wash;
+
+  /// The fill's colour while the control it belongs to is pressed. Null keeps
+  /// the fill as it is.
+  final Color? washColor;
   Size? _size;
   RoughDrawing? _drawing;
 
@@ -67,6 +80,8 @@ class WiredPainter extends CustomPainter {
         canvas,
         progress: progress?.value ?? 1,
         pressure: pressure?.value ?? 0,
+        washColor: washColor,
+        wash: wash?.value ?? 0,
       );
     }
   }
@@ -77,5 +92,7 @@ class WiredPainter extends CustomPainter {
       oldDelegate.filler != filler ||
       oldDelegate.painter != painter ||
       oldDelegate.progress != progress ||
-      oldDelegate.pressure != pressure;
+      oldDelegate.pressure != pressure ||
+      oldDelegate.wash != wash ||
+      oldDelegate.washColor != washColor;
 }

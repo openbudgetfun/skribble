@@ -100,8 +100,8 @@ void main() {
         ),
       );
 
-      // Tap the InkWell area (the list tile).
-      await tester.tap(find.byType(InkWell));
+      // Tap the row, away from the switch.
+      await tester.tap(find.byType(Text).first);
       await tester.pump();
 
       // When value is false, tapping the tile calls onChanged(true).
@@ -122,7 +122,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byType(InkWell));
+      await tester.tap(find.byType(Text).first);
       await tester.pump();
 
       expect(receivedValue, isFalse);
@@ -233,7 +233,7 @@ void main() {
       );
 
       // Tapping should not throw even with null onChanged.
-      await tester.tap(find.byType(InkWell));
+      await tester.tap(find.byType(Text).first);
       await tester.pump();
 
       expect(find.byType(WiredSwitchListTile), findsOneWidget);

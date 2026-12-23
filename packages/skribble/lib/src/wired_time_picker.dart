@@ -12,6 +12,7 @@ import 'wired_dialog.dart';
 import 'wired_doodle.dart';
 import 'wired_doodle_kind.dart';
 import 'wired_filled_button.dart';
+import 'wired_focus_frame.dart';
 import 'wired_hue.dart';
 import 'wired_outlined_button.dart';
 import 'wired_palette.dart';
@@ -271,29 +272,25 @@ class _TimeField extends HookWidget {
               clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
-                  child: WiredCanvas(
-                    painter: WiredRoundedRectangleBase(
-                      borderRadius: BorderRadius.circular(10),
-                      // The half being set takes the marker and the full pen.
-                      strokeWidth: active || focused.value
-                          ? theme.strokeWidth
-                          : theme.controlStrokeWidth,
-                      fillColor: paper,
-                      borderColor: active || focused.value
-                          ? theme.borderColor
-                          : theme.controlBorderColor,
+                  child: WiredFocusFrame(
+                    focused: focused.value,
+                    child: WiredCanvas(
+                      painter: WiredRoundedRectangleBase(
+                        borderRadius: BorderRadius.circular(10),
+                        // The half being set takes the marker and the full
+                        // pen.
+                        strokeWidth: active
+                            ? theme.strokeWidth
+                            : theme.controlStrokeWidth,
+                        fillColor: paper,
+                        borderColor: active
+                            ? theme.borderColor
+                            : theme.controlBorderColor,
+                      ),
+                      fillerType: RoughFilter.solidFiller,
                     ),
-                    fillerType: RoughFilter.solidFiller,
                   ),
                 ),
-                if (focused.value)
-                  const Positioned(
-                    left: -kWiredFocusRingGap,
-                    top: -kWiredFocusRingGap,
-                    right: -kWiredFocusRingGap,
-                    bottom: -kWiredFocusRingGap,
-                    child: IgnorePointer(child: WiredFocusRing()),
-                  ),
                 // The digits keep the ink's breathing room as text grows.
                 Padding(
                   padding: kWiredInkPadding,

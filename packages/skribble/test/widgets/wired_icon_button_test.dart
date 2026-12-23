@@ -406,8 +406,18 @@ void main() {
         of: findWired<WiredIconButton>(),
         matching: find.byType(WiredCanvas),
       );
+      Future<int> sky() async =>
+          (await screenPixels(tester)).count(theme.pressedColor());
       await pumpWired(tester, build(), theme: theme);
-      expect(canvas, findsNothing);
+      // Its paper shows only while it is held.
+      expect(await sky(), 0);
+      final touch = await tester.startGesture(
+        tester.getCenter(findWired<WiredIconButton>()),
+      );
+      await tester.pumpAndSettle();
+      expect(await sky(), greaterThan(300));
+      await touch.cancel();
+      await tester.pumpAndSettle();
       expect(glyphColor(tester), theme.textColor);
       expectSemantics(tester, findWired<WiredIconButton>(), label: 'Add');
 

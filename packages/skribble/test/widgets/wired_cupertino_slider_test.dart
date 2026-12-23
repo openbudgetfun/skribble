@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/finders.dart';
 import '../helpers/pixels.dart';
 import '../helpers/pump_app.dart';
 
@@ -146,12 +148,46 @@ void main() {
       expect(find.byType(WiredCupertinoSlider), findsOneWidget);
     });
 
-    testWidgets('has reduced opacity when disabled', (tester) async {
+    testWidgets('gives up its colour for muted ink when disabled', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      Set<Color> outlines() => {
+        for (final canvas in tester.widgetList<WiredCanvas>(
+          find.byType(WiredCanvas),
+        ))
+          switch (canvas.painter) {
+            final WiredRoundedRectangleBase shape => shape.borderColor,
+            final WiredCircleBase shape => shape.borderColor,
+            _ => const Color(0x00000000),
+          },
+      };
+      await pumpSubject(tester, onChanged: (_) {});
+      expect(outlines(), contains(theme.borderColor));
       await pumpSubject(tester);
-      final opacity = tester.widget<AnimatedOpacity>(
-        find.byType(AnimatedOpacity),
+      expect(outlines(), {theme.disabledTextColor});
+      expect(
+        tester
+            .widgetList<WiredCanvas>(find.byType(WiredCanvas))
+            .where((canvas) => canvas.fillerType == RoughFilter.solidFiller),
+        // The thumb alone, which hides the track behind it.
+        hasLength(1),
       );
-      expect(opacity.opacity, 0.4);
+    });
+
+    testWidgets('the arrow keys step the value and show a ring', (
+      tester,
+    ) async {
+      final values = <double>[];
+      await pumpSubject(tester, onChanged: values.add);
+      expect(findFocusRings(), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(findFocusRings(), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      expect(values, hasLength(2));
+      expect(values.first, greaterThan(values.last));
     });
   });
 }

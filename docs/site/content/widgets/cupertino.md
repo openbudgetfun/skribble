@@ -148,7 +148,7 @@ WiredCupertinoSearchTextField(
 | `onSubmitted`      | `ValueChanged<String>?`  | `null`                    | Called when the search action fires.                |
 | `prefixWidget`     | `Widget?`                | sketchy magnifier glyph   | Widget before the text.                             |
 | `suffixWidget`     | `Widget?`                | `null`                    | Widget after the text.                              |
-| `enabled`          | `bool`                   | `true`                    | Disabled fields are read-only at 40% opacity.       |
+| `enabled`          | `bool`                   | `true`                    | Disabled fields are muted and are no tab stop.      |
 | `autofocus`        | `bool`                   | `false`                   | Requests focus on first build.                      |
 | `focusNode`        | `FocusNode?`             | `null` — creates one      | Focus node for the field.                           |
 | `textInputAction`  | `TextInputAction?`       | `.search`                 | Keyboard submit action.                             |
@@ -238,7 +238,7 @@ The widgets below were part of earlier releases and keep their individual APIs:
 
 ## Keyboard, focus, and large text
 
-Every interactive Cupertino widget can be reached with Tab and activated with Enter or Space: `WiredCupertinoButton`, `WiredCupertinoSwitch`, each segment of `WiredCupertinoSegmentedControl` and `WiredSlidingSegmentedControl`, each tab of `WiredCupertinoTabBar`, `WiredCupertinoDialogAction`, `WiredCupertinoActionSheetAction`, and the navigation bar's back button. A focused control draws a sketchy outline just outside its ink in the theme's `borderColor`. Each reports its role (button, toggled switch, selected segment or tab) and enabled state, and a disabled control leaves focus traversal.
+Every interactive Cupertino widget can be reached with Tab and activated with Enter or Space: `WiredCupertinoButton`, `WiredCupertinoSwitch`, each segment of `WiredCupertinoSegmentedControl` and `WiredSlidingSegmentedControl`, each tab of `WiredCupertinoTabBar`, `WiredCupertinoDialogAction`, `WiredCupertinoActionSheetAction`, and the navigation bar's back button. A focused control wears the same [ring](../core/theme-system#how-controls-answer) as every skribble control. Each reports its role (button, toggled switch, selected segment or tab) and enabled state, and a disabled control leaves focus traversal.
 
 - `WiredCupertinoSlider` reports a slider with increase and decrease actions; see the Inputs page.
 - `WiredCupertinoTabBar.height` is a minimum: the bar grows with larger text instead of overflowing.

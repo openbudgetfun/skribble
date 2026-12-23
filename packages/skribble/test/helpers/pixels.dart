@@ -128,3 +128,8 @@ Future<PaintedPixels> repaintedPixels(
   }))!;
   return PaintedPixels(bytes, width, height, tester.getTopLeft(boundary));
 }
+
+/// Reads back everything the current screen last painted, such as a control
+/// after it has been hovered or held.
+Future<PaintedPixels> screenPixels(WidgetTester tester) =>
+    repaintedPixels(tester, find.byType(RepaintBoundary).first);

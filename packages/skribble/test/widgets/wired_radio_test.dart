@@ -297,7 +297,10 @@ void main() {
 
             final ringCanvas = canvases.first;
             final ring = ringCanvas.painter as WiredCircleBase;
-            expect(ring.borderColor, muted);
+            expect(
+              ring.borderColor,
+              selected ? muted : theme.disabledBorderColor,
+            );
             expect(
               ring.strokeWidth,
               selected ? theme.strokeWidth : theme.controlStrokeWidth,

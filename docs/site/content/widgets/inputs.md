@@ -7,7 +7,7 @@ description: Hand-drawn form controls, text fields, toggles, and sliders in the 
 
 The autocomplete field uses the control pen until it gains focus. The suggestions panel uses the surface pen so its frame stays quieter than the field.
 
-`WiredInput`, `WiredTextArea` and `WiredSearchBar` use `theme.controlBorderColor` at rest. On focus, `WiredSearchBar` takes `theme.borderColor`, and `WiredInput` and `WiredTextArea` keep their own line and gain a second one round it, the same ring a focused button has. An enabled `WiredInput` with an error draws its line in `theme.errorColor`, focused or not. A disabled `WiredInput` has no paper of its own, so it never looks like an empty field.
+Every field uses `theme.controlBorderColor` at rest, colours in under the mouse, and on focus keeps its own line and gains the ring a focused button has. See [how controls answer](../core/theme-system#how-controls-answer). An enabled `WiredInput` with an error sits on `theme.errorPaper` inside a line of `theme.errorColor`, focused or not. A disabled field has no paper of its own, so it never looks like an empty one, and what is written in it steps back to `theme.secondaryTextColor`.
 
 Input borders inherit the theme's roughness (1.1 by default) and its pen. Fields use 1.5px, and the focus ring 2px. A checked box also gets full ink. Long outlines use two gently wandering strokes. Small circular switch and slider thumbs reduce their jitter with their size, preserving a visible paper centre under the stronger theme.
 
@@ -17,7 +17,7 @@ skribble replaces standard form controls with sketchy, hand-drawn equivalents. A
 
 ## WiredInput
 
-The default ink corners have a 12 px radius. Set `borderRadius: BorderRadius.zero` for square corners or supply another `BorderRadius`. Focus draws a ring round the field, 4 px clear of its line, without moving anything beside it.
+The default ink corners have a 12 px radius. Set `borderRadius: BorderRadius.zero` for square corners or supply another `BorderRadius`. Focus draws a ring round the field, without moving anything beside it.
 
 A single-line text field on a sheet of the theme's paper with a hand-drawn rounded border, so it stands out from a tinted panel. Supports labels, hints, error text, a length counter, and password masking.
 
@@ -48,7 +48,7 @@ WiredInput(
 - The border is a `WiredRoundedRectangleBase` around the editable line only.
 - When `labelText` is set, the label sits 8px above the field, in line with its ink, in `kWiredFieldLabelStyle`: 16 pixels and bold, so a form scans by its labels. `labelStyle` merges over it.
 - With `seed` left out, the hand follows the letters of `labelText`, or else `hintText`, so neighbouring fields differ on their own.
-- `errorText` and the `maxLength` counter are written below the ink, 6px clear of it, so they never touch the hand-drawn line. The field's outline takes `theme.errorColor`, and the message is bold, in `theme.textColor`, beside an error icon, so it reads on every wash and never rests on colour alone. The error is announced as a live region.
+- `errorText` and the `maxLength` counter are written below the ink, 8px clear of it, so they never touch the hand-drawn line or the focus ring. The field's outline takes `theme.errorColor`, and the message is bold, in `theme.textColor`, beside an icon in `theme.errorColor`, so it reads on every wash and never rests on colour alone. The error is announced as a live region. In a disabled field the message and its icon are muted, too.
 - The value is written in `theme.textColor` and the cursor in `theme.borderColor`, so the field reads on dark paper.
 - Uses `InputBorder.none` internally since the sketchy border replaces the standard decoration.
 
@@ -80,6 +80,7 @@ WiredTextArea(
 | `onChanged`  | `void Function(String)?` | `null`  | Called on text changes.                                                  |
 | `maxLines`   | `int`                    | `5`     | Maximum visible lines.                                                   |
 | `minLines`   | `int`                    | `3`     | Minimum visible lines.                                                   |
+| `enabled`    | `bool`                   | `true`  | Whether the reader can write in it. Off, it is muted and is no tab stop. |
 
 ### Notes
 
@@ -205,10 +206,10 @@ HookBuilder(
 
 ### Notes
 
-- The checkbox draws 30x30 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it.
+- The checkbox draws 30x30 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it. The box grows with large text, up to 42 pixels.
 - A checked box fills with the theme's `activeColor`, and its check is drawn in `theme.onActiveColor`, so it reads on the wash in light and dark themes. An unchecked box is filled with the theme's paper, so it stands out from a tinted panel.
 - The checkbox is controlled, like Material's: it always shows `value`, and a tap only reports the new value through `onChanged`. Rebuild it with that value to check it; a parent that ignores the change keeps it as it was.
-- Passing `null` for `onChanged` disables the checkbox the Material way: the box and its check are drawn in `theme.disabledTextColor`, and no tap action is advertised to assistive technology.
+- Passing `null` for `onChanged` disables the checkbox the Material way: a checked box and its check are drawn in `theme.disabledTextColor` and an empty one in `theme.disabledBorderColor`, both on bare paper, and no tap action is advertised to assistive technology.
 
 ---
 
@@ -269,9 +270,9 @@ HookBuilder(
 
 ### Notes
 
-- The ring is drawn about 30 pixels across, inside a 48x48 tap target. An unpicked radio is filled with the theme's paper.
-- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot, is drawn in `theme.onActiveColor`. A disabled radio draws its ring and selected dot in `theme.disabledTextColor` on bare paper, with no active wash.
-- An underlying `Radio` with transparent fill handles hit testing and keyboard focus. The radio is one semantics node in a mutually exclusive group. With `onChanged: null` it is disabled: it leaves focus traversal and offers no tap action. `WiredRadioListTile` and `WiredSwitchListTile` likewise disable the whole row when `onChanged` is null.
+- The circle is drawn about 30 pixels across, inside a 48x48 tap target, and grows with large text, up to 42. An unpicked radio is filled with the theme's paper.
+- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot, is drawn in `theme.onActiveColor`. A disabled radio has no fill: a selected one draws its circle and dot in `theme.disabledTextColor`, and any other draws its circle in `theme.disabledBorderColor`.
+- The radio is one semantics node in a mutually exclusive group. It takes a tap, Enter, or Space without a Material ancestor. With `onChanged: null` it is disabled: it leaves focus traversal and offers no tap action. `WiredRadioListTile` and `WiredSwitchListTile` likewise disable the whole row when `onChanged` is null.
 
 ---
 
@@ -339,11 +340,11 @@ HookBuilder(
 
 ### Notes
 
-- Track dimensions: 60x24 logical pixels. The switch lays out 60x48, with the track centred in its tap target; `WiredTapTargetSize.shrinkWrap` makes it 60x24.
+- Track dimensions: 60x24 logical pixels. The switch lays out 60x48, with the track centred in its tap target; `WiredTapTargetSize.shrinkWrap` makes it 60x24. It grows with large text, up to 84x34.
 - Thumb diameter: 24px.
 - Animation duration: 200ms with `Curves.easeInOut`.
 - The active track is washed with the theme's `activeColor`; the inactive track is bare paper unless `inactiveColor` is set.
-- A disabled switch draws its track outline and knob outline in `theme.disabledTextColor`, keeps the knob's paper fill, and paints no track wash, even when `activeColor` or `inactiveColor` is set.
+- A disabled switch draws its track and knob outlines in `theme.disabledTextColor` when it is on and `theme.disabledBorderColor` when it is off, keeps the knob's paper fill, and paints no track wash, even when `activeColor` or `inactiveColor` is set.
 
 ---
 
@@ -587,7 +588,7 @@ WiredTapTarget(
 
 ## Handwriting and large text
 
-`WiredInput` places its label above the sketch border, where a long label can wrap. The field grows with text scaling and uses one transparent Material input decoration, leaving the hand-drawn border visible. Focus draws a ring in the full pen round it. Put forms in a scrollable parent when large text exceeds the viewport height.
+`WiredInput` places its label above the sketch border, where a long label can wrap. The field grows with text scaling and uses one transparent Material input decoration, leaving the hand-drawn border visible. Focus draws a ring round it. Put forms in a scrollable parent when large text exceeds the viewport height.
 
 `WiredTextArea` likewise avoids an opaque second input border. Checkbox and slider state follows subsequent external value changes, including a parent reset after interaction. Slider updates no longer schedule a new future on each build. Pixel and interaction regressions cover these paths alongside input text at 100–300% scaling.
 
@@ -613,7 +614,7 @@ Give `WiredCalendar` a bounded height, for example `SizedBox(height: 360, child:
 
 ## WiredInput parameters
 
-`WiredInput` wraps the common `TextField` surface: `controller`, `style`, `labelText`/`labelStyle`, `hintText`/`hintStyle`, `onChanged`, `onSubmitted`, `inputFormatters`, `keyboardType`, `textInputAction`, `maxLength`, `enabled`, `autofocus`, `obscureText`, `prefix`/`suffix`, `prefixIcon`/`suffixIcon`, `errorText`, `borderRadius`, and `semanticLabel`. While `errorText` is set the ink border draws in the theme's `errorColor`, with the message in ink beside an error icon; a disabled input draws dimmed ink.
+`WiredInput` wraps the common `TextField` surface: `controller`, `style`, `labelText`/`labelStyle`, `hintText`/`hintStyle`, `onChanged`, `onSubmitted`, `inputFormatters`, `keyboardType`, `textInputAction`, `maxLength`, `enabled`, `autofocus`, `obscureText`, `prefix`/`suffix`, `prefixIcon`/`suffixIcon`, `errorText`, `borderRadius`, and `semanticLabel`. While `errorText` is set the ink border draws in the theme's `errorColor`, with the message in ink beside an error icon; a disabled input draws muted ink.
 
 ---
 

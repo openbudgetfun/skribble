@@ -96,7 +96,7 @@ const Set<String> _migrationBacklog = <String>{
   // input defaults never draw a second box inside Wired text fields. Obsolete
   // once those fields stop wrapping TextField.
   'test/compat/material_bridge_text_fields_test.dart',
-  'test/widgets/control_quality_test.dart', // Checkbox, Slider, TextField
+  'test/widgets/control_quality_test.dart', // Slider, TextField
   'test/widgets/wired_animated_icon_test.dart', // AnimatedIcon
   'test/widgets/wired_autocomplete_test.dart', // TextField
   'test/widgets/wired_cupertino_picker_test.dart', // CupertinoPicker
@@ -104,26 +104,21 @@ const Set<String> _migrationBacklog = <String>{
   'test/widgets/wired_date_picker_test.dart', // Dialog
   'test/widgets/wired_dialog_test.dart', // Dialog
   'test/widgets/wired_drawer_test.dart', // Drawer, Scaffold
-  'test/widgets/wired_expansion_tile_test.dart', // InkWell
   'test/widgets/wired_form_test.dart', // TextFormField
-  'test/widgets/wired_grid_tile_test.dart', // InkWell
   'test/widgets/wired_input_chip_test.dart', // CircleAvatar
   'test/widgets/wired_input_test.dart', // TextField
   'test/widgets/wired_license_page_test.dart', // BackButton
-  'test/widgets/wired_list_tile_test.dart', // InkWell
   // Drives MaterialApp itself: the compatibility bridge is the subject here.
   'test/widgets/wired_material_app_test.dart', // MaterialApp
   'test/widgets/wired_material_banner_test.dart', // MaterialBanner
   'test/widgets/wired_menu_bar_test.dart', // Checkbox, DropdownMenu, MenuItemButton
   'test/widgets/wired_navigation_drawer_test.dart', // Drawer, Scaffold
   'test/widgets/wired_navigation_rail_test.dart', // FloatingActionButton
-  'test/widgets/wired_radio_list_tile_test.dart', // InkWell, Radio
   'test/widgets/wired_scaffold_test.dart', // Scaffold
   'test/widgets/wired_scrollbar_test.dart', // Scrollbar
   'test/widgets/wired_search_bar_test.dart', // TextField
   'test/widgets/wired_selectable_text_test.dart', // SelectableText
   'test/widgets/wired_snack_bar_test.dart', // SnackBar, TextButton
-  'test/widgets/wired_switch_list_tile_test.dart', // InkWell
   'test/widgets/wired_text_area_test.dart', // TextField
   // Tests OF the compatibility layer are its subject: they must drive real
   // Material/Cupertino widgets to prove interop. Not migration backlog.
