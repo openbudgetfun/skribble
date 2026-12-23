@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/finders.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
@@ -136,5 +137,24 @@ void main() {
 
       expect(find.text('Custom radius'), findsOneWidget);
     });
+
+    testWidgets(
+      'its frame is inked like an idle field, so it shows on a wash',
+      (
+        tester,
+      ) async {
+        final theme = WiredThemeData();
+        await pumpWired(
+          tester,
+          WiredForm(child: const Text('Frame')),
+          theme: theme,
+        );
+
+        final canvas = tester.widget<WiredCanvas>(findWiredCanvas);
+        final frame = canvas.painter as WiredRoundedRectangleBase;
+        expect(frame.borderColor, theme.controlBorderColor);
+        expect(frame.strokeWidth, theme.surfaceStrokeWidth);
+      },
+    );
   });
 }

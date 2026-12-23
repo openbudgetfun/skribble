@@ -395,14 +395,15 @@ void main() {
         (index) =>
             _candle(index, open: '90', close: '110', high: '120', low: '80'),
       );
+      // Wide enough for whole pixels to a slot, so both land on the grid.
       final before = _scene(
         candles: candles,
-        size: const Size(723, 400),
+        size: const Size(729, 400),
         visibleCount: 8,
       );
       final after = _scene(
         candles: candles,
-        size: const Size(723, 400),
+        size: const Size(729, 400),
         firstVisible: 1,
         visibleCount: 8,
       );
@@ -414,8 +415,8 @@ void main() {
       final bottom = before.yForPrice(candles[3].open).floor() - 2;
       for (var y = top; y < bottom; y++) {
         for (var offset = -8; offset <= 8; offset++) {
-          final oldPixel = (y * 723 + oldX + offset) * 4;
-          final newPixel = (y * 723 + newX + offset) * 4;
+          final oldPixel = (y * 729 + oldX + offset) * 4;
+          final newPixel = (y * 729 + newX + offset) * 4;
           expect(
             a.sublist(oldPixel, oldPixel + 4),
             b.sublist(newPixel, newPixel + 4),

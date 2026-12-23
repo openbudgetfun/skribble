@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Font specimen page — every renderable character of the bundled skribble
@@ -46,7 +47,7 @@ class FontSpecimenPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Font specimen'),
+        title: const PageTitle('Font specimen'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

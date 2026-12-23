@@ -297,6 +297,36 @@ void main() {
       expect(receivedValue, 42);
     });
 
+    testWidgets('its label keeps the same gap in either direction', (
+      tester,
+    ) async {
+      for (final direction in TextDirection.values) {
+        await pumpWired(
+          tester,
+          WiredRadioListTile<int>(
+            value: 1,
+            groupValue: 1,
+            onChanged: (_) => true,
+            title: const Text('Sunny'),
+          ),
+          textDirection: direction,
+        );
+        final ring = tester.getRect(
+          find
+              .descendant(
+                of: find.byType(WiredRadio<int>),
+                matching: findWiredCanvas,
+              )
+              .last,
+        );
+        final label = tester.getRect(find.text('Sunny'));
+        final gap = direction == TextDirection.ltr
+            ? label.left - ring.right
+            : ring.left - label.right;
+        expect(gap, closeTo(16, 2), reason: '$direction');
+      }
+    });
+
     testWidgets('renders multiple tiles in a column', (tester) async {
       await pumpApp(
         tester,

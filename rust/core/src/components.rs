@@ -170,10 +170,11 @@ pub fn circle(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme
 		.filled(fill_style, fill.unwrap_or(theme.marker()))
 }
 
-/// A badge's capsule, filled like a sticker; the fill defaults to the accent.
+/// A badge's capsule, filled like a sticker; the fill defaults to the first
+/// of the content accents, because a count is news and not an action.
 pub fn badge(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
 	Ink::outline(InkShape::Capsule, BADGE_CANVAS, seed, theme)
-		.filled(fill_style, fill.unwrap_or(theme.accent()))
+		.filled(fill_style, fill.unwrap_or(theme.accent_at(0)))
 }
 
 /// A text field's frame: a sheet of paper, so the field stands out on a
@@ -513,7 +514,7 @@ mod tests {
 		);
 		let sticker = badge(4, FillStyle::Solid, None, THEME);
 		assert_eq!(sticker.shape, InkShape::Capsule);
-		assert_eq!(sticker.fill.map(|fill| fill.tone), Some(THEME.accent()));
+		assert_eq!(sticker.fill.map(|fill| fill.tone), Some(THEME.accent_at(0)));
 	}
 
 	#[test]

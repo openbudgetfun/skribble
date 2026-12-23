@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
-
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/day_leaf.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/components/picked_note.dart';
 import 'package:skribble_storybook/components/spring_day.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
@@ -31,11 +31,12 @@ class DataDisplayPage extends HookWidget {
       appBar: WiredAppBar(
         contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
-        title: const Text('Data display'),
+        title: const PageTitle('Data display'),
       ),
       body: ShowcaseList(
         seed: 8,
         guest: MeadowFriend.sheep,
+        landmark: WiredMeadowLandmark.fence,
         sky: 4,
         tagline: 'Dates, steps, and tables, all in bloom.',
         children: [

@@ -218,12 +218,12 @@ WiredBadge(
 
 ### Constructor parameters
 
-| Parameter         | Type      | Default      | Description                                                                            |
-| ----------------- | --------- | ------------ | -------------------------------------------------------------------------------------- |
-| `child`           | `Widget`  | **required** | The widget to badge.                                                                   |
-| `label`           | `String?` | `null`       | Text inside the badge. When `null`, shows a dot.                                       |
-| `isVisible`       | `bool`    | `true`       | Whether the badge is shown.                                                            |
-| `backgroundColor` | `Color?`  | `null`       | Badge color. Defaults to `theme.accentColor`, with the label in `theme.onColor(fill)`. |
+| Parameter         | Type      | Default      | Description                                                                                                                                                                                |
+| ----------------- | --------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `child`           | `Widget`  | **required** | The widget to badge.                                                                                                                                                                       |
+| `label`           | `String?` | `null`       | Text inside the badge. When `null`, shows a dot.                                                                                                                                           |
+| `isVisible`       | `bool`    | `true`       | Whether the badge is shown.                                                                                                                                                                |
+| `backgroundColor` | `Color?`  | `null`       | Badge colour. Defaults to `theme.accentAt(0)`, bubblegum in sunny, with the label in `theme.onColor(fill)`. A count is news, not an action, so it leaves the accent to the primary button. |
 
 ### Notes
 

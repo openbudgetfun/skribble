@@ -7,7 +7,7 @@ import 'wired_theme.dart';
 
 /// A badge overlay: a hand-drawn dot, or a pill around a short [label].
 ///
-/// The badge is washed with the theme's `accentColor` and inked like the
+/// The badge is washed with the theme's first accent and inked like the
 /// rest of the interface, with the label in whichever of the theme's text
 /// and paper colours reads better on the wash.
 class WiredBadge extends HookWidget {
@@ -20,7 +20,8 @@ class WiredBadge extends HookWidget {
   /// Whether the badge is shown.
   final bool isVisible;
 
-  /// Wash behind the badge. Defaults to the theme's `accentColor`. The
+  /// Wash behind the badge. Defaults to the theme's first accent, so it never
+  /// passes for the screen's primary action. The
   /// label switches to the theme's paper colour on a dark wash.
   final Color? backgroundColor;
 
@@ -45,7 +46,7 @@ class WiredBadge extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final fill = backgroundColor ?? theme.accentColor;
+    final fill = backgroundColor ?? theme.accentAt(0);
     return Stack(
       clipBehavior: Clip.none,
       children: [

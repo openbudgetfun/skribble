@@ -6,12 +6,14 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'design_tokens.g.dart';
 import 'doodles/doodle_geometry.dart';
 import 'doodles/doodle_raster.dart';
+import 'doodles/landmark_geometry.dart';
 import 'motion/wired_boil.dart';
 import 'motion/wired_curves.dart';
 import 'motion/wired_motion.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_base.dart';
 import 'wired_doodle_kind.dart';
+import 'wired_meadow_landmark.dart';
 import 'wired_paint.dart';
 import 'wired_palette.dart';
 import 'wired_theme.dart';
@@ -61,6 +63,8 @@ class WiredMeadow extends HookWidget {
     this.skyWash,
     this.guest,
     this.guestPosition = .55,
+    this.landmark,
+    this.landmarkPosition = .7,
     this.seed = 1,
     this.borderRadius = const BorderRadius.all(
       Radius.circular(kSkribbleRadiusCard),
@@ -73,7 +77,8 @@ class WiredMeadow extends HookWidget {
        assert(sunPosition >= 0 && sunPosition <= 1),
        assert(flowerDensity >= 0 && flowerDensity <= 4),
        assert(trees >= 0 && trees <= 12),
-       assert(guestPosition >= 0 && guestPosition <= 1);
+       assert(guestPosition >= 0 && guestPosition <= 1),
+       assert(landmarkPosition >= 0 && landmarkPosition <= 1);
 
   /// Content in the sky, above the hills. Null leaves the sky to the
   /// clouds.
@@ -136,6 +141,15 @@ class WiredMeadow extends HookWidget {
   /// edge.
   final double guestPosition;
 
+  /// A cottage, a windmill, a pond, or another sight of its own for this
+  /// meadow. The flowers and trees leave it room. Beside a [child] that fills
+  /// the sky it is drawn smaller, below the last line.
+  final WiredMeadowLandmark? landmark;
+
+  /// Where the [landmark] stands, as a fraction of the width from the start
+  /// edge. Keep it clear of [sunPosition] and [guestPosition].
+  final double landmarkPosition;
+
   /// Which meadow to draw. The same seed always grows the same flowers.
   final int seed;
 
@@ -195,7 +209,7 @@ class WiredMeadow extends HookWidget {
               hills: hills,
               clouds: clouds ?? child == null,
               crowded: child != null,
-              cloudsFrom: child == null ? 0 : (rtl ? -.5 : .5),
+              cloudsFrom: child == null ? 0 : (rtl ? -.6 : .6),
               sunPosition: rtl ? 1 - sunPosition : sunPosition,
               density: flowerDensity,
               trees: trees,
@@ -206,6 +220,8 @@ class WiredMeadow extends HookWidget {
                 _ when rtl => 1 - guestPosition,
                 _ => guestPosition,
               },
+              landmark: landmark,
+              landmarkPosition: rtl ? 1 - landmarkPosition : landmarkPosition,
               rtl: rtl,
               seed: seed + WiredBoil.seedOffsetOf(context),
               corners: borderRadius,
@@ -380,6 +396,10 @@ class _MeadowColors {
     required this.flowers,
     required this.blossom,
     required this.rainbow,
+    required this.wall,
+    required this.water,
+    required this.violet,
+    required this.orange,
   });
 
   factory _MeadowColors.of(WiredThemeData theme, Color? skyWash) {
@@ -449,6 +469,12 @@ class _MeadowColors {
         for (final hue in const [350.0, 50.0, 200.0])
           _nearestHue(theme.accents, hue),
       ],
+      wall: night ? WiredPalette.mix(theme.textColor, sky, .84) : paper,
+      water: night
+          ? WiredPalette.mix(_nearestHue(theme.accents, 200), sky, .6)
+          : WiredPalette.mix(_nearestHue(theme.accents, 200), paper, .82),
+      violet: _nearestHue(theme.accents, 262),
+      orange: _nearestHue(theme.accents, 26),
     );
   }
 
@@ -484,6 +510,31 @@ class _MeadowColors {
   /// The rainbow's bands, from the outside in.
   final List<Color> rainbow;
 
+  /// The walls and washes of a landmark.
+  final Color wall;
+  final Color water;
+  final Color violet;
+  final Color orange;
+
+  /// The trunks of the trees, and anything else made of wood.
+  Color get bark => night
+      ? WiredPalette.mix(cloud, ink, .6)
+      : WiredPalette.mix(ink, blossom, .72);
+
+  /// The wash for a part of a landmark.
+  Color landmark(LandmarkPaint paint) => switch (paint) {
+    LandmarkPaint.paper => wall,
+    LandmarkPaint.wood => bark,
+    LandmarkPaint.sand => WiredPalette.mix(sun, wall, night ? .5 : .3),
+    LandmarkPaint.light => sun,
+    LandmarkPaint.water => water,
+    LandmarkPaint.leaf => leaf,
+    LandmarkPaint.pink => blossom,
+    LandmarkPaint.violet => violet,
+    LandmarkPaint.orange => orange,
+    LandmarkPaint.ink => ink,
+  };
+
   static Color _nearestHue(List<Color> washes, double hue) {
     double distance(Color color) {
       final gap = (HSVColor.fromColor(color).hue - hue).abs() % 360;
@@ -509,7 +560,11 @@ class _MeadowColors {
       other.ink == ink &&
       _same(other.flowers, flowers) &&
       other.blossom == blossom &&
-      _same(other.rainbow, rainbow);
+      _same(other.rainbow, rainbow) &&
+      other.wall == wall &&
+      other.water == water &&
+      other.violet == violet &&
+      other.orange == orange;
 
   static bool _same(List<Color> a, List<Color> b) {
     if (a.length != b.length) return false;
@@ -535,6 +590,10 @@ class _MeadowColors {
     blossom,
     Object.hashAll(flowers),
     Object.hashAll(rainbow),
+    wall,
+    water,
+    violet,
+    orange,
   );
 }
 
@@ -554,6 +613,8 @@ class _MeadowSpec {
     required this.visitors,
     required this.rainbow,
     required this.guest,
+    required this.landmark,
+    required this.landmarkPosition,
     required this.rtl,
     required this.seed,
     required this.corners,
@@ -583,6 +644,10 @@ class _MeadowSpec {
   /// Where a guest stands, as a fraction of the width from the left, or null
   /// without one.
   final double? guest;
+  final WiredMeadowLandmark? landmark;
+
+  /// Where the landmark stands, as a fraction of the width from the left.
+  final double landmarkPosition;
   final bool rtl;
   final int seed;
   final BorderRadius corners;
@@ -606,6 +671,8 @@ class _MeadowSpec {
       other.visitors == visitors &&
       other.rainbow == rainbow &&
       other.guest == guest &&
+      other.landmark == landmark &&
+      other.landmarkPosition == landmarkPosition &&
       other.rtl == rtl &&
       other.seed == seed &&
       other.corners == corners &&
@@ -615,7 +682,7 @@ class _MeadowSpec {
       other.colors == colors;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     ground,
     sky,
     hills,
@@ -628,6 +695,8 @@ class _MeadowSpec {
     visitors,
     rainbow,
     guest,
+    landmark,
+    landmarkPosition,
     rtl,
     seed,
     corners,
@@ -635,7 +704,7 @@ class _MeadowSpec {
     strokeWidth,
     frameWidth,
     colors,
-  );
+  ]);
 }
 
 /// Keeps the last few prepared scenes, enough for a `WiredBoil` cycle, so
@@ -724,6 +793,7 @@ class _Scene {
   _Scene(this.spec, this.size)
     : _random = math.Random(spec.seed),
       _wobble = spec.drawConfig.roughness.clamp(0, 3).toDouble() {
+    if (_landmark case final landmark?) _taken.add(landmark.box);
     if (spec.sky) {
       _drawSky();
     } else if (spec.hills && size.height > _g * 2.4) {
@@ -734,7 +804,9 @@ class _Scene {
 
   final _MeadowSpec spec;
   final Size size;
-  final math.Random _random;
+
+  /// The hand every line is drawn with.
+  math.Random _random;
   final double _wobble;
   final _actors = <_Actor>[];
 
@@ -857,6 +929,30 @@ class _Scene {
 
   int _one(bool closed) => closed ? 1 : 0;
 
+  /// Straight sides between [corners], each bowed a little by the hand that
+  /// drew it.
+  List<Op> _sides(List<Offset> corners, {bool closed = false}) {
+    final reach = _wobble * .4;
+    final hand = [
+      for (final corner in corners)
+        corner + Offset(_between(-reach, reach), _between(-reach, reach)),
+    ];
+    return [
+      Op.move(_d(hand.first)),
+      for (var i = 0; i < hand.length - (closed ? 0 : 1); i++)
+        () {
+          final (from, to) = (hand[i], hand[(i + 1) % hand.length]);
+          final way = to - from;
+          final bow = Offset(-way.dy, way.dx) * (_between(-.02, .02) * _wobble);
+          return Op.curveTo(
+            _d(from + way / 3 + bow),
+            _d(from + way * 2 / 3 + bow),
+            _d(to),
+          );
+        }(),
+    ];
+  }
+
   List<Offset> _circle(Offset centre, double radius, {double squash = 1}) => [
     for (var i = 0; i < 8; i++)
       centre +
@@ -916,6 +1012,8 @@ class _Scene {
     // Square corners belong to a scene that fills something else, such as a
     // window, so it has no frame of its own.
     if (corners != BorderRadius.zero) {
+      // The theme's own stream, which whatever was drawn last has moved on.
+      spec.drawConfig.randomizer.reset();
       _frame = RoughDrawing(
         Generator(spec.drawConfig, NoFiller()).roundedRectangle(
           1,
@@ -964,6 +1062,7 @@ class _Scene {
         ),
       );
     } else {
+      _sunrise = _actors.length;
       _actors.add(
         _Actor(
           RoughDrawing.layers([_glow(_g * .82), _sun(_g * .38)]),
@@ -975,6 +1074,22 @@ class _Scene {
     }
     if (spec.rainbow && !_colors.night) _drawRainbow(x);
     if (spec.clouds) _drawClouds(x);
+  }
+
+  /// Where the sun stands among the [_actors], when there is one.
+  int? _sunrise;
+
+  /// Lifts the sun where the far hill swells in front of it, so at least half
+  /// of it shows over [crest]. Under words that fill the width it stays low.
+  void _raiseSun(double Function(double x) crest) {
+    final index = _sunrise;
+    if (index == null || _under) return;
+    final sun = _actors[index];
+    final up = crest(sun.at.dx) - _g * .02;
+    if (up >= sun.at.dy) return;
+    final at = Offset(sun.at.dx, up);
+    _actors[index] = _Actor(sun.ink, at, end: sun.end, from: sun.from);
+    _taken.add(Rect.fromCircle(center: at, radius: _g * .66));
   }
 
   /// Above a meadow with no sky of its own, a tall scene still has stars at
@@ -1263,12 +1378,104 @@ class _Scene {
 
   // ----- Ground -----
 
+  /// Whether words fill the width of the sky, so a landmark has to stay below
+  /// the last line and leaves no room for one in the air.
+  bool get _under => spec.crowded && !spec.clouds;
+
+  /// The landmark, how tall it is drawn, where its foot stands, and the room
+  /// it takes. Null without one, or where the scene has no room for it.
+  late final ({
+    LandmarkGeometry shape,
+    double tall,
+    double x,
+    Rect box,
+  })?
+  _landmark = () {
+    final kind = spec.landmark;
+    if (kind == null) return null;
+    final shape = landmarkGeometry(kind);
+    if (!spec.hills && shape.ground != LandmarkGround.lawn) return null;
+    if (_under && shape.ground == LandmarkGround.sky) return null;
+    final foot = switch (shape.ground) {
+      LandmarkGround.sky => _horizon - _g * .25,
+      LandmarkGround.lawn => size.height - _g * .2,
+      LandmarkGround.hill || LandmarkGround.crest => size.height - _g * .68,
+    };
+    final tall = math.min(
+      _g * (shape.ground == LandmarkGround.sky ? .8 : 1) * (_under ? .62 : 1),
+      // Never past the top of a low scene.
+      (foot - _g * .1) / shape.top,
+    );
+    if (tall < _g * .3) return null;
+    final half = shape.half * tall;
+    final x = (size.width * spec.landmarkPosition)
+        .clamp(half, math.max(half, size.width - half))
+        .toDouble();
+    return (
+      shape: shape,
+      tall: tall,
+      x: x,
+      box: Rect.fromLTRB(x - half, foot - shape.top * tall, x + half, foot),
+    );
+  }();
+
+  /// Draws the landmark with its foot on [crest], when it stands on [ground].
+  void _build(LandmarkGround ground, double Function(double x) crest) {
+    final landmark = _landmark;
+    if (landmark == null || landmark.shape.ground != ground) return;
+    final (:shape, :tall, :x, box: _) = landmark;
+    final foot = crest(x);
+    // Drawn by a hand of its own, so putting one in redraws nothing else.
+    final hand = _random;
+    _random = math.Random(spec.seed);
+    Offset at(LandmarkPoint p) => Offset(
+      p.$1 * tall,
+      -p.$2 * tall +
+          (ground == LandmarkGround.crest ? crest(x + p.$1 * tall) - foot : 0),
+    );
+    _actors.add(
+      _Actor(
+        RoughDrawing.layers([
+          for (final part in shape.shapes)
+            () {
+              final points = [for (final point in part.points) at(point)];
+              final ops = part.smooth
+                  ? _smooth(points, closed: part.closed, wobble: .3)
+                  : _sides(points, closed: part.closed);
+              final color = _colors.landmark(part.paint);
+              return part.closed
+                  ? _ink(
+                      [ops],
+                      fill: color,
+                      color: _colors.ink,
+                      width: part.width,
+                      outlined: part.outlined,
+                    )
+                  : _ink(
+                      const [],
+                      color: color,
+                      width: part.width,
+                      strokes: [ops],
+                    );
+            }(),
+        ]),
+        Offset(x, foot),
+        start: .15,
+        end: .75,
+        from: ground == LandmarkGround.sky ? Offset(_g, 0) : Offset.zero,
+        grows: ground != LandmarkGround.sky,
+      ),
+    );
+    _random = hand;
+  }
+
   void _drawHills() {
     if (spec.hills) _drawFarHills();
     final near = _hill(crest: .38, sway: .1, span: 7.4, fill: 2);
     _actors.add(
       _Actor(near.ink, Offset.zero, end: .6, from: Offset(0, _g * .5)),
     );
+    _build(LandmarkGround.lawn, (x) => near.crest(x) + _g * .14);
     _tufts(near.crest);
     _daisies(near.crest);
     _plant(
@@ -1286,12 +1493,20 @@ class _Scene {
     _actors.add(
       _Actor(far.ink, Offset.zero, end: .5, from: Offset(0, _g * .3)),
     );
+    _raiseSun(far.crest);
+    // In the air, with a little of it between the basket and the hill.
+    _build(
+      LandmarkGround.sky,
+      (x) => math.min(_horizon, far.crest(x)) - _g * .1,
+    );
 
     final middle = _hill(crest: .7, sway: .12, span: 5.8, fill: 1);
     _actors.add(
       _Actor(middle.ink, Offset.zero, end: .55, from: Offset(0, _g * .4)),
     );
+    _build(LandmarkGround.hill, (x) => middle.crest(x) + _g * .06);
     _growTrees(middle.crest);
+    _build(LandmarkGround.crest, (x) => middle.crest(x) + _g * .04);
     // Small flowers further away fill the gaps between the near clumps.
     final clumps = _drifts;
     _plant(
@@ -1365,14 +1580,22 @@ class _Scene {
 
   /// The trees with room to stand: where, and how tall.
   late final List<({double x, double tall})> _treePlaces = () {
-    // Beside content that fills the width, a tree stays below its last line.
-    final tall = _g * (spec.crowded && !spec.clouds ? .58 : .98);
     final places = <({double x, double tall})>[];
     for (final spot in _treeSpots) {
       if (places.length == spec.trees) break;
       final x = size.width * (spec.rtl ? 1 - spot : spot);
+      // Under content, which fills the width or keeps to its start, a tree
+      // stays below the last line.
+      final under = spec.crowded && (!spec.clouds || spot < .5);
+      final tall = _g * (under ? .58 : .98);
       if (spec.sky && (x - _sunX).abs() < _g * .95) continue;
       if (_guestX case final guest? when (x - guest).abs() < _g * 1.15) {
+        continue;
+      }
+      if (_landmark case final landmark?
+          when landmark.shape.ground != LandmarkGround.crest &&
+              (x - landmark.x).abs() <
+                  landmark.shape.half * landmark.tall + tall * .42) {
         continue;
       }
       if (places.any((other) => (x - other.x).abs() < tall * .8)) continue;
@@ -1392,7 +1615,20 @@ class _Scene {
   late final List<({double x, double reach})> _standing = [
     for (final tree in _treePlaces) (x: tree.x, reach: tree.tall * .28),
     if (_guestX case final guest?) (x: guest, reach: _g * .84),
+    // Flowers may lean over the edge of a landmark, but would hide a small one.
+    if (_landmark case final landmark?
+        when _under && landmark.shape.ground != LandmarkGround.lawn)
+      (x: landmark.x, reach: landmark.shape.half * landmark.tall + _g * .1)
+    else if (_landmark case final landmark? when landmark.shape.clear > 0)
+      (x: landmark.x, reach: landmark.shape.clear * landmark.tall),
   ];
+
+  /// Whether the lawn at [x] is under a pond or a path.
+  bool _paved(double x) => switch (_landmark) {
+    final landmark? when landmark.shape.ground == LandmarkGround.lawn =>
+      (x - landmark.x).abs() < landmark.shape.half * landmark.tall,
+    _ => false,
+  };
 
   /// The room a tree's crown takes, on a hill about as tall as the middle
   /// one.
@@ -1430,9 +1666,7 @@ class _Scene {
     final crown = _colors.night
         ? WiredPalette.mix(blossom, _colors.sky, .78)
         : WiredPalette.mix(blossom, _colors.cloud, pale ? .24 : .72);
-    final bark = _colors.night
-        ? WiredPalette.mix(_colors.cloud, _colors.ink, .6)
-        : WiredPalette.mix(_colors.ink, blossom, .72);
+    final bark = _colors.bark;
 
     return RoughDrawing.layers([
       _ink(
@@ -1519,6 +1753,7 @@ class _Scene {
       final blade = _g * _between(.07, .11);
       // The guest's own grass covers these.
       if (_guestX case final guest? when (x - guest).abs() < _g * .8) continue;
+      if (_paved(x)) continue;
       _actors.add(
         _Actor(
           _ink(
@@ -1595,6 +1830,7 @@ class _Scene {
       x < size.width;
       x += _g * _between(.3, .9) / spec.density
     ) {
+      if (_paved(x)) continue;
       final radius = _g * _between(.022, .032);
       _actors.add(
         _Actor(

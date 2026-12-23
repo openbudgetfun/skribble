@@ -612,6 +612,9 @@ class ShowcaseList extends HookWidget {
   /// Who stands in that meadow.
   final MeadowFriend? guest;
 
+  /// What else is to be seen there.
+  final WiredMeadowLandmark? landmark;
+
   /// The sections, in reading order.
   final List<Widget> children;
 
@@ -622,6 +625,7 @@ class ShowcaseList extends HookWidget {
     required this.children,
     super.key,
     this.guest,
+    this.landmark,
     this.sky,
     this.rainbow = false,
   });
@@ -641,6 +645,7 @@ class ShowcaseList extends HookWidget {
           tagline: tagline,
           seed: seed,
           guest: guest,
+          landmark: landmark,
           sky: sky,
           rainbow: rainbow,
         );
@@ -868,6 +873,7 @@ class ShowcaseMeadow extends HookWidget {
     super.key,
     this.caption,
     this.guest,
+    this.landmark,
     this.sky,
     this.rainbow = false,
   });
@@ -890,6 +896,9 @@ class ShowcaseMeadow extends HookWidget {
   /// Who stands in the grass, so each page has a view of its own.
   final MeadowFriend? guest;
 
+  /// Where that friend lives: a pond for the frog, a market for the bull.
+  final WiredMeadowLandmark? landmark;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
@@ -907,7 +916,11 @@ class ShowcaseMeadow extends HookWidget {
         sunPosition: (roomy
             ? const [.84, .74, .9, .66]
             : const [.84, .8, .9, .8])[seed % 4],
-        trees: wide ? (rainbow ? 1 : 1 + seed % 3) : seed % 2,
+        trees: switch (landmark) {
+          WiredMeadowLandmark.pines || WiredMeadowLandmark.windmill => 0,
+          WiredMeadowLandmark.fence => wide ? 2 : 0,
+          _ => wide ? 1 : 0,
+        },
         rainbow: rainbow,
         skyWash: switch (sky) {
           null => null,
@@ -926,6 +939,13 @@ class ShowcaseMeadow extends HookWidget {
           final guest => ExcludeSemantics(
             child: MeadowFriendDrawing(guest, size: wide ? 114 : 84),
           ),
+        },
+        landmark: landmark,
+        landmarkPosition: switch (landmark) {
+          // A fence is long, so it starts beside the friend it keeps in.
+          WiredMeadowLandmark.fence => wide ? .67 : .59,
+          WiredMeadowLandmark.balloon => wide ? .7 : .62,
+          _ => wide ? const [.7, .6, .72, .84][seed % 4] : .5,
         },
         // Between the words and the trees, or in the clear corner a phone
         // leaves opposite the sun.

@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of progress indicators, dialogs, snack bars, tooltips and other feedback widgets.
@@ -25,12 +25,13 @@ class FeedbackPage extends HookWidget {
       appBar: WiredAppBar(
         contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
-        title: const Text('Feedback'),
+        title: const PageTitle('Feedback'),
       ),
       body: ShowcaseList(
         sky: 3,
         seed: 6,
         guest: MeadowFriend.chick,
+        landmark: WiredMeadowLandmark.balloon,
         tagline: 'Little notes that say how it’s going.',
         children: [
           ShowcaseSection(
@@ -385,7 +386,7 @@ class FeedbackPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 36,
+            index: 25,
             title: 'WiredBadge',
             children: [
               ComponentShowcase(

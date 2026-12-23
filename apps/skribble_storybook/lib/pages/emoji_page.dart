@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// The emoji each group tab shows.
@@ -53,7 +54,7 @@ class EmojiPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Emoji'),
+        title: const PageTitle('Emoji'),
       ),
       // One scroll view, so the header scrolls away with the grid and the
       // page still fits a phone at large text sizes.

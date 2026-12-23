@@ -47,7 +47,11 @@ void main() {
       await tester.drag(find.byType(CustomScrollView), const Offset(0, -2000));
       await tester.pumpAndSettle();
       expect(tester.getRect(meadow).bottom, 800);
-      expect(tester.getSize(meadow).height, 116);
+      expect(tester.getSize(meadow).height, 152);
+      expect(
+        tester.widget<WiredMeadow>(meadow).landmark,
+        WiredMeadowLandmark.windmill,
+      );
       expect(
         tester.getRect(find.byKey(content)).bottom,
         lessThanOrEqualTo(tester.getRect(meadow).top),

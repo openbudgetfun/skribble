@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Interactive controls for every axis of the bundled variable font.
@@ -24,7 +25,7 @@ class WiredVariableFontsPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('Variable fonts'),
+        title: const PageTitle('Variable fonts'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(24),

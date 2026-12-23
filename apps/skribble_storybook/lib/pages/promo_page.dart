@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/promo/promo_reel.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
@@ -21,7 +22,7 @@ class PromoPage extends HookWidget {
     return WiredScaffold(
       appBar: WiredAppBar(
         leading: const StorybookBackButton(),
-        title: const Text('The reel'),
+        title: const PageTitle('The reel'),
       ),
       body: Center(
         child: AspectRatio(

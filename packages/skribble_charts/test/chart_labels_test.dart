@@ -103,6 +103,22 @@ void main() {
       }
     }
 
+    test('price labels keep clear of the end edge', () {
+      final scene = _scene(candles: _candles(142));
+      final prices = _paintLabels(
+        scene,
+      ).where((label) => label.rect.left >= scene.priceRect.right);
+
+      expect(prices, isNotEmpty);
+      for (final label in prices) {
+        expect(
+          scene.size.width - label.rect.right,
+          greaterThanOrEqualTo(7.5),
+          reason: '${label.rect}',
+        );
+      }
+    });
+
     test('labels scale with the reader text size', () {
       final small = _scene(candles: _candles(142));
       final large = _scene(

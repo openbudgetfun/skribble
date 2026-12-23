@@ -79,8 +79,8 @@ class WiredThemeData {
   /// relies on this colour alone.
   final Color markerColor;
 
-  /// The fill of primary actions: `WiredFilledButton`s, the floating action
-  /// button, and badges. Defaults to [WiredPalette.tomato].
+  /// The fill of primary actions: `WiredFilledButton`s and the floating action
+  /// button. Defaults to [WiredPalette.tomato].
   ///
   /// Labels on it use [onAccentColor], so any accent stays legible.
   final Color accentColor;

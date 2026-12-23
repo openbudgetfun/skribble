@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
-
 import 'package:skribble_storybook/components/component_showcase.dart';
 import 'package:skribble_storybook/components/meadow_friend.dart';
+import 'package:skribble_storybook/components/page_title.dart';
 import 'package:skribble_storybook/widgets/storybook_back_button.dart';
 
 /// Gallery of cards, list tiles, scaffolds and other layout widgets.
@@ -22,13 +22,13 @@ class LayoutPage extends HookWidget {
       appBar: WiredAppBar(
         contentWidth: kShowcaseBarWidth,
         leading: const StorybookBackButton(),
-        title: const Text('Layout'),
+        title: const PageTitle('Layout'),
       ),
       body: ShowcaseList(
         sky: 2,
         seed: 7,
         guest: MeadowFriend.hedgehog,
-        rainbow: true,
+        landmark: WiredMeadowLandmark.windmill,
         tagline: 'Room for everything to grow.',
         children: [
           ShowcaseSection(

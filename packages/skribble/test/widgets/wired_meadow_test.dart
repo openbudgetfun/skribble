@@ -320,6 +320,218 @@ void main() {
       expect(dawn.at(corner).r, greaterThan(dawn.at(corner).b));
     });
 
+    group('landmark', () {
+      const wide = Size(760, 220);
+
+      /// A meadow with nothing but its hills and the landmark, if any.
+      Future<PaintedPixels> scene(
+        WidgetTester tester,
+        WiredMeadowLandmark? landmark, {
+        double position = .5,
+        bool hills = true,
+        bool sky = true,
+        double height = 180,
+        Widget? child,
+        TextDirection direction = TextDirection.ltr,
+        WiredThemeData? theme,
+        Size size = wide,
+      }) => paintWired(
+        tester,
+        WiredMeadow(
+          landmark: landmark,
+          landmarkPosition: position,
+          clouds: false,
+          visitors: false,
+          flowerDensity: 0,
+          hills: hills,
+          sky: sky,
+          height: height,
+          duration: _still,
+          child: child,
+        ),
+        theme: theme,
+        textDirection: direction,
+        surfaceSize: size,
+      );
+
+      /// The middle and the size of what differs between two scenes.
+      ({double x, int count}) difference(PaintedPixels a, PaintedPixels b) {
+        var (sum, count) = (0.0, 0);
+        bool same(int i) => (a.bytes[i] - b.bytes[i]).abs() < 4;
+        for (var i = 0; i < a.bytes.length; i += 4) {
+          if (same(i) && same(i + 1) && same(i + 2)) continue;
+          sum += (i ~/ 4) % a.width;
+          count++;
+        }
+        return (x: count == 0 ? 0 : sum / count / a.width, count: count);
+      }
+
+      testWidgets('every kind draws something of its own where it is asked', (
+        tester,
+      ) async {
+        final bare = await scene(tester, null);
+        final seen = <int>{};
+        for (final kind in WiredMeadowLandmark.values) {
+          final early = difference(
+            bare,
+            await scene(tester, kind, position: .3),
+          );
+          final late = difference(
+            bare,
+            await scene(tester, kind, position: .7),
+          );
+          expect(early.count, greaterThan(200), reason: '$kind');
+          expect(early.x, closeTo(.3, .1), reason: '$kind');
+          expect(late.x, closeTo(.7, .1), reason: '$kind');
+          seen.add(early.count);
+        }
+        expect(seen, hasLength(WiredMeadowLandmark.values.length));
+      });
+
+      testWidgets('is the same drawing every time, by day and by night', (
+        tester,
+      ) async {
+        for (final theme in [null, _night]) {
+          final one = await scene(
+            tester,
+            WiredMeadowLandmark.cottage,
+            theme: theme,
+          );
+          final two = await scene(
+            tester,
+            WiredMeadowLandmark.cottage,
+            theme: theme,
+          );
+          expect(difference(one, two).count, 0);
+          final bare = await scene(tester, null, theme: theme);
+          expect(difference(one, bare).count, greaterThan(200));
+        }
+      });
+
+      testWidgets('mirrors its place in a right-to-left layout', (
+        tester,
+      ) async {
+        const kind = WiredMeadowLandmark.windmill;
+        const direction = TextDirection.rtl;
+        final bare = await scene(tester, null, direction: direction);
+        final mill = await scene(
+          tester,
+          kind,
+          position: .2,
+          direction: direction,
+        );
+        expect(difference(bare, mill).x, closeTo(.8, .1));
+      });
+
+      testWidgets('without hills only what lies on the lawn is drawn', (
+        tester,
+      ) async {
+        final bare = await scene(tester, null, hills: false, sky: false);
+        for (final kind in WiredMeadowLandmark.values) {
+          final drawn = difference(
+            bare,
+            await scene(tester, kind, hills: false, sky: false),
+          );
+          final lies =
+              kind == WiredMeadowLandmark.pond ||
+              kind == WiredMeadowLandmark.path;
+          expect(drawn.count, lies ? greaterThan(200) : 0, reason: '$kind');
+        }
+      });
+
+      testWidgets('stays inside a low scene, and under words on a phone', (
+        tester,
+      ) async {
+        const phone = Size(360, 260);
+        const words = Text('Room for everything to grow, all spring long');
+        for (final kind in WiredMeadowLandmark.values) {
+          for (final size in const [Size(1, 1), Size(60, 40), phone]) {
+            await pumpWired(
+              tester,
+              WiredMeadow(
+                landmark: kind,
+                height: 0,
+                duration: _still,
+                child: size == phone ? words : null,
+              ),
+              surfaceSize: size,
+            );
+            expect(tester.takeException(), isNull, reason: '$kind at $size');
+          }
+
+          final bare = await scene(tester, null, child: words, size: phone);
+          final line = tester.getRect(find.byType(Text));
+          final drawn = await scene(tester, kind, child: words, size: phone);
+          for (var x = line.left; x < line.right; x += 2) {
+            for (var y = line.top; y < line.bottom; y += 2) {
+              final at = Offset(x, y);
+              expect(drawn.at(at), bare.at(at), reason: '$kind at $at');
+            }
+          }
+        }
+      });
+
+      testWidgets('trees and flowers leave it room', (tester) async {
+        Future<PaintedPixels> grove(int trees, double flowers) => paintWired(
+          tester,
+          WiredMeadow(
+            landmark: WiredMeadowLandmark.cottage,
+            landmarkPosition: .71,
+            clouds: false,
+            visitors: false,
+            trees: trees,
+            flowerDensity: flowers,
+            duration: _still,
+          ),
+          surfaceSize: wide,
+        );
+        final alone = await grove(0, 0);
+        final among = await grove(5, 2);
+        final meadow = tester.getRect(_meadow);
+        // The wall over the door, where a tree or a flower would show.
+        final wall = Offset(
+          meadow.left + meadow.width * .71,
+          meadow.bottom - 84 * .98,
+        );
+        for (final dx in const [-14.0, -7.0, 0.0, 7.0, 14.0]) {
+          final at = wall + Offset(dx, 0);
+          expect(among.at(at), alone.at(at), reason: '$at');
+        }
+      });
+    });
+
+    testWidgets('the sun shows at least half its face over the far hill', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.colorway(WiredColorway.sunny);
+      for (var seed = 1; seed <= 8; seed++) {
+        final pixels = await paintWired(
+          tester,
+          WiredMeadow(
+            seed: seed,
+            sunPosition: .5,
+            clouds: false,
+            visitors: false,
+            flowerDensity: 0,
+            duration: _still,
+          ),
+          theme: theme,
+          surfaceSize: const Size(760, 220),
+        );
+        final tall = pixels.count(
+          theme.markerColor,
+          within: Rect.fromCenter(
+            center: tester.getCenter(_meadow),
+            width: 1.5,
+            height: 220,
+          ),
+        );
+        // The sun's radius is 38% of the ground's 84 pixels, and a ray stands
+        // over it.
+        expect(tall, greaterThan(84 * .38 - 3), reason: 'Seed $seed');
+      }
+    });
+
     testWidgets('fits very small, very wide, and scaled layouts', (
       tester,
     ) async {
@@ -362,6 +574,7 @@ void main() {
       expect(() => WiredMeadow(flowerDensity: -1), throwsAssertionError);
       expect(() => WiredMeadow(trees: 13), throwsAssertionError);
       expect(() => WiredMeadow(guestPosition: 1.1), throwsAssertionError);
+      expect(() => WiredMeadow(landmarkPosition: -.1), throwsAssertionError);
     });
   });
 }

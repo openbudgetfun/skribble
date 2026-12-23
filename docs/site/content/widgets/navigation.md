@@ -164,16 +164,16 @@ HookBuilder(
 
 ### WiredNavigationDestination parameters
 
-| Parameter         | Type        | Default      | Description                                                                        |
-| ----------------- | ----------- | ------------ | ---------------------------------------------------------------------------------- |
-| `icon`            | `IconData`  | **required** | Default icon.                                                                      |
-| `selectedIcon`    | `IconData?` | `null`       | Icon shown when selected. Falls back to `icon`.                                    |
-| `label`           | `String`    | **required** | Text label below the icon, also read by screen readers.                            |
-| `tooltip`         | `String?`   | `null`       | Tooltip for screen readers. Defaults to `label` when the label is hidden.          |
-| `enabled`         | `bool`      | `true`       | A disabled destination dims, ignores taps, and leaves focus traversal.             |
-| `badge`           | `String?`   | `null`       | A hand-drawn badge on the icon: `'3'` for a count, `''` for a dot.                 |
-| `color`           | `Color?`    | `null`       | This destination's wash when selected, such as `theme.accentAt(i)`.                |
-| `isPrimaryAction` | `bool`      | `false`      | Keeps the icon on a disc of `color` or the theme's `accentColor`, selected or not. |
+| Parameter         | Type        | Default      | Description                                                                                         |
+| ----------------- | ----------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| `icon`            | `IconData`  | **required** | Default icon.                                                                                       |
+| `selectedIcon`    | `IconData?` | `null`       | Icon shown when selected. Falls back to `icon`.                                                     |
+| `label`           | `String`    | **required** | Text label below the icon, also read by screen readers.                                             |
+| `tooltip`         | `String?`   | `null`       | Tooltip for screen readers. Defaults to `label` when the label is hidden.                           |
+| `enabled`         | `bool`      | `true`       | A disabled destination dims, ignores taps, and leaves focus traversal.                              |
+| `badge`           | `String?`   | `null`       | A hand-drawn badge on the icon, filled with `theme.accentAt(0)`: `'3'` for a count, `''` for a dot. |
+| `color`           | `Color?`    | `null`       | This destination's wash when selected, such as `theme.accentAt(i)`.                                 |
+| `isPrimaryAction` | `bool`      | `false`      | Keeps the icon on a disc of `color` or the theme's `accentColor`, selected or not.                  |
 
 ### WiredNavigationBar parameters
 
@@ -279,15 +279,15 @@ HookBuilder(
 
 ### WiredNavigationRailDestination parameters
 
-| Parameter      | Type        | Default      | Description                                                               |
-| -------------- | ----------- | ------------ | ------------------------------------------------------------------------- |
-| `icon`         | `IconData`  | **required** | Default icon.                                                             |
-| `selectedIcon` | `IconData?` | `null`       | Icon when selected. Falls back to `icon`.                                 |
-| `label`        | `String`    | **required** | Text label, also read by screen readers.                                  |
-| `tooltip`      | `String?`   | `null`       | Tooltip for screen readers. Defaults to `label` when the label is hidden. |
-| `disabled`     | `bool`      | `false`      | A disabled destination dims, ignores taps, and leaves focus traversal.    |
-| `badge`        | `String?`   | `null`       | A hand-drawn badge on the icon: `'12'` for a count, `''` for a dot.       |
-| `color`        | `Color?`    | `null`       | This destination's wash when selected, such as `theme.accentAt(i)`.       |
+| Parameter      | Type        | Default      | Description                                                                                          |
+| -------------- | ----------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| `icon`         | `IconData`  | **required** | Default icon.                                                                                        |
+| `selectedIcon` | `IconData?` | `null`       | Icon when selected. Falls back to `icon`.                                                            |
+| `label`        | `String`    | **required** | Text label, also read by screen readers.                                                             |
+| `tooltip`      | `String?`   | `null`       | Tooltip for screen readers. Defaults to `label` when the label is hidden.                            |
+| `disabled`     | `bool`      | `false`      | A disabled destination dims, ignores taps, and leaves focus traversal.                               |
+| `badge`        | `String?`   | `null`       | A hand-drawn badge on the icon, filled with `theme.accentAt(0)`: `'12'` for a count, `''` for a dot. |
+| `color`        | `Color?`    | `null`       | This destination's wash when selected, such as `theme.accentAt(i)`.                                  |
 
 ### WiredNavigationRail parameters
 

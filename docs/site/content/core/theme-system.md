@@ -32,7 +32,7 @@ Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them
 | `fillColor`           | `Color`          | `WiredPalette.paper`                   | Interior fill color for shapes                                                  |
 | `washInkColor`        | `Color?`         | `null` (uses `fillColor`)              | The other ink `onColor` can choose for words on a wash; `inkOn` sets it         |
 | `markerColor`         | `Color`          | `WiredPalette.sunshine`                | Highlighter wash under selected things, with ink on top                         |
-| `accentColor`         | `Color`          | `WiredPalette.tomato`                  | Fill of primary actions: filled buttons, the FAB, and badges                    |
+| `accentColor`         | `Color`          | `WiredPalette.tomato`                  | Fill of primary actions: filled buttons and the FAB                             |
 | `activeColor`         | `Color`          | `WiredPalette.sky`                     | Fill of switched-on controls: switches, checkboxes, radios, sliders, progress   |
 | `accents`             | `List<Color>`    | The `WiredColorway.sunny` washes       | Vivid washes for colour-coding content; read one with `accentAt(index)`         |
 | `errorColor`          | `Color`          | `WiredPalette.cherry`                  | Ink for errors, 5.3:1 on paper                                                  |
