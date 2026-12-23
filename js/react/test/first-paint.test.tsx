@@ -30,7 +30,7 @@ describe("server rendering", () => {
     container.innerHTML = renderToString(<App />);
     document.body.append(container);
     const before = container.innerHTML;
-    const paths = [...container.querySelectorAll("path")];
+    const paths = Array.from(container.querySelectorAll("path"));
     const errors: unknown[] = [];
     const observer = new MutationObserver((records) => errors.push(...records));
     observer.observe(container, { subtree: true, childList: true, attributes: true, characterData: true });
@@ -45,7 +45,8 @@ describe("server rendering", () => {
     expect(errors).toEqual([]);
     expect(container.innerHTML).toBe(before);
     // The same path elements, not replacements.
-    expect([...container.querySelectorAll("path")]).toEqual(paths);
+    const hydrated = Array.from(container.querySelectorAll("path"));
+    expect(hydrated.every((path, index) => path === paths[index])).toBe(true);
     expect(paths.length).toBeGreaterThan(3);
     container.remove();
   });

@@ -36,7 +36,7 @@ describe("first paint", () => {
     root.innerHTML = await renderToString(app());
     document.body.append(root);
     const before = root.innerHTML;
-    const paths = [...root.querySelectorAll("path")];
+    const paths = Array.from(root.querySelectorAll("path"));
     const problems: unknown[] = [];
     const observer = new MutationObserver((records) => problems.push(...records));
     observer.observe(root, { subtree: true, childList: true, attributes: true, characterData: true });
@@ -56,7 +56,8 @@ describe("first paint", () => {
 
     expect(problems).toEqual([]);
     expect(root.innerHTML).toBe(before);
-    expect([...root.querySelectorAll("path")]).toEqual(paths);
+    const hydrated = Array.from(root.querySelectorAll("path"));
+    expect(hydrated.every((path, index) => path === paths[index])).toBe(true);
     expect(paths.length).toBeGreaterThan(3);
     root.remove();
   });
