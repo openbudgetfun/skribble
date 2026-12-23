@@ -131,6 +131,7 @@ void main() {
       for (final MapEntry(key: name, value: codePoint)
           in materialRoughFontCodePoints.entries) {
         final icon = lookupMaterialRoughIcon(
+          // The test walks the whole font, so the codepoint isn't a constant.
           // ignore: non_const_argument_for_const_parameter
           IconData(codePoint, fontFamily: 'MaterialIcons'),
         );
