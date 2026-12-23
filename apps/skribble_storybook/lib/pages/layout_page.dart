@@ -296,6 +296,8 @@ class LayoutPage extends HookWidget {
           ShowcaseSection(
             index: 25,
             title: 'WiredExpansionTile',
+            visitor: MeadowFriend.hedgehog,
+            visitorPosition: .3,
             children: [
               ComponentShowcase(
                 tail: 11,

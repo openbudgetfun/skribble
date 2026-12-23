@@ -95,6 +95,7 @@ class DataDisplayPage extends HookWidget {
           ShowcaseSection(
             index: 24,
             title: 'WiredDatePicker',
+            visitor: MeadowFriend.sheep,
             children: [
               ComponentShowcase(
                 title: 'Date picker',

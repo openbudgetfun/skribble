@@ -185,6 +185,8 @@ class NavigationPage extends HookWidget {
           ShowcaseSection(
             index: 48,
             title: 'WiredTabBar',
+            visitor: MeadowFriend.snail,
+            visitorPosition: .7,
             children: [
               ComponentShowcase(
                 tail: 10,

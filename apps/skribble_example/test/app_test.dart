@@ -10,6 +10,7 @@ import 'package:skribble_example/models/sketch_settings.dart';
 import 'package:skribble_example/pages/edit_page.dart';
 import 'package:skribble_example/widgets/drawer_menu.dart';
 import 'package:skribble_example/widgets/note_card.dart';
+import 'package:skribble_example/widgets/word_garden.dart';
 
 /// Wraps [child] in a [WiredMaterialApp] on day paper.
 Widget _wrapInApp(Widget child) {
@@ -406,6 +407,22 @@ void main() {
       );
       expect(card.note.wash, 1);
       semantics.dispose();
+    });
+
+    testWidgets('the preview comes into flower as the note is written', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_wrapInApp(const EditPage()));
+      await tester.pumpAndSettle();
+      int words() => tester.widget<WordGarden>(find.byType(WordGarden)).words;
+      expect(words(), 0);
+      await tester.enterText(find.byType(EditableText).first, 'Picnic plans');
+      await tester.pump();
+      expect(words(), 2);
+      await tester.enterText(find.byType(EditableText).last, 'Lemonade');
+      await tester.pump();
+      expect(words(), 3);
+      await tester.pumpAndSettle();
     });
 
     testWidgets(

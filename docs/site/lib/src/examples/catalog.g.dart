@@ -568,6 +568,11 @@ final Map<String, ExampleDefinition> examples = {
     source: "const WiredMeadow(\n  landmark: WiredMeadowLandmark.windmill,\n  landmarkPosition: .4,\n  child: Text('Room to grow', style: TextStyle(fontSize: 22)),\n)",
     edits: [],
   ),
+  'meadow-strip': ExampleDefinition(
+    builder: _meadowStrip,
+    source: "WiredCard(\n  height: null,\n  padding: const EdgeInsets.all(3),\n  child: ClipRRect(\n    borderRadius: BorderRadius.circular(13),\n    child: WiredMeadow(\n      sky: false,\n      hills: false,\n      visitors: false,\n      height: 72,\n      groundHeight: 46,\n      borderRadius: BorderRadius.zero,\n      guestPosition: .8,\n      guest: WiredEmoji.named('hedgehog', size: 48),\n      child: Text(settings.label),\n    ),\n  ),\n)",
+    edits: [ExampleEdit(390, 404, ExampleParameter.label)],
+  ),
   'app-bar': ExampleDefinition(
     builder: _appBar,
     source: "WiredAppBar(title: Text(settings.label))",

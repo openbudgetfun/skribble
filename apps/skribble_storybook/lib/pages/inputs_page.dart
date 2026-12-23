@@ -248,7 +248,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 10,
+            index: 65,
             title: 'WiredRadio',
             children: [
               ComponentShowcase(
@@ -287,6 +287,8 @@ class InputsPage extends HookWidget {
           ShowcaseSection(
             index: 20,
             title: 'WiredToggle',
+            visitor: MeadowFriend.mailbox,
+            visitorPosition: .1,
             children: [
               ComponentShowcase(
                 tail: 6,

@@ -187,6 +187,8 @@ class _ButtonsGallery extends HookWidget {
           ShowcaseSection(
             index: 4,
             title: 'WiredTextButton',
+            visitor: MeadowFriend.rabbit,
+            visitorPosition: .14,
             children: [
               ComponentShowcase(
                 tail: 8,
@@ -284,7 +286,7 @@ class _ButtonsGallery extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 6,
+            index: 50,
             title: 'WiredIconButton',
             children: [
               ComponentShowcase(
@@ -401,16 +403,19 @@ class _ButtonsGallery extends HookWidget {
                     WiredFloatingActionButton.small(
                       icon: Icons.local_florist,
                       tooltip: 'Plant',
+                      backgroundColor: theme.accentAt(0),
                       onPressed: demo('Add'),
                     ),
                     WiredFloatingActionButton(
                       icon: Icons.water_drop,
                       tooltip: 'Water',
+                      backgroundColor: theme.accentAt(3),
                       onPressed: demo('Water'),
                     ),
                     WiredFloatingActionButton.large(
                       icon: Icons.wb_sunny,
                       tooltip: 'Shine',
+                      backgroundColor: theme.accentAt(4),
                       onPressed: demo('Add'),
                     ),
                   ],

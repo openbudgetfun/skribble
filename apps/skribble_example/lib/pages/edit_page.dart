@@ -8,6 +8,7 @@ import 'package:skribble_example/widgets/meadow_page.dart';
 import 'package:skribble_example/widgets/note_card.dart';
 import 'package:skribble_example/widgets/panel_title.dart';
 import 'package:skribble_example/widgets/tinted_card.dart';
+import 'package:skribble_example/widgets/word_garden.dart';
 
 /// The names of the theme's washes a note can be coloured in with, in the
 /// order of `WiredThemeData.accentAt`. A new note starts in mint.
@@ -142,6 +143,9 @@ class EditPage extends HookWidget {
                   ? 'Your words will bloom here.'
                   : contentController.text,
               wash: selectedWash.value,
+            ),
+            words: WordGarden.count(
+              '${titleController.text} ${contentController.text}',
             ),
           ),
           const SizedBox(height: 16),

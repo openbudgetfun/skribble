@@ -259,6 +259,8 @@ class SelectionPage extends HookWidget {
           ShowcaseSection(
             index: 57,
             title: 'WiredActionChip',
+            visitor: MeadowFriend.squirrel,
+            visitorPosition: .46,
             children: [
               ComponentShowcase(
                 title: 'Action chip',
