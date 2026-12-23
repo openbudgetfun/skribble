@@ -87,8 +87,21 @@ void main() {
     expect(next, 0x110000);
   });
 
-  test('a changed font makes the generated files stale', () {
+  test('a changed font stops the sync until the core is rebuilt', () {
     final changed = Uint8List.fromList(source)..last ^= 0xFF;
+    final recorded = File('${root.path}/$webFontCoreSourcePath')
+        .readAsStringSync();
+    expect(() => checkCoreSource(source, recorded), returnsNormally);
+    expect(
+      () => checkCoreSource(changed, recorded),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          contains('--subset'),
+        ),
+      ),
+    );
     expect(
       render(font: changed)[rustWebFontPath],
       isNot(render()[rustWebFontPath]),

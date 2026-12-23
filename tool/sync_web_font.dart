@@ -14,8 +14,9 @@
 // The core WOFF2 is committed at design/fonts/SkribbleNoto-core.woff2 and
 // rebuilt with `--subset`, which needs `pyftsubset` (fontTools with Brotli,
 // in `devenv shell`). Everything else needs only the Dart SDK, so `--check`
-// runs anywhere. The generated files record the TTF's size and hash, so a
-// changed font fails the check until the core is rebuilt.
+// runs anywhere. `--subset` records the size and hash of the TTF it read
+// beside the core, and every other run stops when the TTF is no longer that
+// one, so new metrics are never paired with the letters of an old font.
 //
 // Usage (from the repository root):
 //   dart run tool/sync_web_font.dart
@@ -32,6 +33,10 @@ const String webFontSourcePath =
 
 /// The committed Latin core subset of [webFontSourcePath].
 const String webFontCorePath = 'design/fonts/SkribbleNoto-core.woff2';
+
+/// Which version of [webFontSourcePath] the core was made from, as
+/// [describeWebFont] puts it. Only `--subset` writes it.
+const String webFontCoreSourcePath = 'design/fonts/SkribbleNoto-core.source';
 
 /// The authored design tokens, which name the default family.
 const String webFontTokensPath = 'design/tokens.json';
@@ -159,8 +164,7 @@ Future<void> main(List<String> arguments) async {
           stderr.writeln('Stale generated web font constants: $path');
         }
         stderr.writeln(
-          "Run 'dart run tool/sync_web_font.dart' to regenerate them, with "
-          '--subset if the font changed.',
+          "Run 'dart run tool/sync_web_font.dart' to regenerate them.",
         );
         exitCode = 1;
       }
@@ -196,13 +200,38 @@ Future<void> subsetCore(Directory root) async {
   if (result.exitCode != 0) {
     throw FileSystemException('pyftsubset failed:\n${result.stderr}');
   }
+  final source = File('${root.path}/$webFontSourcePath').readAsBytesSync();
+  File(
+    '${root.path}/$webFontCoreSourcePath',
+  ).writeAsStringSync('${describeWebFont(source)}\n');
+}
+
+/// The size and hash that identify one version of [webFontSourcePath].
+String describeWebFont(Uint8List source) =>
+    'SkribbleNoto-Regular.ttf: ${source.length} bytes, '
+    'fnv1a64 ${_fingerprint(source)}';
+
+/// Throws when the core was made from another version of the font than
+/// [source], according to the [recorded] description beside it.
+void checkCoreSource(Uint8List source, String recorded) {
+  if (recorded.trim() == describeWebFont(source)) return;
+  throw const FormatException(
+    '$webFontSourcePath has changed since $webFontCorePath was made from it. '
+    "Run 'dart run tool/sync_web_font.dart --subset' inside `devenv shell` "
+    'to rebuild it.',
+  );
 }
 
 /// Writes (or, with [check], compares) every generated file. Returns the
 /// paths written, or the stale paths in check mode.
 List<String> syncWebFont(Directory root, {bool check = false}) {
+  final source = File('${root.path}/$webFontSourcePath').readAsBytesSync();
+  checkCoreSource(
+    source,
+    File('${root.path}/$webFontCoreSourcePath').readAsStringSync(),
+  );
   final files = renderWebFontFiles(
-    source: File('${root.path}/$webFontSourcePath').readAsBytesSync(),
+    source: source,
     core: File('${root.path}/$webFontCorePath').readAsBytesSync(),
     tokens: File('${root.path}/$webFontTokensPath').readAsStringSync(),
   );
@@ -427,9 +456,7 @@ Map<String, String> renderWebFontFiles({
     'd.fonts.add(new FontFace("$family",b,',
     '{unicodeRange:"$coreRange",display:"swap"}))}catch(e){}})();',
   ].join();
-  final provenance =
-      'SkribbleNoto-Regular.ttf: ${source.length} bytes, '
-      'fnv1a64 ${_fingerprint(source)}';
+  final provenance = describeWebFont(source);
 
   final familyValue = (
     'FontFamily',
