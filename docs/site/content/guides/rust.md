@@ -165,10 +165,19 @@ let chart = CandlestickChart {
 	kind: SeriesKind::Candles,
 	overlays: vec![Overlay::Sma(20), Overlay::Bollinger { period: 20, deviations: 2.0 }],
 	show_volume: true,
+	show_latest_price: true,
 	..CandlestickChart::new(candles)
 };
 let drawing = chart.drawing(360.0, 220.0)?;
+
+// The drawing holds no text: write these beside it, each centred on its `y`.
+for tick in chart.price_ticks(360.0, 220.0)? {
+	println!("{} at {}", tick.label, tick.y);
+}
+let latest = chart.latest_price(360.0, 220.0)?;
 ```
+
+Every chart is ruled at round values, and `price_ticks` or, on `LineChart` and `BarChart`, `value_ticks` names them. `show_latest_price` draws a dashed line at the last close in the colour of its candle, or of the line on a line or an area, which end in a dot there, and `latest_price` says where to write it. The paper between Bollinger Bands is tinted with their colour.
 
 Candles and bars at least six pixels wide are coloured in like the rest of skribble: `rise_wash` under hatching for a rise, a flat `fall_wash` for a fall, and an ink `outline` round both, so the two differ in texture as well as colour. Narrower ones draw their lines in `rise` and `fall`. `LineChart` draws a line through values or points, and marks each one where there is room, and `BarChart` draws bars growing from zero (lay its `labels()` out under the plot yourself). `ChartTheme` holds the paper, grid, rise, fall, and indicator tones; its default `ChartTheme::SKRIBBLE` is Notebook's white paper and indigo ink with lilac rules, and `ChartTheme::from_theme(theme)` matches Flutter's `WiredChartStyle.fromTheme`. The `indicators` module computes `sma`, `ema`, `bollinger`, `rsi`, and `macd` with the same numbers as the Flutter [`skribble_charts`](charts) package.
 

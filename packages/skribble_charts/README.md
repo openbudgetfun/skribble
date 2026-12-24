@@ -61,7 +61,9 @@ Constrain the chart's width and height. The application owns and disposes its co
 
 Drag to pan, pinch or scroll to zoom, and tap/long press to inspect. Keyboard arrows select candles, plus/minus zoom, and End returns to the latest candle. Ctrl/Cmd+Z undoes drawing edits, Ctrl/Cmd+Shift+Z redoes, Delete removes the selected drawing, and Escape cancels an unfinished edit. Screen-reader zoom actions expose their next values. Selected OHLC values remain visible as text.
 
-Price boundaries and wick endpoints do not move with roughness. Candle textures have stable seeds and reduce detail at dense zoom levels. Price geometry does not animate. `WiredChartStyle` supplies paper, ink, up/down, grid, and indicator colors independently of the host's theme; `WiredChartStyle.fromTheme(theme)` derives them from a skribble theme, including dark ones.
+Price boundaries and wick endpoints do not move with roughness. Candle textures have stable seeds and reduce detail at dense zoom levels. Price geometry does not animate. Without a `style`, the chart draws in the nearest skribble theme, including dark ones. `WiredChartStyle` supplies paper, ink, up/down, grid, marker, and indicator colors independently of it, and `WiredChartStyle.fromTheme(theme)` derives them from a theme so you can change a few.
+
+The axes count in round prices and UTC times. A dashed line and a slip on the price axis mark the last close; set `showLatestPrice: false` to leave them off. A chart focused with the keyboard shows a focus ring inside its edge.
 
 ## History, streams, and intervals
 

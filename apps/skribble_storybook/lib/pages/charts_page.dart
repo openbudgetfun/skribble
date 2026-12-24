@@ -197,11 +197,22 @@ class ChartsPage extends HookWidget {
                           child: Padding(
                             // A phone gives the room to the plot.
                             padding: gutter >= 24
-                                ? const EdgeInsets.fromLTRB(12, 12, 12, 20)
-                                : const EdgeInsets.fromLTRB(4, 12, 4, 16),
+                                ? const EdgeInsets.fromLTRB(12, 16, 12, 12)
+                                : const EdgeInsets.fromLTRB(4, 14, 4, 8),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
+                                Padding(
+                                  // In line with the names of the indicators,
+                                  // which the chart letters right below.
+                                  padding: const EdgeInsetsDirectional.only(
+                                    start: 14,
+                                  ),
+                                  child: _ChartKey(
+                                    key: const ValueKey('chart-key'),
+                                    style: style,
+                                  ),
+                                ),
                                 SizedBox(
                                   height: 380 + panes.value.length * 110,
                                   child: WiredFinancialChart(
@@ -221,18 +232,6 @@ class ChartsPage extends HookWidget {
                                       tool.value = WiredChartDrawingTool.none;
                                       status.value = 'Drawing added. Drag its handles to adjust it.';
                                     },
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Padding(
-                                  // Under the plot's own left edge.
-                                  padding: const EdgeInsetsDirectional.only(
-                                    start: 8,
-                                  ),
-                                  child: _ChartKey(
-                                    key: const ValueKey('chart-key'),
-                                    style: style,
-                                    overlays: overlays.value,
                                   ),
                                 ),
                               ],
@@ -622,16 +621,15 @@ class ChartsPage extends HookWidget {
   }
 }
 
-/// What the chart's colours, hatching and lines stand for.
+/// What the chart's colours and hatching stand for. The chart names its own
+/// indicators.
 class _ChartKey extends HookWidget {
   const _ChartKey({
     required this.style,
-    required this.overlays,
     super.key,
   });
 
   final WiredChartStyle style;
-  final List<WiredChartIndicator> overlays;
 
   @override
   Widget build(BuildContext context) {
@@ -660,18 +658,6 @@ class _ChartKey extends HookWidget {
       children: [
         entry(box(style.riseWash ?? style.rise, hatched: true), 'Up'),
         entry(box(style.fallWash ?? style.fall, hatched: false), 'Down'),
-        for (final (i, overlay) in overlays.indexed)
-          entry(
-            Container(
-              width: 20,
-              height: 3,
-              decoration: BoxDecoration(
-                color: style.indicatorColor(i),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            overlay.label,
-          ),
       ],
     );
   }

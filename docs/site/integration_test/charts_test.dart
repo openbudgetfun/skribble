@@ -52,7 +52,7 @@ void main() {
         maxScrolls: 40,
       );
       final chart = $.tester.widget<WiredFinancialChart>($(DocsKeys.chart));
-      if (chart.style.roughness != .5 ||
+      if (chart.style!.roughness != .5 ||
           chart.controller.candles[chart.controller.selectedIndex!].time !=
               selectedTime ||
           source != displayedSource ||
@@ -60,7 +60,7 @@ void main() {
           !source.contains('WiredFinancialChart')) {
         throw StateError(
           'The browser chart and copied source did not retain the edited example: '
-          'roughness=${chart.style.roughness}; '
+          'roughness=${chart.style!.roughness}; '
           'selected=${chart.controller.candles[chart.controller.selectedIndex!].time}; '
           'expected=$selectedTime; '
           'sourceAmount=$sourceAmountMatches; '

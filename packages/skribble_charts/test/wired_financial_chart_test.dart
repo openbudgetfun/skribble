@@ -1,7 +1,10 @@
+import 'dart:ui' show Paragraph;
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/src/chart_annotations.dart';
 import 'package:skribble_charts/src/chart_controller.dart';
 import 'package:skribble_charts/src/chart_data.dart';
@@ -58,7 +61,8 @@ Future<void> _pumpChart(
   double textScale = 1,
   String annotationLabel = '',
   bool showDetails = true,
-  WiredChartStyle style = const WiredChartStyle(),
+  WiredChartStyle? style = const WiredChartStyle(),
+  bool showLatestPrice = true,
   ValueChanged<WiredChartCandle?>? onSelected,
 }) async {
   await tester.pumpWidget(
@@ -83,6 +87,7 @@ Future<void> _pumpChart(
                 semanticLabel: 'SOL price in US dollars',
                 showSelectionDetails: showDetails,
                 style: style,
+                showLatestPrice: showLatestPrice,
                 onCandleSelected: onSelected,
               ),
             ),
@@ -858,6 +863,158 @@ void main() {
     },
   );
 
+  testWidgets('without a style the chart takes the nearest theme', (
+    tester,
+  ) async {
+    final controller = _controller();
+    addTearDown(controller.dispose);
+    await _pumpChart(tester, controller, style: null);
+    expect(
+      _scene(tester).style,
+      WiredChartStyle.fromTheme(WiredThemeData()),
+    );
+
+    final night = WiredThemeData.colorway(
+      WiredColorway.berry,
+      brightness: Brightness.dark,
+    );
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: MediaQuery(
+          data: const MediaQueryData(),
+          child: WiredTheme(
+            data: night,
+            child: WiredFinancialChart(controller: controller),
+          ),
+        ),
+      ),
+    );
+    expect(_scene(tester).style, WiredChartStyle.fromTheme(night));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the latest price can be left off', (tester) async {
+    final controller = _controller();
+    addTearDown(controller.dispose);
+    await _pumpChart(tester, controller);
+    expect(_scene(tester).latest?.candle, controller.candles.last);
+    await _pumpChart(tester, controller, showLatestPrice: false);
+    expect(_scene(tester).latest, isNull);
+  });
+
+  group('the focus ring', () {
+    final ring = find.byWidgetPredicate(
+      (widget) =>
+          widget is WiredCanvas && widget.painter is WiredRoundedRectangleBase,
+    );
+
+    testWidgets('shows for the keyboard and goes when focus leaves', (
+      tester,
+    ) async {
+      final controller = _controller();
+      addTearDown(controller.dispose);
+      await _pumpChart(tester, controller);
+      expect(ring, findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      // There is nothing to tab from here, so carry the focus over.
+      Focus.of(tester.element(find.byKey(_plotKey))).requestFocus();
+      await tester.pump();
+      await tester.pump();
+      expect(ring, findsOneWidget);
+      expect(
+        tester.getSize(ring),
+        tester.getSize(find.byKey(_plotKey)),
+      );
+      FocusManager.instance.primaryFocus!.unfocus();
+      await tester.pump();
+      await tester.pump();
+      expect(ring, findsNothing);
+    });
+
+    testWidgets('stays away from a press until a key is used', (tester) async {
+      final controller = _controller();
+      addTearDown(controller.dispose);
+      await _pumpChart(tester, controller);
+      await tester.tapAt(
+        _point(tester, .5, .5),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pump();
+      expect(controller.selectedIndex, isNotNull);
+      expect(ring, findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pump();
+      expect(ring, findsOneWidget);
+      await tester.tapAt(
+        _point(tester, .4, .5),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pump();
+      expect(ring, findsNothing);
+    });
+  });
+
+  testWidgets('a drawing asks for its second point on a marker slip', (
+    tester,
+  ) async {
+    final controller = _controller();
+    final editor = WiredChartAnnotations();
+    addTearDown(controller.dispose);
+    addTearDown(editor.dispose);
+    await _pumpChart(
+      tester,
+      controller,
+      annotations: editor,
+      tool: WiredChartDrawingTool.trendLine,
+      style: null,
+    );
+    await tester.tapAt(_point(tester, .3, .5));
+    await tester.pump();
+    final prompt = find.text('Tap the second point');
+    expect(prompt, findsOneWidget);
+    final slip = tester.widget<DecoratedBox>(
+      find.ancestor(of: prompt, matching: find.byType(DecoratedBox)).first,
+    );
+    expect(
+      (slip.decoration as BoxDecoration).color,
+      WiredThemeData().markerColor,
+    );
+    await tester.tapAt(_point(tester, .7, .4));
+    await tester.pump();
+    expect(prompt, findsNothing);
+    expect(editor.annotations, hasLength(1));
+  });
+
+  testWidgets('a picked candle writes its price and time over the axes', (
+    tester,
+  ) async {
+    final controller = _controller();
+    addTearDown(controller.dispose);
+    await _pumpChart(tester, controller, style: null);
+    await tester.tapAt(_point(tester, .5, .5));
+    await tester.pump();
+
+    final scene = _scene(tester);
+    final candle = controller.candles[controller.selectedIndex!];
+    final slips = tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .expand((paint) => [?paint.painter, ?paint.foregroundPainter])
+        .firstWhere((painter) => '${painter.runtimeType}'.contains('Interact'));
+    final canvas = _SlipCanvas();
+    slips.paint(canvas, scene.size);
+    // Price first, then the time under its candle.
+    expect(canvas.lettering, hasLength(2));
+    final [price, time] = canvas.lettering;
+    expect(price.left, greaterThan(scene.priceRect.right));
+    expect(
+      price.center.dy,
+      closeTo(scene.yForPrice(candle.close), 1),
+    );
+    expect(time.center.dx, closeTo(scene.xForTime(candle.time), 1));
+    expect(time.top, greaterThan(scene.plotBottom));
+  });
+
   testWidgets('axis labels follow the reader text size up to double', (
     tester,
   ) async {
@@ -868,4 +1025,16 @@ void main() {
     await _pumpChart(tester, controller, textScale: 3);
     expect(_scene(tester).textScaler.scale(10), 20);
   });
+}
+
+/// Records where text lands, ignoring all other drawing.
+class _SlipCanvas implements Canvas {
+  final lettering = <Rect>[];
+
+  @override
+  void drawParagraph(Paragraph paragraph, Offset offset) =>
+      lettering.add(offset & Size(paragraph.longestLine, paragraph.height));
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => null;
 }

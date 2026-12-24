@@ -23,17 +23,32 @@ use crate::charts::geometry::values_range;
 use crate::charts::indicators;
 use crate::charts::ink::ChartInk;
 use crate::charts::ink::LAYER_GRID;
+use crate::charts::ink::LAYER_MARK;
 use crate::charts::ink::SKETCH_WEIGHT;
+use crate::charts::ticks::AxisTick;
+use crate::charts::ticks::axis_ticks;
+use crate::charts::ticks::axis_value;
 use crate::colorway::Rgba;
-
-/// Vertical grid lines across the price pane.
-const GRID_STEPS: [f64; 3] = [0.25, 0.5, 0.75];
+use crate::colorway::mix;
+use crate::colorway::night_tint;
 
 /// The narrowest candle or bar with room for its own outline.
 const ROOMY: f64 = 6.0;
 
-/// The width of a chart's own line, and of the overlays over its candles.
-const LINE_WIDTH: f32 = 2.2;
+/// The width of a chart's own line.
+const LINE_WIDTH: f32 = 2.6;
+
+/// The width of the overlays drawn over a price.
+const OVERLAY_WIDTH: f32 = 2.2;
+
+/// The widest line of an OHLC bar.
+const BAR_WIDTH: f64 = 2.6;
+
+/// How much of an overlay's colour soaks into the paper between its bands.
+const BAND_TINT: f64 = 0.13;
+
+/// The length of a dash that marks the latest price, and of the gap after it.
+const DASH: (f64, f64) = (6.0, 5.0);
 
 /// The least room between two values for a dot on each of them.
 const DOT_ROOM: f64 = 16.0;
@@ -104,6 +119,10 @@ pub struct CandlestickChart {
 	pub overlays: Vec<Overlay>,
 	/// Draws volume bars below the price pane.
 	pub show_volume: bool,
+	/// Marks the last close with a dashed line across the price pane, and with
+	/// a dot at the end of a line or an area. [`Self::latest_price`] says where
+	/// to write its price.
+	pub show_latest_price: bool,
 	/// Chooses the wobble. The same seed always draws the same chart.
 	pub seed: i64,
 	/// The colours and line weight to draw with.
@@ -118,8 +137,98 @@ impl CandlestickChart {
 			kind: SeriesKind::default(),
 			overlays: Vec::new(),
 			show_volume: false,
+			show_latest_price: false,
 			seed: 1,
 			theme: ChartTheme::SKRIBBLE,
+		}
+	}
+
+	/// The round prices ruled across the chart, from the lowest up, for a
+	/// renderer to write beside a drawing of the same size.
+	///
+	/// ```
+	/// use skribble_core::charts::Candle;
+	/// use skribble_core::charts::CandlestickChart;
+	///
+	/// let chart = CandlestickChart::new(vec![Candle::new(1, 10.0, 12.0, 9.0, 11.0, 100.0)]);
+	/// let ticks = chart.price_ticks(320.0, 200.0).expect("a positive size");
+	/// let labels: Vec<&str> = ticks.iter().map(|tick| tick.label.as_str()).collect();
+	/// assert_eq!(labels, ["9", "10", "11", "12"]);
+	/// ```
+	///
+	/// # Errors
+	///
+	/// [`ChartSizeError`] when `width` or `height` is not a positive, finite
+	/// number.
+	///
+	/// # Panics
+	///
+	/// Panics when an overlay's period is zero.
+	pub fn price_ticks(&self, width: f32, height: f32) -> Result<Vec<AxisTick>, ChartSizeError> {
+		check_size(width, height)?;
+		let layout = self.layout(width, height);
+		Ok(layout.ticks())
+	}
+
+	/// The last close and where it stands, or nothing without a candle. It is
+	/// written at most one decimal finer than [`Self::price_ticks`].
+	///
+	/// # Errors
+	///
+	/// [`ChartSizeError`] when `width` or `height` is not a positive, finite
+	/// number.
+	///
+	/// # Panics
+	///
+	/// Panics when an overlay's period is zero.
+	pub fn latest_price(
+		&self,
+		width: f32,
+		height: f32,
+	) -> Result<Option<AxisTick>, ChartSizeError> {
+		check_size(width, height)?;
+		let layout = self.layout(width, height);
+		let last = layout.candles.last();
+		Ok(last.map(|candle| axis_value(&layout.geometry.price, candle.close)))
+	}
+
+	/// Whether the last close is marked in the colour of a rise, or nothing
+	/// without a candle. A line or an area is drawn in that colour, so it always
+	/// is, and candles and bars take the colour of the last one.
+	pub fn latest_rises(&self) -> Option<bool> {
+		let last = self.candles.iter().rfind(|candle| candle.is_finite())?;
+		let line = matches!(self.kind, SeriesKind::Line | SeriesKind::Area);
+		Some(line || last.is_bullish())
+	}
+
+	fn layout(&self, width: f32, height: f32) -> PriceLayout {
+		let candles: Vec<Candle> = self
+			.candles
+			.iter()
+			.copied()
+			.filter(Candle::is_finite)
+			.collect();
+		let closes: Vec<f64> = candles.iter().map(|candle| candle.close).collect();
+		let overlays = overlay_lines(&self.overlays, &closes, self.theme);
+		let bounds = overlays
+			.iter()
+			.flat_map(|overlay| &overlay.lines)
+			.fold(price_range(&candles), |bounds, line| {
+				extend_bounds(bounds, &line.values)
+			});
+		let (min, max) = bounds.map_or((0.0, 1.0), |(min, max)| padded_range(min, max, 0.06));
+		let geometry = ChartGeometry::new(
+			f64::from(width),
+			f64::from(height),
+			candles.len(),
+			min,
+			max,
+			self.show_volume,
+		);
+		PriceLayout {
+			candles,
+			overlays,
+			geometry,
 		}
 	}
 
@@ -138,51 +247,44 @@ impl CandlestickChart {
 		let Self {
 			kind,
 			show_volume,
+			show_latest_price,
 			seed,
 			theme,
 			..
 		} = *self;
-
-		let candles: Vec<Candle> = self
-			.candles
-			.iter()
-			.copied()
-			.filter(Candle::is_finite)
-			.collect();
-		let closes: Vec<f64> = candles.iter().map(|candle| candle.close).collect();
-		let lines = overlay_lines(&self.overlays, &closes, theme);
-		let bounds = lines.iter().fold(price_range(&candles), |bounds, line| {
-			extend_bounds(bounds, &line.values)
-		});
-		let (min, max) = bounds.map_or((0.0, 1.0), |(min, max)| padded_range(min, max, 0.06));
-		let geometry = ChartGeometry::new(
-			f64::from(width),
-			f64::from(height),
-			candles.len(),
-			min,
-			max,
-			show_volume,
-		);
+		let layout = self.layout(width, height);
+		let PriceLayout {
+			candles,
+			overlays,
+			geometry,
+		} = &layout;
 
 		let mut ink = ChartInk::new(width, height);
 		ink.background(theme.background);
-		draw_rules(&mut ink, geometry.plot, theme);
+		draw_rules(&mut ink, geometry.plot, &layout.ticks(), theme);
+		for overlay in overlays {
+			draw_band(&mut ink, overlay, geometry, theme);
+		}
 		if show_volume {
-			draw_volume(&mut ink, &candles, &geometry, theme, seed);
+			draw_volume(&mut ink, candles, geometry, theme, seed);
 		}
 		match kind {
 			SeriesKind::Candles | SeriesKind::Ohlc => {
-				draw_candles(&mut ink, &candles, &geometry, theme, seed, kind);
+				draw_candles(&mut ink, candles, geometry, theme, seed, kind);
 			}
 			SeriesKind::Line | SeriesKind::Area => {
-				draw_close_series(&mut ink, &candles, &geometry, theme, seed, kind);
+				draw_close_series(&mut ink, candles, geometry, theme, seed, kind);
 			}
 		}
-		for (index, line) in lines.iter().enumerate() {
+		if show_latest_price {
+			draw_latest(&mut ink, candles, geometry, theme, seed, kind);
+		}
+		let lines = overlays.iter().flat_map(|overlay| &overlay.lines);
+		for (index, line) in lines.enumerate() {
 			draw_values(
 				&mut ink,
 				&line.values,
-				&geometry,
+				geometry,
 				line.tone,
 				line.width,
 				seed.wrapping_add(index as i64 * 31),
@@ -226,6 +328,38 @@ impl LineChart {
 		}
 	}
 
+	/// The round values ruled across the chart, from the lowest up, for a
+	/// renderer to write beside a drawing of the same size.
+	///
+	/// # Errors
+	///
+	/// [`ChartSizeError`] when `width` or `height` is not a positive, finite
+	/// number.
+	pub fn value_ticks(&self, width: f32, height: f32) -> Result<Vec<AxisTick>, ChartSizeError> {
+		check_size(width, height)?;
+		let plot = ChartGeometry::plot_only(f64::from(width), f64::from(height));
+		let scale = self.scale(plot);
+		Ok(scale.map_or_else(Vec::new, |scale| axis_ticks(&scale)))
+	}
+
+	/// The values the line covers, over the height of `plot`.
+	fn scale(&self, plot: Rect) -> Option<PriceScale> {
+		let range = match &self.series {
+			LineSeries::Values(values) => values_range(values),
+			LineSeries::Points(points) => {
+				let heights: Vec<f64> = points
+					.iter()
+					.filter(|(x, y)| x.is_finite() && y.is_finite())
+					.map(|(_, y)| *y)
+					.collect();
+				values_range(&heights)
+			}
+		};
+		let (min, max) = range?;
+		let (min, max) = padded_range(min, max, 0.06);
+		Some(PriceScale::new(min, max, plot.y, plot.bottom()))
+	}
+
 	/// The chart drawn on a `width` by `height` canvas.
 	///
 	/// # Errors
@@ -238,13 +372,15 @@ impl LineChart {
 		let mut ink = ChartInk::new(width, height);
 		ink.background(theme.background);
 		let plot = ChartGeometry::plot_only(f64::from(width), f64::from(height));
-		draw_rules(&mut ink, plot, theme);
+		let scale = self.scale(plot);
+		if let Some(scale) = &scale {
+			draw_rules(&mut ink, plot, &axis_ticks(scale), theme);
+		}
 		draw_rule(&mut ink, plot, plot.bottom(), theme.grid);
 
 		match &self.series {
 			LineSeries::Values(values) => {
-				let (min, max) = values_range(values)
-					.map_or((0.0, 1.0), |(min, max)| padded_range(min, max, 0.06));
+				let (min, max) = scale.map_or((0.0, 1.0), |scale| (scale.min, scale.max));
 				let geometry = ChartGeometry::new(
 					f64::from(width),
 					f64::from(height),
@@ -278,14 +414,12 @@ impl LineChart {
 					.copied()
 					.filter(|(x, y)| x.is_finite() && y.is_finite())
 					.collect();
-				if let (Some((x_min, x_max)), Some((y_min, y_max))) = (
+				if let (Some((x_min, x_max)), Some(y_scale)) = (
 					values_range(&finite.iter().map(|(x, _)| *x).collect::<Vec<_>>()),
-					values_range(&finite.iter().map(|(_, y)| *y).collect::<Vec<_>>()),
+					scale,
 				) {
 					let (x_min, x_max) = padded_range(x_min, x_max, 0.04);
-					let (y_min, y_max) = padded_range(y_min, y_max, 0.06);
 					let x_scale = LinearScale::new(x_min, x_max, plot.x, plot.right());
-					let y_scale = PriceScale::new(y_min, y_max, plot.y, plot.bottom());
 					let mapped: Vec<Point> = finite
 						.iter()
 						.map(|(x, y)| Point::new(x_scale.position(*x), y_scale.y(*y)))
@@ -348,6 +482,36 @@ impl BarChart {
 			.map(|(label, _)| label.as_str())
 	}
 
+	/// The round values ruled across the plot, from the lowest up, for a
+	/// renderer to write beside a drawing of the same size.
+	///
+	/// # Errors
+	///
+	/// [`ChartSizeError`] when `width` or `height` is not a positive, finite
+	/// number.
+	pub fn value_ticks(&self, width: f32, height: f32) -> Result<Vec<AxisTick>, ChartSizeError> {
+		check_size(width, height)?;
+		let plot = ChartGeometry::plot_only(f64::from(width), f64::from(height));
+		Ok(axis_ticks(&self.scale(plot)))
+	}
+
+	/// The values of the bars that are drawn, left to right.
+	fn values(&self) -> impl Iterator<Item = f64> {
+		self.bars
+			.iter()
+			.map(|(_, value)| *value)
+			.filter(|value| value.is_finite())
+	}
+
+	/// The values the bars cover, with zero, over the height of `plot`.
+	fn scale(&self, plot: Rect) -> PriceScale {
+		let (min, max) = self.values().fold((0.0_f64, 0.0_f64), |(min, max), value| {
+			(min.min(value), max.max(value))
+		});
+		let (min, max) = padded_range(min, max, 0.04);
+		PriceScale::new(min, max, plot.y, plot.bottom())
+	}
+
 	/// The plot drawn on a `width` by `height` canvas, without the labels.
 	///
 	/// # Errors
@@ -357,21 +521,9 @@ impl BarChart {
 	pub fn drawing(&self, width: f32, height: f32) -> Result<InkDrawing, ChartSizeError> {
 		check_size(width, height)?;
 		let Self { seed, theme, .. } = *self;
-		let values: Vec<f64> = self
-			.bars
-			.iter()
-			.map(|(_, value)| *value)
-			.filter(|value| value.is_finite())
-			.collect();
-		let mut min = 0.0_f64;
-		let mut max = 0.0_f64;
-		for value in &values {
-			min = min.min(*value);
-			max = max.max(*value);
-		}
-		let (min, max) = padded_range(min, max, 0.04);
+		let values: Vec<f64> = self.values().collect();
 		let plot = ChartGeometry::plot_only(f64::from(width), f64::from(height));
-		let price = PriceScale::new(min, max, plot.y, plot.bottom());
+		let price = self.scale(plot);
 		let baseline = price.y(0.0);
 		let slot = if values.is_empty() {
 			0.0
@@ -382,7 +534,10 @@ impl BarChart {
 
 		let mut ink = ChartInk::new(width, height);
 		ink.background(theme.background);
-		draw_rules(&mut ink, plot, theme);
+		let mut ticks = axis_ticks(&price);
+		// Zero has a line of its own.
+		ticks.retain(|tick| tick.value != 0.0);
+		draw_rules(&mut ink, plot, &ticks, theme);
 		draw_rule(
 			&mut ink,
 			plot,
@@ -406,6 +561,30 @@ impl BarChart {
 	}
 }
 
+/// A price chart's data, and where each part of it stands.
+struct PriceLayout {
+	candles: Vec<Candle>,
+	overlays: Vec<OverlayLines>,
+	geometry: ChartGeometry,
+}
+
+impl PriceLayout {
+	fn ticks(&self) -> Vec<AxisTick> {
+		// A chart without a candle has no prices to write.
+		if self.candles.is_empty() {
+			return Vec::new();
+		}
+		axis_ticks(&self.geometry.price)
+	}
+}
+
+/// One overlay's lines. The space between the first and the last line of a
+/// `band` is tinted.
+struct OverlayLines {
+	lines: Vec<OverlayLine>,
+	band: bool,
+}
+
 /// One overlay line resolved against the theme.
 struct OverlayLine {
 	values: Vec<Option<f64>>,
@@ -413,38 +592,38 @@ struct OverlayLine {
 	width: f32,
 }
 
-fn overlay_lines(overlays: &[Overlay], closes: &[f64], theme: ChartTheme) -> Vec<OverlayLine> {
-	let mut lines = Vec::new();
+fn overlay_lines(overlays: &[Overlay], closes: &[f64], theme: ChartTheme) -> Vec<OverlayLines> {
+	let mut resolved = Vec::new();
 	for (index, overlay) in overlays.iter().enumerate() {
 		let tone = theme.indicator(index);
-		match *overlay {
-			Overlay::Sma(period) => lines.push(OverlayLine {
-				values: indicators::sma(closes, period),
-				tone,
-				width: LINE_WIDTH,
-			}),
-			Overlay::Ema(period) => lines.push(OverlayLine {
-				values: indicators::ema(closes, period),
-				tone,
-				width: LINE_WIDTH,
-			}),
+		let line = |values, width| OverlayLine {
+			values,
+			tone,
+			width,
+		};
+		resolved.push(match *overlay {
+			Overlay::Sma(period) => OverlayLines {
+				lines: vec![line(indicators::sma(closes, period), OVERLAY_WIDTH)],
+				band: false,
+			},
+			Overlay::Ema(period) => OverlayLines {
+				lines: vec![line(indicators::ema(closes, period), OVERLAY_WIDTH)],
+				band: false,
+			},
 			Overlay::Bollinger { period, deviations } => {
 				let bands = indicators::bollinger(closes, period, deviations);
-				for (values, width) in [
-					(bands.upper, LINE_WIDTH * 0.7),
-					(bands.middle, LINE_WIDTH),
-					(bands.lower, LINE_WIDTH * 0.7),
-				] {
-					lines.push(OverlayLine {
-						values,
-						tone,
-						width,
-					});
+				OverlayLines {
+					lines: vec![
+						line(bands.upper, OVERLAY_WIDTH * 0.7),
+						line(bands.middle, OVERLAY_WIDTH),
+						line(bands.lower, OVERLAY_WIDTH * 0.7),
+					],
+					band: true,
 				}
 			}
-		}
+		});
 	}
-	lines
+	resolved
 }
 
 fn extend_bounds(bounds: Option<(f64, f64)>, values: &[Option<f64>]) -> Option<(f64, f64)> {
@@ -462,10 +641,84 @@ fn extend_bounds(bounds: Option<(f64, f64)>, values: &[Option<f64>]) -> Option<(
 	bounds
 }
 
-/// The ruled lines behind the data.
-fn draw_rules(ink: &mut ChartInk, plot: Rect, theme: ChartTheme) {
-	for step in GRID_STEPS {
-		draw_rule(ink, plot, plot.y + plot.height * step, theme.grid);
+/// The ruled lines behind the data, one at each round value.
+fn draw_rules(ink: &mut ChartInk, plot: Rect, ticks: &[AxisTick], theme: ChartTheme) {
+	for tick in ticks {
+		draw_rule(ink, plot, tick.y, theme.grid);
+	}
+}
+
+/// Tints the paper between the outer lines of an overlay's band.
+fn draw_band(
+	ink: &mut ChartInk,
+	overlay: &OverlayLines,
+	geometry: &ChartGeometry,
+	theme: ChartTheme,
+) {
+	let [first, .., last] = overlay.lines.as_slice() else {
+		return;
+	};
+	if !overlay.band {
+		return;
+	}
+	let edges: Vec<(Point, Point)> = first
+		.values
+		.iter()
+		.zip(&last.values)
+		.enumerate()
+		.filter_map(|(index, (upper, lower))| {
+			let x = geometry.index.x(index as f64);
+			let at = |value: Option<f64>| {
+				value
+					.filter(|value| value.is_finite())
+					.map(|value| Point::new(x, geometry.price.y(value)))
+			};
+			Some((at(*upper)?, at(*lower)?))
+		})
+		.collect();
+	if edges.len() < 2 {
+		return;
+	}
+	let there = edges.iter().map(|(upper, _)| *upper);
+	let back = edges.iter().rev().map(|(_, lower)| *lower);
+	let outline: Vec<Point> = there.chain(back).collect();
+	ink.wash(&outline, soaked(first.tone, theme.background, BAND_TINT));
+}
+
+/// Marks the last close with a dashed line, and with a dot at the end of a
+/// line or an area.
+fn draw_latest(
+	ink: &mut ChartInk,
+	candles: &[Candle],
+	geometry: &ChartGeometry,
+	theme: ChartTheme,
+	seed: i64,
+	kind: SeriesKind,
+) {
+	let Some(last) = candles.last() else { return };
+	let y = geometry.price.y(last.close);
+	let line = matches!(kind, SeriesKind::Line | SeriesKind::Area);
+	let tone = if line || last.is_bullish() {
+		theme.rise
+	} else {
+		theme.fall
+	};
+	let plot = geometry.plot;
+	let (dash, gap) = DASH;
+	let mut x = plot.x;
+	while x < plot.right() {
+		let end = (x + dash).min(plot.right());
+		ink.exact_line((x, y), (end, y), tone, 1.3, LAYER_MARK);
+		x += dash + gap;
+	}
+	if let (true, Some(outline)) = (line, theme.outline) {
+		ink.dot(
+			seed,
+			theme.roughness,
+			Point::new(geometry.index.x((candles.len() - 1) as f64), y),
+			theme.rise_wash,
+			(outline, theme.stroke_width),
+		);
 	}
 }
 
@@ -490,6 +743,25 @@ fn tint(wash: Tone, paper: Tone) -> Tone {
 			..Palette::LIGHT
 		}
 		.tint(wash)
+	};
+	Tone {
+		light: on(paper.light, wash.light),
+		dark: on(paper.dark, wash.dark),
+	}
+}
+
+/// `amount` of `wash` soaked into the chart's `paper`.
+fn soaked(wash: Tone, paper: Tone, amount: f64) -> Tone {
+	let on = |paper: Rgba, wash: Rgba| {
+		let palette = Palette {
+			paper,
+			..Palette::LIGHT
+		};
+		if palette.is_night() {
+			night_tint(wash, paper, amount)
+		} else {
+			mix(wash, paper, amount)
+		}
 	};
 	Tone {
 		light: on(paper.light, wash.light),
@@ -567,6 +839,15 @@ fn draw_candles(
 	kind: SeriesKind,
 ) {
 	let width = geometry.index.candle_width();
+	let pen = if kind == SeriesKind::Ohlc {
+		// A bar is all line, so its pen is as wide as the bar has room for.
+		let slot = geometry.index.width / geometry.index.count.max(1) as f64;
+		(slot * 0.2)
+			.min(BAR_WIDTH)
+			.max(f64::from(theme.stroke_width)) as f32
+	} else {
+		theme.stroke_width
+	};
 	for (index, candle) in candles.iter().enumerate() {
 		let x = geometry.index.x(index as f64);
 		let tone = if candle.is_bullish() {
@@ -588,7 +869,7 @@ fn draw_candles(
 			FillStyle::None,
 			None,
 			0.0,
-			Some((line, theme.stroke_width)),
+			Some((line, pen)),
 			|generator| generator.line(x, high, x, low),
 		);
 		if kind == SeriesKind::Ohlc {
@@ -600,7 +881,7 @@ fn draw_candles(
 				FillStyle::None,
 				None,
 				0.0,
-				Some((tone, theme.stroke_width)),
+				Some((tone, pen)),
 				|generator| generator.line(x - width / 2.0, open, x, open),
 			);
 			ink.shape(
@@ -609,7 +890,7 @@ fn draw_candles(
 				FillStyle::None,
 				None,
 				0.0,
-				Some((tone, theme.stroke_width)),
+				Some((tone, pen)),
 				|generator| generator.line(x, close, x + width / 2.0, close),
 			);
 		} else {
@@ -667,15 +948,7 @@ fn draw_close_series(
 				let right = polygon[polygon.len() - 1].x;
 				polygon.push(Point::new(right, geometry.plot.bottom()));
 				polygon.push(Point::new(left, geometry.plot.bottom()));
-				ink.shape(
-					seed,
-					theme.roughness,
-					FillStyle::Solid,
-					Some(tint(theme.rise_wash, theme.background)),
-					0.0,
-					None,
-					|generator| generator.polygon(&polygon),
-				);
+				ink.wash(&polygon, tint(theme.rise_wash, theme.background));
 				ink.shape(
 					seed,
 					theme.roughness,
@@ -892,6 +1165,136 @@ mod tests {
 		.expect("valid");
 		assert!(busy.paths.len() > plain.paths.len());
 		assert!(tones(&busy).contains(&ChartTheme::SKRIBBLE.indicator(0)));
+	}
+
+	fn stroke(drawing: &InkDrawing, tone: Tone) -> Option<(&str, f32)> {
+		drawing.paths.iter().find_map(|path| match path.paint {
+			InkPaint::Stroke { tone: found, width } if found == tone => {
+				Some((path.data.as_str(), width))
+			}
+			_ => None,
+		})
+	}
+
+	#[test]
+	fn every_chart_is_ruled_at_the_values_it_names() {
+		let theme = ChartTheme::SKRIBBLE;
+		let prices = CandlestickChart::new(candles());
+		let line = LineChart::new(vec![12.0, 41.0, 27.0]);
+		let points = LineChart::new(vec![(0.0, 12.0), (3.0, 41.0), (4.0, f64::NAN)]);
+		let bars = BarChart::new(vec![("Up".to_owned(), 4.0), ("Down".to_owned(), -2.0)]);
+		for (drawing, ticks) in [
+			(
+				prices.drawing(320.0, 200.0),
+				prices.price_ticks(320.0, 200.0),
+			),
+			(line.drawing(320.0, 200.0), line.value_ticks(320.0, 200.0)),
+			(
+				points.drawing(320.0, 200.0),
+				points.value_ticks(320.0, 200.0),
+			),
+			(bars.drawing(320.0, 200.0), bars.value_ticks(320.0, 200.0)),
+		] {
+			let (drawing, ticks) = (drawing.expect("valid"), ticks.expect("valid"));
+			let (rules, _) = stroke(&drawing, theme.grid).expect("a grid");
+			assert!(ticks.len() >= 3, "{ticks:?}");
+			for tick in ticks {
+				let height = skribble_rough::format_number(tick.y, 2);
+				// Zero on a bar chart is drawn in ink instead.
+				let ruled = rules.contains(&format!("M 8 {height} L"));
+				assert!(ruled || tick.value == 0.0, "{tick:?} in {rules}");
+			}
+		}
+	}
+
+	#[test]
+	fn a_chart_without_data_names_no_values() {
+		let prices = CandlestickChart::new(Vec::new());
+		assert_eq!(prices.price_ticks(320.0, 200.0), Ok(Vec::new()));
+		assert_eq!(prices.latest_price(320.0, 200.0), Ok(None));
+		assert_eq!(prices.latest_rises(), None);
+		assert_eq!(
+			LineChart::new(vec![f64::NAN]).value_ticks(320.0, 200.0),
+			Ok(Vec::new())
+		);
+		assert!(prices.price_ticks(0.0, 200.0).is_err());
+		assert!(prices.latest_price(0.0, 200.0).is_err());
+		assert!(LineChart::new(vec![1.0]).value_ticks(0.0, 1.0).is_err());
+		assert!(BarChart::new(Vec::new()).value_ticks(0.0, 1.0).is_err());
+	}
+
+	#[test]
+	fn the_latest_price_is_dashed_in_the_colour_of_its_candle() {
+		let theme = ChartTheme::SKRIBBLE;
+		let chart = |count: usize, kind| CandlestickChart {
+			show_latest_price: true,
+			kind,
+			..CandlestickChart::new(candles()[..count].to_vec())
+		};
+		for (count, tone, label) in [(2, theme.rise, "12.0"), (3, theme.fall, "11.0")] {
+			let chart = chart(count, SeriesKind::Candles);
+			let drawing = chart.drawing(320.0, 200.0).expect("valid");
+			let (dashes, width) = stroke(&drawing, tone).expect("dashes");
+			let latest = chart.latest_price(320.0, 200.0).expect("valid");
+			let latest = latest.expect("a candle");
+			let height = skribble_rough::format_number(latest.y, 2);
+			assert_eq!(latest.label, label);
+			assert_eq!(width, 1.3);
+			assert!(dashes.matches(&format!(" {height} L ")).count() > 20);
+			assert_eq!(chart.latest_rises(), Some(count == 2));
+			let plain = CandlestickChart {
+				show_latest_price: false,
+				..chart
+			};
+			let plain = plain.drawing(320.0, 200.0).expect("valid");
+			assert_eq!(stroke(&plain, tone), None);
+		}
+		// A line and an area end in a dot.
+		for kind in [SeriesKind::Line, SeriesKind::Area] {
+			let drawing = chart(3, kind).drawing(320.0, 200.0).expect("valid");
+			let last = drawing.paths.last().expect("ink");
+			assert_eq!(last.paint.tone(), theme.outline.expect("ink"), "{kind:?}");
+		}
+	}
+
+	#[test]
+	fn bollinger_bands_tint_the_paper_between_them() {
+		let theme = ChartTheme::SKRIBBLE;
+		let chart = |overlay| {
+			CandlestickChart {
+				overlays: vec![overlay],
+				..CandlestickChart::new(candles())
+			}
+			.drawing(320.0, 200.0)
+			.expect("valid")
+		};
+		let band = InkPaint::Fill(soaked(theme.indicator(0), theme.background, BAND_TINT));
+		let bollinger = |period| Overlay::Bollinger {
+			period,
+			deviations: 2.0,
+		};
+		// Straight on the paper, under the grid and the candles.
+		assert_eq!(chart(bollinger(2)).paths[1].paint, band);
+		// One interval is too few to tint between.
+		assert_ne!(chart(bollinger(3)).paths[1].paint, band);
+		assert_ne!(chart(Overlay::Sma(2)).paths[1].paint, band);
+	}
+
+	#[test]
+	fn ohlc_bars_take_a_pen_as_wide_as_they_have_room_for() {
+		let theme = ChartTheme::SKRIBBLE;
+		let pen = |width: f32| {
+			let drawing = CandlestickChart {
+				kind: SeriesKind::Ohlc,
+				..CandlestickChart::new(candles())
+			}
+			.drawing(width, 200.0)
+			.expect("valid");
+			stroke(&drawing, theme.rise).expect("a bar").1
+		};
+		assert_eq!(pen(320.0), 2.6);
+		assert_eq!(pen(46.0), 2.0);
+		assert_eq!(pen(20.0), theme.stroke_width);
 	}
 
 	#[test]

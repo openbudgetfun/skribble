@@ -85,7 +85,7 @@ void main() {
       expect(chart.overlays.single.label, 'SMA 5');
       expect(chart.panes.single, isA<WiredVolumePane>());
       expect(chart.series, WiredPriceSeries.candlesticks);
-      expect(chart.style.roughness, .3);
+      expect(chart.style!.roughness, .3);
       expect(tester.takeException(), isNull);
     },
   );
@@ -98,7 +98,7 @@ void main() {
       await _tap(tester, 'Show line');
       expect((await _chart(tester)).series, WiredPriceSeries.line);
       await _tap(tester, 'Crisp strokes');
-      expect((await _chart(tester)).style.handDrawn, isFalse);
+      expect((await _chart(tester)).style!.handDrawn, isFalse);
       await _tap(tester, 'Hide average');
       expect((await _chart(tester)).overlays, isEmpty);
       await _tap(tester, 'Show candles');
@@ -108,7 +108,7 @@ void main() {
       expect(chart.controller, same(controller));
       expect(chart.controller.candles, hasLength(24));
       expect(chart.series, WiredPriceSeries.candlesticks);
-      expect(chart.style.handDrawn, isTrue);
+      expect(chart.style!.handDrawn, isTrue);
       expect(chart.overlays.single.label, 'SMA 5');
       expect(tester.takeException(), isNull);
     },
@@ -180,7 +180,7 @@ void main() {
       await tester.scrollUntilVisible(input, 200, scrollable: _scrollable);
       await tester.enterText(input, '1');
       await tester.pumpAndSettle();
-      expect((await _chart(tester)).style.roughness, .5);
+      expect((await _chart(tester)).style!.roughness, .5);
       final code = find.byKey(DocsKeys.exampleCode('chart-interactive'));
       await tester.scrollUntilVisible(code, 200, scrollable: _scrollable);
       final source = tester.widget<CodeView>(code).code;

@@ -10,26 +10,18 @@ const Key _chartKey = ValueKey<String>('storybook-financial-chart');
 const Key _scrollKey = ValueKey<String>('charts-page-scroll');
 
 /// A chart control's label, within the chart page's scroll view so the
-/// storybook toolbar's own choices (such as "Night") never match. The key
-/// over the chart names the same indicators, but is not a control.
+/// storybook toolbar's own choices (such as "Night") never match.
 Finder _label(String text) => find.descendant(
   of: find.byKey(_scrollKey),
-  matching: find.byElementPredicate((element) {
-    final widget = element.widget;
-    if (widget is! Text ||
-        !RegExp(
+  matching: find.byWidgetPredicate(
+    (widget) =>
+        widget is Text &&
+        RegExp(
           '^(?:✓ )?${RegExp.escape(text)}'
           r'$',
-        ).hasMatch(widget.data ?? '')) {
-      return false;
-    }
-    var control = true;
-    element.visitAncestorElements((ancestor) {
-      if (ancestor.widget.key == const ValueKey('chart-key')) control = false;
-      return control;
-    });
-    return control;
-  }, description: 'control "$text"'),
+        ).hasMatch(widget.data ?? ''),
+    description: 'control "$text"',
+  ),
 );
 Finder get _scrollable => find
     .descendant(
@@ -105,7 +97,7 @@ void main() {
       final chart = await _chart(tester);
       expect(chart.controller.candles, hasLength(360));
       expect(chart.series, WiredPriceSeries.candlesticks);
-      expect(chart.style.handDrawn, isTrue);
+      expect(chart.style!.handDrawn, isTrue);
       expect(chart.panes.single, isA<WiredVolumePane>());
       await tester.tap(find.bySemanticsLabel('Back'));
       await tester.pumpAndSettle();
@@ -137,13 +129,13 @@ void main() {
     }
 
     await _tap(tester, 'Ink', up: true);
-    expect((await _chart(tester)).style.handDrawn, isFalse);
+    expect((await _chart(tester)).style!.handDrawn, isFalse);
     await _tap(tester, 'Night', up: true);
     final night = await _chart(tester);
-    expect(night.style.background, WiredPalette.night);
-    expect(night.style.handDrawn, isFalse);
+    expect(night.style!.background, WiredPalette.night);
+    expect(night.style!.handDrawn, isFalse);
     await _tap(tester, 'Ink', up: true);
-    expect((await _chart(tester)).style.handDrawn, isTrue);
+    expect((await _chart(tester)).style!.handDrawn, isTrue);
     expect(tester.takeException(), isNull);
   });
 
@@ -237,7 +229,7 @@ void main() {
         selected,
       );
       expect(restored.series, WiredPriceSeries.line);
-      expect(restored.style.handDrawn, isFalse);
+      expect(restored.style!.handDrawn, isFalse);
       await tester.scrollUntilVisible(
         find.text('Workspace restored, including your drawings.'),
         250,

@@ -35,9 +35,13 @@ let note = View()
 	.child(Text("The garden opens at nine"));
 ```
 
+## Numbers beside a chart
+
+`show_prices` on a `WiredCandlestickChart` writes round prices in a gutter on the right, one for each ruled line, and marks the last close with a dashed line and its price on a slip. `show_values` does the same for the values of a `WiredLineChart` or a `WiredBarChart`. The gutter is part of the `width` you give, so the chart keeps its size. Assistive technology hears the chart's `label` alone, so name what the chart shows there.
+
 ## Charts and maps on a phone
 
-A chart shrinks whole when its parent is narrower than its `width`. Candles are coloured in from about six pixels each, so show fewer on a phone: put a wide chart in `hidden md:flex` and one with fewer candles in `md:hidden`. A map keeps its size, because its pins stay on their places, and is cut off at the edges where there is less room, so give a phone a map of its own shape in the same way. `Camera::fit` frames the same places in both. Where pins crowd each other, the one further south stands in front, while Tab still moves through them in the order you list them.
+A chart shrinks whole when its parent is narrower than its `width`, while the numbers beside it keep their size. Candles are coloured in from about six pixels each, so show fewer on a phone: put a wide chart in `hidden md:flex` and one with fewer candles in `md:hidden`. A map keeps its size, because its pins stay on their places, and is cut off at the edges where there is less room, so give a phone a map of its own shape in the same way. `Camera::fit` frames the same places in both. Where pins crowd each other, the one further south stands in front, while Tab still moves through them in the order you list them.
 
 `MapStyle::tinted(theme.tint_at(3), theme)` puts a map on coloured land, and `with_tone(theme.accent_at(i))` colours a park, a river, or a route.
 

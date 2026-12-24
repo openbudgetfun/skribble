@@ -19,16 +19,19 @@ use crate::Tone;
 /// Sketched fill lines are a little lighter than outlines.
 pub(crate) const SKETCH_WEIGHT: f32 = 0.65;
 
-/// Paint order: the paper goes down first, then the grid, fills, hatch
-/// strokes, outlines, overlay lines, and finally the dots on them.
+/// Paint order: the paper goes down first, then washes, the grid, the mark at
+/// the latest price, fills, hatch strokes, outlines, overlay lines, and finally
+/// the dots on them.
 pub(crate) const LAYER_BACKGROUND: u8 = 0;
-pub(crate) const LAYER_GRID: u8 = 1;
-pub(crate) const LAYER_FILL: u8 = 2;
-pub(crate) const LAYER_SKETCH: u8 = 3;
-pub(crate) const LAYER_OUTLINE: u8 = 4;
-pub(crate) const LAYER_OVERLAY: u8 = 5;
-pub(crate) const LAYER_DOT: u8 = 6;
-pub(crate) const LAYER_DOT_LINE: u8 = 7;
+pub(crate) const LAYER_WASH: u8 = 1;
+pub(crate) const LAYER_GRID: u8 = 2;
+pub(crate) const LAYER_MARK: u8 = 3;
+pub(crate) const LAYER_FILL: u8 = 4;
+pub(crate) const LAYER_SKETCH: u8 = 5;
+pub(crate) const LAYER_OUTLINE: u8 = 6;
+pub(crate) const LAYER_OVERLAY: u8 = 7;
+pub(crate) const LAYER_DOT: u8 = 8;
+pub(crate) const LAYER_DOT_LINE: u8 = 9;
 
 /// How one path is painted.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -69,6 +72,22 @@ impl ChartInk {
 	pub(crate) fn background(&mut self, tone: Tone) {
 		let path = rect_path(0.0, 0.0, f64::from(self.width), f64::from(self.height));
 		self.add(&path, PaintKind::Fill(tone), LAYER_BACKGROUND);
+	}
+
+	/// Colours in the exact area inside `outline`, under the grid.
+	pub(crate) fn wash(&mut self, outline: &[Point], tone: Tone) {
+		let corners: Vec<String> = outline
+			.iter()
+			.map(|point| {
+				format!(
+					"{} {}",
+					format_number(point.x, 2),
+					format_number(point.y, 2)
+				)
+			})
+			.collect();
+		let path = format!("M {} Z", corners.join(" L "));
+		self.add(&path, PaintKind::Fill(tone), LAYER_WASH);
 	}
 
 	/// Draws an exact, un-wobbled line. The grid uses these so it never
