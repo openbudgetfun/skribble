@@ -8,6 +8,16 @@ import 'package:latlong2/latlong.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_maps/src/wired_map_camera.dart';
 
+/// How far the ink that holds a route in shows on each side of it, and how far
+/// the paper round that ink does.
+const double _kRouteLine = 1;
+const double _kRouteRim = 2;
+
+/// How much of an area's colour lies under its hatching, by day and by night.
+/// Streets and names still show through.
+const double _kAreaWash = .3;
+const double _kAreaNightWash = .72;
+
 /// Base type for hand-drawn geographic features.
 @immutable
 sealed class WiredMapFeature {
@@ -25,6 +35,9 @@ sealed class WiredMapFeature {
 }
 
 /// A precise route with a continuous, round-capped ink stroke.
+///
+/// A line of the theme's ink holds its colour in, and a rim of paper parts it
+/// from the streets under it.
 @immutable
 class WiredMapPolyline extends WiredMapFeature {
   /// Creates a map polyline without displacing its geographic points.
@@ -37,7 +50,7 @@ class WiredMapPolyline extends WiredMapFeature {
     this.seed = 41,
   }) : assert(strokeWidth > 0, 'strokeWidth must be positive');
 
-  /// The stroke color, or the active Wired theme border color.
+  /// The stroke color, or the active Wired theme's accent color.
   final Color? color;
 
   /// The logical-pixel stroke width.
@@ -48,6 +61,9 @@ class WiredMapPolyline extends WiredMapFeature {
 }
 
 /// An area painted with a rough outline and hand-drawn hachure fill.
+///
+/// A thin wash of the hatching's colour lies under it, and the map shows
+/// through both.
 @immutable
 class WiredMapPolygon extends WiredMapFeature {
   /// Creates a hand-drawn polygon.
@@ -67,7 +83,7 @@ class WiredMapPolygon extends WiredMapFeature {
   /// The outline color, or the active Wired theme border color.
   final Color? inkColor;
 
-  /// The hachure color, or a translucent theme border color.
+  /// The hachure color, or the active Wired theme's marker color.
   final Color? fillColor;
 
   /// The logical-pixel outline width.
@@ -118,6 +134,10 @@ class WiredMapFeatureLayer extends HookWidget {
       features: features,
       drawConfig: theme.drawConfig,
       defaultInkColor: theme.borderColor,
+      defaultRouteColor: theme.accentColor,
+      defaultFillColor: theme.markerColor,
+      paperColor: theme.fillColor,
+      routeLineColor: theme.borderColor,
       hitTolerance: hitTolerance,
       textDirection: Directionality.of(context),
     );
@@ -151,6 +171,10 @@ class _WiredMapFeaturePainter extends CustomPainter {
     required this.features,
     required this.drawConfig,
     required this.defaultInkColor,
+    required this.defaultRouteColor,
+    required this.defaultFillColor,
+    required this.paperColor,
+    required this.routeLineColor,
     required this.hitTolerance,
     required this.textDirection,
   });
@@ -159,6 +183,10 @@ class _WiredMapFeaturePainter extends CustomPainter {
   final List<WiredMapFeature> features;
   final DrawConfig drawConfig;
   final Color defaultInkColor;
+  final Color defaultRouteColor;
+  final Color defaultFillColor;
+  final Color paperColor;
+  final Color routeLineColor;
   final double hitTolerance;
   final TextDirection textDirection;
 
@@ -249,13 +277,29 @@ class _WiredMapFeaturePainter extends CustomPainter {
   ) {
     final path = ui.Path()..addPolygon(points, false);
     final paint = Paint()
-      ..color = line.color ?? defaultInkColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = line.strokeWidth
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    canvas.drawPath(path, paint);
+    canvas
+      ..drawPath(
+        path,
+        paint
+          ..color = paperColor
+          ..strokeWidth = line.strokeWidth + (_kRouteLine + _kRouteRim) * 2,
+      )
+      ..drawPath(
+        path,
+        paint
+          ..color = routeLineColor
+          ..strokeWidth = line.strokeWidth + _kRouteLine * 2,
+      )
+      ..drawPath(
+        path,
+        paint
+          ..color = line.color ?? defaultRouteColor
+          ..strokeWidth = line.strokeWidth,
+      );
   }
 
   void _paintPolygon(
@@ -267,9 +311,20 @@ class _WiredMapFeaturePainter extends CustomPainter {
       drawConfig,
       seed: polygon.seed + camera.zoom.round(),
     );
-    final fillColor =
-        polygon.fillColor ??
-        (polygon.inkColor ?? defaultInkColor).withValues(alpha: 0.22);
+    final fillColor = polygon.fillColor ?? defaultFillColor;
+    // A see-through yellow turns brown over night paper, so the wash there is
+    // the night's own version of the colour.
+    final night = paperColor.computeLuminance() < .5;
+    final (wash, amount) = night
+        ? (
+            WiredPalette.nightTint(fillColor, paperColor, amount: .32),
+            _kAreaNightWash,
+          )
+        : (fillColor, _kAreaWash);
+    canvas.drawPath(
+      ui.Path()..addPolygon(points, true),
+      Paint()..color = wash.withValues(alpha: fillColor.a * amount),
+    );
     final drawable = Generator(
       config,
       HachureFiller(
@@ -391,6 +446,10 @@ class _WiredMapFeaturePainter extends CustomPainter {
       oldDelegate.features != features ||
       oldDelegate.drawConfig != drawConfig ||
       oldDelegate.defaultInkColor != defaultInkColor ||
+      oldDelegate.defaultRouteColor != defaultRouteColor ||
+      oldDelegate.defaultFillColor != defaultFillColor ||
+      oldDelegate.paperColor != paperColor ||
+      oldDelegate.routeLineColor != routeLineColor ||
       oldDelegate.hitTolerance != hitTolerance ||
       oldDelegate.textDirection != textDirection;
 

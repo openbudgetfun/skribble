@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:patrol/patrol.dart';
-import 'package:skribble_maps/skribble_maps.dart';
+import 'package:skribble/skribble.dart';
 import 'package:skribble_storybook/app.dart';
 import 'package:skribble_storybook/testing/map_keys.dart';
 
@@ -24,8 +24,8 @@ void main() {
         maxScrolls: 40,
       );
       await $(MapDemoKeys.choice('night')).tap();
-      final map = $.tester.widget<WiredMap>($(MapDemoKeys.map));
-      if (selected != 'Dubai Mall' || map.style != WiredMapStyle.night) {
+      final map = WiredTheme.of($.tester.element($(MapDemoKeys.map)));
+      if (selected != 'Dubai Mall' || map.fillColor != WiredPalette.night) {
         throw StateError(
           'The map did not retain the selected Dubai pin and night ink.',
         );

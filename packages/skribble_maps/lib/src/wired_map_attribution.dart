@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_maps/src/wired_map_control_surface.dart';
 
 /// A compact, hand-drawn attribution badge for a map data source.
 ///
@@ -39,6 +40,8 @@ class WiredMapAttribution extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final focused = useState(false);
+    final hovered = useState(false);
+    final pressed = useState(false);
     final content = Padding(
       padding: padding,
       // Providers require the whole credit, so it wraps instead of being
@@ -50,8 +53,8 @@ class WiredMapAttribution extends HookWidget {
           color: theme.textColor,
           fontFamily: theme.fontFamily,
           package: theme.fontPackage,
-          fontSize: 10,
-          height: 1.15,
+          fontSize: 12,
+          height: 1.25,
         ),
       ),
     );
@@ -71,6 +74,7 @@ class WiredMapAttribution extends HookWidget {
               ? SystemMouseCursors.click
               : SystemMouseCursors.basic,
           onShowFocusHighlight: (value) => focused.value = value,
+          onShowHoverHighlight: (value) => hovered.value = value,
           actions: <Type, Action<Intent>>{
             ActivateIntent: CallbackAction<ActivateIntent>(
               onInvoke: (_) {
@@ -82,21 +86,21 @@ class WiredMapAttribution extends HookWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
+            onTapDown: onTap != null ? (_) => pressed.value = true : null,
+            onTapUp: onTap != null ? (_) => pressed.value = false : null,
+            onTapCancel: onTap != null ? () => pressed.value = false : null,
             child: Stack(
               fit: StackFit.passthrough,
+              clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
-                  child: WiredCanvas(
-                    fillerType: RoughFilter.solidFiller,
-                    painter: WiredRoundedRectangleBase(
-                      borderRadius: const BorderRadius.all(Radius.circular(8)),
-                      fillColor: theme.fillColor.withValues(alpha: 0.9),
-                      // A keyboard-focused badge draws a full-strength line.
-                      borderColor: focused.value
-                          ? theme.borderColor
-                          : theme.borderColor.withValues(alpha: 0.65),
-                      strokeWidth: focused.value ? 2.5 : 1,
-                    ),
+                  child: WiredMapControlSurface(
+                    radius: 8,
+                    lineColor: theme.borderColor.withValues(alpha: 0.65),
+                    lineWidth: 1,
+                    hovered: hovered.value,
+                    pressed: pressed.value,
+                    focused: focused.value,
                   ),
                 ),
                 content,

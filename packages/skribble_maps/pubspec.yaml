@@ -22,6 +22,7 @@ dependencies:
   latlong2: ">=0.9.1 <0.11.0"
   maplibre_gl: ^0.27.0
   skribble: ^0.5.2
+  web: ^1.1.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

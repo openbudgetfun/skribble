@@ -1,4 +1,4 @@
-//! Hand-drawn map pins with pastel category fills and a cream sticker edge.
+//! Hand-drawn map pins in the theme's washes, with a paper edge.
 
 use std::fmt;
 use std::sync::Arc;
@@ -51,7 +51,7 @@ pub struct MapPin {
 	pub position: LatLng,
 	/// A short label shown under the pin, and its accessible name.
 	pub label: String,
-	/// What the pin marks, which chooses its pastel fill.
+	/// What the pin marks, which chooses its colour and its drawing.
 	pub category: PinCategory,
 	/// Runs when the pin is activated. Without one the pin is decorative.
 	pub on_press: Option<Arc<dyn Fn() + Send + Sync>>,

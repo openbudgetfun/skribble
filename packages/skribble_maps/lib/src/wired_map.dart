@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -7,7 +8,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:maplibre_gl/maplibre_gl.dart' as maplibre;
 import 'package:skribble/skribble.dart';
+import 'package:skribble_maps/src/map_lettering.dart';
 import 'package:skribble_maps/src/wired_map_camera.dart';
+import 'package:skribble_maps/src/wired_map_control_surface.dart';
 import 'package:skribble_maps/src/wired_map_style.dart';
 
 /// Builds a replacement for the native map view in widget tests.
@@ -27,7 +30,7 @@ class WiredMap extends HookWidget {
     this.initialZoom = 2,
     this.minimumZoom = 0,
     this.maximumZoom = 20,
-    this.style = WiredMapStyle.paper,
+    this.style,
     this.children = const [],
     this.backgroundColor,
     this.showZoomControls = true,
@@ -66,7 +69,10 @@ class WiredMap extends HookWidget {
   final double maximumZoom;
 
   /// MapLibre style used for the basemap.
-  final WiredMapStyle style;
+  ///
+  /// Defaults to [WiredMapStyle.themed]: a map in the colours of the nearest
+  /// `WiredTheme`, by day or by night.
+  final WiredMapStyle? style;
 
   /// Flutter overlays placed above the MapLibre view.
   final List<Widget> children;
@@ -151,6 +157,10 @@ class WiredMap extends HookWidget {
     );
     final disconnectEngine = useRef<VoidCallback?>(null);
     final theme = WiredTheme.of(context);
+    final basemap = useMemoized(
+      () => style ?? WiredMapStyle.themed(theme),
+      [style, theme],
+    );
 
     useEffect(() {
       if (controller != null) return null;
@@ -168,6 +178,7 @@ class WiredMap extends HookWidget {
         mapViewBuilder?.call(context) ??
         _buildMapLibreView(
           mapController: mapController,
+          basemap: basemap,
           disconnectEngine: disconnectEngine,
           loadingColor: backgroundColor ?? theme.fillColor,
         );
@@ -228,9 +239,12 @@ class WiredMap extends HookWidget {
 
   Widget _buildMapLibreView({
     required WiredMapController mapController,
+    required WiredMapStyle basemap,
     required ObjectRef<VoidCallback?> disconnectEngine,
     required Color loadingColor,
   }) {
+    loadMapLettering();
+
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       // Android needs the texture-backed view for Flutter overlays to compose
       // above MapLibre reliably.
@@ -247,7 +261,7 @@ class WiredMap extends HookWidget {
         ),
         zoom: camera.zoom,
       ),
-      styleString: style.styleString,
+      styleString: basemap.styleString,
       minMaxZoomPreference: maplibre.MinMaxZoomPreference(
         mapController.minimumZoom,
         mapController.maximumZoom,
@@ -260,7 +274,7 @@ class WiredMap extends HookWidget {
       compassEnabled: false,
       trackCameraPosition: true,
       myLocationEnabled: myLocationEnabled,
-      attributionButtonColor: style.attributionButtonColor,
+      attributionButtonColor: basemap.attributionButtonColor,
       foregroundLoadColor: loadingColor,
       gestureRecognizers: gestureRecognizers,
       onMapCreated: (controller) {
@@ -336,13 +350,13 @@ class WiredMapZoomControls extends HookWidget {
             _WiredMapControlButton(
               semanticLabel: 'Zoom in',
               onTap: canZoomIn ? () => zoomBy(zoomStep) : null,
-              iconIdentifier: 'add',
+              zoomsIn: true,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             _WiredMapControlButton(
               semanticLabel: 'Zoom out',
               onTap: canZoomOut ? () => zoomBy(-zoomStep) : null,
-              iconIdentifier: 'remove',
+              zoomsIn: false,
             ),
           ],
         ),
@@ -355,20 +369,20 @@ class _WiredMapControlButton extends HookWidget {
   const _WiredMapControlButton({
     required this.semanticLabel,
     required this.onTap,
-    required this.iconIdentifier,
+    required this.zoomsIn,
   });
 
   final String semanticLabel;
   final VoidCallback? onTap;
-  final String iconIdentifier;
+  final bool zoomsIn;
 
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final pressed = useState(false);
     final focused = useState(false);
+    final hovered = useState(false);
     final enabled = onTap != null;
-    final icon = lookupMaterialRoughIconByIdentifier(iconIdentifier);
     final ink = enabled ? theme.textColor : theme.disabledTextColor;
 
     return Semantics(
@@ -385,6 +399,7 @@ class _WiredMapControlButton extends HookWidget {
             ? SystemMouseCursors.click
             : SystemMouseCursors.basic,
         onShowFocusHighlight: (value) => focused.value = value,
+        onShowHoverHighlight: (value) => hovered.value = value,
         actions: <Type, Action<Intent>>{
           ActivateIntent: CallbackAction<ActivateIntent>(
             onInvoke: (_) {
@@ -408,39 +423,27 @@ class _WiredMapControlButton extends HookWidget {
               dimension: 44,
               child: Stack(
                 fit: StackFit.expand,
+                clipBehavior: Clip.none,
                 children: [
-                  WiredCanvas(
-                    fillerType: RoughFilter.solidFiller,
-                    painter: WiredRoundedRectangleBase(
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      fillColor: theme.fillColor.withValues(alpha: 0.94),
-                      borderColor: enabled
-                          ? theme.borderColor
-                          : theme.disabledTextColor,
-                      // A keyboard-focused control draws a heavier line.
-                      strokeWidth: focused.value
-                          ? theme.strokeWidth * 2 + 1
-                          : theme.strokeWidth,
-                    ),
+                  WiredMapControlSurface(
+                    radius: 10,
+                    lineColor: enabled
+                        ? theme.borderColor
+                        : theme.disabledTextColor,
+                    lineWidth: theme.strokeWidth,
+                    hovered: hovered.value,
+                    pressed: pressed.value,
+                    focused: focused.value,
                   ),
                   Center(
-                    child: icon != null
-                        ? WiredSvgIcon(
-                            data: icon,
-                            size: 22,
-                            color: ink,
-                            fillStyle: WiredIconFillStyle.none,
-                          )
-                        // Without a registered icon catalog, or with one that
-                        // names these glyphs differently, draw them directly.
-                        : CustomPaint(
-                            size: const Size.square(22),
-                            painter: _ZoomGlyphPainter(
-                              plus: iconIdentifier == 'add',
-                              color: ink,
-                              strokeWidth: theme.strokeWidth + 0.5,
-                            ),
-                          ),
+                    child: CustomPaint(
+                      size: const Size.square(22),
+                      painter: _ZoomGlyphPainter(
+                        plus: zoomsIn,
+                        color: ink,
+                        strokeWidth: theme.strokeWidth + 0.5,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -452,7 +455,7 @@ class _WiredMapControlButton extends HookWidget {
   }
 }
 
-/// A plus or minus sign for zoom controls when no icon catalog supplies one.
+/// The plus or minus sign of a zoom button, in one or two strokes of the pen.
 class _ZoomGlyphPainter extends CustomPainter {
   const _ZoomGlyphPainter({
     required this.plus,
@@ -469,20 +472,35 @@ class _ZoomGlyphPainter extends CustomPainter {
     final paint = Paint()
       ..color = color
       ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
     final center = size.center(Offset.zero);
     final arm = size.shortestSide * 0.32;
 
-    canvas.drawLine(
-      center - Offset(arm, 0),
-      center + Offset(arm, 0),
+    // A hand's stroke bows a little.
+    const bow = 1.2;
+    canvas.drawPath(
+      ui.Path()
+        ..moveTo(center.dx - arm, center.dy + .4)
+        ..quadraticBezierTo(
+          center.dx,
+          center.dy - bow,
+          center.dx + arm,
+          center.dy + .2,
+        ),
       paint,
     );
 
     if (plus) {
-      canvas.drawLine(
-        center - Offset(0, arm),
-        center + Offset(0, arm),
+      canvas.drawPath(
+        ui.Path()
+          ..moveTo(center.dx + .4, center.dy - arm)
+          ..quadraticBezierTo(
+            center.dx - bow,
+            center.dy,
+            center.dx + .2,
+            center.dy + arm,
+          ),
         paint,
       );
     }

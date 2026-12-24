@@ -42,11 +42,22 @@ void main() {
     tester,
   ) async {
     await _pumpExample(tester, 'map-features');
-    expect(find.byType(WiredMapPin), findsNWidgets(3));
+    expect(
+      find.byType(WiredMapPin),
+      findsNWidgets(WiredMapPinIcon.values.length),
+    );
     expect(find.byType(WiredMap), findsNothing);
     expect(find.text('Show the route on a map'), findsOneWidget);
 
-    for (final place in ['Favourite café', 'Weekend market', 'Local gallery']) {
+    for (final place in [
+      'Favourite café',
+      'Weekend market',
+      'Local gallery',
+      'Saved picnic spot',
+      'Meeting point',
+      'Last check-in',
+      'Somewhere new',
+    ]) {
       await tester.tap(find.bySemanticsLabel(place));
       await tester.pumpAndSettle();
       expect(find.text('Selected: $place'), findsOneWidget);

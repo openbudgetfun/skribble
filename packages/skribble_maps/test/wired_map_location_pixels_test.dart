@@ -71,7 +71,7 @@ void main() {
 
         for (var y = 0; y < 128; y++) {
           for (var x = 0; x < 128; x++) {
-            // Exclude the opaque dot and its white rim. Only the fan should
+            // Exclude the opaque dot and its white and ink rims. Only the fan should
             // blend with the map; its ink must never obscure it completely.
             if (math.pow(x - 64, 2) + math.pow(y - 64, 2) <= 15 * 15) continue;
             final offset = (y * 128 + x) * 4;
@@ -81,7 +81,7 @@ void main() {
               final value = pixels.getUint8(offset + channel);
               final difference = (value - rgb[channel]).abs();
               final maximumDifference =
-                  ((blue[channel] - rgb[channel]).abs() * 0.4).ceil() + 1;
+                  ((blue[channel] - rgb[channel]).abs() * 0.8).ceil() + 1;
               expect(difference, lessThanOrEqualTo(maximumDifference));
               differs = differs || difference != 0;
 

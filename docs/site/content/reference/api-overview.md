@@ -377,7 +377,7 @@ import 'package:skribble_maps/skribble_maps.dart';
 | ---------------------- | ------ | ----------------------------------------------------------- |
 | `WiredMap`             | widget | MapLibre basemap with hand-drawn Flutter overlays           |
 | `WiredMapController`   | class  | Camera movement, projection, and unprojection               |
-| `WiredMapStyle`        | class  | MapLibre style string and attribution-button color          |
+| `WiredMapStyle`        | class  | Themed basemap (the default), or any MapLibre style         |
 | `WiredMapMarkerLayer`  | widget | Geographic placement for a small set of Flutter widgets     |
 | `WiredMapMarker`       | class  | Position, size, semantics, and interaction for one marker   |
 | `WiredMapPin`          | widget | Hand-drawn pin with a large rough category icon             |
@@ -386,7 +386,7 @@ import 'package:skribble_maps/skribble_maps.dart';
 | `WiredMapAttribution`  | widget | Optional provider attribution badge                         |
 | `WiredMapZoomControls` | widget | Accessible hand-drawn zoom controls                         |
 
-`WiredMap` enables pan and pinch zoom by default and exposes `onTap` and `onCameraChanged`. `WiredMapMarker` and `WiredMapPin` each expose `onTap` and `onLongPress` for app-owned selection, including accessibility actions. See the [maps guide](../widgets/maps.md) for gesture arbitration inside scroll views and connecting real API data.
+`WiredMap` draws `WiredMapStyle.themed(theme)` unless you pass a `style`, so it follows your colourway by day and night. It enables pan and pinch zoom by default and exposes `onTap` and `onCameraChanged`. `WiredMapMarker` and `WiredMapPin` each expose `onTap` and `onLongPress` for app-owned selection, including accessibility actions. See the [maps guide](../widgets/maps.md) for gesture arbitration inside scroll views and connecting real API data.
 
 ### skribble_charts
 

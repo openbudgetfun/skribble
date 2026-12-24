@@ -100,7 +100,7 @@ void main() {
         tester,
         const Center(
           child: SizedBox(
-            width: 200,
+            width: 230,
             child: WiredMapAttribution(
               text: '© OpenStreetMap contributors · OpenFreeMap · MapLibre',
             ),

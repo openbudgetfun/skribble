@@ -14,6 +14,9 @@ abstract final class MapDemoKeys {
   /// A named pin, independent of the selected city.
   static ValueKey<String> pin(String label) => ValueKey('map-pin-$label');
 
+  /// A named place in the list beside the map.
+  static ValueKey<String> stop(String label) => ValueKey('map-stop-$label');
+
   /// The surrounding page scroll view.
   static const ValueKey<String> scroll = ValueKey('maps-page-scroll');
 
