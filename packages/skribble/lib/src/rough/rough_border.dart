@@ -54,6 +54,55 @@ void paintRoughOutline(
   canvas.restore();
 }
 
+/// Inks a rough line of [side] from [start] to [end].
+///
+/// It shares the cache of [paintRoughOutline], and its line keeps the same
+/// wobble at any place on the canvas. [drawConfig] defaults to
+/// `DrawConfig.build(seed: seed)`.
+void paintRoughLine(
+  Canvas canvas,
+  Offset start,
+  Offset end, {
+  required BorderSide side,
+  int seed = 1,
+  DrawConfig? drawConfig,
+}) {
+  if (side.style == BorderStyle.none ||
+      side.width <= 0 ||
+      side.color.a == 0 ||
+      start == end) {
+    return;
+  }
+  final reach = end - start;
+  final drawing = _RoughOutlineCache.resolve(
+    (reach, side.width, seed, drawConfig),
+    () {
+      RoughGenerationCounter.record();
+      final config = drawConfig ?? DrawConfig.build(seed: seed);
+      config.randomizer.reset();
+      final pen = _penOf(side);
+      return RoughDrawing(
+        Generator(config, NoFiller()).line(0, 0, reach.dx, reach.dy),
+        pen,
+        pen,
+      );
+    },
+  );
+  canvas
+    ..save()
+    ..translate(start.dx, start.dy);
+  drawing.paint(canvas, outlineColor: side.color);
+  canvas.restore();
+}
+
+Paint _penOf(BorderSide side) => Paint()
+  ..style = PaintingStyle.stroke
+  ..isAntiAlias = true
+  ..strokeCap = StrokeCap.round
+  ..strokeJoin = StrokeJoin.round
+  ..strokeWidth = side.width
+  ..color = side.color;
+
 RoughDrawing _prepare(
   Size size,
   BorderSide side,
@@ -76,13 +125,7 @@ RoughDrawing _prepare(
     borderRadius.bottomRight.x,
     borderRadius.bottomLeft.x,
   );
-  final pen = Paint()
-    ..style = PaintingStyle.stroke
-    ..isAntiAlias = true
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..strokeWidth = side.width
-    ..color = side.color;
+  final pen = _penOf(side);
   return RoughDrawing(drawable, pen, pen);
 }
 
@@ -213,6 +256,7 @@ class RoughOutlinedBorder extends OutlinedBorder {
   @override
   bool operator ==(Object other) =>
       other is RoughOutlinedBorder &&
+      other.runtimeType == runtimeType &&
       other.side == side &&
       other.borderRadius == borderRadius &&
       other.seed == seed &&

@@ -8,6 +8,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import '../skribble_app.dart';
 import '../wired_theme.dart';
+import 'wired_material_theme_data.dart';
 
 /// A convenience [MaterialApp] wrapper that keeps Material theming and
 /// [WiredTheme] in sync.

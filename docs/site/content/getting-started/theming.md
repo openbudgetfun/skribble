@@ -177,7 +177,7 @@ void main() {
 
 ## Material ThemeData synchronization
 
-skribble's core installs `WiredTheme` without touching Material. When Material widgets share the tree -- either because you kept `MaterialApp` via `WiredMaterialApp`, or because a `SkribbleApp` subtree is wrapped in `WiredMaterialTheme` -- skribble also generates a full Material `ThemeData` from your `WiredThemeData`, so standard Material widgets (scaffolds, text, icons, dialogs) stay visually consistent with Wired widgets. See the [Material bridge](../core/material-bridge).
+skribble's core installs `WiredTheme` without touching Material. When Material widgets share the tree -- either because you kept `MaterialApp` via `WiredMaterialApp`, or because a `SkribbleApp` subtree is wrapped in `WiredMaterialTheme` -- skribble also generates a full Material `ThemeData` from your `WiredThemeData`, so standard Material widgets (buttons, fields, cards, menus, dialogs, pickers) are drawn with the same pen and colours as the Wired widgets beside them. See the [Material bridge](../core/material-bridge).
 
 ### toColorScheme()
 
@@ -192,14 +192,14 @@ final scheme = WiredThemeData(
 ).toColorScheme();
 
 // scheme.primary      == borderColor
-// scheme.onPrimary    == auto-contrasting (white or black)
+// scheme.onPrimary    == whichever ink reads best on borderColor
 // scheme.secondary    == textColor
 // scheme.surface      == fillColor
 // scheme.onSurface    == textColor
 // scheme.outline      == borderColor at 70% opacity
 ```
 
-Pass `brightness: Brightness.dark` to generate a dark-mode color scheme.
+The scheme is dark when the paper is dark. Pass `brightness` to choose it yourself.
 
 ### toThemeData()
 
@@ -217,13 +217,7 @@ The generated `ThemeData` configures:
 - **`colorScheme`** -- from `toColorScheme()`
 - **`textTheme`** -- body and display colors set to `textColor`
 - **`iconTheme`** -- color set to `textColor`
-- **`appBarTheme`** -- transparent elevation, paper background, text-colored foreground
-- **`cardTheme`** -- fill-colored, zero elevation, no surface tint
-- **`dialogTheme`** -- fill-colored, zero elevation
-- **`inputDecorationTheme`** -- outline border with `borderColor` and `strokeWidth`
-- **`snackBarTheme`** -- fill-colored background, text-colored content
-- **`dividerTheme`** -- border-colored at 35% opacity
-- **`bottomSheetTheme`** -- fill-colored, zero elevation
+- **Component themes** -- buttons, fields, chips, switches, sliders, cards, tabs, navigation, menus, dialogs, sheets, snack bars, and pickers take skribble's outlines, washes, and focus rings. [The full list](../core/material-bridge#theme-component-mapping) also shows how to change one of them
 
 ### paperBackgroundColor
 

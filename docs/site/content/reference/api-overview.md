@@ -106,13 +106,14 @@ Key types:
 
 Sourced from `lib/src/compat/` and exported as a trailing group. These are the only files allowed to import `package:flutter/material.dart` or `package:flutter/cupertino.dart`; the core must not depend on them. See [Material bridge](../core/material-bridge).
 
-| Export                      | Purpose                                                                    |
-| --------------------------- | -------------------------------------------------------------------------- |
-| `rough_input_border.dart`   | `RoughInputBorder` — hand-drawn `InputBorder` for Material text fields     |
-| `wired_material_app.dart`   | `WiredMaterialApp` — transitional `MaterialApp` bridge                     |
-| `wired_material_theme.dart` | `WiredMaterialTheme` — Material theme + localizations inside `SkribbleApp` |
-| `wired_theme_adapters.dart` | `WiredThemeFromMaterial`, `WiredThemeFromCupertino`                        |
-| `wired_theme_interop.dart`  | `WiredThemeInterop`, `WiredThemeModeInterop`                               |
+| Export                           | Purpose                                                                          |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| `rough_input_border.dart`        | `RoughInputBorder` — hand-drawn `InputBorder` for Material text fields           |
+| `wired_material_app.dart`        | `WiredMaterialApp` — transitional `MaterialApp` bridge                           |
+| `wired_material_theme.dart`      | `WiredMaterialTheme` — Material theme + localizations inside `SkribbleApp`       |
+| `wired_material_theme_data.dart` | `WiredMaterialThemeData` — `toThemeData` and `toColorScheme` on `WiredThemeData` |
+| `wired_theme_adapters.dart`      | `WiredThemeFromMaterial`, `WiredThemeFromCupertino`                              |
+| `wired_theme_interop.dart`       | `WiredThemeInterop`, `WiredThemeModeInterop`                                     |
 
 ### 6. Widgets (80+)
 

@@ -1,14 +1,16 @@
-Material dependency audit — 63 core files and 5 compat files import material/cupertino
+Material dependency audit — 63 core files and 7 compat files import material/cupertino
 
   skin     (wraps a Material/Cupertino widget): 53
   helpers  (constants/theme only):              10
-  compat   (sanctioned interop layer):          5
+  compat   (sanctioned interop layer):          7
   core total (target: 0):                       63
 
 skin      material         packages/skribble/lib/src/canvas/wired_ink_splash.dart
+compat    material         packages/skribble/lib/src/compat/material_ink.dart
 compat    material         packages/skribble/lib/src/compat/rough_input_border.dart
 compat    material         packages/skribble/lib/src/compat/wired_material_app.dart
 compat    material+cupertino packages/skribble/lib/src/compat/wired_material_theme.dart
+compat    material         packages/skribble/lib/src/compat/wired_material_theme_data.dart
 compat    material+cupertino packages/skribble/lib/src/compat/wired_theme_adapters.dart
 compat    material+cupertino packages/skribble/lib/src/compat/wired_theme_interop.dart
 skin      material         packages/skribble/lib/src/wired_about_dialog.dart

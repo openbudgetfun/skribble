@@ -218,6 +218,8 @@ Future<T?> showWiredCupertinoActionSheet<T>({
   return showModalBottomSheet<T>(
     context: context,
     backgroundColor: Colors.transparent,
+    shape: const RoundedRectangleBorder(),
+    clipBehavior: Clip.none,
     barrierColor: theme.scrimColor,
     builder: (context) => WiredThemeScope(
       data: theme,

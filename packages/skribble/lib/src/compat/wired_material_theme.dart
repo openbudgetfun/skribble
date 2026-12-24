@@ -11,6 +11,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import '../skribble_localizations.dart';
 import '../wired_theme.dart';
 import '../wired_theme_scope.dart';
+import 'wired_material_theme_data.dart';
 import 'wired_theme_interop.dart';
 
 /// Installs the Material theme and localizations that Material widgets need
@@ -24,7 +25,7 @@ import 'wired_theme_interop.dart';
 /// `WiredMaterialTheme` bridges that gap:
 ///
 /// * it installs a Material `Theme` built from the active
-///   [WiredThemeData] with [WiredThemeData.toThemeData];
+///   [WiredThemeData] with [WiredMaterialThemeData.toThemeData];
 /// * it installs `DefaultMaterialLocalizations` and
 ///   `DefaultCupertinoLocalizations` when none are present yet, so widgets
 ///   such as `Scaffold`, `TextField`, and `CupertinoDatePicker` render;

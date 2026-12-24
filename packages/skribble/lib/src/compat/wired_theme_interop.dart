@@ -13,9 +13,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../notebook.dart';
 import '../skribble_app.dart';
 import '../wired_theme.dart';
+import 'material_ink.dart';
 
 /// Converts between Material/Cupertino theme objects and [WiredThemeData].
 ///
@@ -24,9 +24,8 @@ import '../wired_theme.dart';
 /// `WiredThemeInterop.fromThemeData(...)` and `wiredTheme.toCupertinoThemeData()`
 /// without changing the core class.
 ///
-/// The other direction already exists on the core type:
-/// [WiredThemeData.toThemeData] and [WiredThemeData.toColorScheme]. This layer
-/// reuses them rather than re-implementing a Material conversion.
+/// The conversion to Material is `WiredMaterialThemeData.toThemeData` and
+/// `WiredMaterialThemeData.toColorScheme`.
 ///
 /// See also:
 ///
@@ -153,6 +152,15 @@ extension WiredThemeModeInterop on SkribbleThemeMode {
 
 /// Restores the pen and its proportions from a Material theme.
 ({double width, bool soften}) _penOf(ThemeData theme) {
+  // skribble's own conversion rules cards with the surface pen, and its filled
+  // buttons with the full one that the others are measured from.
+  if (theme.cardTheme.shape case MaterialInk(side: final surface)) {
+    final full = theme.filledButtonTheme.style?.side?.resolve(const {});
+    if (full != null) {
+      return (width: full.width, soften: surface.width != full.width);
+    }
+  }
+
   final shapes = <ShapeBorder?>[
     theme.cardTheme.shape,
     theme.dialogTheme.shape,
@@ -171,16 +179,6 @@ extension WiredThemeModeInterop on SkribbleThemeMode {
       theme.inputDecorationTheme.border;
 
   if (inputBorder is OutlineInputBorder && inputBorder.borderSide.width > 0) {
-    // Preserve the full pen on a Notebook round trip. A foreign theme can
-    // use an unrelated focus width, so check all three roles together.
-    final focused = theme.inputDecorationTheme.focusedBorder;
-    if (focused is OutlineInputBorder) {
-      final full = focused.borderSide.width;
-      if (inputBorder.borderSide.width == NotebookPen.control.width(full) &&
-          theme.dividerTheme.thickness == NotebookPen.surface.width(full)) {
-        return (width: full, soften: true);
-      }
-    }
     return (width: inputBorder.borderSide.width, soften: false);
   }
 

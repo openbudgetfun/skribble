@@ -316,28 +316,12 @@ bool updateShouldNotify(WiredTheme oldWidget) {
 
 ## toColorScheme()
 
-`WiredThemeData` can generate a Material `ColorScheme` derived from its colors:
+`WiredThemeData` can generate a Material `ColorScheme` from its colors:
 
 ```dart
 // Static example: api
-ColorScheme toColorScheme({Brightness brightness = Brightness.light})
+ColorScheme toColorScheme({Brightness? brightness})
 ```
-
-The method uses `ColorScheme.fromSeed` with `borderColor` as the seed, then overrides key slots:
-
-| ColorScheme slot                             | Mapped from                                          |
-| -------------------------------------------- | ---------------------------------------------------- |
-| `primary`                                    | `borderColor`                                        |
-| `onPrimary`                                  | Best contrast against `borderColor` (white or black) |
-| `secondary`                                  | `textColor`                                          |
-| `onSecondary`                                | Best contrast against `textColor`                    |
-| `primaryContainer`, `secondaryContainer`     | `markerColor`                                        |
-| `onPrimaryContainer`, `onSecondaryContainer` | `textColor`                                          |
-| `surface`                                    | `fillColor`                                          |
-| `onSurface`                                  | `textColor`                                          |
-| `outline`                                    | `borderColor` at 70% opacity                         |
-| `surfaceTint`                                | `borderColor`                                        |
-| `shadow`                                     | `borderColor` at 12% opacity                         |
 
 ```dart
 // Static example: api
@@ -345,12 +329,9 @@ final scheme = theme.toColorScheme();
 print(scheme.primary); // same as theme.borderColor
 ```
 
-For dark mode, pass `Brightness.dark`:
+The method starts from `ColorScheme.fromSeed` with `borderColor` as the seed, then puts skribble's own colors in every slot Material draws with: ink in `primary`, the marker in `primaryContainer`, the accent in `tertiary`, and paper in every `surface`. [Material bridge](/core/material-bridge#colorscheme-generation) lists them all.
 
-```dart
-// Static example: api
-final darkScheme = theme.toColorScheme(brightness: Brightness.dark);
-```
+The brightness follows the paper, so a theme on dark paper makes a dark scheme. Pass `brightness` to choose it yourself.
 
 ## toThemeData()
 
@@ -359,114 +340,28 @@ Converts the Wired theme into a complete Material `ThemeData`:
 ```dart
 // Static example: api
 ThemeData toThemeData({
-  Brightness brightness = Brightness.light,
+  Brightness? brightness,
   bool useMaterial3 = true,
   TextTheme? textTheme,
 })
 ```
 
-This method sets up Material component themes so that standard Material widgets blend with the skribble aesthetic:
+Material's own buttons, fields, chips, cards, menus, dialogs, and pickers take skribble's outlines, washes, and lettering from it. `WiredMaterialApp` and `WiredMaterialTheme` install it for you.
 
-### Component Theme Mapping
-
-| Material Component        | Wired Theme Mapping                        |
+| Material property         | Wired theme mapping                        |
 | ------------------------- | ------------------------------------------ |
+| `colorScheme`             | `toColorScheme()`                          |
 | `scaffoldBackgroundColor` | `paperBackgroundColor`                     |
 | `canvasColor`             | `fillColor`                                |
-| `dividerColor`            | `borderColor` at 35% opacity               |
+| `dividerColor`            | `surfaceBorderColor()`                     |
 | `textTheme`               | Body and display colors set to `textColor` |
 | `iconTheme`               | Color set to `textColor`                   |
 | `primaryIconTheme`        | Color set to `colorScheme.onPrimary`       |
+| Every component theme     | [Skribble's recipe for that component][m]  |
 
-### AppBarTheme
+[m]: /core/material-bridge#theme-component-mapping
 
-```dart
-// Static example: configuration
-AppBarTheme(
-  backgroundColor: paperBackgroundColor,
-  foregroundColor: textColor,
-  elevation: 0,
-  shadowColor: Colors.transparent,
-  surfaceTintColor: Colors.transparent,
-)
-```
-
-### CardTheme
-
-```dart
-// Static example: configuration
-CardThemeData(
-  color: fillColor,
-  elevation: 0,
-  surfaceTintColor: Colors.transparent,
-  margin: EdgeInsets.zero,
-)
-```
-
-### DialogTheme
-
-```dart
-// Static example: configuration
-DialogThemeData(
-  backgroundColor: fillColor,
-  surfaceTintColor: Colors.transparent,
-  elevation: 0,
-)
-```
-
-### BottomSheetTheme
-
-```dart
-// Static example: configuration
-BottomSheetThemeData(
-  backgroundColor: fillColor,
-  surfaceTintColor: Colors.transparent,
-  elevation: 0,
-)
-```
-
-### SnackBarTheme
-
-```dart
-// Static example: configuration
-SnackBarThemeData(
-  backgroundColor: fillColor,
-  contentTextStyle: TextStyle(color: textColor),
-  actionTextColor: borderColor,
-)
-```
-
-### InputDecorationTheme
-
-```dart
-// Static example: configuration
-InputDecorationTheme(
-  filled: true,
-  fillColor: fillColor,
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16),
-    borderSide: BorderSide(color: borderColor, width: strokeWidth),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16),
-    borderSide: BorderSide(color: borderColor, width: strokeWidth),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16),
-    borderSide: BorderSide(color: borderColor, width: strokeWidth + 0.5),
-  ),
-)
-```
-
-### DividerTheme
-
-```dart
-// Static example: configuration
-DividerThemeData(
-  color: borderColor.withValues(alpha: 0.35),
-  thickness: 1,
-)
-```
+`toColorScheme()` and `toThemeData()` belong to the [Material bridge](/core/material-bridge). They are an extension that `package:skribble/skribble.dart` exports, so skribble's core theme does not depend on Material.
 
 ## paperBackgroundColor
 

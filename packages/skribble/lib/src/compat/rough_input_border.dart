@@ -131,6 +131,7 @@ class RoughInputBorder extends InputBorder {
   @override
   bool operator ==(Object other) =>
       other is RoughInputBorder &&
+      other.runtimeType == runtimeType &&
       other.borderSide == borderSide &&
       other.borderRadius == borderRadius &&
       other.seed == seed &&

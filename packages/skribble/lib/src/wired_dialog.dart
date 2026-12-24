@@ -73,6 +73,7 @@ class WiredDialog extends HookWidget {
     // The paper is drawn with the ink, so the two share their corners.
     backgroundColor: const Color(0x00000000),
     elevation: 0,
+    shape: const RoundedRectangleBorder(),
     insetPadding: insetPadding,
     child: WiredFloatingPaper(
       margin: const EdgeInsets.all(5),
