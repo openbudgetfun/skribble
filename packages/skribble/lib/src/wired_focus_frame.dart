@@ -83,23 +83,29 @@ class WiredFocusFrame extends StatelessWidget {
   }
 }
 
-/// A focus ring for ink that Material paints, such as a slider's thumb.
+/// A focus ring for ink that Material paints, such as a slider's thumb or a
+/// button that an app has not replaced yet.
 ///
 /// Internal to the library. Everything else wears a [WiredFocusFrame].
 class WiredFocusRing {
   /// Creates a ring round a control with corners of [radius].
-  WiredFocusRing({required WiredThemeData theme, required double radius})
-    : _layers = [
-        for (final band in [true, false])
-          WiredFocusPainter(
-            theme: theme,
-            radius: radius,
-            gap: kWiredSmallRingGap,
-            band: band,
-            focused: true,
-            focus: null,
-          ),
-      ];
+  WiredFocusRing({
+    required WiredThemeData theme,
+    required double radius,
+    double gap = kWiredSmallRingGap,
+    bool paper = true,
+  }) : _layers = [
+         for (final band in [true, false])
+           WiredFocusPainter(
+             theme: theme,
+             radius: radius,
+             gap: gap,
+             band: band,
+             paper: paper,
+             focused: true,
+             focus: null,
+           ),
+       ];
 
   final List<WiredFocusPainter> _layers;
 

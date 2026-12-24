@@ -57,25 +57,25 @@ void main() {
       final original = WiredThemeData.cuddly();
       final material = original.toThemeData();
       final fields = material.inputDecorationTheme;
+      final loud = material.filledButtonTheme.style?.side?.resolve(const {});
       expect(material.dividerTheme.thickness, original.surfaceStrokeWidth);
       expect(material.dividerColor, original.surfaceBorderColor());
       expect(
         fields.enabledBorder?.borderSide.width,
         original.controlStrokeWidth,
       );
-      expect(fields.focusedBorder?.borderSide.width, original.strokeWidth);
+      expect(loud?.width, original.strokeWidth);
       final restored = WiredThemeInterop.fromThemeData(material);
       expect(restored.strokeWidth, original.strokeWidth);
       expect(restored.surfaceStrokeWidth, original.surfaceStrokeWidth);
       expect(restored.controlStrokeWidth, original.controlStrokeWidth);
 
       final other = material.copyWith(
-        dividerTheme: const DividerThemeData(thickness: 4),
+        cardTheme: const CardThemeData(
+          shape: RoundedRectangleBorder(side: BorderSide(width: 4)),
+        ),
       );
-      expect(
-        WiredThemeInterop.fromThemeData(other).strokeWidth,
-        original.controlStrokeWidth,
-      );
+      expect(WiredThemeInterop.fromThemeData(other).strokeWidth, 4);
     });
 
     test('derives the font family from the text theme', () {

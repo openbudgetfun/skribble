@@ -15,7 +15,7 @@ Read [Architecture](/core/architecture) first for what skribble is: a standalone
 - **The shell** shipped as `SkribbleApp`, built on `WidgetsApp`; `WiredMaterialApp` remains as a thin compatibility bridge for apps that still need Material in the tree.
 - **The compatibility promise**: `WiredMaterialApp`, `WiredTheme`, and `WiredThemeData.toThemeData()` keep their documented behavior and are not deprecated today. Removal is a breaking change with a changeset, changelog entry, and migration guide — never a side effect of a rewrite.
 
-The bridge exists to make incremental adoption possible. Material supplies the shell and the `Navigator` plumbing during migration, and the token synchronization below keeps the Material widgets you have not replaced yet visually aligned. The Wired widgets' painting, engine, and theme scope do not require Material to function; the Material-facing conversions (`toThemeData()`, `toColorScheme()`) exist solely for this bridge.
+The bridge exists to make incremental adoption possible. Material supplies the shell and the `Navigator` plumbing during migration, and [the component themes below](#theme-component-mapping) draw the Material widgets you have not replaced yet with skribble's pen and colours. The Wired widgets' painting, engine, and theme scope do not require Material to function; the Material-facing conversions (`toThemeData()`, `toColorScheme()`) exist solely for this bridge.
 
 Compatibility is not a compromise of that goal; it is an explicit, quarantined layer. Everything that needs Material or Cupertino lives in `lib/src/compat/`, is exported from `package:skribble/skribble.dart` as a clearly-labelled trailing group, and says so in every file header. The core never depends on it, and it does not grow Material parity. That keeps two promises at once: a pure library core, and an easy on-ramp for apps that already use Material or Cupertino.
 
@@ -57,7 +57,7 @@ SkribbleApp(
 
 ## Theme interop
 
-Conversion works in both directions and reuses the conversions that already existed on `WiredThemeData` (`toThemeData`, `toColorScheme`) instead of re-implementing them.
+Conversion works in both directions and goes through `toThemeData` and `toColorScheme`, which importing `package:skribble/skribble.dart` adds to every `WiredThemeData`.
 
 From Material or Cupertino into Skribble:
 
@@ -70,7 +70,7 @@ final fromCupertino = WiredThemeInterop.fromCupertinoTheme(CupertinoTheme.of(con
 
 `fromThemeData` maps `colorScheme.primary` to `borderColor`, `onSurface` to `textColor`, `surface` to `fillColor`, `error` to `errorColor`, `primaryContainer` to `markerColor`, `ThemeData.disabledColor` to `disabledTextColor`, the first non-zero border width in the card/dialog/sheet/input/divider shape language to `strokeWidth`, and `textTheme.bodyMedium` to `fontFamily`. Roughness and motion are not expressible in `ThemeData`, so they keep the Skribble defaults and can be overridden with `copyWith`.
 
-Notebook uses a 1 px divider, a 1.5 px enabled field outline and a 2 px focused outline in the Material bridge. When these three widths follow the Notebook proportions, converting the theme back preserves the full pen width. A custom uniform border keeps its chosen width.
+A `ThemeData` made by `toThemeData()` rules its cards with the surface pen and its filled buttons with the full one, so converting it back restores the full pen and its proportions. Any other `ThemeData` keeps the width it chose, as one pen for everything.
 
 Back out to Cupertino:
 
@@ -200,7 +200,7 @@ The `.router()` constructor requires either `routerDelegate` or `routerConfig` -
 
 ## How WiredThemeData Converts to Material ThemeData
 
-This mapping exists so that standard Material widgets still in your tree (a `Scaffold` you have not replaced yet, a `Dialog`, a tooltip) do not clash with the Wired palette. It is synchronization for migration, not skribble's theming system.
+This mapping exists so that standard Material widgets still in your tree (a `Card` you have not replaced yet, a dialog, a date picker) belong with the Wired widgets beside them. It is synchronization for migration, not skribble's theming system.
 
 When `WiredMaterialApp` builds, it calls `wiredTheme.toThemeData()` to generate a Material `ThemeData`. This happens for each theme variant:
 
@@ -218,134 +218,91 @@ These are passed directly to `MaterialApp`'s `theme`, `darkTheme`, `highContrast
 
 ## ColorScheme Generation
 
-`WiredThemeData.toColorScheme()` builds a `ColorScheme` from `ColorScheme.fromSeed` using `borderColor` as the seed, then overrides specific slots:
+`WiredThemeData.toColorScheme()` builds a `ColorScheme` from `ColorScheme.fromSeed` using `borderColor` as the seed, then puts skribble's own colours in every slot that Material draws with:
 
-```dart
-// Static example: api
-ColorScheme toColorScheme({Brightness brightness = Brightness.light}) {
-  final base = ColorScheme.fromSeed(
-    seedColor: borderColor,
-    brightness: brightness,
-    surface: fillColor,
-  );
-  return base.copyWith(
-    primary: borderColor,
-    onPrimary: _bestContrastingColor(borderColor),
-    secondary: textColor,
-    onSecondary: _bestContrastingColor(textColor),
-    surface: fillColor,
-    onSurface: textColor,
-    outline: borderColor.withValues(alpha: 0.7),
-    surfaceTint: borderColor,
-    shadow: borderColor.withValues(alpha: 0.12),
-  );
-}
-```
+| Slots                                                                                        | Colour                                               |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `primary`                                                                                    | `borderColor`                                        |
+| `secondary`                                                                                  | `textColor`                                          |
+| `primaryContainer`, `secondaryContainer`, `inversePrimary`                                   | `markerColor`                                        |
+| `tertiary`, `tertiaryContainer`                                                              | `accentColor`                                        |
+| `surface`, `surfaceDim`, `surfaceBright`, `surfaceContainerLowest` to `surfaceContainerHigh` | `fillColor`, the paper                               |
+| `surfaceContainerHighest`                                                                    | `tintAt(1)`                                          |
+| `onSurface`, `inverseSurface`                                                                | `textColor`                                          |
+| `onSurfaceVariant`                                                                           | `disabledTextColor`, the muted ink of hints          |
+| `error`, `errorContainer`                                                                    | `errorColor`, and the paper of a field with an error |
+| `outline`, `outlineVariant`                                                                  | `borderColor` at 70%, and `surfaceBorderColor()`     |
+| `scrim`                                                                                      | `scrimColor`                                         |
 
-The `_bestContrastingColor` helper picks white or black based on the luminance of the input color:
+Each label slot (`onPrimary`, `onSecondary`, and the others) takes whichever ink reads best on its fill, so labels keep 4.5:1 in every colourway, by day and at night.
 
-```dart
-// Static example: api
-Color _bestContrastingColor(Color color) {
-  return ThemeData.estimateBrightnessForColor(color) == Brightness.dark
-      ? Colors.white
-      : Colors.black;
-}
-```
+The brightness follows the paper: a theme on dark paper makes a dark `ColorScheme` and `ThemeData` without being told. Pass `brightness` to choose it yourself.
 
 ## Theme Component Mapping
 
-`toThemeData()` configures Material component themes to blend with the skribble look. All elevations are set to zero and surface tints are transparent, removing Material 3's default tinted surfaces.
-
-### AppBar
+`toThemeData()` draws the Material widgets you have not replaced yet with skribble's pen, so a screen that is half way through a migration still looks like one app:
 
 ```dart
-// Static example: configuration
-AppBarTheme(
-  backgroundColor: paperBackgroundColor,
-  foregroundColor: textColor,
-  elevation: 0,
-  shadowColor: Colors.transparent,
-  surfaceTintColor: Colors.transparent,
-)
-```
-
-### Card
-
-```dart
-// Static example: configuration
-CardThemeData(
-  color: fillColor,
-  elevation: 0,
-  surfaceTintColor: Colors.transparent,
-  margin: EdgeInsets.zero,
-)
-```
-
-### Dialog
-
-```dart
-// Static example: configuration
-DialogThemeData(
-  backgroundColor: fillColor,
-  surfaceTintColor: Colors.transparent,
-  elevation: 0,
-)
-```
-
-### BottomSheet
-
-```dart
-// Static example: configuration
-BottomSheetThemeData(
-  backgroundColor: fillColor,
-  surfaceTintColor: Colors.transparent,
-  elevation: 0,
-)
-```
-
-### SnackBar
-
-```dart
-// Static example: configuration
-SnackBarThemeData(
-  backgroundColor: fillColor,
-  contentTextStyle: TextStyle(color: textColor),
-  actionTextColor: borderColor,
-)
-```
-
-### InputDecoration
-
-```dart
-// Static example: configuration
-InputDecorationTheme(
-  filled: true,
-  fillColor: fillColor,
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16),
-    borderSide: BorderSide(color: borderColor, width: strokeWidth),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16),
-    borderSide: BorderSide(color: borderColor, width: strokeWidth),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16),
-    borderSide: BorderSide(color: borderColor, width: strokeWidth + 0.5),
+// Static example: setup
+SkribbleApp(
+  builder: (context, child) => WiredMaterialTheme(child: child!),
+  home: Scaffold(
+    appBar: AppBar(title: Text('My garden')),
+    body: Column(
+      children: [
+        TextField(decoration: InputDecoration(labelText: 'Name')),
+        Card(child: ListTile(title: Text('Roses'))),
+        FilledButton(onPressed: () {}, child: Text('Add bed')),
+      ],
+    ),
   ),
 )
 ```
 
-### Divider
+| Material widget                                           | What it takes from skribble                                                       |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `FilledButton`                                            | The accent fill and the full pen, as the one loud action                          |
+| `ElevatedButton`                                          | Paper over a block of ink, instead of a shadow                                    |
+| `OutlinedButton`, `TextButton`                            | The control pen round it, or a drawn line under its label                         |
+| `IconButton`                                              | The ink of whatever it lies on; the filled and tonal kinds keep their own colours |
+| `FloatingActionButton`                                    | An accent circle or pill in the full pen                                          |
+| `TextField`, `DropdownMenu`, `SearchBar`                  | A hand-drawn box in the control pen, with error paper behind a mistake            |
+| `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider`    | The active colour when they are on, inside ink                                    |
+| `Chip` and its kinds, `SegmentedButton`, `ToggleButtons`  | The marker when they are selected                                                 |
+| `TabBar`, `NavigationBar`, `NavigationRail`               | A marker pill round the selected destination                                      |
+| `Card`, `Divider`, `DataTable`, `ExpansionTile`, `AppBar` | The thin surface pen, and no shadows                                              |
+| `Dialog`, bottom sheets, menus, `SnackBar`                | Paper in the control pen, the same as skribble's own                              |
+| `showDatePicker`, `showTimePicker`                        | The day in a drawn marker, a sky-coloured dial, and an ink hand                   |
+| `ListTile`, `MaterialBanner`, `Tooltip`, `Badge`          | Skribble's lettering, washes, and spacing                                         |
+
+Buttons, chips, fields, and sliders answer the pointer and the keyboard as skribble's controls do: a wash under the mouse, a deeper one while held, and [the same focus ring](/core/theme-system#how-controls-answer).
+
+They are still Material widgets. They keep Material's size, layout, icons, and behaviour, and `Wired*` widgets draw a richer version of each, so moving a screen over is still worth doing.
+
+### Change one component
+
+The result is an ordinary `ThemeData`, so replace any part of it with `copyWith`:
 
 ```dart
-// Static example: configuration
-DividerThemeData(
-  color: borderColor.withValues(alpha: 0.35),
-  thickness: 1,
-)
+// Static example: api
+final material = WiredThemeData().toThemeData();
+final theme = material.copyWith(
+  // Cards with no outline.
+  cardTheme: material.cardTheme.copyWith(
+    shape: const RoundedRectangleBorder(),
+  ),
+);
 ```
+
+`Wired*` widgets draw themselves and ignore these component themes, so a change here never reaches them.
+
+### What a theme cannot reach
+
+Material fixes a few looks in the widget itself:
+
+- **`FilledButton.tonal`** reads the same theme as `FilledButton`, so both are the loud action. Use an `OutlinedButton` for a quieter one.
+- **`Stepper`** gives its Continue button a square block of the primary colour. Pass a `controlsBuilder` with your own buttons, or use [`WiredStepper`](/widgets/layout#wiredstepper).
+- **`NavigationBar`** has no room for a rule along its top, and the thumb of a `Switch` has none for an outline.
 
 ### Text, Icons, and Scaffold
 
@@ -353,7 +310,7 @@ DividerThemeData(
 // Static example: configuration
 scaffoldBackgroundColor: paperBackgroundColor,
 canvasColor: fillColor,
-dividerColor: borderColor.withValues(alpha: 0.35),
+dividerColor: surfaceBorderColor(),
 textTheme: baseTextTheme.apply(
   bodyColor: textColor,
   displayColor: textColor,
@@ -620,7 +577,7 @@ Both sets of widgets produce the same hand-drawn aesthetic -- wobbly borders, ha
 
 ## Hand-drawn edges on Material controls
 
-An app that still renders Material buttons, cards, chips, dialogs, and text fields can give them skribble's rough edge from its `ThemeData`, without wrapping each one:
+`toThemeData()` already draws these edges. An app that keeps a `ThemeData` of its own can use the same shapes for its buttons, cards, chips, dialogs, and text fields, without wrapping each one:
 
 ```dart
 // Static example: configuration
@@ -651,8 +608,6 @@ ThemeData(
 - Both keep a fixed `seed`, so a control never re-rolls its wobble while it is pressed, focused, or rebuilt. Prepared outlines are shared through one bounded cache (256 entries), so a list of equal-sized cards prepares its outline once. Give neighbouring surfaces different seeds when identical wobbles would show.
 - Both compare by value and interpolate their side and corners, so Material's state animations between enabled, focused, and pressed shapes stay smooth.
 
-These are opt-in. `WiredThemeData.toThemeData` still produces Material's own borders.
-
 ## Compatibility widgets and converters
 
 | Export                    | Purpose                                                                          |
@@ -662,6 +617,7 @@ These are opt-in. `WiredThemeData.toThemeData` still produces Material's own bor
 | `WiredMaterialTheme`      | Material `Theme` + localizations for Material widgets inside a Skribble app      |
 | `WiredThemeFromMaterial`  | Wired tokens derived from an ambient Material theme                              |
 | `WiredThemeFromCupertino` | Wired tokens derived from an ambient Cupertino theme                             |
+| `WiredMaterialThemeData`  | `toThemeData` and `toColorScheme`, added to every `WiredThemeData`               |
 | `WiredThemeInterop`       | `fromThemeData`, `fromColorScheme`, `fromCupertinoTheme`, `toCupertinoThemeData` |
 | `WiredThemeModeInterop`   | `SkribbleThemeMode` ⇄ Material `ThemeMode`                                       |
 | `RoughInputBorder`        | Hand-drawn `InputBorder` for Material text fields                                |

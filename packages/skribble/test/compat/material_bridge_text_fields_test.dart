@@ -63,6 +63,6 @@ void main() {
     // Guards the premise: without the overrides these fields would be boxed.
     final theme = WiredThemeData().toThemeData();
     expect(theme.inputDecorationTheme.filled, isTrue);
-    expect(theme.inputDecorationTheme.enabledBorder, isA<OutlineInputBorder>());
+    expect(theme.inputDecorationTheme.enabledBorder, isA<RoughInputBorder>());
   });
 }

@@ -110,6 +110,8 @@ Future<T?> showWiredBottomSheet<T>({
     // The sheet draws its own paper, with the ink round its corners.
     backgroundColor: const Color(0x00000000),
     elevation: 0,
+    shape: const RoundedRectangleBorder(),
+    clipBehavior: Clip.none,
     barrierColor: theme.scrimColor,
     builder: (context) => WiredThemeScope(
       data: theme,

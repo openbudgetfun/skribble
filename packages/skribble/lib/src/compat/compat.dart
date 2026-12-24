@@ -14,7 +14,8 @@
 ///   `WiredThemeFromMaterial`.
 /// * Hosting Wired widgets in an existing Cupertino app:
 ///   `WiredThemeFromCupertino`.
-/// * Converting theme objects both ways: `WiredThemeInterop`.
+/// * Converting theme objects both ways: `WiredMaterialThemeData` to Material,
+///   and `WiredThemeInterop` for the rest.
 /// * Keeping `MaterialApp` while migrating: `WiredMaterialApp`.
 /// * Hand-drawn text field outlines in Material themes: `RoughInputBorder`
 ///   (its core sibling, `RoughOutlinedBorder`, needs no Material).
@@ -27,5 +28,6 @@ library;
 export 'rough_input_border.dart';
 export 'wired_material_app.dart';
 export 'wired_material_theme.dart';
+export 'wired_material_theme_data.dart';
 export 'wired_theme_adapters.dart';
 export 'wired_theme_interop.dart';

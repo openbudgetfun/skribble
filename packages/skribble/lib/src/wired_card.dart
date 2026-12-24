@@ -114,6 +114,9 @@ class WiredCard extends HookWidget {
           color: Colors.transparent,
           shadowColor: Colors.transparent,
           margin: EdgeInsets.zero,
+          // The ink above is the only outline, whatever an app's Material theme
+          // draws round its own cards.
+          shape: const RoundedRectangleBorder(),
           child: content,
         ),
       ],

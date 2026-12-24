@@ -90,17 +90,27 @@ class WiredPaginatedDataTable extends HookWidget {
             color: theme.surfaceBorderColor(),
           ),
         ),
-        child: PaginatedDataTable(
-          columns: columns,
-          source: source,
-          rowsPerPage: rowsPerPage,
-          showCheckboxColumn: showCheckboxColumn,
-          sortAscending: sortAscending,
-          sortColumnIndex: sortColumnIndex,
-          onSelectAll: onSelectAll,
-          onPageChanged: onPageChanged,
-          header: header,
-          actions: actions,
+        // Material lays the table on a card, which would draw an outline of its
+        // own inside this one.
+        child: CardTheme(
+          data: CardThemeData(
+            color: theme.fillColor,
+            elevation: 0,
+            margin: EdgeInsets.zero,
+            shape: const RoundedRectangleBorder(),
+          ),
+          child: PaginatedDataTable(
+            columns: columns,
+            source: source,
+            rowsPerPage: rowsPerPage,
+            showCheckboxColumn: showCheckboxColumn,
+            sortAscending: sortAscending,
+            sortColumnIndex: sortColumnIndex,
+            onSelectAll: onSelectAll,
+            onPageChanged: onPageChanged,
+            header: header,
+            actions: actions,
+          ),
         ),
       ),
     );

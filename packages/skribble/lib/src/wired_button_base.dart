@@ -42,6 +42,10 @@ final ButtonStyle wiredBareButtonStyle = ButtonStyle(
 /// labelled button rather than an empty wrapper around an unlabelled one.
 /// [control] receives [labelChild] to render. When [label] is set, the
 /// child's own text is excluded so a screen reader does not announce both.
+///
+/// [control] ignores the look an app's Material theme gives its own text
+/// buttons. A skribble button draws itself; an outline or a label size meant
+/// for Material's would land on top of the ink.
 Widget wiredButtonSemantics({
   required String? label,
   required bool enabled,
@@ -53,8 +57,11 @@ Widget wiredButtonSemantics({
       label: label,
       button: true,
       enabled: enabled,
-      child: control(
-        label == null ? labelChild : ExcludeSemantics(child: labelChild),
+      child: TextButtonTheme(
+        data: const TextButtonThemeData(),
+        child: control(
+          label == null ? labelChild : ExcludeSemantics(child: labelChild),
+        ),
       ),
     ),
   );

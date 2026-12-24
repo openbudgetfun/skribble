@@ -195,7 +195,7 @@ void main() {
         expect(materialTheme.cardTheme.color, theme.fillColor);
         expect(
           materialTheme.inputDecorationTheme.enabledBorder,
-          isA<OutlineInputBorder>(),
+          isA<RoughInputBorder>(),
         );
       },
     );

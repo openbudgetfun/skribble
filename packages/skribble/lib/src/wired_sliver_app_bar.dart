@@ -95,6 +95,7 @@ class WiredSliverAppBar extends HookWidget {
       stretch: stretch,
       backgroundColor: bgColor,
       foregroundColor: fgColor,
+      shape: const Border(),
       bottom: bottom,
       flexibleSpace: flexibleSpace != null
           ? FlexibleSpaceBar(

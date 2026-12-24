@@ -67,6 +67,9 @@ class WiredMenuBar extends HookWidget {
                         Colors.transparent,
                       ),
                       elevation: WidgetStateProperty.all(0),
+                      shape: WidgetStateProperty.all(
+                        const RoundedRectangleBorder(),
+                      ),
                       padding: WidgetStateProperty.all(padding),
                     ),
                     children: children,
@@ -351,7 +354,10 @@ class _WiredMenuCheckboxIcon extends HookWidget {
             child: Transform.scale(
               scale: 1.1,
               child: Checkbox(
-                side: BorderSide.none,
+                // The box is drawn above, so Material's own has no edge in any
+                // state, whatever an app's theme gives its checkboxes.
+                side: WidgetStateBorderSide.resolveWith((_) => BorderSide.none),
+                shape: const RoundedRectangleBorder(),
                 fillColor: WidgetStateProperty.all(Colors.transparent),
                 checkColor: marked && enabled ? theme.onActiveColor : ink,
                 tristate: tristate,
