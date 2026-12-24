@@ -349,6 +349,15 @@ fn move_controls_reject_a_step_that_is_not_a_number() {
 
 /// A map that keeps the camera it proposes, over a street along the middle.
 fn movable(camera: &Arc<Mutex<Camera>>, presses: &Arc<AtomicUsize>) -> WidgetTester {
+	movable_within(f64::INFINITY, camera, presses)
+}
+
+/// [`movable`], whose app refuses a camera zoomed in past `closest`.
+fn movable_within(
+	closest: f64,
+	camera: &Arc<Mutex<Camera>>,
+	presses: &Arc<AtomicUsize>,
+) -> WidgetTester {
 	let camera = Arc::clone(camera);
 	let presses = Arc::clone(presses);
 	let street = vec![LatLng::new(51.5074, -0.2), LatLng::new(51.5074, -0.05)];
@@ -372,7 +381,9 @@ fn movable(camera: &Arc<Mutex<Camera>>, presses: &Arc<AtomicUsize>) -> WidgetTes
 				},
 			)])
 			.on_camera(Arc::new(move |next: Camera| {
-				*camera.lock().unwrap_or_else(PoisonError::into_inner) = next;
+				if next.zoom <= closest {
+					*camera.lock().unwrap_or_else(PoisonError::into_inner) = next;
+				}
 			}))
 			.label("A map to move")
 			.build()
@@ -531,6 +542,32 @@ fn two_fingers_and_the_held_wheel_zoom_and_a_plain_wheel_scrolls_the_page() {
 	assert!((zoom() - 12.0).abs() < 1e-6);
 	send(&mut tester, &pointer(PointerPhase::Move, 1, 80.0, 40.0));
 	assert!((zoom() - 12.0).abs() < 1e-6, "{}", zoom());
+}
+
+#[test]
+fn a_drag_goes_on_after_a_zoom_the_app_refused() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let mut tester = movable_within(camera().zoom, &shown, &Arc::default());
+	let look = || *shown.lock().unwrap_or_else(PoisonError::into_inner);
+
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 40.0, 40.0));
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 60.0, 40.0));
+	let closer = NativeEvent::Wheel(WheelEvent {
+		delta_x: 0.0,
+		delta_y: -50.0,
+		ctrl: true,
+		shift: false,
+		alt: false,
+		meta: false,
+	});
+	send(&mut tester, &closer);
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 80.0, 40.0));
+	assert_eq!(look().zoom, camera().zoom);
+	let (x, y) = look().project(london(), 320.0, 200.0);
+	assert!(
+		(x - 200.0).abs() < 0.1 && (y - 100.0).abs() < 0.1,
+		"{x}, {y}"
+	);
 }
 
 #[test]
