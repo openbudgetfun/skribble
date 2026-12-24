@@ -76,15 +76,11 @@ class WiredAboutListTile extends HookWidget {
         'About'
         '${applicationName == null || applicationName!.isEmpty ? '' : ' $applicationName'}';
 
-    return Semantics(
-      label: semanticLabel,
-      button: true,
+    return WiredListTile(
+      leading: icon,
+      title: child ?? Text(label),
+      semanticLabel: semanticLabel,
       onTap: () => _showAbout(context),
-      child: WiredListTile(
-        leading: icon,
-        title: child ?? Text(label),
-        onTap: () => _showAbout(context),
-      ),
     );
   }
 }

@@ -62,7 +62,7 @@ void main() {
 
       final item = find.descendant(
         of: find.byType(WiredCarouselView),
-        matching: find.byType(GestureDetector).first,
+        matching: findWiredCanvas.first,
       );
       expect(tester.getSize(item).width, 220.0);
     });
@@ -78,7 +78,7 @@ void main() {
 
       final item = find.descendant(
         of: find.byType(WiredCarouselView),
-        matching: find.byType(GestureDetector).first,
+        matching: findWiredCanvas.first,
       );
       expect(tester.getSize(item).width, 140.0);
     });
@@ -208,7 +208,7 @@ void main() {
           .getTopLeft(
             find.descendant(
               of: find.byType(WiredCarouselView),
-              matching: find.byType(GestureDetector).first,
+              matching: findWiredCanvas.first,
             ),
           )
           .dx;

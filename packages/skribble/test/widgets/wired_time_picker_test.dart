@@ -315,6 +315,7 @@ void main() {
           hasTapAction: true,
           hasSelectedState: true,
           isSelected: true,
+          isFocusable: true,
         ),
       );
 

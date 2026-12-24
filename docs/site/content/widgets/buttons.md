@@ -132,7 +132,7 @@ WiredFloatingActionButton(
 
 ### Sizes
 
-`WiredFloatingActionButton.small` is 40px and `WiredFloatingActionButton.large` is 96px, matching Material.
+`WiredFloatingActionButton.small` is 40px and `WiredFloatingActionButton.large` is 96px, matching Material. The small one takes taps, and room in a layout, across 48px; pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` for only the circle.
 
 ```dart
 // Live example: floating-button-sizes
@@ -199,6 +199,7 @@ HookBuilder(
 | `autofocus`                | `bool`                 | `false`      | Focuses the button when nothing else is focused.                                              |
 | `focusNode`                | `FocusNode?`           | `null`       | An optional focus node.                                                                       |
 | `semanticLabel`            | `String?`              | `null`       | Accessibility label.                                                                          |
+| `tapTargetSize`            | `WiredTapTargetSize`   | `.padded`    | Pads the button to at least 48px square for taps. `.shrinkWrap` claims only the drawing.      |
 | `isExtended`               | `bool`                 | `true`       | `.extended` only: shows the label, or collapses to a circle when false.                       |
 | `extendedIconLabelSpacing` | `double`               | `8`          | `.extended` only: space between the icon and the label.                                       |
 | `extendedPadding`          | `EdgeInsetsGeometry?`  | `null`       | `.extended` only: padding inside the pill. Defaults to 16 at the sides.                       |

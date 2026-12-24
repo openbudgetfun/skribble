@@ -85,6 +85,7 @@ WiredTextArea(
 ### Notes
 
 - Content padding is 16px at the sides and 10px above and below.
+- A screen reader hears one text field, named by `semanticLabel`, or by `labelText` when you leave that out.
 - The sketchy border scales automatically with the text area height.
 - The value uses `theme.textColor`, the hint `theme.disabledTextColor`, and the cursor `theme.borderColor`.
 
@@ -116,7 +117,7 @@ WiredSearchBar(hintText: 'Make something lovely')
 
 ### Notes
 
-- Fixed height of 48px.
+- A tap anywhere on the paper starts typing, including on the search icon and beside the text.
 - The default leading icon uses `WiredIcon` with its default `WiredIconFillStyle.marker`.
 - The hint color uses `theme.disabledTextColor`.
 
@@ -232,6 +233,10 @@ HookBuilder(
 )
 ```
 
+### Notes
+
+- The row and its box are one control for a screen reader and for the Tab key: it hears "Make something lovely", a checkbox, and whether it is ticked. `WiredRadioListTile` and `WiredSwitchListTile` do the same.
+
 ---
 
 ## WiredRadio
@@ -319,6 +324,7 @@ HookBuilder(
     final enabled = useState(true);
     return WiredSwitch(
       value: enabled.value,
+      semanticLabel: 'Notifications',
       onChanged: (value) {
         enabled.value = value;
       },
@@ -520,6 +526,8 @@ WiredAutocomplete<String>(
 
 A Cupertino-styled text field with a hand-drawn rounded rectangle border. Mirrors the `CupertinoTextField` API. The field is filled with the theme's paper, and the `prefix` and `suffix` keep 12px from the ink at the start and end, mirrored under right-to-left text.
 
+It answers like every skribble field: the paper colours in under the mouse, and a [ring](../core/theme-system#how-controls-answer) goes round it while you write. `enabled: false` takes away its fill and mutes its line and its words.
+
 ```dart
 // Live example: cupertino-text-field
 WiredCupertinoTextField(
@@ -537,7 +545,7 @@ A Cupertino-styled slider with a sketchy track and thumb. Mirrors the `Cupertino
 
 It reports a slider role, its value, and increase and decrease actions (one division, or a tenth of the range when continuous) to assistive technology, and accepts an optional `semanticLabel`. Divisions are counted from `min`, so a 1–4 range in two steps lands on 1, 2.5, and 4. Under right-to-left text the minimum sits at the right. A range whose `min` equals `max` keeps the thumb at the start.
 
-The chosen part of the track is as thick as `WiredSlider`'s and fills with `activeColor`, or the theme's `activeColor` when you leave it out.
+The chosen part of the track is as thick as `WiredSlider`'s, in a target 44 pixels tall, and fills with `activeColor`, or the theme's `activeColor` when you leave it out.
 
 ```dart
 // Live example: cupertino-slider
@@ -546,6 +554,7 @@ HookBuilder(
     final value = useState(.6);
     return WiredCupertinoSlider(
       value: value.value,
+      semanticLabel: 'Brightness',
       onChanged: true ? (next) => value.value = next : null,
     );
   },
@@ -567,6 +576,7 @@ HookBuilder(
     final value = useState(true);
     return WiredCupertinoSwitch(
       value: value.value,
+      semanticLabel: 'Aeroplane mode',
       onChanged: true ? (next) => value.value = next : null,
     );
   },
@@ -576,6 +586,8 @@ HookBuilder(
 ## Tap targets
 
 `WiredSwitch`, `WiredCheckbox`, `WiredToggle`, `WiredCupertinoSwitch`, every chip, and `WiredIconButton` draw small, but each takes taps across at least 48x48 logical pixels (`kWiredMinTapTarget`), the minimum in [Material's accessibility guidance](https://m3.material.io/foundations/designing/structure) and above [Apple's 44 pt](https://developer.apple.com/design/human-interface-guidelines/accessibility). The drawing keeps its size and sits in the middle of that area, and a tap in the padding counts as a tap on the control. On the switches, checkbox, and toggle, pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` where something larger, such as a list tile, already takes the tap.
+
+`WiredFloatingActionButton.small` is drawn 40 pixels wide and claims 48 in the same way, with the same `tapTargetSize`. Fields, tabs, segments, colour swatches, and rows are at least 44 pixels tall, and each takes taps to its edge.
 
 Wrap a small control of your own in `WiredTapTarget` for the same behaviour:
 

@@ -214,6 +214,26 @@ WiredIconButton(
 
 ## Automated Testing
 
+### Flutter's guidelines
+
+Flutter's test package has [ready-made checks](https://docs.flutter.dev/ui/accessibility/accessibility-testing) for a whole screen. Two of them find the most common faults, a control with no name and one too small for a finger:
+
+```dart
+// Static example: test
+testWidgets('every control says its name and fits a finger', (tester) async {
+  final semantics = tester.ensureSemantics();
+  await tester.pumpWidget(const GardenApp());
+
+  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+  semantics.dispose();
+});
+```
+
+skribble's switches, checkboxes, radios, sliders, and icon buttons have no words of their own, so they need a `semanticLabel` or a `tooltip` to pass. When the words stand beside the control, give it those words and wrap the visible ones in `ExcludeSemantics`, or use a list tile, such as `WiredSwitchListTile`, which joins the two for you.
+
+A month of days on a phone is the exception: seven columns leave each day about 38 pixels wide.
+
 ### Semantic Tests
 
 Create semantic tests for all widgets:

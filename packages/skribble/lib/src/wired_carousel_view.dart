@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
+import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_focus_frame.dart';
 import 'wired_theme.dart';
 
 /// A horizontally scrolling hand-drawn carousel of rough-bordered cards,
@@ -149,11 +151,15 @@ class WiredCarouselView extends HookWidget {
         ? SizedBox(width: itemExtent, child: card)
         : IntrinsicWidth(child: card);
 
+    if (onTap == null) return sized;
     return Semantics(
-      button: onTap != null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap == null ? null : () => onTap!(index),
+      container: true,
+      button: true,
+      child: WiredActivatable(
+        onActivate: () => onTap!(index),
+        // Inside the card, which the edge of the view may cut.
+        ringGap: kWiredInsideRingGap,
+        ringRadius: borderRadius.topLeft.x,
         child: sized,
       ),
     );

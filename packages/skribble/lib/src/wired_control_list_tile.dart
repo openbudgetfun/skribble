@@ -45,17 +45,20 @@ class WiredControlListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WiredListTile(
-      // The control brings the room around it for a finger.
-      minVerticalPadding: 4,
-      semanticLabel: semanticLabel,
-      title: title,
-      subtitle: subtitle,
-      showDivider: showDivider,
-      leading: _control(leading),
-      trailing: _control(trailing),
-      enabled: onTap != null,
-      onTap: onTap,
+    // The row and its control are one thing to a screen reader: the control's
+    // state, called what is written beside it.
+    return MergeSemantics(
+      child: WiredListTile.control(
+        semanticLabel: semanticLabel,
+        title: title,
+        subtitle: subtitle,
+        showDivider: showDivider,
+        // The control brings the room around it for a finger.
+        leading: _control(leading),
+        trailing: _control(trailing),
+        enabled: onTap != null,
+        onTap: onTap,
+      ),
     );
   }
 

@@ -95,6 +95,7 @@ class WiredPopupMenuButton<T> extends HookWidget {
 
     return buildWiredElement(
       child: Semantics(
+        container: true,
         button: true,
         expanded: open.value,
         label: 'Show menu',

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -62,7 +63,27 @@ class WiredListTile extends HookWidget {
     this.semanticLabel,
     this.minVerticalPadding = 12,
     this.enabled = true,
-  }) : assert(minVerticalPadding >= 0);
+  }) : _button = true,
+       assert(minVerticalPadding >= 0);
+
+  /// Creates a tile that stands for the control it holds, so that a screen
+  /// reader meets a checkbox or a switch and not a button.
+  @internal
+  const WiredListTile.control({
+    super.key,
+    this.leading,
+    this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+    this.showDivider = true,
+    this.semanticLabel,
+    this.minVerticalPadding = 4,
+    this.enabled = true,
+  }) : _button = false,
+       assert(minVerticalPadding >= 0);
+
+  final bool _button;
 
   @override
   Widget build(BuildContext context) {
@@ -71,29 +92,29 @@ class WiredListTile extends HookWidget {
       color: enabled ? null : theme.disabledTextColor,
       child: child,
     );
-    return Semantics(
-      label: semanticLabel,
-      button: onTap != null,
-      enabled: onTap == null && enabled ? null : enabled,
-      onTap: enabled ? onTap : null,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          WiredTapRow(
-            onTap: enabled ? onTap : null,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 16,
-                // Large words need more room from the rule under them.
-                vertical: wiredControlSize(context, minVerticalPadding),
-              ),
-              child: Row(
-                children: [
-                  if (leading != null) ...[
-                    icon(leading!),
-                    const SizedBox(width: 16),
-                  ],
-                  Expanded(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        WiredTapRow(
+          semanticLabel: semanticLabel,
+          button: _button,
+          enabled: onTap == null && enabled ? null : enabled,
+          onTap: enabled ? onTap : null,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16,
+              // Large words need more room from the rule under them.
+              vertical: wiredControlSize(context, minVerticalPadding),
+            ),
+            child: Row(
+              children: [
+                if (leading != null) ...[
+                  icon(leading!),
+                  const SizedBox(width: 16),
+                ],
+                Expanded(
+                  child: ExcludeSemantics(
+                    excluding: semanticLabel != null,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
@@ -123,33 +144,33 @@ class WiredListTile extends HookWidget {
                       ],
                     ),
                   ),
-                  if (trailing != null) ...[
-                    const SizedBox(width: 16),
-                    icon(trailing!),
-                  ],
+                ),
+                if (trailing != null) ...[
+                  const SizedBox(width: 16),
+                  icon(trailing!),
                 ],
-              ),
+              ],
             ),
           ),
-          if (showDivider)
-            // The rule starts and ends with the content.
-            Container(
-              height: theme.inkExtent,
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              child: WiredCanvas(
-                painter: WiredLineBase(
-                  strokeWidth: theme.surfaceStrokeWidth,
-                  x1: 0,
-                  y1: 0,
-                  x2: double.infinity,
-                  y2: 0,
-                  borderColor: theme.surfaceBorderColor(),
-                ),
-                fillerType: RoughFilter.noFiller,
+        ),
+        if (showDivider)
+          // The rule starts and ends with the content.
+          Container(
+            height: theme.inkExtent,
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            child: WiredCanvas(
+              painter: WiredLineBase(
+                strokeWidth: theme.surfaceStrokeWidth,
+                x1: 0,
+                y1: 0,
+                x2: double.infinity,
+                y2: 0,
+                borderColor: theme.surfaceBorderColor(),
               ),
+              fillerType: RoughFilter.noFiller,
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

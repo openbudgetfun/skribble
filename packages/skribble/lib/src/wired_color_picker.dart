@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -6,6 +8,7 @@ import 'generated/skribble_glyphs.g.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
 import 'wired_icon.dart';
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn color picker with a grid of selectable color swatches.
@@ -33,7 +36,8 @@ class WiredColorPicker extends HookWidget {
   /// Size of each color swatch.
   final double swatchSize;
 
-  /// Spacing between swatches.
+  /// Spacing between swatches. A swatch answers taps in the half of it on
+  /// each side, so the gaps between swatches aren't dead.
   final double spacing;
 
   /// The most swatches in a row. Narrower spaces wrap to fewer.
@@ -74,6 +78,7 @@ class WiredColorPicker extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final target = swatchSize + spacing;
     return buildWiredElement(
       child: Stack(
         children: [
@@ -90,22 +95,18 @@ class WiredColorPicker extends HookWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(12),
+            // Twelve round the swatches, less what their targets take.
+            padding: EdgeInsets.all(math.max(0, 12 - spacing / 2)),
             child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth:
-                    crossAxisCount * swatchSize +
-                    (crossAxisCount - 1) * spacing,
-              ),
+              constraints: BoxConstraints(maxWidth: crossAxisCount * target),
               child: Wrap(
-                spacing: spacing,
-                runSpacing: spacing,
                 children: [
                   for (final color in colors)
                     _ColorSwatch(
                       color: color,
                       isSelected: color.toARGB32() == selectedColor.toARGB32(),
                       size: swatchSize,
+                      target: target,
                       onTap: onColorChanged != null
                           ? () => onColorChanged!(color)
                           : null,
@@ -124,12 +125,14 @@ class _ColorSwatch extends HookWidget {
   final Color color;
   final bool isSelected;
   final double size;
+  final double target;
   final VoidCallback? onTap;
 
   const _ColorSwatch({
     required this.color,
     required this.isSelected,
     required this.size,
+    required this.target,
     this.onTap,
   });
 
@@ -141,37 +144,41 @@ class _ColorSwatch extends HookWidget {
         .padLeft(6, '0')
         .toUpperCase();
     return Semantics(
+      container: true,
       button: true,
       selected: isSelected,
       label: 'Color #$hex',
-      child: WiredActivatable(
-        onActivate: onTap,
-        ringRadius: size / 2,
-        // Close round the swatch, so it stays clear of the next one.
-        ringGap: 2,
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              // Sketchy circle swatch
-              WiredCanvas(
-                painter: WiredCircleBase(
-                  fillColor: color,
-                  strokeWidth: isSelected ? 3 : 1.5,
-                  borderColor: theme.borderColor,
+      child: WiredTapTarget(
+        minSize: Size.square(target),
+        child: WiredActivatable(
+          onActivate: onTap,
+          ringRadius: size / 2,
+          // Close round the swatch, so it stays clear of the next one.
+          ringGap: 2,
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                // Sketchy circle swatch
+                WiredCanvas(
+                  painter: WiredCircleBase(
+                    fillColor: color,
+                    strokeWidth: isSelected ? 3 : 1.5,
+                    borderColor: theme.borderColor,
+                  ),
+                  fillerType: RoughFilter.solidFiller,
                 ),
-                fillerType: RoughFilter.solidFiller,
-              ),
-              // Check mark for selected
-              if (isSelected)
-                WiredSvgIcon(
-                  data: SkribbleGlyphs.check,
-                  color: _contrastColor(color),
-                  size: size * 0.5,
-                ),
-            ],
+                // Check mark for selected
+                if (isSelected)
+                  WiredSvgIcon(
+                    data: SkribbleGlyphs.check,
+                    color: _contrastColor(color),
+                    size: size * 0.5,
+                  ),
+              ],
+            ),
           ),
         ),
       ),

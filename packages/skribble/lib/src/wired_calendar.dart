@@ -13,7 +13,9 @@ import 'wired_theme.dart';
 /// new value.
 ///
 /// Every day is a button for screen readers, named by its full date, such
-/// as `Monday, June 15, 2026`, and reporting whether it is selected.
+/// as `Monday, June 15, 2026`, and reporting whether it is selected. For the
+/// keyboard the month is one stop: the arrow keys move from day to day, and
+/// Enter or Space picks one.
 ///
 /// See also:
 ///  * `WiredCalendarDatePicker`, which adds bounds and a choice of years.
@@ -54,6 +56,13 @@ class WiredCalendar extends HookWidget {
       [firstOfMonthDate.value, selectedDate.value, theme],
     );
     final date = firstOfMonthDate.value;
+    void select(String value) {
+      if (selectedDate.value == value) return;
+      selectedDate.value = value;
+      onSelected?.call(value);
+    }
+
+    final picked = _parse(selectedDate.value);
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -73,13 +82,21 @@ class WiredCalendar extends HookWidget {
           const SizedBox(height: 4),
           const WiredWeekdayRow(),
           Expanded(
-            child: _buildWeekdaysUI(
-              weeks: weeks,
-              onSelect: (cell) {
-                if (selectedDate.value == cell.value) return;
-                selectedDate.value = cell.value;
-                onSelected?.call(cell.value);
+            child: WiredMonthKeys(
+              // On the picked day when it is in view, or else on the first.
+              landing: picked != null && _monthOf(picked) == date
+                  ? picked
+                  : date,
+              onMove: (day) {
+                firstOfMonthDate.value = _monthOf(day);
+                return true;
               },
+              onPick: (day) => select(_format(day)),
+              builder: (context, cursor) => _buildWeekdaysUI(
+                weeks: weeks,
+                cursor: cursor == null ? null : _format(cursor),
+                onSelect: (cell) => select(cell.value),
+              ),
             ),
           ),
         ],
@@ -142,6 +159,7 @@ List<CalendarCell> _computeCalendar(
 
 Widget _buildWeekdaysUI({
   required List<CalendarCell> weeks,
+  required String? cursor,
   required void Function(CalendarCell) onSelect,
 }) {
   // Rows keep a day's height however wide the month is, so a wide calendar
@@ -154,11 +172,10 @@ Widget _buildWeekdaysUI({
     ),
     children: [
       for (final week in weeks)
-        Semantics(
-          button: true,
+        WiredDaySemantics(
           selected: week.selected,
+          focused: week.value == cursor,
           label: week.semanticLabel ?? week.text,
-          excludeSemantics: true,
           onTap: () => onSelect(week),
           child: WiredDayTap(
             onTap: () => onSelect(week),
@@ -166,6 +183,7 @@ Widget _buildWeekdaysUI({
               week.text,
               selected: week.selected,
               today: week.today,
+              focused: week.value == cursor,
               color: week.color,
             ),
           ),

@@ -483,6 +483,19 @@ Every control [answers a mouse, a finger, and the keyboard the same way](/core/t
 
 `test/widgets/wired_control_states_test.dart` checks these for every control in its list. Add a new control to it.
 
+### Names, targets, and the Tab key
+
+`test/accessibility/controls_test.dart` presses, measures, and tabs through one of every control skribble has. Each must be a single node that says its name and nothing twice, be at least 44 pixels on its shorter side, and be reached from the keyboard. Add a new control to it.
+
+- Give a control one `Semantics(container: true, …)`, with the role, state, and label, round its `WiredActivatable`. The activatable brings the tap and the focus, so leave `onTap` out of the `Semantics`: with it, a screen reader finds two buttons, one with no name.
+- A `semanticLabel` replaces the words a control shows. Wrap those words in `ExcludeSemantics` when one is given.
+- A row that can be pressed goes in a `WiredTapRow`, which owns its semantics.
+- Pad a small drawing with `WiredTapTarget`, inside the `Semantics`.
+- A set that belongs together, such as a month of days or the menus of a bar, is one stop for the Tab key, and the arrow keys move within it.
+- Label a text field with `Semantics(container: true, label: …)` directly round the `TextField`, and leave `textField: true` out, so the label joins the field's own node.
+
+The storybook, the docs examples, and the example app each run Flutter's `labeledTapTargetGuideline` on what they show, because people copy from them. Give every icon button, switch, and slider you add there a name.
+
 ### Accessibility
 
 Every interactive widget must include accessibility support:

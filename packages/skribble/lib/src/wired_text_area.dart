@@ -74,14 +74,15 @@ class WiredTextArea extends HookWidget {
     // every rebuild.
     final focus = useMemoized(() => FocusNode(debugLabel: 'WiredTextArea'));
     useEffect(() => focus.dispose, [focus]);
-    final area = Semantics(
-      label: semanticLabel ?? labelText,
-      textField: true,
+    final area = WiredFieldFrame(
+      focusNode: focus,
       enabled: enabled,
-      child: WiredFieldFrame(
-        focusNode: focus,
-        enabled: enabled,
-        seed: wiredTextSeed(labelText ?? hintText),
+      seed: wiredTextSeed(labelText ?? hintText),
+      // The label joins the field's own node, so a screen reader finds one
+      // named field.
+      child: Semantics(
+        container: true,
+        label: semanticLabel ?? labelText,
         child: TextField(
           contextMenuBuilder: wiredFieldMenu(context),
           selectionControls: wiredSelectionHandles(theme.borderColor),

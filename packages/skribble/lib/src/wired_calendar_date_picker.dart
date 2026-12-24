@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart'
     show DatePickerMode, MaterialLocalizations;
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -69,7 +68,6 @@ class WiredCalendarDatePicker extends HookWidget {
     final month = useState(DateTime(initialDate.year, initialDate.month));
     final years = useState(initialCalendarMode == DatePickerMode.year);
     // The day the keyboard is on, while the days have its focus.
-    final cursor = useState<DateTime?>(null);
 
     bool selectable(DateTime day) =>
         !day.isBefore(first) &&
@@ -119,34 +117,6 @@ class WiredCalendarDatePicker extends HookWidget {
         ? picked.value
         : month.value;
 
-    KeyEventResult onKey(FocusNode node, KeyEvent event) {
-      if (event is KeyUpEvent) return KeyEventResult.ignored;
-      final on = cursor.value ?? landing;
-      final forward = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
-      final step = switch (event.logicalKey) {
-        LogicalKeyboardKey.arrowLeft => -forward,
-        LogicalKeyboardKey.arrowRight => forward,
-        LogicalKeyboardKey.arrowUp => -7,
-        LogicalKeyboardKey.arrowDown => 7,
-        _ => null,
-      };
-      if (step != null) {
-        // Calendar arithmetic: a day is not always 24 hours long.
-        final day = DateTime(on.year, on.month, on.day + step);
-        if (!day.isBefore(first) && !day.isAfter(last)) {
-          show(day);
-          cursor.value = day;
-        }
-        return KeyEventResult.handled;
-      }
-      if (event.logicalKey == LogicalKeyboardKey.enter ||
-          event.logicalKey == LogicalKeyboardKey.space) {
-        pick(on);
-        return KeyEventResult.handled;
-      }
-      return KeyEventResult.ignored;
-    }
-
     return buildWiredElement(
       child: Stack(
         children: [
@@ -186,12 +156,17 @@ class WiredCalendarDatePicker extends HookWidget {
                     onPick: pickYear,
                   )
                 else
-                  Focus(
-                    debugLabel: 'WiredCalendarDatePicker days',
-                    onFocusChange: (focused) =>
-                        cursor.value = focused ? landing : null,
-                    onKeyEvent: onKey,
-                    child: AnimatedSwitcher(
+                  WiredMonthKeys(
+                    landing: landing,
+                    onMove: (day) {
+                      if (day.isBefore(first) || day.isAfter(last)) {
+                        return false;
+                      }
+                      show(day);
+                      return true;
+                    },
+                    onPick: pick,
+                    builder: (context, cursor) => AnimatedSwitcher(
                       duration: WiredMotion.enabledOf(context)
                           ? const Duration(milliseconds: 180)
                           : Duration.zero,
@@ -199,7 +174,7 @@ class WiredCalendarDatePicker extends HookWidget {
                         key: ValueKey(month.value),
                         month: month.value,
                         picked: picked.value,
-                        cursor: cursor.value,
+                        cursor: cursor,
                         selectable: selectable,
                         onPick: pick,
                         onTurn: turn,
@@ -292,14 +267,12 @@ class _Days extends HookWidget {
     final enabled = selectable(day);
     final today = day == _dayOf(DateTime.now());
     final number = words.formatDecimal(day.day);
-    return Semantics(
-      button: true,
-      enabled: enabled,
+    return WiredDaySemantics(
       selected: day == picked,
+      focused: day == cursor,
       label:
           '$number, ${words.formatFullDate(day)}'
           '${today ? ', ${words.currentDateLabel}' : ''}',
-      excludeSemantics: true,
       onTap: enabled ? () => onPick(day) : null,
       child: WiredDayTap(
         onTap: enabled ? () => onPick(day) : null,

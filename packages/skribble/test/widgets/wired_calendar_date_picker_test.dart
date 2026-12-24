@@ -213,8 +213,7 @@ void main() {
 
       // Tab past the month's name and its arrows, on to the days.
       bool onDays() =>
-          FocusManager.instance.primaryFocus?.debugLabel ==
-          'WiredCalendarDatePicker days';
+          FocusManager.instance.primaryFocus?.debugLabel == 'WiredMonthKeys';
       for (var i = 0; i < 6 && !onDays(); i++) {
         await press(LogicalKeyboardKey.tab);
       }

@@ -268,13 +268,14 @@ class InputsPage extends HookWidget {
                             WiredRadio<String>(
                               value: option,
                               groupValue: radioValue.value,
+                              semanticLabel: label,
                               seed: i + 3,
                               onChanged: (v) {
                                 if (v != null) radioValue.value = v;
                               },
                             ),
                             const SizedBox(width: 4),
-                            Text(label),
+                            ExcludeSemantics(child: Text(label)),
                           ],
                         ),
                     ],
@@ -297,6 +298,7 @@ class InputsPage extends HookWidget {
                   children: [
                     WiredToggle(
                       value: toggleValue.value,
+                      semanticLabel: 'Garden gate',
                       onChanged: (v) => toggleValue.value = v,
                     ),
                     const SizedBox(width: 12),
@@ -318,6 +320,7 @@ class InputsPage extends HookWidget {
                   children: [
                     WiredSwitch(
                       value: switchValue.value,
+                      semanticLabel: 'Sprinklers',
                       onChanged: (v) => switchValue.value = v,
                     ),
                     const SizedBox(width: 12),
@@ -340,10 +343,11 @@ class InputsPage extends HookWidget {
                   children: [
                     WiredCupertinoSwitch(
                       value: cupertinoSwitchValue.value,
+                      semanticLabel: 'Your theme’s sky',
                       onChanged: (v) => cupertinoSwitchValue.value = v,
                     ),
                     const SizedBox(width: 12),
-                    const Text('Your theme’s sky'),
+                    const ExcludeSemantics(child: Text('Your theme’s sky')),
                   ],
                 ),
               ),
@@ -353,6 +357,7 @@ class InputsPage extends HookWidget {
                   children: [
                     WiredCupertinoSwitch(
                       value: true,
+                      semanticLabel: 'Tomato',
                       onChanged: (_) {},
                       activeTrackColor: WiredTheme.of(context).accentAt(0),
                       thumbColor: WiredTheme.of(context).fillColor,
@@ -360,6 +365,7 @@ class InputsPage extends HookWidget {
                     const SizedBox(width: 20),
                     WiredCupertinoSwitch(
                       value: true,
+                      semanticLabel: 'Fern',
                       onChanged: (_) {},
                       activeTrackColor: WiredTheme.of(context).accentAt(3),
                       thumbColor: WiredTheme.of(context).fillColor,
@@ -367,6 +373,7 @@ class InputsPage extends HookWidget {
                     const SizedBox(width: 20),
                     WiredCupertinoSwitch(
                       value: true,
+                      semanticLabel: 'Plum',
                       onChanged: (_) {},
                       activeTrackColor: WiredTheme.of(context).accentAt(5),
                       thumbColor: WiredTheme.of(context).fillColor,
@@ -378,6 +385,7 @@ class InputsPage extends HookWidget {
                 title: 'Disabled',
                 child: const WiredCupertinoSwitch(
                   value: false,
+                  semanticLabel: 'Switched off for good',
                   onChanged: null,
                 ),
               ),
@@ -392,6 +400,7 @@ class InputsPage extends HookWidget {
                 description: 'Slide the thumb along the pen line.',
                 child: WiredSlider(
                   value: sliderValue.value,
+                  semanticLabel: 'Volume',
                   onChanged: (v) {
                     sliderValue.value = v;
                     return true;
@@ -504,6 +513,7 @@ class InputsPage extends HookWidget {
                 description: 'The iOS shape, on the same pen line.',
                 child: WiredCupertinoSlider(
                   value: cupertinoSliderValue.value,
+                  semanticLabel: 'Brightness',
                   onChanged: (v) => cupertinoSliderValue.value = v,
                 ),
               ),
@@ -511,6 +521,7 @@ class InputsPage extends HookWidget {
                 title: 'With divisions',
                 child: WiredCupertinoSlider(
                   value: 0.5,
+                  semanticLabel: 'Sunshine',
                   onChanged: (_) {},
                   divisions: 5,
                   activeColor: Colors.orange,
@@ -518,7 +529,11 @@ class InputsPage extends HookWidget {
               ),
               ComponentShowcase(
                 title: 'Disabled',
-                child: const WiredCupertinoSlider(value: 0.3, onChanged: null),
+                child: const WiredCupertinoSlider(
+                  value: 0.3,
+                  semanticLabel: 'Rain',
+                  onChanged: null,
+                ),
               ),
             ],
           ),

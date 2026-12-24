@@ -13,6 +13,7 @@ import 'wired_base.dart';
 import 'wired_focus_frame.dart';
 import 'wired_icon.dart';
 import 'wired_svg_icon_painter.dart' show WiredIconFillStyle;
+import 'wired_tap_target.dart';
 import 'wired_theme.dart';
 import 'wired_tooltip.dart';
 
@@ -82,6 +83,12 @@ class WiredFloatingActionButton extends HookWidget {
   /// An optional focus node for the button.
   final FocusNode? focusNode;
 
+  /// How much room the button claims for taps. [WiredTapTargetSize.padded],
+  /// the default, pads a button drawn smaller than 48 by 48 logical pixels,
+  /// such as [WiredFloatingActionButton.small], out to that;
+  /// [WiredTapTargetSize.shrinkWrap] claims only the drawing.
+  final WiredTapTargetSize tapTargetSize;
+
   /// Whether an extended button shows its label. Turning it off springs
   /// the button back to a circle around [icon], as Material's
   /// `FloatingActionButton.extended` does when a list scrolls.
@@ -110,13 +117,14 @@ class WiredFloatingActionButton extends HookWidget {
     this.inkInteraction,
     this.autofocus = false,
     this.focusNode,
+    this.tapTargetSize = WiredTapTargetSize.padded,
   }) : label = null,
        isExtended = false,
        extendedIconLabelSpacing = 8,
        extendedPadding = null;
 
   /// Creates a 40 pixel floating action button, mirroring Material's
-  /// `FloatingActionButton.small`.
+  /// `FloatingActionButton.small`. It answers taps in the 48 pixels round it.
   const WiredFloatingActionButton.small({
     super.key,
     required IconData this.icon,
@@ -131,6 +139,7 @@ class WiredFloatingActionButton extends HookWidget {
     this.inkInteraction,
     this.autofocus = false,
     this.focusNode,
+    this.tapTargetSize = WiredTapTargetSize.padded,
   }) : size = 40,
        label = null,
        isExtended = false,
@@ -153,6 +162,7 @@ class WiredFloatingActionButton extends HookWidget {
     this.inkInteraction,
     this.autofocus = false,
     this.focusNode,
+    this.tapTargetSize = WiredTapTargetSize.padded,
   }) : size = 96,
        label = null,
        isExtended = false,
@@ -178,6 +188,7 @@ class WiredFloatingActionButton extends HookWidget {
     this.inkInteraction,
     this.autofocus = false,
     this.focusNode,
+    this.tapTargetSize = WiredTapTargetSize.padded,
     this.isExtended = true,
     this.extendedIconLabelSpacing = 8,
     this.extendedPadding,
@@ -255,15 +266,18 @@ class WiredFloatingActionButton extends HookWidget {
             enabled: enabled,
             child: _withTooltip(
               tooltip,
-              buildWiredElement(
-                child: WiredActivatable(
-                  onActivate: onPressed,
-                  states: states,
-                  autofocus: autofocus,
-                  focusNode: focusNode,
-                  ringRadius: size,
-                  ringGap: kWiredSmallRingGap,
-                  child: face,
+              WiredTapTarget(
+                size: tapTargetSize,
+                child: buildWiredElement(
+                  child: WiredActivatable(
+                    onActivate: onPressed,
+                    states: states,
+                    autofocus: autofocus,
+                    focusNode: focusNode,
+                    ringRadius: size,
+                    ringGap: kWiredSmallRingGap,
+                    child: face,
+                  ),
                 ),
               ),
             ),

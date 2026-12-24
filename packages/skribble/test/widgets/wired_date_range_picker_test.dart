@@ -323,7 +323,9 @@ void main() {
           isButton: true,
           hasSelectedState: true,
           isSelected: true,
+          isFocusable: true,
           hasTapAction: true,
+          hasFocusAction: true,
         ),
       );
       handle.dispose();

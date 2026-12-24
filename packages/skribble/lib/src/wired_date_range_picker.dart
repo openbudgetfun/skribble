@@ -342,12 +342,10 @@ class _Week extends HookWidget {
     final enabled =
         day.month == month && !day.isBefore(first) && !day.isAfter(last);
     return Semantics(
+      container: true,
       button: enabled,
       selected: isEnd,
       label: 'Select ${_formatShort(day)}',
-      // The label already says the date; the digit inside is not read again.
-      excludeSemantics: true,
-      onTap: enabled ? () => onSelect(day) : null,
       child: WiredActivatable(
         onActivate: enabled ? () => onSelect(day) : null,
         showRing: false,
@@ -355,16 +353,19 @@ class _Week extends HookWidget {
         // large text leaves the cell too small for it.
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: WiredDayCell(
-            '${day.day}',
-            width: 44,
-            height: _kWeekHeight,
-            selected: isEnd,
-            color: switch ((_joined(day), enabled)) {
-              (true, _) => theme.onActiveColor,
-              (_, true) => theme.textColor,
-              _ => theme.disabledTextColor,
-            },
+          // The label already says the date.
+          child: ExcludeSemantics(
+            child: WiredDayCell(
+              '${day.day}',
+              width: 44,
+              height: _kWeekHeight,
+              selected: isEnd,
+              color: switch ((_joined(day), enabled)) {
+                (true, _) => theme.onActiveColor,
+                (_, true) => theme.textColor,
+                _ => theme.disabledTextColor,
+              },
+            ),
           ),
         ),
       ),

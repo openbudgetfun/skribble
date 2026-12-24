@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_tap_row.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn list tile corresponding to Flutter's `CupertinoListTile`.
@@ -88,33 +89,39 @@ class WiredCupertinoListTile extends HookWidget {
         children: [
           if (leading != null) ...[leading!, const SizedBox(width: 12)],
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (title != null)
-                  DefaultTextStyle.merge(
-                    style: TextStyle(color: theme.textColor, fontSize: 17),
-                    child: title!,
-                  ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
-                  DefaultTextStyle.merge(
-                    style: TextStyle(
-                      color: theme.secondaryTextColor,
-                      fontSize: 14,
+            child: ExcludeSemantics(
+              excluding: semanticLabel != null,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (title != null)
+                    DefaultTextStyle.merge(
+                      style: TextStyle(color: theme.textColor, fontSize: 17),
+                      child: title!,
                     ),
-                    child: subtitle!,
-                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    DefaultTextStyle.merge(
+                      style: TextStyle(
+                        color: theme.secondaryTextColor,
+                        fontSize: 14,
+                      ),
+                      child: subtitle!,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
           if (additionalTrailingText != null) ...[
             const SizedBox(width: 8),
             DefaultTextStyle.merge(
               style: TextStyle(color: theme.secondaryTextColor, fontSize: 14),
-              child: Text(additionalTrailingText!),
+              child: ExcludeSemantics(
+                excluding: semanticLabel != null,
+                child: Text(additionalTrailingText!),
+              ),
             ),
           ],
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
@@ -122,32 +129,27 @@ class WiredCupertinoListTile extends HookWidget {
       ),
     );
 
-    return Semantics(
-      label: semanticLabel,
-      button: onTap != null,
+    final row = WiredTapRow(
       onTap: onTap,
-      child: GestureDetector(
-        // Opaque so the whole row is tappable, not just the text.
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Stack(
-          children: [
-            if (backgroundColor != null)
-              Positioned.fill(
-                child: WiredCanvas(
-                  painter: WiredRoundedRectangleBase(
-                    strokeWidth: theme.surfaceStrokeWidth,
-                    borderRadius: BorderRadius.circular(8),
-                    fillColor: backgroundColor!,
-                    borderColor: backgroundColor!,
-                  ),
-                  fillerType: RoughFilter.solidFiller,
-                ),
-              ),
-            content,
-          ],
+      semanticLabel: semanticLabel,
+      child: content,
+    );
+    if (backgroundColor == null) return row;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: WiredCanvas(
+            painter: WiredRoundedRectangleBase(
+              strokeWidth: theme.surfaceStrokeWidth,
+              borderRadius: BorderRadius.circular(8),
+              fillColor: backgroundColor!,
+              borderColor: backgroundColor!,
+            ),
+            fillerType: RoughFilter.solidFiller,
+          ),
         ),
-      ),
+        row,
+      ],
     );
   }
 }

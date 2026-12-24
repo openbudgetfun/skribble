@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -93,10 +94,10 @@ class WiredMonthHeader extends HookWidget {
     name = Semantics(liveRegion: true, child: name);
     if (onTitle != null) {
       name = Semantics(
+        container: true,
         button: true,
         expanded: open,
         hint: titleHint,
-        onTap: onTitle,
         child: WiredActivatable(
           onActivate: onTitle,
           showRing: false,
@@ -159,11 +160,10 @@ class _MonthArrow extends HookWidget {
     final theme = WiredTheme.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Semantics(
+      container: true,
       button: true,
       enabled: onTap != null,
       label: label,
-      excludeSemantics: true,
-      onTap: onTap,
       child: WiredActivatable(
         onActivate: onTap,
         showRing: false,
@@ -324,6 +324,121 @@ class WiredDayCell extends HookWidget {
       ),
     );
   }
+}
+
+/// Lets the keyboard into a month. The month is one stop for Tab. The arrow
+/// keys move a cursor from day to day, on into the next month or back into the
+/// one before, and Enter or Space picks the day it is on.
+///
+/// Internal to the library.
+class WiredMonthKeys extends HookWidget {
+  /// Wraps the month that [builder] makes.
+  const WiredMonthKeys({
+    super.key,
+    required this.landing,
+    required this.onMove,
+    required this.onPick,
+    required this.builder,
+  });
+
+  /// The day the cursor starts on.
+  final DateTime landing;
+
+  /// Brings a day into view as the cursor moves to it. Returns false to keep
+  /// the cursor where it is.
+  final bool Function(DateTime day) onMove;
+
+  /// Picks the day under the cursor.
+  final ValueChanged<DateTime> onPick;
+
+  /// Builds the month with the cursor on a day, or on none while the keyboard
+  /// is elsewhere.
+  final Widget Function(BuildContext context, DateTime? cursor) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final cursor = useState<DateTime?>(null);
+
+    KeyEventResult onKey(FocusNode node, KeyEvent event) {
+      if (event is KeyUpEvent) return KeyEventResult.ignored;
+      final on = cursor.value ?? landing;
+      final forward = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
+      final step = switch (event.logicalKey) {
+        LogicalKeyboardKey.arrowLeft => -forward,
+        LogicalKeyboardKey.arrowRight => forward,
+        LogicalKeyboardKey.arrowUp => -7,
+        LogicalKeyboardKey.arrowDown => 7,
+        _ => null,
+      };
+      if (step != null) {
+        // Calendar arithmetic: a day is not always 24 hours long.
+        final day = DateTime(on.year, on.month, on.day + step);
+        if (onMove(day)) cursor.value = day;
+        return KeyEventResult.handled;
+      }
+      if (event.logicalKey == LogicalKeyboardKey.enter ||
+          event.logicalKey == LogicalKeyboardKey.space) {
+        onPick(on);
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+
+    return Focus(
+      debugLabel: 'WiredMonthKeys',
+      // The day under the cursor says that it has the focus.
+      includeSemantics: false,
+      onFocusChange: (focused) => cursor.value = focused ? landing : null,
+      onKeyEvent: onKey,
+      child: builder(context, cursor.value),
+    );
+  }
+}
+
+/// A day as a screen reader meets it: a button with a full date for a name,
+/// which says whether it is picked and whether the keyboard is on it.
+///
+/// Internal to the library.
+class WiredDaySemantics extends StatelessWidget {
+  /// Names the day that [child] draws.
+  const WiredDaySemantics({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.focused,
+    required this.onTap,
+    required this.child,
+  });
+
+  /// The full date.
+  final String label;
+
+  /// Whether the day is picked.
+  final bool selected;
+
+  /// Whether the keyboard's cursor is on it.
+  final bool focused;
+
+  /// Picks the day. Null for one that can't be picked.
+  final VoidCallback? onTap;
+
+  /// The day as drawn.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    button: true,
+    enabled: onTap != null,
+    selected: selected,
+    focusable: onTap != null,
+    focused: focused,
+    label: label,
+    // The label already says the number inside.
+    excludeSemantics: true,
+    onTap: onTap,
+    child: child,
+  );
 }
 
 /// Picks a day under the pointer, and passes its hover and press down to the

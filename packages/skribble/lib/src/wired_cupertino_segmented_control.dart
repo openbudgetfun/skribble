@@ -61,7 +61,7 @@ class WiredCupertinoSegmentedControl<T extends Object> extends HookWidget {
             const Positioned.fill(
               child: WiredSegmentPaper(radius: _segmentRadius),
             ),
-          IntrinsicHeight(
+          _SegmentRow(
             child: Row(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -213,6 +213,20 @@ class _SegmentTile<T> extends HookWidget {
   }
 }
 
+/// Makes every segment as tall as the tallest, and no shorter than a button,
+/// so a finger finds each one.
+class _SegmentRow extends StatelessWidget {
+  const _SegmentRow({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: kWiredButtonHeight),
+    child: IntrinsicHeight(child: child),
+  );
+}
+
 /// One segment's accessibility and input chrome, shared by both segmented
 /// controls: a selected, mutually exclusive button that joins focus
 /// traversal and activates with a tap, Enter, or Space while [onTap] is set.
@@ -311,9 +325,10 @@ class WiredSlidingSegmentedControl<T extends Object> extends HookWidget {
             ),
           ),
           // Segments
-          IntrinsicHeight(
+          _SegmentRow(
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (var i = 0; i < keys.length; i++)
                   Expanded(

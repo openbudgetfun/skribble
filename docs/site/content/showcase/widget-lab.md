@@ -41,6 +41,7 @@ HookBuilder(
     final enabled = useState(true);
     return WiredSwitch(
       value: enabled.value,
+      semanticLabel: 'Notifications',
       onChanged: (value) {
         enabled.value = value;
       },

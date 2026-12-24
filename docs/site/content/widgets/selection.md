@@ -324,6 +324,7 @@ HookBuilder(
 ### Notes
 
 - `crossAxisCount` (5 by default) is the most swatches in a row; narrower spaces wrap to fewer.
+- A swatch answers taps in the half of `spacing` on each side of it, too, so the default 36 pixel swatches are 44 pixel targets with no dead gaps between them.
 - Swatches take keyboard focus, with a ring round the colour, and are chosen with Enter or Space. Screen readers hear each as a button named by its hex value, such as `Color #E8957D`, with its selected state.
 
 ---
@@ -370,7 +371,7 @@ SizedBox(
 
 ## WiredCupertinoSegmentedControl
 
-A Cupertino-style segmented control whose segments join inside one hand-drawn outline on the theme's paper. The selected segment is washed with the theme's `markerColor` and inked in the full pen. Each segment, here and in `WiredSlidingSegmentedControl`, is a focusable button that reports whether it is selected and activates with a tap, Enter, or Space; `onValueChanged: null` disables them, and the selected one swaps its marker for a faint wash of ink.
+A Cupertino-style segmented control whose segments join inside one hand-drawn outline on the theme's paper. The selected segment is washed with the theme's `markerColor` and inked in the full pen. Each segment, here and in `WiredSlidingSegmentedControl`, is a focusable button that reports whether it is selected and activates with a tap, Enter, or Space. Both controls are at least 44 pixels tall. `onValueChanged: null` disables them, and the selected one swaps its marker for a faint wash of ink.
 
 ```dart
 // Live example: cupertino-segmented-control

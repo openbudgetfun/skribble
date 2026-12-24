@@ -386,6 +386,7 @@ HookBuilder(
 - The line under the bar uses the surface pen, and the labels of the other tabs use `theme.secondaryTextColor`.
 - Labels stay on one line. When narrow screens or large text leave too little room, a label shrinks to fit and ends with an ellipsis only past its floor.
 - The bar is at least `height` tall and grows with large text, keeping 8 pixels between each label and its underline. In a fixed slot, such as an app bar's `bottom`, it is exactly `height` tall.
+- A tab answers taps over the whole height of the bar, down to its bottom edge.
 - Tabs take keyboard focus: the arrow keys move between them and Enter or Space selects one. Screen readers hear each tab as a selectable button with its position, such as `Sketches, tab 2 of 3`.
 
 ---
@@ -467,6 +468,11 @@ WiredMenuBar(
   ],
 )
 ```
+
+### Notes
+
+- The bar is one stop for the Tab key, and the menu that has focus wears the [focus ring](../core/theme-system#how-controls-answer). The left and right arrows move along the bar and go round at the ends, mirrored under right-to-left text.
+- Enter, Space, or the down arrow opens a menu and moves into it. With a menu open, the left and right arrows go to the next menu, and Escape closes it and returns to the bar.
 
 ---
 

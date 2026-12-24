@@ -157,6 +157,7 @@ class WiredToggle extends HookWidget {
     );
 
     return Semantics(
+      container: true,
       label: semanticLabel,
       toggled: value,
       enabled: enabled,

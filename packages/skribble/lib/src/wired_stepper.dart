@@ -176,7 +176,13 @@ class WiredStepper extends HookWidget {
       // Round the step's circle.
       showRing: false,
       child: isLast
-          ? row
+          // The others have the line below to stand on.
+          ? ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: onStepTapped == null ? 0 : kWiredButtonHeight,
+              ),
+              child: row,
+            )
           : Stack(
               children: [
                 // One pen line from this circle's edge to the next one's,

@@ -117,15 +117,15 @@ WiredCupertinoListTile(
 ### Notes
 
 - Requires `title` or `subtitle` (at least one must be provided).
-- The tap target spans the full row width (`HitTestBehavior.opaque`).
+- The tap target spans the full row width. With `onTap`, the row takes keyboard focus, colours in under the mouse, and is read as one button.
 
 ---
 
 ## WiredCupertinoSearchTextField
 
-A stadium-shaped search input equivalent to `CupertinoSearchTextField`. It has a hand-drawn rounded border, a sketchy rough magnifier prefix glyph, placeholder support, and submit handling. Built on `EditableText` (flutter/widgets only).
+A stadium-shaped search input equivalent to `CupertinoSearchTextField`. It has a hand-drawn rounded border, the same magnifier as `WiredSearchBar`, placeholder support, and submit handling. Built on `EditableText` (flutter/widgets only).
 
-`height` defaults to 40 and is a minimum: the field grows with larger text, with 12 pixels between the pill and its contents.
+`height` defaults to 44 and is a minimum: the field grows with larger text, with 16 pixels between each end of the pill and its contents. A tap anywhere on the pill starts typing. A screen reader hears one search field, named by `semanticLabel`, then `placeholder`, then "Search".
 
 ```dart
 // Live example: cupertino-search-text-field
@@ -138,23 +138,23 @@ WiredCupertinoSearchTextField(
 
 ### Constructor parameters
 
-| Parameter          | Type                     | Default                   | Description                                         |
-| ------------------ | ------------------------ | ------------------------- | --------------------------------------------------- |
-| `controller`       | `TextEditingController?` | `null` — creates one      | Controls the text being edited.                     |
-| `placeholder`      | `String?`                | `null`                    | Shown when the field is empty, hidden while typing. |
-| `placeholderStyle` | `TextStyle?`             | 14px disabled color       | Style for the placeholder.                          |
-| `style`            | `TextStyle?`             | 17px `theme.textColor`    | Style for the input text.                           |
-| `onChanged`        | `ValueChanged<String>?`  | `null`                    | Called on every text change.                        |
-| `onSubmitted`      | `ValueChanged<String>?`  | `null`                    | Called when the search action fires.                |
-| `prefixWidget`     | `Widget?`                | sketchy magnifier glyph   | Widget before the text.                             |
-| `suffixWidget`     | `Widget?`                | `null`                    | Widget after the text.                              |
-| `enabled`          | `bool`                   | `true`                    | Disabled fields are muted and are no tab stop.      |
-| `autofocus`        | `bool`                   | `false`                   | Requests focus on first build.                      |
-| `focusNode`        | `FocusNode?`             | `null` — creates one      | Focus node for the field.                           |
-| `textInputAction`  | `TextInputAction?`       | `.search`                 | Keyboard submit action.                             |
-| `height`           | `double`                 | `40`                      | Least field height; grows with larger text.         |
-| `borderRadius`     | `BorderRadius?`          | stadium matching `height` | Hand-drawn border radius.                           |
-| `semanticLabel`    | `String?`                | `null`                    | Optional semantic label.                            |
+| Parameter          | Type                     | Default                        | Description                                         |
+| ------------------ | ------------------------ | ------------------------------ | --------------------------------------------------- |
+| `controller`       | `TextEditingController?` | `null` — creates one           | Controls the text being edited.                     |
+| `placeholder`      | `String?`                | `null`                         | Shown when the field is empty, hidden while typing. |
+| `placeholderStyle` | `TextStyle?`             | 16px `theme.disabledTextColor` | Style for the placeholder.                          |
+| `style`            | `TextStyle?`             | 16px `theme.textColor`         | Style for the input text.                           |
+| `onChanged`        | `ValueChanged<String>?`  | `null`                         | Called on every text change.                        |
+| `onSubmitted`      | `ValueChanged<String>?`  | `null`                         | Called when the search action fires.                |
+| `prefixWidget`     | `Widget?`                | a hand-drawn magnifier         | Widget before the text.                             |
+| `suffixWidget`     | `Widget?`                | `null`                         | Widget after the text.                              |
+| `enabled`          | `bool`                   | `true`                         | Disabled fields are muted and are no tab stop.      |
+| `autofocus`        | `bool`                   | `false`                        | Requests focus on first build.                      |
+| `focusNode`        | `FocusNode?`             | `null` — creates one           | Focus node for the field.                           |
+| `textInputAction`  | `TextInputAction?`       | `.search`                      | Keyboard submit action.                             |
+| `height`           | `double`                 | `44`                           | Least field height; grows with larger text.         |
+| `borderRadius`     | `BorderRadius?`          | stadium matching `height`      | Hand-drawn border radius.                           |
+| `semanticLabel`    | `String?`                | `null`                         | Optional semantic label.                            |
 
 ---
 

@@ -558,7 +558,8 @@ class Playground extends StatelessComponent {
               [t('Docs')],
               classes: 'play-docs',
               attributes: {
-                'aria-label': '$widget documentation',
+                // Starts with the widget's name, and holds the words shown.
+                'aria-label': '$widget Docs',
               },
             ),
           ], 'play-head'),

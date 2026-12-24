@@ -391,6 +391,7 @@ WiredContextMenu(
 
 ### Notes
 
+- While something in `child` has keyboard focus, the menu key and Shift+F10 open the menu, as they do on the desktop. Put a control in the child, such as a button or a `WiredListTile` with `onTap`, so there is something to focus.
 - The menu opens below the long-pressed widget, or above it when there is no room below, and always stays inside the screen's safe area, clear of notches and the home indicator.
 - It is a modal route: focus moves to the first action and stays in the menu, and a tap outside, the Escape key, or the system back gesture closes it. Enter or Space activates the focused action.
 - Activating an action closes the menu, then calls its `onPressed`.

@@ -59,9 +59,9 @@ class WiredGridTile extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return Semantics(
+      container: onTap != null,
       label: semanticLabel,
       button: onTap != null,
-      onTap: onTap,
       child: buildWiredElement(
         child: WiredActivatable(
           onActivate: onTap,
