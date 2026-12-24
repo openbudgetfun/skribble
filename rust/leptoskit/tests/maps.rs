@@ -427,6 +427,35 @@ fn a_drag_moves_the_map_through_every_rebuild_and_presses_nothing() {
 }
 
 #[test]
+fn a_mark_of_your_own_is_part_of_the_map_and_stands_over_its_pins() {
+	let tester = mount(|| {
+		WiredMap::builder()
+			.camera(camera())
+			.width(320.0)
+			.height(200.0)
+			.pins(vec![
+				MapPin::new(london(), "Oak"),
+				MapPin::new(london(), "Elm"),
+			])
+			.marks(vec![View().test_id("mine").class("absolute w-4 h-4")])
+			.on_camera(Arc::new(|_| {}))
+			.build()
+	});
+	let surface = tester.surface();
+	let map = surface.root().expect("the map");
+	// The sheet takes the drags, so a mark beside it would stop them.
+	let sheet = surface.children(map)[0];
+	let depths: Vec<_> = surface
+		.children(sheet)
+		.iter()
+		.map(|&layer| surface.props(layer))
+		.filter_map(|props| Some((props.z_index?, props.test_id() == Some("mine"))))
+		.collect();
+	assert_eq!(depths.len(), 3, "two pins and a mark: {depths:?}");
+	assert_eq!(depths.iter().max(), Some(&(3, true)), "{depths:?}");
+}
+
+#[test]
 fn two_fingers_and_the_held_wheel_zoom_and_a_plain_wheel_scrolls_the_page() {
 	let shown = Arc::new(Mutex::new(camera()));
 	let mut tester = movable(&shown, &Arc::default());

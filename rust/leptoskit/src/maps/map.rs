@@ -91,6 +91,12 @@ pub fn WiredMap(
 	/// Pins anchored to geographic points, painted last.
 	#[prop(default = Vec::new())]
 	pins: Vec<MapPin>,
+	/// Your own marks over the pins, in list order, each placed at what
+	/// [`Camera::project`] answers. They are part of the map, so a drag that
+	/// starts on one moves the map. Only a pin knows not to answer the press
+	/// that such a drag ends in.
+	#[prop(default = Vec::new())]
+	marks: Vec<Element>,
 	/// The water, parks, streets, and names under them. Share one `Arc`
 	/// between rebuilds, and the land is only drawn again once the map has
 	/// moved well away.
@@ -161,8 +167,10 @@ pub fn WiredMap(
 		None => pins,
 	};
 
+	let over_pins = pins.len() as i32 + 1;
 	let mut sheet = sheet
 		.children(pin_elements(camera, width, height, &pins, theme, seed))
+		.children(marks.into_iter().map(|mark| mark.z_index(over_pins)))
 		// The pins stand in front of each other inside the sheet, and never in
 		// front of what the caller lays over the map.
 		.z_index(0)

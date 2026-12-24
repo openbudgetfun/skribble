@@ -94,6 +94,7 @@ fn street_map(camera: Camera, land: Arc<Basemap>, move_to: OnCamera) -> Element 
 ```
 
 - `on_camera` receives the camera a drag, a pinch, or the wheel with Ctrl or Command proposes. Show it by passing it back as `camera`. A plain wheel still scrolls the page, and a drag that ends on a pin does not press it.
+- Pass elements of your own as `marks`, such as a circle around a place, and position each at what `camera.project` answers. They lie over the pins, and a drag that starts on one still moves the map. Anything you put beside the map instead keeps the drags that start on it.
 - leptoskit 0.5 sends raw pointers in browsers with a mouse. A finger on a web page scrolls the page instead, and the generated iOS and Android apps send no pointers yet, so always show `WiredMapPanControls` and `WiredMapZoomControls` as well. Assistive technology and the keyboard need them everywhere.
 - Join the squares of a map that comes in tiles with `Basemap::join`. Cut a shape that crosses the antimeridian in two there, as GeoJSON asks.
 - Keep the `Arc<Basemap>` between rebuilds. The land is drawn on a sheet larger than the map and slides with it, and is only drawn again once the map has moved well away.

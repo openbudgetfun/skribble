@@ -8,6 +8,7 @@ leptoskit_skribble: minor
 `WiredMap` in `leptoskit_skribble` draws water, parks, streets, and place names under your pins when you pass a `basemap`. The names keep clear of the pins and of each other. The map data is yours to bring: nothing here makes a network request.
 
 - `on_camera` receives the camera that a drag, a pinch, or the wheel with Ctrl or Command proposes. `WiredMapPanControls` moves the map with four buttons, for the keyboard, assistive technology, and hosts that send no pointers.
+- `marks` lays elements of your own over the pins, and a drag that starts on one still moves the map.
 - The new `geojson` feature reads GeoJSON, such as PostGIS writes: `geojson::basemap` for the land, and `geojson::features` for shapes of your own.
 - `attribution` credits the map data in the corner.
 - `WiredMapZoomControls` takes `labels`, so its buttons can be named in any language.
