@@ -2,6 +2,8 @@
 
 Skribble Noto: a hand-drawn typeface generated from [Google Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans), at the Soft level, the calmest: a round pen with a gentle wobble, inked 22% wider than the Sketch level so small text stays easy to read.
 
+![“Hello, spring!” in English, Russian, and Greek, lettered at the Soft, Sketch, and Lively levels](https://github.com/user-attachments/assets/5b70b8ff-fe22-4ffc-b28e-2f7f059e420f)
+
 This package bundles Latin, Greek and Cyrillic. Every other Noto script, including Arabic, Devanagari, Thai, Chinese, Japanese and Korean, is in the Skribble Noto font kit attached to each [GitHub release](https://github.com/openbudgetfun/skribble/releases/latest).
 
 The other levels are [`skribble_font_noto_sketch`](https://pub.dev/packages/skribble_font_noto_sketch) (Sketch) and [`skribble_font_noto_lively`](https://pub.dev/packages/skribble_font_noto_lively) (Lively). The main skribble package includes this Soft face automatically. Add the other packages only when you want extra variation.

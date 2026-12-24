@@ -6,6 +6,8 @@ Hand-drawn UI components for Flutter. Every widget looks like it was sketched by
 
 **[Live demo](https://openbudgetfun.github.io/skribble/storybook/)** · **[Docs](https://openbudgetfun.github.io/skribble/)** · **[Quick start](https://openbudgetfun.github.io/skribble/getting-started/quick-start)** · **[Pub](https://pub.dev/packages/skribble)**
 
+![skribble widgets on a spring meadow: a to-do list in four colours, a sticker maker, and a calendar](https://github.com/user-attachments/assets/8301369f-4c24-4f8f-8d21-fce15ef6f506)
+
 ## Getting Started
 
 <!-- {=docsRequirements} -->

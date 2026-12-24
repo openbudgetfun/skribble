@@ -2,6 +2,8 @@
 
 skribble's own hand-drawn emoji for Flutter. Every fully-qualified emoji in Unicode Emoji 18.0 (3,963, with skin tones, gendered variants, families, keycaps, and flags) is drawn for skribble in one style, then inked live by the theme's pen: outlines taper and swell, fills sit a hair off the line like marker, and everything wavers with the theme's roughness.
 
+![Thirty-six skribble emoji on a card, over a meadow with a chick](https://github.com/user-attachments/assets/fbb76e1a-71f0-43d9-9e62-10a8498e0a41)
+
 ```dart
 import 'package:skribble_emoji/skribble_emoji.dart';
 

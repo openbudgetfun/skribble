@@ -4,6 +4,8 @@ Financial charts with hand-drawn candle textures and exact price geometry for Fl
 
 The renderer uses Flutter's canvas on Android, iOS, desktop, and web. It does not embed TradingView or require a browser engine on mobile.
 
+![A candlestick chart with a moving average and volume bars, over a meadow with a cow](https://github.com/user-attachments/assets/3b6697dd-d358-45a5-aac5-b4a904e42acf)
+
 ## Create a chart
 
 ```dart

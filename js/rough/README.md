@@ -2,6 +2,8 @@
 
 The hand-drawn rendering engine behind [skribble](https://openbudgetfun.github.io/skribble/), for every JavaScript runtime. It turns ideal geometry into lines that wobble like they were drawn by hand, fills shapes with sketched hachure, dots, dashes, or zig-zags, and lays the result down as pen-shaped ink with tapered ends. It has no dependencies and runs in browsers, Node, Deno, Bun, workers, and React Native.
 
+![Four sketched cards, solid, hachure, cross-hatch, and dots, over a garden with a chick](https://github.com/user-attachments/assets/3ce808e7-c90d-421e-b3db-0f8909aace29)
+
 It is a TypeScript port of the Dart package [`skribble_rough`](https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_rough), so **the same seed draws the same SVG path data as skribble's Flutter widgets and Jaspr components**. It also works as a modern replacement for [rough.js](https://github.com/rough-stuff/rough), with a rough.js-style API for canvas and SVG.
 
 Framework bindings build on it:
