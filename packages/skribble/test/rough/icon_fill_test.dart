@@ -223,4 +223,67 @@ void main() {
       expect((await draw(large)).bytes, pixels.bytes, reason: style.name);
     }
   });
+
+  testWidgets('a dot in a line icon is drawn as round as the pen', (
+    tester,
+  ) async {
+    // Lucide's way to write a dot: a line that goes nowhere, one that goes
+    // next to nowhere, and a ring no wider than the pen.
+    for (final dot in ['M12 12l0 0', 'M12 12l.1 0']) {
+      final painted = await paintWired(
+        tester,
+        WiredSvgIcon(
+          data: WiredSvgIconData(
+            width: 24,
+            height: 24,
+            primitives: [
+              WiredSvgPrimitive.path(
+                dot,
+                strokeColor: 'currentColor',
+                strokeWidth: 2,
+              ),
+            ],
+          ),
+          size: 96,
+          color: const Color(0xff000000),
+        ),
+      );
+      final bounds = painted.boundsOf(const Color(0xff000000))!;
+      expect(bounds.width, inInclusiveRange(6, 11), reason: dot);
+      expect(bounds.height, closeTo(bounds.width, 2), reason: dot);
+      expect(
+        (bounds.center - tester.getCenter(find.byType(WiredSvgIcon))).distance,
+        lessThan(1.5),
+        reason: dot,
+      );
+    }
+  });
+
+  testWidgets('a ring no wider than the pen is a dot without a hole', (
+    tester,
+  ) async {
+    const ink = Color(0xff000000);
+    final painted = await paintWired(
+      tester,
+      const WiredSvgIcon(
+        data: WiredSvgIconData(
+          width: 24,
+          height: 24,
+          primitives: [
+            WiredSvgPrimitive.circle(
+              cx: 12,
+              cy: 12,
+              radius: 1,
+              strokeColor: 'currentColor',
+              strokeWidth: 2,
+            ),
+          ],
+        ),
+        size: 96,
+        color: ink,
+      ),
+    );
+
+    expect(painted.at(tester.getCenter(find.byType(WiredSvgIcon))), ink);
+  });
 }

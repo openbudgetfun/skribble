@@ -134,31 +134,31 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 	KnownDifference {
 		case: "berry.dark",
 		property: "tintAt[1]",
-		current: "#3c0f7c",
-		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-	},
-	KnownDifference {
-		case: "berry.dark",
-		property: "tintAt[2]",
 		current: "#64183f",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 	KnownDifference {
 		case: "berry.dark",
-		property: "tintAt[3]",
+		property: "tintAt[2]",
 		current: "#153c72",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 	KnownDifference {
 		case: "berry.dark",
-		property: "tintAt[4]",
+		property: "tintAt[3]",
 		current: "#402c86",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 	KnownDifference {
 		case: "berry.dark",
-		property: "tintAt[5]",
+		property: "tintAt[4]",
 		current: "#01445a",
+		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
+	},
+	KnownDifference {
+		case: "berry.dark",
+		property: "tintAt[5]",
+		current: "#3c0f7c",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 	KnownDifference {
@@ -170,19 +170,19 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 	KnownDifference {
 		case: "quiet.dark",
 		property: "tintAt[1]",
-		current: "#622b43",
-		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-	},
-	KnownDifference {
-		case: "quiet.dark",
-		property: "tintAt[2]",
 		current: "#00485d",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 	KnownDifference {
 		case: "quiet.dark",
-		property: "tintAt[3]",
+		property: "tintAt[2]",
 		current: "#46376a",
+		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
+	},
+	KnownDifference {
+		case: "quiet.dark",
+		property: "tintAt[3]",
+		current: "#622b43",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 	KnownDifference {
@@ -194,7 +194,7 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 	KnownDifference {
 		case: "quiet.dark",
 		property: "tintAt[5]",
-		current: "#622b43",
+		current: "#00485d",
 		reason: "Rust Theme::tint_at uses the lifted WiredPalette.nightTint on night paper; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
 	},
 ];

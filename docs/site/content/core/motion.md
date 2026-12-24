@@ -41,10 +41,9 @@ HookBuilder(
         WiredDraw(
           key: ValueKey(replay.value),
           child: WiredCard(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text('Make something lovely'),
-            ),
+            height: 88,
+            color: WiredTheme.of(context).accentAt(replay.value),
+            child: Center(child: Text('Make something lovely')),
           ),
         ),
         const SizedBox(height: 16),

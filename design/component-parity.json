@@ -422,11 +422,11 @@
       "dark": {
         "tintAt": [
           "#652e65",
-          "#4a3678",
           "#64474a",
           "#335a74",
           "#625947",
-          "#2d5f5d"
+          "#2d5f5d",
+          "#4a3678"
         ],
         "mix": {
           "accentIntoFill30": "#3f2e68",
@@ -449,11 +449,11 @@
       "light": {
         "tintAt": [
           "#ffc4e7",
-          "#dcceff",
           "#ffddc3",
           "#c7f5f9",
           "#fdf3c0",
-          "#c4fadb"
+          "#c4fadb",
+          "#dcceff"
         ],
         "mix": {
           "accentIntoFill30": "#e3d8ff",
@@ -478,11 +478,11 @@
       "dark": {
         "tintAt": [
           "#585178",
-          "#645465",
           "#4c595f",
           "#625b5b",
+          "#645465",
           "#585178",
-          "#645465"
+          "#4c595f"
         ],
         "mix": {
           "accentIntoFill30": "#52455a",
@@ -505,11 +505,11 @@
       "light": {
         "tintAt": [
           "#efeafd",
-          "#feede5",
           "#e2f3de",
           "#fdf4d8",
+          "#feede5",
           "#efeafd",
-          "#feede5"
+          "#e2f3de"
         ],
         "mix": {
           "accentIntoFill30": "#fef1ea",

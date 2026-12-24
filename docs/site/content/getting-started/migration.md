@@ -495,13 +495,10 @@ HookBuilder(
             validator: (value) => value != null && value.contains('@')
                 ? null
                 : 'Enter an email address.',
-            builder: (field) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                WiredInput(labelText: 'Email', onChanged: field.didChange),
-                if (field.errorText case final String error)
-                  Semantics(liveRegion: true, child: Text(error)),
-              ],
+            builder: (field) => WiredInput(
+              labelText: 'Email',
+              errorText: field.errorText,
+              onChanged: field.didChange,
             ),
           ),
           const SizedBox(height: 16),
@@ -509,8 +506,13 @@ HookBuilder(
             onPressed: () => accepted.value = key.currentState!.validate(),
             child: const Text('Check the form'),
           ),
-          if (accepted.value)
-            const Text('The sample form is valid. Nothing was sent.'),
+          if (accepted.value) ...[
+            const SizedBox(height: 16),
+            Semantics(
+              liveRegion: true,
+              child: const Text('The sample form is valid. Nothing was sent.'),
+            ),
+          ],
         ],
       ),
     );

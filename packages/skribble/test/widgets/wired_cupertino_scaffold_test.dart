@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
@@ -11,6 +12,34 @@ void main() {
       await pumpApp(tester, const WiredPageScaffold(child: Text('Page body')));
       expect(find.text('Page body'), findsOneWidget);
       expect(find.byType(WiredPageScaffold), findsOneWidget);
+    });
+
+    testWidgets('is a sheet of paper lettered in the theme at night', (
+      tester,
+    ) async {
+      final theme = WiredThemeData.cuddly(brightness: Brightness.dark);
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: const Key('page'),
+          child: SkribbleApp(
+            wiredTheme: theme,
+            home: const WiredPageScaffold(child: Text('Page body')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final painted = await repaintedPixels(
+        tester,
+        find.byKey(const Key('page')),
+      );
+      expect(painted.at(const Offset(700, 500)), theme.paperBackgroundColor);
+      final style = tester
+          .renderObject<RenderParagraph>(find.text('Page body'))
+          .text
+          .style!;
+      expect(style.color, theme.textColor);
+      expect(style.fontFamily, theme.qualifiedFontFamily);
     });
 
     testWidgets('renders navigation bar when provided', (tester) async {

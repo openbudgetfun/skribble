@@ -93,10 +93,12 @@ skribble's colour lives in its colourways. Each keeps deep indigo ink on clean p
 | Colourway | Marker      | Accent      | Active    | Washes                                           | Mood                         |
 | --------- | ----------- | ----------- | --------- | ------------------------------------------------ | ---------------------------- |
 | `sunny`   | `sunshine`  | `tomato`    | `sky`     | bubblegum, sky, sunshine, mint, grape, tangerine | The default: bright and warm |
-| `berry`   | `bubblegum` | `grape`     | `aqua`    | magenta, grape, tangerine, aqua, sunshine, mint  | Sweet and playful            |
-| `ocean`   | `aqua`      | `cobalt`    | `mint`    | aqua, cobalt, mint, tangerine, sunshine, grape   | Fresh and cool               |
-| `citrus`  | `lime`      | `tangerine` | `magenta` | lime, tangerine, sunshine, bubblegum, sky, mint  | Loud and zesty               |
-| `quiet`   | `lilac`     | `peach`     | `sage`    | lilac, peach, sage, butter                       | Calm: for briefs that ask    |
+| `berry`   | `bubblegum` | `grape`     | `aqua`    | magenta, tangerine, aqua, sunshine, mint, grape  | Sweet and playful            |
+| `ocean`   | `aqua`      | `cobalt`    | `mint`    | aqua, mint, tangerine, sunshine, grape, cobalt   | Fresh and cool               |
+| `citrus`  | `lime`      | `tangerine` | `magenta` | lime, bubblegum, sunshine, sky, mint, tangerine  | Loud and zesty               |
+| `quiet`   | `lilac`     | `peach`     | `sage`    | lilac, sage, butter, peach                       | Calm: for briefs that ask    |
+
+The accent is the last of the washes, or none of them, so the first few cards you colour with `theme.accentAt(i)` never match the primary button beside them.
 
 ```dart
 // Static example: configuration
@@ -110,7 +112,7 @@ final night = WiredThemeData.colorway(
 
 To see them side by side, open the [storybook](https://openbudgetfun.github.io/skribble/storybook/) and pick your colours on its home page.
 
-Every wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you. It darkens the quieter inks too, so a caption keeps 5:1 on a deep wash wherever the ink itself can, and it keeps `errorColor` red while making it dark or bright enough to read.
+Every wash reads with indigo or night lettering at 4.5:1 or better, so the same colours glow on night paper. Widgets put their labels in `theme.onColor(wash)`: indigo on a wash in a light theme, night on a wash in a dark one. `theme.onMarkerColor`, `theme.onAccentColor`, and `theme.onActiveColor` are the shortcuts, and `theme.inkOn(wash)` returns a whole theme for content on a coloured surface, which `WiredCard(color: ...)` and `WiredHighlight` apply for you. It darkens the quieter inks too, so a caption keeps 5:1 on a deep wash wherever the ink itself can, and it keeps `errorColor` red while making it dark or bright enough to read. A mark in the same colour as the wash deepens: on a sky-blue card, a ticked box takes `theme.pressedColor(theme.activeColor)`, so it is still blue and still shows.
 
 On a dark panel, such as one coloured with `WiredPalette.nightTint`, `inkOn` keeps the light ink and mixes 30% of the panel into the paper, so the fields and buttons inside sit on the panel instead of looking cut out of it. Labels on a marker or an accent there still take the page's darkest ink, through `washInkColor`.
 

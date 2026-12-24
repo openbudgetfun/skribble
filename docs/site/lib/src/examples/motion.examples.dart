@@ -9,10 +9,9 @@ Widget _inkReveal(ExampleSettings settings) => HookBuilder(
         WiredDraw(
           key: ValueKey(replay.value),
           child: WiredCard(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(settings.label),
-            ),
+            height: 88,
+            color: WiredTheme.of(context).accentAt(replay.value),
+            child: Center(child: Text(settings.label)),
           ),
         ),
         const SizedBox(height: 16),
@@ -117,27 +116,30 @@ Widget _boilDoodle(ExampleSettings settings) => const WiredBoil(
 Widget _highlightMarker(ExampleSettings settings) => Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
-    return Text.rich(
-      TextSpan(
-        children: [
-          const TextSpan(text: 'Ink that '),
-          const WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: WiredHighlight(child: Text('pops')),
-          ),
-          const TextSpan(text: ' off the '),
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: WiredHighlight(
-              style: WiredHighlightStyle.underline,
-              color: theme.accentAt(1),
-              delay: const Duration(milliseconds: 400),
-              child: const Text('page'),
-            ),
-          ),
-        ],
-      ),
+    // The style comes from outside, so it reaches the marked words too.
+    return DefaultTextStyle.merge(
       style: const TextStyle(fontSize: 24),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            const TextSpan(text: 'Ink that '),
+            const WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: WiredHighlight(child: Text('pops')),
+            ),
+            const TextSpan(text: ' off the '),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: WiredHighlight(
+                style: WiredHighlightStyle.underline,
+                color: theme.accentAt(1),
+                delay: const Duration(milliseconds: 400),
+                child: const Text('page'),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   },
 );

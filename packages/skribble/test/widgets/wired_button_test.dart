@@ -18,6 +18,32 @@ void main() {
       expectPaints(findWired<WiredButton>());
     });
 
+    testWidgets('is lettered in the theme in an app without Material', (
+      tester,
+    ) async {
+      final theme = WiredThemeData();
+      await tester.pumpWidget(
+        SkribbleApp(
+          wiredTheme: theme,
+          home: Column(
+            children: [
+              WiredButton(onPressed: () {}, child: const Text('Draw')),
+              WiredTextButton(onPressed: () {}, child: const Text('Rub out')),
+            ],
+          ),
+        ),
+      );
+
+      for (final label in ['Draw', 'Rub out']) {
+        final text = tester.renderObject<RenderParagraph>(find.text(label));
+        expect(
+          text.text.style!.fontFamily,
+          theme.qualifiedFontFamily,
+          reason: label,
+        );
+      }
+    });
+
     testWidgets('exposes a button role and the supplied label', (tester) async {
       await pumpWired(
         tester,

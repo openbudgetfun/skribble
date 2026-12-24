@@ -28,6 +28,7 @@ void main() {
   runApp(
     SkribbleApp(
       title: 'My first widgets',
+      darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: const ExamplePage(),
     ),
@@ -40,7 +41,7 @@ class ExamplePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WiredScaffold(
-      appBar: WiredAppBar(title: Text('My first widgets')),
+      appBar: const WiredAppBar(title: Text('My first widgets')),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -140,6 +141,7 @@ HookBuilder(
     final status = useState<String?>(null);
     return WiredCard(
       height: null,
+      color: WiredTheme.of(context).tintAt(1),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -156,7 +158,7 @@ HookBuilder(
               showDivider: false,
             ),
             const SizedBox(height: 16),
-            WiredButton(
+            WiredFilledButton(
               onPressed: () {
                 status.value =
                     name.text.trim().isEmpty || !email.text.contains('@')
@@ -167,8 +169,10 @@ HookBuilder(
               },
               child: const Text('Check the details'),
             ),
-            if (status.value case final String message)
+            if (status.value case final String message) ...[
+              const SizedBox(height: 16),
               Semantics(liveRegion: true, child: Text(message)),
+            ],
           ],
         ),
       ),

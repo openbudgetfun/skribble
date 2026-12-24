@@ -76,32 +76,72 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
-  var pages = 0;
+  var pages = 3;
   runApp(
     SkribbleApp(
       title: 'My notebook',
       darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: const Text('My notebook')),
-        body: Center(
-          child: StatefulBuilder(
-            builder: (context, update) => Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                WiredFilledButton(
-                  inkInteraction: WiredInkInteraction.redraw,
-                  onPressed: () => update(() => pages++),
-                  child: Text('Add page ($pages)'),
-                ),
-                WiredTextButton(
-                  onPressed: pages == 0 ? null : () => update(() => pages--),
-                  child: const Text('Undo'),
-                ),
-              ],
+        appBar: const WiredAppBar(title: Text('My notebook')),
+        body: StatefulBuilder(
+          builder: (context, update) => Center(
+            child: SizedBox(
+              width: 560,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  // A spring day, or a moonlit night in the dark theme.
+                  const WiredMeadow(
+                    trees: 2,
+                    child: Text(
+                      'Hello, spring!',
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      WiredFilledButton(
+                        inkInteraction: WiredInkInteraction.redraw,
+                        onPressed: () => update(() => pages++),
+                        child: const Text('Add a page'),
+                      ),
+                      WiredTextButton(
+                        onPressed: pages == 0
+                            ? null
+                            : () => update(() => pages--),
+                        child: const Text('Undo'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (var page = 1; page <= pages; page++)
+                        WiredEntrance(
+                          child: WiredCard(
+                            height: null,
+                            // The next colour of the theme.
+                            color: WiredTheme.of(context).accentAt(page),
+                            child: SizedBox(
+                              width: 80,
+                              height: 64,
+                              child: Center(child: Text('Page $page')),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -13,7 +13,12 @@ void main() {
 
     expect(find.byType(WiredEmoji), findsWidgets);
     expect(find.byType(WiredEmojiText), findsOneWidget);
-    expect(find.byType(WiredAnimatedEmoji), findsOneWidget);
+    WiredAnimatedEmoji mood() => tester.widget(find.byType(WiredAnimatedEmoji));
+    expect(mood().emoji, '😊');
+
+    await tester.tap(find.text('Calm'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(mood().emoji, '😌');
     expect(tester.takeException(), isNull);
   });
 }

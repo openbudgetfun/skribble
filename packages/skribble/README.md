@@ -37,32 +37,72 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
-  var pages = 0;
+  var pages = 3;
   runApp(
     SkribbleApp(
       title: 'My notebook',
       darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: const Text('My notebook')),
-        body: Center(
-          child: StatefulBuilder(
-            builder: (context, update) => Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                WiredFilledButton(
-                  inkInteraction: WiredInkInteraction.redraw,
-                  onPressed: () => update(() => pages++),
-                  child: Text('Add page ($pages)'),
-                ),
-                WiredTextButton(
-                  onPressed: pages == 0 ? null : () => update(() => pages--),
-                  child: const Text('Undo'),
-                ),
-              ],
+        appBar: const WiredAppBar(title: Text('My notebook')),
+        body: StatefulBuilder(
+          builder: (context, update) => Center(
+            child: SizedBox(
+              width: 560,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  // A spring day, or a moonlit night in the dark theme.
+                  const WiredMeadow(
+                    trees: 2,
+                    child: Text(
+                      'Hello, spring!',
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      WiredFilledButton(
+                        inkInteraction: WiredInkInteraction.redraw,
+                        onPressed: () => update(() => pages++),
+                        child: const Text('Add a page'),
+                      ),
+                      WiredTextButton(
+                        onPressed: pages == 0
+                            ? null
+                            : () => update(() => pages--),
+                        child: const Text('Undo'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (var page = 1; page <= pages; page++)
+                        WiredEntrance(
+                          child: WiredCard(
+                            height: null,
+                            // The next colour of the theme.
+                            color: WiredTheme.of(context).accentAt(page),
+                            child: SizedBox(
+                              width: 80,
+                              height: 64,
+                              child: Center(child: Text('Page $page')),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -338,38 +378,52 @@ class Garden extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return WiredScaffold(
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          WiredEntrance(
-            child: Text.rich(
-              TextSpan(
+      // One comfortable column, however wide the window is.
+      body: Center(
+        child: SizedBox(
+          width: 560,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              WiredMeadow(
+                trees: 2,
+                // Sets the marked word as well as the text round it.
+                child: DefaultTextStyle.merge(
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  child: const Wrap(
+                    spacing: 12,
+                    children: [
+                      Text('Your garden is'),
+                      WiredHighlight(child: Text('thriving')),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              WiredCascade(
+                spacing: 12,
                 children: [
-                  const TextSpan(text: 'Your garden is '),
-                  WidgetSpan(child: WiredHighlight(child: Text('thriving'))),
+                  for (final (i, plant) in plants.indexed)
+                    WiredCard(
+                      height: null,
+                      color: theme.accentAt(i),
+                      padding: const EdgeInsets.all(16),
+                      child: Text(plant),
+                    ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          WiredCascade(
-            spacing: 12,
-            children: [
-              for (final (i, plant) in plants.indexed)
-                WiredCard(
-                  height: null,
-                  color: theme.accentAt(i),
-                  child: Text(plant),
-                ),
+              const SizedBox(height: 16),
+              WiredFilledButton(
+                inkInteraction: WiredInkInteraction.redraw,
+                onPressed: () {},
+                child: const Text('Water everything'),
+              ),
             ],
           ),
-          const SizedBox(height: 16),
-          WiredFilledButton(
-            inkInteraction: WiredInkInteraction.redraw,
-            onPressed: () {},
-            child: const Text('Water everything'),
-          ),
-        ],
+        ),
       ),
     );
   }

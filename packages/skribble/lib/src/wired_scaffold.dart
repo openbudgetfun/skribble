@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show internal;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -125,7 +126,7 @@ class WiredScaffold extends HookWidget {
       effectiveBody = SafeArea(child: effectiveBody);
     }
 
-    return buildWiredElement(
+    final scaffold = buildWiredElement(
       child: Scaffold(
         backgroundColor: backgroundColor ?? theme.paperBackgroundColor,
         appBar: appBar,
@@ -151,5 +152,86 @@ class WiredScaffold extends HookWidget {
         primary: primary,
       ),
     );
+
+    return WiredPageLettering(child: scaffold);
   }
+}
+
+/// The theme to letter Material's layers in where the app has no Material
+/// theme to do it, as in a bare `SkribbleApp`, and null where it has one.
+@internal
+WiredThemeData? bareLettering(BuildContext context) =>
+    context.findAncestorWidgetOfExactType<Theme>() == null
+    ? WiredTheme.of(context)
+    : null;
+
+/// Letters the Material layers of a page in the nearest skribble theme where
+/// the app has no Material theme.
+///
+/// Every Material surface resets the text style under it to the Material
+/// theme's. Without one that is black Roboto, which can't be read on night
+/// paper.
+@internal
+class WiredPageLettering extends HookWidget {
+  /// Creates the lettering round a page's scaffold.
+  const WiredPageLettering({super.key, required this.child});
+
+  /// The scaffold.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = bareLettering(context);
+    final material = useMemoized(() {
+      if (theme == null) return null;
+      final brightness = ThemeData.estimateBrightnessForColor(theme.fillColor);
+      return ThemeData(
+        brightness: brightness,
+        textTheme: inkedTextTheme(
+          ThemeData(brightness: brightness).textTheme,
+          theme,
+        ),
+        iconTheme: IconThemeData(color: theme.textColor),
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: theme.borderColor,
+          selectionColor: theme.textColor.withValues(alpha: .2),
+        ),
+      );
+    }, [theme]);
+    return material == null ? child : Theme(data: material, child: child);
+  }
+}
+
+/// [base] in the font, ink, and spacing of [theme].
+@internal
+TextTheme inkedTextTheme(TextTheme base, WiredThemeData theme) {
+  final inked = base.apply(
+    fontFamily: theme.qualifiedFontFamily,
+    fontFamilyFallback: theme.fontFamilyFallback,
+    bodyColor: theme.textColor,
+    displayColor: theme.textColor,
+  );
+  // The Noto hands are lettered with room of their own, so Material's extra
+  // tracking would set them too loose to read as words.
+  if (theme.fontPackage == null) return inked;
+  TextStyle track(TextStyle? style) => (style ?? const TextStyle()).copyWith(
+    letterSpacing: style?.letterSpacing ?? -.2,
+  );
+  return TextTheme(
+    displayLarge: track(inked.displayLarge),
+    displayMedium: track(inked.displayMedium),
+    displaySmall: track(inked.displaySmall),
+    headlineLarge: track(inked.headlineLarge),
+    headlineMedium: track(inked.headlineMedium),
+    headlineSmall: track(inked.headlineSmall),
+    titleLarge: track(inked.titleLarge),
+    titleMedium: track(inked.titleMedium),
+    titleSmall: track(inked.titleSmall),
+    bodyLarge: track(inked.bodyLarge),
+    bodyMedium: track(inked.bodyMedium),
+    bodySmall: track(inked.bodySmall),
+    labelLarge: track(inked.labelLarge),
+    labelMedium: track(inked.labelMedium),
+    labelSmall: track(inked.labelSmall),
+  );
 }

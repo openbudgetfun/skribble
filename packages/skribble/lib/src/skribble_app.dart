@@ -67,6 +67,9 @@ enum SkribbleThemeMode {
 /// cannot use `MaterialPageRoute`. Override [pageRouteBuilder] to customize
 /// them.
 ///
+/// The theme's paper lies under every page, so a [home] without a
+/// `WiredScaffold` still opens on white by day and on indigo at night.
+///
 /// To host Material widgets inside a `SkribbleApp`, wrap them with the
 /// compatibility layer's `WiredMaterialTheme`, which installs the Material
 /// `ThemeData` and localizations those widgets need.
@@ -392,9 +395,14 @@ class SkribbleApp extends StatelessWidget {
     final behavior = scrollBehavior;
     return WiredThemeScope(
       data: theme,
-      child: behavior == null
-          ? app
-          : ScrollConfiguration(behavior: behavior, child: app),
+      // The theme's paper, so a page without a scaffold, and the moment
+      // between two pages, never show the black window underneath.
+      child: ColoredBox(
+        color: theme.paperBackgroundColor,
+        child: behavior == null
+            ? app
+            : ScrollConfiguration(behavior: behavior, child: app),
+      ),
     );
   }
 
