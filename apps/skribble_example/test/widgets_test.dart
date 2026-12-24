@@ -120,6 +120,39 @@ void main() {
       },
     );
 
+    testWidgets('stands every bloom on a stem, no two alike', (tester) async {
+      for (var wash = 0; wash < day.accents.length; wash++) {
+        await pump(tester, Center(child: WordGarden(words: 3, wash: wash)));
+        final foot = tester.getRect(find.byType(WordGarden)).bottom;
+        final blooms = find.byWidgetPredicate(
+          (widget) =>
+              widget is WiredDoodle && widget.kind == WiredDoodleKind.flower,
+        );
+        final sizes = <double>{};
+        for (var i = 0; i < WordGarden.size; i++) {
+          final bloom = tester.getRect(blooms.at(i));
+          sizes.add(bloom.width);
+          // The stem's sheet reaches from the bloom's top to the ground.
+          final stem = tester.getRect(
+            find
+                .ancestor(
+                  of: blooms.at(i),
+                  matching: find.byWidgetPredicate(
+                    (widget) =>
+                        widget is CustomPaint &&
+                        widget.painter.runtimeType.toString() == '_StemPainter',
+                  ),
+                )
+                .first,
+          );
+          expect(stem.top, moreOrLessEquals(bloom.top));
+          expect(stem.bottom, moreOrLessEquals(foot));
+          expect(stem.center.dx, moreOrLessEquals(bloom.center.dx));
+        }
+        expect(sizes, hasLength(WordGarden.size), reason: 'wash $wash');
+      }
+    });
+
     testWidgets('is still with motion off', (tester) async {
       Widget garden(int words) => WiredMotion(
         enabled: false,

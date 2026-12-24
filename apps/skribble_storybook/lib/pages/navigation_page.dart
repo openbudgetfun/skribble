@@ -408,7 +408,6 @@ class NavigationPage extends HookWidget {
           ShowcaseSection(
             index: 42,
             title: 'WiredCupertinoTabBar',
-            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Cupertino tab bar',

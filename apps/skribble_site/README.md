@@ -31,6 +31,10 @@ Sections below the hero use [`content-visibility: auto`](https://developer.mozil
 
 The homepage uses plain skribble Noto for everyday text. A short note and the underlined phrase use Sketch. Recursive Mono is reserved for code. The notebook has three native checkboxes. Each checkbox gives one brief motion cue on hover. A single `WiredGuide.butterfly` follows the first open item, returns to the count when the list is complete and settles immediately with reduced motion. The full phone demo lives in the pen comparison. Undoing a task sends the butterfly back to that row if it becomes the first open item.
 
+## The hills between sections
+
+A section on a coloured band ends in a strip of lawn, seeded so that no two roll alike. Its flowers are the hero's own: `MeadowBlooms` draws the six of them once, out of sight, and each edge plants them with SVG `<use>`, so the page carries one set of petals. Pass `visitor` or `footVisitor` to `pageSection` to put a `BandVisitor` on a lawn: ducks, toadstools, a fence, or a snail. Use each once, so the way down the page always has something new on it. The flowers leave the visitor room. A phone shows only the middle 360 units of an edge, so everyone but the fence stands there.
+
 ## Link previews
 
 Every page carries Open Graph and Twitter card tags (`summary_large_image`) with its title and description. The image is `docs/share-card.png`, which the docs build renders from `docs/site/lib/src/share_card.dart` in Noto, so it never goes stale and is never committed. Check a preview after a deploy with a card validator such as [opengraph.xyz](https://www.opengraph.xyz/).
@@ -41,6 +45,8 @@ Every page carries Open Graph and Twitter card tags (`summary_large_image`) with
 | ------------------------- | --------------------------------------------------------------------------------------- |
 | `lib/src/page.dart`       | The document shell, header, footer, landing page, and not-found page                    |
 | `lib/src/sections/`       | One file per group of page sections; `companions.dart` draws the chart and map examples |
+| `lib/src/meadow.dart`     | The hero's and the footer's meadow, and `MeadowBlooms`, its flowers for others to plant |
+| `lib/src/band_edge.dart`  | The hills between sections; `band_visitor.dart` draws who is out on them                |
 | `lib/src/ink.dart`        | `doodle()` and `penDoodle()`: seeded rough SVG that can draw itself on                  |
 | `lib/src/controls.dart`   | Hand-drawn checkboxes, switches, radios, chips, fields, and sliders over native inputs  |
 | `lib/src/build.dart`      | Reads workspace assets and writes the static site                                       |

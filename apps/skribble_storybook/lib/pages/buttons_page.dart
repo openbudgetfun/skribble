@@ -380,7 +380,6 @@ class _ButtonsGallery extends HookWidget {
           ShowcaseSection(
             index: 7,
             title: 'WiredFloatingActionButton',
-            banded: true,
             children: [
               ComponentShowcase(
                 title: 'FAB',

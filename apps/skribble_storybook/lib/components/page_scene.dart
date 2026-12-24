@@ -211,14 +211,74 @@ class ScenePostcard extends HookWidget {
       rainbow: scene.rainbow,
       sunPosition: at(.86),
       visitors: false,
-      flowerDensity: .7,
+      // Few enough that the guest and the landmark stand clear of them.
+      flowerDensity: .4,
       borderRadius: BorderRadius.zero,
       guestPosition: at(.15),
       guest: ExcludeSemantics(
-        child: WiredMeadowFriend(scene.guest, size: height * .76),
+        child: WiredMeadowFriend(scene.guest, size: height * .84),
       ),
       landmark: scene.landmark,
       landmarkPosition: at(fenced ? .5 : .56),
+    );
+  }
+}
+
+/// A square window on a [scene], with its guest looking in, for a card with no
+/// room for a [ScenePostcard].
+class SceneWindow extends HookWidget {
+  /// Creates a window on [scene].
+  const SceneWindow(this.scene, {super.key, this.size = 76});
+
+  /// The place shown.
+  final PageScene scene;
+
+  /// How wide and tall the window is.
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    const corners = BorderRadius.all(Radius.circular(14));
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: size,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              // Under the frame, wherever the hand wanders.
+              child: Padding(
+                padding: const EdgeInsets.all(1.5),
+                child: WiredMeadow(
+                  seed: scene.seed,
+                  height: size - 3,
+                  groundHeight: size * .4,
+                  // The guest's own wash would swallow it.
+                  skyWash: theme.accentAt(1),
+                  sunPosition: .84,
+                  visitors: false,
+                  clouds: false,
+                  flowerDensity: 0,
+                  borderRadius: corners,
+                  guestPosition: .38,
+                  guest: WiredMeadowFriend(scene.guest, size: size * .74),
+                ),
+              ),
+            ),
+            Positioned.fill(
+              child: WiredCanvas(
+                painter: WiredRoundedRectangleBase(
+                  borderRadius: corners,
+                  strokeWidth: theme.surfaceStrokeWidth,
+                  borderColor: theme.surfaceBorderColor(),
+                ),
+                seed: scene.index,
+                fillerType: RoughFilter.noFiller,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

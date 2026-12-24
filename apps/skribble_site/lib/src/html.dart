@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_site/src/band_edge.dart';
+import 'package:skribble_site/src/band_visitor.dart';
 import 'package:skribble_site/src/section_art.dart';
 
 /// Shorthand for an HTML element, keeping section markup close to the HTML
@@ -34,6 +35,9 @@ Component anchor(
 
 /// A section with a heading wired to it for assistive technology, and an
 /// optional drawing beside the heading.
+///
+/// A section on a coloured band may have a [visitor] on the lawn along its top
+/// edge and a [footVisitor] along its foot.
 Component pageSection({
   required String id,
   required String eyebrow,
@@ -42,13 +46,18 @@ Component pageSection({
   String? lede,
   String? classes,
   SectionArt? art,
+  BandVisitor? visitor,
+  BandVisitor? footVisitor,
 }) {
   final band = classes?.contains('section--band') ?? false;
   final seed = id.codeUnits.fold(7, (sum, unit) => sum + unit);
   return el(
     'section',
     [
-      if (band) ...[bandEdge(seed), bandEdge(seed, foot: true)],
+      if (band) ...[
+        bandEdge(seed, visitor: visitor),
+        bandEdge(seed, foot: true, visitor: footVisitor),
+      ],
       el('div', [
         el('p', [t(eyebrow)], 'eyebrow'),
         el('h2', title, null, {'id': '$id-title'}),

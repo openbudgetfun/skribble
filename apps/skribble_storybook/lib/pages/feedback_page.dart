@@ -287,7 +287,6 @@ class FeedbackPage extends HookWidget {
           ShowcaseSection(
             index: 5,
             title: 'WiredBottomSheet',
-            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Bottom sheet',

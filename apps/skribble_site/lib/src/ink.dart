@@ -127,10 +127,13 @@ enum Tone {
   grape,
 
   /// Deep green, for pencil strokes over mint.
-  leaf;
+  leaf,
+
+  /// Plum ink that stays dark at night, for lines over a wash.
+  plum;
 
   /// The CSS custom property holding this tone.
-  String get paint => 'var(--$name)';
+  String get paint => this == plum ? 'var(--on-coral)' : 'var(--$name)';
 }
 
 /// One rough shape inside a [doodle], with the tones it is painted in.

@@ -186,7 +186,6 @@ class SelectionPage extends HookWidget {
           ShowcaseSection(
             index: 37,
             title: 'WiredChoiceChip',
-            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Choice chip',

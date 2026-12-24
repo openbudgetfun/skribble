@@ -1237,7 +1237,6 @@ class ShowcaseSection extends HookWidget {
     required this.index,
     super.key,
     this.lead = false,
-    this.banded = false,
     this.aside,
     this.visitor,
     this.visitorPosition = .84,
@@ -1247,10 +1246,6 @@ class ShowcaseSection extends HookWidget {
   /// the top of its panel, and on a wide page it spans two columns, its demos
   /// side by side. Each page has one, under the meadow.
   final bool lead;
-
-  /// Whether the band runs across a panel of one column. One panel further
-  /// down each page has it, so the eye has somewhere to land after the [lead].
-  final bool banded;
 
   /// What stands beside the demos of a [lead] where there is room for it.
   final Widget? aside;
@@ -1276,7 +1271,7 @@ class ShowcaseSection extends HookWidget {
             child: ShowcasePanel(
               index: index,
               framed: visitor != null,
-              padding: lead || banded
+              padding: lead
                   ? EdgeInsets.zero
                   : visitor == null
                   ? _panelPadding
@@ -1288,16 +1283,11 @@ class ShowcaseSection extends HookWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (lead || banded) ...[
+                    if (lead) ...[
                       ShowcaseBand(title: title, index: index),
                       Padding(
                         padding: _panelPadding.copyWith(top: 0),
-                        child: lead
-                            ? _LeadDemos(aside: aside, children: children)
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: children,
-                              ),
+                        child: _LeadDemos(aside: aside, children: children),
                       ),
                     ] else
                       Padding(

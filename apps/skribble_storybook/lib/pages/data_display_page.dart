@@ -42,8 +42,8 @@ class DataDisplayPage extends HookWidget {
             title: 'WiredCalendar',
             lead: true,
             aside: Padding(
-              // Level with the calendar's own card.
-              padding: const EdgeInsetsDirectional.fromSTEB(0, 48, 15, 10),
+              // Level with the calendar's own card, on the page's second column.
+              padding: const EdgeInsetsDirectional.fromSTEB(15, 48, 15, 10),
               child: _DayAhead(day: calendarSelected.value),
             ),
             children: [
@@ -175,7 +175,6 @@ class DataDisplayPage extends HookWidget {
           ShowcaseSection(
             index: 5,
             title: 'WiredDataTable',
-            banded: true,
             children: [
               ComponentShowcase(
                 title: 'Data table',
@@ -551,7 +550,7 @@ class _DayAhead extends HookWidget {
               Text(
                 plan,
                 style: const TextStyle(
-                  fontSize: 22,
+                  fontSize: 18,
                   height: 1.2,
                   fontWeight: FontWeight.bold,
                 ),
@@ -568,10 +567,18 @@ class _DayAhead extends HookWidget {
                         width: MediaQuery.textScalerOf(context).scale(56),
                         child: Text(
                           _hours[i],
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                      Expanded(child: Text(thing)),
+                      Expanded(
+                        child: Text(
+                          thing,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ),
                     ],
                   ),
                 ),

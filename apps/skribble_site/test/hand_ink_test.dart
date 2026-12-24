@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:html/parser.dart' as parser;
 import 'package:jaspr/server.dart';
 import 'package:skribble_site/src/band_edge.dart';
+import 'package:skribble_site/src/band_visitor.dart';
 import 'package:skribble_site/src/build.dart';
 import 'package:skribble_site/src/hand_ink.dart';
+import 'package:skribble_site/src/meadow.dart';
 import 'package:test/test.dart';
 
 /// The page's own drawings, redrawn by hand, and the edges of its bands.
@@ -132,8 +134,9 @@ void main() {
           ];
           expect(x, inInclusiveRange(0, 1600), reason: 'seed $seed');
           // Rooted on the edge itself, which is 44 pixels high.
-          expect(y, inInclusiveRange(4, 44), reason: 'seed $seed');
-          expect(tall, inInclusiveRange(1, 2.4), reason: 'seed $seed');
+          expect(y, inInclusiveRange(-4, 40), reason: 'seed $seed');
+          // The meadow's flowers are 100 units tall.
+          expect(tall * 100, inInclusiveRange(26, 56), reason: 'seed $seed');
           if (i == 0) continue;
           final before = flowers[i - 1];
           final apart = (x - double.parse(before.group(1)!)).abs();
@@ -212,8 +215,74 @@ void main() {
         for (final flower in far) {
           final at = place.firstMatch(flower.attributes['transform']!)!;
           expect(double.parse(at.group(1)!), inInclusiveRange(-20, 6));
-          expect(double.parse(at.group(2)!), inInclusiveRange(.7, 1));
+          expect(double.parse(at.group(2)!), inInclusiveRange(.16, .24));
         }
+      }
+    });
+
+    test("plants the hero's own flowers, drawn once for the page", () async {
+      final blooms = parser.parseFragment(
+        utf8.decode((await renderComponent(const MeadowBlooms())).body),
+      );
+      final drawn = {
+        for (final bloom in blooms.querySelectorAll('defs > .bloom'))
+          '#${bloom.id}',
+      };
+      expect(drawn, hasLength(bloomKinds));
+      for (final bloom in blooms.querySelectorAll('.bloom')) {
+        expect(bloom.querySelector('.stem'), isNotNull);
+        expect(bloom.querySelector('.leaf'), isNotNull);
+        expect(bloom.querySelector('.petals'), isNotNull);
+      }
+      final markup = parser.parseFragment(await edge(4));
+      final planted = markup.querySelectorAll('use.band-flower');
+      expect(planted, isNotEmpty);
+      for (final flower in planted) {
+        expect(drawn, contains(flower.attributes['href']));
+        expect(flower.attributes['style'], startsWith('--p:var(--'));
+      }
+    });
+
+    test('roots its flowers in the lawn, not in the next section', () async {
+      final place = RegExp(r'^translate\((\S+) (\S+)\)');
+      for (var seed = 0; seed < 12; seed++) {
+        final markup = parser.parseFragment(await edge(seed));
+        final ridge = markup.querySelector('.band-fill')!.attributes['d']!;
+        for (final flower in markup.querySelectorAll(
+          '.band-flower:not(.band-flower--far)',
+        )) {
+          final at = place.firstMatch(flower.attributes['transform']!)!;
+          final [x, y] = [
+            for (final n in [1, 2]) double.parse(at.group(n)!),
+          ];
+          expect(y, lessThan(_ridgeAt(ridge, x)), reason: 'seed $seed');
+        }
+      }
+    });
+
+    test('makes room for whoever is out on its lawn', () async {
+      final place = RegExp(r'^translate\((\S+) ');
+      for (final visitor in BandVisitor.values) {
+        final (from, to) = visitor.room;
+        expect(from, greaterThan(0));
+        expect(to, lessThan(1600));
+        for (var seed = 0; seed < 12; seed++) {
+          final page = await renderComponent(bandEdge(seed, visitor: visitor));
+          final markup = parser.parse(utf8.decode(page.body));
+          expect(markup.querySelectorAll('.band-visitor'), hasLength(1));
+          for (final flower in markup.querySelectorAll('.band-flower')) {
+            final x = double.parse(
+              place.firstMatch(flower.attributes['transform']!)!.group(1)!,
+            );
+            expect(x > from && x < to, isFalse, reason: '$visitor, $seed');
+          }
+        }
+      }
+      // A phone shows the middle 360 pixels.
+      for (final visitor in BandVisitor.values) {
+        if (visitor == BandVisitor.fence) continue;
+        expect(visitor.room.$1, greaterThan(620), reason: '$visitor');
+        expect(visitor.room.$2, lessThan(980), reason: '$visitor');
       }
     });
 
@@ -238,4 +307,24 @@ void main() {
       expect(fine, isNot(full));
     });
   });
+}
+
+/// How far down [ridge], a path of level-ended cubics, is at [x].
+double _ridgeAt(String ridge, double x) {
+  final start = RegExp(r'^M0 ([-.\d]+)').firstMatch(ridge)!;
+  var (fromX, from) = (0.0, double.parse(start.group(1)!));
+  for (final roll in RegExp(
+    r'C[-.\d]+ [-.\d]+ [-.\d]+ [-.\d]+ ([-.\d]+) ([-.\d]+)',
+  ).allMatches(ridge)) {
+    final (toX, to) = (
+      double.parse(roll.group(1)!),
+      double.parse(roll.group(2)!),
+    );
+    if (x <= toX) {
+      final u = (x - fromX) / (toX - fromX);
+      return from + (to - from) * u * u * (3 - 2 * u);
+    }
+    (fromX, from) = (toX, to);
+  }
+  return from;
 }

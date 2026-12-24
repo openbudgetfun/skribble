@@ -4,6 +4,7 @@ import 'package:jaspr/dom.dart' show RawText;
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
+import 'package:skribble_site/src/band_visitor.dart';
 import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
@@ -134,7 +135,15 @@ class FillGallery extends StatelessComponent {
           width: 0.01,
           fillWidth: style == RoughFillStyle.dots ? 2.4 : 1.6,
         ),
-        for (final detail in [outline, ...over]) Mark(detail, width: 2.2),
+        for (final detail in [outline, ...over])
+          Mark(
+            detail,
+            // The sun keeps its smile at night.
+            stroke: shape == _Shape.sun && detail != outline
+                ? Tone.plum
+                : Tone.ink,
+            width: 2.2,
+          ),
         if (shape == _Shape.flower)
           Mark(
             Pen.gentle
@@ -374,6 +383,8 @@ class PenComparison extends StatelessComponent {
       classes: 'section--band section--band-sky',
       eyebrow: 'Pens',
       art: SectionArt.jar,
+      visitor: BandVisitor.ducks,
+      footVisitor: BandVisitor.toadstools,
       title: [
         t('Three pens, '),
         el('span', [t('one design system')], 'keep'),

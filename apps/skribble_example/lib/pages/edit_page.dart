@@ -89,7 +89,7 @@ class EditPage extends HookWidget {
           // the note's colour as you pick it.
           TintedCard(
             wash: 1,
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -105,7 +105,7 @@ class EditPage extends HookWidget {
                   labelStyle: label,
                   hintText: 'Name your note',
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 WiredTextArea(
                   controller: contentController,
                   labelText: 'Note',
@@ -113,13 +113,12 @@ class EditPage extends HookWidget {
                   hintText: 'What is on your mind?',
                   maxLines: 12,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 Padding(
                   // In line with the fields' ink.
                   padding: const EdgeInsetsDirectional.only(start: 3),
                   child: Text('Colour', style: label),
                 ),
-                const SizedBox(height: 4),
                 _WashPicker(
                   selected: selectedWash.value,
                   onSelected: (wash) => selectedWash.value = wash,
@@ -177,7 +176,7 @@ class _WashPicker extends HookWidget {
       final scale = MediaQuery.textScalerOf(context).scale(1);
       final columns = (box.maxWidth / (92 * scale)).floor().clamp(2, 6);
       return Wrap(
-        runSpacing: 10,
+        runSpacing: 4,
         children: [
           for (final (index, name) in _washNames.indexed)
             SizedBox(
@@ -212,6 +211,8 @@ class _PaintPot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
+    // Every pot and name starts where the fields above them do.
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       MergeSemantics(
         child: Semantics(
@@ -232,11 +233,15 @@ class _PaintPot extends StatelessWidget {
         excludeFromSemantics: true,
         onTap: onPressed,
         child: ExcludeSemantics(
-          child: Text(
-            name,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: picked ? FontWeight.bold : null,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 5),
+            child: Text(
+              name,
+              style: TextStyle(
+                fontSize: 15,
+                height: 1.2,
+                fontWeight: picked ? FontWeight.bold : null,
+              ),
             ),
           ),
         ),

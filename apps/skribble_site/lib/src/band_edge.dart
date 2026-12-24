@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:skribble_site/src/band_visitor.dart';
+import 'package:skribble_site/src/meadow.dart';
 
 /// How tall an edge stands past its band, in pixels.
 const double _height = 44;
@@ -13,17 +15,23 @@ const double _width = 1600;
 /// colour, inked along the ridge, with a strip of lawn behind it and a paler
 /// hill behind that. A tuft of grass grows on a crest here and there, tall
 /// flowers stand in the dips, and small ones far off along the top of the lawn.
-/// By night there are fireflies over it.
+/// They are the hero's own flowers, which [MeadowBlooms] puts on the page. By
+/// night there are fireflies over it.
 ///
 /// Every edge rolls differently, seeded by [seed] as every other sketch on the
-/// page is, so no two sections are cut with the same scissors.
-Component bandEdge(int seed, {bool foot = false}) {
-  final ridge = _Ridge(math.Random(seed * 97 + (foot ? 41 : 0)));
+/// page is, so no two sections are cut with the same scissors. A [visitor] on
+/// the lawn makes one edge a place of its own.
+Component bandEdge(int seed, {bool foot = false, BandVisitor? visitor}) {
+  final ridge = _Ridge(
+    math.Random(seed * 97 + (foot ? 41 : 0)),
+    clearing: visitor?.room,
+  );
   final lawn = _Ridge(
     math.Random(seed * 89 + (foot ? 53 : 7)),
     crests: (-20, -11),
     dips: (-7, 0),
     ends: (-14, -5),
+    clearing: visitor?.room,
   );
   final hill = _Ridge(
     math.Random(seed * 83 + (foot ? 61 : 3)),
@@ -31,6 +39,8 @@ Component bandEdge(int seed, {bool foot = false}) {
     dips: (-19, -8),
     ends: (-34, -14),
   );
+  // Sown first, so the small ones behind can keep out of their way.
+  final flowers = ridge.flowers;
   final base = foot ? -1 : _height.round() + 1;
   final box = 'viewBox="0 0 ${_width.round()} ${_height.round()}"';
   return RawText(
@@ -43,10 +53,11 @@ Component bandEdge(int seed, {bool foot = false}) {
       '<path class="band-crest" d="${hill.ink}"/>',
       '<path class="band-lawn" d="${lawn.line}${ridge.back}Z"/>',
       '<path class="band-crest" d="${lawn.ink}"/>',
-      lawn.farFlowers,
+      lawn.farFlowers(clearOf: ridge._planted),
       '<path class="band-ink" d="${ridge.ink}"/>',
       '<path class="band-grass" d="${ridge.grass}"/>',
-      ridge.flowers,
+      flowers,
+      ?visitor?.on(ridge._heightAt),
       lawn.fireflies,
       '</svg></div>',
     ].join(),
@@ -65,6 +76,7 @@ class _Ridge {
     (double, double) crests = (6, 16),
     (double, double) dips = (28, 38),
     (double, double) ends = (14, 30),
+    this.clearing,
   }) {
     var up = _random.nextBool();
     _tops.add((0, _between(ends.$1, ends.$2), _between(1.2, 2.4)));
@@ -82,6 +94,9 @@ class _Ridge {
   }
 
   final math.Random _random;
+
+  /// Where nothing grows, so whoever stands there has room.
+  final (double, double)? clearing;
 
   /// Where each hill crests or dips, and how hard the pen leans there.
   final _tops = <(double, double, double)>[];
@@ -143,19 +158,19 @@ class _Ridge {
   ].join();
 
   /// Small flowers far off, one or two together, with their feet in the lawn.
-  late final String farFlowers = () {
+  /// None hides behind one that stands in front, at [clearOf].
+  String farFlowers({List<double> clearOf = const []}) {
     final flowers = StringBuffer();
     var petal = _random.nextInt(_petals.length);
     var x = _between(30, 130);
     while (x < _width - 20) {
-      if (!_cut(x)) {
+      if (!_cut(x) && clearOf.every((near) => (near - x).abs() > 26)) {
         flowers.write(
           _flower(
             x,
             _heightAt(x) + _between(2, 5),
             _between(.7, 1),
             _petals[petal++ % _petals.length],
-            tulip: _random.nextInt(3) == 0,
             far: true,
           ),
         );
@@ -163,11 +178,15 @@ class _Ridge {
       x += _random.nextInt(3) == 0 ? _between(17, 24) : _between(90, 210);
     }
     return flowers.toString();
-  }();
+  }
 
-  /// Whether a flower at [x] would stand on the sides of a phone's window,
-  /// which shows the middle of the edge and would cut it in half.
+  /// Whether a flower at [x] would stand in the [clearing], or on the sides of
+  /// a phone's window, which shows the middle of the edge and would cut it in
+  /// half.
   bool _cut(double x) {
+    if (clearing case (final from, final to) when x > from && x < to) {
+      return true;
+    }
     final away = (x - _width / 2).abs();
     return away >= 158 && away <= 232;
   }
@@ -209,7 +228,10 @@ class _Ridge {
     return flies.toString();
   }();
 
-  static const _petals = ['pink', 'sun', 'lilac', 'tangerine', 'sky'];
+  static const _petals = ['pink', 'sun', 'lilac', 'tangerine', 'petal'];
+
+  /// Where the [flowers] are.
+  final _planted = <double>[];
 
   /// A tall flower about [x] with a shorter one or two beside it, no two of a
   /// colour. A [full] clump always has both.
@@ -224,19 +246,20 @@ class _Ridge {
     final middle = x + _between(-16, 16);
     final places = [
       (middle, beside == 0 ? _between(1.3, 1.7) : _between(1.9, 2.3)),
-      if (beside > 0) (middle + side * _between(25, 31), _between(1.1, 1.4)),
-      if (beside > 1) (middle - side * _between(29, 36), _between(1.4, 1.7)),
+      if (beside > 0) (middle + side * _between(31, 37), _between(1.1, 1.4)),
+      if (beside > 1) (middle - side * _between(34, 41), _between(1.4, 1.7)),
     ];
+    final planted = places.where((place) => !_cut(place.$1)).toList();
+    _planted.addAll(planted.map((place) => place.$1));
     return [
-      for (final (at, tall) in places)
-        if (!_cut(at))
-          _flower(
-            at,
-            _heightAt(at) + 2,
-            tall,
-            _petals[petal++ % _petals.length],
-            tulip: _random.nextInt(3) == 0,
-          ),
+      for (final (at, tall) in planted)
+        _flower(
+          at,
+          // In the lawn, never past it into the next section.
+          _heightAt(at) - _between(4, 8),
+          tall,
+          _petals[petal++ % _petals.length],
+        ),
     ];
   }
 
@@ -250,51 +273,23 @@ class _Ridge {
     return from + (to - from) * u * u * (3 - 2 * u);
   }
 
-  /// A daisy or a [tulip] with its foot at ([x], [y]), about 24 pixels high
-  /// times [tall]. One [far] off stands behind the ridge and the tall ones.
+  /// One of the meadow's own flowers with its foot at ([x], [y]), about 24
+  /// pixels high times [tall]. One [far] off stands behind the ridge and the
+  /// tall ones.
   String _flower(
     double x,
     double y,
     double tall,
     String petal, {
-    required bool tulip,
     bool far = false,
   }) {
-    final (atX, atY) = (_between(-2, 2), -_between(18, 20));
-    final side = _random.nextBool() ? 1 : -1;
-    final stem =
-        'M0 0Q0 -10 ${_n(atX)} ${_n(atY)}'
-        'M0 -3q${3 * side} -5 ${8 * side} -5';
-    final head = StringBuffer();
-    if (tulip) {
-      head.write(
-        '<path fill="var(--$petal)" stroke="var(--rim)" stroke-width="1.1" '
-        'stroke-linejoin="round" d="M${_n(atX - 5.6)} ${_n(atY - 7)}'
-        'c-1.6 7 1 11 5.6 11s7.2-4 5.6-11l-3 3.4-2.6-4.6-2.6 4.6z"/>',
-      );
-    } else {
-      final heart = petal == 'sun' ? 'pink' : 'sun';
-      final turn = _random.nextDouble() * math.pi;
-      final petals = StringBuffer();
-      for (var i = 0; i < 5; i++) {
-        final angle = turn + i * math.pi * 2 / 5;
-        petals.write(
-          'M${_n(atX + 4.4 * math.cos(angle))} '
-          '${_n(atY + 4.4 * math.sin(angle))}h0',
-        );
-      }
-      final heartAt = 'M${_n(atX)} ${_n(atY)}h0';
-      head
-        ..write('<path stroke="var(--rim)" stroke-width="7.8" d="$petals"/>')
-        ..write('<path stroke="var(--$petal)" stroke-width="5.8" d="$petals"/>')
-        ..write('<path stroke="var(--rim)" stroke-width="5.4" d="$heartAt"/>')
-        ..write(
-          '<path stroke="var(--$heart)" stroke-width="3.8" d="$heartAt"/>',
-        );
-    }
     final kind = far ? 'band-flower band-flower--far' : 'band-flower';
-    return '<g class="$kind" transform="translate(${_n(x)} ${_n(y)}) '
-        'scale(${tall.toStringAsFixed(2)})"><path d="$stem"/>$head</g>';
+    // Sunny flowers get a pink heart, so it shows.
+    final heart = petal == 'sun' ? ';--heart:var(--pink)' : '';
+    return '<use class="$kind" href="#${bloomId(_random.nextInt(bloomKinds))}" '
+        'transform="translate(${_n(x)} ${_n(y)}) '
+        'scale(${(tall * .24).toStringAsFixed(3)})" '
+        'style="--p:var(--$petal)$heart"/>';
   }
 
   String _tuft(int i) {
