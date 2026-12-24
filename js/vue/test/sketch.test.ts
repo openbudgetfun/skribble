@@ -2,7 +2,7 @@ import { sketch, toSvgString } from "@skribble.dev/rough";
 import { describe, expect, it } from "vitest";
 import { createSSRApp, h, nextTick, ref } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { Sketch, useSketch } from "../src/index.js";
+import { Sketch, skribbleTheme, useSketch } from "../src/index.js";
 
 const shape = { type: "rectangle", x: 4, y: 4, width: 92, height: 42 } as const;
 
@@ -62,6 +62,17 @@ describe("<Sketch> for Vue", () => {
     const html = await render({ shape, width: 10, height: 10, label: "Named", title: "Hovered" });
     expect(html).toContain('aria-label="Named"');
     expect(html).toContain("<title>Hovered</title>");
+  });
+});
+
+describe("skribble's colours", () => {
+  it.each(["light", "dark"] as const)("inks and fills a card on %s paper", async (appearance) => {
+    const theme = skribbleTheme({ appearance });
+    const options = theme.surface(theme.accentAt(1));
+    const html = await render({ shape, width: 100, height: 50, ...options });
+    expect(html).toContain(`fill="${options.fill}"`);
+    expect(html).toContain(`fill="${options.stroke}"`);
+    expect(html).not.toContain("currentColor");
   });
 });
 

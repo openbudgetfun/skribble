@@ -25,13 +25,17 @@ The packages live in the repository's `js/` folder. They share one version and a
 
 ```js
 import { sketch, toSvgString } from "@skribble.dev/rough";
+import { skribbleTheme } from "@skribble.dev/rough/theme";
 
-const box = sketch(
-  { type: "rectangle", x: 4, y: 4, width: 192, height: 92 },
-  { seed: 7, fill: "#fadb2c", fillStyle: "hachure" },
+const theme = skribbleTheme();
+const card = sketch(
+  { type: "roundedRectangle", x: 4, y: 4, width: 192, height: 92, radius: theme.radii.card },
+  { seed: 7, ...theme.surface(theme.accentAt(1)) },
 );
+const sun = sketch({ type: "circle", x: 100, y: 50, diameter: 56 }, { seed: 3, ...theme.action(theme.marker) });
 
-document.querySelector("#hero").innerHTML = toSvgString(box, { width: 200, height: 100 });
+const paths = [...card.paths, ...sun.paths];
+document.querySelector("#hero").innerHTML = toSvgString({ paths }, { width: 200, height: 100 });
 ```
 
 Shapes are plain objects: `rectangle`, `roundedRectangle`, `ellipse`, `circle`, `line`, `linearPath`, `polygon`, `arc`, and `curve`. Lines and curves take `arrowhead: true`. Pass an array to draw several shapes from one random stream.
@@ -40,14 +44,56 @@ An arc whose `stop` is not after its `start`, such as a progress ring at zero, d
 
 Every option from the [rough engine](../core/rough-engine) is available: `seed`, `roughness`, `bowing`, `lineWobble`, `pen`, `fillStyle`, `hachureGap`, `hachureAngle`, and the rest. Colours default to `currentColor`, so CSS `color` themes the ink.
 
+## Use skribble's colours
+
+<!-- {=npmThemeIntro} -->
+
+`skribbleTheme()` gives a drawing the same colours as skribble's Flutter widgets: white paper and indigo ink, or an indigo night with `appearance: "dark"`. Pick one of five colourways with `colorway`: `"sunny"` (the default), `"berry"`, `"ocean"`, `"citrus"`, or the muted `"quiet"`.
+
+<!-- {/npmThemeIntro} -->
+
+<!-- {=npmThemeTable} -->
+
+| From the theme               | Use it for                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `paper`, `ink`, `mutedInk`   | The page, its text and outlines, and secondary text                                       |
+| `accentAt(i)`                | A colour each for cards, chips, tags, and chart series                                    |
+| `tintAt(i)`, `tint(colour)`  | A soft wash behind a page section, a panel, or a banner                                   |
+| `marker`, `accent`, `active` | What is selected, the one loud action, and what is switched on                            |
+| `onColor(colour)`            | The label or icon that reads on a colour                                                  |
+| `surface(wash)`, `control()` | Sketch options for a card, and for an idle field or secondary button                      |
+| `action(wash)`               | Sketch options for the loud button, in `accent` unless you pass a colour such as `active` |
+| `radii`                      | Corner radii: `button`, `card`, `input`, `checkbox`, and `box`                            |
+
+<!-- {/npmThemeTable} -->
+
+The React, React Native, Vue, and Svelte packages export `skribbleTheme` too, so a card is one spread away:
+
+```jsx
+import { Sketch, skribbleTheme } from "@skribble.dev/react";
+
+const theme = skribbleTheme({ colorway: "ocean" });
+
+<Sketch
+  width={160}
+  height={100}
+  shape={{ type: "roundedRectangle", x: 4, y: 4, width: 152, height: 92, radius: theme.radii.card }}
+  {...theme.surface(theme.accentAt(2))}
+/>;
+```
+
+To follow the reader's setting, pass `appearance: "dark"` when `matchMedia("(prefers-color-scheme: dark)")` matches, or when React Native's `useColorScheme()` returns `"dark"`. The colours are generated from the same `design/tokens.json` as every other platform's, and tested against what Flutter's widgets draw. [`example/garden.mjs`](https://github.com/openbudgetfun/skribble/blob/main/js/rough/example/garden.mjs) in `@skribble.dev/rough` draws a whole spring garden with them.
+
 ## Draw on a canvas or migrate from rough.js
 
 ```js
 import rough from "@skribble.dev/rough";
+import { skribblePalette } from "@skribble.dev/rough/theme";
 
-const rc = rough.canvas(document.querySelector("canvas"));
-rc.rectangle(10, 10, 200, 100, { fill: "red" });
-rc.ellipse(120, 160, 160, 80, { fillStyle: "dots", fill: "teal" });
+const { ink, tangerine, cobalt } = skribblePalette;
+const rc = rough.canvas(document.querySelector("canvas"), { options: { stroke: ink } });
+rc.rectangle(10, 10, 200, 100, { fill: tangerine, fillStyle: "solid" });
+rc.ellipse(120, 170, 160, 80, { fill: cobalt, fillStyle: "dots", fillWeight: 3 });
 ```
 
 Existing rough.js calls mostly work unchanged. The differences:

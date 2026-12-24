@@ -462,11 +462,12 @@ The `js/` workspace publishes skribble's rough engine to npm. See [Using skribbl
 | Package                      | Main exports                                                                                                            |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `@skribble.dev/rough`        | `sketch`, `toSvgString`, `rough` (`canvas`, `svg`, `generator`), `drawOnCanvas`, `Generator`, `RoughPen`, `DrawableInk` |
+| `@skribble.dev/rough/theme`  | `skribbleTheme`, `skribblePalette`, `mixColors`: skribble's colourways and pens for drawings of your own                |
 | `@skribble.dev/rough/font`   | `skribbleFontHead`, `skribbleFontHeadTags`, `skribbleFontStack`, `skribbleFontFaceCss`                                  |
-| `@skribble.dev/react`        | `Sketch`, `useSketch`, `SkribbleFonts`, `skribbleFontStack`                                                             |
-| `@skribble.dev/react-native` | `Sketch`, `useSketch`                                                                                                   |
-| `@skribble.dev/vue`          | `Sketch`, `useSketch`, `skribbleFontHeadTags`, `skribbleFontHead`, `skribbleFontStack`                                  |
-| `@skribble.dev/svelte`       | `Sketch`, `sketch`, `SkribbleFonts`, `skribbleFontStack`                                                                |
+| `@skribble.dev/react`        | `Sketch`, `useSketch`, `skribbleTheme`, `SkribbleFonts`, `skribbleFontStack`                                            |
+| `@skribble.dev/react-native` | `Sketch`, `useSketch`, `skribbleTheme`                                                                                  |
+| `@skribble.dev/vue`          | `Sketch`, `useSketch`, `skribbleTheme`, `skribbleFontHeadTags`, `skribbleFontHead`, `skribbleFontStack`                 |
+| `@skribble.dev/svelte`       | `Sketch`, `sketch`, `skribbleTheme`, `SkribbleFonts`, `skribbleFontStack`                                               |
 
 ## Rust crates
 

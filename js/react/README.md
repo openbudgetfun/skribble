@@ -9,7 +9,9 @@ npm install @skribble.dev/react
 ## `<Sketch>`
 
 ```jsx
-import { Sketch } from "@skribble.dev/react";
+import { Sketch, skribbleTheme } from "@skribble.dev/react";
+
+const theme = skribbleTheme();
 
 export function Callout() {
   return (
@@ -18,7 +20,7 @@ export function Callout() {
       height={60}
       shape={{ type: "curve", points: [[4, 50], [40, 10], [80, 40], [116, 12]], arrowhead: true }}
       label="Points to the sign-up form"
-      style={{ color: "tomato" }}
+      style={{ color: theme.accent }}
     />
   );
 }
@@ -34,12 +36,48 @@ export function Callout() {
 
 Requires React 19 or newer; `ref` behaves as a normal prop.
 
+## skribble's colours
+
+<!-- {=npmThemeIntro} -->
+
+`skribbleTheme()` gives a drawing the same colours as skribble's Flutter widgets: white paper and indigo ink, or an indigo night with `appearance: "dark"`. Pick one of five colourways with `colorway`: `"sunny"` (the default), `"berry"`, `"ocean"`, `"citrus"`, or the muted `"quiet"`.
+
+<!-- {/npmThemeIntro} -->
+
+```jsx
+import { Sketch, skribbleTheme } from "@skribble.dev/react";
+
+const theme = skribbleTheme({ appearance: "light" });
+
+export function Plots({ names }) {
+  return names.map((name, i) => (
+    <div key={name} style={{ position: "relative", width: 160, height: 100, color: theme.onColor(theme.accentAt(i)) }}>
+      <Sketch
+        width={160}
+        height={100}
+        seed={i + 1}
+        shape={{ type: "roundedRectangle", x: 4, y: 4, width: 152, height: 92, radius: theme.radii.card }}
+        {...theme.surface(theme.accentAt(i))}
+        style={{ position: "absolute" }}
+      />
+      <h3 style={{ position: "relative", margin: 0, padding: "16px 20px" }}>{name}</h3>
+    </div>
+  ));
+}
+```
+
+<!-- {=npmThemeComponents} -->
+
+Spread `theme.surface(wash)`, `theme.control()`, or `theme.action()` over a sketch to ink and fill it as skribble does a card, a field, or its one loud button. The table of colours is in the [`@skribble.dev/rough` README](https://github.com/openbudgetfun/skribble/tree/main/js/rough#skribbles-colours).
+
+<!-- {/npmThemeComponents} -->
+
 ## `useSketch`
 
 `useSketch(shape, options)` returns the drawing (`paths`, `drawable`, `style`) and recomputes only when the shape or options would draw something different. Use it to paint the paths yourself, for example inside a larger SVG.
 
 ```jsx
-const { paths } = useSketch({ type: "circle", x: 50, y: 50, diameter: 80 }, { seed: 3, fill: "gold" });
+const { paths } = useSketch({ type: "circle", x: 50, y: 50, diameter: 80 }, { seed: 3, ...theme.action(theme.active) });
 ```
 
 ## `<SkribbleFonts>`

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble_docs_site/src/sticker_card.dart';
 import 'package:skribble_emoji/skribble_emoji.dart';
 
 /// The link-preview image for skribble.dev and its docs, 1200 by 630
@@ -7,7 +8,8 @@ import 'package:skribble_emoji/skribble_emoji.dart';
 ///
 /// `tool/share_card_test.dart` renders it to `share-card.png` when the docs
 /// are built, so the image always shows the current lettering and ink. It
-/// draws in the theme's own typeface, Noto by default.
+/// draws in the theme's own typeface, Noto by default. Apps show it about a
+/// third of its size, so everything on it is large.
 class ShareCard extends StatelessWidget {
   /// Creates the share card.
   const ShareCard({super.key});
@@ -18,114 +20,80 @@ class ShareCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    const lettering = TextStyle(fontWeight: FontWeight.bold, height: 1.15);
 
     return SizedBox.fromSize(
       size: size,
-      child: ColoredBox(
-        color: theme.fillColor,
-        child: DefaultTextStyle(
-          style: TextStyle(
-            fontFamily: theme.qualifiedFontFamily,
-            fontFamilyFallback: theme.fontFamilyFallback,
-            color: theme.textColor,
-            decoration: TextDecoration.none,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(80, 64, 72, 56),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: DefaultTextStyle(
+        style: TextStyle(
+          fontFamily: theme.qualifiedFontFamily,
+          fontFamilyFallback: theme.fontFamilyFallback,
+          color: theme.textColor,
+          decoration: TextDecoration.none,
+        ),
+        child: Stack(
+          children: [
+            // A little larger than the card, so the meadow's frame is out of
+            // the picture.
+            Positioned.fill(
+              top: -4,
+              left: -4,
+              right: -4,
+              bottom: -4,
+              child: WiredMeadow(
+                height: size.height + 8,
+                groundHeight: 190,
+                borderRadius: BorderRadius.zero,
+                sunPosition: .44,
+                flowerDensity: .8,
+                clouds: false,
+                visitors: false,
+                guest: const WiredMeadowFriend(MeadowFriend.rabbit),
+                guestPosition: .13,
+                seed: 2,
+              ),
+            ),
+            PositionedDirectional(
+              start: 60,
+              top: 48,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          const WiredLogo(size: 96, semanticLabel: 'skribble'),
-                          const SizedBox(width: 24),
-                          Text(
-                            'skribble',
-                            style: TextStyle(
-                              fontSize: 104,
-                              color: theme.textColor,
-                              height: 1.1,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 36),
-                      Text(
-                        'Hand-drawn widgets\nfor Flutter',
-                        style: TextStyle(
-                          fontSize: 56,
-                          color: theme.textColor,
-                          height: 1.2,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        'skribble.dev',
-                        style: TextStyle(
-                          fontSize: 32,
-                          color: theme.disabledTextColor,
+                      const WiredLogo(size: 100, semanticLabel: 'skribble'),
+                      const SizedBox(width: 20),
+                      WiredHighlight(
+                        child: Text(
+                          'skribble',
+                          style: lettering.copyWith(fontSize: 92),
                         ),
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(width: 48),
-                SizedBox(
-                  width: 400,
-                  child: WiredCard(
-                    height: null,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(32, 32, 32, 36),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              WiredEmoji('🎨', size: 64),
-                              SizedBox(width: 16),
-                              WiredEmoji('✏️', size: 64),
-                              SizedBox(width: 16),
-                              WiredEmoji('🎉', size: 64),
-                            ],
-                          ),
-                          const SizedBox(height: 32),
-                          Row(
-                            children: [
-                              WiredCheckbox(value: true, onChanged: (_) {}),
-                              const SizedBox(width: 12),
-                              Text(
-                                'Sketch it',
-                                style: TextStyle(
-                                  fontSize: 26,
-                                  color: theme.textColor,
-                                ),
-                              ),
-                              const Spacer(),
-                              WiredSwitch(value: true, onChanged: (_) {}),
-                            ],
-                          ),
-                          const SizedBox(height: 2),
-                          WiredSlider(value: .65, onChanged: (_) => true),
-                          const SizedBox(height: 2),
-                          WiredButton(
-                            onPressed: () {},
-                            child: const Text(
-                              'Start sketching',
-                              style: TextStyle(fontSize: 24),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  const SizedBox(height: 26),
+                  Text(
+                    'Hand-drawn widgets\nfor Flutter',
+                    style: lettering.copyWith(fontSize: 56),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+            const PositionedDirectional(
+              end: 52,
+              top: 48,
+              width: 484,
+              child: StickerCard.poster(scale: 1.55),
+            ),
+            PositionedDirectional(
+              end: 56,
+              bottom: 28,
+              child: Text(
+                'skribble.dev',
+                style: lettering.copyWith(fontSize: 44),
+              ),
+            ),
+          ],
         ),
       ),
     );

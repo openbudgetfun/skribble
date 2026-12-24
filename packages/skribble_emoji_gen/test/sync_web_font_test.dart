@@ -108,6 +108,39 @@ void main() {
     );
   });
 
+  test('every Flutter page waits behind the same loading screen', () {
+    final screen = File('${root.path}/$loadingScreenPath').readAsStringSync();
+    for (final page in webFontPages) {
+      final html = File('${root.path}/$page').readAsStringSync();
+      expect(copyLoadingScreen(screen, html, page), html, reason: page);
+      expect(html, contains('<svg class="lawn"'), reason: page);
+      expect(html, contains("'flutter-first-frame'"), reason: page);
+    }
+  });
+
+  test('the loading screen is copied between its markers only', () {
+    String page(String style, String drawing) => [
+      '<title>Mine</title>',
+      loadingScreenBlocks[0].$1,
+      style,
+      loadingScreenBlocks[0].$2,
+      '<body>',
+      loadingScreenBlocks[1].$1,
+      drawing,
+      loadingScreenBlocks[1].$2,
+      '<script>mine()</script>',
+    ].join('\n');
+
+    expect(
+      copyLoadingScreen(page('new', 'sun'), page('old', 'moon'), 'a.html'),
+      page('new', 'sun'),
+    );
+    expect(
+      () => copyLoadingScreen(page('new', 'sun'), '<body></body>', 'a.html'),
+      throwsFormatException,
+    );
+  });
+
   test('a page without the markers is an error', () {
     expect(
       () => replaceWebFontBlock('<head></head>', '<style></style>', 'a.html'),

@@ -23,6 +23,18 @@ Give the ink room to breathe. Content keeps at least `kWiredInkPadding` (8 pixel
 
 <!-- {/docsImagesOutOfGit} -->
 
+<!-- {@docsReadmePictures} -->
+
+The pictures at the top of the READMEs are drawn from real widgets by `docs/site/tool/readme_pictures.dart`, and the one for `@skribble.dev/rough` by `js/rough/example/garden.mjs`. When a change makes them out of date, draw them again from `docs/site`:
+
+```bash
+flutter test tool/readme_pictures_test.dart --dart-define=README_PICTURES_OUT=build/readme
+```
+
+Attach the new images to your pull request with `gh pr edit <n> --attach`, then put the `https://github.com/user-attachments/assets/…` addresses that GitHub gives them in the READMEs. The root README shows a light and a dark picture, and a taller one on phones; [pub.dev](https://pub.dev) and [npm](https://www.npmjs.com) pages are light, so the packages show only the light one. Describe each picture in its alt text.
+
+<!-- {/docsReadmePictures} -->
+
 <!-- {@docsDesignScreenshotsRule} -->
 
 - Every pull request that changes what skribble draws or how it lays out must show the change. That covers widget appearance, the rough engine, pens and fillers, icons and emoji, fonts, theme defaults, spacing, and the storybook or docs visuals.

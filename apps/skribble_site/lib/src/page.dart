@@ -9,6 +9,7 @@ import 'package:skribble_site/src/controls.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
 import 'package:skribble_site/src/meadow.dart';
+import 'package:skribble_site/src/section_art.dart';
 import 'package:skribble_site/src/sections/companions.dart';
 import 'package:skribble_site/src/sections/craft.dart';
 import 'package:skribble_site/src/sections/hero.dart';
@@ -21,7 +22,8 @@ const _description =
 /// Describes the link-preview image for screen readers and when it fails
 /// to load.
 const shareImageAlt =
-    'skribble: hand-drawn widgets for Flutter, lettered in Noto.';
+    'skribble, hand-drawn widgets for Flutter: a rabbit in a spring meadow, '
+    'and a card for making stickers.';
 
 /// The document every page shares: metadata, styles, header, and footer.
 class SitePage extends StatelessComponent {
@@ -428,50 +430,7 @@ class NotFoundPage extends StatelessComponent {
       headScript: notFoundRedirect,
       body: [
         el('section', [
-          doodle(
-            width: 240,
-            height: 160,
-            classes: 'draw lost-doodle',
-            label: 'A torn sketchbook page',
-            marks: [
-              Mark(
-                Pen.expressive.generator(900).polygon([
-                  for (final (x, y) in const [
-                    (20.0, 20.0),
-                    (210.0, 14.0),
-                    (200.0, 70.0),
-                    (222.0, 96.0),
-                    (196.0, 148.0),
-                    (24.0, 142.0),
-                  ])
-                    PointD(x, y),
-                ]),
-                width: 2.4,
-              ),
-              Mark(
-                roughCurve(Pen.expressive.generator(901), [
-                  (80, 70),
-                  (95, 60),
-                  (110, 70),
-                ]),
-              ),
-              Mark(
-                roughCurve(Pen.expressive.generator(902), [
-                  (130, 70),
-                  (145, 60),
-                  (160, 70),
-                ]),
-              ),
-              Mark(
-                roughCurve(Pen.expressive.generator(903), [
-                  (90, 115),
-                  (120, 100),
-                  (150, 115),
-                ]),
-                stroke: Tone.coral,
-              ),
-            ],
-          ),
+          const ErasedMeadow(),
           el('h1', [t('This page got erased')]),
           para(
             'The link may be from the old site. Looking for the docs? '

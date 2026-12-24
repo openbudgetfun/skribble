@@ -27,13 +27,17 @@ The package ships ES modules, a CommonJS build for `require()`, and its TypeScri
 
 ```js
 import { sketch, toSvgString } from "@skribble.dev/rough";
+import { skribbleTheme } from "@skribble.dev/rough/theme";
 
-const box = sketch(
-  { type: "rectangle", x: 4, y: 4, width: 192, height: 92 },
-  { seed: 7, fill: "#fadb2c", fillStyle: "hachure" },
+const theme = skribbleTheme();
+const card = sketch(
+  { type: "roundedRectangle", x: 4, y: 4, width: 192, height: 92, radius: theme.radii.card },
+  { seed: 7, ...theme.surface(theme.accentAt(1)) },
 );
+const sun = sketch({ type: "circle", x: 100, y: 50, diameter: 56 }, { seed: 3, ...theme.action(theme.marker) });
 
-document.body.innerHTML = toSvgString(box, { width: 200, height: 100, label: "A sketched box" });
+const paths = [...card.paths, ...sun.paths];
+document.body.innerHTML = toSvgString({ paths }, { width: 200, height: 100, label: "A sunny card" });
 ```
 
 Shapes are plain objects:
@@ -80,19 +84,66 @@ Degenerate shapes draw nothing instead of hanging or throwing: an arc whose `sto
 | `dashGap`             | `2`            | Gap between dashes. Under 0.1 with `dashOffset`, lines are drawn undashed.    |
 | `zigzagOffset`        | `5`            | Offset of zig-zag turns.                                                      |
 
+## skribble's colours
+
+<!-- {=npmThemeIntro} -->
+
+`skribbleTheme()` gives a drawing the same colours as skribble's Flutter widgets: white paper and indigo ink, or an indigo night with `appearance: "dark"`. Pick one of five colourways with `colorway`: `"sunny"` (the default), `"berry"`, `"ocean"`, `"citrus"`, or the muted `"quiet"`.
+
+<!-- {/npmThemeIntro} -->
+
+```js
+import { sketch } from "@skribble.dev/rough";
+import { skribbleTheme } from "@skribble.dev/rough/theme";
+
+const night = matchMedia("(prefers-color-scheme: dark)").matches;
+const theme = skribbleTheme({ appearance: night ? "dark" : "light" });
+
+document.body.style.background = theme.paper;
+const plots = ["Herbs", "Tulips", "Peas"].map((name, i) => ({
+  name,
+  ink: theme.onColor(theme.accentAt(i)),
+  card: sketch(
+    { type: "roundedRectangle", x: 4, y: 4, width: 152, height: 92, radius: theme.radii.card },
+    { seed: i + 1, ...theme.surface(theme.accentAt(i)) },
+  ),
+}));
+```
+
+<!-- {=npmThemeTable} -->
+
+| From the theme               | Use it for                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `paper`, `ink`, `mutedInk`   | The page, its text and outlines, and secondary text                                       |
+| `accentAt(i)`                | A colour each for cards, chips, tags, and chart series                                    |
+| `tintAt(i)`, `tint(colour)`  | A soft wash behind a page section, a panel, or a banner                                   |
+| `marker`, `accent`, `active` | What is selected, the one loud action, and what is switched on                            |
+| `onColor(colour)`            | The label or icon that reads on a colour                                                  |
+| `surface(wash)`, `control()` | Sketch options for a card, and for an idle field or secondary button                      |
+| `action(wash)`               | Sketch options for the loud button, in `accent` unless you pass a colour such as `active` |
+| `radii`                      | Corner radii: `button`, `card`, `input`, `checkbox`, and `box`                            |
+
+<!-- {/npmThemeTable} -->
+
+`skribblePalette` has the named swatches, such as `skribblePalette.aqua`, and `mixColors(color, base, amount)` mixes two colours in OKLab, as CSS `color-mix(in oklab, …)` does. The theme is a separate entry point, so a bundle that brings its own colours doesn't carry it.
+
+[`example/garden.mjs`](https://github.com/openbudgetfun/skribble/blob/main/js/rough/example/garden.mjs) draws a whole spring garden with these colours, by day and with `--night`.
+
 ## Coming from rough.js
 
 `rough.canvas()`, `rough.svg()`, and `rough.generator()` work the way they do in rough.js:
 
 ```js
 import rough from "@skribble.dev/rough";
+import { skribblePalette } from "@skribble.dev/rough/theme";
 
-const rc = rough.canvas(document.querySelector("canvas"));
-rc.rectangle(10, 10, 200, 100, { fill: "red" });
-rc.circle(80, 120, 50, { fillStyle: "cross-hatch", fill: "teal" });
+const { ink, tangerine, cobalt } = skribblePalette;
+const rc = rough.canvas(document.querySelector("canvas"), { options: { stroke: ink } });
+rc.rectangle(10, 10, 200, 100, { fill: tangerine, fillStyle: "solid" });
+rc.circle(80, 170, 90, { fill: cobalt, fillStyle: "cross-hatch", sketchWidth: 2 });
 
 const rs = rough.svg(svgElement);
-svgElement.appendChild(rs.line(10, 10, 200, 60, { pen: "brush", strokeWidth: 3 }));
+svgElement.appendChild(rs.line(10, 10, 200, 60, { stroke: ink, pen: "brush", strokeWidth: 3 }));
 ```
 
 What is different:
@@ -137,7 +188,7 @@ import { DrawConfig, FillerConfig, Generator, createFiller, toPathElements, toSv
 const config = () => DrawConfig.build({ seed: 7, roughness: 1.2 });
 const generator = new Generator(config(), createFiller("hachure", FillerConfig.build({ drawConfig: config() })));
 const svg = toSvgPaths(generator.rectangle(4, 4, 192, 92));
-console.log(toPathElements(svg, { stroke: "#1f1f1f", fill: "#f4c542" }));
+console.log(toPathElements(svg, { stroke: "#2a1a40", fill: "#fadb2c" }));
 ```
 
 Build a fresh `DrawConfig` for every shape and for its filler: each owns a random stream, and sharing one advances it across shapes. A filler constructed without a configuration gets a fresh default stream of its own, so identical calls draw identically regardless of order.

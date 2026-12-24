@@ -24,6 +24,13 @@ import { memo, useMemo, type SVGProps } from "react";
 
 export type { PointLike, RoughFillStyle, RoughPenName, Shape, SketchOptions, SketchPath } from "@skribble.dev/rough";
 export { skribbleFontFamily, skribbleFontStack } from "@skribble.dev/rough/font";
+export { mixColors, skribblePalette, skribbleTheme } from "@skribble.dev/rough/theme";
+export type {
+  SkribbleAppearance,
+  SkribbleColorway,
+  SkribbleTheme,
+  SkribbleThemeOptions,
+} from "@skribble.dev/rough/theme";
 
 /**
  * Sketches [shape] with [options], recomputing only when what they draw

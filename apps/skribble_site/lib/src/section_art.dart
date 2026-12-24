@@ -345,3 +345,100 @@ const grassTuft =
     '28 14M44 20Q42 15 38 11M46 20Q46 13 47 8M48 20Q50 15 54 12M72 20Q70 15 '
     '66 12M74 20Q74 13 74 8M76 20Q78 15 82 11M104 22Q102 17 98 14M106 22Q106 '
     '15 106 10M108 22Q110 17 114 14"/></svg>';
+
+/// The drawing on the not-found page: a meadow in a frame, and the eraser
+/// that has just been across it.
+///
+/// Only pencil lines are left where the eraser went.
+class ErasedMeadow extends StatelessComponent {
+  /// Creates the drawing.
+  const ErasedMeadow({super.key});
+
+  @override
+  Component build(BuildContext context) => RawText(
+    '<svg class="section-art erased" viewBox="0 0 760 340" role="img" '
+    'aria-label="A drawing of a meadow, rubbed out across the middle">'
+    '<defs><clipPath id="erased-frame">'
+    '<rect x="12" y="12" width="736" height="300" rx="22"/></clipPath></defs>'
+    '<g clip-path="url(#erased-frame)"><g stroke="none">'
+    '<rect fill="var(--meadow-sky)" width="760" height="340"/>'
+    '<circle fill="var(--meadow-glow)" cx="560" cy="196" r="128"/>'
+    '<circle fill="var(--meadow-glow-near)" cx="560" cy="196" r="88"/></g>'
+    '${handInked(_erasedScene)}</g>'
+    '${handInked(_erasedFrame)}'
+    // Back and forth, and out over the frame at one end. The thin strokes are
+    // the eraser's corner, which leaves its edges uneven.
+    '<g class="rubbed">'
+    '<path stroke="var(--paper)" d="M-6 122Q150 100 330 100T596 88Q420 116 224 146T168 170Q340 158 '
+    '510 142T640 136Q540 166 420 184T250 206Q390 204 548 196"/>'
+    '<path class="edge" stroke="var(--paper)" d="M30 100Q190 80 356 82T560 70M150 188Q200 180 262 '
+    '184M606 158Q590 172 548 178M214 224Q330 222 470 214M96 140Q140 132 190 '
+    '134"/></g>'
+    '<g class="pencilled">${handInked(_erasedPencil)}</g>'
+    '${handInked(_erasedCrumbs)}'
+    '<g transform="translate(606 202) rotate(-28)"><g class="eraser">'
+    '${handInked(_eraser)}<g fill="var(--ink)" stroke="none">'
+    '<circle cx="22" cy="-4" r="4.6"/><circle cx="60" cy="-4" r="4.6"/>'
+    '</g></g></g></svg>',
+  );
+}
+
+const _erasedFrame =
+    '<path d="M36 12H724Q748 12 748 36V288Q748 312 724 312H36Q12 312 12 288'
+    'V36Q12 12 36 12Z"/>';
+
+String _standing(
+  double x,
+  double y,
+  double height,
+  String Function(double x, double y) head, {
+  double leaf = 16,
+}) =>
+    '<path stroke="var(--art-stem)" fill="none" '
+    'd="M${_n(x)} ${_n(y)}Q${_n(x + 4)} ${_n(y - height * .5)} '
+    '${_n(x)} ${_n(y - height)}"/>'
+    '${_leaf(x + 1, y - height * .28, leaf, -12)}'
+    '${head(x, y - height)}';
+
+final _erasedScene =
+    '<circle fill="var(--sun)" cx="560" cy="196" r="52"/>'
+    '<path fill="var(--cloud)" d="M108 78Q84 78 84 60 84 42 104 42 110 24 130 '
+    '26 146 27 152 42 164 36 172 46 190 44 190 62 190 78 170 78Z"/>'
+    '<path fill="var(--cloud)" d="M640 70Q620 70 620 54 620 40 638 40 644 26 '
+    '660 28 674 30 678 42 694 40 694 56 694 70 680 70Z"/>'
+    '<path fill="var(--meadow-far)" d="M-20 214Q90 160 230 196T470 206Q600 160 '
+    '780 196V340H-20Z"/>'
+    '<path fill="var(--meadow-mid)" d="M-20 250Q130 262 290 234T560 240Q680 254 '
+    '780 226V340H-20Z"/>'
+    '<path fill="var(--meadow-near)" d="M-20 284Q120 262 320 280T780 272V340H-20Z"/>'
+    '${_standing(64, 292, 84, (x, y) => _tulip(x, y, 19, 'tangerine'))}'
+    '${_standing(116, 300, 62, (x, y) => _daisy(x, y, 19, 'pink', turn: .3))}'
+    '${_standing(178, 296, 98, (x, y) => _daisy(x, y, 24, 'cloud', turn: .1))}'
+    '${_standing(262, 302, 58, (x, y) => _tulip(x, y, 17, 'lilac'))}'
+    '${_standing(352, 304, 74, (x, y) => _daisy(x, y, 22, 'sun', heart: 'pink'))}'
+    '${_standing(448, 300, 54, (x, y) => _tulip(x, y, 17, 'sky'))}'
+    '${_standing(700, 296, 80, (x, y) => _daisy(x, y, 23, 'lilac', turn: .2))}'
+    '${_standing(652, 302, 48, (x, y) => _tulip(x, y, 16, 'pink'))}';
+
+/// What the eraser could not lift: the hill, a cottage, and the sun.
+const _erasedPencil =
+    '<path d="M150 188Q196 186 232 196M418 208Q444 208 470 204T560 188"/>'
+    '<path d="M258 206V146M394 208V144M232 154L322 92 418 152M364 116V92H382'
+    'V128M304 208V172Q304 158 320 158T336 172V206M276 162H292V178H276ZM352 '
+    '162H370V178H352Z"/>'
+    '<path d="M486 178Q488 126 540 126T592 172M540 112V96M500 124L488 112M578 '
+    '122L590 110M474 152L458 146"/>';
+
+const _erasedCrumbs =
+    '<path fill="var(--pink)" d="M470 246q8-8 16-2 -4 10-16 2Z"/>'
+    '<path fill="var(--pink)" d="M512 262q10-4 14 5 -10 6-14-5Z"/>'
+    '<path fill="var(--pink)" d="M556 270q6-9 14-3 -3 10-14 3Z"/>'
+    '<path fill="var(--pink)" d="M430 226q7-5 11 2 -7 6-11-2Z"/>';
+
+/// A pink eraser in a blue sleeve, looking sorry, from its rubbing corner.
+const _eraser =
+    '<path fill="var(--pink)" d="M14-34H92V40H14Q-6 40-6 20V-14Q-6-34 14-34Z"/>'
+    '<path fill="var(--sky)" d="M86-40H168Q178-40 178-30V36Q178 46 168 46H86Z"/>'
+    '<path fill="var(--art-paper)" d="M108-40H130V46H108Z"/>'
+    '<path d="M32 10Q41 20 50 10"/>'
+    '<path d="M10 8h8M64 8h8" class="fine"/>';

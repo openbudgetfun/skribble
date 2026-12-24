@@ -75,7 +75,7 @@ void main() {
       expect(meta('og:image'), 'https://skribble.dev/docs/share-card.png');
       expect(meta('og:image:width'), '1200');
       expect(meta('og:image:height'), '630');
-      expect(meta('og:image:alt'), contains('Noto'));
+      expect(meta('og:image:alt'), contains('spring meadow'));
       expect(meta('og:title'), page.querySelector('title')?.text);
       expect(meta('og:description'), meta('description'));
       expect(meta('twitter:card'), 'summary_large_image');
@@ -413,6 +413,26 @@ void main() {
 
       expect(inline, contains("'docs/'"));
       expect(inline, contains('#fonts'));
+    });
+
+    test('draws the meadow that the eraser went over', () {
+      final drawing = page.querySelector('.lost svg.erased')!;
+      expect(drawing.attributes['role'], 'img');
+      expect(drawing.attributes['aria-label'], contains('rubbed out'));
+      // The eraser's path is as wide as an eraser, over the scene and under
+      // the pencil lines it left.
+      final classes = [
+        for (final part in drawing.querySelectorAll('[class]'))
+          part.attributes['class'],
+      ];
+      expect(
+        classes.indexOf('rubbed'),
+        lessThan(classes.indexOf('pencilled')),
+      );
+      for (final stroke in drawing.querySelectorAll('.rubbed path')) {
+        expect(stroke.attributes['stroke'], 'var(--paper)');
+      }
+      expect(classes, contains('eraser'));
     });
 
     test('offers a way home and to the docs', () {
