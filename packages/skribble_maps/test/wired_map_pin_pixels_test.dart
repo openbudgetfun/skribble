@@ -120,13 +120,22 @@ void main() {
       for (var x = 0; x < size.width; x++) {
         final pixel = smooth.getUint32((y * 360 + x) * 4);
         if (pixel == paper) continue;
-        // Only the stroke, half its width plus antialiasing, leaves paper.
+        // The stroke is half its width plus antialiasing. The ink that holds
+        // it in reaches a pixel further, and the paper round that two more.
+        // Nothing else changes the map.
+        final distance = distanceToRoute(Offset(x + 0.5, y + 0.5));
         expect(
-          distanceToRoute(Offset(x + 0.5, y + 0.5)),
+          distance,
+          lessThanOrEqualTo(2.5 + 1 + 2 + 1.5),
+          reason: 'paper at ($x, $y)',
+        );
+        if (pixel != ink) continue;
+        expect(
+          distance,
           lessThanOrEqualTo(2.5 + 1.5),
           reason: 'ink at ($x, $y)',
         );
-        if (pixel == ink) inked++;
+        inked++;
       }
     }
 
@@ -201,7 +210,7 @@ void main() {
             if (x < 2 || x > 93 || y < 2 || y > 93) {
               expect(pixel, (background.toARGB32() << 8 | 0xff) & 0xffffffff);
             }
-            if (pixel == 0xfffcf3ff) halo++;
+            if (pixel == 0xffffffff) halo++;
             if (pixel == under) continue;
             expect(
               bounds.inflate(1).contains(Offset(x.toDouble(), y.toDouble())),

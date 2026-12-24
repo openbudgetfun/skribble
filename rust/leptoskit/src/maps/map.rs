@@ -22,8 +22,8 @@ use crate::ink::with_class;
 /// leptoskit has no vector map engine, so this map draws itself. There are no
 /// tiles and no network: the camera's Web Mercator projection turns
 /// coordinates into pixels, and the rough engine inks them on paper. Areas get
-/// a light hachure fill, routes a round-capped wobbling line, and pins a cream
-/// sticker edge over a pastel category fill.
+/// a light hachure fill, routes a round-capped wobbling line, and pins the
+/// theme's wash for what they mark, with a drawing of it inside a paper edge.
 ///
 /// The map takes its size in logical pixels and draws in that coordinate
 /// space, so a feature never drifts from the pin that marks it. A narrower

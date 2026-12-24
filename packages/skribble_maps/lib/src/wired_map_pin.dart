@@ -76,10 +76,13 @@ class WiredMapPin extends HookWidget {
   /// The pin height.
   final double height;
 
-  /// The pin body color, or a pastel chosen for its category.
+  /// The pin body color, or the theme's own wash for its category: orange for
+  /// coffee, mint for a market, purple for a gallery, pink for a favourite,
+  /// blue for a person, lime for a check-in, and yellow for any other place.
   final Color? fillColor;
 
-  /// The pin outline color, or a dark brown ink readable on the pastel fill.
+  /// The pin outline color, or dark ink, which reads on every wash by day and
+  /// by night.
   final Color? inkColor;
 
   /// The icon color, or the resolved pin outline color.
@@ -104,17 +107,22 @@ class WiredMapPin extends HookWidget {
     final theme = WiredTheme.of(context);
     final pressed = useState(false);
     final enabled = onTap != null || onLongPress != null;
-    final resolvedInk = inkColor ?? const Color(0xFF35332F);
+    final resolvedInk = inkColor ?? WiredPalette.ink;
     final resolvedFill =
         fillColor ??
         switch (icon) {
-          WiredMapPinIcon.coffee => const Color(0xFFF5CB83),
-          WiredMapPinIcon.market => const Color(0xFFAED9BC),
-          WiredMapPinIcon.gallery => const Color(0xFFBFC8ED),
-          WiredMapPinIcon.favorite => const Color(0xFFF3ABA6),
-          WiredMapPinIcon.person => const Color(0xFFA9D8E8),
-          WiredMapPinIcon.checkIn => const Color(0xFFC9DC91),
-          WiredMapPinIcon.place || null => const Color(0xFFF3D77A),
+          WiredMapPinIcon.coffee => theme.accentLike(WiredPalette.tangerine),
+          WiredMapPinIcon.market => theme.accentLike(WiredPalette.mint),
+          WiredMapPinIcon.gallery => theme.accentLike(WiredPalette.grape),
+          WiredMapPinIcon.favorite => theme.accentLike(WiredPalette.bubblegum),
+          WiredMapPinIcon.person => theme.accentLike(WiredPalette.sky),
+          WiredMapPinIcon.checkIn => WiredPalette.mix(
+            theme.accentLike(WiredPalette.sunshine),
+            theme.accentLike(WiredPalette.mint),
+            .5,
+          ),
+          WiredMapPinIcon.place ||
+          null => theme.accentLike(WiredPalette.sunshine),
         };
     final iconData = icon == null
         ? null
@@ -172,8 +180,8 @@ class WiredMapPin extends HookWidget {
                         drawConfig: pinDrawConfig,
                         fillerType: RoughFilter.solidFiller,
                         painter: _WiredMapPinPainter(
-                          fillColor: const Color(0xFFFFFCF3),
-                          inkColor: const Color(0xFFFFFCF3),
+                          fillColor: WiredPalette.paper,
+                          inkColor: WiredPalette.paper,
                           strokeWidth: strokeWidth ?? theme.strokeWidth,
                           halo: true,
                         ),

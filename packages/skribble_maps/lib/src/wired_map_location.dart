@@ -79,6 +79,7 @@ class WiredMapLocation extends HookWidget {
                 heading: heading,
                 style: headingStyle,
                 color: color,
+                inkColor: WiredTheme.of(context).borderColor,
               ),
             ),
           ),
@@ -166,11 +167,13 @@ class _LocationPainter extends WiredPainterBase {
     required this.heading,
     required this.style,
     required this.color,
+    required this.inkColor,
   });
 
   final double? heading;
   final WiredMapHeadingStyle style;
   final Color color;
+  final Color inkColor;
 
   @override
   void paintRough(
@@ -204,6 +207,13 @@ class _LocationPainter extends WiredPainterBase {
     }
 
     canvas
+      ..drawPath(
+        dot,
+        Paint()
+          ..color = inkColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5.5,
+      )
       ..drawPath(dot, Paint()..color = color)
       ..drawPath(
         dot,
@@ -231,7 +241,7 @@ class _LocationPainter extends WiredPainterBase {
       ..lineTo(-37, -43)
       ..cubicTo(-20, -59 + lean, 18, -60, 37, -43)
       ..close();
-    final washAlpha = style == WiredMapHeadingStyle.wash ? 0.24 : 0.12;
+    final washAlpha = style == WiredMapHeadingStyle.wash ? 0.42 : 0.3;
     final wash = Paint()
       ..shader = RadialGradient(
         colors: [
@@ -243,8 +253,8 @@ class _LocationPainter extends WiredPainterBase {
     final pencil = Paint()
       ..shader = LinearGradient(
         colors: [
-          color.withValues(alpha: color.a * 0.32),
-          color.withValues(alpha: 0.025 * color.a),
+          color.withValues(alpha: color.a * 0.7),
+          color.withValues(alpha: color.a * 0.3),
         ],
         begin: Alignment.bottomCenter,
         end: Alignment.topCenter,
@@ -256,6 +266,15 @@ class _LocationPainter extends WiredPainterBase {
     if (style != WiredMapHeadingStyle.hatching) {
       canvas.drawPath(fan, wash);
     }
+
+    // Its two sides are drawn, and the far end is left open.
+    canvas.drawPath(
+      Path()
+        ..moveTo(-37, -43)
+        ..lineTo(0, 0)
+        ..lineTo(37, -43),
+      pencil,
+    );
 
     if (style == WiredMapHeadingStyle.wash) return;
 

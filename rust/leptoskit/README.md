@@ -107,11 +107,11 @@ A chart draws at the `width` and `height` you give it, and shrinks whole where i
 
 <!-- {=skribbleFocusRule} -->
 
-A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, and pressable map pins keep their own outline and gain a separate hand-drawn ring 4 px outside them, with a band of the theme's active colour inside its line, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
+A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, pressable map pins, and map zoom buttons keep their own outline and gain a separate hand-drawn ring 4 px outside them, with a band of the theme's active colour inside its line. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
 
 <!-- {/skribbleFocusRule} -->
 
-Text fields show the ring while they hold focus; buttons, checkboxes, radios, switches, and pressable map pins show it after keyboard navigation and not after a click, as the web's `:focus-visible` does, and map zoom buttons thicken their own outline. `focus::FOCUS` is the default full ink (`theme.ink()`), indigo on paper and paper ink on the night; pass `focus` to a component to use your own ink. A control you draw yourself follows the rule with `FocusOutline`: put its `indicator()` right after the border (or inside the control a ring surrounds) and pass the focusable element through `control()`, which turns the platform's ring off and shows the outline between focus and blur.
+Text fields show the ring while they hold focus; buttons, checkboxes, radios, switches, pressable map pins, and map zoom buttons show it after keyboard navigation and not after a click, as the web's `:focus-visible` does. `focus::FOCUS` is the default full ink (`theme.ink()`), indigo on paper and paper ink on the night; pass `focus` to a component to use your own ink. A control you draw yourself follows the rule with `FocusOutline`: put its `indicator()` right after the border (or inside the control a ring surrounds) and pass the focusable element through `control()`, which turns the platform's ring off and shows the outline between focus and blur.
 
 Three examples render a static HTML page each, which doubles as a visual check of the ink in light and dark mode, on a phone and a desktop:
 

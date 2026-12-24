@@ -49,12 +49,12 @@ pub enum MapFeature {
 		/// theme's marker.
 		tone: Option<Tone>,
 	},
-	/// A route through ordered points, drawn as a round-capped line with a
-	/// slight wobble.
+	/// A route through ordered points, drawn as a round-capped ribbon with a
+	/// slight wobble, held in by ink.
 	Route {
 		/// The geographic points the route passes through, in order.
 		points: Vec<LatLng>,
-		/// The line colour. Defaults to the theme's ink.
+		/// The ribbon's colour. Defaults to the theme's accent.
 		tone: Option<Tone>,
 	},
 	/// A small hand-drawn dot at one coordinate, for places that need no pin.
@@ -76,7 +76,7 @@ impl MapFeature {
 		}
 	}
 
-	/// A route in the theme's ink.
+	/// A route in the theme's accent, held in by ink.
 	#[must_use]
 	pub fn route(points: impl Into<Vec<LatLng>>) -> Self {
 		Self::Route {
@@ -124,6 +124,9 @@ impl MapFeature {
 	}
 }
 
+/// How far the ink that holds a route in shows on each side of its colour.
+const ROUTE_LINE: f32 = 1.0;
+
 /// Draws every visible feature into one coordinate space the size of the map,
 /// in list order.
 pub fn features_drawing(
@@ -165,13 +168,16 @@ pub fn features_drawing(
 				if points.len() < 2 || !visible(&points, width, height) {
 					continue;
 				}
-				let mut generator = generator(feature_seed, theme, FillStyle::None);
+				let steady = Theme {
+					roughness: theme.roughness * steadiness(&points),
+					..theme
+				};
+				let mut generator = generator(feature_seed, steady, FillStyle::None);
 				let paths = RoughSvgPaths::from_drawable(&generator.linear_path(&points, false));
-				drawing.push_stroke(
-					paths.outline,
-					tone.unwrap_or(theme.ink()),
-					(theme.stroke_width + 1.0).max(2.0),
-				);
+				// A ribbon of colour between two lines of ink.
+				let width = (theme.stroke_width + 1.0).max(2.0);
+				drawing.push_stroke(paths.outline.clone(), theme.ink(), width + ROUTE_LINE * 2.0);
+				drawing.push_stroke(paths.outline, tone.unwrap_or(theme.accent()), width);
 			}
 			MapFeature::Point { position, tone } => {
 				let (x, y) = camera.project(*position, width, height);
@@ -226,6 +232,18 @@ fn generator(seed: i64, theme: Theme, fill: FillStyle) -> Generator {
 		DrawConfig::new(options),
 		Filler::new(fill, pattern, DrawConfig::new(options)),
 	)
+}
+
+/// How much of the wobble a path through `points` keeps. Each leg wobbles by
+/// itself, so a bend made of many short ones would come out hairy.
+fn steadiness(points: &[Point]) -> f64 {
+	const FULL_WOBBLE: f64 = 60.0;
+	let length: f64 = points
+		.windows(2)
+		.map(|leg| (leg[1].x - leg[0].x).hypot(leg[1].y - leg[0].y))
+		.sum();
+	let legs = points.len().saturating_sub(1).max(1);
+	(length / legs as f64 / FULL_WOBBLE).min(1.0)
 }
 
 /// Hachure lines are lighter than outlines.
@@ -338,19 +356,35 @@ mod tests {
 	}
 
 	#[test]
-	fn a_route_draws_one_round_capped_line() {
+	fn a_route_draws_a_ribbon_of_the_accent_held_in_by_ink() {
 		let route = MapFeature::route(vec![
 			LatLng::new(51.500, -0.140),
 			LatLng::new(51.515, -0.120),
 		]);
 		let drawing = features_drawing(camera(), SIZE.0, SIZE.1, &[route], Theme::SKRIBBLE, 4);
-		assert_eq!(drawing.paths.len(), 1);
-		assert_eq!(drawing.paths[0].paint, {
-			InkPaint::Stroke {
-				tone: Theme::SKRIBBLE.ink(),
-				width: Theme::SKRIBBLE.stroke_width + 1.0,
-			}
-		});
+		let theme = Theme::SKRIBBLE;
+		let stroke = |tone, width| InkPaint::Stroke { tone, width };
+		let [ink, ribbon] = &drawing.paths[..] else {
+			panic!("found {} paths", drawing.paths.len());
+		};
+		assert_eq!(ink.paint, stroke(theme.ink(), theme.stroke_width + 3.0));
+		assert_eq!(
+			ribbon.paint,
+			stroke(theme.accent(), theme.stroke_width + 1.0)
+		);
+		assert_eq!(ink.data, ribbon.data);
+	}
+
+	#[test]
+	fn a_bend_of_many_short_legs_is_drawn_with_a_steady_hand() {
+		let legs = |count: usize| {
+			(0..=count)
+				.map(|step| Point::new(240.0 * step as f64 / count as f64, 0.0))
+				.collect::<Vec<_>>()
+		};
+		assert!((steadiness(&legs(3)) - 1.0).abs() < f64::EPSILON);
+		assert!((steadiness(&legs(40)) - 0.1).abs() < 1e-9);
+		assert!(steadiness(&[]) < f64::EPSILON);
 	}
 
 	#[test]

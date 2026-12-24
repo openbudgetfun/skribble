@@ -27,9 +27,14 @@ class MapsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = useState(_MapInk.paper);
+    final page = WiredTheme.of(context);
+    final pageInk =
+        page.textColor.computeLuminance() > page.fillColor.computeLuminance()
+        ? _MapInk.night
+        : _MapInk.paper;
+    final ink = useState(pageInk);
     final city = useState(_MapCity.london);
-    final selectedPlace = useState('Tap a pin to choose the next stop');
+    final selectedPlace = useState(_undecided);
     final mapReady = useState(false);
     final mapController = useMemoized(
       () => WiredMapController(
@@ -40,16 +45,16 @@ class MapsPage extends HookWidget {
       ),
     );
 
-    final style = switch (ink.value) {
-      _MapInk.paper => WiredMapStyle.paper,
-      _MapInk.night => WiredMapStyle.night,
-    };
-
-    // The map has a day and a night of its own, whatever the page around it is.
-    final overlay = switch (ink.value) {
-      _MapInk.paper => WiredThemeData.cuddly(),
-      _MapInk.night => WiredThemeData.cuddly(brightness: Brightness.dark),
-    };
+    // The map starts with the day or night of the page around it, and can be
+    // given the other. Its streets, pins, and buttons all follow this theme.
+    final overlay = useMemoized(
+      () => switch (ink.value) {
+        final own when own == pageInk => page,
+        _MapInk.paper => WiredThemeData.cuddly(),
+        _MapInk.night => WiredThemeData.cuddly(brightness: Brightness.dark),
+      },
+      [page, ink.value],
+    );
 
     final places = _places[city.value]!;
 
@@ -59,7 +64,7 @@ class MapsPage extends HookWidget {
       unawaited(
         mapController.animateTo(places.center, zoom: places.zoom),
       );
-      selectedPlace.value = 'Tap a pin to choose the next stop';
+      selectedPlace.value = _undecided;
 
       return null;
     }, [mapController, places]);
@@ -106,63 +111,84 @@ class MapsPage extends HookWidget {
       ),
     );
 
-    final map = DemoPage(
-      child: WiredMap(
-        key: MapDemoKeys.map,
-        mapViewBuilder: mapViewBuilder,
-        controller: mapController,
-        minimumZoom: 2,
-        maximumZoom: 18,
-        style: style,
-        gestureRecognizers: {
-          Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new),
-        },
-        onMapIdle: () => mapReady.value = true,
-        onCameraChanged: (_) => mapReady.value = false,
+    final stops = ShowcasePanel(
+      index: 0,
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          WiredMapFeatureLayer(
-            semanticLabel: places.routeLabel,
-            features: [
-              WiredMapPolygon(
-                points: places.area,
-                fillColor: overlay.accentAt(3).withValues(alpha: .45),
-                inkColor: overlay.borderColor,
-              ),
-              WiredMapPolyline(
-                points: places.route,
-                color: overlay.accentColor,
-                strokeWidth: 4,
-                seed: 91,
-              ),
-            ],
-          ),
-          WiredMapLocationLayer(
-            point: LatLng(
-              (places.route.first.latitude + places.route[1].latitude) / 2,
-              (places.route.first.longitude + places.route[1].longitude) / 2,
+          for (final place in places.markers)
+            _Stop(
+              place: place,
+              chosen: selectedPlace.value == place.label,
+              last: place == places.markers.last,
+              onTap: () => selectedPlace.value = place.label,
             ),
-            heading: 35,
-            semanticLabel: 'Simulated current location',
-          ),
-          WiredMapMarkerLayer(
-            markers: [
-              for (final place in places.markers)
-                WiredMapMarker(
-                  point: place.point,
-                  semanticLabel: place.label,
-                  onTap: () => selectedPlace.value = place.label,
-                  onLongPress: () => selectedPlace.value = place.label,
-                  child: WiredMapPin(
-                    key: MapDemoKeys.pin(place.label),
-                    icon: place.icon,
-                    fillColor: overlay.accentAt(place.wash),
-                    seed: place.icon.index + 37,
-                    inkColor: WiredPalette.ink,
-                  ),
-                ),
-            ],
-          ),
         ],
+      ),
+    );
+
+    final map = DemoPage(
+      child: WiredTheme(
+        data: overlay,
+        child: WiredMap(
+          key: MapDemoKeys.map,
+          mapViewBuilder: mapViewBuilder,
+          controller: mapController,
+          minimumZoom: 2,
+          maximumZoom: 18,
+          gestureRecognizers: {
+            Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new),
+          },
+          onMapIdle: () => mapReady.value = true,
+          onCameraChanged: (_) => mapReady.value = false,
+          children: [
+            WiredMapFeatureLayer(
+              semanticLabel: places.routeLabel,
+              features: [
+                WiredMapPolygon(
+                  points: places.area,
+                  fillColor: overlay.accentLike(WiredPalette.mint),
+                  inkColor: overlay.borderColor,
+                ),
+                WiredMapPolyline(
+                  points: places.route,
+                  color: overlay.accentColor,
+                  strokeWidth: 4,
+                  seed: 91,
+                ),
+              ],
+            ),
+            WiredMapLocationLayer(
+              point: LatLng(
+                (places.route.first.latitude + places.route[1].latitude) / 2,
+                (places.route.first.longitude + places.route[1].longitude) / 2,
+              ),
+              heading: 35,
+              semanticLabel: 'Simulated current location',
+            ),
+            WiredMapMarkerLayer(
+              markers: [
+                for (final place in places.markers)
+                  WiredMapMarker(
+                    point: place.point,
+                    // The next stop stands taller than the others.
+                    width: selectedPlace.value == place.label ? 65 : 52,
+                    height: selectedPlace.value == place.label ? 80 : 64,
+                    semanticLabel: place.label,
+                    onTap: () => selectedPlace.value = place.label,
+                    onLongPress: () => selectedPlace.value = place.label,
+                    child: WiredMapPin(
+                      key: MapDemoKeys.pin(place.label),
+                      icon: place.icon,
+                      iconSize: selectedPlace.value == place.label ? 35 : 28,
+                      seed: place.icon.index + 37,
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
 
@@ -209,8 +235,14 @@ class MapsPage extends HookWidget {
                             children: [
                               SizedBox(
                                 width: wide ? 340 : 260,
-                                // Only as tall as its choices.
-                                child: Column(children: [controls]),
+                                // As tall as its choices, and it scrolls on
+                                // a window too low for them.
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    spacing: gap,
+                                    children: [controls, stops],
+                                  ),
+                                ),
                               ),
                               Expanded(child: map),
                             ],
@@ -226,6 +258,8 @@ class MapsPage extends HookWidget {
     );
   }
 }
+
+const _undecided = 'Tap a pin to choose the next stop';
 
 class _MapPlaces {
   const _MapPlaces({
@@ -249,16 +283,16 @@ class _MapPlace {
   const _MapPlace({
     required this.point,
     required this.label,
+    required this.note,
     required this.icon,
-    required this.wash,
   });
 
   final LatLng point;
   final String label;
-  final WiredMapPinIcon icon;
 
-  /// Which of the theme's washes colours the pin.
-  final int wash;
+  /// Why to go.
+  final String note;
+  final WiredMapPinIcon icon;
 }
 
 const _places = <_MapCity, _MapPlaces>{
@@ -283,20 +317,20 @@ const _places = <_MapCity, _MapPlaces>{
       _MapPlace(
         point: LatLng(51.5228, -0.0810),
         label: 'Coffee stop',
+        note: 'Flat whites and cinnamon buns.',
         icon: WiredMapPinIcon.coffee,
-        wash: 5,
       ),
       _MapPlace(
         point: LatLng(51.5242, -0.0778),
         label: 'Brick Lane market',
+        note: 'Records, bagels, and old maps.',
         icon: WiredMapPinIcon.market,
-        wash: 3,
       ),
       _MapPlace(
         point: LatLng(51.5260, -0.0740),
         label: 'Gallery stop',
+        note: 'Two rooms and a courtyard.',
         icon: WiredMapPinIcon.gallery,
-        wash: 4,
       ),
     ],
   ),
@@ -321,20 +355,20 @@ const _places = <_MapCity, _MapPlaces>{
       _MapPlace(
         point: LatLng(25.1949, 55.2782),
         label: 'Coffee by the boulevard',
+        note: 'Iced, with a view of the fountain.',
         icon: WiredMapPinIcon.coffee,
-        wash: 5,
       ),
       _MapPlace(
         point: LatLng(25.1972, 55.2744),
         label: 'Dubai Mall',
+        note: 'In for one thing, out with four.',
         icon: WiredMapPinIcon.market,
-        wash: 3,
       ),
       _MapPlace(
         point: LatLng(25.1995, 55.2715),
         label: 'Burj Park',
+        note: 'Shade, grass, and a good bench.',
         icon: WiredMapPinIcon.favorite,
-        wash: 0,
       ),
     ],
   ),
@@ -359,24 +393,69 @@ const _places = <_MapCity, _MapPlaces>{
       _MapPlace(
         point: LatLng(35.6575, 139.6990),
         label: 'Coffee stop',
+        note: 'A tiny bar behind the station.',
         icon: WiredMapPinIcon.coffee,
-        wash: 5,
       ),
       _MapPlace(
         point: LatLng(35.6595, 139.7005),
         label: 'Shibuya crossing',
+        note: 'Meet by the dog.',
         icon: WiredMapPinIcon.person,
-        wash: 1,
       ),
       _MapPlace(
         point: LatLng(35.6612, 139.7025),
         label: 'Gallery stop',
+        note: 'Prints on the third floor.',
         icon: WiredMapPinIcon.gallery,
-        wash: 4,
       ),
     ],
   ),
 };
+
+/// One place on the walk: its pin, its name, and why to go.
+class _Stop extends StatelessWidget {
+  const _Stop({
+    required this.place,
+    required this.chosen,
+    required this.last,
+    required this.onTap,
+  });
+
+  final _MapPlace place;
+  final bool chosen;
+  final bool last;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+    final marker = theme.accentLike(WiredPalette.sunshine);
+    final name = Text(
+      place.label,
+      style: TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.bold,
+        color: chosen ? theme.onColor(marker) : null,
+      ),
+    );
+    return WiredListTile(
+      key: MapDemoKeys.stop(place.label),
+      onTap: onTap,
+      showDivider: !last,
+      leading: ExcludeSemantics(
+        child: WiredMapPin(
+          icon: place.icon,
+          seed: place.icon.index + 37,
+          width: 39,
+          height: 48,
+          iconSize: 21,
+        ),
+      ),
+      title: chosen ? WiredHighlight(color: marker, child: name) : name,
+      subtitle: Text(place.note),
+    );
+  }
+}
 
 /// Where to go next, and whether the map has caught up.
 class _MapStatus extends HookWidget {
@@ -388,7 +467,17 @@ class _MapStatus extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    final note = theme.accentAt(2);
+    final marker = theme.accentLike(WiredPalette.sunshine);
+    final chosen = text != _undecided;
+    final note = Text(
+      text,
+      key: MapDemoKeys.status,
+      style: TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.bold,
+        color: chosen ? theme.onColor(marker) : null,
+      ),
+    );
     return Wrap(
       spacing: 16,
       runSpacing: 6,
@@ -396,18 +485,7 @@ class _MapStatus extends HookWidget {
       children: [
         Semantics(
           liveRegion: true,
-          child: WiredHighlight(
-            color: note,
-            child: Text(
-              text,
-              key: MapDemoKeys.status,
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-                color: theme.onColor(note),
-              ),
-            ),
-          ),
+          child: chosen ? WiredHighlight(color: marker, child: note) : note,
         ),
         Semantics(
           liveRegion: true,

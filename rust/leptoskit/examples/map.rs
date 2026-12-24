@@ -30,8 +30,8 @@ const GRAPE: usize = 4;
 
 /// The subject of the page: a walk through a made-up city, along its river.
 const START: LatLng = LatLng::new(51.5074, -0.1278);
-const MARKET: LatLng = LatLng::new(51.5088, -0.1182);
-const GALLERY: LatLng = LatLng::new(51.5142, -0.1196);
+const MARKET: LatLng = LatLng::new(51.5088, -0.1162);
+const GALLERY: LatLng = LatLng::new(51.5132, -0.1214);
 const FINISH: LatLng = LatLng::new(51.5168, -0.1100);
 
 /// `elements` as a component's children.
@@ -103,19 +103,50 @@ fn city() -> Vec<MapFeature> {
 	]
 }
 
+/// The walk. It reaches and leaves every pin from the side, so no name covers
+/// it.
 fn route() -> MapFeature {
-	MapFeature::route(vec![
+	MapFeature::route(winding(&[
 		START,
-		LatLng::new(51.5086, -0.1240),
+		LatLng::new(51.5080, -0.1236),
+		LatLng::new(51.5084, -0.1196),
 		MARKET,
-		LatLng::new(51.5112, -0.1164),
-		LatLng::new(51.5126, -0.1204),
+		LatLng::new(51.5096, -0.1132),
+		LatLng::new(51.5118, -0.1130),
+		LatLng::new(51.5130, -0.1164),
 		GALLERY,
-		LatLng::new(51.5158, -0.1172),
-		LatLng::new(51.5160, -0.1124),
+		LatLng::new(51.5142, -0.1254),
+		LatLng::new(51.5168, -0.1262),
+		LatLng::new(51.5184, -0.1218),
+		LatLng::new(51.5180, -0.1160),
 		FINISH,
-	])
-	.with_tone(THEME.accent())
+	]))
+}
+
+/// A path that bends through every one of `stops`, the way feet turn a corner.
+fn winding(stops: &[LatLng]) -> Vec<LatLng> {
+	const STEPS: usize = 8;
+	let at = |index: usize| stops[index.min(stops.len() - 1)];
+	let mut path = Vec::new();
+	for leg in 0..stops.len() - 1 {
+		let around = [at(leg.saturating_sub(1)), at(leg), at(leg + 1), at(leg + 2)];
+		path.extend((0..STEPS).map(|step| {
+			let along = step as f64 / STEPS as f64;
+			let bend = |a: f64, b: f64, c: f64, d: f64| {
+				let slope = c - a;
+				let curve = 2.0 * a - 5.0 * b + 4.0 * c - d;
+				let twist = 3.0 * (b - c) + d - a;
+				b + 0.5 * along * (slope + along * (curve + along * twist))
+			};
+			let [a, b, c, d] = around;
+			LatLng::new(
+				bend(a.lat, b.lat, c.lat, d.lat),
+				bend(a.lng, b.lng, c.lng, d.lng),
+			)
+		}));
+	}
+	path.extend(stops.last());
+	path
 }
 
 fn pins() -> Vec<MapPin> {

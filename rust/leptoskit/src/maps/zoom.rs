@@ -11,8 +11,9 @@ use skribble_core::maps::zoom_button_drawing;
 use skribble_core::maps::zoom_steps;
 
 use crate::Theme;
+use crate::focus::BUTTON_RING_RADIUS;
 use crate::focus::FocusOutline;
-use crate::focus::outline_focus;
+use crate::focus::ring_drawing;
 use crate::ink::layer;
 use crate::ink::tone_class;
 use crate::ink::with_class;
@@ -22,8 +23,8 @@ use crate::ink::with_class;
 /// Like every leptoskit control it holds no state: it shows `zoom` and
 /// proposes `zoom + step` or `zoom - step` through `on_zoom`. Keep the zoom in
 /// your own state, build the [`Camera`](super::Camera) from it, and rebuild
-/// with the value you accept. A keyboard-focused button thickens its
-/// hand-drawn border in the theme's full ink, matching Flutter's map controls.
+/// with the value you accept. A keyboard-focused button gains a hand-drawn ring
+/// over a band of the theme's active colour, like every other skribble button.
 ///
 /// ```
 /// use leptoskit::prelude::*;
@@ -94,16 +95,20 @@ fn button(
 	on_press: impl Fn() + Send + Sync + 'static,
 ) -> Element {
 	let drawing = zoom_button_drawing(seed, theme);
-	// Flutter's map zoom buttons thicken their own outline from the base pen
-	// to `strokeWidth * 2 + 1` in full ink on keyboard focus.
-	let focus = outline_focus(&drawing, theme.ink(), theme.stroke_width * 2.0 + 1.0);
-	let outline = FocusOutline::drawn(focus, FocusIndicator::WhileFocusVisible, label);
+	let ring = ring_drawing(
+		drawing.width,
+		drawing.height,
+		theme,
+		theme.ink(),
+		BUTTON_RING_RADIUS,
+	);
+	let outline = FocusOutline::ring_drawn(ring, FocusIndicator::WhileFocusVisible, label);
 	let button = Pressable(label.to_owned())
 		.class("items-center justify-center")
 		.class(tone_class("text", theme.ink()))
 		.child(layer(&drawing))
 		.child(outline.indicator())
-		.child(Text(glyph.to_owned()).class("text-xl font-bold"))
+		.child(Text(glyph.to_owned()).class("text-2xl font-bold"))
 		.with_style(|style| {
 			style.width = Dimension::Points(ZOOM_BUTTON_SIZE);
 			style.height = Dimension::Points(ZOOM_BUTTON_SIZE);

@@ -196,7 +196,7 @@ let ink = features_drawing(
 );
 ```
 
-`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `MapStyle::tinted(paper, theme)` draws a map on coloured land, such as `theme.tint_at(3)`. `pin_drawing` draws a pastel `PinCategory` pin with a cream sticker edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
+`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `MapStyle::tinted(paper, theme)` draws a map on coloured land, such as `theme.tint_at(3)`. `pin_drawing` draws a `PinCategory` pin in one of the theme's washes, with a drawing of what it marks and a white paper edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. A `MapFeature::route` is a ribbon in the theme's accent, held in by ink; `with_tone` gives it another colour. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
 
 ## 8. Icons
 

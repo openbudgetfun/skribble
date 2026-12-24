@@ -1,7 +1,7 @@
 //! Focus, drawn by hand.
 //!
 //! <!-- {=skribbleFocusRule|trim|linePrefix:"//! ":true} -->
-//! A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, and pressable map pins keep their own outline and gain a separate hand-drawn ring 4 px outside them, with a band of the theme's active colour inside its line, and map zoom buttons thicken their own outline in the same ink. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
+//! A focused skribble control shows focus in the theme's full ink at the base pen: text fields, buttons, toggles, pressable map pins, and map zoom buttons keep their own outline and gain a separate hand-drawn ring 4 px outside them, with a band of the theme's active colour inside its line. No host-drawn or rectangular focus ring ever appears on a skribble control, on any host.
 //! <!-- {/skribbleFocusRule} -->
 //!
 //! A platform's focus ring is a crisp rounded rectangle; a skribble frame is
@@ -11,15 +11,13 @@
 //! focus follows the Flutter reference and does three things, and a control
 //! you draw yourself should too:
 //!
-//! 1. It keeps one [`FocusOutline`]. Text fields, buttons, toggles, and
-//!    pressable map pins draw a separate hand-drawn ring 4 logical pixels
-//!    outside, over a band of the theme's active colour, with
+//! 1. It keeps one [`FocusOutline`]: a separate hand-drawn ring 4 logical
+//!    pixels outside, over a band of the theme's active colour, with
 //!    [`FocusOutline::ring_frame`] round a [`frame`](crate::ink::frame), or
 //!    [`FocusOutline::ring`] (or [`FocusOutline::ring_drawn`]) round a drawing
 //!    of a fixed size, so focus stays visible even when the control's own
-//!    outline is already full ink. Map zoom buttons thicken their own outline
-//!    in full ink with [`FocusOutline::drawn`], matching Flutter's map
-//!    controls.
+//!    outline is already full ink. A control with no room round it can
+//!    thicken its own outline instead, with [`FocusOutline::drawn`].
 //! 2. It puts [`FocusOutline::indicator`] right after its border, or inside
 //!    the control it surrounds. The ring is positioned outside its parent and
 //!    never moves layout.

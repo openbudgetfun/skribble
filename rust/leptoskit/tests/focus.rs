@@ -44,22 +44,11 @@ use leptoskit_skribble::skribble_core::colorway::Appearance as ColorAppearance;
 use leptoskit_skribble::*;
 use leptoskit_testing::WidgetTester;
 
-/// How a control shows focus, matching its Flutter reference.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum FocusStyle {
-	/// A field, button, toggle, or pressable pin draws a ring just outside.
-	Ring,
-	/// Flutter's map zoom buttons thicken their own outline to
-	/// `strokeWidth * 2 + 1` in full ink.
-	HeavierOutline,
-}
-
 /// One focusable skribble control, rendered alone on a phone screen.
 struct Control {
 	name: &'static str,
 	screen: fn() -> Element,
 	shows: FocusIndicator,
-	style: FocusStyle,
 }
 
 fn controls() -> Vec<Control> {
@@ -74,7 +63,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocused,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredInput (secret)",
@@ -87,7 +75,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocused,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredButton (primary)",
@@ -99,7 +86,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredButton (secondary)",
@@ -111,7 +97,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredCheckbox (checked)",
@@ -123,7 +108,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredCheckbox (idle)",
@@ -135,7 +119,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredRadio (selected)",
@@ -147,7 +130,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredRadio",
@@ -159,7 +141,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredSwitch (on)",
@@ -171,7 +152,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredSwitch (off)",
@@ -183,7 +163,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 		Control {
 			name: "WiredMapZoomControls",
@@ -194,7 +173,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::HeavierOutline,
 		},
 		Control {
 			name: "WiredMap pressable pin",
@@ -208,7 +186,6 @@ fn controls() -> Vec<Control> {
 					.build()
 			},
 			shows: FocusIndicator::WhileFocusVisible,
-			style: FocusStyle::Ring,
 		},
 	]
 }
@@ -434,10 +411,7 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 	let theme = Theme::SKRIBBLE;
 	let pen = pen_for(theme, ColorAppearance::Light);
 	for control in controls() {
-		let expected_width = match control.style {
-			FocusStyle::Ring => focus_width(theme.stroke_width),
-			FocusStyle::HeavierOutline => theme.stroke_width * 2.0 + 1.0,
-		};
+		let expected_width = focus_width(theme.stroke_width);
 		with_screen(control.screen, |tester| {
 			for id in focusables(tester) {
 				let before = frames(tester);
@@ -461,76 +435,50 @@ fn focus_uses_full_ink_at_the_base_pen_with_flutter_placement_and_blur_removes_i
 				// A ring has its band of colour inside the line, with paper under
 				// it, and nothing else.
 				let bands = bands(tester, indicator, pen);
-				match (control.style, bands.as_slice()) {
-					(FocusStyle::HeavierOutline, []) => {}
-					(FocusStyle::Ring, [one, other]) => assert!(
-						one.min(*other) >= RING_BAND && one != other,
-						"{}: the band and its paper are {one} and {other} wide",
-						control.name
-					),
-					(_, bands) => panic!("{}: unexpected bands {bands:?}", control.name),
-				}
+				let [one, other] = bands[..] else {
+					panic!("{}: unexpected bands {bands:?}", control.name);
+				};
+				assert!(
+					one.min(other) >= RING_BAND && one != other,
+					"{}: the band and its paper are {one} and {other} wide",
+					control.name
+				);
 
 				let surface = tester.surface();
 				let owner = surface.parent(indicator).expect("a parent");
 				let owner_paths = drawn_paths(tester, owner);
-				match control.style {
-					FocusStyle::HeavierOutline => {
-						assert!(
-							focus.iter().all(|(path, ..)| owner_paths.contains(path)),
-							"{}: the focus outline is not the control's own outline",
-							control.name
-						);
-						let owner_frame = surface.frame(owner).expect("owner laid out");
-						let focus_frame = surface.frame(indicator).expect("indicator laid out");
-						assert!(
-							(focus_frame.x).abs() < 0.01 && (focus_frame.y).abs() < 0.01,
-							"{}: an own-outline focus covers its frame",
-							control.name
-						);
-						assert!(
-							(focus_frame.width - owner_frame.width).abs() < 0.01
-								&& (focus_frame.height - owner_frame.height).abs() < 0.01,
-							"{}: an own-outline focus keeps its frame size",
-							control.name
-						);
-					}
-					FocusStyle::Ring => {
-						assert!(
-							!focus.iter().any(|(path, ..)| owner_paths.contains(path)),
-							"{}: the focus ring must not trace the control's outline",
-							control.name
-						);
-						let owner_frame = surface.frame(owner).expect("owner laid out");
-						// `surface.frame` is relative to the indicator's parent, so
-						// the ring starts that far before the owner and is twice as
-						// much larger.
-						let ring_frame = surface.frame(indicator).expect("ring laid out");
-						assert!(
-							(ring_frame.x + RING_GAP).abs() < 0.01
-								&& (ring_frame.y + RING_GAP).abs() < 0.01,
-							"{}: ring starts outside at ({}, {})",
-							control.name,
-							ring_frame.x,
-							ring_frame.y
-						);
-						assert!(
-							(ring_frame.width - (owner_frame.width + RING_GAP * 2.0)).abs() < 0.01,
-							"{}: ring width {} vs owner {}",
-							control.name,
-							ring_frame.width,
-							owner_frame.width
-						);
-						assert!(
-							(ring_frame.height - (owner_frame.height + RING_GAP * 2.0)).abs()
-								< 0.01,
-							"{}: ring height {} vs owner {}",
-							control.name,
-							ring_frame.height,
-							owner_frame.height
-						);
-					}
-				}
+				assert!(
+					!focus.iter().any(|(path, ..)| owner_paths.contains(path)),
+					"{}: the focus ring must not trace the control's outline",
+					control.name
+				);
+				let owner_frame = surface.frame(owner).expect("owner laid out");
+				// `surface.frame` is relative to the indicator's parent, so
+				// the ring starts that far before the owner and is twice as
+				// much larger.
+				let ring_frame = surface.frame(indicator).expect("ring laid out");
+				assert!(
+					(ring_frame.x + RING_GAP).abs() < 0.01
+						&& (ring_frame.y + RING_GAP).abs() < 0.01,
+					"{}: ring starts outside at ({}, {})",
+					control.name,
+					ring_frame.x,
+					ring_frame.y
+				);
+				assert!(
+					(ring_frame.width - (owner_frame.width + RING_GAP * 2.0)).abs() < 0.01,
+					"{}: ring width {} vs owner {}",
+					control.name,
+					ring_frame.width,
+					owner_frame.width
+				);
+				assert!(
+					(ring_frame.height - (owner_frame.height + RING_GAP * 2.0)).abs() < 0.01,
+					"{}: ring height {} vs owner {}",
+					control.name,
+					ring_frame.height,
+					owner_frame.height
+				);
 
 				// Focus arrives without moving anything that was there.
 				for (node, frame) in &before {

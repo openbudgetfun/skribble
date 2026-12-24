@@ -25,7 +25,7 @@ import 'package:skribble_maps/skribble_maps.dart';
 
 ## Create a map
 
-The default paper style is OpenFreeMap Positron. These are real OpenStreetMap-derived streets, buildings, and labels, not a mock map. It is global and does not need an API key. Select Load OpenFreeMap to start the live map. Once loaded, drag and zoom inside the map; scroll the document outside it or close the map to resume reading.
+A map takes its colours from your theme: mint parks, sky-blue water, painted houses, and streets drawn as strips of paper between two pen lines. In a dark theme the same town lies under a deep indigo night. The streets, buildings, and labels are real ones from OpenStreetMap, served by OpenFreeMap. The map is global and does not need an API key. Select Load OpenFreeMap to start the live map. Once loaded, drag and zoom inside the map; scroll the document outside it or close the map to resume reading.
 
 ```dart
 // Live example: map-online
@@ -66,7 +66,23 @@ MapLibre requests the tiles visible around London. Panning to another area reque
 
 Use `onStyleLoaded` to react when the style and annotation managers are available. Use `onMapIdle` before capturing a screenshot: it waits for requested tiles, camera transitions, and fades to finish. Storybook's **Map ready** status follows this idle event and resets when the map moves or its city or palette changes.
 
-Choose another included style or provide any MapLibre style URL, local style, or raw JSON:
+`WiredMap` draws `WiredMapStyle.themed(WiredTheme.of(context))` when you give it no style, so it follows your colourway and turns to night with the rest of the page. On the web its names are lettered in skribble Noto. On Android and iOS they use the Noto Sans that skribble Noto is drawn from, because MapLibre letters a map there from a font service only.
+
+Call `WiredMapStyle.themed` yourself to read tiles from your own infrastructure. `tiles` is the TileJSON URL of any vector tiles in the [OpenMapTiles schema](https://openmaptiles.org/schema/). `glyphs` is a font service that has Noto Sans in regular, bold, and italic. When you set it, every platform uses it, so leave it out on the web to keep skribble's lettering:
+
+```dart
+// Static example: external-asset
+final style = useMemoized(
+  () => WiredMapStyle.themed(
+    theme,
+    tiles: 'https://maps.example.com/tiles.json',
+    glyphs: 'https://maps.example.com/fonts/{fontstack}/{range}.pbf',
+  ),
+  [theme],
+);
+```
+
+`WiredMapStyle.paper` (OpenFreeMap Positron) and `WiredMapStyle.night` are quiet and grey, for a map that should stay behind busy data. Choose one of them or another included style, or provide any MapLibre style URL, local style, or raw JSON:
 
 ```dart
 // Static example: external-asset
@@ -85,7 +101,7 @@ OpenFreeMap's public service has no availability guarantee. Keep the style confi
 
 ## Draw pins and routes
 
-Tap the café, market, or gallery pin below to try its selection feedback without loading a basemap. Select Show the route on a map to load a London example with a precise route, a hatched area, and a tappable café marker. The selected place is announced to screen readers.
+Tap any pin below to try its selection feedback without loading a basemap. Select Show the route on a map to load a London example with a precise route, a hatched area, and a tappable café marker. The selected place is announced to screen readers.
 
 ```dart
 // Live example: map-features
@@ -100,27 +116,22 @@ HookBuilder(
           spacing: 24,
           runSpacing: 12,
           children: [
-            WiredMapPin(
-              key: const ValueKey('docs-map-pin-coffee'),
-              icon: WiredMapPinIcon.coffee,
-              semanticLabel: 'Favourite café',
-              onTap: () => selected.value = 'Selected: Favourite café',
-              onLongPress: () => selected.value = 'Selected: Favourite café',
-            ),
-            WiredMapPin(
-              key: const ValueKey('docs-map-pin-market'),
-              icon: WiredMapPinIcon.market,
-              semanticLabel: 'Weekend market',
-              onTap: () => selected.value = 'Selected: Weekend market',
-              onLongPress: () => selected.value = 'Selected: Weekend market',
-            ),
-            WiredMapPin(
-              key: const ValueKey('docs-map-pin-gallery'),
-              icon: WiredMapPinIcon.gallery,
-              semanticLabel: 'Local gallery',
-              onTap: () => selected.value = 'Selected: Local gallery',
-              onLongPress: () => selected.value = 'Selected: Local gallery',
-            ),
+            for (final (icon, name) in const [
+              (WiredMapPinIcon.coffee, 'Favourite café'),
+              (WiredMapPinIcon.market, 'Weekend market'),
+              (WiredMapPinIcon.gallery, 'Local gallery'),
+              (WiredMapPinIcon.favorite, 'Saved picnic spot'),
+              (WiredMapPinIcon.person, 'Meeting point'),
+              (WiredMapPinIcon.checkIn, 'Last check-in'),
+              (WiredMapPinIcon.place, 'Somewhere new'),
+            ])
+              WiredMapPin(
+                key: ValueKey('docs-map-pin-${icon.name}'),
+                icon: icon,
+                semanticLabel: name,
+                onTap: () => selected.value = 'Selected: $name',
+                onLongPress: () => selected.value = 'Selected: $name',
+              ),
           ],
         ),
         const SizedBox(height: 12),
@@ -169,7 +180,6 @@ HookBuilder(
                         LatLng(51.5242, -0.0778),
                         LatLng(51.5260, -0.0740),
                       ],
-                      color: WiredPalette.tomato,
                       strokeWidth: 4,
                     ),
                   ],
@@ -196,13 +206,13 @@ HookBuilder(
 )
 ```
 
-Pins default to 52 by 64 logical pixels with a 28-pixel vector icon. Seeded pen wobble, a lightly retraced shoulder, and a cream sticker edge give the border a hand-drawn finish. The built-in icon choices are `place`, `checkIn`, `coffee`, `market`, `gallery`, `favorite`, and `person`. Their icons have a restrained wobble so small details remain readable. Rebuilding a pin with the same seed keeps its ink stable.
+Pins default to 52 by 64 logical pixels with a 28-pixel vector icon. Seeded pen wobble, a lightly retraced shoulder, and a white paper edge give the border a hand-drawn finish. The built-in icon choices are `place`, `checkIn`, `coffee`, `market`, `gallery`, `favorite`, and `person`. Their icons have a restrained wobble so small details remain readable. Rebuilding a pin with the same seed keeps its ink stable.
 
-Each category has a pastel fill and dark brown ink by default, including on dark maps. Override `fillColor`, `inkColor`, or `iconColor` to match your app. Keep the glyph as well as the color so categories remain distinguishable without color vision. A pin's seed varies its shoulders while its bottom-center anchor stays fixed.
+Each category wears one of your theme's own washes, in dark ink on light and dark maps alike: orange for coffee, mint for a market, purple for a gallery, pink for a favourite, blue for a person, lime for a check-in, and yellow for any other place. Override `fillColor`, `inkColor`, or `iconColor` to match your app. Keep the glyph as well as the color so categories remain distinguishable without color vision. A pin's seed varies its shoulders while its bottom-center anchor stays fixed.
 
-Pin rendering tests check visible, distinct category glyphs with 4.5:1 ink contrast, complete cream sticker edges, and stable pixels across fresh renders on paper and dark backgrounds. These checks allow intentional improvements to icon contours without committing bitmap snapshots. Route tests likewise check that every inked pixel lies within the stroke of the projected polyline and that smooth and rough themes render identical routes.
+Pin rendering tests check visible, distinct category glyphs with 4.5:1 ink contrast, complete paper edges, and stable pixels across fresh renders on paper and dark backgrounds. These checks allow intentional improvements to icon contours without committing bitmap snapshots. Route tests likewise check that every inked pixel lies within the stroke of the projected polyline, that only its paper rim lies outside it, and that smooth and rough themes render identical routes.
 
-Roads and labels retain MapLibre's exact geometry. `WiredMapPolyline` also follows its supplied points exactly, with continuous round joins and caps. Theme roughness does not distort routes, and the existing polyline `seed` parameter is retained for compatibility without affecting the stroke. `WiredMapPolygon` keeps a sketch outline and light hatching for area annotations. Its default hatch opacity is 22 percent to leave underlying labels visible.
+Roads and labels retain MapLibre's exact geometry. `WiredMapPolyline` also follows its supplied points exactly, with continuous round joins and caps. Theme roughness does not distort routes, and the existing polyline `seed` parameter is retained for compatibility without affecting the stroke. A route is a ribbon in the theme's accent colour, held in by a line of ink, with a rim of paper on both sides so it stands off the streets under it. `WiredMapPolygon` keeps a sketch outline for area annotations, and hatches them in the theme's marker colour over a thin wash of it. Names under the area stay readable through both.
 
 ## Gestures and selection
 
@@ -308,7 +318,7 @@ WiredMapMarkerLayer(
         onLongPress: () => selectPlace(place.id),
         child: WiredMapPin(
           icon: WiredMapPinIcon.place,
-          fillColor: selectedId == place.id ? const Color(0xFFF3ABA6) : null,
+          fillColor: selectedId == place.id ? theme.accentColor : null,
         ),
       ),
   ],
@@ -323,20 +333,20 @@ For hosted basemaps, use a MapLibre **style JSON URL**, not a raster tile templa
 
 ## Map widgets
 
-The Storybook Maps page opens the same map package as a full-screen example. Switch between London, Dubai, and Tokyo, choose Paper or Night, and tap a pin to name the next stop. Changing cities clears the selection; changing the map style preserves it. The selection stays above the map so it cannot cover a pin or the zoom buttons. Controls wrap on narrow screens, and the page scrolls in landscape or with larger text to keep the map reachable. Routes are illustrative overlays rather than directions returned by a routing service.
+The Storybook Maps page opens the same map package as a full-screen example. Switch between London, Dubai, and Tokyo, choose Paper or Night, and tap a pin or a place in the list beside the map to name the next stop. The chosen pin stands taller than the others. Changing cities clears the selection; changing the map style preserves it. The selection stays above the map so it cannot cover a pin or the zoom buttons. Controls wrap on narrow screens, and the page scrolls in landscape or with larger text to keep the map reachable. Routes are illustrative overlays rather than directions returned by a routing service.
 
 | API                    | Purpose                                                    |
 | ---------------------- | ---------------------------------------------------------- |
 | `WiredMap`             | MapLibre basemap with Flutter overlays                     |
 | `WiredMapController`   | Camera movement plus flat projection helpers               |
-| `WiredMapStyle`        | MapLibre style string and attribution-button color         |
+| `WiredMapStyle`        | Themed basemap, or any MapLibre style                      |
 | `WiredMapMarkerLayer`  | Position a small set of Flutter widgets on the map         |
 | `WiredMapPin`          | Interactive hand-drawn pin with typed rough category icons |
 | `WiredMapFeatureLayer` | Draw tappable app-owned routes and polygons                |
 | `WiredMapAttribution`  | Optional hand-drawn provider attribution badge             |
 | `WiredMapZoomControls` | Accessible hand-drawn zoom controls                        |
 
-The zoom buttons and a linked `WiredMapAttribution` are keyboard-focusable, activate with Enter or Space, and expose a tap action to screen readers. A focused control draws a heavier line. A zoom button at its limit is disabled and leaves the focus order. The attribution badge pads its text by `kWiredInkPadding` so the provider credit keeps clear of its outline, and wraps the whole credit rather than cutting it short.
+The zoom buttons and a linked `WiredMapAttribution` are keyboard-focusable, activate with Enter or Space, and expose a tap action to screen readers. They answer the way other skribble buttons do: the paper soaks up the theme's active colour under a mouse and when pressed, and keyboard focus draws a band of it round the control. A zoom button at its limit is disabled and leaves the focus order. The attribution badge pads its text by `kWiredInkPadding` so the provider credit keeps clear of its outline, and wraps the whole credit rather than cutting it short.
 
 ## Why maps stay flat
 

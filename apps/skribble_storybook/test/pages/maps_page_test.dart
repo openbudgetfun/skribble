@@ -3,15 +3,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble_maps/skribble_maps.dart';
 import 'package:skribble_storybook/pages/maps_page.dart';
+import 'package:skribble_storybook/testing/map_keys.dart';
 
 /// Replaces only the native renderer; projection and overlays remain real.
 Widget _basemap(BuildContext context) =>
     const ColoredBox(color: Color(0xfff3f0e8));
 
-Future<void> _pumpMap(WidgetTester tester, {double textScale = 1}) async {
+/// The paper the map is drawn on, which its streets and buttons follow.
+Color _mapPaper(WidgetTester tester) =>
+    WiredTheme.of(tester.element(find.byType(WiredMap))).fillColor;
+
+/// The stop the page says comes next.
+String? _nextStop(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(MapDemoKeys.status)).data;
+
+Future<void> _pumpMap(
+  WidgetTester tester, {
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
+}) async {
   await tester.pumpWidget(
     WiredMaterialApp(
-      wiredTheme: WiredThemeData(),
+      wiredTheme: WiredThemeData.colorway(
+        WiredColorway.sunny,
+        brightness: brightness,
+      ),
       home: MediaQuery(
         data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
         child: const MapsPage(mapViewBuilder: _basemap),
@@ -24,9 +40,9 @@ Future<void> _pumpMap(WidgetTester tester, {double textScale = 1}) async {
 void main() {
   testWidgets('holding a map pin names the selected stop', (tester) async {
     await _pumpMap(tester);
-    await tester.longPress(find.bySemanticsLabel('Brick Lane market'));
+    await tester.longPress(find.byKey(MapDemoKeys.pin('Brick Lane market')));
     await tester.pumpAndSettle();
-    expect(find.text('Brick Lane market'), findsOneWidget);
+    expect(_nextStop(tester), 'Brick Lane market');
   });
 
   testWidgets('waits for loaded tiles after changing cities or palettes', (
@@ -65,25 +81,25 @@ void main() {
     tester,
   ) async {
     await _pumpMap(tester);
-    expect(find.text('Tap a pin to choose the next stop'), findsOneWidget);
+    expect(_nextStop(tester), 'Tap a pin to choose the next stop');
 
-    await tester.tap(find.bySemanticsLabel('Brick Lane market'));
+    await tester.tap(find.byKey(MapDemoKeys.pin('Brick Lane market')));
     await tester.pumpAndSettle();
-    expect(find.text('Brick Lane market'), findsOneWidget);
+    expect(_nextStop(tester), 'Brick Lane market');
 
     await tester.tap(find.text('Dubai'));
     await tester.pumpAndSettle();
-    expect(find.text('Tap a pin to choose the next stop'), findsOneWidget);
-    expect(find.bySemanticsLabel('Brick Lane market'), findsNothing);
-    await tester.tap(find.bySemanticsLabel('Dubai Mall'));
+    expect(_nextStop(tester), 'Tap a pin to choose the next stop');
+    expect(find.byKey(MapDemoKeys.pin('Brick Lane market')), findsNothing);
+    await tester.tap(find.byKey(MapDemoKeys.pin('Dubai Mall')));
     await tester.pumpAndSettle();
-    expect(find.text('Dubai Mall'), findsOneWidget);
+    expect(_nextStop(tester), 'Dubai Mall');
 
     await tester.tap(find.text('Tokyo'));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Shibuya crossing'));
+    await tester.tap(find.byKey(MapDemoKeys.pin('Shibuya crossing')));
     await tester.pumpAndSettle();
-    expect(find.text('Shibuya crossing'), findsOneWidget);
+    expect(_nextStop(tester), 'Shibuya crossing');
     expect(tester.takeException(), isNull);
   });
 
@@ -91,26 +107,50 @@ void main() {
     tester,
   ) async {
     await _pumpMap(tester);
-    await tester.tap(find.bySemanticsLabel('Brick Lane market'));
+    await tester.tap(find.byKey(MapDemoKeys.pin('Brick Lane market')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Night'));
     await tester.pumpAndSettle();
-    expect(find.text('Brick Lane market'), findsOneWidget);
-    expect(
-      tester.widget<WiredMap>(find.byType(WiredMap)).style,
-      WiredMapStyle.night,
-    );
-    await tester.tap(find.bySemanticsLabel('Coffee stop'));
+    expect(_nextStop(tester), 'Brick Lane market');
+    expect(_mapPaper(tester), WiredPalette.night);
+    await tester.tap(find.byKey(MapDemoKeys.pin('Coffee stop')));
     await tester.pumpAndSettle();
-    expect(find.text('Coffee stop'), findsOneWidget);
+    expect(_nextStop(tester), 'Coffee stop');
 
     await tester.tap(find.text('Paper'));
     await tester.pumpAndSettle();
-    expect(
-      tester.widget<WiredMap>(find.byType(WiredMap)).style,
-      WiredMapStyle.paper,
-    );
-    expect(find.text('Coffee stop'), findsOneWidget);
+    expect(_mapPaper(tester), WiredPalette.paper);
+    expect(_nextStop(tester), 'Coffee stop');
+  });
+
+  testWidgets('a place in the list chooses the next stop, like its pin', (
+    tester,
+  ) async {
+    await _pumpMap(tester);
+    final pin = find.byKey(MapDemoKeys.pin('Gallery stop'));
+    final idle = tester.getSize(pin);
+
+    await tester.ensureVisible(find.byKey(MapDemoKeys.stop('Gallery stop')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(MapDemoKeys.stop('Gallery stop')));
+    await tester.pumpAndSettle();
+    expect(_nextStop(tester), 'Gallery stop');
+    expect(tester.getSize(pin).height, greaterThan(idle.height));
+
+    await tester.tap(find.byKey(MapDemoKeys.pin('Coffee stop')));
+    await tester.pumpAndSettle();
+    expect(_nextStop(tester), 'Coffee stop');
+    expect(tester.getSize(pin), idle);
+  });
+
+  testWidgets('the map starts with the day or night of its page', (
+    tester,
+  ) async {
+    await _pumpMap(tester, brightness: Brightness.dark);
+    expect(_mapPaper(tester), WiredPalette.night);
+    await tester.tap(find.text('Paper'));
+    await tester.pumpAndSettle();
+    expect(_mapPaper(tester), WiredPalette.paper);
   });
 
   testWidgets(
@@ -119,7 +159,7 @@ void main() {
       tester,
     ) async {
       await _pumpMap(tester);
-      final pin = find.bySemanticsLabel('Coffee stop');
+      final pin = find.byKey(MapDemoKeys.pin('Coffee stop'));
       final original = tester.getCenter(pin);
 
       await tester.tap(find.bySemanticsLabel('Zoom in'));
@@ -131,7 +171,7 @@ void main() {
       expect((tester.getCenter(pin) - original).distance, lessThan(.01));
       await tester.tap(pin);
       await tester.pumpAndSettle();
-      expect(find.text('Coffee stop'), findsOneWidget);
+      expect(_nextStop(tester), 'Coffee stop');
     },
   );
 
@@ -140,11 +180,11 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     await _pumpMap(tester);
-    await tester.tap(find.bySemanticsLabel('Brick Lane market'));
+    await tester.tap(find.byKey(MapDemoKeys.pin('Brick Lane market')));
     await tester.pumpAndSettle();
 
     expect(
-      tester.getSemantics(find.text('Brick Lane market')),
+      tester.getSemantics(find.byKey(MapDemoKeys.status)),
       matchesSemantics(label: 'Brick Lane market', isLiveRegion: true),
     );
     semantics.dispose();

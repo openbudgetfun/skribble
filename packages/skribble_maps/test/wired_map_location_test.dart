@@ -109,9 +109,9 @@ void main() {
       isNot(eastBytes.buffer.asUint8List()),
     );
     expect(eastBytes.buffer.asUint8List(), wrappedBytes.buffer.asUint8List());
-    expect(alpha(northBytes, 64, 35), inInclusiveRange(1, 61));
+    expect(alpha(northBytes, 64, 35), inInclusiveRange(1, 191));
     expect(alpha(eastBytes, 64, 35), 0);
-    expect(alpha(eastBytes, 93, 64), inInclusiveRange(1, 61));
+    expect(alpha(eastBytes, 93, 64), inInclusiveRange(1, 191));
     expect(alpha(absentBytes, 64, 35), 0);
 
     for (final bytes in [northBytes, eastBytes, wrappedBytes, absentBytes]) {

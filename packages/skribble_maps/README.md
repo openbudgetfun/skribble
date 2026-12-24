@@ -10,10 +10,11 @@ This split keeps the map readable and keeps cartography out of the application c
 
 - Official `maplibre_gl` renderer on Android, iOS, and web
 - MapLibre style URLs, local styles, or raw style JSON
+- A basemap in your theme's own colours, by day and by night, for every colourway
 - Keyless OpenFreeMap Positron, Liberty, and Dark presets
 - Flat Web Mercator camera synchronization for Flutter overlays
-- Rounded sketch pins with pastel category fills, readable icons, and cream sticker edges
-- Precise, round-capped routes and lightly hatched area annotations
+- Rounded sketch pins in your theme's washes, with readable icons and white paper edges
+- Precise, round-capped routes that stand off the streets, and hatched area annotations
 - Hand-drawn zoom controls and optional attribution badges
 - Direct access to the MapLibre controller for clustering, GeoJSON layers, PMTiles, and offline regions
 - No Material or Cupertino imports in `skribble_maps`
@@ -33,7 +34,7 @@ Place the map below a `WiredTheme` or `WiredMaterialApp`.
 
 ## Start with a global online map
 
-`WiredMapStyle.paper` uses OpenFreeMap's keyless Positron style.
+A map takes its colours from the nearest `WiredTheme`: mint parks, sky-blue water, painted houses, and streets drawn between two pen lines, or the same town at night in a dark theme. It reads OpenFreeMap's keyless vector tiles. On the web its names are lettered in skribble Noto, and on Android and iOS in the Noto Sans it is drawn from.
 
 ```dart
 const WiredMap(
@@ -54,7 +55,7 @@ const WiredMap(
 )
 ```
 
-Changing the style does not change the overlay API.
+Changing the style does not change the overlay API. To keep skribble's own look on your own tiles, pass them to `WiredMapStyle.themed(theme, tiles: …, glyphs: …)`. For a quiet grey map behind busy data, use `WiredMapStyle.paper` or `WiredMapStyle.night`.
 
 ## Add hand-drawn overlays
 
@@ -71,7 +72,6 @@ WiredMap(
             LatLng(51.5242, -0.0778),
             LatLng(51.5260, -0.0740),
           ],
-          color: const Color(0xFF66584B),
           strokeWidth: 4,
         ),
       ],
@@ -82,11 +82,7 @@ WiredMap(
           point: const LatLng(51.5242, -0.0778),
           semanticLabel: 'Favourite cafe',
           onTap: selectCafe,
-          child: const WiredMapPin(
-            icon: WiredMapPinIcon.coffee,
-            fillColor: Color(0xFFF1E9DB),
-            inkColor: Color(0xFF37342F),
-          ),
+          child: const WiredMapPin(icon: WiredMapPinIcon.coffee),
         ),
       ],
     ),
@@ -96,7 +92,7 @@ WiredMap(
 
 `WiredMapPin` uses a large hand-drawn place icon by default. Its typed icon set covers check-ins, cafes, markets, galleries, favourite places, and people. Pass `child` when the product needs a custom widget.
 
-Pins default to category-specific pastel fills and dark brown ink on both light and dark maps. Seeded wobble in the icons and border, including a short retraced shoulder, keeps the ink hand-drawn without moving the anchor or flickering on rebuild. Explicit color overrides still take precedence. Routes follow the supplied coordinates exactly, independent of theme roughness; the polyline `seed` remains accepted for compatibility. Area annotations keep their rough outline with a lighter default hatch opacity of 22 percent.
+Pins default to the wash of your theme that suits their category, in dark ink on both light and dark maps. Seeded wobble in the icons and border, including a short retraced shoulder, keeps the ink hand-drawn without moving the anchor or flickering on rebuild. Explicit color overrides still take precedence. Routes are drawn in the theme's accent colour, held in by ink and a rim of paper, and follow the supplied coordinates exactly, independent of theme roughness; the polyline `seed` remains accepted for compatibility. Area annotations keep their rough outline, and are hatched in the theme's marker colour over a thin wash of it.
 
 ## Camera and overlay alignment
 
@@ -126,7 +122,7 @@ await controller.animateTo(
 
 ## Large datasets and advanced MapLibre work
 
-The default OpenFreeMap style already supplies real OpenStreetMap-derived cartography. To add your own API's places or check-ins, validate its JSON, build `LatLng(latitude, longitude)` values, and rebuild a `WiredMapMarkerLayer` with stable place keys. Pass decoded routing-service points to `WiredMapPolyline`; the library does not calculate directions. GeoJSON coordinates use the opposite order, `[longitude, latitude]`.
+The default basemap already supplies real OpenStreetMap-derived cartography. To add your own API's places or check-ins, validate its JSON, build `LatLng(latitude, longitude)` values, and rebuild a `WiredMapMarkerLayer` with stable place keys. Pass decoded routing-service points to `WiredMapPolyline`; the library does not calculate directions. GeoJSON coordinates use the opposite order, `[longitude, latitude]`.
 
 See the [real map data guide](../../docs/site/content/widgets/maps.md#connect-your-own-places-and-routes) for an HTTP loader, selected-marker rendering, coordinate conversion, loading and error handling, provider setup, and native GeoJSON updates.
 
