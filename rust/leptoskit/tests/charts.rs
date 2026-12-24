@@ -256,6 +256,68 @@ fn a_chart_keeps_its_size_and_shrinks_whole_where_there_is_less_room() {
 }
 
 #[test]
+fn prices_stand_beside_the_chart_without_changing_its_size() {
+	for (candles, latest, covered) in [(rising(), "14.0", "14"), (mixed(), "10.0", "10")] {
+		let tester = mount(move || {
+			View().class("items-start").child(
+				WiredCandlestickChart::builder()
+					.candles(candles.clone())
+					.width(320.0)
+					.height(200.0)
+					.show_prices(true)
+					.label("Price")
+					.build()
+					.into_view(),
+			)
+		});
+		let chart = tester
+			.find(&Finder::aria_role(Role::Img, "Price"))
+			.expect("one chart");
+		assert_eq!((chart.frame.width, chart.frame.height), (320.0, 200.0));
+		// Round prices, and the last close on a slip in place of its neighbour.
+		tester.find(&Finder::text("12")).expect("a round price");
+		tester.find(&Finder::text(latest)).expect("the last close");
+		assert!(tester.find(&Finder::text(covered)).is_err());
+	}
+}
+
+#[test]
+fn values_stand_beside_lines_and_bars() {
+	let tester = mount(|| {
+		View()
+			.class("items-start gap-4")
+			.child(
+				WiredLineChart::builder()
+					.series(vec![120.0, 180.0, 150.0])
+					.width(240.0)
+					.height(120.0)
+					.show_values(true)
+					.label("Revenue")
+					.build()
+					.into_view(),
+			)
+			.child(
+				WiredBarChart::builder()
+					.bars(vec![("Mon".to_owned(), 4.0), ("Tue".to_owned(), -4.0)])
+					.width(240.0)
+					.height(140.0)
+					.show_values(true)
+					.label("Weekday change")
+					.build()
+					.into_view(),
+			)
+	});
+	let line = tester
+		.find(&Finder::aria_role(Role::Img, "Revenue"))
+		.expect("one line chart");
+	assert_eq!((line.frame.width, line.frame.height), (240.0, 120.0));
+	tester.find(&Finder::text("150")).expect("a round value");
+	for value in ["0", "Mon", "Tue"] {
+		tester.find(&Finder::text(value)).expect(value);
+	}
+}
+
+#[test]
 #[should_panic(expected = "a chart needs a positive, finite size")]
 fn a_chart_rejects_a_size_it_cannot_draw_at() {
 	let _ = WiredCandlestickChart::builder()

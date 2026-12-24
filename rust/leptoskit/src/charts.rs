@@ -8,6 +8,9 @@
 //! bodies and wicks keep the exact positions the data gives them. A parent
 //! with less room, such as a phone, scales the whole chart down.
 //!
+//! Every chart is ruled at round values. Set `show_prices` on a price chart, or
+//! `show_values` on a line or bar chart, to write them beside it.
+//!
 //! | Component                                           | Draws                                                  |
 //! | --------------------------------------------------- | ------------------------------------------------------ |
 //! | [`WiredCandlestickChart`](fn@WiredCandlestickChart) | Candles, OHLC bars, lines, areas, volume, and overlays |
@@ -22,6 +25,13 @@ use leptoskit::native::Element;
 use leptoskit::native::Role;
 use leptoskit::prelude::*;
 use leptoskit::yoga::Dimension;
+use skribble_core::Canvas;
+use skribble_core::FillStyle;
+use skribble_core::Ink;
+use skribble_core::InkShape;
+use skribble_core::Theme;
+use skribble_core::Tone;
+pub use skribble_core::charts::AxisTick;
 use skribble_core::charts::BarChart;
 pub use skribble_core::charts::Candle;
 use skribble_core::charts::CandlestickChart;
@@ -33,8 +43,13 @@ pub use skribble_core::charts::SeriesKind;
 pub use skribble_core::charts::geometry;
 pub use skribble_core::charts::indicators;
 
+use crate::ink::frame;
+use crate::ink::tone_class;
 use crate::ink::vectors;
 use crate::ink::with_class;
+
+/// The height of a value written beside a chart.
+const LABEL_HEIGHT: f32 = 20.0;
 
 /// A hand-drawn price chart: candlesticks, OHLC bars, a line, or an area.
 ///
@@ -91,6 +106,10 @@ pub fn WiredCandlestickChart(
 	/// Draws volume bars below the price pane.
 	#[prop(optional)]
 	show_volume: bool,
+	/// Writes the round prices in a gutter on the right, inside `width`, and
+	/// marks the last close with a dashed line and its price on a slip.
+	#[prop(optional)]
+	show_prices: bool,
 	/// Chooses the wobble. The same seed always draws the same chart.
 	#[prop(default = 1)]
 	seed: i64,
@@ -110,18 +129,35 @@ pub fn WiredCandlestickChart(
 		"a chart needs a positive, finite size, found {width} by {height}"
 	);
 
-	let drawing = CandlestickChart {
+	let chart = CandlestickChart {
 		candles,
 		kind,
 		overlays,
 		show_volume,
+		show_latest_price: show_prices,
 		seed,
 		theme,
-	}
-	.drawing(width, height)
-	.unwrap_or_else(|error| panic!("{error}"));
-	let chart = View().children(vectors(&drawing));
-	let chart = sized(chart, width, height);
+	};
+	let axis = show_prices.then(|| {
+		let ticks = chart.price_ticks(width, height);
+		let latest = chart.latest_price(width, height);
+		let wash = match chart.latest_rises() {
+			Some(false) => theme.fall_wash,
+			_ => theme.rise_wash,
+		};
+		Axis {
+			ticks: ticks.unwrap_or_else(|error| panic!("{error}")),
+			latest: latest
+				.unwrap_or_else(|error| panic!("{error}"))
+				.map(|price| (price, wash)),
+			theme,
+		}
+	});
+	let plot = plot_width(axis.as_ref(), width);
+	let drawing = chart
+		.drawing(plot, height)
+		.unwrap_or_else(|error| panic!("{error}"));
+	let chart = framed(vectors(&drawing), axis, width, height);
 	let chart = accessible(chart, label);
 	with_class(chart, class)
 }
@@ -160,6 +196,9 @@ pub fn WiredLineChart(
 	width: f32,
 	/// Height in logical pixels.
 	height: f32,
+	/// Writes the round values in a gutter on the right, inside `width`.
+	#[prop(optional)]
+	show_values: bool,
 	/// Chooses the wobble. The same seed always draws the same chart.
 	#[prop(default = 1)]
 	seed: i64,
@@ -179,15 +218,23 @@ pub fn WiredLineChart(
 		"a chart needs a positive, finite size, found {width} by {height}"
 	);
 
-	let drawing = LineChart {
+	let chart = LineChart {
 		series,
 		seed,
 		theme,
-	}
-	.drawing(width, height)
-	.unwrap_or_else(|error| panic!("{error}"));
-	let chart = View().children(vectors(&drawing));
-	let chart = sized(chart, width, height);
+	};
+	let axis = show_values.then(|| Axis {
+		ticks: chart
+			.value_ticks(width, height)
+			.unwrap_or_else(|error| panic!("{error}")),
+		latest: None,
+		theme,
+	});
+	let plot = plot_width(axis.as_ref(), width);
+	let drawing = chart
+		.drawing(plot, height)
+		.unwrap_or_else(|error| panic!("{error}"));
+	let chart = framed(vectors(&drawing), axis, width, height);
 	let chart = accessible(chart, label);
 	with_class(chart, class)
 }
@@ -224,6 +271,9 @@ pub fn WiredBarChart(
 	width: f32,
 	/// Height in logical pixels, before the label row.
 	height: f32,
+	/// Writes the round values in a gutter on the right, inside `width`.
+	#[prop(optional)]
+	show_values: bool,
 	/// Chooses the wobble. The same seed always draws the same chart.
 	#[prop(default = 1)]
 	seed: i64,
@@ -244,21 +294,35 @@ pub fn WiredBarChart(
 	);
 
 	let chart = BarChart { bars, seed, theme };
+	let axis = show_values.then(|| Axis {
+		ticks: chart
+			.value_ticks(width, height)
+			.unwrap_or_else(|error| panic!("{error}")),
+		latest: None,
+		theme,
+	});
+	let plot = plot_width(axis.as_ref(), width);
 	let drawing = chart
-		.drawing(width, height)
+		.drawing(plot, height)
 		.unwrap_or_else(|error| panic!("{error}"));
-	let plot_view = sized(View().children(vectors(&drawing)), width, height);
+	let plot_view = framed(vectors(&drawing), axis, width, height);
 	let labels = View()
-		.class("flex-row w-full")
+		.class("flex-1 flex-row")
 		.children(chart.labels().map(|label| {
 			Text(label.to_owned()).class("flex-1 text-center text-xs overflow-hidden")
 		}))
 		// The labels stand under the bars, inside the plot's own padding.
-		.class("px-2 pt-1");
+		.class("px-2");
+	let gutter = View().with_style(|style| style.width = Dimension::Points(width - plot));
 	let chart_view = View()
 		.class("flex-col")
 		.child(plot_view)
-		.child(labels)
+		.child(
+			View()
+				.class("flex-row w-full pt-1")
+				.child(labels)
+				.child(gutter),
+		)
 		.with_style(|style| {
 			style.width = Dimension::Points(width);
 			style.max_width = Dimension::Percent(1.0);
@@ -267,16 +331,117 @@ pub fn WiredBarChart(
 	with_class(chart_view, class)
 }
 
-/// `element` at the chart's size, or as wide as its parent and as much lower
-/// where there is less room, with corners like a card's.
-fn sized(element: Element, width: f32, height: f32) -> Element {
-	element
-		.class("overflow-hidden rounded-[10px]")
-		.with_style(|style| {
-			style.width = Dimension::Points(width);
-			style.max_width = Dimension::Percent(1.0);
-			style.aspect_ratio = Some(width / height);
-		})
+/// The values written beside a chart.
+struct Axis {
+	ticks: Vec<AxisTick>,
+	/// The latest value, on a slip of this colour.
+	latest: Option<(AxisTick, Tone)>,
+	theme: ChartTheme,
+}
+
+impl Axis {
+	/// The room its longest label takes.
+	fn width(&self) -> f32 {
+		let latest = self.latest.iter().map(|(tick, _)| tick);
+		let longest = self
+			.ticks
+			.iter()
+			.chain(latest)
+			.map(|tick| tick.label.chars().count())
+			.max()
+			.unwrap_or(0);
+		longest as f32 * 8.0 + 16.0
+	}
+
+	/// The labels, beside a chart `height` high. They follow the plot when it
+	/// is scaled down, and keep their own size.
+	fn labels(self, height: f32) -> Element {
+		let Self {
+			ticks,
+			latest,
+			theme,
+		} = self;
+		let at = |label: Element, tick: &AxisTick| {
+			label
+				.class("absolute left-0 right-1 flex-row items-center px-1.5")
+				.with_style(|style| {
+					style.height = Dimension::Points(LABEL_HEIGHT);
+					style.inset.top = Dimension::Percent(tick.y as f32 / height);
+					style.margin.top = Dimension::Points(-LABEL_HEIGHT / 2.0);
+				})
+		};
+		let text = |tick: &AxisTick| Text(tick.label.clone()).class("text-[13px]");
+		// The slip takes the place of the labels it would cover.
+		let clear = |tick: &&AxisTick| {
+			latest
+				.as_ref()
+				.is_none_or(|(latest, _)| (latest.y - tick.y).abs() >= f64::from(LABEL_HEIGHT))
+		};
+		let slip = latest.as_ref().map(|(tick, wash)| {
+			let pen = Theme {
+				stroke_width: theme.stroke_width,
+				..Theme::SKRIBBLE
+			};
+			let ink = Ink::outline(
+				InkShape::RoundedRectangle { radius: 5.0 },
+				Canvas::new(48.0, f64::from(LABEL_HEIGHT)).inset(1.0),
+				1,
+				pen,
+			)
+			.outlined(theme.outline.unwrap_or(theme.foreground))
+			.filled(FillStyle::Solid, *wash);
+			let slip = View()
+				.class(tone_class("text", ink.content_tone()))
+				.child(frame(&ink))
+				.child(text(tick));
+			at(slip, tick)
+		});
+		View()
+			.class("relative")
+			.class(tone_class("text", theme.foreground))
+			.aria_hidden(true)
+			.children(
+				ticks
+					.iter()
+					.filter(clear)
+					.map(|tick| at(View().child(text(tick)), tick)),
+			)
+			.children(slip)
+	}
+}
+
+/// The width that `axis` leaves for a chart's drawing.
+fn plot_width(axis: Option<&Axis>, width: f32) -> f32 {
+	axis.map_or(width, |axis| (width - axis.width()).max(1.0))
+}
+
+/// `ink` at the chart's size, or as wide as its parent and as much lower where
+/// there is less room, with corners like a card's and `axis` on its right.
+fn framed(ink: Vec<Element>, axis: Option<Axis>, width: f32, height: f32) -> Element {
+	let plot_width = plot_width(axis.as_ref(), width);
+	let plot = View().children(ink);
+	let scaled = |element: Element, width: f32| {
+		element
+			.class("overflow-hidden rounded-[10px]")
+			.with_style(|style| {
+				style.width = Dimension::Points(width);
+				style.max_width = Dimension::Percent(1.0);
+			})
+	};
+	let Some(axis) = axis else {
+		return scaled(plot, width)
+			.with_style(|style| style.aspect_ratio = Some(plot_width / height));
+	};
+	let paper = tone_class("bg", axis.theme.background);
+	let gutter = axis
+		.labels(height)
+		.with_style(|style| style.width = Dimension::Points(width - plot_width));
+	let plot = plot
+		.class("flex-1 min-w-0")
+		.with_style(|style| style.aspect_ratio = Some(plot_width / height));
+	scaled(View().class("flex-row").class(paper), width)
+		.child(plot)
+		.child(gutter)
 }
 
 fn accessible(element: Element, label: Option<String>) -> Element {

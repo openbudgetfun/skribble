@@ -101,7 +101,7 @@ pub fn welcome(on_start: impl Fn() + Send + Sync + 'static) -> Element {
 
 Badges, highlights, toggles, and circles are as wide as their content in a column. Give one `self-center` to line it up with its neighbours in an `items-center` row, or `self-stretch` to fill the column.
 
-A chart draws at the `width` and `height` you give it, and shrinks whole where its parent is narrower. Candles need about six pixels each to be coloured in, so draw fewer of them for a phone: put one chart in `hidden md:flex` and another in `md:hidden`, as the charts example does. A map keeps its size so its pins stay on their places, and the edges are cut off where there is less room, so draw a narrow one for a phone too. `MapStyle::tinted(theme.tint_at(3), theme)` puts a map on coloured land.
+A chart draws at the `width` and `height` you give it, and shrinks whole where its parent is narrower. It is ruled at round values: `show_prices` on a `WiredCandlestickChart` writes them beside it and marks the last close, and `show_values` does so for a `WiredLineChart` or a `WiredBarChart`. Candles need about six pixels each to be coloured in, so draw fewer of them for a phone: put one chart in `hidden md:flex` and another in `md:hidden`, as the charts example does. A map keeps its size so its pins stay on their places, and the edges are cut off where there is less room, so draw a narrow one for a phone too. `MapStyle::tinted(theme.tint_at(3), theme)` puts a map on coloured land.
 
 ### Focus
 

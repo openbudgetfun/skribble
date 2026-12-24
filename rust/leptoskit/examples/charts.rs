@@ -118,6 +118,7 @@ fn price(count: u32, width: f32, height: f32) -> Element {
 			},
 		])
 		.show_volume(true)
+		.show_prices(true)
 		.label("Illustrative price with volume, an average, and Bollinger Bands")
 		.build()
 }
@@ -161,6 +162,7 @@ fn series(kind: SeriesKind, label: &'static str, theme: ChartTheme) -> Element {
 		.width(420.0)
 		.height(230.0)
 		.kind(kind)
+		.show_prices(true)
 		.theme(theme)
 		.label(label)
 		.build()
@@ -171,6 +173,7 @@ fn page() -> Element {
 		.series(values())
 		.width(420.0)
 		.height(230.0)
+		.show_values(true)
 		.theme(drawn_in(0, GRAPE))
 		.label("Illustrative line chart")
 		.build();
@@ -178,6 +181,7 @@ fn page() -> Element {
 		.bars(bars())
 		.width(420.0)
 		.height(208.0)
+		.show_values(true)
 		.label("Illustrative weekday change")
 		.build();
 	let small = View()

@@ -33,6 +33,7 @@ mod data;
 mod draw;
 mod ink;
 mod theme;
+mod ticks;
 
 pub mod geometry;
 pub mod indicators;
@@ -46,3 +47,4 @@ pub use draw::CandlestickChart;
 pub use draw::ChartSizeError;
 pub use draw::LineChart;
 pub use theme::ChartTheme;
+pub use ticks::AxisTick;

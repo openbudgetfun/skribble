@@ -7,7 +7,7 @@ description: Precise hand-drawn candlesticks, indicators, and editable annotatio
 
 `skribble_charts` draws candles, OHLC bars, lines, areas, and volume with exact price geometry and restrained ink texture. It is a native Flutter companion to skribble, with the same renderer on Android, iOS, desktop, and web.
 
-The green and red bodies span open and close. Wick endpoints mark high and low. Hatching stays inside the bodies. Price labels and selected values use the original decimal values, regardless of the visual style.
+The green and red bodies span open and close. Wick endpoints mark high and low. Hatching stays inside the bodies. The axes count in round prices and times, and the last close is written beside them. Prices and selected values use the original decimal values, regardless of the visual style.
 
 ## Try it
 
@@ -220,7 +220,7 @@ At subpixel candle density, cached envelopes preserve first open, last close, hi
 
 ## Drawings and saved workspaces
 
-The drawing tools are trend line, horizontal price level, rectangle, text, and Fibonacci retracement. A level or text needs one tap. The other tools need two. New drawings are selected immediately. In navigation mode, drag a selected handle to edit it; vertical drags outside handles continue scrolling the containing page. One finished drag is one undo operation; incoming market data never enters undo history. Storybook keeps its expanded drawing and indicator panels open when you scroll away and return.
+The drawing tools are trend line, horizontal price level, rectangle, text, and Fibonacci retracement. A level or text needs one tap. The other tools need two. New drawings are selected immediately. Notes, areas, trend lines, and Fibonacci percentages put their labels where they cover the fewest candles, and a note keeps a stem to its point. In navigation mode, drag a selected handle to edit it; vertical drags outside handles continue scrolling the containing page. One finished drag is one undo operation; incoming market data never enters undo history. Storybook keeps its expanded drawing and indicator panels open when you scroll away and return.
 
 All anchors store UTC timestamps and exact prices. Logarithmic views preserve but hide drawings with nonpositive anchors. Switching back makes them visible.
 
@@ -230,29 +230,46 @@ Removing or replacing a drawing, selecting another drawing, or replacing its ann
 
 ## Palette and dark themes
 
-`WiredChartStyle` is explicit: the default is a light paper palette whatever the app theme. To match the app, build the style from the theme. On a dark theme, rising, falling, and indicator inks switch to lighter tones that keep at least 3:1 contrast against the night paper. Falling candles are a berry rather than a ticker red, so they sit in skribble's palette beside the tomato accent, and the first indicator line is grape, then sky. On a phone, start the chart zoomed to about one candle per seven pixels with `controller.setViewport`, as the storybook does, so the candles stay readable.
+Without a `style`, the chart draws in the nearest skribble theme, by day and by night. Build one with `WiredChartStyle.fromTheme` to change part of it, such as `handDrawn: false` for crisp strokes. A style made with the plain `WiredChartStyle` constructor is a light paper palette whatever the app theme. On a dark theme, rising, falling, and indicator inks switch to lighter tones that keep at least 3:1 contrast against the night paper. Falling candles are a berry rather than a ticker red, so they sit in skribble's palette beside the tomato accent, and the first indicator line is grape, then sky. On a phone, start the chart zoomed to about one candle per seven pixels with `controller.setViewport`, as the storybook does, so the candles stay readable.
 
 ```dart
 // Static example: configuration
 WiredFinancialChart(
   controller: controller,
-  style: WiredChartStyle.fromTheme(WiredTheme.of(context)),
+  style: WiredChartStyle.fromTheme(
+    WiredTheme.of(context),
+    handDrawn: false,
+  ),
 )
 ```
 
 When the chart is hand-drawn, rising candle bodies are hatched and falling ones are solid, so up and down differ by more than colour. Volume bars follow the same rule.
 
-A style built with `fromTheme` colours its candles in like every other skribble drawing: candles and volume bars at least six pixels wide are filled with `riseWash` (mint) or `fallWash` (bubblegum) and outlined in the theme's ink, and the volume bars stand on one line of the pen at zero. Narrower ones draw their lines in `rise` and `fall` instead. Set `outline: null` for coloured lines at every width. Indicator lines are drawn 2.2 pixels wide with round caps.
+A style built with `fromTheme` colours its candles in like every other skribble drawing: candles and volume bars at least six pixels wide are filled with `riseWash` (mint) or `fallWash` (bubblegum) and outlined in the theme's ink, and the volume bars stand on one line of the pen at zero. Narrower ones draw their lines in `rise` and `fall` instead. Set `outline: null` for coloured lines at every width. OHLC bars take a pen as wide as they have room for, up to 2.6 pixels. The price line is 2.6 pixels wide and indicator lines 2.2, all with round caps.
+
+Large areas are coloured in too, on the paper under the grid: the hill below an area chart, the room between Bollinger Bands, marked rectangles, Fibonacci levels, and the RSI's range from 30 to 70. Each overlay and pane takes one colour from `indicatorColors` for all of its lines, and overlays name themselves in the top corner beside a stroke of that colour, so the chart needs no key of its own.
+
+`marker` is the highlighter that picks things out: the slips that carry a picked price and time, the labels of drawings, and the ribbon along a trend line or a price level. `fromTheme` takes the theme's `markerColor`. Without one, they are a pale wash of the chart's ink.
 
 Styles with the same settings compare equal, so building one in `build` does not force the chart to lay out again. The selected-candle details strip beneath the plot uses the chart's own paper and ink, so a night chart in a light app stays readable.
 
+## The latest price
+
+A dashed line runs across the plot at the last close, in the colour of its candle, to a slip on the price axis with the exact price. A line or an area ends in a dot there, and its mark takes the colour of the line. The mark goes when the last close is outside the visible range of prices. Set `showLatestPrice: false` to leave it off.
+
+Picking a candle draws the same dashed lines in ink, to its price on one axis and its time on the other. Their slips take the place of the labels they would cover.
+
 ## Labels and text size
 
-Axis, pane, and drawing labels use the ambient `DefaultTextStyle` and follow the reader's text size up to double. The right gutter widens to fit the widest price or pane scale label, up to 40% of the chart width, and keeps 8 pixels between them and the chart's edge. The time axis grows to fit its labels. When labels would touch, the chart shows fewer price ticks and time labels. A plot too narrow for more than one time names both of its ends instead. A lower pane too short for its title or for both scale labels leaves them out rather than overlapping them. Very long prices switch to four significant digits in scientific notation, such as `1.234e11`. The scales under the price shorten their numbers with k, M, B, and T.
+Price labels stand at round values, such as 145.00, 145.50, and 146.00, and each has a grid line. Percentage and logarithmic scales round their own numbers. Time labels fall on whole minutes, hours, days, or Mondays, whichever leaves room between them, and read `14:30`, `10 Sep`, or `10 Sep 14:30`. A range too narrow for round numbers is divided evenly instead.
+
+Axis, pane, and drawing labels use the ambient `DefaultTextStyle` and follow the reader's text size up to double. The right gutter widens to fit the widest price or pane scale label, up to 40% of the chart width, and keeps 8 pixels between them and the chart's edge. The time axis grows to fit its labels. When labels would touch, the chart shows fewer price ticks and time labels. A plot too narrow for more than one time names both of its ends instead. A lower pane too short for its title or for both scale labels leaves them out rather than overlapping them, and a narrow one is named by its lines, such as MACD and Signal. Very long prices switch to four significant digits in scientific notation, such as `1.234e11`. The scales under the price shorten their numbers with k, M, B, and T.
 
 ## Accessibility
 
 Selected OHLC and volume appear as text beneath the chart, with the time as `2026-09-10 12:30 UTC`. Screen readers hear the same values in words ("open 142.50, high 143.12, …") as the chart's value, and, with nothing selected, the candle count and the latest close. The visual strip is excluded from semantics so it is not read twice. Keyboard arrows move selection, plus/minus zoom, and End returns to the latest candle. Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z undo and redo drawings. Delete removes the selected drawing; Escape cancels a pending drawing or edit. Screen-reader increase/decrease actions adjust zoom. Supply `semanticLabel` with the instrument and price units.
+
+A chart focused with the keyboard shows skribble's focus ring just inside its edge: a line of ink around a band of the theme's active colour. A press focuses the chart too, so that its keys work, but shows no ring until a key is used.
 
 Chart geometry does not animate between prices. Repeated paints and live updates retain stable candle texture. At narrow candle widths the renderer removes interior detail to preserve legibility.
 

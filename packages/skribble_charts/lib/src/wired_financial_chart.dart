@@ -4,12 +4,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-
+import 'package:skribble/skribble.dart';
 import 'package:skribble_charts/src/chart_annotations.dart';
 import 'package:skribble_charts/src/chart_controller.dart';
 import 'package:skribble_charts/src/chart_data.dart';
 import 'package:skribble_charts/src/chart_geometry.dart';
 import 'package:skribble_charts/src/chart_indicators.dart';
+import 'package:skribble_charts/src/chart_ink.dart';
 import 'package:skribble_charts/src/chart_painter.dart';
 import 'package:skribble_charts/src/chart_theme.dart';
 
@@ -28,11 +29,12 @@ class WiredFinancialChart extends HookWidget {
     this.scale = WiredChartPriceScale.linear,
     this.overlays = const [],
     this.panes = const [],
-    this.style = const WiredChartStyle(),
+    this.style,
     this.tool = WiredChartDrawingTool.none,
     this.annotationLabel = '',
     this.semanticLabel = 'Financial chart',
     this.showSelectionDetails = true,
+    this.showLatestPrice = true,
     this.onCandleSelected,
     this.onAnnotationCreated,
     super.key,
@@ -56,8 +58,9 @@ class WiredFinancialChart extends HookWidget {
   /// Additional panes sharing the same time coordinates.
   final List<WiredChartPane> panes;
 
-  /// Explicit, independent chart colors and texture policy.
-  final WiredChartStyle style;
+  /// Chart colors and texture policy. Null draws the chart in the nearest
+  /// skribble theme, as [WiredChartStyle.fromTheme] does.
+  final WiredChartStyle? style;
 
   /// Active drawing tool. Normal navigation uses [WiredChartDrawingTool.none].
   final WiredChartDrawingTool tool;
@@ -71,6 +74,10 @@ class WiredFinancialChart extends HookWidget {
   /// Whether to show exact selected OHLC values below the plot.
   final bool showSelectionDetails;
 
+  /// Whether to mark the last close with a dashed line across the plot and a
+  /// slip on the price axis, while it is within the visible range of prices.
+  final bool showLatestPrice;
+
   /// Called when user interaction selects a candle.
   final ValueChanged<WiredChartCandle?>? onCandleSelected;
 
@@ -79,6 +86,8 @@ class WiredFinancialChart extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final style =
+        this.style ?? WiredChartStyle.fromTheme(WiredTheme.of(context));
     final editor = useMemoized(
       () => annotations ?? WiredChartAnnotations(),
       [annotations],
@@ -121,6 +130,7 @@ class WiredFinancialChart extends HookWidget {
 
               return _ChartCanvas(
                 chart: this,
+                style: style,
                 editor: editor,
                 size: constraints.biggest,
                 description: spoken,
@@ -153,12 +163,14 @@ class WiredFinancialChart extends HookWidget {
 class _ChartCanvas extends HookWidget {
   const _ChartCanvas({
     required this.chart,
+    required this.style,
     required this.editor,
     required this.size,
     required this.description,
   });
 
   final WiredFinancialChart chart;
+  final WiredChartStyle style;
   final WiredChartAnnotations editor;
   final Size size;
   final String description;
@@ -168,6 +180,23 @@ class _ChartCanvas extends HookWidget {
     final controller = chart.controller;
     useListenable(editor);
     final focus = useFocusNode();
+    useListenable(focus);
+    // A press focuses the chart too, so that its keys work, but the ring is for
+    // someone who got here, or carries on, with the keyboard.
+    final byPointer = useState(false);
+    useEffect(() {
+      if (!focus.hasFocus) byPointer.value = false;
+      return null;
+    }, [focus.hasFocus]);
+    final showsFocus =
+        focus.hasPrimaryFocus &&
+        !byPointer.value &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    void focusByPointer() {
+      byPointer.value = true;
+      focus.requestFocus();
+    }
+
     final pending = useState<WiredChartAnchor?>(null);
     final preview = useState<WiredChartAnnotation?>(null);
     final editing = useRef<({WiredChartAnnotation drawing, int handle})?>(null);
@@ -224,7 +253,8 @@ class _ChartCanvas extends HookWidget {
         series: chart.series,
         scale: chart.scale,
         percentageReference: controller.percentageReference,
-        style: chart.style,
+        style: style,
+        showLatestPrice: chart.showLatestPrice,
         overlays: chart.overlays,
         panes: chart.panes,
         annotations: drawings,
@@ -240,7 +270,8 @@ class _ChartCanvas extends HookWidget {
         size,
         chart.series,
         chart.scale,
-        chart.style,
+        style,
+        chart.showLatestPrice,
         chart.overlays,
         chart.panes,
         drawings,
@@ -317,7 +348,7 @@ class _ChartCanvas extends HookWidget {
     }
 
     void tap(Offset point) {
-      focus.requestFocus();
+      focusByPointer();
 
       if (controller.candles.isEmpty || !scene.priceRect.contains(point)) {
         return;
@@ -416,6 +447,8 @@ class _ChartCanvas extends HookWidget {
         return KeyEventResult.ignored;
       }
 
+      byPointer.value = false;
+
       return KeyEventResult.handled;
     }
 
@@ -502,7 +535,7 @@ class _ChartCanvas extends HookWidget {
                           )
                           ..dragStartBehavior = DragStartBehavior.down
                           ..onStart = (_) {
-                            focus.requestFocus();
+                            focusByPointer();
                             editing.value = handleAt(gestureOrigin.value);
                           }
                           ..onUpdate = (details) {
@@ -532,7 +565,7 @@ class _ChartCanvas extends HookWidget {
                 onLongPressMoveUpdate: (details) =>
                     inspect(details.localPosition.dx),
                 onScaleStart: (details) {
-                  focus.requestFocus();
+                  focusByPointer();
                   editing.value = handleAt(gestureOrigin.value);
                 },
                 onScaleUpdate: (details) {
@@ -595,14 +628,31 @@ class _ChartCanvas extends HookWidget {
                     ),
                     if (pending.value != null)
                       Positioned(
-                        left: 8,
-                        top: 4,
-                        child: Text(
-                          'Tap the second point',
-                          style: TextStyle(
-                            color: chart.style.foreground,
-                            backgroundColor: chart.style.background,
+                        left: scene.priceRect.left + 6,
+                        top: scene.priceRect.top + 4,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: style.markerWash,
+                            borderRadius: BorderRadius.circular(6),
                           ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            child: Text(
+                              'Tap the second point',
+                              style: TextStyle(
+                                color: style.inkOn(style.markerWash),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (showsFocus)
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: _FocusRing(style),
                         ),
                       ),
                   ],
@@ -614,6 +664,51 @@ class _ChartCanvas extends HookWidget {
       ),
     );
   }
+}
+
+/// Keyboard focus inside the edge of a chart, which can fill its box: a band of
+/// the theme's active colour, held in by a hand-drawn line of the chart's ink.
+class _FocusRing extends StatelessWidget {
+  const _FocusRing(this.style);
+
+  final WiredChartStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = WiredTheme.of(context);
+
+    return CustomPaint(
+      painter: _FocusBand(theme.activeColor),
+      child: WiredCanvas(
+        fillerType: RoughFilter.noFiller,
+        painter: WiredRoundedRectangleBase(
+          borderRadius: BorderRadius.circular(12),
+          borderColor: style.foreground,
+          strokeWidth: theme.strokeWidth,
+        ),
+      ),
+    );
+  }
+}
+
+class _FocusBand extends CustomPainter {
+  const _FocusBand(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.shortestSide < 16) return;
+    // The pen keeps its line about three pixels inside its box.
+    final outer = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(3),
+      const Radius.circular(12),
+    );
+    canvas.drawDRRect(outer, outer.deflate(4), Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_FocusBand oldDelegate) => color != oldDelegate.color;
 }
 
 /// Joins the gesture arena only for pointers that start on an editing handle.
@@ -773,9 +868,11 @@ class _InteractionPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = scene.style.foreground.withValues(alpha: .6)
-      ..strokeWidth = 1;
+    final style = scene.style;
+    final ink = Paint()
+      ..color = style.foreground
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.3;
     canvas
       ..save()
       ..clipRect(Offset.zero & size);
@@ -786,41 +883,103 @@ class _InteractionPainter extends CustomPainter {
       final x = scene.xForTime(candle.time);
 
       if (x >= scene.priceRect.left && x <= scene.priceRect.right) {
-        final y = scene.yForPrice(candle.close);
-
-        canvas
-          ..drawLine(
-            Offset(x, scene.priceRect.top),
-            Offset(x, scene.plotBottom),
-            paint,
-          )
-          ..save()
-          ..clipRect(scene.priceRect)
-          ..drawLine(
-            Offset(scene.priceRect.left, y),
-            Offset(scene.priceRect.right, y),
-            paint,
-          )
-          ..drawCircle(Offset(x, y), 3, paint)
-          ..restore();
+        _pick(canvas, candle, Offset(x, scene.yForPrice(candle.close)), ink);
       }
     }
 
     for (final anchor in [...?drawing?.anchors, ?pending]) {
       final point = scene.positionForAnchor(anchor);
       canvas
-        ..drawCircle(point, 6, Paint()..color = scene.style.background)
-        ..drawCircle(
-          point,
-          6,
-          Paint()
-            ..color = scene.style.foreground
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.5,
-        );
+        ..drawCircle(point, 6.5, Paint()..color = style.background)
+        ..drawCircle(point, 6.5, ink..strokeWidth = 2);
     }
 
     canvas.restore();
+  }
+
+  /// Leads from the picked candle's close to its price and its time.
+  void _pick(
+    Canvas canvas,
+    WiredChartCandle candle,
+    Offset close,
+    Paint ink,
+  ) {
+    final style = scene.style;
+    final plot = scene.priceRect;
+    final marker = style.markerWash;
+    final dashes = Path();
+    addDashes(
+      dashes,
+      Offset(close.dx, plot.top),
+      Offset(close.dx, scene.plotBottom),
+    );
+    final visible = close.dy >= plot.top && close.dy <= plot.bottom;
+    if (visible) {
+      addDashes(
+        dashes,
+        Offset(plot.left, close.dy),
+        Offset(plot.right, close.dy),
+      );
+    }
+    canvas.drawPath(dashes, ink);
+    if (visible) {
+      canvas
+        ..drawCircle(close, 4.5, Paint()..color = marker)
+        ..drawCircle(close, 4.5, ink);
+    }
+
+    if (scene.priceTicks.isEmpty) return;
+    final paper = Paint()..color = style.background;
+    void slip(
+      String text,
+      Rect Function(Size) place,
+      Iterable<Rect> covered, {
+      double? fontSize,
+      double maxWidth = double.infinity,
+    }) {
+      final bounds = Offset.zero & scene.size;
+      final size = chartSlipSize(
+        scene,
+        text,
+        fontSize: fontSize,
+        maxWidth: maxWidth,
+      );
+      final box = keepWithin(place(size), bounds).inflate(2);
+      // Take away whole labels, rather than leave half of one showing.
+      for (final label in covered) {
+        if (label.overlaps(box)) canvas.drawRect(label.inflate(1.5), paper);
+      }
+      paintChartSlip(
+        canvas,
+        scene,
+        text,
+        place: place,
+        within: bounds,
+        fill: marker,
+        fontSize: fontSize,
+        maxWidth: maxWidth,
+      );
+    }
+
+    if (visible) {
+      slip(
+        scene.priceLabel(candle.close),
+        scene.priceSlip(close.dy),
+        [...scene.priceLabelRects, ?scene.latestSlip],
+        maxWidth: scene.priceSlipWidth,
+      );
+    }
+    slip(
+      scene.timeLabel(candle.time),
+      (size) => Rect.fromLTWH(
+        close.dx - size.width / 2,
+        scene.plotBottom + 6,
+        size.width,
+        size.height,
+      ),
+      [for (final label in scene.timeLabels) label.rect],
+      fontSize: chartTimeFontSize,
+    );
   }
 
   @override

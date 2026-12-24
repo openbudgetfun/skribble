@@ -37,6 +37,7 @@ final class WiredChartStyle {
     this.riseWash,
     this.fallWash,
     this.outline,
+    this.marker,
     this.indicatorColors = const [
       Color(0xFF4864A4),
       Color(0xFFB47627),
@@ -81,6 +82,7 @@ final class WiredChartStyle {
       riseWash: WiredPalette.mint,
       fallWash: WiredPalette.bubblegum,
       outline: theme.textColor,
+      marker: theme.markerColor,
       indicatorColors: dark
           ? const [
               WiredPalette.grape,
@@ -128,7 +130,13 @@ final class WiredChartStyle {
   /// [rise] and [fall] instead.
   final Color? outline;
 
-  /// Immutable colors assigned successively to indicator lines.
+  /// Marker behind the picked price and time and the labels of drawings, and
+  /// in the ribbons and areas that drawings are made of. Null keeps them in
+  /// quiet [foreground] ink.
+  final Color? marker;
+
+  /// Immutable colors assigned successively to indicators. The lines of one
+  /// price overlay, such as the three of a Bollinger band, share a color.
   final List<Color> indicatorColors;
 
   /// Whether candle sides and interior hatching have hand-drawn texture.
@@ -156,6 +164,7 @@ final class WiredChartStyle {
           riseWash == other.riseWash &&
           fallWash == other.fallWash &&
           outline == other.outline &&
+          marker == other.marker &&
           listEquals(indicatorColors, other.indicatorColors) &&
           handDrawn == other.handDrawn &&
           roughness == other.roughness;
@@ -170,6 +179,7 @@ final class WiredChartStyle {
     riseWash,
     fallWash,
     outline,
+    marker,
     Object.hashAll(indicatorColors),
     handDrawn,
     roughness,
