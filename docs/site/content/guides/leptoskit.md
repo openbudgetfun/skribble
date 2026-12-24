@@ -102,6 +102,7 @@ fn street_map(camera: Camera, land: Arc<Basemap>, move_to: OnCamera) -> Element 
 - Keep the `Arc<Basemap>` between rebuilds. The land is drawn on a sheet larger than the map and slides with it, and is only drawn again once the map has moved well away.
 - An area over a basemap is hatched without a tint, so the streets inside it still show.
 - Pass `labels` to the controls to translate the names that assistive technology hears.
+- A place name longer than 80 characters is left out, because no map has room for it.
 - Data from OpenStreetMap needs [its credit](https://www.openstreetmap.org/copyright). `attribution` writes it in the corner.
 
 `geojson::features` reads any other GeoJSON, such as what PostGIS's [`ST_AsGeoJSON`](https://postgis.net/docs/ST_AsGeoJSON.html) writes, into shapes with their properties, and `MapFeature::from` turns each into a dot, a route, or an area. Coordinates are longitude first there, and `LatLng` is latitude first; the reader turns them round and refuses a latitude past a pole.

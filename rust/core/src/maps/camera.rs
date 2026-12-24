@@ -204,7 +204,15 @@ impl Camera {
 	pub fn fit(bounds: LatLngBounds, width: f32, height: f32, padding: f32) -> Self {
 		let (west, south) = project_to_world(bounds.south_west, 0.0);
 		let (east, north) = project_to_world(bounds.north_east, 0.0);
-		let east = if east < west { east + TILE_SIZE } else { east };
+		// Both ends of the whole world are the same line on the ground.
+		let around = bounds.north_east.lng - bounds.south_west.lng >= 360.0;
+		let east = if around {
+			west + TILE_SIZE
+		} else if east < west {
+			east + TILE_SIZE
+		} else {
+			east
+		};
 		let top = south.min(north);
 		let bottom = south.max(north);
 		let span_x = (east - west).abs().max(0.000_001);
@@ -451,6 +459,20 @@ mod tests {
 		let camera = Camera::fit(bounds, SIZE.0, SIZE.1, 8.0);
 		let (x, _) = camera.project(LatLng::new(0.0, 180.0), SIZE.0, SIZE.1);
 		assert!(close(f64::from(x), f64::from(SIZE.0) / 2.0), "{x}");
+	}
+
+	#[test]
+	fn fit_shows_the_whole_world() {
+		let whole = Camera::new(LatLng::default(), MIN_ZOOM).bounds(SIZE.0, SIZE.1);
+		let camera = Camera::fit(whole, SIZE.0, SIZE.1, 0.0);
+		assert!(camera.world_size() <= f64::from(SIZE.0) + TOLERANCE);
+		for (west, middle) in [(-180.0, 0.0), (0.0, -180.0)] {
+			let bounds = LatLngBounds::new(LatLng::new(-5.0, west), LatLng::new(5.0, west + 360.0));
+			let camera = Camera::fit(bounds, SIZE.0, SIZE.1, 0.0);
+			let width = f64::from(SIZE.0);
+			assert!(close(camera.world_size(), width), "{}", camera.world_size());
+			assert!(close(camera.center.lng, middle), "{:?}", camera.center);
+		}
 	}
 
 	#[test]

@@ -78,6 +78,7 @@ impl Hand {
 		on_camera: &OnCamera,
 	) -> Element {
 		let hand = self.clone();
+		let wheel_hand = self.clone();
 		let drag = Arc::clone(on_camera);
 		let zoom = Arc::clone(on_camera);
 		sheet
@@ -124,7 +125,10 @@ impl Hand {
 					return EventOutcome::Unhandled;
 				}
 				let closer = f64::from((-wheel.delta_y / 100.0).clamp(-1.0, 1.0));
-				zoom(Camera::new(camera.center, camera.zoom + closer));
+				let zoomed = Camera::new(camera.center, camera.zoom + closer);
+				// A button may be down meanwhile. Not held while the app answers.
+				wheel_hand.held().gesture.show(zoomed);
+				zoom(zoomed);
 				EventOutcome::Handled
 			})
 	}

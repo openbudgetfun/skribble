@@ -117,17 +117,29 @@ pub(crate) fn pressable_at(
 	camera: Camera,
 	(width, height): (f32, f32),
 ) -> bool {
-	/// The label is as tall as its text, so this is the most it takes.
-	const LABEL_ROOM: f32 = 48.0;
 	pins.iter().filter(|pin| pin.on_press.is_some()).any(|pin| {
 		let (tip_x, tip_y) = camera.project(pin.position, width, height);
 		let (aside, below) = ((at_x - tip_x).abs(), at_y - tip_y);
 		let on_head = aside <= PIN_WIDTH / 2.0 && (-PIN_HEIGHT..=0.0).contains(&below);
 		let on_label = !pin.label.is_empty()
 			&& aside <= PIN_LABEL_WIDTH / 2.0
-			&& (0.0..=LABEL_ROOM).contains(&below);
+			&& (0.0..=PIN_LABEL_GAP + label_size(&pin.label).1).contains(&below);
 		on_head || on_label
 	})
+}
+
+/// The most room that the paper behind a pin's `text` takes, wide and tall. A
+/// long label wraps onto more lines.
+pub(crate) fn label_size(text: &str) -> (f32, f32) {
+	/// Room for the widest letters.
+	const LETTER: f32 = 7.6;
+	/// The height of a line of `text-xs`, with a little to spare.
+	const LINE: f32 = 18.0;
+	/// The paper on both sides of the text.
+	const EDGES: f32 = 8.0;
+	let written = text.chars().count() as f32 * LETTER;
+	let lines = (written / (PIN_LABEL_WIDTH - EDGES)).ceil().max(1.0);
+	((written + EDGES).min(PIN_LABEL_WIDTH), lines * LINE)
 }
 
 /// The pin elements inside the map, positioned and culled.

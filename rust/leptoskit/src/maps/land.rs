@@ -13,13 +13,13 @@ use skribble_core::maps::BasemapSheet;
 use skribble_core::maps::Camera;
 use skribble_core::maps::PIN_HEIGHT;
 use skribble_core::maps::PIN_LABEL_GAP;
-use skribble_core::maps::PIN_LABEL_WIDTH;
 use skribble_core::maps::PIN_WIDTH;
 use skribble_core::maps::basemap_drawing;
 use skribble_core::maps::basemap_labels;
 use skribble_core::maps::pin_origin;
 
 use super::MapPin;
+use super::pin::label_size;
 use crate::Theme;
 use crate::ink::build_runs;
 use crate::ink::layer_from_runs;
@@ -101,10 +101,6 @@ pub(crate) fn names(
 	pins: &[MapPin],
 	theme: Theme,
 ) -> Vec<Element> {
-	/// The height of a pin's label.
-	const LABEL: f32 = 18.0;
-	/// Room for the widest letters of one.
-	const LETTER: f32 = 7.6;
 	let mut taken: Vec<[f32; 4]> = Vec::new();
 	for pin in pins {
 		let Some((left, top)) = pin_origin(camera, pin.position, width, height) else {
@@ -114,10 +110,9 @@ pub(crate) fn names(
 		taken.push([left, top, left + PIN_WIDTH, point]);
 		if !pin.label.is_empty() {
 			let middle = left + PIN_WIDTH / 2.0;
-			let written = pin.label.chars().count() as f32 * LETTER;
-			let reach = written.min(PIN_LABEL_WIDTH) / 2.0;
-			let bottom = point + PIN_LABEL_GAP + LABEL;
-			taken.push([middle - reach, point, middle + reach, bottom]);
+			let (wide, tall) = label_size(&pin.label);
+			let bottom = point + PIN_LABEL_GAP + tall;
+			taken.push([middle - wide / 2.0, point, middle + wide / 2.0, bottom]);
 		}
 	}
 	basemap_labels(camera, width, height, land, &taken)

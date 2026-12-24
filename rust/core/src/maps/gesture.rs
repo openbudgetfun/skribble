@@ -75,6 +75,15 @@ impl CameraGesture {
 		Some(moved)
 	}
 
+	/// The map shows `camera` for another reason, such as the wheel or a
+	/// button. Contacts that are down carry on from there.
+	pub fn show(&mut self, camera: Camera) {
+		if !self.contacts.is_empty() {
+			self.shown = Some(camera);
+			self.begin();
+		}
+	}
+
 	/// Contact `id` lifted, or was taken away. The other one carries on from
 	/// here. With nothing on the map, as when a mouse only passes over it, the
 	/// last drag is forgotten.
@@ -182,6 +191,24 @@ mod tests {
 		gesture.release(1);
 		gesture.forget_drag();
 		assert!(gesture.dragged());
+	}
+
+	#[test]
+	fn a_drag_carries_on_from_a_camera_shown_meanwhile() {
+		let mut gesture = CameraGesture::default();
+		gesture.press(1, (50.0, 60.0), camera());
+		let moved = gesture.drag(1, (90.0, 60.0), SIZE.0, SIZE.1).unwrap();
+		let closer = Camera::new(moved.center, 15.0);
+		gesture.show(closer);
+		let held = closer.unproject(90.0, 60.0, SIZE.0, SIZE.1);
+		let after = gesture.drag(1, (100.0, 70.0), SIZE.0, SIZE.1).unwrap();
+		assert_eq!(after.zoom, 15.0);
+		assert!(close(after.project(held, SIZE.0, SIZE.1), (100.0, 70.0)));
+
+		// With nothing on the map there is no drag to carry on.
+		gesture.release(1);
+		gesture.show(camera());
+		assert_eq!(gesture.drag(1, (90.0, 90.0), SIZE.0, SIZE.1), None);
 	}
 
 	#[test]
