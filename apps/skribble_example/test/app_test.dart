@@ -362,6 +362,7 @@ void main() {
     });
 
     testWidgets('the paintbox shows every pot by name', (tester) async {
+      final semantics = tester.ensureSemantics();
       await tester.pumpWidget(_wrapInApp(const EditPage()));
       await tester.pumpAndSettle();
 
@@ -375,7 +376,10 @@ void main() {
         'Tangerine',
       ]) {
         expect(find.text(name), findsOneWidget);
+        // Once to a screen reader, from the pot.
+        expect(find.bySemanticsLabel(name), findsOneWidget);
       }
+      semantics.dispose();
     });
 
     testWidgets('choosing a colour picks its pot and saves it', (

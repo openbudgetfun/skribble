@@ -233,7 +233,6 @@ void main() {
         addTearDown(tester.view.reset);
         await tester.pumpWidget(const SkribbleStorybookApp());
         await tester.pumpAndSettle();
-        // Where there is no room for one, a card has its emoji and its name.
         // The colours are picked from pictures too.
         final pictures = find.byType(ScenePostcard);
         expect(
@@ -247,7 +246,10 @@ void main() {
                   .length,
           postcards,
         );
-        expect(find.byType(WiredAnimatedEmoji), findsNWidgets(20));
+        // Where there is no room for one, a card has a window on its scene.
+        final windows = 9 - postcards;
+        expect(find.byType(SceneWindow), findsNWidgets(windows));
+        expect(find.byType(WiredAnimatedEmoji), findsNWidgets(20 - windows));
         expect(tester.takeException(), isNull);
       });
     }

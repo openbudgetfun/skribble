@@ -340,19 +340,28 @@ LandmarkGeometry _fence() => LandmarkGeometry(
         ],
         LandmarkPaint.paper,
       ),
-    for (var i = 0; i < 10; i++)
-      LandmarkShape(
-        [
-          (-1.52 + i * .337, -.1),
-          (-1.52 + i * .337, .42),
-          (-1.44 + i * .337, .54),
-          (-1.36 + i * .337, .42),
-          (-1.36 + i * .337, -.1),
-        ],
-        LandmarkPaint.paper,
-      ),
+    for (var i = 0; i < 10; i++) ..._picket(-1.44 + i * .337),
   ],
 );
+
+/// One picket of a fence about [x]. Each side of it is a stroke of its own: a
+/// single line round a shape this narrow clots in its corners.
+List<LandmarkShape> _picket(double x) => [
+  LandmarkShape(
+    [
+      (x - .08, -.1),
+      (x - .08, .42),
+      (x, .54),
+      (x + .08, .42),
+      (x + .08, -.1),
+    ],
+    LandmarkPaint.paper,
+    outlined: false,
+  ),
+  LandmarkShape.stroke([(x - .09, -.1), (x + .09, -.1)]),
+  LandmarkShape.stroke([(x - .08, -.11), (x - .08, .42), (x + .004, .545)]),
+  LandmarkShape.stroke([(x + .08, -.11), (x + .08, .42), (x - .004, .545)]),
+];
 
 LandmarkGeometry _path() => LandmarkGeometry(
   ground: LandmarkGround.lawn,

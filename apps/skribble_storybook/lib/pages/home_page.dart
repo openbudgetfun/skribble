@@ -166,7 +166,7 @@ class _Hero extends HookWidget {
             ),
           ),
         ),
-        SizedBox(height: wide ? 16 : 4),
+        SizedBox(height: wide ? 16 : 14),
         Wrap(
           spacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -218,7 +218,6 @@ class _Playground extends HookWidget {
       sparkles: sparkles.value,
     );
     final actions = Wrap(
-      alignment: WrapAlignment.center,
       spacing: 12,
       runSpacing: 8,
       children: [
@@ -311,7 +310,14 @@ class _Playground extends HookWidget {
                   ),
                 ],
               ),
-              if (!roomy) ...[const SizedBox(height: 14), actions],
+              if (!roomy) ...[
+                const SizedBox(height: 14),
+                // From the title's edge, as in the wide card.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: actions,
+                ),
+              ],
               if (sheet.value.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Semantics(
@@ -437,7 +443,7 @@ class _CategoryGrid extends StatelessWidget {
                       child: _CategoryCard(
                         category: _categories[i],
                         look: look == _Look.postcard && !postcards
-                            ? _Look.badge
+                            ? _Look.window
                             : look,
                       ),
                     ),
@@ -463,7 +469,11 @@ enum _Look {
   /// The page's scene across the top, with its name and a stamp under it.
   postcard,
 
-  /// Its emoji on a blot of its colour, for a phone or a longer list.
+  /// A window on the page's scene beside its name, where a postcard would make
+  /// a phone's list too long.
+  window,
+
+  /// Its emoji on a blot of its colour, for a longer list.
   badge,
 }
 
@@ -540,30 +550,33 @@ class _CategoryCard extends HookWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  // The title names the category; the emoji is decoration.
-                  ExcludeSemantics(
-                    child: SizedBox.square(
-                      dimension: 72,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Positioned.fill(
-                            child: WiredCanvas(
-                              painter: WiredCircleBase(
-                                diameterRatio: .96,
-                                strokeWidth: theme.surfaceStrokeWidth,
-                                fillColor: disc,
-                                borderColor: theme.surfaceBorderColor(disc),
+                  // The title names the category; the picture is decoration.
+                  if (look == _Look.window)
+                    SceneWindow(category.scene!)
+                  else
+                    ExcludeSemantics(
+                      child: SizedBox.square(
+                        dimension: 72,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Positioned.fill(
+                              child: WiredCanvas(
+                                painter: WiredCircleBase(
+                                  diameterRatio: .96,
+                                  strokeWidth: theme.surfaceStrokeWidth,
+                                  fillColor: disc,
+                                  borderColor: theme.surfaceBorderColor(disc),
+                                ),
+                                seed: category.title.length,
+                                fillerType: RoughFilter.solidFiller,
                               ),
-                              seed: category.title.length,
-                              fillerType: RoughFilter.solidFiller,
                             ),
-                          ),
-                          emoji,
-                        ],
+                            emoji,
+                          ],
+                        ),
                       ),
                     ),
-                  ),
                   const SizedBox(width: 16),
                   Expanded(child: words),
                   if (look == _Look.loud &&

@@ -231,7 +231,7 @@ A plain `tintAt` on night paper greys out, and the warm washes (sunshine, tanger
 
 ### Set the scene
 
-`WiredMeadow` turns one focal place on a screen into a spring day: hills, flowers, and a rising sun in the colourway's own washes, and a moon with fireflies on night paper. Put a greeting in its sky at the top of a home page, use it for an empty state, or let `WiredMeadow(sky: false)` grow along the foot of a page. When several pages have one, give each a `landmark` of its own, such as a cottage, a windmill, or a pond. Its flowers sway as a pointer brushes past, so there is no need to animate anything around it. One on a screen is a treat; three are wallpaper. See [Flourishes](/widgets/flourishes#set-a-scene). On a Jaspr site, `skribble_jaspr` has [a `WiredMeadow` of its own](/guides/jaspr#open-on-a-spring-day).
+`WiredMeadow` turns one focal place on a screen into a spring day: hills, flowers, and a rising sun in the colourway's own washes, and a moon with fireflies on night paper. Put a greeting in its sky at the top of a home page, use it for an empty state, or let `WiredMeadow(sky: false)` grow along the foot of a page. When several pages have one, give each a `landmark` of its own, such as a cottage, a windmill, or a pond. Its flowers sway as a pointer brushes past, so there is no need to animate anything around it. One on a screen is a treat; three are wallpaper. Below the banner, let a strip of it grow in one short card at most. A row of cards that lead to pages with scenes of their own can each show theirs as a picture, as on the storybook's home page. See [Flourishes](/widgets/flourishes#set-a-scene). On a Jaspr site, `skribble_jaspr` has [a `WiredMeadow` of its own](/guides/jaspr#open-on-a-spring-day).
 
 ## Make it move
 

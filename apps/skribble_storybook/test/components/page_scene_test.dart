@@ -85,10 +85,32 @@ void main() {
     expect(tester.getSize(find.byType(ScenePostcard)), const Size(300, 90));
   });
 
+  testWidgets('a window is square, with the scene’s guest in it', (
+    tester,
+  ) async {
+    for (final scene in PageScene.values) {
+      await tester.pumpWidget(app(Center(child: SceneWindow(scene))));
+      final window = tester.getRect(find.byType(SceneWindow));
+      expect(window.size, const Size(76, 76));
+      final guest = find.byType(WiredMeadowFriend);
+      expect(tester.widget<WiredMeadowFriend>(guest).friend, scene.guest);
+      expect(window.contains(tester.getRect(guest).topLeft), isTrue);
+      expect(window.contains(tester.getRect(guest).topRight), isTrue);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a picture says nothing to a screen reader', (tester) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
-      app(const SizedBox(width: 300, child: ScenePostcard(PageScene.emoji))),
+      app(
+        const Column(
+          children: [
+            SizedBox(width: 300, child: ScenePostcard(PageScene.emoji)),
+            SceneWindow(PageScene.emoji),
+          ],
+        ),
+      ),
     );
     expect(find.semantics.byLabel(RegExp('.+')), findsNothing);
     semantics.dispose();

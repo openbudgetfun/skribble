@@ -4,6 +4,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
 import 'package:skribble_rough/skribble_rough.dart';
+import 'package:skribble_site/src/band_visitor.dart';
 import 'package:skribble_site/src/config.dart';
 import 'package:skribble_site/src/html.dart';
 import 'package:skribble_site/src/ink.dart';
@@ -26,6 +27,8 @@ class ChartsAndMaps extends StatelessComponent {
       classes: 'section--band section--band-mint',
       eyebrow: 'Charts and maps',
       art: SectionArt.tulipChart,
+      visitor: BandVisitor.fence,
+      footVisitor: BandVisitor.snail,
       title: [
         t('Your data, '),
         const WiredHighlight(

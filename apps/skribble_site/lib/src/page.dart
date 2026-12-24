@@ -385,6 +385,7 @@ class LandingPage extends StatelessComponent {
           Hero(),
           Meadow(seed: 498),
         ], 'spring spring--hero'),
+        const MeadowBlooms(),
         const Marquee(),
         const FillGallery(),
         const PenComparison(),

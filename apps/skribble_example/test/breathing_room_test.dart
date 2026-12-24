@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:skribble/skribble.dart';
 import 'package:skribble/testing.dart';
 import 'package:skribble_example/app.dart';
 
@@ -40,6 +41,30 @@ void main() {
     expect(tester.getRect(create), headerButton);
     expect(find.text('Weekend plans').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a phone shows the whole note editor at once', (tester) async {
+    tester.view
+      ..physicalSize = const Size(360, 780)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const SketchNotesApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Create new note'));
+    await tester.pumpAndSettle();
+
+    final [pink, blue, orange] = [
+      for (final name in ['Bubblegum', 'Sky', 'Tangerine'])
+        tester.getRect(find.text(name)),
+    ];
+    // The paintbox is two rows of three.
+    expect(blue.top, pink.top);
+    expect(orange.top, greaterThan(pink.bottom));
+    final save = find.ancestor(
+      of: find.text('Create note'),
+      matching: find.byType(WiredFilledButton),
+    );
+    expect(tester.getRect(save).bottom, lessThanOrEqualTo(772));
   });
 
   for (final screen in _screens) {

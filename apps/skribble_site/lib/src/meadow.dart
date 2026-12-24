@@ -106,6 +106,34 @@ class SkyScenery extends StatelessComponent {
   ];
 }
 
+/// How many flowers [MeadowBlooms] draws.
+const int bloomKinds = 6;
+
+/// The id of the flower at [kind], for a `use` element to plant.
+String bloomId(int kind) => 'bloom-$kind';
+
+/// The meadow's flowers, drawn once and out of sight, for the edges of the
+/// page's bands to plant with `use`. Each is 100 units tall with its foot at
+/// the origin, its petals filled with `--p` and its heart with `--heart`.
+class MeadowBlooms extends StatelessComponent {
+  /// Creates the drawings.
+  const MeadowBlooms({super.key});
+
+  @override
+  Component build(BuildContext context) {
+    final scene = _Scene(19, null, sun: false);
+    return RawText(
+      [
+        '<svg class="blooms" width="0" height="0" aria-hidden="true" ',
+        'focusable="false"><defs>',
+        for (var i = 0; i < bloomKinds; i++)
+          '<g class="bloom" id="${bloomId(i)}">${scene._flower(i)}</g>',
+        '</defs></svg>',
+      ].join(),
+    );
+  }
+}
+
 typedef _Point = (double, double);
 
 /// Where a flower stands along the hills, and how tall from 0 to 1.
@@ -210,8 +238,8 @@ class _Scene {
     );
     if (sun) _sunAndMoon(_sunX, _height - _ground * .98);
 
-    // Six flowers, planted over and over.
-    final plants = [for (var i = 0; i < 6; i++) _flower(i)];
+    // A few flowers, planted over and over.
+    final plants = [for (var i = 0; i < bloomKinds; i++) _flower(i)];
 
     final far = _hill('far', crest: .96, sway: .13, span: 4.6);
     final middle = _hill('mid', crest: .7, sway: .12, span: 5.8);

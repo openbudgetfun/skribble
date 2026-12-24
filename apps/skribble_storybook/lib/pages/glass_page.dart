@@ -203,10 +203,10 @@ class _GlassWindow extends HookWidget {
   static const _plans = [
     ('Farmers market', 'Sat 9:00'),
     ('Bike to the coast', 'Sat 11:30'),
-    ('Pottery class', 'Sat 4:00'),
-    ('Picnic in the park', 'Sat 1:00'),
-    ('Gig at the Roundhouse', 'Sun 8:00'),
+    ('Picnic in the park', 'Sat 13:00'),
+    ('Pottery class', 'Sat 16:00'),
     ('Brunch at Lina’s', 'Sun 11:00'),
+    ('Gig at the Roundhouse', 'Sun 20:00'),
   ];
 
   @override
@@ -565,9 +565,11 @@ class _Variants extends HookWidget {
       builder: (context, box) {
         final columns = box.maxWidth >= 900 ? 4 : 2;
         final cell = box.maxWidth / columns;
-        // Rows stand closer on a phone, where the blooms are smaller.
-        final row = columns == 4 ? 168.0 : 124.0;
-        final bloom = min<double>(cell * .5, 112);
+        // Rows stand closer on a phone, where the blooms are smaller. There
+        // they stand further above and below the pane, to show past it.
+        final row = columns == 4 ? 168.0 : 116.0;
+        final rise = columns == 4 ? .1 : .34;
+        final bloom = min<double>(cell * .34, 96);
         final pane = cell * .66;
         return SizedBox(
           height: row * variants.length / columns,
@@ -587,22 +589,22 @@ class _Variants extends HookWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        for (final (side, wash) in [
-                          (-1, const [0, 5, 0, 3][i]),
-                          (1, const [2, 0, 1, 5][i]),
+                        // A flower behind each end of the pane, clear of its
+                        // label and of the next pane's.
+                        for (final (side, size, wash) in [
+                          (-1, bloom, const [0, 5, 2, 3][i]),
+                          (1, bloom * .7, const [2, 0, 1, 5][i]),
                         ])
                           Transform.translate(
                             offset: Offset(
-                              // Across the pane's corners, so its label
-                              // keeps a quiet middle.
                               side * pane * .5,
-                              side * (i.isEven ? 20 : -20),
+                              side * -bloom * rise,
                             ),
                             child: Transform.rotate(
                               angle: .35 * i + side * .4,
                               child: WiredDoodle(
                                 kind: WiredDoodleKind.flower,
-                                size: side < 0 ? bloom : bloom * .8,
+                                size: size,
                                 seed: i * 2 + side + 3,
                                 color: theme.borderColor,
                                 fillColor: theme.accentAt(wash),

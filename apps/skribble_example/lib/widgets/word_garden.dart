@@ -17,7 +17,7 @@ class WordGarden extends HookWidget {
   static const double width = 50;
 
   /// How tall the tallest flower stands.
-  static const double height = 32;
+  static const double height = 36;
 
   /// How many words the note has so far.
   final int words;
@@ -33,7 +33,9 @@ class WordGarden extends HookWidget {
   /// come up: the first where the sprout was, and the rest around it.
   static const List<double> _plot = [15, 30, 0];
 
-  static const List<double> _heights = [32, 23, 27];
+  /// How tall each stands, and how wide it opens, so a bunch is never a row of
+  /// three alike.
+  static const List<(double, double)> _sizes = [(36, 20), (22, 15), (29, 17)];
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +56,11 @@ class WordGarden extends HookWidget {
                 end: end,
                 bottom: 0,
                 width: 20,
-                height: _heights[(index + wash) % size],
+                height: _sizes[(index + wash) % size].$1,
                 child: _Growing(
                   up: index < words,
                   child: _Flower(
+                    bloom: _sizes[(index + wash) % size].$2,
                     wash: theme.accentAt(washes[index % washes.length]),
                     seed: index + wash,
                   ),
@@ -98,29 +101,76 @@ class _Growing extends HookWidget {
 
 /// A blossom of one [wash] on a stem with two leaves.
 class _Flower extends HookWidget {
-  const _Flower({required this.wash, required this.seed});
+  const _Flower({required this.wash, required this.seed, required this.bloom});
 
   final Color wash;
   final int seed;
 
+  /// How wide it opens.
+  final double bloom;
+
   @override
-  Widget build(BuildContext context) => Stack(
-    alignment: Alignment.bottomCenter,
-    children: [
-      const _Leaves(size: 17),
-      Align(
-        alignment: Alignment.topCenter,
-        child: WiredDoodle(
-          kind: WiredDoodleKind.flower,
-          size: 18,
-          seed: seed,
-          strokeWidth: 1.4,
-          color: WiredTheme.of(context).onColor(wash),
-          fillColor: wash,
-        ),
+  Widget build(BuildContext context) {
+    final ink = WiredTheme.of(context).onColor(wash);
+    return CustomPaint(
+      // From the ground to the middle of the bloom, however tall it stands.
+      painter: _StemPainter(
+        ink,
+        bend: seed.isEven ? 1.6 : -1.6,
+        top: bloom / 2,
       ),
-    ],
-  );
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          const _Leaves(size: 15),
+          Align(
+            alignment: Alignment.topCenter,
+            child: WiredDoodle(
+              kind: WiredDoodleKind.flower,
+              size: bloom,
+              seed: seed,
+              strokeWidth: 1.4,
+              color: ink,
+              fillColor: wash,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A stem with a little [bend] in it, up to [top] from the top.
+class _StemPainter extends CustomPainter {
+  const _StemPainter(this.color, {required this.bend, required this.top});
+
+  final Color color;
+  final double bend;
+  final double top;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final middle = size.width / 2;
+    canvas.drawPath(
+      Path()
+        ..moveTo(middle, size.height - 1.5)
+        ..quadraticBezierTo(
+          middle + bend,
+          (size.height + top) / 2,
+          middle,
+          top,
+        ),
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 1.4,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StemPainter old) =>
+      color != old.color || bend != old.bend || top != old.top;
 }
 
 class _Leaves extends HookWidget {

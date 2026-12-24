@@ -81,6 +81,7 @@
   --skribble-stroke-width: 2px;
 
   /* The wavy top edge of a coloured stretch of page. */
+  --pen-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8.6C9 7.4 17 8.8 27 8M20.4 2.2C22.4 4.6 24.8 6.6 27.6 8 24.6 9.4 22 11.4 20.2 14'/%3E%3C/svg%3E");
   --rule-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2C180 2 300 3.8 520 3.4S860 2.2 1060 2.8 1420 3.9 1600 2.8' fill='none' stroke='%23000' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 
   color-scheme: light;
@@ -467,7 +468,7 @@ svg {
   pointer-events: none;
 }
 
-.meadow path {
+:is(.meadow, .bloom) path {
   fill: none;
   stroke: var(--on-coral);
   stroke-width: 1.6;
@@ -483,15 +484,21 @@ svg {
 .meadow .daisy { stroke: var(--daisy); stroke-width: 7; }
 .meadow .daisy-heart { stroke: var(--sun); stroke-width: 3; }
 .meadow .grass { stroke: color-mix(in oklab, var(--meadow-ridge) 55%, var(--meadow-near)); }
-.meadow .stem { stroke: var(--meadow-stem); }
-.meadow .leaf { fill: var(--meadow-leaf); }
-.meadow .petals { fill: var(--p); }
-.meadow .heart { fill: var(--heart, var(--sun)); }
+:is(.meadow, .bloom) .stem { stroke: var(--meadow-stem); }
+:is(.meadow, .bloom) .leaf { fill: var(--meadow-leaf); }
+:is(.meadow, .bloom) .petals { fill: var(--p); }
+:is(.meadow, .bloom) .heart { fill: var(--heart, var(--sun)); }
 .meadow .sun { fill: var(--sun); }
 .meadow .rays { fill: var(--sun); stroke: none; }
 .meadow .feelers { stroke: var(--on-coral); }
 .meadow .flower path { stroke-width: 2.4; }
 .meadow .flower .stem { stroke-width: 3; }
+
+/* The same flowers, drawn once for the edges of the bands to plant. They
+   stand much smaller there, so the pen is held wider to match. */
+.blooms { position: absolute; }
+.bloom path { stroke-width: var(--nib); }
+.bloom .stem { stroke-width: calc(var(--nib) * 1.2); }
 
 .firefly {
   fill: var(--sun);
@@ -914,19 +921,27 @@ svg {
 }
 
 .band-crest {
-  fill: color-mix(in oklab, var(--meadow-ridge) 72%, var(--meadow-near));
+  fill: var(--meadow-ridge);
 }
 
-:is(.band-ink, .band-grass, .band-flower) {
-  --rim: color-mix(in oklab, var(--ink) 72%, var(--band-tint));
-}
-
-/* The grass of the meadow, a shade deeper than any band. */
 .band-flower {
-  fill: none;
-  stroke: var(--blade);
-  stroke-width: 1.2px;
+  --nib: 3.6px;
   stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.band-flower--far {
+  --nib: 5.4px;
+}
+
+/* Whoever is out on the lawn, in the flowers' own ink. */
+.band-visitor {
+  color: var(--on-coral);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .band-edge {
@@ -946,7 +961,7 @@ svg {
 }
 
 .band-ink {
-  fill: var(--rim);
+  fill: var(--meadow-ridge);
 }
 
 .band-grass {
@@ -1105,7 +1120,7 @@ svg {
 }
 
 /* The loud action's label is as bold as Flutter's WiredFilledButton. */
-:is(.skribble-button--primary, .pen-demo-button) {
+.skribble-button--primary {
   -webkit-text-stroke: 0.032em;
 }
 
@@ -3082,10 +3097,16 @@ svg {
   font-weight: 700;
 }
 
+/* An arrow from the same pen as the cards' own ink. */
 .arrow-link::after {
-  content: "→";
+  content: "";
   display: inline-block;
-  margin-left: .4em;
+  width: 1.5em;
+  height: .8em;
+  margin-left: .45em;
+  vertical-align: -.06em;
+  background: currentColor;
+  mask: var(--pen-arrow) center / contain no-repeat;
   transition: transform 0.2s;
 }
 

@@ -602,6 +602,8 @@ class ChartsPage extends HookWidget {
                     ],
                   ),
                   const WiredExpansionTile(
+                    // Nothing follows it, so there is nothing to part it from.
+                    showDivider: false,
                     title: Text('Keyboard shortcuts'),
                     children: [
                       Text(

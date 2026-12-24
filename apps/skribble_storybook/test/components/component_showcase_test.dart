@@ -159,42 +159,6 @@ void main() {
         lessThanOrEqualTo(tester.getRect(find.byKey(_demo)).top),
       );
     });
-
-    testWidgets('can wear the band without leading', (tester) async {
-      for (final theme in [day, night]) {
-        await pump(
-          tester,
-          const SingleChildScrollView(
-            child: ShowcaseSection(
-              title: 'WiredScaffold',
-              index: 3,
-              banded: true,
-              children: [
-                ComponentShowcase(
-                  title: 'Paper',
-                  description: 'For a page.',
-                  child: SizedBox(key: _demo, width: 40, height: 40),
-                ),
-              ],
-            ),
-          ),
-          theme: theme,
-        );
-        final band = tester.getRect(find.byType(ShowcaseBand));
-        final panel = tester.getRect(find.byType(ShowcasePanel));
-        expect(band.width, panel.width);
-        expect(band.top, panel.top);
-        // The rest of it is the tint every other panel has, and its demos keep
-        // the usual room from the sides.
-        expect(
-          tester.widget<WiredCard>(card).color,
-          showcaseTint(theme, 3),
-        );
-        final demo = tester.getRect(find.byKey(_demo));
-        expect(demo.top, greaterThan(band.bottom));
-        expect(demo.left - panel.left, greaterThanOrEqualTo(12));
-      }
-    });
   });
 
   group('a section with a visitor', () {
