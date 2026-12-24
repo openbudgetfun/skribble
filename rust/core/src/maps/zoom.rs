@@ -1,4 +1,4 @@
-//! Hand-drawn zoom buttons for a controlled map camera.
+//! Hand-drawn zoom and move buttons for a controlled map camera.
 
 use skribble_rough::DrawConfig;
 use skribble_rough::DrawOptions;
@@ -12,6 +12,7 @@ use skribble_rough::RoughSvgPaths;
 use crate::InkDrawing;
 use crate::InkScaling;
 use crate::Theme;
+use crate::maps::Camera;
 use crate::maps::MAX_ZOOM;
 use crate::maps::MIN_ZOOM;
 
@@ -70,9 +71,95 @@ pub fn zoom_button_drawing(seed: i64, theme: Theme) -> InkDrawing {
 	drawing
 }
 
+/// Which way a button moves the map.
+///
+/// ```
+/// use skribble_core::maps::Camera;
+/// use skribble_core::maps::LatLng;
+/// use skribble_core::maps::PanDirection;
+///
+/// let camera = Camera::new(LatLng::new(51.5, -0.12), 14.0);
+/// let north = PanDirection::North.step(camera, 80.0);
+/// assert!(north.center.lat > camera.center.lat);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum PanDirection {
+	/// Show more of the west.
+	West,
+	/// Show more of the north.
+	North,
+	/// Show more of the south.
+	South,
+	/// Show more of the east.
+	East,
+}
+
+impl PanDirection {
+	/// Every direction, in the order of the arrow keys on most keyboards when
+	/// read from the left.
+	pub const ALL: [Self; 4] = [Self::West, Self::North, Self::South, Self::East];
+
+	/// `camera`, `pixels` further this way.
+	#[must_use]
+	pub fn step(self, camera: Camera, pixels: f32) -> Camera {
+		let (x, y) = self.unit();
+		camera.dragged(-x * pixels, -y * pixels)
+	}
+
+	/// One pixel this way on a screen, where y grows downwards.
+	const fn unit(self) -> (f32, f32) {
+		match self {
+			Self::West => (-1.0, 0.0),
+			Self::North => (0.0, -1.0),
+			Self::South => (0.0, 1.0),
+			Self::East => (1.0, 0.0),
+		}
+	}
+}
+
+/// One button that moves the map: the border of a zoom button round a
+/// chevron, [`ZOOM_BUTTON_SIZE`] square.
+pub fn pan_button_drawing(direction: PanDirection, seed: i64, theme: Theme) -> InkDrawing {
+	let mut drawing = zoom_button_drawing(seed, theme);
+	let middle = ZOOM_BUTTON_SIZE / 2.0;
+	let (x, y) = direction.unit();
+	let at = |along: f32, across: f32| {
+		format!(
+			"{} {}",
+			middle + x * along + y * across,
+			middle + y * along + x * across
+		)
+	};
+	let chevron = format!("M{}L{}L{}", at(-3.0, -7.0), at(4.0, 0.0), at(-3.0, 7.0));
+	drawing.push_stroke(chevron, theme.ink(), theme.stroke_width + 0.5);
+	drawing
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::maps::LatLng;
+
+	#[test]
+	fn a_step_there_and_back_ends_where_it_began() {
+		let camera = Camera::new(LatLng::new(51.5, -0.12), 14.0);
+		let [west, north, south, east] = PanDirection::ALL.map(|way| way.step(camera, 80.0).center);
+		assert!(west.lng < camera.center.lng && east.lng > camera.center.lng);
+		assert!(north.lat > camera.center.lat && south.lat < camera.center.lat);
+		let back = PanDirection::East.step(PanDirection::West.step(camera, 80.0), 80.0);
+		assert!((back.center.lng - camera.center.lng).abs() < 1e-9);
+	}
+
+	#[test]
+	fn a_chevron_points_the_way_it_moves() {
+		let tip = |direction| {
+			let drawing = pan_button_drawing(direction, 1, Theme::SKRIBBLE);
+			let data = &drawing.paths.last().unwrap().data;
+			data.split('L').nth(1).unwrap().to_owned()
+		};
+		let tips = PanDirection::ALL.map(tip);
+		assert_eq!(tips, ["18 22", "22 18", "22 26", "26 22"]);
+	}
 
 	#[test]
 	fn steps_clamp_to_the_zoom_range() {

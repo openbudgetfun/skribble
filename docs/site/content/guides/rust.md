@@ -183,7 +183,7 @@ Candles and bars at least six pixels wide are coloured in like the rest of skrib
 
 ## 7. Maps
 
-The `maps` module draws its own vector maps: there are no tiles and no network. A `Camera` projects geographic coordinates into a flat Web Mercator viewport, north up, and the rough engine inks areas, routes, and dots on paper.
+The `maps` module draws its own vector maps and makes no network request. A `Camera` projects geographic coordinates into a flat Web Mercator viewport, north up, and the rough engine inks areas, routes, and dots on paper.
 
 ```rust
 use skribble_core::Theme;
@@ -205,7 +205,27 @@ let ink = features_drawing(
 );
 ```
 
-`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `MapStyle::tinted(paper, theme)` draws a map on coloured land, such as `theme.tint_at(3)`. `pin_drawing` draws a `PinCategory` pin in one of the theme's washes, with a drawing of what it marks and a white paper edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. A `MapFeature::route` is a ribbon in the theme's accent, held in by ink; `with_tone` gives it another colour. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian.
+`MapStyle::PAPER` and `MapStyle::PLAIN` use Notebook's white paper and indigo ink by day and night paper with paper ink after dark, and `MapStyle::DARK` uses night paper with chalk ink and graticule, matching what `packages/skribble_maps` draws under the Notebook theme. `MapStyle::tinted(paper, theme)` draws a map on coloured land, such as `theme.tint_at(3)`. `pin_drawing` draws a `PinCategory` pin in one of the theme's washes, with a drawing of what it marks and a white paper edge, and `pin_origin` places it with its tip on the point, or returns `None` when it is off screen. A `MapFeature::route` is a ribbon in the theme's accent, held in by ink; `with_tone` gives it another colour. `zoom_button_drawing` and `zoom_steps` draw and step a pair of zoom buttons. `Camera::fit` frames a `LatLngBounds` with padding; latitudes clamp to `MAX_LATITUDE` and longitudes wrap across the antimeridian. `MapFeature::area(…).with_hole(ring)` leaves an island out of a lake.
+
+### Streets under the ink
+
+A `Basemap` holds the land of a map: water, parks, and buildings as areas, rivers, rails, paths, and roads as lines, and the names of places. It is drawn flat and quiet in the theme's own tints, so the streets stay easy to read and the hand-drawn features and pins stand out on top.
+
+```rust
+use skribble_core::Theme;
+use skribble_core::maps::{Basemap, BasemapLine, BasemapPlace, Camera, LatLng, basemap_drawing, basemap_labels};
+
+let start = LatLng::new(51.5074, -0.1278);
+let land = Basemap::default()
+	.line(BasemapLine::MajorRoad, vec![start, LatLng::new(51.516, -0.11)])
+	.place(BasemapPlace { name: "Covent Garden".to_owned(), position: LatLng::new(51.512, -0.122), rank: 5 });
+let camera = Camera::new(start, 14.0);
+
+let streets = basemap_drawing(camera, 360.0, 240.0, &land, Theme::SKRIBBLE);
+let names = basemap_labels(camera, 360.0, 240.0, &land, &[]);
+```
+
+Paint `streets` first, then the names, then your features with `features_over_land_drawing`, which leaves the tint out of an area so the streets inside it still show. `basemap_labels` returns names that overlap neither each other nor the boxes you pass, such as the ones your pins take, with the lowest `rank` first. To move the map, feed pointers to a `CameraGesture` and show the cameras it returns; `BasemapSheet::new` gives a larger sheet to draw once and slide while the map moves nearby. Data from OpenStreetMap needs [its credit](https://www.openstreetmap.org/copyright) on the map.
 
 ## 8. Icons
 

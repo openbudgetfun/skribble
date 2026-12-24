@@ -9,6 +9,7 @@
 //! check of the ink in light and dark mode.
 
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use leptoskit::prelude::*;
 use leptoskit_skribble::Theme;
@@ -56,7 +57,7 @@ fn header() -> Element {
 		.class("gap-3")
 		.children(of([
 			title,
-			Text("Projected from coordinates and drawn by hand, without a tile in sight.")
+			Text("Projected from coordinates and drawn by hand, with streets when you have them.")
 				.class("text-lg max-w-[420px]"),
 		]))
 		.build()
@@ -240,6 +241,136 @@ fn zoom() -> Element {
 	View().child(map).child(controls)
 }
 
+/// The streets, water, parks, and names of another made-up city. An app gets
+/// them from its own server, as `GeoJSON` for `geojson::basemap`.
+fn streets() -> Basemap {
+	// A grid turned a little off north, a block to each step.
+	let at = |east: f64, north: f64| {
+		LatLng::new(
+			51.5110 + 0.0014 * north - 0.0002 * east,
+			-0.1200 + 0.0026 * east + 0.0005 * north,
+		)
+	};
+	let bank = |side: f64| {
+		(-60..=60).map(move |step| {
+			let east = f64::from(step) / 4.0;
+			at(east, -3.4 + side + 0.9 * (east * 0.45).sin())
+		})
+	};
+	let block = |west: f64, south: f64, east: f64, north: f64| {
+		vec![
+			at(west, south),
+			at(east, south),
+			at(east, north),
+			at(west, north),
+		]
+	};
+	let far_bank = bank(-0.55).collect::<Vec<_>>();
+	let mut land = Basemap::default()
+		.area(
+			BasemapArea::Water,
+			vec![bank(0.55).chain(far_bank.into_iter().rev()).collect()],
+		)
+		.area(BasemapArea::Park, vec![block(-2.9, 1.1, -0.1, 2.9)])
+		.area(BasemapArea::Park, vec![block(3.1, -1.9, 4.9, -0.1)])
+		.area(BasemapArea::Park, vec![block(-7.9, -1.9, -6.1, -1.1)])
+		.line(
+			BasemapLine::Path,
+			vec![at(-2.9, 1.1), at(-1.4, 2.1), at(-0.1, 2.9)],
+		)
+		.line(
+			BasemapLine::Path,
+			vec![at(-2.9, 2.9), at(-1.4, 2.1), at(-0.1, 1.1)],
+		)
+		.line(
+			BasemapLine::Rail,
+			vec![at(-15.0, 5.6), at(-4.0, 4.4), at(15.0, 4.6)],
+		);
+	for step in -15..=15 {
+		let step = f64::from(step);
+		// A park keeps the streets that would cross it out.
+		for (south, north) in [(-2.0, 1.0), (3.0, 9.0), (-9.0, -5.0)] {
+			land = land.line(
+				BasemapLine::MinorRoad,
+				vec![at(step, south), at(step, north)],
+			);
+		}
+	}
+	for north in [-7.0, -6.0, -1.0, 1.0, 3.0, 4.0, 6.0, 7.0] {
+		land = land.line(
+			BasemapLine::MinorRoad,
+			vec![at(-15.0, north), at(15.0, north)],
+		);
+	}
+	let place = |name: &str, east, north, rank| BasemapPlace {
+		name: name.to_owned(),
+		position: at(east, north),
+		rank,
+	};
+	land.line(BasemapLine::MajorRoad, vec![at(-15.0, 0.0), at(15.0, 0.0)])
+		.line(BasemapLine::MajorRoad, vec![at(0.0, -9.0), at(0.0, 9.0)])
+		.line(
+			BasemapLine::MajorRoad,
+			vec![at(-15.0, -5.0), at(15.0, -5.0)],
+		)
+		.line(
+			BasemapLine::MajorRoad,
+			vec![at(0.0, 0.0), at(6.0, 4.0), at(9.0, 9.0)],
+		)
+		.place(place("Inkwell", 2.4, 3.4, 0))
+		.place(place("Pencil Row", -4.6, 0.5, 6))
+		.place(place("Paper Quay", 4.0, -2.0, 6))
+		.place(place("Crayon Park", -1.5, 1.6, 7))
+}
+
+/// The city with streets, a place to be inside of, and buttons to move it.
+fn street_map(width: f32, height: f32, zoom: f64) -> Element {
+	let here = LatLng::new(51.5118, -0.1128);
+	let camera = Camera::new(LatLng::new(51.5094, -0.1146), zoom);
+	let ring = (0..48)
+		.map(|step| {
+			let angle = f64::from(step) * std::f64::consts::TAU / 48.0;
+			LatLng::new(
+				here.lat + 0.00135 * angle.sin(),
+				here.lng + 0.00217 * angle.cos(),
+			)
+		})
+		.collect::<Vec<_>>();
+	let map = WiredMap::builder()
+		.camera(camera)
+		.width(width)
+		.height(height)
+		.basemap(Arc::new(streets()))
+		.attribution("A made-up city")
+		.features(vec![
+			MapFeature::area(ring).with_tone(THEME.accent_at(PINK)),
+		])
+		.pins(vec![
+			MapPin::new(here, "Draw here").with_category(PinCategory::Gallery),
+		])
+		.on_camera(Arc::new(|next: Camera| println!("move to {next:?}")))
+		.theme(THEME)
+		.label("A street map of a made-up city")
+		.build();
+	View()
+		.class("relative self-center")
+		.child(map)
+		.child(
+			WiredMapZoomControls::builder()
+				.zoom(zoom)
+				.on_zoom(|next: f64| println!("zoom to {next}"))
+				.class("absolute right-3 top-3")
+				.build(),
+		)
+		.child(
+			WiredMapPanControls::builder()
+				.camera(camera)
+				.on_camera(|next: Camera| println!("move to {next:?}"))
+				.class("absolute left-3 bottom-3")
+				.build(),
+		)
+}
+
 fn atlas() -> Element {
 	const NIGHT: &str = "The same walk on night paper";
 	const DAY: &str = "A sketch map of a walk along the river";
@@ -254,6 +385,16 @@ fn atlas() -> Element {
 			on_each_screen(
 				walk(912.0, 420.0, 80.0, MapStyle::PAPER, DAY),
 				walk(280.0, 360.0, 46.0, MapStyle::PAPER, DAY),
+			),
+		))
+		.child(card(
+			"Streets to move through",
+			"Drag the paper, or use the buttons. The streets stay readable inside an area.",
+			SKY,
+			41,
+			on_each_screen(
+				street_map(912.0, 440.0, 14.0),
+				street_map(280.0, 380.0, 13.5),
 			),
 		))
 		.child(

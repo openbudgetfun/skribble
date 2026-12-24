@@ -1,7 +1,10 @@
 //! Hand-drawn vector maps: a Web Mercator camera, rough areas, routes, dots,
 //! pins, a paper background, and zoom buttons.
 //!
-//! There are no tiles and no network. A [`Camera`] projects geographic
+//! A [`Basemap`] puts water, parks, streets, and names under them, from map
+//! data of your own. A [`CameraGesture`] turns drags and pinches into cameras.
+//!
+//! Nothing here makes a network request. A [`Camera`] projects geographic
 //! coordinates into a flat viewport, and the rough engine inks features on
 //! paper. Every drawing is in the map's own pixel space, so a feature never
 //! drifts from the pin that marks it:
@@ -44,12 +47,22 @@
 //! antimeridian, and [`Camera::fit`] frames a [`LatLngBounds`] in a viewport
 //! with padding.
 
+mod basemap;
 mod camera;
 mod feature;
+mod gesture;
 mod pin;
 mod style;
 mod zoom;
 
+pub use basemap::Basemap;
+pub use basemap::BasemapArea;
+pub use basemap::BasemapLabel;
+pub use basemap::BasemapLine;
+pub use basemap::BasemapPlace;
+pub use basemap::BasemapSheet;
+pub use basemap::basemap_drawing;
+pub use basemap::basemap_labels;
 pub use camera::Camera;
 pub use camera::LatLng;
 pub use camera::LatLngBounds;
@@ -59,6 +72,8 @@ pub use camera::MIN_ZOOM;
 pub use camera::TILE_SIZE;
 pub use feature::MapFeature;
 pub use feature::features_drawing;
+pub use feature::features_over_land_drawing;
+pub use gesture::CameraGesture;
 pub use pin::PIN_HEIGHT;
 pub use pin::PIN_INK;
 pub use pin::PIN_LABEL_GAP;
@@ -70,6 +85,8 @@ pub use pin::pin_drawing;
 pub use pin::pin_origin;
 pub use style::MapStyle;
 pub use style::graticule;
+pub use zoom::PanDirection;
 pub use zoom::ZOOM_BUTTON_SIZE;
+pub use zoom::pan_button_drawing;
 pub use zoom::zoom_button_drawing;
 pub use zoom::zoom_steps;

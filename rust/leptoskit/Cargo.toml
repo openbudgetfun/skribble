@@ -12,8 +12,13 @@ repository = "https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit
 rust-version = "1.95.0"
 description = "Hand-drawn components, charts, and maps for leptoskit, drawn by skribble's framework-free Rust core and rendered as native vectors on every platform."
 
+[features]
+# Reads map features and basemaps from GeoJSON: `leptoskit_skribble::maps::geojson`.
+geojson = ["dep:serde_json"]
+
 [dependencies]
 leptoskit = { workspace = true }
+serde_json = { workspace = true, optional = true }
 skribble_core = { workspace = true }
 
 [dev-dependencies]

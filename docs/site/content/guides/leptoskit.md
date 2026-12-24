@@ -45,6 +45,63 @@ A chart shrinks whole when its parent is narrower than its `width`, while the nu
 
 `MapStyle::tinted(theme.tint_at(3), theme)` puts a map on coloured land, and `with_tone(theme.accent_at(i))` colours a park, a river, or a route.
 
+## Streets, and a map that moves
+
+Give `WiredMap` a `basemap` to draw water, parks, streets, and place names under your pins. The component makes no network request: your server decides where the land comes from, and answers with GeoJSON. With the `geojson` feature on, `geojson::basemap` reads it by the `kind` property of each feature:
+
+| `kind`                                              | Geometry                        |
+| --------------------------------------------------- | ------------------------------- |
+| `water`, `park`, `building`                         | `Polygon` or `MultiPolygon`     |
+| `river`, `rail`, `path`, `minor_road`, `major_road` | `LineString`, `MultiLineString` |
+| `place`, with a `name` and optionally a `rank`      | `Point`                         |
+
+```rust
+use std::sync::Arc;
+use leptoskit::prelude::*;
+use leptoskit_skribble::maps::{Basemap, Camera, OnCamera, WiredMap, WiredMapPanControls, WiredMapZoomControls};
+
+/// `land` is `Arc::new(geojson::basemap(&answer)?)`, kept between rebuilds.
+fn street_map(camera: Camera, land: Arc<Basemap>, move_to: OnCamera) -> Element {
+	let (zoom_to, pan_to) = (Arc::clone(&move_to), Arc::clone(&move_to));
+	View()
+		.class("relative")
+		.child(
+			WiredMap::builder()
+				.camera(camera)
+				.width(360.0)
+				.height(420.0)
+				.basemap(land)
+				.attribution("© OpenStreetMap")
+				.on_camera(move_to)
+				.label("A street map")
+				.build(),
+		)
+		.child(
+			WiredMapZoomControls::builder()
+				.zoom(camera.zoom)
+				.on_zoom(move |zoom| zoom_to(Camera::new(camera.center, zoom)))
+				.class("absolute right-3 top-3")
+				.build(),
+		)
+		.child(
+			WiredMapPanControls::builder()
+				.camera(camera)
+				.on_camera(move |next| pan_to(next))
+				.class("absolute left-3 bottom-3")
+				.build(),
+		)
+}
+```
+
+- `on_camera` receives the camera a drag, a pinch, or the wheel with Ctrl or Command proposes. Show it by passing it back as `camera`. A plain wheel still scrolls the page, and a drag that ends on a pin does not press it.
+- leptoskit 0.5 sends raw pointers in browsers with a mouse. A finger on a web page scrolls the page instead, and the generated iOS and Android apps send no pointers yet, so always show `WiredMapPanControls` and `WiredMapZoomControls` as well. Assistive technology and the keyboard need them everywhere.
+- Keep the `Arc<Basemap>` between rebuilds. The land is drawn on a sheet larger than the map and slides with it, and is only drawn again once the map has moved well away.
+- An area over a basemap is hatched without a tint, so the streets inside it still show.
+- Pass `labels` to the controls to translate the names that assistive technology hears.
+- Data from OpenStreetMap needs [its credit](https://www.openstreetmap.org/copyright). `attribution` writes it in the corner.
+
+`geojson::features` reads any other GeoJSON, such as what PostGIS's [`ST_AsGeoJSON`](https://postgis.net/docs/ST_AsGeoJSON.html) writes, into shapes with their properties, and `MapFeature::from` turns each into a dot, a route, or an area. Coordinates are longitude first there, and `LatLng` is latitude first; the reader turns them round and refuses a latitude past a pole.
+
 ## Notebook styling
 
 `leptoskit_skribble` draws with skribble's Notebook defaults from `skribble_core`: white paper and a 2 px base pen in the light theme, paper ink on a deep indigo night in the dark theme, rounded corners on cards (16), inputs and boxes (12), buttons (10), and checkboxes (6), and solid active fills on checked checkboxes, selected radios, on switches, and progress bars (20 px tall). Cards and dividers mix 46% of the readable ink into their surface in OKLab for at least 3:1 contrast on both papers, while `WiredBox` keeps the full 2 px ink. Glass frosts paper at 26% light and a moonlit paper at 55% dark, washes tinted panes evenly with no hachure strokes, and draws its rim in full ink at 62% alpha (100% for prominent panes). Idle controls use 70% ink at 1.5 px, secondary buttons use 85% when enabled, and enabled primary buttons and selected marks keep the full pen. Focus uses the theme's full ink at the base pen: inputs, buttons, toggles, pressable map pins, and map zoom buttons draw a separate hand-drawn ring 4 px outside, with a band of the active colour inside its line and a sliver of paper inside that, so focus stays visible on checked, selected, and primary controls too. Underline highlights default to the accent colour at twice the theme pen (4 px at Notebook's 2 px base, scaling with a custom pen) in Flutter's slightly rising, bowed cubic. A stretched underline does not know its final text height, so the recipe omits Flutter's 8%-of-height floor. Charts default to Notebook paper and ink through `ChartTheme::from_theme`, with lilac rules, rising candles hatched over mint, and falling ones filled with bubblegum, and map paper and ink follow the Notebook theme. Disabled controls remain accessible as disabled without fading the whole element with opacity: disabled button outlines soften to 46%, their labels take the theme's muted ink, and they give up their wash or paper. Disabled toggles have no active wash: a chosen one keeps its outline and mark in muted ink, and any other fades to the 46% outline, following Flutter's checkbox, radio, and switch. The bundled examples use plain skribble Noto (`SkribbleNoto-Regular.ttf`).

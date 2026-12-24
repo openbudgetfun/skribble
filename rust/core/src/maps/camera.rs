@@ -222,6 +222,76 @@ impl Camera {
 			zoom,
 		}
 	}
+
+	/// What a `width` by `height` viewport shows, such as to load the streets
+	/// under it.
+	///
+	/// ```
+	/// use skribble_core::maps::Camera;
+	/// use skribble_core::maps::LatLng;
+	///
+	/// let shown = Camera::new(LatLng::new(51.5, -0.12), 14.0).bounds(320.0, 200.0);
+	/// assert!(shown.south_west.lat < 51.5 && shown.north_east.lat > 51.5);
+	/// assert!(shown.south_west.lng < -0.12 && shown.north_east.lng > -0.12);
+	/// ```
+	#[must_use]
+	pub fn bounds(&self, width: f32, height: f32) -> LatLngBounds {
+		let mut bounds = LatLngBounds::new(
+			self.unproject(0.0, height, width, height),
+			self.unproject(width, 0.0, width, height),
+		);
+		if f64::from(width) >= self.world_size() {
+			bounds.south_west.lng = -180.0;
+			bounds.north_east.lng = 180.0;
+		}
+		bounds
+	}
+
+	/// This camera after the paper is dragged `x` pixels right and `y` pixels
+	/// down.
+	///
+	/// ```
+	/// use skribble_core::maps::Camera;
+	/// use skribble_core::maps::LatLng;
+	///
+	/// let camera = Camera::new(LatLng::new(51.5, -0.12), 14.0);
+	/// // Dragging the paper right shows what was off to the west.
+	/// assert!(camera.dragged(40.0, 0.0).center.lng < camera.center.lng);
+	/// ```
+	#[must_use]
+	pub fn dragged(&self, x: f32, y: f32) -> Self {
+		let (center_x, center_y) = self.project_f64(self.center);
+		let edge = self.world_size();
+		Self {
+			center: unproject_from_world(
+				center_x - f64::from(x),
+				(center_y - f64::from(y)).clamp(0.0, edge),
+				self.zoom,
+			),
+			zoom: self.zoom,
+		}
+	}
+
+	/// This camera at `zoom`, with whatever is under the viewport pixel `x`,
+	/// `y` still under it.
+	///
+	/// ```
+	/// use skribble_core::maps::Camera;
+	/// use skribble_core::maps::LatLng;
+	///
+	/// let camera = Camera::new(LatLng::new(51.5, -0.12), 14.0);
+	/// let corner = camera.unproject(10.0, 10.0, 320.0, 200.0);
+	/// let closer = camera.zoomed_at(15.0, (10.0, 10.0), 320.0, 200.0);
+	/// let (x, y) = closer.project(corner, 320.0, 200.0);
+	/// assert!((x - 10.0).abs() < 0.1 && (y - 10.0).abs() < 0.1);
+	/// ```
+	#[must_use]
+	pub fn zoomed_at(&self, zoom: f64, (x, y): (f32, f32), width: f32, height: f32) -> Self {
+		let held = self.unproject(x, y, width, height);
+		let closer = Self::new(self.center, zoom);
+		let (moved_x, moved_y) = closer.project(held, width, height);
+		closer.dragged(x - moved_x, y - moved_y)
+	}
 }
 
 impl Default for Camera {
