@@ -153,8 +153,6 @@ class WiredCupertinoNavigationBar extends HookWidget
       enabled: true,
       // The previous page's title, as iOS reads it, or "Back".
       label: previousPageTitle ?? 'Back',
-      onTap: back,
-      excludeSemantics: true,
       child: WiredActivatable(
         onActivate: back,
         showRing: false,
@@ -172,9 +170,11 @@ class WiredCupertinoNavigationBar extends HookWidget
                     Directionality.of(context) == TextDirection.rtl,
               ),
               if (previousPageTitle != null)
-                Text(
-                  previousPageTitle!,
-                  style: TextStyle(color: theme.borderColor, fontSize: 16),
+                ExcludeSemantics(
+                  child: Text(
+                    previousPageTitle!,
+                    style: TextStyle(color: theme.borderColor, fontSize: 16),
+                  ),
                 ),
             ],
           ),

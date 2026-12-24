@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
@@ -215,6 +216,43 @@ void main() {
       expect(markedDay(tester), findsOneWidget);
     });
 
+    testWidgets('the arrow keys walk the days and Enter picks one', (
+      tester,
+    ) async {
+      useLargeViewport(tester);
+      final semantics = tester.ensureSemantics();
+      final picked = <String>[];
+      await pumpSubject(tester, selected: '20260629', onSelected: picked.add);
+      Future<void> press(LogicalKeyboardKey key) async {
+        await tester.sendKeyEvent(key);
+        await tester.pumpAndSettle();
+      }
+
+      bool isOn(String day) => tester
+          .getSemantics(find.bySemanticsLabel(day))
+          .getSemanticsData()
+          .flagsCollection
+          .isFocused
+          .toBoolOrNull()!;
+
+      // The two arrows of the month, and then its days as one stop.
+      for (var i = 0; i < 3; i++) {
+        await press(LogicalKeyboardKey.tab);
+      }
+      expect(isOn('Monday, June 29, 2026'), isTrue);
+
+      await press(LogicalKeyboardKey.arrowDown);
+      expect(find.text('July 2026'), findsOneWidget);
+      expect(isOn('Monday, July 6, 2026'), isTrue);
+      await press(LogicalKeyboardKey.arrowLeft);
+      await press(LogicalKeyboardKey.enter);
+      expect(picked, ['20260705']);
+      await press(LogicalKeyboardKey.arrowUp);
+      await press(LogicalKeyboardKey.space);
+      expect(picked.last, '20260628');
+      semantics.dispose();
+    });
+
     testWidgets('names each day and its selection for screen readers', (
       tester,
     ) async {
@@ -228,6 +266,9 @@ void main() {
         matchesSemantics(
           label: 'Monday, June 15, 2026',
           isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          isFocusable: true,
           hasSelectedState: true,
           isSelected: true,
           hasTapAction: true,

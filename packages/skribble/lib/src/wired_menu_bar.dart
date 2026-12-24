@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'canvas/wired_canvas.dart';
@@ -22,6 +23,10 @@ import 'wired_theme_scope.dart';
 /// A hand-drawn menu bar with sketchy borders.
 ///
 /// Wraps Flutter's [MenuBar] to provide a hand-drawn aesthetic.
+///
+/// The bar is one stop for Tab. The left and right arrows move along it, and
+/// Enter, Space, or the down arrow opens the menu that the focus ring is on.
+/// Escape closes a menu and puts the ring back.
 class WiredMenuBar extends HookWidget {
   /// The menu items to display (typically [WiredSubmenuButton] or
   /// [WiredMenuItemButton]).
@@ -40,48 +45,172 @@ class WiredMenuBar extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // The place on the bar that the keyboard is on, or null while it is
+    // elsewhere, and the one it goes back to.
+    final cursor = useState<int?>(null);
+    final last = useRef(0);
+    final slots = useMemoized(
+      () => [
+        for (var i = 0; i < children.length; i++)
+          _BarSlot(onOpen: () => last.value = i),
+      ],
+      [children.length],
+    );
+
+    KeyEventResult onKey(FocusNode node, KeyEvent event) {
+      final on = cursor.value;
+      // An open menu has keys of its own.
+      if (event is KeyUpEvent || !node.hasPrimaryFocus || on == null) {
+        return KeyEventResult.ignored;
+      }
+      final key = event.logicalKey;
+      final forward = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
+      final step = switch (key) {
+        LogicalKeyboardKey.arrowLeft => -forward,
+        LogicalKeyboardKey.arrowRight => forward,
+        _ => null,
+      };
+      if (step != null) {
+        last.value = cursor.value = (on + step) % children.length;
+        return KeyEventResult.handled;
+      }
+      if (event is KeyDownEvent &&
+          (key == LogicalKeyboardKey.enter ||
+              key == LogicalKeyboardKey.space ||
+              key == LogicalKeyboardKey.arrowDown)) {
+        slots[on].activate();
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+
+    final node = useFocusNode(
+      debugLabel: 'WiredMenuBar',
+      canRequestFocus: children.isNotEmpty,
+    );
+    useEffect(() {
+      void follow() => cursor.value = node.hasPrimaryFocus
+          ? math.min(last.value, children.length - 1)
+          : null;
+      node.addListener(follow);
+      return () => node.removeListener(follow);
+    }, [node, children.length]);
+
     return buildWiredElement(
-      child: SizedBox(
-        height: 48,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: WiredCanvas(
-                painter: WiredRoundedRectangleBase(
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(kSkribbleRadiusInput),
-                  ),
-                  strokeWidth: theme.surfaceStrokeWidth,
-                  fillColor: theme.fillColor,
-                  borderColor: theme.surfaceBorderColor(),
-                ),
-                fillerType: RoughFilter.solidFiller,
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: MenuBar(
-                    style: MenuStyle(
-                      backgroundColor: WidgetStateProperty.all(
-                        Colors.transparent,
-                      ),
-                      elevation: WidgetStateProperty.all(0),
-                      shape: WidgetStateProperty.all(
-                        const RoundedRectangleBorder(),
-                      ),
-                      padding: WidgetStateProperty.all(padding),
+      child: Focus(
+        focusNode: node,
+        // Each place on the bar says for itself whether it has the focus.
+        includeSemantics: false,
+        onKeyEvent: onKey,
+        child: SizedBox(
+          height: 48,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: WiredCanvas(
+                  painter: WiredRoundedRectangleBase(
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(kSkribbleRadiusInput),
                     ),
-                    children: children,
+                    strokeWidth: theme.surfaceStrokeWidth,
+                    fillColor: theme.fillColor,
+                    borderColor: theme.surfaceBorderColor(),
                   ),
+                  fillerType: RoughFilter.solidFiller,
                 ),
-              ],
-            ),
-          ],
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: MenuBar(
+                      style: MenuStyle(
+                        backgroundColor: WidgetStateProperty.all(
+                          Colors.transparent,
+                        ),
+                        elevation: WidgetStateProperty.all(0),
+                        shape: WidgetStateProperty.all(
+                          const RoundedRectangleBorder(),
+                        ),
+                        padding: WidgetStateProperty.all(padding),
+                      ),
+                      children: [
+                        for (final (index, child) in children.indexed)
+                          _BarPlace(
+                            slot: slots[index],
+                            focused: cursor.value == index,
+                            child: child,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// What the keyboard needs to know about one place on a [WiredMenuBar].
+class _BarSlot {
+  _BarSlot({required this.onOpen});
+
+  /// Opens and closes the menu there.
+  final MenuController controller = MenuController();
+
+  /// Called as that menu opens, from the keyboard or not.
+  final VoidCallback onOpen;
+
+  /// Set by a button that does something other than open a menu.
+  VoidCallback? onPressed;
+
+  /// Whether that button is there in place of a menu.
+  bool isItem = false;
+
+  void activate() => isItem ? onPressed?.call() : controller.open();
+}
+
+/// Hands its [slot] to the button at one place on a [WiredMenuBar], and draws
+/// the focus ring round it.
+class _BarPlace extends StatelessWidget {
+  const _BarPlace({
+    required this.slot,
+    required this.focused,
+    required this.child,
+  });
+
+  final _BarSlot slot;
+  final bool focused;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => _BarSlotScope(
+    slot: slot,
+    child: WiredFocusFrame(
+      focused: focused,
+      radius: 14,
+      // Between the bar's own lines.
+      gap: kWiredInsideRingGap,
+      child: MergeSemantics(
+        child: Semantics(focusable: true, focused: focused, child: child),
+      ),
+    ),
+  );
+}
+
+/// The [_BarSlot] of the button below. The menus it opens have none.
+class _BarSlotScope extends InheritedWidget {
+  const _BarSlotScope({required this.slot, required super.child});
+
+  final _BarSlot? slot;
+
+  static _BarSlot? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_BarSlotScope>()?.slot;
+
+  @override
+  bool updateShouldNotify(_BarSlotScope old) => slot != old.slot;
 }
 
 /// A hand-drawn submenu button for use in [WiredMenuBar].
@@ -104,12 +233,18 @@ class WiredSubmenuButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     final paper = WiredThemeScope.paperOf(context);
+    final slot = _BarSlotScope.of(context)?..isItem = false;
     return SubmenuButton(
+      controller: slot?.controller,
+      onOpen: slot?.onOpen,
       style: _menuRow(theme, onBar: true),
       menuStyle: _menuPaper(paper),
       menuChildren: [
         for (final child in menuChildren)
-          WiredThemeScope(data: paper, child: child),
+          _BarSlotScope(
+            slot: null,
+            child: WiredThemeScope(data: paper, child: child),
+          ),
       ],
       child: child,
     );
@@ -138,6 +273,9 @@ class WiredMenuItemButton extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    _BarSlotScope.of(context)
+      ?..isItem = true
+      ..onPressed = onPressed;
     return MenuItemButton(
       onPressed: onPressed,
       leadingIcon: leadingIcon,

@@ -25,6 +25,7 @@ Widget _switch(ExampleSettings settings) => HookBuilder(
     final enabled = useState(true);
     return WiredSwitch(
       value: enabled.value,
+      semanticLabel: 'Notifications',
       onChanged: (value) {
         enabled.value = value;
       },
@@ -158,6 +159,7 @@ Widget _cupertinoSlider(ExampleSettings settings) => HookBuilder(
     final value = useState(.6);
     return WiredCupertinoSlider(
       value: value.value,
+      semanticLabel: 'Brightness',
       onChanged: settings.enabled ? (next) => value.value = next : null,
     );
   },
@@ -169,6 +171,7 @@ Widget _cupertinoSwitch(ExampleSettings settings) => HookBuilder(
     final value = useState(true);
     return WiredCupertinoSwitch(
       value: value.value,
+      semanticLabel: 'Aeroplane mode',
       onChanged: settings.enabled ? (next) => value.value = next : null,
     );
   },

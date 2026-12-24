@@ -126,39 +126,35 @@ class WiredExpansionPanelList extends HookWidget {
       ),
       child: Column(
         children: [
-          Semantics(
-            container: true,
-            button: panel.canTapOnHeader,
+          WiredTapRow(
             expanded: isExpanded,
-            child: WiredTapRow(
-              onTap: panel.canTapOnHeader ? toggle : null,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: panel.headerBuilder(context, isExpanded),
-                    ),
-                    AnimatedRotation(
-                      turns: isExpanded ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 200),
-                      child: panel.canTapOnHeader
-                          ? WiredSvgIcon(
-                              data: SkribbleGlyphs.chevronDown,
-                              size: wiredIconSize(context, 24),
-                              color: theme.textColor,
-                            )
-                          : WiredIconButton(
-                              icon: Icons.expand_more,
-                              iconColor: theme.textColor,
-                              onPressed: toggle,
-                              semanticLabel: isExpanded
-                                  ? 'Collapse panel'
-                                  : 'Expand panel',
-                            ),
-                    ),
-                  ],
-                ),
+            onTap: panel.canTapOnHeader ? toggle : null,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: panel.headerBuilder(context, isExpanded),
+                  ),
+                  AnimatedRotation(
+                    turns: isExpanded ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: panel.canTapOnHeader
+                        ? WiredSvgIcon(
+                            data: SkribbleGlyphs.chevronDown,
+                            size: wiredIconSize(context, 24),
+                            color: theme.textColor,
+                          )
+                        : WiredIconButton(
+                            icon: Icons.expand_more,
+                            iconColor: theme.textColor,
+                            onPressed: toggle,
+                            semanticLabel: isExpanded
+                                ? 'Collapse panel'
+                                : 'Expand panel',
+                          ),
+                  ),
+                ],
               ),
             ),
           ),

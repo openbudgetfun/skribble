@@ -448,9 +448,15 @@ class _ButtonsGallery extends HookWidget {
                     toggleSelected.value = next;
                   },
                   children: const [
-                    WiredIcon(icon: Icons.format_bold),
-                    WiredIcon(icon: Icons.format_italic),
-                    WiredIcon(icon: Icons.format_underline),
+                    WiredIcon(icon: Icons.format_bold, semanticLabel: 'Bold'),
+                    WiredIcon(
+                      icon: Icons.format_italic,
+                      semanticLabel: 'Italic',
+                    ),
+                    WiredIcon(
+                      icon: Icons.format_underline,
+                      semanticLabel: 'Underline',
+                    ),
                   ],
                 ),
               ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/wired_field_frame.dart';
+import 'package:skribble/src/wired_focus_frame.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -88,12 +90,26 @@ void main() {
       expect(textField.readOnly, isTrue);
     });
 
-    testWidgets('has reduced opacity when disabled', (tester) async {
+    testWidgets('gives up its fill when disabled', (tester) async {
       await pumpSubject(tester, enabled: false);
-      final opacity = tester.widget<AnimatedOpacity>(
-        find.byType(AnimatedOpacity),
+      final frame = tester.widget<WiredFieldFrame>(
+        find.byType(WiredFieldFrame),
       );
-      expect(opacity.opacity, 0.4);
+      expect(frame.enabled, isFalse);
+      final canvas = tester.widget<WiredCanvas>(find.byType(WiredCanvas).first);
+      expect(canvas.fillerType, RoughFilter.noFiller);
+    });
+
+    testWidgets('wears a ring while it has focus', (tester) async {
+      await pumpSubject(tester);
+      bool ringed() => tester
+          .widget<WiredFocusFrame>(find.byType(WiredFocusFrame).first)
+          .focused!;
+      expect(ringed(), isFalse);
+
+      await tester.tap(find.byType(WiredCupertinoTextField));
+      await tester.pump();
+      expect(ringed(), isTrue);
     });
 
     testWidgets('uses provided controller', (tester) async {

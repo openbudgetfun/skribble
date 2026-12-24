@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
@@ -82,6 +83,150 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(pressed, isTrue);
+    });
+  });
+
+  group('WiredMenuBar from the keyboard', () {
+    late List<String> pressed;
+
+    Future<void> pump(
+      WidgetTester tester, {
+      TextDirection textDirection = TextDirection.ltr,
+    }) async {
+      pressed = [];
+      WiredMenuItemButton item(String name) => WiredMenuItemButton(
+        onPressed: () => pressed.add(name),
+        child: Text(name),
+      );
+      await pumpWired(
+        tester,
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            WiredMenuBar(
+              children: [
+                WiredSubmenuButton(
+                  menuChildren: [item('New'), item('Open')],
+                  child: const Text('File'),
+                ),
+                WiredSubmenuButton(
+                  menuChildren: [item('Undo'), item('Redo')],
+                  child: const Text('Edit'),
+                ),
+                item('Help'),
+              ],
+            ),
+            WiredButton(
+              onPressed: () => pressed.add('After'),
+              child: const Text('After'),
+            ),
+          ],
+        ),
+        textDirection: textDirection,
+      );
+    }
+
+    Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+    }
+
+    /// Whether the focus is on the place on the bar called [name].
+    bool isOn(WidgetTester tester, String name) => tester
+        .getSemantics(find.text(name))
+        .getSemanticsData()
+        .flagsCollection
+        .isFocused
+        .toBoolOrNull()!;
+
+    testWidgets('takes one Tab, and the arrows go round it', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester);
+      expect(isOn(tester, 'File'), isFalse);
+      await press(tester, LogicalKeyboardKey.tab);
+      expect(isOn(tester, 'File'), isTrue);
+      await press(tester, LogicalKeyboardKey.arrowRight);
+      expect(isOn(tester, 'File'), isFalse);
+      expect(isOn(tester, 'Edit'), isTrue);
+      await press(tester, LogicalKeyboardKey.arrowRight);
+      expect(isOn(tester, 'Help'), isTrue);
+      await press(tester, LogicalKeyboardKey.arrowRight);
+      expect(isOn(tester, 'File'), isTrue);
+      await press(tester, LogicalKeyboardKey.arrowLeft);
+      expect(isOn(tester, 'Help'), isTrue);
+
+      await press(tester, LogicalKeyboardKey.tab);
+      expect(isOn(tester, 'Help'), isFalse);
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(pressed, ['After']);
+      semantics.dispose();
+    });
+
+    testWidgets('opens a menu, picks from it, and comes back', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester);
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.arrowRight);
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(find.text('Undo'), findsOneWidget);
+      expect(find.text('New'), findsNothing);
+
+      await press(tester, LogicalKeyboardKey.arrowDown);
+      await press(tester, LogicalKeyboardKey.arrowDown);
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(pressed, ['Redo']);
+      expect(find.text('Redo'), findsNothing);
+      expect(isOn(tester, 'Edit'), isTrue);
+      semantics.dispose();
+    });
+
+    testWidgets('Escape closes the menu and puts the focus back', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester);
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.arrowDown);
+      expect(find.text('New'), findsOneWidget);
+      await press(tester, LogicalKeyboardKey.escape);
+      expect(find.text('New'), findsNothing);
+      expect(isOn(tester, 'File'), isTrue);
+      semantics.dispose();
+    });
+
+    testWidgets('a button with no menu does its work', (tester) async {
+      await pump(tester);
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.arrowLeft);
+      await press(tester, LogicalKeyboardKey.space);
+      expect(pressed, ['Help']);
+    });
+
+    testWidgets('the arrows follow the reading direction', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester, textDirection: TextDirection.rtl);
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.arrowLeft);
+      expect(isOn(tester, 'Edit'), isTrue);
+      semantics.dispose();
+    });
+
+    testWidgets('an empty bar is no stop at all', (tester) async {
+      var after = 0;
+      await pumpWired(
+        tester,
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const WiredMenuBar(children: []),
+            WiredButton(onPressed: () => after++, child: const Text('After')),
+          ],
+        ),
+      );
+      await press(tester, LogicalKeyboardKey.tab);
+      await press(tester, LogicalKeyboardKey.enter);
+      expect(after, 1);
+      expect(tester.takeException(), isNull);
     });
   });
 

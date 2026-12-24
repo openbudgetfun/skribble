@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
+import 'wired_field_frame.dart';
 import 'wired_selection_handles.dart';
 import 'wired_selection_menu.dart';
 import 'wired_theme.dart';
@@ -11,7 +11,9 @@ import 'wired_theme.dart';
 /// A hand-drawn text field corresponding to Flutter's [CupertinoTextField].
 ///
 /// Wraps a standard [TextField] with a sketchy rounded rectangle border
-/// in a Cupertino-style layout with prefix/suffix support.
+/// in a Cupertino-style layout with prefix/suffix support. Like every skribble
+/// field, it warms under a mouse, wears a ring while it has focus, and loses
+/// its fill when it is switched off.
 class WiredCupertinoTextField extends HookWidget {
   /// Controls the text being edited.
   final TextEditingController? controller;
@@ -101,80 +103,90 @@ class WiredCupertinoTextField extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    // Always call the hook, so supplying or dropping [focusNode] between
+    // builds keeps the hook order stable.
+    final ownFocus = useMemoized(
+      () => FocusNode(debugLabel: 'WiredCupertinoTextField'),
+    );
+    useEffect(() => ownFocus.dispose, [ownFocus]);
+    final focus = focusNode ?? ownFocus;
+    // Switched off, what stands beside the text goes as quiet as the text.
+    Widget beside(Widget child) => enabled
+        ? child
+        : IconTheme.merge(
+            data: IconThemeData(color: theme.disabledTextColor),
+            child: DefaultTextStyle.merge(
+              style: TextStyle(color: theme.disabledTextColor),
+              child: child,
+            ),
+          );
     return buildWiredElement(
-      child: AnimatedOpacity(
-        opacity: enabled ? 1.0 : 0.4,
-        duration: const Duration(milliseconds: 150),
-        child: Stack(
+      child: WiredFieldFrame(
+        focusNode: focus,
+        enabled: enabled,
+        borderRadius: borderRadius,
+        child: Row(
           children: [
-            Positioned.fill(
-              child: WiredCanvas(
-                painter: WiredRoundedRectangleBase(
-                  strokeWidth: theme.controlStrokeWidth,
-                  borderRadius: borderRadius,
-                  fillColor: theme.fillColor,
-                  borderColor: theme.controlBorderColor,
+            if (prefix case final p?)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 12),
+                child: beside(p),
+              ),
+            Expanded(
+              child: TextField(
+                contextMenuBuilder: wiredFieldMenu(context),
+                selectionControls: wiredSelectionHandles(theme.borderColor),
+                controller: controller,
+                focusNode: focus,
+                autofocus: autofocus,
+                readOnly: readOnly,
+                obscureText: obscureText,
+                enabled: enabled,
+                maxLines: maxLines,
+                minLines: minLines,
+                maxLength: maxLength,
+                keyboardType: keyboardType,
+                textInputAction: textInputAction,
+                onChanged: onChanged,
+                onSubmitted: onSubmitted,
+                cursorColor: theme.borderColor,
+                style:
+                    style ??
+                    TextStyle(
+                      // Between a live value and a hint, so it still
+                      // reads as one.
+                      color: enabled
+                          ? theme.textColor
+                          : theme.secondaryTextColor,
+                      fontSize: 16,
+                    ),
+                decoration: InputDecoration(
+                  // Desktop's compact density would take 4 pixels off each side of
+                  // the padding, bringing text within the ink's breathing room.
+                  visualDensity: VisualDensity.standard,
+                  hintText: placeholder,
+                  hintStyle:
+                      placeholderStyle ??
+                      TextStyle(
+                        color: theme.disabledTextColor,
+                        fontSize: 16,
+                      ),
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  contentPadding: padding,
+                  isDense: true,
+                  counterText: '',
                 ),
-                fillerType: RoughFilter.solidFiller,
               ),
             ),
-            Row(
-              children: [
-                if (prefix case final p?)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 12),
-                    child: p,
-                  ),
-                Expanded(
-                  child: TextField(
-                    contextMenuBuilder: wiredFieldMenu(context),
-                    selectionControls: wiredSelectionHandles(theme.borderColor),
-                    controller: controller,
-                    focusNode: focusNode,
-                    autofocus: autofocus,
-                    readOnly: readOnly,
-                    obscureText: obscureText,
-                    enabled: enabled,
-                    maxLines: maxLines,
-                    minLines: minLines,
-                    maxLength: maxLength,
-                    keyboardType: keyboardType,
-                    textInputAction: textInputAction,
-                    onChanged: onChanged,
-                    onSubmitted: onSubmitted,
-                    cursorColor: theme.borderColor,
-                    style:
-                        style ??
-                        TextStyle(color: theme.textColor, fontSize: 16),
-                    decoration: InputDecoration(
-                      // Desktop's compact density would take 4 pixels off each side of
-                      // the padding, bringing text within the ink's breathing room.
-                      visualDensity: VisualDensity.standard,
-                      hintText: placeholder,
-                      hintStyle:
-                          placeholderStyle ??
-                          TextStyle(
-                            color: theme.disabledTextColor,
-                            fontSize: 16,
-                          ),
-                      filled: false,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
-                      contentPadding: padding,
-                      isDense: true,
-                      counterText: '',
-                    ),
-                  ),
-                ),
-                if (suffix case final s?)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 12),
-                    child: s,
-                  ),
-              ],
-            ),
+            if (suffix case final s?)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 12),
+                child: beside(s),
+              ),
           ],
         ),
       ),

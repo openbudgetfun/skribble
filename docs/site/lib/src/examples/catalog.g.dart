@@ -298,7 +298,7 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'switch': ExampleDefinition(
     builder: _switch,
-    source: "HookBuilder(\n  builder: (context) {\n    final enabled = useState(true);\n    return WiredSwitch(\n      value: enabled.value,\n      onChanged: (value) {\n        enabled.value = value;\n      },\n    );\n  },\n)",
+    source: "HookBuilder(\n  builder: (context) {\n    final enabled = useState(true);\n    return WiredSwitch(\n      value: enabled.value,\n      semanticLabel: 'Notifications',\n      onChanged: (value) {\n        enabled.value = value;\n      },\n    );\n  },\n)",
     edits: [],
   ),
   'slider': ExampleDefinition(
@@ -365,13 +365,13 @@ final Map<String, ExampleDefinition> examples = {
   ),
   'cupertino-slider': ExampleDefinition(
     builder: _cupertinoSlider,
-    source: "HookBuilder(\n  builder: (context) {\n    final value = useState(.6);\n    return WiredCupertinoSlider(\n      value: value.value,\n      onChanged: settings.enabled ? (next) => value.value = next : null,\n    );\n  },\n)",
-    edits: [ExampleEdit(144, 160, ExampleParameter.enabled)],
+    source: "HookBuilder(\n  builder: (context) {\n    final value = useState(.6);\n    return WiredCupertinoSlider(\n      value: value.value,\n      semanticLabel: 'Brightness',\n      onChanged: settings.enabled ? (next) => value.value = next : null,\n    );\n  },\n)",
+    edits: [ExampleEdit(179, 195, ExampleParameter.enabled)],
   ),
   'cupertino-switch': ExampleDefinition(
     builder: _cupertinoSwitch,
-    source: "HookBuilder(\n  builder: (context) {\n    final value = useState(true);\n    return WiredCupertinoSwitch(\n      value: value.value,\n      onChanged: settings.enabled ? (next) => value.value = next : null,\n    );\n  },\n)",
-    edits: [ExampleEdit(146, 162, ExampleParameter.enabled)],
+    source: "HookBuilder(\n  builder: (context) {\n    final value = useState(true);\n    return WiredCupertinoSwitch(\n      value: value.value,\n      semanticLabel: 'Aeroplane mode',\n      onChanged: settings.enabled ? (next) => value.value = next : null,\n    );\n  },\n)",
+    edits: [ExampleEdit(185, 201, ExampleParameter.enabled)],
   ),
   'form': ExampleDefinition(
     builder: _form,

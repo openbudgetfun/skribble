@@ -168,11 +168,10 @@ class _Sky extends HookWidget {
     final theme = WiredTheme.of(context);
     final day = _isDay(hour);
     return Semantics(
+      container: true,
       button: true,
       label: 'Daylight',
       value: day ? 'Day' : 'Night',
-      onTap: onFlip,
-      excludeSemantics: true,
       child: WiredActivatable(
         onActivate: onFlip,
         child: SizedBox.square(
@@ -230,9 +229,12 @@ class _TimeField extends HookWidget {
     final paper = active ? theme.markerColor : theme.fillColor;
 
     return Semantics(
+      container: true,
       label: label,
       value: _digits(value),
       selected: active,
+      focusable: true,
+      focused: focused.value,
       onTap: onActivate,
       increasedValue: _digits(_stepped(1)),
       decreasedValue: _digits(_stepped(-1)),

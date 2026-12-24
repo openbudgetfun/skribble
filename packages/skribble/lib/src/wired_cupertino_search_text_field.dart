@@ -2,11 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'canvas/wired_canvas.dart';
-import 'canvas/wired_painter_base.dart';
-import 'rough/skribble_rough.dart';
+import 'generated/skribble_glyphs.g.dart';
 import 'wired_base.dart';
 import 'wired_field_frame.dart';
+import 'wired_icon.dart';
 import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
 
@@ -14,7 +13,7 @@ import 'wired_theme.dart';
 /// `CupertinoSearchTextField`.
 ///
 /// A rounded, stadium-shaped input with a hand-drawn rough border and a
-/// sketchy magnifier glyph prefix. Supports [placeholder], [onChanged],
+/// magnifier, the one `WiredSearchBar` has. Supports [placeholder], [onChanged],
 /// [onSubmitted], and optional custom [prefixWidget] / [suffixWidget].
 ///
 /// The input uses `EditableText` directly, keeping the widget on
@@ -47,8 +46,8 @@ class WiredCupertinoSearchTextField extends HookWidget {
   /// Called when the user submits (done/search key).
   final ValueChanged<String>? onSubmitted;
 
-  /// A widget displayed before the text, defaults to the sketchy
-  /// magnifier glyph.
+  /// A widget displayed before the text. Defaults to a hand-drawn
+  /// magnifier.
   final Widget? prefixWidget;
 
   /// A widget displayed after the text.
@@ -67,9 +66,9 @@ class WiredCupertinoSearchTextField extends HookWidget {
   /// Text input action. Defaults to `TextInputAction.search`.
   final TextInputAction? textInputAction;
 
-  /// The least height of the field. Defaults to 40, a little taller than
-  /// the iOS search field so the text clears the hand-drawn pill, and the
-  /// field grows past it with larger text.
+  /// The least height of the field. Defaults to [kWiredButtonHeight], taller
+  /// than the iOS search field so the text clears the hand-drawn pill and a
+  /// finger finds it. The field grows past it with larger text.
   final double height;
 
   /// Border radius of the field. Defaults to a stadium shape matching
@@ -96,7 +95,7 @@ class WiredCupertinoSearchTextField extends HookWidget {
     this.autofocus = false,
     this.focusNode,
     this.textInputAction,
-    this.height = 40,
+    this.height = kWiredButtonHeight,
     this.borderRadius,
     this.semanticLabel,
   });
@@ -120,8 +119,9 @@ class WiredCupertinoSearchTextField extends HookWidget {
         placeholder != null && effectiveController.text.isEmpty;
 
     return Semantics(
-      label: semanticLabel,
-      textField: true,
+      // One node with the editor's own, which knows that it is a text field.
+      container: true,
+      label: semanticLabel ?? placeholder ?? 'Search',
       enabled: enabled,
       // A disabled field takes neither pointer input nor keyboard focus.
       child: ExcludeFocus(
@@ -132,58 +132,75 @@ class WiredCupertinoSearchTextField extends HookWidget {
             focusNode: effectiveFocusNode,
             enabled: enabled,
             borderRadius: effectiveBorderRadius,
-            child: Padding(
-              padding: kWiredInkPadding,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: height - 16),
-                child: Row(
-                  children: [
-                    prefixWidget ?? const _SearchGlyph(),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Stack(
-                        // The placeholder starts where typed text starts,
-                        // including under right-to-left text.
-                        alignment: AlignmentDirectional.centerStart,
-                        children: [
-                          if (showPlaceholder)
-                            Text(
-                              placeholder!,
-                              style:
-                                  placeholderStyle ??
-                                  TextStyle(
-                                    color: theme.disabledTextColor,
-                                    fontSize: 17,
-                                  ),
-                            ),
-                          EditableText(
-                            controller: effectiveController,
-                            focusNode: effectiveFocusNode,
-                            autofocus: autofocus,
-                            readOnly: !enabled,
-                            style:
-                                style ??
-                                TextStyle(
-                                  color: enabled
-                                      ? theme.textColor
-                                      : theme.secondaryTextColor,
-                                  fontSize: 17,
-                                ),
-                            cursorColor: theme.borderColor,
-                            backgroundCursorColor: theme.disabledTextColor,
-                            onChanged: enabled ? onChanged : null,
-                            onSubmitted: enabled ? onSubmitted : null,
-                            textInputAction:
-                                textInputAction ?? TextInputAction.search,
+            // The magnifier and the padding belong to the field, so a tap
+            // anywhere on the paper starts typing.
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              excludeFromSemantics: true,
+              onTap: effectiveFocusNode.requestFocus,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: height - 16),
+                  child: Row(
+                    children: [
+                      prefixWidget ??
+                          WiredSvgIcon(
+                            data: SkribbleGlyphs.search,
+                            color: theme.disabledTextColor,
+                            size: wiredIconSize(context, 20),
                           ),
-                        ],
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Stack(
+                          // The placeholder starts where typed text starts,
+                          // including under right-to-left text.
+                          alignment: AlignmentDirectional.centerStart,
+                          children: [
+                            if (showPlaceholder)
+                              ExcludeSemantics(
+                                child: Text(
+                                  placeholder!,
+                                  style:
+                                      placeholderStyle ??
+                                      TextStyle(
+                                        color: theme.disabledTextColor,
+                                        fontSize: 16,
+                                      ),
+                                ),
+                              ),
+                            EditableText(
+                              controller: effectiveController,
+                              focusNode: effectiveFocusNode,
+                              autofocus: autofocus,
+                              readOnly: !enabled,
+                              style:
+                                  style ??
+                                  TextStyle(
+                                    color: enabled
+                                        ? theme.textColor
+                                        : theme.secondaryTextColor,
+                                    fontSize: 16,
+                                  ),
+                              cursorColor: theme.borderColor,
+                              backgroundCursorColor: theme.disabledTextColor,
+                              onChanged: enabled ? onChanged : null,
+                              onSubmitted: enabled ? onSubmitted : null,
+                              textInputAction:
+                                  textInputAction ?? TextInputAction.search,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    if (suffixWidget != null) ...[
-                      const SizedBox(width: 6),
-                      suffixWidget!,
+                      if (suffixWidget != null) ...[
+                        const SizedBox(width: 6),
+                        suffixWidget!,
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -192,70 +209,4 @@ class WiredCupertinoSearchTextField extends HookWidget {
       ),
     );
   }
-}
-
-/// Default prefix glyph: a hand-drawn magnifying glass drawn with the
-/// rough engine (a wobbly circle plus a short handle line).
-class _SearchGlyph extends HookWidget {
-  const _SearchGlyph();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = WiredTheme.of(context);
-    return SizedBox(
-      width: wiredIconSize(context, 18),
-      height: wiredIconSize(context, 18),
-      child: WiredCanvas(
-        painter: _RoughMagnifierPainter(borderColor: theme.disabledTextColor),
-        fillerType: RoughFilter.noFiller,
-      ),
-    );
-  }
-}
-
-/// Paints a rough magnifier: circle lens plus a diagonal handle.
-class _RoughMagnifierPainter extends WiredPainterBase {
-  final Color borderColor;
-
-  const _RoughMagnifierPainter({required this.borderColor});
-
-  @override
-  RoughDrawing prepare(Size size, DrawConfig drawConfig, Filler filler) {
-    final generator = Generator(drawConfig, filler);
-
-    final lens = generator.circle(
-      size.width * 0.38,
-      size.height * 0.38,
-      size.shortestSide * 0.62,
-    );
-    final handle = generator.line(
-      size.width * 0.62,
-      size.height * 0.62,
-      size.width * 0.92,
-      size.height * 0.92,
-    );
-    return RoughDrawing(
-      Drawable(options: drawConfig, sets: [...lens.sets, ...handle.sets]),
-      WiredBase.pathPainter(1.4, color: borderColor),
-      WiredBase.fillPainter(borderColor),
-    );
-  }
-
-  @override
-  void paintRough(
-    Canvas canvas,
-    Size size,
-    DrawConfig drawConfig,
-    Filler filler,
-  ) {
-    prepare(size, drawConfig, filler).paint(canvas);
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is _RoughMagnifierPainter && other.borderColor == borderColor;
-
-  @override
-  int get hashCode => borderColor.hashCode;
 }

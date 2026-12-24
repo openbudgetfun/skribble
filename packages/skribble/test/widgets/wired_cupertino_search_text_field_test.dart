@@ -118,10 +118,7 @@ void main() {
 
     testWidgets('shows the default sketchy magnifier glyph', (tester) async {
       await pumpSubject(tester);
-      final glyph = find.byWidgetPredicate(
-        (w) => w.runtimeType.toString() == '_SearchGlyph',
-      );
-      expect(glyph, findsOneWidget);
+      expect(find.byType(WiredSvgIcon), findsOneWidget);
     });
 
     testWidgets('replaces magnifier with a custom prefix', (tester) async {
@@ -131,9 +128,7 @@ void main() {
       );
       expect(find.byKey(const Key('prefix')), findsOneWidget);
       expect(
-        find.byWidgetPredicate(
-          (w) => w.runtimeType.toString() == '_SearchGlyph',
-        ),
+        find.byType(WiredSvgIcon),
         findsNothing,
       );
     });

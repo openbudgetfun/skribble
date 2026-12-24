@@ -116,6 +116,7 @@ class WiredCombo<T> extends HookWidget {
 
     return buildWiredElement(
       child: Semantics(
+        container: true,
         button: true,
         enabled: items.isNotEmpty,
         expanded: open.value,

@@ -461,15 +461,18 @@ class NavigationPage extends HookWidget {
                           children: [
                             IconButton(
                               onPressed: () {},
+                              tooltip: 'Menu',
                               icon: const WiredIcon(icon: Icons.menu),
                             ),
                             const Spacer(),
                             IconButton(
                               onPressed: () {},
+                              tooltip: 'Search',
                               icon: const WiredIcon(icon: Icons.search),
                             ),
                             IconButton(
                               onPressed: () {},
+                              tooltip: 'More',
                               icon: const WiredIcon(icon: Icons.more_vert),
                             ),
                           ],

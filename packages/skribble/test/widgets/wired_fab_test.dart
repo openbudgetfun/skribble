@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/wired_activatable.dart';
 
 import '../helpers/finders.dart';
 import '../helpers/pump_app.dart';
@@ -324,8 +325,13 @@ void main() {
         WiredFloatingActionButton.small(icon: Icons.add, onPressed: () {}),
       );
       expect(
-        tester.getSize(find.byType(WiredFloatingActionButton)),
+        tester.getSize(find.byType(WiredActivatable)),
         const Size(40, 40),
+      );
+      // The drawing is small, and the room it answers taps in isn't.
+      expect(
+        tester.getSize(find.byType(WiredFloatingActionButton)),
+        const Size.square(kWiredMinTapTarget),
       );
       expect(tester.widget<WiredIcon>(find.byType(WiredIcon)).size, 20);
 

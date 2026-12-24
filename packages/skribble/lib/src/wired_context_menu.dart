@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -11,8 +12,9 @@ import 'wired_theme.dart';
 /// A hand-drawn context menu, corresponding to `CupertinoContextMenu`.
 ///
 /// Long-pressing [child], or right-clicking it with a mouse, opens a menu of
-/// [actions] on the theme's paper,
-/// below the child, or above it when there is no room below. The menu is a
+/// [actions] on the theme's paper, below the child, or above it when there is
+/// no room below. While something in the child has keyboard focus, the menu key
+/// and Shift+F10 open it too, so give the child a focusable control. The menu is a
 /// modal route: it stays inside the screen's safe area, traps focus, and
 /// closes on a tap outside it, the Escape key, or the system back gesture.
 /// Activating an action closes the menu, then calls its
@@ -38,12 +40,21 @@ class WiredContextMenu extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    void open() => _showMenu(context);
     return buildWiredElement(
-      child: GestureDetector(
-        onLongPress: () => _showMenu(context),
-        // A right-click or a two-finger trackpad tap on desktop and web.
-        onSecondaryTap: () => _showMenu(context),
-        child: child,
+      // While something in the child has focus, the keys that open a context
+      // menu open this one.
+      child: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.contextMenu): open,
+          const SingleActivator(LogicalKeyboardKey.f10, shift: true): open,
+        },
+        child: GestureDetector(
+          onLongPress: open,
+          // A right-click or a two-finger trackpad tap on desktop and web.
+          onSecondaryTap: open,
+          child: child,
+        ),
       ),
     );
   }

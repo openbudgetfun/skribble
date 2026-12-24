@@ -26,6 +26,35 @@ void main() {
       expect(find.text('Long press me'), findsOneWidget);
     });
 
+    testWidgets('opens with the keys for a context menu', (tester) async {
+      await pumpApp(
+        tester,
+        Center(
+          child: WiredContextMenu(
+            actions: const [WiredContextMenuAction(label: 'Copy')],
+            child: WiredButton(onPressed: () {}, child: const Text('Note')),
+          ),
+        ),
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.contextMenu);
+      await tester.pumpAndSettle();
+      expect(find.text('Copy'), findsNothing);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.contextMenu);
+      await tester.pumpAndSettle();
+      expect(find.text('Copy'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('Copy'), findsNothing);
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+      await tester.sendKeyEvent(LogicalKeyboardKey.f10);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+      await tester.pumpAndSettle();
+      expect(find.text('Copy'), findsOneWidget);
+    });
+
     testWidgets('shows menu on long press', (tester) async {
       await pumpApp(
         tester,

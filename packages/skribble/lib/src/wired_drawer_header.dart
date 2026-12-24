@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_base.dart';
 import 'wired_palette.dart';
+import 'wired_tap_row.dart';
 import 'wired_theme.dart';
 
 /// The colour a header wears on its own: a splash of the second wash (sky in
@@ -171,9 +172,8 @@ class WiredUserAccountsDrawerHeader extends HookWidget {
                 ),
               ),
             // Content
-            GestureDetector(
+            WiredTapRow(
               onTap: onDetailsPressed,
-              behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: Column(

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -58,15 +56,12 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
     final theme = WiredTheme.of(context);
     return Semantics(
       label: semanticLabel ?? 'Tab bar',
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Stack(
         children: [
           ConstrainedBox(
-            // The ink line below takes the rest, so the bar is at least
-            // [preferredSize] tall, and exactly that in a fixed slot.
-            constraints: BoxConstraints(
-              minHeight: math.max(0, height - theme.inkExtent),
-            ),
+            // The tabs reach down over the ink line, which is part of the
+            // bar's height, so a finger has all of [preferredSize] to land on.
+            constraints: BoxConstraints(minHeight: height),
             // The tallest label sets the row's height, and every tab
             // stretches to it, so their underlines line up.
             child: IntrinsicHeight(
@@ -81,18 +76,23 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
               ),
             ),
           ),
-          SizedBox(
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
             height: theme.inkExtent,
-            child: WiredCanvas(
-              painter: WiredLineBase(
-                strokeWidth: theme.surfaceStrokeWidth,
-                x1: 0,
-                y1: 0,
-                x2: double.infinity,
-                y2: 0,
-                borderColor: theme.surfaceBorderColor(),
+            child: IgnorePointer(
+              child: WiredCanvas(
+                painter: WiredLineBase(
+                  strokeWidth: theme.surfaceStrokeWidth,
+                  x1: 0,
+                  y1: 0,
+                  x2: double.infinity,
+                  y2: 0,
+                  borderColor: theme.surfaceBorderColor(),
+                ),
+                fillerType: RoughFilter.noFiller,
               ),
-              fillerType: RoughFilter.noFiller,
             ),
           ),
         ],
@@ -117,8 +117,10 @@ class WiredTabBar extends HookWidget implements PreferredSizeWidget {
         onActivate: () => onTap?.call(index),
         // Transparent paint makes the whole cell, not just its letters,
         // respond to a tap.
-        child: ColoredBox(
+        child: Container(
           color: const Color(0x00000000),
+          // The room the ink line takes at the bottom of the bar.
+          padding: EdgeInsets.only(bottom: theme.inkExtent),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

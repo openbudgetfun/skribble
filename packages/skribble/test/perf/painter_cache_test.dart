@@ -374,8 +374,8 @@ void main() {
           RoughGenerationCounter.generations,
           0,
           reason:
-              'WiredGlassInkBase and _RoughMagnifierPainter implement prepare() '
-              'and must not regenerate on rebuild or repaint',
+              'WiredGlassInkBase and the ink and magnifier of the field are '
+              'prepared once and must not regenerate on rebuild or repaint',
         );
       },
     );

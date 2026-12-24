@@ -136,6 +136,7 @@ WiredListTile(
 
 - Horizontal padding is 16px; vertical padding is `minVerticalPadding`, 12px.
 - With `onTap`, the row colours in under the mouse and when it is held, on a slip of paper with rounded corners, and wears the [focus ring](../core/theme-system#how-controls-answer) along its edge.
+- With `onTap`, a screen reader hears the whole row as one button. A `semanticLabel` replaces the title and subtitle; leave it out to have them read. Without `onTap`, the row is only words.
 - `enabled: false` mutes the title, the subtitle, and any icon that takes the ambient colour, and drops the tap.
 - With large text the icons grow up to 1.6 times, and the room above and below the words grows, too.
 - The divider uses the surface pen, and starts and ends with the content.
@@ -145,6 +146,8 @@ WiredListTile(
 ## WiredExpansionTile
 
 An expansion tile that opens to reveal its children under a bold title. The arrow turns on tap. A hand-drawn rule under the tile starts and ends with the title; pass `showDivider: false` to the last tile of a card or a list, where the frame already closes the group.
+
+The title is a button that says whether the tile is open. The children answer for themselves, so a control inside is still found on its own.
 
 ```dart
 // Live example: expansion-tile
@@ -249,6 +252,7 @@ HookBuilder(
 - `selected` accepts any date `DateTime.tryParse` reads, such as `20260909` or `2026-09-09`; `onSelected` reports `YYYYMMDD`.
 - The calendar follows `selected`: a new value from the parent moves the mark and shows that date's month.
 - Every day is a button for screen readers, named by its full date (`Wednesday, September 9, 2026`) and reporting whether it is selected. The `<<` and `>>` controls are announced as `Previous month` and `Next month`.
+- The days are one stop for the Tab key. The arrow keys move between them and across months, and Enter or Space picks one, as in `WiredCalendarDatePicker`.
 - Days are counted on the calendar, not in 24-hour steps, so months that cross a daylight-saving change list every day once and keep their selection marked.
 - Text and the selection circle use the theme's `textColor` and `borderColor`, and the widget no longer needs a Material ancestor.
 

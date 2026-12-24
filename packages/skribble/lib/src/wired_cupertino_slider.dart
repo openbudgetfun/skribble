@@ -59,7 +59,7 @@ class WiredCupertinoSlider extends HookWidget {
 
   static const double _trackHeight = 4.0;
   static const double _thumbSize = 28.0;
-  static const double _sliderHeight = 36.0;
+  static const double _sliderHeight = kWiredButtonHeight;
 
   /// Creates a hand-drawn Cupertino-style slider.
   const WiredCupertinoSlider({

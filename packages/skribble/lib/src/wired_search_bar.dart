@@ -61,50 +61,63 @@ class WiredSearchBar extends HookWidget {
         focusNode: focus,
         borderRadius: const BorderRadius.all(Radius.circular(24)),
         alignment: Alignment.center,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              leading ??
-                  WiredSvgIcon(
-                    data: SkribbleGlyphs.search,
-                    color: theme.disabledTextColor,
-                    size: wiredIconSize(context, 20),
+        child: Row(
+          children: [
+            // The icon and the padding belong to the field, so a tap
+            // anywhere on the paper starts typing.
+            Expanded(
+              child: TextField(
+                contextMenuBuilder: wiredFieldMenu(context),
+                selectionControls: wiredSelectionHandles(theme.borderColor),
+                focusNode: focus,
+                controller: controller,
+                // Every border and the fill are spelled out: the Material
+                // bridge theme supplies outlined, filled defaults that
+                // would otherwise draw a second box inside the ink.
+                decoration: InputDecoration(
+                  // Desktop's compact density would take 4 pixels off each side of
+                  // the padding, bringing text within the ink's breathing room.
+                  visualDensity: VisualDensity.standard,
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  hintText: hintText ?? 'Search...',
+                  hintStyle: TextStyle(color: theme.disabledTextColor),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                  prefixIconConstraints: const BoxConstraints(),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 16,
+                      // The field adds the other 4 of the gap itself.
+                      end: 4,
+                    ),
+                    child:
+                        leading ??
+                        WiredSvgIcon(
+                          data: SkribbleGlyphs.search,
+                          color: theme.disabledTextColor,
+                          size: wiredIconSize(context, 20),
+                        ),
                   ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextField(
-                  contextMenuBuilder: wiredFieldMenu(context),
-                  selectionControls: wiredSelectionHandles(theme.borderColor),
-                  focusNode: focus,
-                  controller: controller,
-                  // Every border and the fill are spelled out: the Material
-                  // bridge theme supplies outlined, filled defaults that
-                  // would otherwise draw a second box inside the ink.
-                  decoration: InputDecoration(
-                    // Desktop's compact density would take 4 pixels off each side of
-                    // the padding, bringing text within the ink's breathing room.
-                    visualDensity: VisualDensity.standard,
-                    filled: false,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    disabledBorder: InputBorder.none,
-                    hintText: hintText ?? 'Search...',
-                    hintStyle: TextStyle(color: theme.disabledTextColor),
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  style: TextStyle(color: theme.textColor),
-                  autofocus: autoFocus,
-                  onTap: onTap,
-                  onChanged: onChanged,
-                  onSubmitted: onSubmitted,
                 ),
+                style: TextStyle(color: theme.textColor),
+                autofocus: autoFocus,
+                onTap: onTap,
+                onChanged: onChanged,
+                onSubmitted: onSubmitted,
               ),
-              if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-            ],
-          ),
+            ),
+            if (trailing != null)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 8, end: 16),
+                child: trailing,
+              )
+            else
+              const SizedBox(width: 16),
+          ],
         ),
       ),
     );
