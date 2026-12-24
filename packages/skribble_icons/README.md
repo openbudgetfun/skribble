@@ -2,6 +2,8 @@
 
 Every skribble hand-drawn icon set behind one import.
 
+![Three rows of icon tiles in six colours: Lucide outlines, solid Boxicons, and brand marks, over a meadow with a squirrel](https://github.com/user-attachments/assets/32e59d43-1e25-4f39-8a3b-2b1972933bb6)
+
 The third-party sets live in separate packages so an app only pays for the artwork it renders. skribble's own glyphs ship with the core package. This package depends on every set, re-exports their catalogs, and adds a cross-set lookup.
 
 | Set            | Package                   | Names  | Style                   | License    |

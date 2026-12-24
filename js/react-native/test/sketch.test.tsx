@@ -1,7 +1,7 @@
 import { sketch } from "@skribble.dev/rough";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Sketch, useSketch } from "../src/index.js";
+import { Sketch, skribbleTheme, useSketch } from "../src/index.js";
 
 const shape = { type: "ellipse", x: 50, y: 25, width: 90, height: 40 } as const;
 
@@ -36,6 +36,15 @@ describe("<Sketch> on React Native", () => {
   it("passes other props to the Svg", () => {
     const html = renderToStaticMarkup(<Sketch shape={shape} width={100} height={50} color="tomato" />);
     expect(html).toContain('color="tomato"');
+  });
+
+  it.each(["light", "dark"] as const)("inks and fills with skribble's colours on %s paper", (appearance) => {
+    const theme = skribbleTheme({ appearance });
+    const options = theme.action();
+    const html = renderToStaticMarkup(<Sketch shape={shape} width={100} height={50} {...options} />);
+    expect(html).toContain(`fill="${theme.accent}"`);
+    expect(html).toContain(`fill="${theme.ink}"`);
+    expect(html).not.toContain("currentColor");
   });
 
   it("memoises through useSketch", () => {

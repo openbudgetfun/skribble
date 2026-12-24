@@ -41,11 +41,11 @@ Notebook is the default across skribble. Start with white paper, deep indigo tex
 
 <!-- {@docsDesignTokens} -->
 
-Platform design constants come from one authored file, `design/tokens.json`: the named sRGB swatches (with the Display P3 `oklch()` upgrades Jaspr uses), the five colourways and their light and dark roles, the base stroke width and pen role factors, outline softening weights, tint amounts and night-tint parameters, roughness presets, the default font family name, shared corner radii, Flutter's ink and button padding, and the shared motion durations. Generated constants live in `packages/skribble/lib/src/design_tokens.g.dart`, `packages/skribble_jaspr/lib/src/design_tokens.g.dart`, and `rust/core/src/tokens.rs`.
+Platform design constants come from one authored file, `design/tokens.json`: the named sRGB swatches (with the Display P3 `oklch()` upgrades Jaspr uses), the five colourways and their light and dark roles, the base stroke width and pen role factors, outline softening weights, tint amounts and night-tint parameters, roughness presets, the default font family name, shared corner radii, Flutter's ink and button padding, and the shared motion durations. Generated constants live in `packages/skribble/lib/src/design_tokens.g.dart`, `packages/skribble_jaspr/lib/src/design_tokens.g.dart`, `rust/core/src/tokens.rs`, and `js/rough/src/tokens.ts`.
 
 Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them, and `--check` (or `lint:tokens`, part of `lint:all` and `fix:all`) to verify they are current. A look change starts in `design/tokens.json`: change the value there, regenerate, and commit the generated files. Never edit a generated constants file by hand. Where a platform deliberately differs from Flutter, such as Jaspr's CSS spacing units, the value stays hand-written beside that platform's code. A swatch with a `p3` value needs both its `hex` and `p3` changed together; the generator rejects a `p3` lightness, hue, or chroma that no longer matches its `hex`.
 
-The lettering web pages embed is generated too. `dart run tool/sync_web_font.dart` (also part of `fix:tokens` and `lint:tokens`) reads `SkribbleNoto-Regular.ttf` and `design/fonts/SkribbleNoto-core.woff2`, and writes the font constants for Jaspr, Rust, and JavaScript and the block in `docs/site/web/index.html`. When the TTF changes, run it with `--subset` inside `devenv shell` to rebuild the WOFF2 first; the check fails until you do.
+The lettering web pages embed is generated too. `dart run tool/sync_web_font.dart` (also part of `fix:tokens` and `lint:tokens`) reads `SkribbleNoto-Regular.ttf` and `design/fonts/SkribbleNoto-core.woff2`, and writes the font constants for Jaspr, Rust, and JavaScript and the block in the documentation's and the storybook's `web/index.html`. The same command copies the loading screen that visitors see before Flutter's first frame from `docs/site/web/index.html` to the storybook's page, so change it in the documentation's page only. When the TTF changes, run it with `--subset` inside `devenv shell` to rebuild the WOFF2 first; the check fails until you do.
 
 <!-- {/docsDesignTokens} -->
 
@@ -69,10 +69,11 @@ To change a component's look:
 1. Change shared values in `design/tokens.json` first and run `fix:tokens` (or `dart run tool/sync_design_tokens.dart`). Never edit a generated token file by hand.
 2. Make the change in Flutter (`packages/skribble`). Run `flutter test test/design/component_parity_test.dart` in `packages/skribble`; it fails until the fixture is re-recorded.
 3. Re-record the fixture from Flutter's widgets with `UPDATE_COMPONENT_PARITY=1 flutter test test/design/component_parity_test.dart` in `packages/skribble`, and commit `design/component-parity.json`.
-4. Update `packages/skribble_jaspr` and the Rust crates until their parity tests pass:
+4. Update `packages/skribble_jaspr`, the Rust crates, and `@skribble.dev/rough`'s theme until their parity tests pass:
    - `packages/skribble_jaspr/test/component_parity_test.dart` checks the stylesheet and rendered markup;
    - `rust/core/tests/component_parity.rs` checks the public recipes and theme maths;
-   - `rust/leptoskit/tests/component_parity.rs` checks rendered output for representative components.
+   - `rust/leptoskit/tests/component_parity.rs` checks rendered output for representative components;
+   - `js/rough/test/theme.test.ts` checks `skribbleTheme()`'s card, field, and button pens and its theme maths.
 5. Update the documentation and any known differences as described below.
 
 The tests allow at most one 8-bit step per channel for OKLab rounding; everything else must match exactly. Each parity test has one explicit known-differences list of case, property, the platform's current value, and a one-line reason. The test asserts that each listed difference still has its current value, so fixing a difference fails until its entry is removed, and an entry for a case the test does not check fails too. Each test also has an explicit unsupported list with a reason for fixture cases the platform has no component for, and an accounting check that every fixture case is checked, a known difference, unsupported, or (for Rust) checked in the other crate; an unaccounted case fails the test. Do not loosen the comparison to hide a new difference: either match Flutter or add a documented entry and call it out in the pull request. Do not change any platform's rendering in a test-only change.

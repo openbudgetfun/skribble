@@ -37,6 +37,17 @@ export {
   skribbleFontStack,
   type SkribbleFontOptions,
 } from "@skribble.dev/rough/font";
+/**
+ * skribble's colours: paper, ink, and washes for the page, and the pens for
+ * its cards, controls, and buttons. See `@skribble.dev/rough/theme`.
+ */
+export { mixColors, skribblePalette, skribbleTheme } from "@skribble.dev/rough/theme";
+export type {
+  SkribbleAppearance,
+  SkribbleColorway,
+  SkribbleTheme,
+  SkribbleThemeOptions,
+} from "@skribble.dev/rough/theme";
 
 /**
  * Sketches [shape] with [options] as a computed ref that follows both.

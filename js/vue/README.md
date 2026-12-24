@@ -10,7 +10,9 @@ npm install @skribble.dev/vue
 
 ```html
 <script setup>
-import { Sketch } from "@skribble.dev/vue";
+import { Sketch, skribbleTheme } from "@skribble.dev/vue";
+
+const theme = skribbleTheme();
 </script>
 
 <template>
@@ -19,7 +21,7 @@ import { Sketch } from "@skribble.dev/vue";
     :height="60"
     :shape="{ type: 'curve', points: [[4, 50], [40, 10], [80, 40], [116, 12]], arrowhead: true }"
     label="Points to the sign-up form"
-    style="color: tomato"
+    :style="{ color: theme.accent }"
   />
 </template>
 ```
@@ -30,6 +32,48 @@ import { Sketch } from "@skribble.dev/vue";
 - Colours default to `currentColor`. Without a `label`, `title`, or `description` the sketch is decorative; otherwise it is `role="img"` — `label` sets `aria-label`, `title` renders a `<title>` element (the browser's hover tooltip), and `description` renders a `<desc>`.
 - Other attributes fall through to the `<svg>`.
 - The `SketchProps` interface is exported for wrapper components.
+
+## skribble's colours
+
+<!-- {=npmThemeIntro} -->
+
+`skribbleTheme()` gives a drawing the same colours as skribble's Flutter widgets: white paper and indigo ink, or an indigo night with `appearance: "dark"`. Pick one of five colourways with `colorway`: `"sunny"` (the default), `"berry"`, `"ocean"`, `"citrus"`, or the muted `"quiet"`.
+
+<!-- {/npmThemeIntro} -->
+
+```html
+<script setup>
+import { Sketch, skribbleTheme } from "@skribble.dev/vue";
+
+const theme = skribbleTheme();
+const plots = ["Herbs", "Tulips", "Peas"];
+</script>
+
+<template>
+  <div v-for="(name, i) in plots" :key="name" class="plot" :style="{ color: theme.onColor(theme.accentAt(i)) }">
+    <Sketch
+      :width="160"
+      :height="100"
+      :seed="i + 1"
+      :shape="{ type: 'roundedRectangle', x: 4, y: 4, width: 152, height: 92, radius: theme.radii.card }"
+      v-bind="theme.surface(theme.accentAt(i))"
+    />
+    <h3>{{ name }}</h3>
+  </div>
+</template>
+
+<style scoped>
+.plot { position: relative; width: 160px; height: 100px; }
+.plot svg { position: absolute; }
+.plot h3 { position: relative; margin: 0; padding: 16px 20px; }
+</style>
+```
+
+<!-- {=npmThemeComponents} -->
+
+Spread `theme.surface(wash)`, `theme.control()`, or `theme.action()` over a sketch to ink and fill it as skribble does a card, a field, or its one loud button. The table of colours is in the [`@skribble.dev/rough` README](https://github.com/openbudgetfun/skribble/tree/main/js/rough#skribbles-colours).
+
+<!-- {/npmThemeComponents} -->
 
 ## `useSketch`
 

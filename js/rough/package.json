@@ -29,6 +29,9 @@
     "*": {
       "font": [
         "./dist/font.d.ts"
+      ],
+      "theme": [
+        "./dist/theme.d.ts"
       ]
     }
   },
@@ -51,6 +54,16 @@
       "require": {
         "types": "./dist/cjs/font.d.ts",
         "default": "./dist/cjs/font.js"
+      }
+    },
+    "./theme": {
+      "import": {
+        "types": "./dist/theme.d.ts",
+        "default": "./dist/theme.js"
+      },
+      "require": {
+        "types": "./dist/cjs/theme.d.ts",
+        "default": "./dist/cjs/theme.js"
       }
     },
     "./package.json": "./package.json"

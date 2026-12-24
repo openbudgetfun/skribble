@@ -3209,8 +3209,47 @@ main:has(> .closing) + .site-footer > .meadow {
   justify-items: center;
   gap: 18px;
   width: var(--page);
-  margin: clamp(48px, 10vw, 120px) auto;
+  margin: clamp(32px, 5vw, 64px) auto clamp(48px, 8vw, 96px);
   text-align: center;
+}
+
+/* The rubbed-out drawing, as wide as a phone and a little over half the page
+   on a desktop. */
+.erased {
+  grid-area: auto;
+  position: static;
+  width: min(660px, 100%);
+  margin: 0;
+  --pen: 2.6px;
+}
+
+.erased .rubbed {
+  fill: none;
+  stroke-width: 36;
+}
+
+.erased .rubbed .edge {
+  stroke-width: 13;
+}
+
+.lost p {
+  max-width: 30em;
+  text-wrap: balance;
+}
+
+.erased .pencilled path.nib {
+  fill: color-mix(in oklab, var(--ink) 66%, var(--paper));
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .erased .eraser {
+    animation: rub 0.5s ease-in-out 3 alternate;
+  }
+}
+
+@keyframes rub {
+  from { transform: translate(-46px, 6px); }
 }
 
 .lost h1 {

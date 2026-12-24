@@ -9,18 +9,18 @@ npm install @skribble.dev/react-native react-native-svg
 ## `<Sketch>`
 
 ```jsx
-import { Sketch } from "@skribble.dev/react-native";
+import { Sketch, skribbleTheme } from "@skribble.dev/react-native";
+import { useColorScheme } from "react-native";
 
-export function Badge() {
+export function Sun() {
+  const theme = skribbleTheme({ appearance: useColorScheme() === "dark" ? "dark" : "light" });
   return (
     <Sketch
-      width={120}
-      height={60}
-      color="#2a1a40"
-      shape={{ type: "roundedRectangle", x: 4, y: 4, width: 112, height: 52, radius: 12 }}
-      fill="#fadb2c"
-      fillStyle="hachure"
-      label="New"
+      width={80}
+      height={80}
+      shape={{ type: "circle", x: 40, y: 40, diameter: 68 }}
+      {...theme.action(theme.accentAt(0))}
+      label="Sunny"
     />
   );
 }
@@ -35,6 +35,44 @@ export function Badge() {
 Requires React 19 or newer on React Native 0.76 or newer.
 
 - `useSketch(shape, options)` returns the drawing if you want to paint the paths yourself.
+
+## skribble's colours
+
+<!-- {=npmThemeIntro} -->
+
+`skribbleTheme()` gives a drawing the same colours as skribble's Flutter widgets: white paper and indigo ink, or an indigo night with `appearance: "dark"`. Pick one of five colourways with `colorway`: `"sunny"` (the default), `"berry"`, `"ocean"`, `"citrus"`, or the muted `"quiet"`.
+
+<!-- {/npmThemeIntro} -->
+
+```jsx
+import { Sketch, skribbleTheme } from "@skribble.dev/react-native";
+import { StyleSheet, Text, View } from "react-native";
+
+const theme = skribbleTheme();
+
+export function Plot({ name, index }) {
+  const wash = theme.accentAt(index);
+  return (
+    <View style={{ width: 160, height: 100, padding: 20 }}>
+      <Sketch
+        width={160}
+        height={100}
+        seed={index + 1}
+        shape={{ type: "roundedRectangle", x: 4, y: 4, width: 152, height: 92, radius: theme.radii.card }}
+        {...theme.surface(wash)}
+        style={StyleSheet.absoluteFill}
+      />
+      <Text style={{ color: theme.onColor(wash), fontWeight: "700" }}>{name}</Text>
+    </View>
+  );
+}
+```
+
+<!-- {=npmThemeComponents} -->
+
+Spread `theme.surface(wash)`, `theme.control()`, or `theme.action()` over a sketch to ink and fill it as skribble does a card, a field, or its one loud button. The table of colours is in the [`@skribble.dev/rough` README](https://github.com/openbudgetfun/skribble/tree/main/js/rough#skribbles-colours).
+
+<!-- {/npmThemeComponents} -->
 
 ## The first frame
 

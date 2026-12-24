@@ -43,6 +43,30 @@
 
 <br />
 
+<p align="center">
+  <picture>
+    <source
+      media="(max-width: 600px) and (prefers-color-scheme: dark)"
+      srcset="https://github.com/user-attachments/assets/c612a927-a75e-4807-a34d-a79a287e2f02"
+    >
+    <source
+      media="(max-width: 600px)"
+      srcset="https://github.com/user-attachments/assets/69b19bd3-dd44-431f-8bbb-7774172874ff"
+    >
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://github.com/user-attachments/assets/c6f7288d-62a4-48a3-ba18-d973b045c8e8"
+    >
+    <img
+      src="https://github.com/user-attachments/assets/8301369f-4c24-4f8f-8d21-fce15ef6f506"
+      alt="skribble widgets on a spring meadow: a to-do list in four colours, a sticker maker, and a calendar"
+      width="1000"
+    >
+  </picture>
+</p>
+
+<br />
+
 A hand-drawn design system for Flutter. skribble gives your app a unique, informal aesthetic, with widget APIs that feel familiar if you know Material and Cupertino.
 
 ## Get started

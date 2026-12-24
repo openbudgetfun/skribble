@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 import 'package:skribble/testing.dart';
 import 'package:skribble_docs_site/src/share_card.dart';
+import 'package:skribble_docs_site/src/sticker_card.dart';
 
 import 'support/skribble_fonts.dart';
 
@@ -29,7 +30,8 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(tester.getSize(find.byType(ShareCard)), ShareCard.size);
       expect(find.text('skribble'), findsOneWidget);
-      expect(find.text('skribble.dev'), findsOneWidget);
+      expect(find.byType(WiredMeadow), findsOneWidget);
+      expect(find.byType(StickerCard), findsOneWidget);
       expect(
         DefaultTextStyle.of(tester.element(find.text('skribble')))
             .style

@@ -51,10 +51,30 @@ const String rustWebFontPath = 'rust/core/src/web_font_data.rs';
 /// Generated TypeScript constants.
 const String jsWebFontPath = 'js/rough/src/font-data.ts';
 
-/// Hand-written pages whose `<head>` letters a loading screen before
+/// Pages whose `<head>` letters a loading screen before
 /// Flutter paints: the generator keeps the block between
 /// [webFontStartMarker] and [webFontEndMarker] current.
-const List<String> webFontPages = ['docs/site/web/index.html'];
+const List<String> webFontPages = [
+  loadingScreenPath,
+  'apps/skribble_storybook/web/index.html',
+];
+
+/// The page that skribble's loading screen is written in. Every other
+/// [webFontPages] page gets a copy of its [loadingScreenBlocks].
+const String loadingScreenPath = 'docs/site/web/index.html';
+
+/// The markers around the loading screen's styles, in the `<head>`, and its
+/// drawing and the script that takes it away, in the `<body>`.
+const List<(String, String)> loadingScreenBlocks = [
+  (
+    '<!-- skribble loading screen: style -->',
+    '<!-- /skribble loading screen: style -->',
+  ),
+  (
+    '<!-- skribble loading screen: drawing -->',
+    '<!-- /skribble loading screen: drawing -->',
+  ),
+];
 
 /// Opens the generated block in a [webFontPages] page.
 const String webFontStartMarker =
@@ -236,12 +256,18 @@ List<String> syncWebFont(Directory root, {bool check = false}) {
     tokens: File('${root.path}/$webFontTokensPath').readAsStringSync(),
   );
   final head = files.remove(_headKey)!;
+  final loadingScreen = File(
+    '${root.path}/$loadingScreenPath',
+  ).readAsStringSync();
   for (final page in webFontPages) {
-    files[page] = replaceWebFontBlock(
+    final html = replaceWebFontBlock(
       File('${root.path}/$page').readAsStringSync(),
       head,
       page,
     );
+    files[page] = page == loadingScreenPath
+        ? html
+        : copyLoadingScreen(loadingScreen, html, page);
   }
   final paths = <String>[];
   for (final MapEntry(key: path, value: contents) in files.entries) {
@@ -264,15 +290,36 @@ List<String> syncWebFont(Directory root, {bool check = false}) {
 
 const String _headKey = '<head>';
 
+/// [html] with the loading screen of [source], from its
+/// [loadingScreenBlocks].
+String copyLoadingScreen(String source, String html, String name) {
+  var result = html;
+  for (final (open, close) in loadingScreenBlocks) {
+    final (from, to) = _block(source, open, close, loadingScreenPath);
+    final (start, end) = _block(result, open, close, name);
+    result = result.replaceRange(start, end, source.substring(from, to));
+  }
+  return result;
+}
+
+/// Where the block from [open] up to [close] stands in [html].
+(int, int) _block(String html, String open, String close, String name) {
+  final start = html.indexOf(open);
+  final end = html.indexOf(close);
+  if (start < 0 || end < start) {
+    throw FormatException('$name has no "$open" ... "$close" block.');
+  }
+  return (start, end);
+}
+
 /// [html] with the block between the markers replaced by [head].
 String replaceWebFontBlock(String html, String head, String name) {
-  final start = html.indexOf(webFontStartMarker);
-  final end = html.indexOf(webFontEndMarker);
-  if (start < 0 || end < start) {
-    throw FormatException(
-      '$name has no "$webFontStartMarker" ... "$webFontEndMarker" block.',
-    );
-  }
+  final (start, end) = _block(
+    html,
+    webFontStartMarker,
+    webFontEndMarker,
+    name,
+  );
   final indent = html
       .substring(html.lastIndexOf('\n', start) + 1, start)
       .replaceAll(RegExp(r'\S'), '');

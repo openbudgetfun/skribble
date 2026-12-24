@@ -13,6 +13,13 @@ import Sketch from "./Sketch.svelte";
 
 export { Sketch, SkribbleFonts };
 export { skribbleFontFamily, skribbleFontStack } from "@skribble.dev/rough/font";
+export { mixColors, skribblePalette, skribbleTheme } from "@skribble.dev/rough/theme";
+export type {
+  SkribbleAppearance,
+  SkribbleColorway,
+  SkribbleTheme,
+  SkribbleThemeOptions,
+} from "@skribble.dev/rough/theme";
 export { sketch } from "@skribble.dev/rough";
 
 /**

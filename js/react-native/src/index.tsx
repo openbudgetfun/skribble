@@ -23,6 +23,17 @@ import { memo, useMemo } from "react";
 import { Path, Svg, type SvgProps } from "react-native-svg";
 
 export type { PointLike, RoughFillStyle, RoughPenName, Shape, SketchOptions, SketchPath } from "@skribble.dev/rough";
+/**
+ * skribble's colours: paper, ink, and washes for the page, and the pens for
+ * its cards, controls, and buttons. See `@skribble.dev/rough/theme`.
+ */
+export { mixColors, skribblePalette, skribbleTheme } from "@skribble.dev/rough/theme";
+export type {
+  SkribbleAppearance,
+  SkribbleColorway,
+  SkribbleTheme,
+  SkribbleThemeOptions,
+} from "@skribble.dev/rough/theme";
 
 /**
  * Sketches [shape] with [options], recomputing only when what they draw

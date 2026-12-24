@@ -87,7 +87,8 @@ String withShareMetadata(
       'Hand-drawn Flutter widgets: guides and a live example for every one.';
   final image = '$docs$shareImage';
   const imageAlt =
-      'skribble: hand-drawn widgets for Flutter, lettered in Noto.';
+      'skribble, hand-drawn widgets for Flutter: a rabbit in a spring meadow, '
+      'and a card for making stickers.';
 
   String escape(String value) => value
       .replaceAll('&', '&amp;')

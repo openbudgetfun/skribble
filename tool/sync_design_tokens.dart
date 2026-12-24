@@ -1,11 +1,12 @@
 // Generates skribble's platform design constants from one authored file.
 //
 // The authored source is design/tokens.json. This tool validates it and
-// writes three data-only constants files:
+// writes four data-only constants files:
 //
 //   packages/skribble/lib/src/design_tokens.g.dart
 //   packages/skribble_jaspr/lib/src/design_tokens.g.dart
 //   rust/core/src/tokens.rs
+//   js/rough/src/tokens.ts
 //
 // Usage (from the repository root):
 //   dart run tool/sync_design_tokens.dart
@@ -28,6 +29,9 @@ const String jasprTokensPath =
 
 /// Relative path of the generated Rust constants file.
 const String rustTokensPath = 'rust/core/src/tokens.rs';
+
+/// Relative path of the generated TypeScript constants file.
+const String jsTokensPath = 'js/rough/src/tokens.ts';
 
 const List<String> _swatchNames = [
   'paper',
@@ -149,6 +153,7 @@ Map<String, String> renderDesignTokenFiles(
     flutterTokensPath: _renderFlutterTokens(tokens),
     jasprTokensPath: _renderJasprTokens(tokens),
     rustTokensPath: _renderRustTokens(tokens),
+    jsTokensPath: _renderJsTokens(tokens),
   };
 }
 
@@ -1228,6 +1233,111 @@ String _renderRustTokens(_Tokens tokens) {
 
   return out.toString();
 }
+
+String _renderJsTokens(_Tokens tokens) {
+  final out = StringBuffer()
+    ..writeln('// Generated from $designTokensSourcePath by')
+    ..writeln('// tool/sync_design_tokens.dart. Do not edit by hand.');
+
+  void constant(String doc, String name, Map<String, Object> values) {
+    out
+      ..writeln()
+      ..writeln('/** $doc */')
+      ..writeln('export const $name = {');
+    for (final MapEntry(:key, :value) in values.entries) {
+      out.writeln(
+        '  $key: ${switch (value) {
+          final double number => _formatNumber(number),
+          _ => value,
+        }},',
+      );
+    }
+    out.writeln('} as const;');
+  }
+
+  constant(
+    'The full pen, and what a surface and a control take of it.',
+    'pen',
+    {
+      'full': tokens.strokeBase,
+      'surface': tokens.penSurface,
+      'control': tokens.penControl,
+    },
+  );
+  constant('How much ink each softened outline keeps.', 'outline', {
+    'surface': tokens.outlineSurface,
+    'control': tokens.outlineControl,
+    'outlinedButton': tokens.outlineOutlinedButton,
+    'disabled': tokens.outlineDisabled,
+  });
+  constant('How a large surface takes a tint, by day and by night.', 'tint', {
+    'amount': tokens.tintAmount,
+    'nightAmount': tokens.nightTintAmount,
+    'nightLift': tokens.nightTintLift,
+    'warmHueMin': tokens.warmHueMin,
+    'warmHueMax': tokens.warmHueMax,
+    'warmChromaMin': tokens.warmChromaMin,
+    'warmHueFrom': tokens.warmHueFrom,
+    'warmHueTo': tokens.warmHueTo,
+    'warmHueScale': tokens.warmHueScale,
+    'warmChromaDivisor': tokens.warmChromaDivisor,
+    'warmPastelStrength': tokens.warmPastelStrength,
+    'warmPastelChroma': tokens.warmPastelChroma,
+    'warmChroma': tokens.warmChroma,
+    'warmLightnessLift': tokens.warmLightnessLift,
+  });
+  constant('Corner radii, in pixels.', 'radii', {
+    'button': tokens.radiusButton,
+    'card': tokens.radiusCard,
+    'input': tokens.radiusInput,
+    'checkbox': tokens.radiusCheckbox,
+    'box': tokens.radiusBox,
+  });
+  constant("skribble's named colours.", 'palette', {
+    for (final name in _swatchNames)
+      name: '"${tokens.swatches[name]!.hex.toLowerCase()}"',
+  });
+
+  String role(String name) => 'palette.$name';
+  out
+    ..writeln()
+    ..writeln('/** The roles each colourway gives those colours. */')
+    ..writeln('export const colorways = {');
+  for (final name in _colorwayNames) {
+    final colorway = tokens.colorways[name]!;
+    out.writeln('  $name: {');
+    for (final (appearance, darkMode) in const [
+      ('light', false),
+      ('dark', true),
+    ]) {
+      out
+        ..writeln('    $appearance: {')
+        ..writeln(
+          '      marker: ${role(colorway.markerFor(darkMode: darkMode))},',
+        )
+        ..writeln(
+          '      accent: ${role(colorway.accentFor(darkMode: darkMode))},',
+        )
+        ..writeln(
+          '      active: ${role(colorway.activeFor(darkMode: darkMode))},',
+        )
+        ..writeln('      washes: [');
+      for (final wash in colorway.washesFor(darkMode: darkMode)) {
+        out.writeln('        ${role(wash)},');
+      }
+      out
+        ..writeln('      ],')
+        ..writeln('    },');
+    }
+    out.writeln('  },');
+  }
+  out.writeln('} as const;');
+
+  return out.toString();
+}
+
+String _formatNumber(double value) =>
+    value == value.roundToDouble() ? '${value.toInt()}' : '$value';
 
 String _rustHex(String hex) {
   final digits = hex.substring(1).toLowerCase();

@@ -55,6 +55,24 @@ void main() {
     }
   });
 
+  test('brings the sun up by day and the moon up at night', () {
+    expect(shell, contains('class="air cloud by-day"'));
+    expect(shell, contains('class="air star by-night"'));
+    final dawn = shell.substring(shell.indexOf('<g class="dawn">'));
+    expect(
+      dawn.indexOf('<g class="by-day">'),
+      lessThan(dawn.indexOf('<g class="by-night">')),
+    );
+    expect(shell, contains('@keyframes rise'));
+    // Without motion it is already up.
+    final still = shell.substring(
+      shell.indexOf('@media (prefers-reduced-motion: reduce)'),
+      shell.indexOf('</style>\n  <!-- /skribble loading screen'),
+    );
+    expect(still, contains('#loading .dawn'));
+    expect(still, contains('#loading .air'));
+  });
+
   test('letters its first frame without waiting for a font file', () {
     final head = shell.substring(0, shell.indexOf('<body'));
     expect(head, contains('new FontFace("SkribbleNoto"'));

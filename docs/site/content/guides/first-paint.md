@@ -168,7 +168,9 @@ There is no server render, and `Sketch` paints on its first render, because it m
 
 ## Flutter on the web
 
-Flutter draws to a canvas after its engine and your app have loaded, so the server can't send its first frame. What it can send is a loading screen that already looks like skribble. The head content above works in `web/index.html`; this documentation site letters its loading screen that way. Flutter apps bundle their fonts and load them before the first frame, so nothing flashes after that.
+Flutter draws to a canvas after its engine and your app have loaded, so the server can't send its first frame. What it can send is a loading screen that already looks like skribble. The head content above works in `web/index.html`; this documentation site and the [storybook](https://openbudgetfun.github.io/skribble/storybook/) letter theirs that way. Flutter apps bundle their fonts and load them before the first frame, so nothing flashes after that.
+
+To use the same loading screen, a smile that sketches itself while the sun comes up (or the moon at night), copy the two blocks marked `skribble loading screen` from [the documentation's `index.html`](https://github.com/openbudgetfun/skribble/blob/main/docs/site/web/index.html): the styles go in your `<head>`, and the drawing goes first in your `<body>`. It is plain HTML and CSS, stands still for readers who ask for reduced motion, and fades out on Flutter's `flutter-first-frame` event. Put your own logo in place of the `mark` drawing.
 
 If a page has to be readable at once, such as a landing page or an article, write it in Jaspr and link to the Flutter app.
 

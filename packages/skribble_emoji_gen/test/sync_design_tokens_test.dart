@@ -26,9 +26,14 @@ void main() {
     source = File('${_repoRoot().path}/design/tokens.json').readAsStringSync();
   });
 
-  test('renders deterministic constants for all three platforms', () {
+  test('renders deterministic constants for every platform', () {
     final files = renderDesignTokenFiles(source);
-    expect(files.keys, [flutterTokensPath, jasprTokensPath, rustTokensPath]);
+    expect(files.keys, [
+      flutterTokensPath,
+      jasprTokensPath,
+      rustTokensPath,
+      jsTokensPath,
+    ]);
     expect(renderDesignTokenFiles(source), files);
 
     final flutter = files[flutterTokensPath]!;
@@ -57,6 +62,12 @@ void main() {
     expect(rust, contains('pub const STROKE_WIDTH: f32 = 2.0;'));
     expect(rust, contains('pub const COLORWAY_SUNNY_MARKER_LIGHT: u32'));
     expect(rust, contains('pub const SWATCH_SUNSHINE: u32 = 0xfa_db2c;'));
+
+    final js = files[jsTokensPath]!;
+    expect(js, contains('Do not edit by hand.'));
+    expect(js, contains('sunshine: "#fadb2c",'));
+    expect(js, contains('marker: palette.sunshine,'));
+    expect(js, contains('} as const;'));
   });
 
   test('--check reports stale files without writing them', () {
@@ -71,6 +82,7 @@ void main() {
       flutterTokensPath,
       jasprTokensPath,
       rustTokensPath,
+      jsTokensPath,
     ]);
     expect(written.staleFiles, isEmpty);
     expect(syncDesignTokens(root, check: true).staleFiles, isEmpty);

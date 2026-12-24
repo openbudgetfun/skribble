@@ -1,7 +1,7 @@
 import { sketch, toSvgString } from "@skribble.dev/rough";
 import { render } from "svelte/server";
 import { describe, expect, it } from "vitest";
-import { Sketch, type SketchProps } from "../src/lib/index.js";
+import { Sketch, skribbleTheme, type SketchProps } from "../src/lib/index.js";
 
 const shape = { type: "rectangle", x: 4, y: 4, width: 92, height: 42 } as const;
 
@@ -66,6 +66,17 @@ describe("<Sketch> for Svelte", () => {
     const body = html({ shape, width: 10, height: 10, label: "Named", title: "Hovered" });
     expect(body).toContain('aria-label="Named"');
     expect(body).toContain("<title>Hovered</title>");
+  });
+});
+
+describe("skribble's colours", () => {
+  it.each(["light", "dark"] as const)("inks and fills a card on %s paper", (appearance) => {
+    const theme = skribbleTheme({ appearance });
+    const options = theme.surface(theme.accentAt(1));
+    const body = html({ shape, width: 100, height: 50, ...options });
+    expect(body).toContain(`fill="${options.fill}"`);
+    expect(body).toContain(`fill="${options.stroke}"`);
+    expect(body).not.toContain("currentColor");
   });
 });
 

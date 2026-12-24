@@ -10,7 +10,9 @@ npm install @skribble.dev/svelte
 
 ```html
 <script>
-  import { Sketch } from "@skribble.dev/svelte";
+  import { Sketch, skribbleTheme } from "@skribble.dev/svelte";
+
+  const theme = skribbleTheme();
 </script>
 
 <Sketch
@@ -18,7 +20,7 @@ npm install @skribble.dev/svelte
   height={60}
   shape={{ type: "curve", points: [[4, 50], [40, 10], [80, 40], [116, 12]], arrowhead: true }}
   label="Points to the sign-up form"
-  style="color: tomato"
+  style="color: {theme.accent}"
 />
 ```
 
@@ -32,6 +34,48 @@ npm install @skribble.dev/svelte
 The package also re-exports `sketch()` for drawing paths yourself.
 
 Requires Svelte 5 (the component uses runes) and ships as compiled ESM source, the distribution every Svelte bundler consumes.
+
+## skribble's colours
+
+<!-- {=npmThemeIntro} -->
+
+`skribbleTheme()` gives a drawing the same colours as skribble's Flutter widgets: white paper and indigo ink, or an indigo night with `appearance: "dark"`. Pick one of five colourways with `colorway`: `"sunny"` (the default), `"berry"`, `"ocean"`, `"citrus"`, or the muted `"quiet"`.
+
+<!-- {/npmThemeIntro} -->
+
+```svelte
+<script>
+  import { Sketch, skribbleTheme } from "@skribble.dev/svelte";
+
+  const theme = skribbleTheme();
+  const plots = ["Herbs", "Tulips", "Peas"];
+</script>
+
+{#each plots as name, i (name)}
+  <div class="plot" style:color={theme.onColor(theme.accentAt(i))}>
+    <Sketch
+      width={160}
+      height={100}
+      seed={i + 1}
+      shape={{ type: "roundedRectangle", x: 4, y: 4, width: 152, height: 92, radius: theme.radii.card }}
+      {...theme.surface(theme.accentAt(i))}
+    />
+    <h3>{name}</h3>
+  </div>
+{/each}
+
+<style>
+  .plot { position: relative; width: 160px; height: 100px; }
+  .plot :global(svg) { position: absolute; }
+  .plot h3 { position: relative; margin: 0; padding: 16px 20px; }
+</style>
+```
+
+<!-- {=npmThemeComponents} -->
+
+Spread `theme.surface(wash)`, `theme.control()`, or `theme.action()` over a sketch to ink and fill it as skribble does a card, a field, or its one loud button. The table of colours is in the [`@skribble.dev/rough` README](https://github.com/openbudgetfun/skribble/tree/main/js/rough#skribbles-colours).
+
+<!-- {/npmThemeComponents} -->
 
 ## `<SkribbleFonts>`
 

@@ -1,7 +1,7 @@
 import { sketch, toSvgString } from "@skribble.dev/rough";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Sketch, useSketch } from "../src/index.js";
+import { Sketch, skribbleTheme, useSketch } from "../src/index.js";
 
 const shape = { type: "rectangle", x: 4, y: 4, width: 92, height: 42 } as const;
 
@@ -90,6 +90,17 @@ describe("<Sketch>", () => {
     );
     expect(html).toContain('aria-label="Named"');
     expect(html).toContain('<title>Hovered</title>');
+  });
+});
+
+describe("skribble's colours", () => {
+  it.each(["light", "dark"] as const)("inks and fills a card on %s paper", (appearance) => {
+    const theme = skribbleTheme({ appearance });
+    const options = theme.surface(theme.accentAt(1));
+    const html = renderToStaticMarkup(<Sketch shape={shape} width={100} height={50} {...options} />);
+    expect(html).toContain(`fill="${options.fill}"`);
+    expect(html).toContain(`fill="${options.stroke}"`);
+    expect(html).not.toContain("currentColor");
   });
 });
 
