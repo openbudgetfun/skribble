@@ -22,8 +22,6 @@ use crate::maps::Camera;
 use crate::maps::LatLng;
 use crate::maps::feature::clockwise;
 use crate::maps::feature::has_area;
-use crate::maps::feature::project_all;
-use crate::maps::feature::project_near;
 use crate::maps::feature::visible;
 
 /// What covers an area of a [`Basemap`].
@@ -90,7 +88,8 @@ pub struct Basemap {
 
 impl Basemap {
 	/// This land with one more area: the ring round it, then the ring round
-	/// each hole.
+	/// each hole. One that crosses the antimeridian is cut there into two, as
+	/// `GeoJSON` asks.
 	#[must_use]
 	pub fn area(mut self, kind: BasemapArea, rings: Vec<Vec<LatLng>>) -> Self {
 		self.areas.push((kind, rings));
@@ -108,6 +107,16 @@ impl Basemap {
 	#[must_use]
 	pub fn place(mut self, place: BasemapPlace) -> Self {
 		self.places.push(place);
+		self
+	}
+
+	/// This land with all of `other` too, such as the next square of a map
+	/// that comes in tiles.
+	#[must_use]
+	pub fn join(mut self, other: &Self) -> Self {
+		self.areas.extend_from_slice(&other.areas);
+		self.lines.extend_from_slice(&other.lines);
+		self.places.extend_from_slice(&other.places);
 		self
 	}
 
@@ -151,8 +160,10 @@ pub fn basemap_drawing(
 	let gather = |kind: BasemapLine| {
 		let mut data = String::new();
 		for (_, points) in land.lines.iter().filter(|(line, _)| *line == kind) {
-			let points = project_all(&camera, points, width, height);
-			push_line(&mut data, &points, width, height);
+			let points = flat(&camera, points, width, height);
+			for world in worlds(&camera, &points, width) {
+				push_line(&mut data, &shifted(&points, world), width, height);
+			}
 		}
 		data
 	};
@@ -346,6 +357,46 @@ fn shade(theme: Theme, amount: f64) -> Tone {
 	}
 }
 
+/// Projects land the way the data lays it out, without looking for the short
+/// way round the world: a sea may span all of it.
+fn flat(camera: &Camera, points: &[LatLng], width: f32, height: f32) -> Vec<Point> {
+	let degree = camera.world_size() / 360.0;
+	let center = camera.center.wrapped().lng;
+	points
+		.iter()
+		.map(|point| {
+			let (_, y) = camera.project(*point, width, height);
+			let x = f64::from(width) / 2.0 + (point.lng - center) * degree;
+			Point::new(x, f64::from(y))
+		})
+		.collect()
+}
+
+/// How far to shift `points` for each time that they come by on a map that
+/// goes on round the world.
+fn worlds(camera: &Camera, points: &[Point], width: f32) -> impl Iterator<Item = f64> + use<> {
+	let world = camera.world_size();
+	let (left, right) = points.iter().fold(
+		(f64::INFINITY, f64::NEG_INFINITY),
+		|(left, right), point| (left.min(point.x), right.max(point.x)),
+	);
+	let first = ((-BLEED - right) / world).ceil();
+	let last = ((f64::from(width) + BLEED - left) / world).floor();
+	let count = if first.is_finite() && last.is_finite() {
+		(last - first + 1.0).max(0.0) as usize
+	} else {
+		0
+	};
+	(0..count).map(move |turn| (first + turn as f64) * world)
+}
+
+fn shifted(points: &[Point], by: f64) -> Vec<Point> {
+	points
+		.iter()
+		.map(|point| Point::new(point.x + by, point.y))
+		.collect()
+}
+
 /// The path data of an area, cut to the map, with its holes turning the other
 /// way round.
 fn area_data(camera: &Camera, width: f32, height: f32, rings: &[Vec<LatLng>]) -> String {
@@ -353,29 +404,35 @@ fn area_data(camera: &Camera, width: f32, height: f32, rings: &[Vec<LatLng>]) ->
 	let Some((outer, holes)) = rings.split_first() else {
 		return data;
 	};
-	let outer = project_all(camera, outer, width, height);
-	if outer.len() < 3 || !visible(&outer, width, height) {
+	let outer = flat(camera, outer, width, height);
+	if outer.len() < 3 {
 		return data;
 	}
-	let beside = outer[0].x;
-	let holes = holes
-		.iter()
-		.map(|hole| (project_near(camera, hole, beside, width, height), false));
-	for (ring, outside) in std::iter::once((outer, true)).chain(holes) {
-		let mut ring = thinned(cut(ring, width, height));
-		if ring.len() < 3 || !has_area(&ring) {
-			if outside {
-				break;
+	let mut holes_there = None;
+	for world in worlds(camera, &outer, width) {
+		let holes = holes_there.get_or_insert_with(|| {
+			holes
+				.iter()
+				.map(|hole| flat(camera, hole, width, height))
+				.collect::<Vec<_>>()
+		});
+		for (index, ring) in std::iter::once(&outer).chain(&*holes).enumerate() {
+			let outside = index == 0;
+			let mut ring = thinned(cut(shifted(ring, world), width, height));
+			if ring.len() < 3 || !has_area(&ring) {
+				if outside {
+					break;
+				}
+				continue;
 			}
-			continue;
+			if clockwise(&ring) != outside {
+				ring.reverse();
+			}
+			for (index, point) in ring.iter().enumerate() {
+				push_point(&mut data, if index == 0 { 'M' } else { 'L' }, *point);
+			}
+			data.push('Z');
 		}
-		if clockwise(&ring) != outside {
-			ring.reverse();
-		}
-		for (index, point) in ring.iter().enumerate() {
-			push_point(&mut data, if index == 0 { 'M' } else { 'L' }, *point);
-		}
-		data.push('Z');
 	}
 	data
 }
@@ -513,6 +570,83 @@ mod tests {
 			assert!((-BLEED..=320.0 + BLEED).contains(&point.x), "{point:?}");
 			assert!((-BLEED..=200.0 + BLEED).contains(&point.y), "{point:?}");
 		}
+	}
+
+	/// The corners of a box on the ground, as a closed ring.
+	fn block(west: f64, south: f64, east: f64, north: f64) -> Vec<LatLng> {
+		[
+			(south, west),
+			(south, east),
+			(north, east),
+			(north, west),
+			(south, west),
+		]
+		.map(|(lat, lng)| LatLng::new(lat, lng))
+		.to_vec()
+	}
+
+	/// The least and most `x` of each shape in some path data.
+	fn spans(data: &str) -> Vec<(i32, i32)> {
+		data.split_terminator('Z')
+			.map(|shape| {
+				let across = shape.split(['M', 'L']).filter(|point| !point.is_empty());
+				let across = across.map(|point| {
+					let (x, _) = point.split_once(' ').expect("x and y");
+					x.parse::<f64>().expect("a number").round() as i32
+				});
+				let across = across.collect::<Vec<_>>();
+				(
+					*across.iter().min().expect("a point"),
+					*across.iter().max().expect("a point"),
+				)
+			})
+			.collect()
+	}
+
+	#[test]
+	fn a_sea_round_the_world_keeps_its_continents_and_goes_on_past_the_edge() {
+		// A tile of the whole world reaches a little past both of its sides.
+		let sea = vec![
+			block(-186.0, -85.0, 186.0, 85.0),
+			block(-120.0, -50.0, -40.0, 60.0),
+		];
+		let camera = Camera::new(LatLng::new(0.0, 0.0), 0.0);
+		let narrow = spans(&area_data(&camera, 460.0, 300.0, &sea));
+		assert!(narrow.contains(&(-24, 484)), "the sea in {narrow:?}");
+		assert!(narrow.contains(&(59, 173)), "the land in {narrow:?}");
+
+		// The world is 512 pixels wide here, so this map shows the land twice.
+		let wide = spans(&area_data(&camera, 900.0, 300.0, &sea));
+		for land in [(279, 393), (279 + 512, 393 + 512)] {
+			assert!(wide.contains(&land), "{land:?} in {wide:?}");
+		}
+	}
+
+	#[test]
+	fn two_squares_join_into_one_land() {
+		let west = Basemap::default().area(BasemapArea::Park, vec![block(0.0, 0.0, 1.0, 1.0)]);
+		let road = vec![LatLng::new(0.0, 1.0), LatLng::new(0.0, 2.0)];
+		let east = Basemap::default().line(BasemapLine::MajorRoad, road.clone());
+		assert_eq!(
+			west.clone().join(&east),
+			west.line(BasemapLine::MajorRoad, road)
+		);
+	}
+
+	#[test]
+	fn land_on_the_far_side_of_the_antimeridian_is_still_beside_it() {
+		let camera = Camera::new(LatLng::new(-17.0, 179.9), 6.0);
+		let fiji = [
+			block(178.0, -18.0, 180.0, -17.0),
+			block(-180.0, -17.0, -179.0, -16.0),
+		];
+		let [west, east] = fiji.map(|island| spans(&area_data(&camera, 320.0, 200.0, &[island])));
+		assert_eq!((west.len(), east.len()), (1, 1));
+		assert_eq!(west[0].1, east[0].0);
+
+		let road = vec![LatLng::new(-17.0, -180.0), LatLng::new(-17.0, -179.0)];
+		let land = Basemap::default().line(BasemapLine::MajorRoad, road);
+		assert!(!basemap_drawing(camera, 320.0, 200.0, &land, Theme::SKRIBBLE).is_empty());
 	}
 
 	#[test]
