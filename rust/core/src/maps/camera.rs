@@ -142,6 +142,13 @@ impl Camera {
 	/// whole world away.
 	#[must_use]
 	pub fn project(&self, point: LatLng, width: f32, height: f32) -> (f32, f32) {
+		let (x, y) = self.place(point, width, height);
+		(x as f32, y as f32)
+	}
+
+	/// [`Self::project`] for shapes that reach far outside the viewport, where
+	/// an `f32` is several pixels off.
+	pub(crate) fn place(&self, point: LatLng, width: f32, height: f32) -> (f64, f64) {
 		let (x, y) = self.project_f64(point);
 		let center = self.project_f64(self.center);
 		let world = self.world_size();
@@ -155,8 +162,8 @@ impl Camera {
 			}
 		}
 		(
-			(f64::from(width) / 2.0 + delta_x) as f32,
-			(f64::from(height) / 2.0 + y - center.1) as f32,
+			f64::from(width) / 2.0 + delta_x,
+			f64::from(height) / 2.0 + y - center.1,
 		)
 	}
 

@@ -106,7 +106,7 @@ impl std::error::Error for GeoJsonError {}
 /// Every shape in a `GeoJSON` text, in its order: a `FeatureCollection`, one
 /// `Feature`, or a bare geometry, as `PostGIS`'s `ST_AsGeoJSON` writes.
 ///
-/// A feature without a geometry is left out, as is an empty geometry.
+/// A feature without a geometry is left out, as is an empty geometry or part.
 /// Altitudes and unknown members are ignored.
 ///
 /// # Errors
@@ -144,7 +144,8 @@ pub fn features(text: &str) -> Result<Vec<GeoFeature>, GeoJsonError> {
 /// | `place`, with a `name` and optionally a `rank`      | point | [`BasemapPlace`] |
 ///
 /// Any other feature is left out, so a source can add kinds that an older app
-/// doesn't know.
+/// doesn't know. The lowest `rank` is the last name to give way to others, and
+/// a place without one is the first.
 ///
 /// ```
 /// use leptoskit_skribble::maps::geojson;
@@ -165,7 +166,8 @@ pub fn basemap(text: &str) -> Result<Basemap, GeoJsonError> {
 	for feature in features(text)? {
 		let kind = feature.text("kind").unwrap_or_default().to_owned();
 		let name = feature.text("name").map(str::to_owned);
-		let rank = feature.number("rank").unwrap_or(0.0).max(0.0) as u32;
+		let rank = feature.number("rank");
+		let rank = rank.map_or(u32::MAX, |rank| rank.max(0.0) as u32);
 		land = match (feature.geometry, kind.as_str(), name) {
 			(Geometry::Area(rings), "water", _) => land.area(BasemapArea::Water, rings),
 			(Geometry::Area(rings), "park", _) => land.area(BasemapArea::Park, rings),
@@ -215,9 +217,6 @@ fn geometry(
 		return Ok(());
 	}
 	let coordinates = list(value, "coordinates")?;
-	if coordinates.is_empty() {
-		return Ok(());
-	}
 	let mut add = |geometry| {
 		found.push(GeoFeature {
 			geometry,
@@ -225,27 +224,34 @@ fn geometry(
 		});
 	};
 	match kind {
+		"Point" | "LineString" | "Polygon" if coordinates.is_empty() => {}
 		"Point" => add(Geometry::Point(position(coordinates)?)),
-		"MultiPoint" => {
-			for point in line(coordinates)? {
-				add(Geometry::Point(point));
-			}
-		}
 		"LineString" => add(Geometry::Line(path(coordinates)?)),
-		"MultiLineString" => {
-			for part in coordinates {
-				add(Geometry::Line(path(array(part)?)?));
+		"Polygon" => add(Geometry::Area(rings(coordinates)?)),
+		"MultiPoint" => {
+			for part in parts(coordinates)? {
+				add(Geometry::Point(position(part)?));
 			}
 		}
-		"Polygon" => add(Geometry::Area(rings(coordinates)?)),
+		"MultiLineString" => {
+			for part in parts(coordinates)? {
+				add(Geometry::Line(path(part)?));
+			}
+		}
 		"MultiPolygon" => {
-			for part in coordinates {
-				add(Geometry::Area(rings(array(part)?)?));
+			for part in parts(coordinates)? {
+				add(Geometry::Area(rings(part)?));
 			}
 		}
 		_ => return Err(GeoJsonError::Invalid("an unknown type")),
 	}
 	Ok(())
+}
+
+/// The parts of a shape that has several, without its empty ones.
+fn parts(coordinates: &[Value]) -> Result<Vec<&[Value]>, GeoJsonError> {
+	let parts: Result<Vec<_>, _> = coordinates.iter().map(array).collect();
+	Ok(parts?.into_iter().filter(|part| !part.is_empty()).collect())
 }
 
 fn kind(value: &Value) -> Result<&str, GeoJsonError> {
@@ -370,6 +376,27 @@ mod tests {
 	}
 
 	#[test]
+	fn an_empty_shape_or_part_is_left_out() {
+		for kind in [
+			"Point",
+			"MultiPoint",
+			"LineString",
+			"MultiLineString",
+			"Polygon",
+			"MultiPolygon",
+		] {
+			let text = format!(r#"{{"type":"{kind}","coordinates":[]}}"#);
+			assert_eq!(shapes(&text), [], "{text}");
+		}
+		// `ST_AsGeoJSON('MULTIPOLYGON(EMPTY,((0 0,1 0,1 1,0 0)))')`
+		let found =
+			shapes(r#"{"type":"MultiPolygon","coordinates":[[],[[[0,0],[1,0],[1,1],[0,0]]]]}"#);
+		assert!(matches!(&found[..], [Geometry::Area(rings)] if rings.len() == 1));
+		let found = shapes(r#"{"type":"MultiLineString","coordinates":[[],[[0,0],[1,1]]]}"#);
+		assert_eq!(found.len(), 1);
+	}
+
+	#[test]
 	fn land_is_read_by_kind_and_leaves_out_what_it_does_not_know() {
 		let feature = |properties: &str, geometry: &str| {
 			format!(r#"{{"type":"Feature","properties":{{{properties}}},"geometry":{geometry}}}"#)
@@ -412,6 +439,8 @@ mod tests {
 			expected = expected.area(drawn, ring());
 		}
 		features.push(feature(r#""kind":"place","name":"London","rank":1"#, point));
+		// One without a rank gives way to every other name.
+		features.push(feature(r#""kind":"place","name":"Soho""#, point));
 		// A place without a name has nothing to write.
 		features.push(feature(r#""kind":"place""#, point));
 		features.push(feature("", point));
@@ -419,12 +448,13 @@ mod tests {
 			r#"{{"type":"FeatureCollection","features":[{}]}}"#,
 			features.join(",")
 		));
-		let london = BasemapPlace {
-			name: "London".to_owned(),
+		let place = |name: &str, rank| BasemapPlace {
+			name: name.to_owned(),
 			position: LatLng::new(3.0, 2.0),
-			rank: 1,
+			rank,
 		};
-		assert_eq!(land, Ok(expected.place(london)));
+		let expected = expected.place(place("London", 1));
+		assert_eq!(land, Ok(expected.place(place("Soho", u32::MAX))));
 	}
 
 	#[test]
@@ -434,6 +464,7 @@ mod tests {
 			"[]",
 			"{}",
 			r#"{"type":"Circle","coordinates":[1,2]}"#,
+			r#"{"type":"Circle","coordinates":[]}"#,
 			r#"{"type":"Point","coordinates":[1]}"#,
 			r#"{"type":"Point","coordinates":["1","2"]}"#,
 			r#"{"type":"Point","coordinates":{"x":1}}"#,

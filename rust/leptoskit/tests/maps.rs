@@ -427,6 +427,30 @@ fn a_drag_moves_the_map_through_every_rebuild_and_presses_nothing() {
 }
 
 #[test]
+fn a_drag_that_presses_nothing_leaves_the_keyboard_its_next_press() {
+	let pin = Finder::aria_role(Role::Button, "Oak");
+	// The pin stands at 160, 100 and moves with the paper.
+	let paper = (40.0, 40.0);
+	let on_pin = (160.0, 90.0);
+	let ends = [PointerPhase::Up, PointerPhase::Cancel];
+	for (from, end) in [(paper, ends[0]), (paper, ends[1]), (on_pin, ends[1])] {
+		let shown = Arc::new(Mutex::new(camera()));
+		let presses = Arc::new(AtomicUsize::new(0));
+		let mut tester = movable(&shown, &presses);
+		send(&mut tester, &pointer(PointerPhase::Down, 1, from.0, from.1));
+		let to = from.0 + 30.0;
+		send(&mut tester, &pointer(PointerPhase::Move, 1, to, from.1));
+		assert_ne!(
+			*shown.lock().unwrap_or_else(PoisonError::into_inner),
+			camera()
+		);
+		send(&mut tester, &pointer(end, 1, to, from.1));
+		tester.tap(&pin).expect("the pin");
+		assert_eq!(presses.load(Ordering::SeqCst), 1, "{from:?}, {end:?}");
+	}
+}
+
+#[test]
 fn a_mark_of_your_own_is_part_of_the_map_and_stands_over_its_pins() {
 	let tester = mount(|| {
 		WiredMap::builder()

@@ -99,6 +99,15 @@ impl CameraGesture {
 		std::mem::take(&mut self.dragged)
 	}
 
+	/// The last contact lifted where it presses nothing, or was taken away, so
+	/// the drag has no press to swallow. While another contact is down, the
+	/// drag goes on.
+	pub fn forget_drag(&mut self) {
+		if self.contacts.is_empty() {
+			self.dragged = false;
+		}
+	}
+
 	fn begin(&mut self) {
 		self.start = self
 			.shown
@@ -159,6 +168,20 @@ mod tests {
 		let mut gesture = drag();
 		gesture.release(1);
 		assert!(!gesture.take_dragged());
+		let mut gesture = drag();
+		gesture.forget_drag();
+		assert!(!gesture.take_dragged());
+	}
+
+	#[test]
+	fn a_drag_goes_on_while_a_finger_is_down() {
+		let mut gesture = CameraGesture::default();
+		gesture.press(1, (50.0, 60.0), camera());
+		gesture.press(2, (90.0, 60.0), camera());
+		gesture.drag(1, (20.0, 60.0), SIZE.0, SIZE.1);
+		gesture.release(1);
+		gesture.forget_drag();
+		assert!(gesture.dragged());
 	}
 
 	#[test]

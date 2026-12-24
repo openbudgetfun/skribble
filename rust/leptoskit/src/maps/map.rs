@@ -180,7 +180,7 @@ pub fn WiredMap(
 		});
 
 	if let (Some(hand), Some(on_camera)) = (&hand, &on_camera) {
-		sheet = hand.hold(sheet, camera, (width, height), on_camera);
+		sheet = hand.hold(sheet, camera, (width, height), pins, on_camera);
 	}
 
 	// The sheet keeps its size, so a narrower parent crops its sides and the

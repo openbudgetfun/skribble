@@ -12,17 +12,26 @@ use leptoskit::native::PointerPhase;
 use leptoskit::prelude::*;
 use leptoskit::reactive::Owner;
 use leptoskit::remember::remember;
+use leptoskit::target::TargetPlatform;
 use skribble_core::maps::Camera;
 use skribble_core::maps::CameraGesture;
 
 use super::MapPin;
+use super::pin::pressable_at;
 
 /// Receives the camera a map proposes when someone moves it.
 pub type OnCamera = Arc<dyn Fn(Camera) + Send + Sync>;
 
 /// A drag that outlives the rebuilds it causes.
 #[derive(Clone)]
-pub(crate) struct Hand(Arc<Mutex<CameraGesture>>);
+pub(crate) struct Hand(Arc<Mutex<Held>>);
+
+#[derive(Default)]
+struct Held {
+	gesture: CameraGesture,
+	/// Whether the last contact came down on a pin that can be pressed.
+	from_pin: bool,
+}
 
 impl Hand {
 	pub(crate) fn new() -> Self {
@@ -36,7 +45,7 @@ impl Hand {
 		}
 	}
 
-	fn gesture(&self) -> MutexGuard<'_, CameraGesture> {
+	fn held(&self) -> MutexGuard<'_, Held> {
 		self.0.lock().unwrap_or_else(PoisonError::into_inner)
 	}
 
@@ -50,7 +59,7 @@ impl Hand {
 				let hand = self.clone();
 				pin.with_on_press(move || {
 					// Not held while the app answers.
-					let dragged = hand.gesture().take_dragged();
+					let dragged = hand.held().gesture.take_dragged();
 					if !dragged {
 						on_press();
 					}
@@ -64,7 +73,8 @@ impl Hand {
 		&self,
 		sheet: Element,
 		camera: Camera,
-		(width, height): (f32, f32),
+		size: (f32, f32),
+		pins: Vec<MapPin>,
 		on_camera: &OnCamera,
 	) -> Element {
 		let hand = self.clone();
@@ -78,17 +88,32 @@ impl Hand {
 				let let_go = pointer.kind == PointerKind::Mouse && pointer.pressure <= 0.0;
 				match pointer.phase {
 					PointerPhase::Down if pointer.button == 0 => {
-						hand.gesture().press(id, at, camera);
+						let mut held = hand.held();
+						held.gesture.press(id, at, camera);
+						held.from_pin = pressable_at(&pins, at, camera, size);
 					}
 					PointerPhase::Move if !let_go => {
 						// Not held while the app answers.
-						let moved = hand.gesture().drag(id, at, width, height);
+						let moved = hand.held().gesture.drag(id, at, size.0, size.1);
 						if let Some(moved) = moved {
 							drag(moved);
 							return EventOutcome::Handled;
 						}
 					}
-					_ => hand.gesture().release(id),
+					phase => {
+						let mut held = hand.held();
+						held.gesture.release(id);
+						// A pin is pressed by what comes down and lifts on it,
+						// except that browsers press nothing after a finger has
+						// moved. Any other drag must not cost the keyboard, or
+						// a screen reader, its next press.
+						let presses = phase == PointerPhase::Up
+							&& held.from_pin && pressable_at(&pins, at, camera, size)
+							&& !(pointer.kind == PointerKind::Touch && in_a_browser());
+						if !presses {
+							held.gesture.forget_drag();
+						}
+					}
 				}
 				EventOutcome::Unhandled
 			})
@@ -103,4 +128,11 @@ impl Hand {
 				EventOutcome::Handled
 			})
 	}
+}
+
+fn in_a_browser() -> bool {
+	matches!(
+		TargetPlatform::current(),
+		TargetPlatform::Web | TargetPlatform::Extension
+	)
 }

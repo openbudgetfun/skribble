@@ -110,6 +110,26 @@ impl fmt::Debug for MapPin {
 	}
 }
 
+/// Whether `at` is on a pin of `pins` that can be pressed, or on its label.
+pub(crate) fn pressable_at(
+	pins: &[MapPin],
+	(at_x, at_y): (f32, f32),
+	camera: Camera,
+	(width, height): (f32, f32),
+) -> bool {
+	/// The label is as tall as its text, so this is the most it takes.
+	const LABEL_ROOM: f32 = 48.0;
+	pins.iter().filter(|pin| pin.on_press.is_some()).any(|pin| {
+		let (tip_x, tip_y) = camera.project(pin.position, width, height);
+		let (aside, below) = ((at_x - tip_x).abs(), at_y - tip_y);
+		let on_head = aside <= PIN_WIDTH / 2.0 && (-PIN_HEIGHT..=0.0).contains(&below);
+		let on_label = !pin.label.is_empty()
+			&& aside <= PIN_LABEL_WIDTH / 2.0
+			&& (0.0..=LABEL_ROOM).contains(&below);
+		on_head || on_label
+	})
+}
+
 /// The pin elements inside the map, positioned and culled.
 pub(crate) fn elements(
 	camera: Camera,

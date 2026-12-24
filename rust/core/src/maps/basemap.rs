@@ -20,6 +20,7 @@ use crate::colorway::mix;
 use crate::colorway::swatch;
 use crate::maps::Camera;
 use crate::maps::LatLng;
+use crate::maps::clip::cut_ring;
 use crate::maps::feature::clockwise;
 use crate::maps::feature::has_area;
 use crate::maps::feature::visible;
@@ -59,7 +60,8 @@ pub struct BasemapPlace {
 	pub name: String,
 	/// The middle of the place.
 	pub position: LatLng,
-	/// How soon it gives way to another name: zero is the last to go.
+	/// How soon it gives way to another name: zero is the last to go, and
+	/// [`u32::MAX`] the first.
 	pub rank: u32,
 }
 
@@ -365,15 +367,16 @@ fn flat(camera: &Camera, points: &[LatLng], width: f32, height: f32) -> Vec<Poin
 	points
 		.iter()
 		.map(|point| {
-			let (_, y) = camera.project(*point, width, height);
+			let (_, y) = camera.place(*point, width, height);
 			let x = f64::from(width) / 2.0 + (point.lng - center) * degree;
-			Point::new(x, f64::from(y))
+			Point::new(x, y)
 		})
 		.collect()
 }
 
 /// How far to shift `points` for each time that they come by on a map that
-/// goes on round the world.
+/// goes on round the world. Points that go round it more than twice are not a
+/// place, and never come by.
 fn worlds(camera: &Camera, points: &[Point], width: f32) -> impl Iterator<Item = f64> + use<> {
 	let world = camera.world_size();
 	let (left, right) = points.iter().fold(
@@ -382,7 +385,8 @@ fn worlds(camera: &Camera, points: &[Point], width: f32) -> impl Iterator<Item =
 	);
 	let first = ((-BLEED - right) / world).ceil();
 	let last = ((f64::from(width) + BLEED - left) / world).floor();
-	let count = if first.is_finite() && last.is_finite() {
+	// One wrong longitude would otherwise lay down millions of copies.
+	let count = if right - left <= world * 2.0 {
 		(last - first + 1.0).max(0.0) as usize
 	} else {
 		0
@@ -408,6 +412,12 @@ fn area_data(camera: &Camera, width: f32, height: f32, rings: &[Vec<LatLng>]) ->
 	if outer.len() < 3 {
 		return data;
 	}
+	let paper = [
+		-BLEED,
+		-BLEED,
+		f64::from(width) + BLEED,
+		f64::from(height) + BLEED,
+	];
 	let mut holes_there = None;
 	for world in worlds(camera, &outer, width) {
 		let holes = holes_there.get_or_insert_with(|| {
@@ -418,7 +428,7 @@ fn area_data(camera: &Camera, width: f32, height: f32, rings: &[Vec<LatLng>]) ->
 		});
 		for (index, ring) in std::iter::once(&outer).chain(&*holes).enumerate() {
 			let outside = index == 0;
-			let mut ring = thinned(cut(shifted(ring, world), width, height));
+			let mut ring = thinned(cut_ring(shifted(ring, world), paper));
 			if ring.len() < 3 || !has_area(&ring) {
 				if outside {
 					break;
@@ -477,43 +487,6 @@ fn thinned(points: Vec<Point>) -> Vec<Point> {
 		}
 	}
 	kept
-}
-
-/// How far a point is inside an edge, or outside it when negative.
-type Inside = fn(Point, f64) -> f64;
-
-/// The part of a ring inside the map and its bleed, one edge at a time
-/// (Sutherland and Hodgman). Along the edge the cut runs where no one sees it.
-fn cut(mut ring: Vec<Point>, width: f32, height: f32) -> Vec<Point> {
-	let (right, bottom) = (f64::from(width) + BLEED, f64::from(height) + BLEED);
-	let edges: [(Inside, f64); 4] = [
-		(|point, edge| point.x - edge, -BLEED),
-		(|point, edge| edge - point.x, right),
-		(|point, edge| point.y - edge, -BLEED),
-		(|point, edge| edge - point.y, bottom),
-	];
-	for (inside, edge) in edges {
-		let Some(mut previous) = ring.last().copied() else {
-			break;
-		};
-		let mut kept = Vec::with_capacity(ring.len() + 4);
-		for point in ring {
-			let (from, to) = (inside(previous, edge), inside(point, edge));
-			if (from < 0.0) != (to < 0.0) {
-				let along = from / (from - to);
-				kept.push(Point::new(
-					previous.x + (point.x - previous.x) * along,
-					previous.y + (point.y - previous.y) * along,
-				));
-			}
-			if to >= 0.0 {
-				kept.push(point);
-			}
-			previous = point;
-		}
-		ring = kept;
-	}
-	ring
 }
 
 #[cfg(test)]
@@ -620,6 +593,23 @@ mod tests {
 		for land in [(279, 393), (279 + 512, 393 + 512)] {
 			assert!(wide.contains(&land), "{land:?} in {wide:?}");
 		}
+	}
+
+	#[test]
+	fn a_shape_with_one_wrong_longitude_is_left_out() {
+		let camera = Camera::new(LatLng::new(0.0, 0.0), 2.0);
+		let mut road = vec![LatLng::new(0.0, -10.0), LatLng::new(0.0, 10.0)];
+		let mut lake = block(-10.0, -10.0, 10.0, 10.0);
+		let land = |road: &[LatLng], lake: &[LatLng]| {
+			let land = Basemap::default()
+				.line(BasemapLine::MajorRoad, road.to_vec())
+				.area(BasemapArea::Water, vec![lake.to_vec()]);
+			basemap_drawing(camera, 320.0, 200.0, &land, Theme::SKRIBBLE)
+		};
+		assert_eq!(land(&road, &lake).paths.len(), 3);
+		road[1].lng = 1e12;
+		lake[1].lng = -1e12;
+		assert!(land(&road, &lake).is_empty());
 	}
 
 	#[test]

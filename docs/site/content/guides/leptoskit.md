@@ -55,6 +55,8 @@ Give `WiredMap` a `basemap` to draw water, parks, streets, and place names under
 | `river`, `rail`, `path`, `minor_road`, `major_road` | `LineString`, `MultiLineString` |
 | `place`, with a `name` and optionally a `rank`      | `Point`                         |
 
+The place with the lowest `rank` keeps its name the longest when names are in each other's way, and one without a `rank` gives way first.
+
 ```rust
 use std::sync::Arc;
 use leptoskit::prelude::*;

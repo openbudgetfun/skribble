@@ -49,6 +49,7 @@
 
 mod basemap;
 mod camera;
+mod clip;
 mod feature;
 mod gesture;
 mod pin;

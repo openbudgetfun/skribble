@@ -14,3 +14,4 @@ leptoskit_skribble: minor
 - `WiredMapZoomControls` takes `labels`, so its buttons can be named in any language.
 - An area can have holes with `MapFeature::with_hole`. `MapFeature::Area` has a new `holes` field, so add `..` to a pattern that names its fields, and use `MapFeature::area` to build one.
 - In `skribble_core`, `Basemap`, `basemap_drawing`, `basemap_labels`, `BasemapSheet`, `features_over_land_drawing`, `CameraGesture`, `PanDirection`, `pan_button_drawing`, `Camera::bounds`, `Camera::dragged`, and `Camera::zoomed_at` do the same for any renderer.
+- An area or route that reaches far past the map is only inked near it, so a country at street level draws as fast as a park.

@@ -17,6 +17,11 @@ use crate::Tone;
 use crate::colorway::Rgba;
 use crate::maps::Camera;
 use crate::maps::LatLng;
+use crate::maps::clip::HACHURE_ANGLE;
+use crate::maps::clip::HACHURE_GAP;
+use crate::maps::clip::cut_line;
+use crate::maps::clip::cut_ring;
+use crate::maps::clip::paper;
 use crate::tokens;
 
 /// One geographic feature painted over the map.
@@ -178,6 +183,7 @@ fn drawing_of(
 	tinted: bool,
 ) -> InkDrawing {
 	let mut drawing = InkDrawing::new(f64::from(width), f64::from(height), InkScaling::Fit);
+	let paper = paper(&camera, width, height);
 	for (index, feature) in features.iter().enumerate() {
 		let feature_seed = seed.wrapping_add(index as i64);
 		match feature {
@@ -189,8 +195,13 @@ fn drawing_of(
 				let holes: Vec<_> = holes
 					.iter()
 					.map(|hole| project_near(&camera, hole, points[0].x, width, height))
+					.map(|hole| cut_ring(hole, paper))
 					.filter(|hole| hole.len() >= 3 && has_area(hole))
 					.collect();
+				let points = cut_ring(points, paper);
+				if points.len() < 3 || !has_area(&points) {
+					continue;
+				}
 				let wash = tone.unwrap_or(theme.marker());
 				let draw = |style: FillStyle, points: &[Point]| {
 					let mut generator = generator(feature_seed, theme, style);
@@ -222,16 +233,20 @@ fn drawing_of(
 				if points.len() < 2 || !visible(&points, width, height) {
 					continue;
 				}
-				let steady = Theme {
-					roughness: theme.roughness * steadiness(&points),
-					..theme
-				};
-				let mut generator = generator(feature_seed, steady, FillStyle::None);
-				let paths = RoughSvgPaths::from_drawable(&generator.linear_path(&points, false));
+				let mut line = String::new();
+				for part in cut_line(&points, paper) {
+					let steady = Theme {
+						roughness: theme.roughness * steadiness(&part),
+						..theme
+					};
+					let mut generator = generator(feature_seed, steady, FillStyle::None);
+					let path = generator.linear_path(&part, false);
+					line.push_str(&RoughSvgPaths::from_drawable(&path).outline);
+				}
 				// A ribbon of colour between two lines of ink.
 				let width = (theme.stroke_width + 1.0).max(2.0);
-				drawing.push_stroke(paths.outline.clone(), theme.ink(), width + ROUTE_LINE * 2.0);
-				drawing.push_stroke(paths.outline, tone.unwrap_or(theme.accent()), width);
+				drawing.push_stroke(line.clone(), theme.ink(), width + ROUTE_LINE * 2.0);
+				drawing.push_stroke(line, tone.unwrap_or(theme.accent()), width);
 			}
 			MapFeature::Point { position, tone } => {
 				let (x, y) = camera.project(*position, width, height);
@@ -277,8 +292,8 @@ fn generator(seed: i64, theme: Theme, fill: FillStyle) -> Generator {
 		..DrawOptions::default()
 	};
 	let pattern = FillOptions {
-		hachure_gap: 9.0,
-		hachure_angle: 320.0,
+		hachure_gap: HACHURE_GAP,
+		hachure_angle: HACHURE_ANGLE,
 		fill_weight: 0.8,
 		..FillOptions::default()
 	};
@@ -384,8 +399,7 @@ pub(super) fn project_all(
 	let world = camera.world_size();
 	let mut projected: Vec<Point> = Vec::with_capacity(points.len());
 	for point in points {
-		let (x, y) = camera.project(*point, width, height);
-		let mut x = f64::from(x);
+		let (mut x, y) = camera.place(*point, width, height);
 		if let Some(previous) = projected.last()
 			&& world > 0.0
 		{
@@ -396,7 +410,7 @@ pub(super) fn project_all(
 				x += world;
 			}
 		}
-		projected.push(Point::new(x, f64::from(y)));
+		projected.push(Point::new(x, y));
 	}
 	projected
 }
@@ -590,6 +604,23 @@ mod tests {
 		]);
 		let drawing = features_drawing(camera(), SIZE.0, SIZE.1, &[across], Theme::SKRIBBLE, 7);
 		assert!(!drawing.is_empty());
+	}
+
+	#[test]
+	fn a_country_at_street_level_costs_no_more_than_the_map() {
+		let camera = Camera::new(LatLng::new(51.5074, -0.1278), 20.0);
+		let round = |reach: f64| {
+			[(-1.0, -1.0), (-1.0, 1.0), (1.0, 1.0), (1.0, -1.0)]
+				.map(|(lat, lng)| LatLng::new(51.5074 + lat * reach, -0.1278 + lng * reach))
+				.to_vec()
+		};
+		let country = [
+			MapFeature::area(round(5.0)).with_hole(round(0.0001)),
+			MapFeature::route(vec![LatLng::new(41.5, -10.0), LatLng::new(61.5, 9.7444)]),
+		];
+		let drawing = features_drawing(camera, SIZE.0, SIZE.1, &country, Theme::SKRIBBLE, 1);
+		let ink: usize = drawing.paths.iter().map(|path| path.data.len()).sum();
+		assert!((10_000..400_000).contains(&ink), "{ink} bytes of ink");
 	}
 
 	#[test]
