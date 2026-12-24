@@ -29,10 +29,11 @@ pub const MAX_LATITUDE: f64 = 85.051_128_78;
 /// feature aligned with the coordinates an app already has.
 pub const TILE_SIZE: f64 = 512.0;
 
-/// The closest zoom a camera can use.
-pub const MIN_ZOOM: f64 = 0.0;
+/// The furthest out a camera can go. The whole world is 128 pixels wide there,
+/// so places on opposite sides of it fit on a phone.
+pub const MIN_ZOOM: f64 = -2.0;
 
-/// The furthest zoom a camera can use.
+/// The closest zoom a camera can use.
 pub const MAX_ZOOM: f64 = 20.0;
 
 /// A geographic coordinate in degrees.
@@ -303,7 +304,7 @@ impl Camera {
 
 impl Default for Camera {
 	fn default() -> Self {
-		Self::new(LatLng::default(), MIN_ZOOM)
+		Self::new(LatLng::default(), 0.0)
 	}
 }
 
@@ -458,6 +459,19 @@ mod tests {
 		assert_eq!(camera.zoom, MAX_ZOOM);
 		assert!(close(camera.center.lat, MAX_LATITUDE));
 		assert!(close(camera.center.lng, -180.0));
-		assert_eq!(Camera::default().zoom, MIN_ZOOM);
+		assert_eq!(Camera::new(LatLng::default(), -9.0).zoom, MIN_ZOOM);
+		assert_eq!(Camera::default().zoom, 0.0);
+	}
+
+	#[test]
+	fn opposite_sides_of_the_world_fit_on_a_phone() {
+		let bounds = LatLngBounds::new(LatLng::new(-55.0, -90.0), LatLng::new(70.0, 90.0));
+		let camera = Camera::fit(bounds, 224.0, 224.0, 28.0);
+		assert!(camera.zoom > MIN_ZOOM && camera.zoom < 0.0);
+		for corner in [bounds.south_west, bounds.north_east] {
+			let (x, y) = camera.project(corner, 224.0, 224.0);
+			assert!((27.9..196.1).contains(&x), "{x}");
+			assert!((27.9..196.1).contains(&y), "{y}");
+		}
 	}
 }
