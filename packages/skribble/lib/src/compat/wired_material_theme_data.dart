@@ -10,6 +10,7 @@ import '../wired_day_mark.dart';
 import '../wired_menu_paper.dart';
 import '../wired_paint.dart';
 import '../wired_palette.dart';
+import '../wired_scaffold.dart';
 import '../wired_tap_target.dart';
 import '../wired_theme.dart';
 import 'material_ink.dart';
@@ -95,12 +96,6 @@ extension WiredMaterialThemeData on WiredThemeData {
     final baseTextTheme =
         textTheme ??
         ThemeData(brightness: light, useMaterial3: useMaterial3).textTheme;
-    final themedTextTheme = baseTextTheme
-        .apply(
-          fontFamily: qualifiedFontFamily,
-          fontFamilyFallback: fontFamilyFallback,
-        )
-        .apply(bodyColor: textColor, displayColor: textColor);
 
     return _Parts(this).dress(
       ThemeData(
@@ -112,40 +107,12 @@ extension WiredMaterialThemeData on WiredThemeData {
         scaffoldBackgroundColor: paperBackgroundColor,
         canvasColor: fillColor,
         dividerColor: surfaceBorderColor(),
-        // The Noto hands are lettered with room of their own, so Material's
-        // extra tracking would set them too loose to read as words.
-        textTheme: fontPackage == null
-            ? themedTextTheme
-            : _withTracking(themedTextTheme, -.2),
+        textTheme: inkedTextTheme(baseTextTheme, this),
         iconTheme: IconThemeData(color: textColor),
         primaryIconTheme: IconThemeData(color: colorScheme.onPrimary),
       ),
     );
   }
-}
-
-/// [theme] with [tracking] on every style that doesn't set its own.
-TextTheme _withTracking(TextTheme theme, double tracking) {
-  TextStyle track(TextStyle? style) => (style ?? const TextStyle()).copyWith(
-    letterSpacing: style?.letterSpacing ?? tracking,
-  );
-  return TextTheme(
-    displayLarge: track(theme.displayLarge),
-    displayMedium: track(theme.displayMedium),
-    displaySmall: track(theme.displaySmall),
-    headlineLarge: track(theme.headlineLarge),
-    headlineMedium: track(theme.headlineMedium),
-    headlineSmall: track(theme.headlineSmall),
-    titleLarge: track(theme.titleLarge),
-    titleMedium: track(theme.titleMedium),
-    titleSmall: track(theme.titleSmall),
-    bodyLarge: track(theme.bodyLarge),
-    bodyMedium: track(theme.bodyMedium),
-    bodySmall: track(theme.bodySmall),
-    labelLarge: track(theme.labelLarge),
-    labelMedium: track(theme.labelMedium),
-    labelSmall: track(theme.labelSmall),
-  );
 }
 
 Color _bestContrastingColor(Color color) {

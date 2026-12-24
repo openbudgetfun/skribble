@@ -370,8 +370,9 @@ void main() {
         },
       );
 
-      test('narrow ones keep their coloured lines', () async {
-        expect(await washed(outline: pen, visibleCount: 400), 0);
+      test('narrow ones keep the wash, and need no outline of ink', () async {
+        expect(await washed(outline: pen, visibleCount: 90), greaterThan(100));
+        expect(await washed(visibleCount: 90), 0);
       });
     });
 

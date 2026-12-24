@@ -650,12 +650,53 @@ void main() {
 
     test('inkOn swaps ink and paper only when it must', () {
       final day = WiredThemeData();
-      expect(day.inkOn(WiredPalette.sky), same(day));
+      expect(day.inkOn(WiredPalette.mint), same(day));
       final night = WiredThemeData.cuddly(brightness: Brightness.dark);
       final onWash = night.inkOn(WiredPalette.sky);
       expect(onWash.textColor, WiredPalette.night);
       expect(onWash.borderColor, WiredPalette.night);
       expect(onWash.fillColor, WiredPalette.paper);
+    });
+
+    test('content takes the colour of the primary action last', () {
+      for (final colorway in WiredColorway.values) {
+        final theme = WiredThemeData.colorway(colorway);
+        expect(
+          theme.accents.take(theme.accents.length - 1),
+          isNot(contains(theme.accentColor)),
+          reason: '$colorway',
+        );
+      }
+    });
+
+    test('inkOn deepens a mark that would vanish into the wash', () {
+      final day = WiredThemeData();
+      final onSky = day.inkOn(day.activeColor);
+      expect(onSky.activeColor, day.pressedColor(day.activeColor));
+      expect(onSky.markerColor, day.markerColor);
+    });
+
+    test('inkOn never marks anything in the colour of the wash', () {
+      for (final colorway in WiredColorway.values) {
+        for (final brightness in Brightness.values) {
+          final theme = WiredThemeData.colorway(
+            colorway,
+            brightness: brightness,
+          );
+          for (final wash in {
+            ...theme.accents,
+            theme.activeColor,
+            theme.markerColor,
+            theme.accentColor,
+          }) {
+            final ink = theme.inkOn(wash);
+            final reason = '$colorway, ${brightness.name}, $wash';
+            expect(ink.activeColor, isNot(wash), reason: reason);
+            expect(ink.markerColor, isNot(wash), reason: reason);
+            expect(ink.accentColor, isNot(wash), reason: reason);
+          }
+        }
+      }
     });
 
     test('copyWith and equality cover accents', () {

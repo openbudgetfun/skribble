@@ -59,7 +59,7 @@ const Wrap(
 
 `weight` follows Flutter's icon weight scale, so `IconTheme(data: IconThemeData(weight: 300), ...)` lightens every Wired icon below it, the same as it lightens Material Symbols. Normal is 400; 100 halves the pen and 700 draws it 1.75 times as wide.
 
-- **Strokes** (Lucide, `SkribbleGlyphs`) are inked thinner or bolder by the theme pen.
+- **Strokes** (Lucide, `SkribbleGlyphs`) are inked thinner or bolder by the theme pen. A dot, such as the one on the "i" of `LucideIcons.info` or the pips of `LucideIcons.dice5`, is drawn as round as that pen is wide. In your own artwork, write one as a line with no length (`M12 8h.01`) or a circle no wider than the stroke.
 - **Silhouettes** (Material, Boxicons, brand marks) grow or shrink evenly along their edges. Shrinking keeps narrow counters open; very bold weights fill the smallest gaps, as a bold typeface does.
 - **The theme's ink weight** scales icons too, in proportion to a 2.4 pen: the default 2px pen (`kWiredStrokeWidth`) draws them a little lighter, and `strokeWidth: 3.6` draws them half again as bold as 2.4, so one setting controls borders and icons together.
 

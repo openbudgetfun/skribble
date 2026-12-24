@@ -82,38 +82,52 @@ class Garden extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return WiredScaffold(
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          WiredEntrance(
-            child: Text.rich(
-              TextSpan(
+      // One comfortable column, however wide the window is.
+      body: Center(
+        child: SizedBox(
+          width: 560,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              WiredMeadow(
+                trees: 2,
+                // Sets the marked word as well as the text round it.
+                child: DefaultTextStyle.merge(
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  child: const Wrap(
+                    spacing: 12,
+                    children: [
+                      Text('Your garden is'),
+                      WiredHighlight(child: Text('thriving')),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              WiredCascade(
+                spacing: 12,
                 children: [
-                  const TextSpan(text: 'Your garden is '),
-                  WidgetSpan(child: WiredHighlight(child: Text('thriving'))),
+                  for (final (i, plant) in plants.indexed)
+                    WiredCard(
+                      height: null,
+                      color: theme.accentAt(i),
+                      padding: const EdgeInsets.all(16),
+                      child: Text(plant),
+                    ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          WiredCascade(
-            spacing: 12,
-            children: [
-              for (final (i, plant) in plants.indexed)
-                WiredCard(
-                  height: null,
-                  color: theme.accentAt(i),
-                  child: Text(plant),
-                ),
+              const SizedBox(height: 16),
+              WiredFilledButton(
+                inkInteraction: WiredInkInteraction.redraw,
+                onPressed: () {},
+                child: const Text('Water everything'),
+              ),
             ],
           ),
-          const SizedBox(height: 16),
-          WiredFilledButton(
-            inkInteraction: WiredInkInteraction.redraw,
-            onPressed: () {},
-            child: const Text('Water everything'),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -168,27 +182,30 @@ HookBuilder(
 Builder(
   builder: (context) {
     final theme = WiredTheme.of(context);
-    return Text.rich(
-      TextSpan(
-        children: [
-          const TextSpan(text: 'Ink that '),
-          const WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: WiredHighlight(child: Text('pops')),
-          ),
-          const TextSpan(text: ' off the '),
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: WiredHighlight(
-              style: WiredHighlightStyle.underline,
-              color: theme.accentAt(1),
-              delay: const Duration(milliseconds: 400),
-              child: const Text('page'),
-            ),
-          ),
-        ],
-      ),
+    // The style comes from outside, so it reaches the marked words too.
+    return DefaultTextStyle.merge(
       style: const TextStyle(fontSize: 24),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            const TextSpan(text: 'Ink that '),
+            const WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: WiredHighlight(child: Text('pops')),
+            ),
+            const TextSpan(text: ' off the '),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: WiredHighlight(
+                style: WiredHighlightStyle.underline,
+                color: theme.accentAt(1),
+                delay: const Duration(milliseconds: 400),
+                child: const Text('page'),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   },
 )

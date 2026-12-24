@@ -187,7 +187,8 @@ export 'src/wired_range_slider.dart';
 export 'src/wired_refresh_indicator.dart';
 export 'src/wired_reorderable_list_view.dart';
 export 'src/wired_roughness.dart';
-export 'src/wired_scaffold.dart';
+export 'src/wired_scaffold.dart'
+    hide WiredPageLettering, bareLettering, inkedTextTheme;
 export 'src/wired_scrollbar.dart';
 export 'src/wired_search_anchor.dart';
 export 'src/wired_search_bar.dart';

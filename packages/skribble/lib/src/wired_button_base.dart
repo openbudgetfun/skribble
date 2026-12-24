@@ -10,6 +10,7 @@ import 'wired_element.dart';
 import 'wired_focus_frame.dart';
 import 'wired_ink_seed.dart';
 import 'wired_paint.dart';
+import 'wired_scaffold.dart';
 import 'wired_theme.dart';
 
 /// The padding every rectangular skribble button shares. The surface around
@@ -136,6 +137,7 @@ abstract class WiredButtonBase extends HookWidget {
         // The button is at least kWiredButtonHeight tall and grows with its
         // label, so larger text never crowds the ink.
         final background = backgroundBuilder?.call(context);
+        final lettering = bareLettering(context);
 
         return wiredButtonSemantics(
           label: semanticLabel,
@@ -152,10 +154,12 @@ abstract class WiredButtonBase extends HookWidget {
                 onPressed: onPressed,
                 // Labels are 16 pixels at medium weight with no extra
                 // tracking, so they read at a glance in the hand-drawn
-                // typeface; the font family and colour still come from the
-                // button and the theme.
+                // typeface; the colour comes from the button, and the font
+                // from the Material theme, or from skribble's without one.
                 child: DefaultTextStyle.merge(
                   style: TextStyle(
+                    fontFamily: lettering?.qualifiedFontFamily,
+                    fontFamilyFallback: lettering?.fontFamilyFallback,
                     fontSize: 16,
                     fontWeight: labelWeight ?? FontWeight.w500,
                     letterSpacing: 0,

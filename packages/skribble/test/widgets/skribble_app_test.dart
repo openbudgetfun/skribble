@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart' as widgets;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
+import '../helpers/pixels.dart';
+
 void main() {
   group('SkribbleApp', () {
     testWidgets('renders home without a MaterialApp ancestor', (tester) async {
@@ -17,6 +19,24 @@ void main() {
       expect(find.byType(MaterialApp), findsNothing);
       expect(find.byType(widgets.WidgetsApp), findsOneWidget);
     });
+
+    for (final brightness in Brightness.values) {
+      testWidgets('lays paper under a page without a scaffold, by '
+          '${brightness.name}', (tester) async {
+        final theme = WiredThemeData.cuddly(brightness: brightness);
+        const page = ValueKey('page');
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: page,
+            child: SkribbleApp(wiredTheme: theme, home: const SizedBox()),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final painted = await repaintedPixels(tester, find.byKey(page));
+        expect(painted.at(const Offset(4, 4)), theme.paperBackgroundColor);
+      });
+    }
 
     testWidgets('installs the default Skribble theme', (tester) async {
       late WiredThemeData captured;

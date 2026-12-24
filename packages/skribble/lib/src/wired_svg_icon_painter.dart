@@ -604,6 +604,10 @@ final class _PrimitiveGeometry {
     final tolerance = math.min(_maxIconOutlineTolerance, width * 0.03);
     for (final (contourIndex, contour) in contours.indexed) {
       if (contour.points.length < 2) continue;
+      if (_dot(contour, width) case final dot?) {
+        sink.path.addOval(dot);
+        continue;
+      }
       contour
           .toInkStroke(
             width: width,
@@ -613,6 +617,28 @@ final class _PrimitiveGeometry {
           .writeOutline(sink, tolerance: tolerance);
     }
     return sink.path;
+  }
+
+  /// The mark of a pen that lands and lifts in one place, or null when
+  /// [contour] goes somewhere.
+  ///
+  /// Line icons write a dot, such as the one on an "i" or the pips of a die,
+  /// as a line with next to no length, or as a ring no wider than the pen. Ink
+  /// along the first would have no width, and round the second would leave a
+  /// hole in the middle.
+  static Rect? _dot(WaveredContour contour, double width) {
+    final first = contour.points.first;
+    var bounds = Rect.fromPoints(first, first);
+    for (final point in contour.points) {
+      bounds = bounds.expandToInclude(Rect.fromPoints(point, point));
+    }
+    final ring =
+        contour.closed ||
+        contour.points.length > 3 &&
+            (contour.points.last - first).distance < width * .4;
+    return bounds.longestSide > width * (ring ? 1.4 : .6)
+        ? null
+        : bounds.inflate(width * .58);
   }
 
   /// The theme's pen, held steadier for a short line.

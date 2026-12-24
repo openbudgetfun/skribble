@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'wired_base.dart';
 import 'wired_bottom_nav.dart';
 import 'wired_cupertino_tab_bar.dart';
+import 'wired_scaffold.dart';
 import 'wired_theme.dart';
 
 /// A hand-drawn page scaffold, corresponding to `CupertinoPageScaffold`.
@@ -31,15 +32,16 @@ class WiredPageScaffold extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
-    return buildWiredElement(
-      child: Scaffold(
-        backgroundColor:
-            backgroundColor ?? theme.fillColor.withValues(alpha: 0.3),
-        body: Column(
-          children: [
-            ?navigationBar,
-            Expanded(child: child),
-          ],
+    return WiredPageLettering(
+      child: buildWiredElement(
+        child: Scaffold(
+          backgroundColor: backgroundColor ?? theme.paperBackgroundColor,
+          body: Column(
+            children: [
+              ?navigationBar,
+              Expanded(child: child),
+            ],
+          ),
         ),
       ),
     );
@@ -74,23 +76,25 @@ class WiredTabScaffold extends HookWidget {
     final theme = WiredTheme.of(context);
     final currentIndex = useState(initialIndex);
 
-    return buildWiredElement(
-      child: Scaffold(
-        backgroundColor: theme.fillColor.withValues(alpha: 0.3),
-        body: IndexedStack(
-          index: currentIndex.value,
-          children: [
-            for (var i = 0; i < tabs.length; i++) tabBuilder(context, i),
-          ],
-        ),
-        bottomNavigationBar: WiredCupertinoTabBar.destinations(
-          items: [
-            for (final tab in tabs)
-              WiredBottomNavItem(icon: tab.icon, label: tab.label),
-          ],
-          currentIndex: currentIndex.value,
-          onTap: (index) => currentIndex.value = index,
-          iconSize: 22,
+    return WiredPageLettering(
+      child: buildWiredElement(
+        child: Scaffold(
+          backgroundColor: theme.paperBackgroundColor,
+          body: IndexedStack(
+            index: currentIndex.value,
+            children: [
+              for (var i = 0; i < tabs.length; i++) tabBuilder(context, i),
+            ],
+          ),
+          bottomNavigationBar: WiredCupertinoTabBar.destinations(
+            items: [
+              for (final tab in tabs)
+                WiredBottomNavItem(icon: tab.icon, label: tab.label),
+            ],
+            currentIndex: currentIndex.value,
+            onTap: (index) => currentIndex.value = index,
+            iconSize: 22,
+          ),
         ),
       ),
     );

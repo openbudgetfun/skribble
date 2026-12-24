@@ -1,186 +1,174 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
-/// Minimal skribble example.
+/// A garden planner: tick off a job, or add one of your own.
 ///
-/// Run with:
+/// Copy this file over `lib/main.dart` in a new Flutter app, then run:
 /// ```sh
-/// cd packages/skribble/example
-/// flutter run -t example.dart
+/// flutter pub add skribble
+/// flutter run
 /// ```
-void main() => runApp(const SkribbleExample());
+void main() => runApp(const GardenApp());
 
-class SkribbleExample extends StatelessWidget {
-  const SkribbleExample({super.key});
+class GardenApp extends StatelessWidget {
+  const GardenApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return WiredTheme(
-      data: WiredThemeData(
-        borderColor: const Color(0xFF2D1B69),
-        fillColor: const Color(0xFFFFF8E1),
+    return SkribbleApp(
+      title: 'My garden',
+      // Sunny by day and indigo at night. Swap `sunny` for `berry`, `ocean`,
+      // or `citrus` to change every colour in the app.
+      wiredTheme: WiredThemeData.colorway(WiredColorway.sunny),
+      darkWiredTheme: WiredThemeData.colorway(
+        WiredColorway.sunny,
+        brightness: Brightness.dark,
       ),
-      child: MaterialApp(
-        title: 'Skribble Example',
-        theme: ThemeData(useMaterial3: true),
-        debugShowCheckedModeBanner: false,
-        home: const _ExamplePage(),
-      ),
+      // Text fields still need Material's theme and translations above them.
+      builder: (context, child) => WiredMaterialTheme(child: child!),
+      home: const GardenPage(),
     );
   }
 }
 
-class _ExamplePage extends StatelessWidget {
-  const _ExamplePage();
+class GardenPage extends StatefulWidget {
+  const GardenPage({super.key});
+
+  @override
+  State<GardenPage> createState() => _GardenPageState();
+}
+
+class _GardenPageState extends State<GardenPage> {
+  final _newJob = TextEditingController();
+  final _jobs = {
+    'Sow the sweet peas': true,
+    'Feed the roses': false,
+    'Tidy the shed': false,
+    'Plant out the beans': false,
+    'Top up the bird bath': true,
+  };
+  var _hideDone = false;
+
+  @override
+  void dispose() {
+    _newJob.dispose();
+    super.dispose();
+  }
+
+  void _addJob() {
+    final job = _newJob.text.trim();
+    if (job.isEmpty) return;
+    setState(() => _jobs.putIfAbsent(job, () => false));
+    _newJob.clear();
+  }
+
+  void _clearDone() =>
+      setState(() => _jobs.removeWhere((_, finished) => finished));
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: WiredAppBar(title: const Text('Skribble')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Buttons
-            const Text(
-              'Buttons',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                WiredButton(onPressed: () {}, child: const Text('Button')),
-                WiredFilledButton(
-                  onPressed: () {},
-                  child: const Text('Filled'),
-                ),
-                WiredElevatedButton(
-                  onPressed: () {},
-                  child: const Text('Elevated'),
-                ),
-                WiredOutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Outlined'),
-                ),
-                WiredIconButton(onPressed: () {}, icon: Icons.favorite),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const WiredDivider(),
-            const SizedBox(height: 24),
+    final theme = WiredTheme.of(context);
+    final left = _jobs.values.where((done) => !done).length;
 
-            // Card with input
-            const Text(
-              'Card & Input',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            WiredCard(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+    return WiredScaffold(
+      appBar: const WiredAppBar(title: Text('My garden')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        // One column on a phone, and two where there is room.
+        child: Center(
+          child: Wrap(
+            spacing: 24,
+            runSpacing: 16,
+            children: [
+              SizedBox(
+                width: 480,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
                   children: [
-                    const WiredInput(hintText: 'Type something…'),
-                    const SizedBox(height: 12),
-                    const WiredTextArea(hintText: 'Multiline input…'),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        WiredCheckbox(value: true, onChanged: (_) {}),
-                        const SizedBox(width: 8),
-                        const Text('Agree to terms'),
-                      ],
+                    // A spring morning that turns to moonlight at night.
+                    WiredMeadow(
+                      height: 210,
+                      trees: 2,
+                      child: Align(
+                        alignment: AlignmentDirectional.topStart,
+                        child: WiredHighlight(
+                          child: Text(
+                            left == 0 ? 'All done!' : '$left left to do today',
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    WiredInput(
+                      controller: _newJob,
+                      labelText: 'Add a job',
+                      hintText: 'Water the tulips',
+                      onSubmitted: (_) => _addJob(),
+                    ),
+                    WiredFilledButton(
+                      inkInteraction: WiredInkInteraction.redraw,
+                      onPressed: _addJob,
+                      child: const Text('Add to the list'),
                     ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 24),
-            const WiredDivider(),
-            const SizedBox(height: 24),
-
-            // Selection
-            const Text(
-              'Selection',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            WiredCombo<String>(
-              value: 'flutter',
-              items: const [
-                DropdownMenuItem(value: 'flutter', child: Text('Flutter')),
-                DropdownMenuItem(value: 'dart', child: Text('Dart')),
-                DropdownMenuItem(value: 'skribble', child: Text('Skribble')),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const WiredDivider(),
-            const SizedBox(height: 24),
-
-            // Toggles
-            const Text(
-              'Toggles & Switch',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                SizedBox(
-                  width: 80,
-                  height: 40,
-                  child: const WiredToggle(value: true),
+              SizedBox(
+                width: 480,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 16,
+                  children: [
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        WiredChoiceChip(
+                          label: const Text('All jobs'),
+                          selected: !_hideDone,
+                          onSelected: (_) => setState(() => _hideDone = false),
+                        ),
+                        WiredChoiceChip(
+                          label: const Text('Still to do'),
+                          selected: _hideDone,
+                          onSelected: (_) => setState(() => _hideDone = true),
+                        ),
+                      ],
+                    ),
+                    // Springs the cards in one after another.
+                    WiredCascade(
+                      spacing: 12,
+                      children: [
+                        for (final (i, job) in _jobs.keys.indexed)
+                          if (!_hideDone || !_jobs[job]!)
+                            WiredCard(
+                              key: ValueKey(job),
+                              height: null,
+                              color: theme.accentAt(i),
+                              child: WiredCheckboxListTile(
+                                title: Text(job),
+                                value: _jobs[job],
+                                showDivider: false,
+                                onChanged: (done) =>
+                                    setState(() => _jobs[job] = done ?? false),
+                              ),
+                            ),
+                      ],
+                    ),
+                    WiredOutlinedButton(
+                      // A button without a callback is drawn switched off.
+                      onPressed: left == _jobs.length ? null : _clearDone,
+                      child: const Text('Clear finished jobs'),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 24),
-                WiredSwitch(value: true, onChanged: (_) {}),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const WiredDivider(),
-            const SizedBox(height: 24),
-
-            // Feedback
-            const Text(
-              'Feedback',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            WiredDialog(
-              child: const Padding(
-                padding: EdgeInsets.all(8),
-                child: Text('This is a hand-drawn dialog box.'),
               ),
-            ),
-            const SizedBox(height: 12),
-            WiredBadge(
-              label: '3',
-              child: const Icon(Icons.mail_outline, size: 32),
-            ),
-            const SizedBox(height: 24),
-            const WiredDivider(),
-            const SizedBox(height: 24),
-
-            // Data display
-            const Text(
-              'Data Display',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            WiredListTile(
-              leading: const Icon(Icons.star),
-              title: const Text('Starred item'),
-              subtitle: const Text('With a hand-drawn border'),
-            ),
-            const SizedBox(height: 8),
-            WiredListTile(
-              leading: const Icon(Icons.settings),
-              title: const Text('Settings'),
-              trailing: const Icon(Icons.chevron_right),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

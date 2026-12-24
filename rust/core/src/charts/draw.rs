@@ -553,6 +553,7 @@ impl BarChart {
 				&mut ink,
 				Rect::new(x - bar_width / 2.0, top, bar_width, height),
 				*value >= 0.0,
+				true,
 				theme,
 				seed.wrapping_add(index as i64 * 7919),
 			);
@@ -771,8 +772,10 @@ fn soaked(wash: Tone, paper: Tone, amount: f64) -> Tone {
 
 /// Draws a candle's body or a bar. Direction never rests on hue alone: a
 /// falling one is filled in solid, the way a trader's pen does, and a rising
-/// one is hatched.
-fn draw_body(ink: &mut ChartInk, body: Rect, rises: bool, theme: ChartTheme, seed: i64) {
+/// one is hatched. Where the ink has no room, hatching would only grey the
+/// colour, so a rising one keeps its wash and a falling candle is far darker.
+/// A `bar` is far bigger than a candle, and keeps its wash both ways.
+fn draw_body(ink: &mut ChartInk, body: Rect, rises: bool, bar: bool, theme: ChartTheme, seed: i64) {
 	let build = |generator: &mut skribble_rough::Generator| {
 		generator.rectangle(body.x, body.y, body.width, body.height)
 	};
@@ -783,8 +786,15 @@ fn draw_body(ink: &mut ChartInk, body: Rect, rises: bool, theme: ChartTheme, see
 	};
 	let outline = theme.outline.filter(|_| body.width >= ROOMY);
 	let (fill, line, hatch) = match outline {
-		Some(outline) => (Some(wash), outline, (faded(outline, HATCH_ALPHA), 1.2)),
-		None => ((!rises).then_some(tone), tone, (tone, SKETCH_WEIGHT)),
+		Some(outline) => (
+			Some(wash),
+			outline,
+			Some((faded(outline, HATCH_ALPHA), 1.2)),
+		),
+		None if theme.outline.is_some() => {
+			(Some(if rises || bar { wash } else { tone }), tone, None)
+		}
+		None => ((!rises).then_some(tone), tone, Some((tone, SKETCH_WEIGHT))),
 	};
 	let roughness = theme.roughness;
 	ink.shape(
@@ -796,8 +806,7 @@ fn draw_body(ink: &mut ChartInk, body: Rect, rises: bool, theme: ChartTheme, see
 		Some((line, theme.stroke_width)),
 		build,
 	);
-	if rises {
-		let (tone, width) = hatch;
+	if let Some((tone, width)) = hatch.filter(|_| rises) {
 		ink.shape(
 			seed,
 			roughness,
@@ -914,6 +923,7 @@ fn draw_candles(
 					ink,
 					Rect::new(x - width / 2.0, top, width, body),
 					candle.is_bullish(),
+					false,
 					theme,
 					shape_seed.wrapping_add(1),
 				);
@@ -1049,6 +1059,7 @@ fn draw_volume(
 			ink,
 			Rect::new(x - width / 2.0, top, width, height.max(0.75)),
 			candle.is_bullish(),
+			true,
 			theme,
 			seed.wrapping_add(index as i64 * 7919),
 		);
@@ -1114,8 +1125,19 @@ mod tests {
 			let tones = tones(&drawing);
 			assert!(tones.contains(&theme.rise));
 			assert!(tones.contains(&theme.fall));
-			assert!(!tones.contains(&theme.rise_wash));
+			assert!(!tones.contains(&theme.fall_wash));
 		}
+	}
+
+	#[test]
+	fn a_narrow_rising_candle_keeps_its_wash_and_drops_the_hatching() {
+		let theme = ChartTheme::SKRIBBLE;
+		let drawing = CandlestickChart::new(candles())
+			.drawing(36.0, 200.0)
+			.expect("valid");
+		let tones = tones(&drawing);
+		assert!(tones.contains(&theme.rise_wash));
+		assert!(!tones.contains(&faded(theme.outline.expect("ink"), HATCH_ALPHA)));
 	}
 
 	#[test]

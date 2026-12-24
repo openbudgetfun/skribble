@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
 
@@ -116,6 +117,63 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Sketch drawer'), findsOneWidget);
+    });
+
+    TextStyle styleOf(WidgetTester tester, String text) =>
+        tester.renderObject<RenderParagraph>(find.text(text)).text.style!;
+
+    const page = WiredScaffold(
+      appBar: WiredAppBar(title: Text('Title')),
+      body: Text('Body'),
+    );
+
+    for (final brightness in Brightness.values) {
+      testWidgets('letters a bare SkribbleApp in its own theme, by '
+          '${brightness.name}', (tester) async {
+        final theme = WiredThemeData.cuddly(brightness: brightness);
+        await tester.pumpWidget(SkribbleApp(wiredTheme: theme, home: page));
+
+        for (final text in ['Title', 'Body']) {
+          final style = styleOf(tester, text);
+          expect(style.fontFamily, theme.qualifiedFontFamily, reason: text);
+          expect(style.color, theme.textColor, reason: text);
+        }
+      });
+    }
+
+    testWidgets('looks the same with and without WiredMaterialTheme', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const SkribbleApp(home: page));
+      final bare = styleOf(tester, 'Body');
+      await tester.pumpWidget(
+        SkribbleApp(
+          builder: (context, child) => WiredMaterialTheme(child: child!),
+          home: page,
+        ),
+      );
+
+      final hosted = styleOf(tester, 'Body');
+      expect(hosted.fontFamily, bare.fontFamily);
+      expect(hosted.fontSize, bare.fontSize);
+      expect(hosted.height, bare.height);
+      expect(hosted.letterSpacing, bare.letterSpacing);
+      expect(hosted.color, bare.color);
+    });
+
+    testWidgets("keeps the lettering of a page's own Material theme", (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        SkribbleApp(
+          home: Theme(
+            data: ThemeData(fontFamily: 'Georgia'),
+            child: page,
+          ),
+        ),
+      );
+
+      expect(styleOf(tester, 'Body').fontFamily, 'Georgia');
     });
   });
 }

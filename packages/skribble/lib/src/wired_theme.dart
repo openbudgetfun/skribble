@@ -523,7 +523,29 @@ class WiredThemeData {
   /// The quieter inks follow: on a deep wash such as grape they darken until
   /// [secondaryTextColor] keeps 5:1 contrast, or as near as the ink itself
   /// comes to it, because thin handwriting reads lighter than it measures.
-  WiredThemeData inkOn(Color wash) {
+  ///
+  /// A colour that marks something, such as the [activeColor] of a checked
+  /// box, takes its [pressedColor] where it would vanish into [wash]: on a
+  /// sky-blue card a checked box is filled with a deeper blue.
+  WiredThemeData inkOn(Color wash) => _inkOn(wash)._clearOf(wash);
+
+  WiredThemeData _clearOf(Color wash) {
+    bool alike(Color color) =>
+        (color.r - wash.r).abs() +
+            (color.g - wash.g).abs() +
+            (color.b - wash.b).abs() <
+        .16;
+    Color clear(Color color) => alike(color) ? pressedColor(color) : color;
+    if (![activeColor, markerColor, accentColor].any(alike)) return this;
+    return copyWith(
+      softenBorders: softenBorders,
+      activeColor: clear(activeColor),
+      markerColor: clear(markerColor),
+      accentColor: clear(accentColor),
+    );
+  }
+
+  WiredThemeData _inkOn(Color wash) {
     final other = washInkColor ?? fillColor;
     final onPanel =
         fillColor.computeLuminance() < .2 &&

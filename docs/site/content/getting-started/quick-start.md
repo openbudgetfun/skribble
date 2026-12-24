@@ -32,32 +32,72 @@ import 'package:flutter/widgets.dart';
 import 'package:skribble/skribble.dart';
 
 void main() {
-  var pages = 0;
+  var pages = 3;
   runApp(
     SkribbleApp(
       title: 'My notebook',
       darkWiredTheme: WiredThemeData.cuddly(brightness: Brightness.dark),
       builder: (context, child) => WiredMaterialTheme(child: child!),
       home: WiredScaffold(
-        appBar: WiredAppBar(title: const Text('My notebook')),
-        body: Center(
-          child: StatefulBuilder(
-            builder: (context, update) => Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                WiredFilledButton(
-                  inkInteraction: WiredInkInteraction.redraw,
-                  onPressed: () => update(() => pages++),
-                  child: Text('Add page ($pages)'),
-                ),
-                WiredTextButton(
-                  onPressed: pages == 0 ? null : () => update(() => pages--),
-                  child: const Text('Undo'),
-                ),
-              ],
+        appBar: const WiredAppBar(title: Text('My notebook')),
+        body: StatefulBuilder(
+          builder: (context, update) => Center(
+            child: SizedBox(
+              width: 560,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  // A spring day, or a moonlit night in the dark theme.
+                  const WiredMeadow(
+                    trees: 2,
+                    child: Text(
+                      'Hello, spring!',
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      WiredFilledButton(
+                        inkInteraction: WiredInkInteraction.redraw,
+                        onPressed: () => update(() => pages++),
+                        child: const Text('Add a page'),
+                      ),
+                      WiredTextButton(
+                        onPressed: pages == 0
+                            ? null
+                            : () => update(() => pages--),
+                        child: const Text('Undo'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (var page = 1; page <= pages; page++)
+                        WiredEntrance(
+                          child: WiredCard(
+                            height: null,
+                            // The next colour of the theme.
+                            color: WiredTheme.of(context).accentAt(page),
+                            child: SizedBox(
+                              width: 80,
+                              height: 64,
+                              child: Center(child: Text('Page $page')),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -81,7 +121,7 @@ See [Notebook patterns for forms, lists and multi-step tasks](/guides/vivid-desi
 
 <!-- {/docsNotebookStart} -->
 
-Run `flutter run`. Tap **Add page** twice, then **Undo**. The count drops to one. At zero, **Undo** is disabled. The buttons wrap onto separate lines when there is too little room for both.
+Run `flutter run`. Tap **Add a page** a few times: each page springs in with the next colour of the theme. **Undo** takes the last one away, and is switched off when none are left. Set the device to dark mode, and the meadow turns to moonlight.
 
 `SkribbleApp` is the recommended app shell for new apps. Keeping an existing `MaterialApp` is covered [below](#already-using-materialapp).
 
@@ -174,59 +214,70 @@ class SketchyHomePage extends HookWidget {
     final theme = WiredTheme.of(context);
 
     return WiredScaffold(
-      appBar: WiredAppBar(title: const Text('Workshop sign-up')),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          WiredCard(
-            height: null,
-            color: theme.tintAt(1),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                WiredInput(
-                  controller: name,
-                  labelText: 'Name',
-                  onChanged: (_) => message.value = '',
+      appBar: const WiredAppBar(title: Text('Workshop sign-up')),
+      body: Center(
+        child: ConstrainedBox(
+          // As wide as a phone, and no wider than a form needs to be.
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const WiredMeadow(
+                landmark: WiredMeadowLandmark.cottage,
+                child: Text(
+                  'Come and draw with us',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
-                const SizedBox(height: 12),
-                WiredCheckboxListTile(
-                  value: agreed.value,
-                  onChanged: (value) {
-                    agreed.value = value ?? false;
-                    message.value = '';
-                  },
-                  title: const Text('I agree to the terms'),
-                  showDivider: false,
+              ),
+              const SizedBox(height: 16),
+              WiredCard(
+                height: null,
+                color: theme.tintAt(1),
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    WiredInput(
+                      controller: name,
+                      labelText: 'Name',
+                      onChanged: (_) => message.value = '',
+                    ),
+                    WiredCheckboxListTile(
+                      value: agreed.value,
+                      onChanged: (value) {
+                        agreed.value = value ?? false;
+                        message.value = '';
+                      },
+                      title: const Text('I agree to the terms'),
+                      showDivider: false,
+                    ),
+                    WiredFilledButton(
+                      inkInteraction: WiredInkInteraction.redraw,
+                      onPressed: () {
+                        message.value = name.text.trim().isEmpty
+                            ? 'Enter your name.'
+                            : !agreed.value
+                            ? 'Please agree to the terms.'
+                            : 'Ready to sign up, ${name.text.trim()}!';
+                      },
+                      child: const Text('Check details'),
+                    ),
+                    if (message.value.isNotEmpty)
+                      Semantics(liveRegion: true, child: Text(message.value)),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: WiredFilledButton(
-              inkInteraction: WiredInkInteraction.redraw,
-              onPressed: () {
-                message.value = name.text.trim().isEmpty
-                    ? 'Enter your name.'
-                    : !agreed.value
-                    ? 'Please agree to the terms.'
-                    : 'Ready to sign up, ${name.text.trim()}!';
-              },
-              child: const Text('Check details'),
-            ),
-          ),
-          if (message.value.isNotEmpty)
-            Semantics(liveRegion: true, child: Text(message.value)),
-        ],
+        ),
       ),
     );
   }
 }
 ```
 
-The card groups related inputs and grows with its content. `WiredCheckboxListTile` lets someone tap the text or the box. The button checks the details locally and announces the result. A real submission would send the data after validation.
+The meadow gives the page one focal place, and the tinted card groups the form and grows with its content. `WiredCheckboxListTile` lets someone tap the text or the box. The button checks the details locally and announces the result. A real submission would send the data after validation.
 
 ## Test it
 

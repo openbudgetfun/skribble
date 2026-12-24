@@ -5,11 +5,23 @@ Widget _appPattern(ExampleSettings settings) => HookBuilder(
   builder: (context) {
     final tab = useState(0);
     return SizedBox(
-      height: 320,
+      height: 360,
       child: WiredScaffold(
         appBar: const WiredAppBar(title: Text('My sketchbook')),
-        body: Center(
-          child: Text(tab.value == 0 ? 'A fresh page' : 'Your saved ideas'),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: WiredMeadow(
+            trees: 1,
+            child: Align(
+              alignment: AlignmentDirectional.topStart,
+              child: WiredHighlight(
+                child: Text(
+                  tab.value == 0 ? 'A fresh page' : 'Your saved ideas',
+                  style: const TextStyle(fontSize: 20),
+                ),
+              ),
+            ),
+          ),
         ),
         bottomNavigationBar: WiredBottomNavigationBar(
           currentIndex: tab.value,
@@ -44,13 +56,10 @@ Widget _validatedForm(ExampleSettings settings) => HookBuilder(
             validator: (value) => value != null && value.contains('@')
                 ? null
                 : 'Enter an email address.',
-            builder: (field) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                WiredInput(labelText: 'Email', onChanged: field.didChange),
-                if (field.errorText case final String error)
-                  Semantics(liveRegion: true, child: Text(error)),
-              ],
+            builder: (field) => WiredInput(
+              labelText: 'Email',
+              errorText: field.errorText,
+              onChanged: field.didChange,
             ),
           ),
           const SizedBox(height: 16),
@@ -58,8 +67,13 @@ Widget _validatedForm(ExampleSettings settings) => HookBuilder(
             onPressed: () => accepted.value = key.currentState!.validate(),
             child: const Text('Check the form'),
           ),
-          if (accepted.value)
-            const Text('The sample form is valid. Nothing was sent.'),
+          if (accepted.value) ...[
+            const SizedBox(height: 16),
+            Semantics(
+              liveRegion: true,
+              child: const Text('The sample form is valid. Nothing was sent.'),
+            ),
+          ],
         ],
       ),
     );
@@ -75,7 +89,9 @@ Widget _taskListPattern(ExampleSettings settings) => HookBuilder(
       (title: 'Sketch an idea', done: false),
     ];
     final tasks = useState(initial);
+    final theme = WiredTheme.of(context);
     return Column(
+      spacing: 12,
       children: [
         for (final task in tasks.value)
           WiredDismissible(
@@ -83,17 +99,26 @@ Widget _taskListPattern(ExampleSettings settings) => HookBuilder(
             onDismissed: (_) => tasks.value = tasks.value
                 .where((item) => item.title != task.title)
                 .toList(),
-            child: WiredCheckboxListTile(
-              title: Text(task.title),
-              value: task.done,
-              showDivider: false,
-              onChanged: (value) => tasks.value = [
-                for (final item in tasks.value)
-                  if (item.title == task.title)
-                    (title: item.title, done: value ?? false)
-                  else
-                    item,
-              ],
+            child: WiredCard(
+              height: null,
+              // Each task keeps its colour when another one leaves.
+              color: theme.accentAt(
+                initial.indexWhere(
+                  (item) => item.title == task.title,
+                ),
+              ),
+              child: WiredCheckboxListTile(
+                title: Text(task.title),
+                value: task.done,
+                showDivider: false,
+                onChanged: (value) => tasks.value = [
+                  for (final item in tasks.value)
+                    if (item.title == task.title)
+                      (title: item.title, done: value ?? false)
+                    else
+                      item,
+                ],
+              ),
             ),
           ),
         WiredOutlinedButton(
@@ -110,28 +135,48 @@ Widget _settingsPattern(ExampleSettings settings) => HookBuilder(
   builder: (context) {
     final notifications = useState(true);
     final language = useState('English');
+    final theme = WiredTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
       children: [
-        WiredSwitchListTile(
-          title: const Text('Notifications'),
-          value: notifications.value,
-          onChanged: (value) => notifications.value = value,
-          showDivider: false,
-        ),
-        const SizedBox(height: 16),
-        const Text('Language'),
-        for (final option in ['English', 'Spanish', 'French'])
-          WiredRadioListTile<String>(
-            title: Text(option),
-            value: option,
-            groupValue: language.value,
-            onChanged: (value) {
-              language.value = value!;
-              return true;
-            },
+        WiredCard(
+          height: null,
+          color: theme.tintAt(1),
+          child: WiredSwitchListTile(
+            title: const Text('Notifications'),
+            value: notifications.value,
+            onChanged: (value) => notifications.value = value,
             showDivider: false,
           ),
+        ),
+        WiredCard(
+          height: null,
+          color: theme.tintAt(3),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Text(
+                  'Language',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              for (final option in ['English', 'Spanish', 'French'])
+                WiredRadioListTile<String>(
+                  title: Text(option),
+                  value: option,
+                  groupValue: language.value,
+                  onChanged: (value) {
+                    language.value = value!;
+                    return true;
+                  },
+                  showDivider: false,
+                ),
+            ],
+          ),
+        ),
         Text(
           'Sample preferences: ${language.value}, notifications ${notifications.value ? 'on' : 'off'}.',
         ),
@@ -145,9 +190,11 @@ Widget _loadingPattern(ExampleSettings settings) => HookBuilder(
   builder: (context) {
     final request = useState<Future<List<String>>?>(null);
     final result = useFuture(request.value);
+    final theme = WiredTheme.of(context);
     return Column(
+      spacing: 12,
       children: [
-        WiredOutlinedButton(
+        WiredFilledButton(
           onPressed: result.connectionState == ConnectionState.waiting
               ? null
               : () {
@@ -158,14 +205,22 @@ Widget _loadingPattern(ExampleSettings settings) => HookBuilder(
                 },
           child: const Text('Load sample notes'),
         ),
-        const SizedBox(height: 16),
         if (result.connectionState == ConnectionState.waiting)
           const WiredCircularProgress()
         else if (result.hasError)
           const Text('The sample could not load. Try again.')
         else if (result.data case final List<String> notes)
-          for (final note in notes)
-            WiredListTile(title: Text(note), showDivider: false),
+          WiredCascade(
+            spacing: 12,
+            children: [
+              for (final (i, note) in notes.indexed)
+                WiredCard(
+                  height: null,
+                  color: theme.accentAt(i),
+                  child: WiredListTile(title: Text(note), showDivider: false),
+                ),
+            ],
+          ),
       ],
     );
   },
@@ -188,6 +243,7 @@ Widget _searchPattern(ExampleSettings settings) => HookBuilder(
               (category.value == 'All' || item.category == category.value),
         )
         .toList();
+    final theme = WiredTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -213,10 +269,18 @@ Widget _searchPattern(ExampleSettings settings) => HookBuilder(
         const SizedBox(height: 16),
         if (filtered.isEmpty) const Text('No matching sample tasks.'),
         for (final item in filtered)
-          WiredListTile(
-            title: Text(item.title),
-            subtitle: Text(item.category),
-            showDivider: false,
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: WiredCard(
+              height: null,
+              // The colour belongs to the task, so searching never changes it.
+              color: theme.accentAt(items.indexOf(item)),
+              child: WiredListTile(
+                title: Text(item.title),
+                subtitle: Text(item.category),
+                showDivider: false,
+              ),
+            ),
           ),
       ],
     );
@@ -226,18 +290,25 @@ Widget _searchPattern(ExampleSettings settings) => HookBuilder(
 /// @docs-example responsive-pattern
 Widget _responsivePattern(ExampleSettings settings) => LayoutBuilder(
   builder: (context, constraints) {
+    final theme = WiredTheme.of(context);
     final cards = [
-      for (final title in ['Ideas', 'In progress', 'Finished'])
+      for (final (i, title) in ['Ideas', 'In progress', 'Finished'].indexed)
         WiredCard(
-          child: Padding(padding: const EdgeInsets.all(16), child: Text(title)),
+          height: 88,
+          color: theme.accentAt(i),
+          padding: const EdgeInsets.all(24),
+          child: Align(
+            alignment: AlignmentDirectional.topStart,
+            child: Text(title),
+          ),
         ),
     ];
     return constraints.maxWidth < 600
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: cards,
-          )
-        : Row(children: [for (final card in cards) Expanded(child: card)]);
+        ? Column(spacing: 12, children: cards)
+        : Row(
+            spacing: 12,
+            children: [for (final card in cards) Expanded(child: card)],
+          );
   },
 );
 
@@ -264,6 +335,7 @@ Widget _signupPattern(ExampleSettings settings) => HookBuilder(
     final status = useState<String?>(null);
     return WiredCard(
       height: null,
+      color: WiredTheme.of(context).tintAt(1),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -280,7 +352,7 @@ Widget _signupPattern(ExampleSettings settings) => HookBuilder(
               showDivider: false,
             ),
             const SizedBox(height: 16),
-            WiredButton(
+            WiredFilledButton(
               onPressed: () {
                 status.value =
                     name.text.trim().isEmpty || !email.text.contains('@')
@@ -291,8 +363,10 @@ Widget _signupPattern(ExampleSettings settings) => HookBuilder(
               },
               child: const Text('Check the details'),
             ),
-            if (status.value case final String message)
+            if (status.value case final String message) ...[
+              const SizedBox(height: 16),
               Semantics(liveRegion: true, child: Text(message)),
+            ],
           ],
         ),
       ),

@@ -374,6 +374,17 @@ final class ChartScene {
     );
   }
 
+  /// The washes candles are filled with at any width, or null in a crisp
+  /// style. Too narrow for [_inked], they keep the colour and take a pen of
+  /// their own direction instead of the ink.
+  ({Color rise, Color fall})? get _washes =>
+      style.outline == null || !style.handDrawn
+      ? null
+      : (
+          rise: style.riseWash ?? style.rise,
+          fall: style.fallWash ?? style.fall,
+        );
+
   /// Original indices preserving first, last, minimum, and maximum values in
   /// each subpixel bucket. Pointer inspection continues to use source candles.
   List<int> sampledValueIndices(List<double?> values) =>
@@ -1101,6 +1112,9 @@ final class ChartPainter extends CustomPainter {
     final riseHatches = Path();
     var hasHatches = false;
     final inked = scene._inked;
+    final washes = scene._washes;
+    // Hatching a narrow body would only grey its colour.
+    final hatched = washes == null || inked != null;
 
     for (final candle in scene._buckets) {
       final x = scene.xForIndex(candle.centerIndex);
@@ -1142,10 +1156,11 @@ final class ChartPainter extends CustomPainter {
 
       // Direction never rests on hue alone: a falling body is filled in
       // solid, the way a trader's pen does, and a rising one stays open,
-      // shaded with hatching.
+      // shaded with hatching. Where both are too narrow for that, the falling
+      // one is far darker by day.
       if (!bullish) {
         fallSolidBodies.addRect(body);
-      } else if (handDrawn && width >= 4 && body.height >= 3) {
+      } else if (hatched && handDrawn && width >= 4 && body.height >= 3) {
         _addHatch(riseHatches, body, seed);
         hasHatches = true;
       }
@@ -1174,7 +1189,7 @@ final class ChartPainter extends CustomPainter {
       ..drawPath(
         riseWashBodies,
         fillPaint
-          ..color = inked?.rise ?? style.rise.withValues(alpha: washAlpha),
+          ..color = washes?.rise ?? style.rise.withValues(alpha: washAlpha),
       )
       ..drawPath(
         fallWashBodies,
@@ -1182,7 +1197,10 @@ final class ChartPainter extends CustomPainter {
       )
       ..drawPath(
         fallSolidBodies,
-        fillPaint..color = inked?.fall ?? style.fall.withValues(alpha: 0.85),
+        fillPaint
+          ..color =
+              inked?.fall ??
+              style.fall.withValues(alpha: washes == null ? 0.85 : 1),
       );
 
     if (hasHatches) {
@@ -1699,6 +1717,7 @@ final class ChartPainter extends CustomPainter {
     final riseHatches = Path();
     var hasHatches = false;
     final inked = scene._inked;
+    final washes = scene._washes;
 
     for (final candle in scene._buckets) {
       final width = math.max<double>(
@@ -1729,8 +1748,10 @@ final class ChartPainter extends CustomPainter {
       // Filled when falling and hatched when rising, like the candles.
       if (bullish) {
         riseWash.addRect(bar);
-        _addHatch(riseHatches, bar, seed);
-        hasHatches = true;
+        if (washes == null || inked != null) {
+          _addHatch(riseHatches, bar, seed);
+          hasHatches = true;
+        }
       } else {
         fallSolid.addRect(bar);
       }
@@ -1755,13 +1776,13 @@ final class ChartPainter extends CustomPainter {
         riseWash,
         fillPaint
           ..color =
-              _volumeWash(inked?.rise) ?? style.rise.withValues(alpha: 0.35),
+              _volumeWash(washes?.rise) ?? style.rise.withValues(alpha: 0.35),
       )
       ..drawPath(
         fallSolid,
         fillPaint
           ..color =
-              _volumeWash(inked?.fall) ?? style.fall.withValues(alpha: 0.5),
+              _volumeWash(washes?.fall) ?? style.fall.withValues(alpha: 0.5),
       );
 
     if (hasHatches) {

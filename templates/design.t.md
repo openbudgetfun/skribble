@@ -101,38 +101,52 @@ class Garden extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
     return WiredScaffold(
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          WiredEntrance(
-            child: Text.rich(
-              TextSpan(
+      // One comfortable column, however wide the window is.
+      body: Center(
+        child: SizedBox(
+          width: 560,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              WiredMeadow(
+                trees: 2,
+                // Sets the marked word as well as the text round it.
+                child: DefaultTextStyle.merge(
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  child: const Wrap(
+                    spacing: 12,
+                    children: [
+                      Text('Your garden is'),
+                      WiredHighlight(child: Text('thriving')),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              WiredCascade(
+                spacing: 12,
                 children: [
-                  const TextSpan(text: 'Your garden is '),
-                  WidgetSpan(child: WiredHighlight(child: Text('thriving'))),
+                  for (final (i, plant) in plants.indexed)
+                    WiredCard(
+                      height: null,
+                      color: theme.accentAt(i),
+                      padding: const EdgeInsets.all(16),
+                      child: Text(plant),
+                    ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          WiredCascade(
-            spacing: 12,
-            children: [
-              for (final (i, plant) in plants.indexed)
-                WiredCard(
-                  height: null,
-                  color: theme.accentAt(i),
-                  child: Text(plant),
-                ),
+              const SizedBox(height: 16),
+              WiredFilledButton(
+                inkInteraction: WiredInkInteraction.redraw,
+                onPressed: () {},
+                child: const Text('Water everything'),
+              ),
             ],
           ),
-          const SizedBox(height: 16),
-          WiredFilledButton(
-            inkInteraction: WiredInkInteraction.redraw,
-            onPressed: () {},
-            child: const Text('Water everything'),
-          ),
-        ],
+        ),
       ),
     );
   }

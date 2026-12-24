@@ -5,6 +5,7 @@ import 'motion/wired_ink_response.dart';
 import 'wired_base.dart';
 import 'wired_button_base.dart';
 import 'wired_focus_frame.dart';
+import 'wired_scaffold.dart';
 import 'wired_theme.dart';
 
 /// A text button with a hand-drawn underline.
@@ -21,6 +22,7 @@ class WiredTextButton extends WiredButtonBase {
   @override
   Widget build(BuildContext context) {
     final theme = WiredTheme.of(context);
+    final lettering = bareLettering(context);
     return WiredInkResponse(
       interaction: inkInteraction,
       builder: (context, states) => wiredButtonSemantics(
@@ -55,7 +57,9 @@ class WiredTextButton extends WiredButtonBase {
                   children: [
                     // The same size and weight as every other button's label.
                     DefaultTextStyle.merge(
-                      style: const TextStyle(
+                      style: TextStyle(
+                        fontFamily: lettering?.qualifiedFontFamily,
+                        fontFamilyFallback: lettering?.fontFamilyFallback,
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         letterSpacing: 0,

@@ -456,7 +456,7 @@ mod tests {
 		assert_eq!(theme.accent_at(1).light, swatch::SKY);
 		assert_eq!(theme.accent_at(6), theme.accent_at(0));
 		let quiet = Theme::colorway(Colorway::Quiet);
-		assert_eq!(quiet.accent_at(5).dark, swatch::PEACH);
+		assert_eq!(quiet.accent_at(5).dark, swatch::SAGE);
 	}
 
 	#[test]
@@ -571,11 +571,11 @@ mod tests {
 		let berry = Theme::colorway(Colorway::Berry);
 		let expected_berry = [
 			(0xff_c4_e7, 0x54_00_67), // magenta
-			(0xdc_ce_ff, 0x3c_0f_7c), // grape
 			(0xff_dd_c3, 0x64_18_3f), // tangerine
 			(0xc7_f5_f9, 0x15_3c_72), // aqua
 			(0xfd_f3_c0, 0x40_2c_86), // sunshine
 			(0xc4_fa_db, 0x01_44_5a), // mint
+			(0xdc_ce_ff, 0x3c_0f_7c), // grape
 		];
 		for (index, (light, dark)) in expected_berry.into_iter().enumerate() {
 			let tint = berry.tint_at(index);
@@ -596,9 +596,9 @@ mod tests {
 		let quiet = Theme::colorway(Colorway::Quiet);
 		let expected_quiet = [
 			(0xef_ea_fd, 0x41_30_74), // lilac
-			(0xfe_ed_e5, 0x62_2b_43), // peach (a pastel -> rosy berry, not brown)
 			(0xe2_f3_de, 0x00_48_5d), // sage
 			(0xfd_f4_d8, 0x46_37_6a), // butter
+			(0xfe_ed_e5, 0x62_2b_43), // peach (a pastel -> rosy berry, not brown)
 		];
 		for (index, (light, dark)) in expected_quiet.into_iter().enumerate() {
 			let tint = quiet.tint_at(index);
