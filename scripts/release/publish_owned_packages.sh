@@ -212,28 +212,50 @@ package_registry() {
 }
 
 publish_command=(monochange publish packages)
-if [[ "${GITHUB_ACTIONS:-}" == true && ( "$TAG" == rust/v* || "$TAG" == leptoskit_skribble/v* ) ]]; then
-	# Monochange 0.26.0 assigns Cargo uploads to the primary tag when a
-	# release includes trusted pub.dev packages, even with --package. Our
-	# workflow authenticates to crates.io on the owning Cargo tag. Verify that
-	# tag and every owned crate before handling routing here instead.
+case "$TAG" in
+rust/v* | leptoskit_skribble/v*) tag_kind=Cargo tag_ecosystem=cargo tag_registry=crates_io ;;
+js/v*) tag_kind=npm tag_ecosystem=npm tag_registry=npm ;;
+*) tag_kind="" ;;
+esac
+if [[ "${GITHUB_ACTIONS:-}" == true && -n "$tag_kind" ]]; then
+	# Monochange 0.26.0 assigns every upload that pub.dev does not bind to a
+	# tag (Cargo crates and npm packages) to the primary `v<version>` run when
+	# a release includes trusted pub.dev packages, even with --package, and
+	# then skips it in the run on its own tag. Our workflow authenticates to
+	# crates.io and npm on the owning tag. Verify that tag and every owned
+	# package before handling routing here instead.
 	namespace="${TAG%%/*}"
 	if [[ "${GITHUB_REF_TYPE:-}" != tag || "${GITHUB_REF:-}" != "refs/tags/$TAG" ||
 		"${GITHUB_REF_NAME:-}" != "$TAG" || -z "${GITHUB_SHA:-}" ]] ||
-		! jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" --arg namespace "$namespace" --argjson members "$members_json" '
+		! jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" --arg namespace "$namespace" \
+			--arg ecosystem "$tag_ecosystem" --arg registry "$tag_registry" --argjson members "$members_json" '
 			.resolved_commit == $sha and .record_commit == $sha and
 			([.record.release_targets[] | select(.tag_name == $tag) | .id] == [$namespace]) and
 			(if $namespace == "leptoskit_skribble" then $members == ["leptoskit_skribble"] else true end) and
 			(.record.package_publications as $pubs | all($members[]; . as $pkg |
 				[$pubs[] | select(.package == $pkg) | [.ecosystem, .registry, $namespace + "/v" + .version]]
-				== [["cargo", "crates_io", $tag]]))
+				== [[$ecosystem, $registry, $tag]]))
 		' <<<"$record" >/dev/null; then
-		echo "Error: Cargo tag $TAG does not match the Actions run or its crate publications." >&2
+		echo "Error: $tag_kind tag $TAG does not match the Actions run or its package publications." >&2
 		exit 1
 	fi
-	# Leave the OIDC identity and token intact. Only the single-crate
+	# Leave the OIDC identity and token intact. Only the single-package
 	# command omits the ref used by Monochange's release-wide planner.
 	publish_command=(env -u GITHUB_REF monochange publish packages)
+	if [[ "$tag_ecosystem" == npm ]]; then
+		# pnpm and npm still need the ref: the provenance statement they sign
+		# names the tag the package was built from. Give it back to them, and
+		# only to them, through wrappers ahead of the real CLIs on PATH.
+		ref_bin="$scratch/ref-bin"
+		mkdir -p "$ref_bin"
+		for cli in pnpm npm; do
+			real_cli="$(command -v "$cli" || true)"
+			[[ -n "$real_cli" ]] || continue
+			printf '#!/usr/bin/env bash\nexport GITHUB_REF=%q\nexec %q "$@"\n' "refs/tags/$TAG" "$real_cli" >"$ref_bin/$cli"
+			chmod +x "$ref_bin/$cli"
+		done
+		publish_command=(env -u GITHUB_REF "PATH=$ref_bin:$PATH" monochange publish packages)
+	fi
 fi
 
 cargo_retry_delay="${CARGO_RETRY_DELAY_SECONDS:-60}"

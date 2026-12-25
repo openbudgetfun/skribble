@@ -513,13 +513,17 @@ if [[ "$1" == "publish" && "$2" == "packages" ]]; then
 		fi
 	done
 	if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
-		# Monochange 0.26.0 returns success without an upload when the Rust
-		# tag is visible in a release with trusted pub.dev packages.
-		if [[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* ) && -n "${GITHUB_REF:-}" ]]; then
+		# Monochange 0.26.0 returns success without an upload when a Cargo or
+		# npm tag is visible in a release with trusted pub.dev packages.
+		if [[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* || "$GITHUB_REF_NAME" == js/* ) && -n "${GITHUB_REF:-}" ]]; then
 			echo '{"status":"skipped_out_of_scope"}'
 			exit 0
 		fi
-		[[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* ) || "$GITHUB_REF" == "refs/tags/$GITHUB_REF_NAME" ]] || exit 1
+		[[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* || "$GITHUB_REF_NAME" == js/* ) || "$GITHUB_REF" == "refs/tags/$GITHUB_REF_NAME" ]] || exit 1
+		if [[ "$GITHUB_REF_NAME" == js/* ]]; then
+			# The real publish runs pnpm, which signs provenance for the tag.
+			pnpm publish --access public
+		fi
 	fi
 	printf '%s\n' "$pkg" >>"$STUB_MC_LOG"
 	if [[ -n "${STUB_FAIL_ONCE_PACKAGE:-}" && "$pkg" == "$STUB_FAIL_ONCE_PACKAGE" && -n "${STUB_FAIL_ONCE_FLAG:-}" && -f "$STUB_FAIL_ONCE_FLAG" ]]; then
@@ -604,6 +608,13 @@ else
 fi
 EOF
 chmod +x "$PUB_STUB_BIN/curl"
+
+cat >"$PUB_STUB_BIN/pnpm" <<'EOF'
+#!/usr/bin/env bash
+printf '%s|%s\n' "$*" "${GITHUB_REF:-}" >>"$STUB_PNPM_LOG"
+EOF
+chmod +x "$PUB_STUB_BIN/pnpm"
+PNPM_LOG="$TMP_ROOT/pnpm.log"
 
 # Run against every one of the 5 PR #284 tags and collect all 21 registry requests.
 ALL_CURL_LOG="$TMP_ROOT/all-pr284-curl.log"
@@ -767,6 +778,39 @@ assert_contains "Scoped npm package routes to registry.npmjs.org" \
 	"https://registry.npmjs.org/@skribble.dev%2frough|" "$(cat "$CURL_LOG")"
 assert_contains "Unscoped npm package routes to registry.npmjs.org (not pub.dev)" \
 	"https://registry.npmjs.org/skribble-cli|" "$(cat "$CURL_LOG")"
+
+# The npm tag of a release that also publishes trusted pub.dev packages
+# hides its ref from Monochange's planner, and gives it back to pnpm.
+NPM_ACTIONS_RECORD="$TMP_ROOT/npm-actions-record.json"
+jq --arg sha "$PR284_COMMIT" '.resolved_commit = $sha | .record_commit = $sha' "$NPM_RECORD" >"$NPM_ACTIONS_RECORD"
+NPM_CONFIG="$TMP_ROOT/npm-config.json"
+jq '.config.packages += [{"id":"@skribble.dev/rough", "path":"js/rough", "publish":{"enabled":true}}, {"id":"skribble-cli", "path":"js/cli", "publish":{"enabled":true}}]' "$PR284_CONFIG" >"$NPM_CONFIG"
+run_npm_tag() (
+	cd "$ROOT_DIR"
+	PATH="$PUB_STUB_BIN:$PATH" GITHUB_ACTIONS=true GITHUB_REF_TYPE=tag \
+		GITHUB_REF_NAME=js/v0.1.0 GITHUB_REF="${1:-refs/tags/js/v0.1.0}" GITHUB_SHA="${2:-$PR284_COMMIT}" \
+		STUB_RECORD_FILE="${3:-$NPM_ACTIONS_RECORD}" STUB_CONFIG_FILE="$NPM_CONFIG" \
+		STUB_READINESS_FILE="$NPM_READINESS" STUB_CURL_LOG="$CURL_LOG" STUB_MC_LOG="$MC_LOG" STUB_PNPM_LOG="$PNPM_LOG" \
+		PUBLISH_VERIFY_TIMEOUT_SECONDS=0 \
+		"$PUBLISH_OWNED_SCRIPT" js/v0.1.0 --readiness "$NPM_READINESS"
+)
+: >"$CURL_LOG"
+: >"$MC_LOG"
+: >"$PNPM_LOG"
+run_npm_tag >/dev/null
+assert_eq "npm tag publishes its own packages in a pub.dev release" \
+	$'@skribble.dev/rough\nskribble-cli' "$(cat "$MC_LOG")"
+assert_eq "pnpm publishes with the npm tag's ref for provenance" \
+	$'publish --access public|refs/tags/js/v0.1.0\npublish --access public|refs/tags/js/v0.1.0' "$(cat "$PNPM_LOG")"
+jq '(.record.package_publications[] | select(.package == "skribble-cli")).registry = "pub_dev"' "$NPM_ACTIONS_RECORD" >"$TMP_ROOT/npm-bad.json"
+: >"$MC_LOG"
+: >"$CURL_LOG"
+if run_npm_tag refs/tags/v0.4.1 >/dev/null 2>&1 || run_npm_tag "" 1111111111111111111111111111111111111111 >/dev/null 2>&1 || run_npm_tag "" "" "$TMP_ROOT/npm-bad.json" >/dev/null 2>&1; then
+	fail "npm tag rejects mismatched refs, commits and registries"
+else
+	pass "npm tag rejects mismatched refs, commits and registries"
+fi
+assert_eq "Invalid npm runs attempt no uploads or verification" "" "$(cat "$MC_LOG" "$CURL_LOG")"
 
 # 3f. Cargo fail-twice + failure isolation: failing rust:skribble_rough retries
 # once (2 attempts total), still attempts skribble_core, and exits 1.
