@@ -389,7 +389,7 @@ fn atlas() -> Element {
 		))
 		.child(card(
 			"Streets to move through",
-			"Drag the paper, or use the buttons. The streets stay readable inside an area.",
+			"In an app this moves under a hand or the buttons. Here it is a picture.",
 			SKY,
 			41,
 			on_each_screen(

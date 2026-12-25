@@ -31,6 +31,8 @@ struct Held {
 	gesture: CameraGesture,
 	/// Whether the last contact came down on a pin that can be pressed.
 	from_pin: bool,
+	/// Whether the wheel proposed a camera that the app has yet to answer.
+	turned: bool,
 }
 
 impl Hand {
@@ -77,7 +79,16 @@ impl Hand {
 		pins: Vec<MapPin>,
 		on_camera: &OnCamera,
 	) -> Element {
+		{
+			let mut held = self.held();
+			if std::mem::take(&mut held.turned) {
+				// A button may be down meanwhile. The app may have kept its
+				// camera, so the drag goes on from the one the map shows.
+				held.gesture.show(camera);
+			}
+		}
 		let hand = self.clone();
+		let wheel_hand = self.clone();
 		let drag = Arc::clone(on_camera);
 		let zoom = Arc::clone(on_camera);
 		sheet
@@ -124,7 +135,10 @@ impl Hand {
 					return EventOutcome::Unhandled;
 				}
 				let closer = f64::from((-wheel.delta_y / 100.0).clamp(-1.0, 1.0));
-				zoom(Camera::new(camera.center, camera.zoom + closer));
+				let zoomed = Camera::new(camera.center, camera.zoom + closer);
+				// Not held while the app answers.
+				wheel_hand.held().turned = true;
+				zoom(zoomed);
 				EventOutcome::Handled
 			})
 	}

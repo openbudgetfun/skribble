@@ -337,8 +337,27 @@ fn zoom_controls_reject_a_non_positive_step() {
 		.build();
 }
 
+#[test]
+#[should_panic(expected = "move controls need a positive step")]
+fn move_controls_reject_a_step_that_is_not_a_number() {
+	let _ = WiredMapPanControls::builder()
+		.camera(camera())
+		.step(f32::NAN)
+		.on_camera(|_: Camera| {})
+		.build();
+}
+
 /// A map that keeps the camera it proposes, over a street along the middle.
 fn movable(camera: &Arc<Mutex<Camera>>, presses: &Arc<AtomicUsize>) -> WidgetTester {
+	movable_within(f64::INFINITY, camera, presses)
+}
+
+/// [`movable`], whose app refuses a camera zoomed in past `closest`.
+fn movable_within(
+	closest: f64,
+	camera: &Arc<Mutex<Camera>>,
+	presses: &Arc<AtomicUsize>,
+) -> WidgetTester {
 	let camera = Arc::clone(camera);
 	let presses = Arc::clone(presses);
 	let street = vec![LatLng::new(51.5074, -0.2), LatLng::new(51.5074, -0.05)];
@@ -362,7 +381,9 @@ fn movable(camera: &Arc<Mutex<Camera>>, presses: &Arc<AtomicUsize>) -> WidgetTes
 				},
 			)])
 			.on_camera(Arc::new(move |next: Camera| {
-				*camera.lock().unwrap_or_else(PoisonError::into_inner) = next;
+				if next.zoom <= closest {
+					*camera.lock().unwrap_or_else(PoisonError::into_inner) = next;
+				}
 			}))
 			.label("A map to move")
 			.build()
@@ -432,8 +453,16 @@ fn a_drag_that_presses_nothing_leaves_the_keyboard_its_next_press() {
 	// The pin stands at 160, 100 and moves with the paper.
 	let paper = (40.0, 40.0);
 	let on_pin = (160.0, 90.0);
+	let under_its_name = (150.0, 130.0);
+	let above_its_name = (160.0, 101.0);
 	let ends = [PointerPhase::Up, PointerPhase::Cancel];
-	for (from, end) in [(paper, ends[0]), (paper, ends[1]), (on_pin, ends[1])] {
+	for (from, end) in [
+		(paper, ends[0]),
+		(paper, ends[1]),
+		(on_pin, ends[1]),
+		(under_its_name, ends[0]),
+		(above_its_name, ends[0]),
+	] {
 		let shown = Arc::new(Mutex::new(camera()));
 		let presses = Arc::new(AtomicUsize::new(0));
 		let mut tester = movable(&shown, &presses);
@@ -507,6 +536,40 @@ fn two_fingers_and_the_held_wheel_zoom_and_a_plain_wheel_scrolls_the_page() {
 	assert!((zoom() - 13.0).abs() < 1e-6);
 	send(&mut tester, &wheel(true));
 	assert!((zoom() - 12.5).abs() < 1e-6);
+
+	// The wheel turned in the middle of a drag keeps its zoom.
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 40.0, 40.0));
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 60.0, 40.0));
+	send(&mut tester, &wheel(true));
+	assert!((zoom() - 12.0).abs() < 1e-6);
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 80.0, 40.0));
+	assert!((zoom() - 12.0).abs() < 1e-6, "{}", zoom());
+}
+
+#[test]
+fn a_drag_goes_on_after_a_zoom_the_app_refused() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let mut tester = movable_within(camera().zoom, &shown, &Arc::default());
+	let look = || *shown.lock().unwrap_or_else(PoisonError::into_inner);
+
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 40.0, 40.0));
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 60.0, 40.0));
+	let closer = NativeEvent::Wheel(WheelEvent {
+		delta_x: 0.0,
+		delta_y: -50.0,
+		ctrl: true,
+		shift: false,
+		alt: false,
+		meta: false,
+	});
+	send(&mut tester, &closer);
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 80.0, 40.0));
+	assert_eq!(look().zoom, camera().zoom);
+	let (x, y) = look().project(london(), 320.0, 200.0);
+	assert!(
+		(x - 200.0).abs() < 0.1 && (y - 100.0).abs() < 0.1,
+		"{x}, {y}"
+	);
 }
 
 #[test]
@@ -578,6 +641,30 @@ fn a_map_credits_its_data_and_keeps_names_off_its_pins() {
 	assert!(tester.find(&Finder::text("© OpenStreetMap")).is_ok());
 	assert!(tester.find(&Finder::text("Camden")).is_ok());
 	assert!(tester.find(&Finder::text("Under the pin")).is_err());
+}
+
+#[test]
+fn a_name_keeps_clear_of_a_pin_label_on_two_lines() {
+	let below = camera().unproject(160.0, 140.0, 320.0, 200.0);
+	let land = Arc::new(Basemap::default().place(BasemapPlace {
+		name: "Soho".to_owned(),
+		position: below,
+		rank: 0,
+	}));
+	for (label, written) in [("Oak", true), ("The old oak by the river gate", false)] {
+		let land = Arc::clone(&land);
+		let tester = mount(move || {
+			WiredMap::builder()
+				.camera(camera())
+				.width(320.0)
+				.height(200.0)
+				.basemap(Arc::clone(&land))
+				.pins(vec![MapPin::new(london(), label)])
+				.build()
+		});
+		let found = tester.find(&Finder::text("Soho")).is_ok();
+		assert_eq!(found, written, "{label}");
+	}
 }
 
 #[test]

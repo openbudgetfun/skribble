@@ -90,8 +90,8 @@ pub struct Basemap {
 
 impl Basemap {
 	/// This land with one more area: the ring round it, then the ring round
-	/// each hole. One that crosses the antimeridian is cut there into two, as
-	/// `GeoJSON` asks.
+	/// each hole. Cut one that crosses the antimeridian into two there before
+	/// you add it, as `GeoJSON` asks.
 	#[must_use]
 	pub fn area(mut self, kind: BasemapArea, rings: Vec<Vec<LatLng>>) -> Self {
 		self.areas.push((kind, rings));

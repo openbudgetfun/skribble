@@ -225,7 +225,7 @@ let streets = basemap_drawing(camera, 360.0, 240.0, &land, Theme::SKRIBBLE);
 let names = basemap_labels(camera, 360.0, 240.0, &land, &[]);
 ```
 
-Paint `streets` first, then the names, then your features with `features_over_land_drawing`, which leaves the tint out of an area so the streets inside it still show. `basemap_labels` returns names that overlap neither each other nor the boxes you pass, such as the ones your pins take, with the lowest `rank` first. To move the map, feed pointers to a `CameraGesture` and show the cameras it returns; `BasemapSheet::new` gives a larger sheet to draw once and slide while the map moves nearby. Data from OpenStreetMap needs [its credit](https://www.openstreetmap.org/copyright) on the map.
+Paint `streets` first, then the names, then your features with `features_over_land_drawing`, which leaves the tint out of an area so the streets inside it still show. `basemap_labels` returns names that overlap neither each other nor the boxes you pass, such as the ones your pins take, with the lowest `rank` first. To move the map, feed pointers to a `CameraGesture` and show the cameras it returns. When something else moves the map while a finger is down, such as the wheel, tell the gesture with `show`. `BasemapSheet::new` gives a larger sheet to draw once and slide while the map moves nearby. Data from OpenStreetMap needs [its credit](https://www.openstreetmap.org/copyright) on the map.
 
 ## 8. Icons
 

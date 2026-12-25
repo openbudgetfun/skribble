@@ -111,23 +111,46 @@ impl fmt::Debug for MapPin {
 }
 
 /// Whether `at` is on a pin of `pins` that can be pressed, or on its label.
+/// Nothing outside the map can be.
 pub(crate) fn pressable_at(
 	pins: &[MapPin],
 	(at_x, at_y): (f32, f32),
 	camera: Camera,
 	(width, height): (f32, f32),
 ) -> bool {
-	/// The label is as tall as its text, so this is the most it takes.
-	const LABEL_ROOM: f32 = 48.0;
+	if !((0.0..=width).contains(&at_x) && (0.0..=height).contains(&at_y)) {
+		return false;
+	}
 	pins.iter().filter(|pin| pin.on_press.is_some()).any(|pin| {
-		let (tip_x, tip_y) = camera.project(pin.position, width, height);
+		let Some((left, top)) = pin_origin(camera, pin.position, width, height) else {
+			return false;
+		};
+		let (tip_x, tip_y) = (left + PIN_WIDTH / 2.0, top + PIN_HEIGHT);
 		let (aside, below) = ((at_x - tip_x).abs(), at_y - tip_y);
 		let on_head = aside <= PIN_WIDTH / 2.0 && (-PIN_HEIGHT..=0.0).contains(&below);
 		let on_label = !pin.label.is_empty()
 			&& aside <= PIN_LABEL_WIDTH / 2.0
-			&& (0.0..=LABEL_ROOM).contains(&below);
+			&& (PIN_LABEL_GAP..=PIN_LABEL_GAP + label_size(&pin.label).1).contains(&below);
 		on_head || on_label
 	})
+}
+
+/// The most room that the paper behind a pin's `text` takes, wide and tall. A
+/// long label wraps onto more lines, and starts one at each line break.
+pub(crate) fn label_size(text: &str) -> (f32, f32) {
+	/// Room for the widest letters.
+	const LETTER: f32 = 7.6;
+	/// The height of a line of `text-xs`, with a little to spare.
+	const LINE: f32 = 18.0;
+	/// The paper on both sides of the text.
+	const EDGES: f32 = 8.0;
+	let (mut widest, mut lines) = (0.0_f32, 0.0);
+	for line in text.split('\n') {
+		let written = line.chars().count() as f32 * LETTER;
+		widest = widest.max(written);
+		lines += (written / (PIN_LABEL_WIDTH - EDGES)).ceil().max(1.0);
+	}
+	((widest + EDGES).min(PIN_LABEL_WIDTH), lines * LINE)
 }
 
 /// The pin elements inside the map, positioned and culled.
@@ -258,6 +281,31 @@ mod tests {
 		let far = MapPin::new(LatLng::new(MAX_LATITUDE, 170.0), "Far");
 		let elements = elements(camera(), SIZE.0, SIZE.1, &[far], Theme::SKRIBBLE, 1);
 		assert!(elements.is_empty());
+	}
+
+	#[test]
+	fn a_label_takes_a_line_for_each_break_and_each_wrap() {
+		let (wide, one) = label_size("Oak");
+		assert_eq!(label_size("Oak\nElm"), (wide, one * 2.0));
+		assert_eq!(label_size("Oak\n\nElm").1, one * 3.0);
+		let long = "A bench under the old oak";
+		assert_eq!(label_size(long), (PIN_LABEL_WIDTH, one * 2.0));
+		assert_eq!(label_size(&format!("Oak\n{long}")).1, one * 3.0);
+	}
+
+	#[test]
+	fn nothing_outside_the_map_can_be_pressed() {
+		let on = |x: f32, y: f32| {
+			let position = camera().unproject(x, y, SIZE.0, SIZE.1);
+			vec![MapPin::new(position, "Oak").with_on_press(|| {})]
+		};
+		let hit = |pins: &[MapPin], at| pressable_at(pins, at, camera(), SIZE);
+		// The head of this pin crosses the right edge.
+		let edge = on(310.0, 100.0);
+		assert!(hit(&edge, (315.0, 80.0)));
+		assert!(!hit(&edge, (325.0, 80.0)));
+		// Too far out to be drawn, though its name would reach the map.
+		assert!(!hit(&on(-60.0, 100.0), (5.0, 108.0)));
 	}
 
 	#[test]

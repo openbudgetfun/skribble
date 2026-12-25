@@ -119,6 +119,10 @@ pub fn WiredMapZoomControls(
 /// 	.build();
 /// assert_eq!(controls.children.len(), 4);
 /// ```
+///
+/// # Panics
+///
+/// Panics when `step` is not positive and finite.
 #[component]
 pub fn WiredMapPanControls(
 	/// Where the map looks now.
@@ -142,6 +146,11 @@ pub fn WiredMapPanControls(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
+	assert!(
+		step.is_finite() && step > 0.0,
+		"move controls need a positive step, found {step}"
+	);
+
 	let on_camera = Arc::new(on_camera);
 	let buttons =
 		PanDirection::ALL

@@ -145,7 +145,8 @@ pub fn features(text: &str) -> Result<Vec<GeoFeature>, GeoJsonError> {
 ///
 /// Any other feature is left out, so a source can add kinds that an older app
 /// doesn't know. The lowest `rank` is the last name to give way to others, and
-/// a place without one is the first.
+/// a place without one is the first. A name longer than 80 characters has no
+/// room on a map and is left out.
 ///
 /// ```
 /// use leptoskit_skribble::maps::geojson;
@@ -162,13 +163,18 @@ pub fn features(text: &str) -> Result<Vec<GeoFeature>, GeoJsonError> {
 ///
 /// Returns the error of [`features`].
 pub fn basemap(text: &str) -> Result<Basemap, GeoJsonError> {
+	/// Every point of a `MultiPoint` has its own copy.
+	const LONGEST_NAME: usize = 80;
 	let mut land = Basemap::default();
-	for feature in features(text)? {
-		let kind = feature.text("kind").unwrap_or_default().to_owned();
-		let name = feature.text("name").map(str::to_owned);
+	for mut feature in features(text)? {
+		let shape = std::mem::replace(&mut feature.geometry, Geometry::Line(Vec::new()));
+		let kind = feature.text("kind").unwrap_or_default();
+		let name = feature
+			.text("name")
+			.filter(|name| name.chars().nth(LONGEST_NAME).is_none());
 		let rank = feature.number("rank");
 		let rank = rank.map_or(u32::MAX, |rank| rank.max(0.0) as u32);
-		land = match (feature.geometry, kind.as_str(), name) {
+		land = match (shape, kind, name) {
 			(Geometry::Area(rings), "water", _) => land.area(BasemapArea::Water, rings),
 			(Geometry::Area(rings), "park", _) => land.area(BasemapArea::Park, rings),
 			(Geometry::Area(rings), "building", _) => land.area(BasemapArea::Building, rings),
@@ -178,7 +184,7 @@ pub fn basemap(text: &str) -> Result<Basemap, GeoJsonError> {
 			(Geometry::Line(points), "minor_road", _) => land.line(BasemapLine::MinorRoad, points),
 			(Geometry::Line(points), "major_road", _) => land.line(BasemapLine::MajorRoad, points),
 			(Geometry::Point(position), "place", Some(name)) => land.place(BasemapPlace {
-				name,
+				name: name.to_owned(),
 				position,
 				rank,
 			}),
@@ -441,6 +447,9 @@ mod tests {
 		features.push(feature(r#""kind":"place","name":"London","rank":1"#, point));
 		// One without a rank gives way to every other name.
 		features.push(feature(r#""kind":"place","name":"Soho""#, point));
+		// No map has room for this one.
+		let long = format!(r#""kind":"place","name":"{}""#, "L".repeat(81));
+		features.push(feature(&long, point));
 		// A place without a name has nothing to write.
 		features.push(feature(r#""kind":"place""#, point));
 		features.push(feature("", point));
