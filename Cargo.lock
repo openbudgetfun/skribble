@@ -430,7 +430,7 @@ dependencies = [
 
 [[package]]
 name = "leptoskit_skribble"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "leptoskit",
  "leptoskit_testing",
@@ -720,7 +720,7 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
 name = "skribble_core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "serde_json",
  "skribble_rough",
@@ -728,7 +728,7 @@ dependencies = [
 
 [[package]]
 name = "skribble_rough"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "serde_json",
 ]
