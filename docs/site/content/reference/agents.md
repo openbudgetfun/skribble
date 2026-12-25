@@ -263,7 +263,7 @@ While iterating on one package, `dart analyze --fatal-infos .` and `flutter test
 
 <!-- {/docsContribQualityGatesSection} -->
 
-The icon and emoji packages exclude `lib/src/generated/**` from analysis: their catalogs are megabytes of machine-written Dart whose coverage comes from CI regenerating and diffing them (`icon-catalogs-sync`, `visual-assets-sync`) and from the test suites that compile them. Hand-written changes in those packages are still analyzed; changes to a generated catalog belong in the generator, not the file.
+The icon and emoji packages exclude `lib/src/generated/**` from analysis: their catalogs are megabytes of machine-written Dart whose coverage comes from CI regenerating and diffing them (`fast-checks`, `visual-assets-sync`) and from the test suites that compile them. Hand-written changes in those packages are still analyzed; changes to a generated catalog belong in the generator, not the file.
 
 In a Claude Code cloud session, `.claude/hooks/session-start.sh` prepares these gates before the session starts: it installs the Flutter SDK pinned in `.fvmrc` at `.fvm/flutter_sdk` (the path melos and CI use), puts it on `PATH`, and runs `dart pub get` for the workspace. It skips devenv and Nix, so devenv-only tools such as `mdt`, `monochange`, `dprint` and `shfmt` are not installed there. The hook does nothing outside cloud sessions, and a warm container reuses the downloaded SDK.
 
@@ -1580,7 +1580,7 @@ Codepoints are private-use and allocated per set so catalogs cannot collide:
 
 Core `skribble` owns no icon catalog. `WiredIcon` resolves `IconData` through `registerWiredIconCatalog`, which an icon-set package calls from its own `registerSkribbleMaterialIcons()`. Adding an icon set therefore never touches the core package.
 
-`melos run icons-check` re-derives every catalog and fails on any byte difference, which is what the `icon-catalogs-sync` CI job enforces.
+`melos run icons-check` re-derives every catalog and fails on any byte difference, which is what the `fast-checks` CI job's icon-catalog steps enforce.
 
 ### Adding a curated custom icon
 

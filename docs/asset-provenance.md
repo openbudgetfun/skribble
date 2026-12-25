@@ -70,4 +70,4 @@ melos run icons-check         # all icon catalogs
 dart run packages/skribble_emoji_gen/bin/generate_emoji.dart --check
 ```
 
-`package-sizes` then confirms the regenerated packages still fit their publish budgets, so a catalog that quietly doubles in size is caught before it ships.
+The `fast-checks` CI job's package-size check then confirms the regenerated packages still fit their publish budgets, so a catalog that quietly doubles in size is caught before it ships.
