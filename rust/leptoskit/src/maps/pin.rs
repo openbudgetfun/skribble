@@ -130,7 +130,7 @@ pub(crate) fn pressable_at(
 		let on_head = aside <= PIN_WIDTH / 2.0 && (-PIN_HEIGHT..=0.0).contains(&below);
 		let on_label = !pin.label.is_empty()
 			&& aside <= PIN_LABEL_WIDTH / 2.0
-			&& (0.0..=PIN_LABEL_GAP + label_size(&pin.label).1).contains(&below);
+			&& (PIN_LABEL_GAP..=PIN_LABEL_GAP + label_size(&pin.label).1).contains(&below);
 		on_head || on_label
 	})
 }

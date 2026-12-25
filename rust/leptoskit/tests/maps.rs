@@ -454,12 +454,14 @@ fn a_drag_that_presses_nothing_leaves_the_keyboard_its_next_press() {
 	let paper = (40.0, 40.0);
 	let on_pin = (160.0, 90.0);
 	let under_its_name = (150.0, 130.0);
+	let above_its_name = (160.0, 101.0);
 	let ends = [PointerPhase::Up, PointerPhase::Cancel];
 	for (from, end) in [
 		(paper, ends[0]),
 		(paper, ends[1]),
 		(on_pin, ends[1]),
 		(under_its_name, ends[0]),
+		(above_its_name, ends[0]),
 	] {
 		let shown = Arc::new(Mutex::new(camera()));
 		let presses = Arc::new(AtomicUsize::new(0));
