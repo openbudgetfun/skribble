@@ -2,6 +2,12 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+### Features
+
+- **Add SkribbleMono Nerd Font builder, release zips, and terminal guide.** Add `bin/nerd_fonts.dart` to download and SHA-256-verify the pinned official Nerd Fonts patcher from `tool/asset_sources.txt`, patch all twelve `SkribbleMono` faces into standard `Nerd Font` and `--mono` `Nerd Font Mono` variants, verify representative icon codepoints and monospace metrics, and package three release zip archives. Wire archive generation into `publish_fonts.sh` / `publish:fonts` for main-group releases and publish a terminal installation and configuration guide at `docs/site/content/guides/nerd-fonts.md`. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #332](https://github.com/openbudgetfun/skribble/pull/332)
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 ### Fixes

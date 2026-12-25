@@ -4,6 +4,332 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+Grouped release for `main`.
+
+### Features
+
+- **Colour in the rainbow, the comet, the wave, and the confetti.** `WiredDoodle.fillColor` did nothing for a drawing made only of open lines. It now swipes marker under the lines of `rainbow`, `comet`, `wave`, `confetti`, and `scribble`, so every doodle can be colourful. Leave `fillColor` out to keep plain ink. _Packages:_ 🟠 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #349](https://github.com/openbudgetfun/skribble/pull/349)
+- **Pencil skeletons in the theme's own colour.** `WiredSkeleton` is now drawn in the theme's `activeColor`, mixed into its paper, instead of grey, so a page that is still arriving already looks like part of the app. By day that is a pale sky blue, and by night a glow on the indigo paper. Pass `color` for an ink of your own, which is drawn at low opacity as before. _Packages:_ 🟠 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #349](https://github.com/openbudgetfun/skribble/pull/349)
+
+#### Give every control the same answer to a mouse, a finger, and the keyboard
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #354](https://github.com/openbudgetfun/skribble/pull/354)
+
+Hovering, holding, tabbing to, or switching off a control now looks the same across the whole library, where it used to be a mix of Material's grey splashes, square outlines, and nothing at all.
+
+- **Under the mouse and when held**, a control colours in: a splash of the theme's `activeColor` on bare paper, a deeper shade of its own colour on a wash. Text fields, chips, segments, rows, sliders, tabs, and calendar days do it too.
+- **Reached by keyboard**, every control wears one hand-drawn ring that follows its shape, with a band of the `activeColor` inside it and a sliver of paper round the control, so it reads on a coloured card. The slider, the dropdowns, and the search bar used to have none, or one that was hard to see.
+- **Switched off**, a control has no fill, a faded line, and muted words. A chosen one keeps a heavier line and its tick, its dot, or a faint wash of ink.
+- **A field with a mistake** blushes, and its icon is as red as its line. The message has 2 more pixels of room above it.
+- **With large text**, checkboxes, radios, switches, slider thumbs, navigation pills, and the icons beside words grow along.
+
+New in the API:
+
+- `WiredThemeData.pressedColor([fill])` and `errorPaper`, for controls of your own.
+- `WiredCanvas.washColor`, and `wash` and `washColor` on `RoughBoxDecoration`, which colour ink in as a control is used.
+- `WiredTextArea.enabled` and `WiredListTile.enabled`.
+
+`WiredCheckbox`, `WiredRadio`, `WiredListTile`, `WiredExpansionTile`, `WiredDataTable`, and `WiredGridTile` no longer build a Material `Checkbox`, `Radio`, or `InkWell`, and work without a `Material` ancestor. If your widget tests look one of those up, look for the skribble widget or its text instead.
+
+#### Say every control's name once, and let the keyboard reach all of them
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #364](https://github.com/openbudgetfun/skribble/pull/364)
+
+A new test presses, measures, and tabs through 38 kinds of control and six kinds of text field. These changed to pass it:
+
+- **Screen readers hear one control where they used to hear two.** `WiredListTile`, `WiredCupertinoListTile`, `WiredExpansionTile`, `WiredExpansionPanelList`, `WiredCarouselView`, `WiredGridTile`, `WiredAboutListTile`, and `WiredUserAccountsDrawerHeader` were announced as a named button with a nameless one inside. `WiredCheckboxListTile`, `WiredRadioListTile`, and `WiredSwitchListTile` are now one control with its name and its state.
+- **Text fields know their labels.** `WiredTextArea`'s `labelText` and `WiredCupertinoSearchTextField`'s `semanticLabel` used to sit beside the field instead of naming it.
+- **The keyboard reaches menu bars and calendars.** `WiredMenuBar` and the days of `WiredCalendar` are each one stop for the Tab key, and the arrow keys move inside. The menu key and Shift+F10 open a `WiredContextMenu`.
+- **Taps land where the ink is.** `WiredSearchBar` and `WiredCupertinoSearchTextField` start typing wherever you tap them, not only on their line of text. Tabs answer down to the bottom of the bar, and colour swatches answer in the gaps between them.
+- **Nothing is too small for a finger.** `WiredFloatingActionButton.small` is still drawn 40 pixels wide but takes 48 in a layout; pass the new `tapTargetSize: WiredTapTargetSize.shrinkWrap` for the old size. Segmented controls, `WiredCupertinoSlider`, `WiredCupertinoSearchTextField`, and a tappable `WiredStepper`'s last step are at least 44 pixels tall.
+- **`WiredCupertinoTextField` answers like every other field**, with a ring while you write, a splash of colour under the mouse, and no fill when it is switched off, where it used to fade. `WiredCupertinoSearchTextField` has `WiredSearchBar`'s magnifier, text size, and room at the ends.
+
+If your tests look for a row by its `semanticLabel` and its title together, look for the label alone: it now replaces the title and subtitle.
+
+#### Make the first app you build look finished
+
+_Packages:_ 🟠 _skribble_, 🟢 _skribble_icons_, 🟢 _skribble_emoji_, 🟢 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #361](https://github.com/openbudgetfun/skribble/pull/361)
+
+The smallest skribble app now reads by day and at night without any setup, and every example you copy from pub.dev or the docs is a small working app: a garden planner, a price chart, a mood diary, an icon search, and a walk on a map.
+
+- `SkribbleApp` lays the theme's paper under every route, so a page without a scaffold is no longer black.
+- `WiredScaffold`, `WiredPageScaffold`, `WiredTabScaffold`, and buttons use the theme's lettering in an app without `WiredMaterialTheme`. Their text used to come out in Material's black Roboto, which can't be read on night paper. Inside a Material `Theme` of your own they still follow that theme.
+- `WiredPageScaffold` and `WiredTabScaffold` are solid paper, where they used to be 30% of the fill colour over whatever was behind them.
+- Dots in line icons are drawn. About 190 Lucide icons, such as `info`, `circleAlert`, `dice5`, and `calendarDays`, had lost theirs, and the dots of the "more" icon are now round.
+- Candles and volume bars too narrow for an ink outline keep their mint and pink instead of going pale, in Flutter and in Rust.
+- A mark in the same colour as the card it sits on deepens, so a ticked box shows on a sky-blue card. `WiredThemeData.inkOn` does this for `activeColor`, `markerColor`, and `accentColor`.
+
+**Check your colours if you use `berry`, `ocean`, `citrus`, or `quiet`.** Their accent now comes last in `accents` instead of second, on every platform, so cards coloured with `accentAt(i)` don't match the primary button beside them. The other washes move up, and `citrus` swaps two of them to keep lime and sunshine apart. `sunny` is unchanged. Pass your own `accents` to `copyWith` to keep the old order.
+
+#### Make every colourway as lively as sunny
+
+_Packages:_ 🟠 _skribble_, 🟢 _skribble_emoji_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #353](https://github.com/openbudgetfun/skribble/pull/353)
+
+Berry, ocean, citrus, and quiet now get the care the sunny colourway had.
+
+- **Quiet is a real pastel colourway, by night too.** Its lilac, peach, sage, and butter are fresher, and its primary action is peach instead of the same lilac as its marker. On night paper it keeps those colours, where the marker, the accent, the active colour, and every card used to turn the same dusk violet.
+- **Ocean has a sunshine wash** in place of lime, so its meadows have a yellow sun, and its skies are blue instead of aqua.
+- **Aqua, lime, and magenta are a little softer**, so they no longer glare beside the other washes.
+- `WiredMeadow` and `WiredMeadowFriend` paint by hue: the sun is yellow, the grass is green, and a squirrel is orange in every colourway that has those colours. So is the sun beside `WiredTimePicker`, whose clock face is paler, to stand out on a panel.
+- `WiredLogo` draws a dark smile on a bright face at night.
+- `WiredPalette.nightTint` and Rust's `night_tint` turn a peach into a rosy berry instead of brown.
+
+The new `WiredThemeData.accentLike` gives your own drawings the same help:
+
+```dart
+final sun = theme.accentLike(WiredPalette.sunshine);
+```
+
+If you compare colours in tests, `WiredColorway.quiet` no longer uses `WiredPalette.dusk`, and Rust's `COLORWAY_QUIET_WASHES_DARK` has four washes instead of one. `dusk` is still in the palette.
+
+#### Draw ordinary Material widgets with skribble's pen
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #360](https://github.com/openbudgetfun/skribble/pull/360)
+
+An app that is part way through moving to skribble no longer looks like two apps. `WiredMaterialApp`, `WiredMaterialTheme`, and `WiredThemeData.toThemeData()` now give Material's own buttons, fields, chips, switches, sliders, cards, tabs, menus, dialogs, sheets, snack bars, and date and time pickers skribble's outlines, colours, lettering, and focus rings.
+
+Two bugs go with it. Menus and pickers opened white on pale grey when an app only had a dark skribble theme: `toThemeData()` and `toColorScheme()` now follow the paper, and still take a `brightness`. And `IconButton.filled` drew its icon in the colour of the button, which hid it.
+
+Things to check when you upgrade:
+
+- To change a component back, use `copyWith` on the result of `toThemeData()`. Skribble's own widgets ignore these component themes.
+- `toThemeData()` and `toColorScheme()` moved from `WiredThemeData` to an extension, `WiredMaterialThemeData`, which `package:skribble/skribble.dart` exports. Code that hides extensions or calls them dynamically has to import it.
+- `inputDecorationTheme` now uses `RoughInputBorder` instead of `OutlineInputBorder`.
+
+#### Let a breeze through the meadow
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #345](https://github.com/openbudgetfun/skribble/pull/345)
+
+The flowers of a `WiredMeadow` lean with a pointer that brushes past them, then swing back until they are still. A tap sends a gust out both ways: flowers bow as it passes, the guest rocks on its feet, the butterfly is carried along, and the sails of a windmill turn. The scenery still never takes a tap from its child or from anything behind it, and nothing ticks once the air is still. Pass `breeze: false` to keep a meadow still. It is always still with motion off or the platform's reduced-motion setting.
+
+- No flower hides the face of another, flowers in front of a landmark or a tree stay low, and flowers far away no longer shrink to specks.
+- A picket fence stands clear of trees and keeps most of its pickets free of flowers.
+- A tree near a rainbow grows under its middle or beside it, never across its foot.
+- The butterfly stays away where it would have to settle on something.
+
+#### Give each meadow a landmark of its own
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #343](https://github.com/openbudgetfun/skribble/pull/343)
+
+`WiredMeadow` can hold a cottage, a windmill, a pond, a picket fence, a signposted path, a hot-air balloon, a market stall, or a stand of pines: pass a `WiredMeadowLandmark` as `landmark`, and move it with `landmarkPosition`. Each is drawn in the theme's washes with the scene's own pen, grows in with the flowers, mirrors in right-to-left layouts, and stays clear of the words. Flowers, trees, and clouds leave it room.
+
+- The sun always shows at least half its face, where a far hill used to hide most of it, and a meadow's frame no longer changes its wobble each time the meadow is resized.
+- Badges fill with the first of the theme's accents, bubblegum in sunny, instead of `accentColor`, so tomato marks only the primary action. That covers `WiredBadge` and the badges of navigation bars and rails. Pass `backgroundColor: theme.accentColor` to keep the old fill.
+- A `WiredRadioListTile` keeps the same gap between its control and its label as the other list tiles.
+- The frame of a `WiredForm` is inked like an idle field, so it shows on a coloured panel.
+
+#### Answer a tap in the meadow
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #347](https://github.com/openbudgetfun/skribble/pull/347)
+
+A tap in the flowers of a `WiredMeadow` now has a clear answer. A handful of petals in the theme's washes fly up behind the guest and flutter down, and the guest jumps and lands exactly where it stood. `breeze: false`, motion off, and the platform's reduced-motion setting still keep the meadow at rest.
+
+- With `sky: false`, deep air over the hills fills all the way up: more clouds by day, more stars by night, and a longer wash of colour, so a short page on a tall window no longer ends in bare paper.
+- `clouds: false` now holds without a sky too.
+
+#### Make Notebook the default and guide readers between steps
+
+_Packages:_ 🟠 _skribble_, 🟠 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #327](https://github.com/openbudgetfun/skribble/pull/327)
+
+Use white paper, fine card and divider lines, medium control outlines and full ink on primary actions and selection. Flutter includes plain skribble Noto automatically. To retain Sketch, keep its package and set `font: WiredFont.notoSketch`. Jaspr sites can self-host `SkribbleNoto-Regular.ttf`.
+
+Use `WiredGuide.butterfly` to follow a changing destination in Flutter or Jaspr. On the web, `skribbleGuideScript` moves a single butterfly between elements and `WiredGuide.trail` connects steps on scroll. The guides respect reduced motion.
+
+#### Open dialogs, menus, sheets, and pickers on the same fresh paper
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #352](https://github.com/openbudgetfun/skribble/pull/352)
+
+Everything that opens over the page now shares one sheet of paper, with a rounded hand-drawn edge in the control pen, and the page behind it dims to a thin veil of the theme's ink instead of Material's grey. It reads by day and by night, also when it is opened from a coloured card.
+
+- `WiredDialog` takes `art`, a `title`, and `actions`, and lays them out as a note. The new `showWiredDialog` springs it in. Its default padding grows from 20 to 24 pixels.
+- `showWiredSnackBar` and `WiredSnackBarContent` take a `leading` drawing and a `color`, and a `SnackBarAction` is drawn as a `WiredTextButton`.
+- `WiredPopupMenuItem` takes `isDestructive`, which writes it in red under a line of its own.
+- `WiredTimePicker` hangs a sun or a moon beside the time. Press it to move the time by twelve hours.
+- Calendars and date pickers head their columns with `Sun` to `Sat` instead of initials.
+- A finger that selects text gets slim pins instead of heavy handles, and selected words are washed in the ink around them, so they stay readable on coloured cards.
+- `WiredThemeData.scrimColor` and `WiredThemeScope.paperOf(context)` are there for overlays of your own.
+
+If your widget tests look up Material's `PopupMenuItem`, `SnackBarAction`, or `TextButton` inside these widgets, look for the text on them instead.
+
+- **Give a slider room for a finger.** In a column, a `WiredSlider` used to be only as tall as its track, 4 pixels. Its thumb hung over whatever stood above and below, its line could run through its own label, and only a touch on the line itself moved it. It is now 48 pixels tall (`kWiredMinTapTarget`), like the other controls. If you had put space round it by hand, take that space out, or wrap the slider in a shorter `SizedBox` in a dense layout. _Packages:_ 🟠 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #349](https://github.com/openbudgetfun/skribble/pull/349)
+- **Draw the slim progress ring with a steady hand.** `WiredCircularProgressIndicator` was a jagged line of ink on a track that almost vanished. It is now a smooth ribbon in the theme's `activeColor`, edged in ink, on a thin ink circle, so it matches `WiredSlider` and `WiredProgress`. `color` and `backgroundColor` still choose the ribbon and the track. The faint parts of the `dots` and `ripple` loaders are darker too, so they read on a coloured background. _Packages:_ 🟠 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #349](https://github.com/openbudgetfun/skribble/pull/349)
+
+#### Make every widget feel like a spring day
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+A design council of five reviewers scored skribble round after round, and this is what they asked for.
+
+- `WiredMeadow` draws hills, flowers, and a rising sun in the colourway's washes. At night they turn to a moon and fireflies. Give it a `child` to write in its sky, or `sky: false` to let it grow along the foot of a page.
+- Idle controls are white paper. Buttons, chips, fields, unchecked boxes, radios, switches, and steppers fill with `fillColor`, so they stand off a tinted page.
+- One marker pill, `kWiredMarkerPill` (60 by 36), marks the selected icon in every navigation bar and rail.
+- Tints are richer: `tintAt` mixes 38% of a wash by day instead of 30%. Night tints mix 24% instead of 14%. Sunshine becomes a deep indigo and tangerine a berry red, and coloured cards keep a light rim.
+- A focused `WiredInput` or `WiredTextArea` keeps its own line and wears the same ring as a focused button, so nothing beside it moves. A disabled button, icon button, or field has no fill, only its faded outline.
+- Buttons are 44 pixels tall (`kWiredButtonHeight`) and chips 40 (`kWiredChipHeight`).
+- `WiredCalendarDatePicker` draws its own month and year grids, and `WiredCupertinoDatePicker` lays out its own wheels, so neither wraps the platform's date picker any more. Menus open on rounded paper. `WiredTimePicker` has a clock face you can turn: touch it to move the hand of whichever half is marked.
+- `WiredGlass` is frosted by moonlight at night, clear glass stays clear, and prominent glass has a full ink rim. A tooltip is a rounded slip of paper with 14 pixel text.
+- `WiredThemeData.secondaryTextColor` writes captions and `idleLabelColor` the labels of unpicked chips and segments. `inkOn` keeps captions at 5:1 and errors red on any wash, and on a dark panel it keeps white ink and lets fields take some of the panel's colour. `washInkColor` is the other ink it can choose.
+- `SkribbleGlyphs` has 60 drawings instead of 51, and `WiredIcon` uses its line drawings for arrows, chevrons, and outlined icons.
+- `WiredHighlight` lies double along its lower edge, a shade deeper, as a real marker does (`WiredPalette.overlap`).
+- `WiredIconButton.bare` is an icon button without a ring, for a quiet action on a coloured card.
+- New options: `WiredMeadow.hills`, `WiredReorderableListView.spacing`, `WiredAppBar.contentWidth`, `WiredNavigationRail.showDivider`, `WiredTextArea.labelText`, and `WiredCupertinoTabBar` at 81 pixels by default.
+- Fixes: a `WiredInput` that is switched off while on screen no longer redraws forever, a tap in the gaps of a control's drawing no longer reaches what is underneath, an extended `WiredFloatingActionButton` can collapse with motion off, and `WiredCupertinoTimerPicker` says "01 hour".
+- `crampedText` skips pages an `IndexedStack` or `Offstage` hides, and lets a pill's limit grow with the text scale.
+
+#### Keep dark emoji in sight on night paper
+
+_Packages:_ 🟠 _skribble_emoji_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #350](https://github.com/openbudgetfun/skribble/pull/350)
+
+Emoji drawn in dark ink, such as 🫥, 🖤, 🕸️, and 🐈‍⬛, no longer vanish on a dark theme. A line drawn straight onto the page takes the theme's light ink, and a dark shape that meets the page keeps its colour and gets a thin light rim. Emoji with colours of their own look the same as before.
+
+`WiredEmoji`, `WiredAnimatedEmoji`, and `WiredEmojiText` do this by themselves. If you paint an `EmojiDrawing` or export an `EmojiVector` for a dark page, pass `palette: EmojiPalette.skribble.on(theme)`, or choose the light pen with the new `EmojiPalette.bareInk`.
+
+#### Add animals for a meadow
+
+_Packages:_ 🟠 _skribble_emoji_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #351](https://github.com/openbudgetfun/skribble/pull/351)
+
+`WiredMeadowFriend` draws one of seventeen animals, or a mailbox, to stand in a `WiredMeadow`:
+
+```dart
+const WiredMeadow(
+  guest: WiredMeadowFriend(MeadowFriend.rabbit),
+)
+```
+
+Each is drawn flat in the ink and washes of the flowers around it, so it belongs in the field by day and by night, where an emoji with its own colours and shading can look stuck on. The storybook and the documentation site now use them.
+
+- **Ink skribble Noto with a slightly wider pen.** The Soft level is now drawn with a pen 22% wider than the Sketch level's, so captions and other small text read more easily on white paper and at night. Letter shapes and the family name stay the same; letters are a touch wider, so check any label that only just fitted. _Packages:_ 🟠 _skribble_font_noto_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+- **Add SkribbleMono Nerd Font builder, release zips, and terminal guide.** Add `bin/nerd_fonts.dart` to download and SHA-256-verify the pinned official Nerd Fonts patcher from `tool/asset_sources.txt`, patch all twelve `SkribbleMono` faces into standard `Nerd Font` and `--mono` `Nerd Font Mono` variants, verify representative icon codepoints and monospace metrics, and package three release zip archives. Wire archive generation into `publish_fonts.sh` / `publish:fonts` for main-group releases and publish a terminal installation and configuration guide at `docs/site/content/guides/nerd-fonts.md`. _Packages:_ 🟠 _skribble_font_roughen_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #332](https://github.com/openbudgetfun/skribble/pull/332)
+- **Split an outline's second pass from its first.** `RoughSvg.fromDrawable(drawable, lightRepeats: true)` puts the second pass of a rough outline in the new `RoughSvg.repeat`, and `toPathElements()` strokes it at half the outline's width. Plain SVG strokes then look as light as the ink Flutter paints. Nothing changes unless you ask for it. _Packages:_ 🟠 _dart:skribble_rough_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #341](https://github.com/openbudgetfun/skribble/pull/341)
+- **Fill shapes with a steadier hand.** Solid fills drift by hand every 24 pixels and glide in between, so a corner gets a nudge of its own while a curve stays round. Circles and ellipses fill along the new `ellipsePolygon`, whose points stray no more than a tenth of a pixel inside the curve, so the colour reaches the outline all the way round. The pen closes a shape more neatly: `closureDrift` defaults to 0.45 instead of 0.9. The Dart, TypeScript, and Rust engines still draw the same ink from the same seed. _Packages:_ 🟠 _dart:skribble_rough_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+#### Letter the first frame of a Jaspr page
+
+_Packages:_ 🟠 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #342](https://github.com/openbudgetfun/skribble/pull/342)
+
+`SkribbleHead` goes in a document's `<head>` and gives the page everything its first frame needs: the stylesheet, the Latin core of skribble Noto embedded in the page, and a fallback font of the same size. Text is never missing or drawn in a system font first, and it doesn't move.
+
+```dart
+Document(
+  head: [const SkribbleHead(fontUrl: '/fonts/SkribbleNoto-Regular.ttf')],
+  body: App(),
+)
+```
+
+`fontUrl` is optional and serves the characters outside the core. Use `SkribbleFonts` on its own if your site links `skribbleCss` as a file, and `skribbleInlineFontScript` to embed a small font of your own. `skribbleCss` now declares `SkribbleNoto Fallback` and lists it in `--skribble-font`; add it to your own stack if you override that property.
+
+- **Match Flutter's paper controls and evening tints in Jaspr.** Secondary buttons fill with paper, so they stand off a tinted section, and a disabled button gives up its fill and writes its label in the muted ink. Highlights draw an opaque marker swipe with softer ends. Tints mix 38% of a wash by day, and the night tints use the same 24% mix, deep indigo, and berry red as Flutter's `WiredPalette.nightTint`. Outlines are as light as Flutter's: the pen's second pass is a path of its own, `skribble-ink-repeat`, at half the width. Existing markup keeps working; only the drawing changes. _Packages:_ 🟠 _skribble_jaspr_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+#### Colour buttons in under the mouse, and ring them in ink and sky
+
+_Packages:_ 🟠 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #354](https://github.com/openbudgetfun/skribble/pull/354)
+
+`WiredButton` now answers a visitor the way Flutter's does. Under the mouse it colours in half way to its pressed colour, and all the way when it is held. Keyboard focus draws a ring of ink 4 px outside the button, with a band of `--skribble-active` inside it and a sliver of paper round the button, so the ring stays clear on a coloured card.
+
+Under `forced-colors: active` a button keeps the system's colours and leaves the splash out.
+
+#### Bring the spring meadow to the web, and keep corners round
+
+_Packages:_ 🟠 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #356](https://github.com/openbudgetfun/skribble/pull/356)
+
+`WiredMeadow` gives a Jaspr page the focal place Flutter's screens have: rolling hills with flowers, clouds, a sun, and a butterfly behind its header, and a moon, stars, and fireflies by night. `rabbit`, `rainbow`, and `trees` add more to find, and `WiredMeadow.hills` draws the hills alone for the foot of a page. It needs no JavaScript, takes its colours from the page's washes, and keeps still when the reader asks for less motion. Size and recolour it with the new `--skribble-meadow-*` properties.
+
+The frame of a `WiredBox`, `WiredCard`, or `WiredButton` now keeps its corners round and its line 3px inside the element at any size. Wide, low cards used to squash them into flat ovals. The frame is drawn from `<path>` and `<line>` strokes inside a group, so a stylesheet or a script of yours that looks for a single `path.skribble-ink-outline` should look for `.skribble-ink-outline`. Hatching stays inside the frame.
+
+Other fixes:
+
+- A `WiredButton` with an `href` is as tall as one without. It used to be 24px taller.
+- A tinted card or box is coloured up to its drawn line, instead of poking out of its round corners.
+- A sketch, a button, or a divider on a solid wash keeps dark lines and white paper by night, like Flutter's `inkOn`. `--skribble-wash-paper` is new.
+- A `WiredCircle` around one digit is round.
+- In loosely set text, a highlight keeps to the words instead of growing with the line height. An underline sits closer to its words, and a boxed word has 0.5em of room at each side.
+
+`example/main.dart` is a garden journal that uses every component, and writes to the file you name.
+
+### Fixes
+
+- **Draw a clean picket fence.** The pickets of `WiredMeadowLandmark.fence` keep crisp corners. Their ink used to clot into dark wedges at the feet and tips. _Packages:_ 🟢 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #363](https://github.com/openbudgetfun/skribble/pull/363)
+- **Hold every platform to one component parity fixture.** Record Flutter's real component recipes in `design/component-parity.json` and check Jaspr and Rust against it. Each parity test lists known differences with their current values, so a visual change fails until every platform matches or the difference is documented. _Packages:_ 🟢 _skribble_, 🟢 _skribble_jaspr_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #338](https://github.com/openbudgetfun/skribble/pull/338)
+- **Draw disabled radios and switches in muted ink.** A disabled radio or switch that was chosen now draws its outline and mark in skribble's muted ink, with no active wash on the radio or the track. Its enabled styling, stroke widths, and semantics are unchanged. _Packages:_ 🟢 _skribble_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #331](https://github.com/openbudgetfun/skribble/pull/331)
+
+#### Generate platform design constants from one token file
+
+_Packages:_ 🟢 _skribble_, 🟢 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #337](https://github.com/openbudgetfun/skribble/pull/337)
+
+Add `design/tokens.json` as the single authored source for the shared swatches, colourways, pen widths, outline weights, tint parameters, roughness presets, default font family, corner radii, padding, and motion durations. `tool/sync_design_tokens.dart` validates the file and writes the constants used by `skribble`, `skribble_jaspr`, and `skribble_core`; `fix:tokens` and `lint:tokens` run the generator and its stale-output check through `fix:all` and `lint:all`.
+
+All rendered output stays unchanged in this PR. Values unique to one platform or deliberately different between platforms remain hand-written beside that platform's code.
+
+#### Draw 44 Material icons in place
+
+_Packages:_ 🟢 _skribble_, 🟢 _skribble_icons_material_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #350](https://github.com/openbudgetfun/skribble/pull/350)
+
+`add_call`, `edit_document`, `sunny`, `snowing`, `motorcycle`, `eco`, and the other icons that Flutter takes from Material Symbols were drawn a whole icon above where they belong, over whatever was there. They now sit in their own box like the rest. The icon generator moves any drawing whose `viewBox` doesn't start at zero, so your own sets are drawn in place too.
+
+The pen for an icon's outline and fill no longer depends on the size of its `viewBox`. `WiredIcon` and `WiredSvgIcon` draw a 960-unit icon with the same line as a 24-unit one, where the line used to be too fine to see. The CoreUI brand icons, on a 32-unit grid, get a slightly stronger line that matches the other sets.
+
+#### Colour menu marks, drawers, and the Cupertino slider
+
+_Packages:_ 🟢 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #351](https://github.com/openbudgetfun/skribble/pull/351)
+
+- `WiredCheckboxMenuButton` and `WiredRadioMenuButton` fill their mark with the theme's `activeColor` when chosen, as `WiredCheckbox` and `WiredRadio` do. An idle mark uses the control pen, and a disabled one is muted. The checkbox has tighter corners, so it no longer reads as a radio button, and both marks are 24 pixels wide.
+- `WiredDrawer` and `WiredNavigationDrawer` open on the theme's paper instead of Material's grey.
+- The chosen part of `WiredCupertinoSlider` fills with the active colour, as thick as `WiredSlider`'s, instead of showing only an outline.
+
+- **See what each package draws on its pub.dev page.** The pages for the widgets, charts, emoji, icons, and Noto lettering open with a picture of what is inside, drawn with the package itself. _Packages:_ 🟢 _skribble_, 🟢 _skribble_icons_, 🟢 _skribble_emoji_, 🟢 _skribble_font_noto_, 🟢 _skribble_font_noto_sketch_, 🟢 _skribble_font_noto_lively_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #362](https://github.com/openbudgetfun/skribble/pull/362)
+
+#### Match Flutter Notebook roughness, radii, and night tints
+
+_Packages:_ 🟢 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #335](https://github.com/openbudgetfun/skribble/pull/335)
+
+Draw Jaspr shapes at Flutter's playful 1.1 roughness and round cards at radius 16. Night tints now follow `WiredPalette.nightTint`, mixing 24% of a wash into night paper, lifting their chroma, and turning warm washes to deep indigo and berry red; washed cards soften their outlines into their own fill.
+
+Button labels are 16px at weight 600 primary and 500 secondary with the 44px tap target, underline highlights default to the accent colour, and draw and highlight swipe timings match Flutter at 650ms and 560ms. Correct the React Native `Sketch` examples to Notebook ink and sunshine colours and the stale roughness and focus-ring docs.
+
+- **Match Flutter underlines, disabled buttons and focus corners.** Fix the remaining cross-platform parity differences: underline highlights draw at twice the theme pen in `skribble_core` and `skribble_jaspr` (4 px at the default 2 px pen) as Flutter's slightly rising, bowed cubic while strikethrough, circle, box and marker highlights keep the base pen. The Rust underline uses a short anchored strip so stretching keeps its hand; Jaspr draws the same cubic in its inline overlay. Jaspr disabled buttons now swap to Flutter's disabled colours instead of fading with opacity, covering both `:disabled` and `aria-disabled="true"` and using `GrayText` under forced colours. Jaspr's button focus ring stands 4 px outside the button. The landing page uses the current Flutter pen presets and night tints, and the JavaScript and Rust guide examples use the sunshine swatch. _Packages:_ 🟢 _skribble_jaspr_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #339](https://github.com/openbudgetfun/skribble/pull/339)
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 Grouped release for `main`.

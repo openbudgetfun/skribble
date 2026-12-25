@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+### Features
+
+- **Split an outline's second pass from its first.** `RoughSvg.fromDrawable(drawable, lightRepeats: true)` puts the second pass of a rough outline in the new `RoughSvg.repeat`, and `toPathElements()` strokes it at half the outline's width. Plain SVG strokes then look as light as the ink Flutter paints. Nothing changes unless you ask for it. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #341](https://github.com/openbudgetfun/skribble/pull/341)
+- **Fill shapes with a steadier hand.** Solid fills drift by hand every 24 pixels and glide in between, so a corner gets a nudge of its own while a curve stays round. Circles and ellipses fill along the new `ellipsePolygon`, whose points stray no more than a tenth of a pixel inside the curve, so the colour reaches the outline all the way round. The pen closes a shape more neatly: `closureDrift` defaults to 0.45 instead of 0.9. The Dart, TypeScript, and Rust engines still draw the same ink from the same seed. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 ### Features

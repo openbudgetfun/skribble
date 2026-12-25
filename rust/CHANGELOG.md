@@ -4,6 +4,198 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## rust [0.2.3](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.3) (2026-12-25)
+
+Grouped release for `rust`.
+
+### Features
+
+#### Bring the spring meadow to Rust, and keep corners round
+
+_Packages:_ 🟠 _rust:skribble_rough_, 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #357](https://github.com/openbudgetfun/skribble/pull/357)
+
+`WiredMeadow` gives a leptoskit screen the focal place skribble's Flutter and web pages have: rolling hills with flowers, clouds, a sun, and a butterfly behind its header, and a moon, stars, and fireflies by night. `rabbit`, `rainbow`, `trees`, and `clearing` change what grows there, and `WiredHills` draws the hills alone for the foot of a page. `skribble_core::Meadow` draws the same scene for any renderer, and grows the same flowers from a seed as `skribble_jaspr` does.
+
+Boxes, cards, buttons, fields, badges, progress bars, and focus rings keep the shape of their corners at any size. Wide, low cards used to squash them into flat ovals. They are drawn with the new `ink::frame`, from `skribble_core`'s `Ink::frame`, as four corners and four edges. A solid fill is now the background of an element inside the line, so a test that looks for a filled `<svg>` path should look for a `bg-[…]` class.
+
+Charts and maps:
+
+- Candles and bars with room are coloured in with mint and bubblegum between ink outlines, and rising ones are hatched. Charts are ruled in lilac, like Flutter's. `ChartTheme` has the new fields `rise_wash`, `fall_wash`, and `outline`.
+- A line chart marks each value where there is room, and an area is tinted under its hatching.
+- A chart shrinks whole on a narrow screen instead of running off it, and a map is cut off at its frame.
+- `MapStyle::tinted` puts a map on coloured land. Areas are tinted under their hatching, and pin labels and zoom buttons stand on paper.
+- Pins further south stand in front, so no label covers the head of its neighbour. Keyboard and reading order still follow your list.
+
+Other fixes:
+
+- The pen goes over a line again more lightly, as it does in Flutter. A `drawing()` now has a second, thinner path for that pass, after the outline.
+- Password fields are as tall as text fields, and both are as tall as a button.
+- Radios and switch knobs are round.
+- Badges, highlights, toggles, and circles follow `self-center` and `self-stretch`.
+- A marker highlight covers its words with two strokes of a broad pen that run past them at both ends, and an underline no longer lifts its words out of line.
+
+New in `skribble_core`: `InkScaling::Cover`, `InkShape::Marker`, `InkDrawing::painted`, `Theme::tint`, `Theme::accent_like`, `Tone::by_day`, and `Tone::by_night`. A `match` on `InkScaling` or `InkShape`, or a `ChartTheme` written out in full, needs the new cases. `skribble_rough` gains `Randomizer::next_int`.
+
+- **Fill shapes with a steadier hand.** Solid fills drift by hand every 24 pixels and glide in between, so a corner gets a nudge of its own while a curve stays round. Circles and ellipses fill along the new `ellipsePolygon`, whose points stray no more than a tenth of a pixel inside the curve, so the colour reaches the outline all the way round. The pen closes a shape more neatly: `closureDrift` defaults to 0.45 instead of 0.9. The Dart, TypeScript, and Rust engines still draw the same ink from the same seed. _Packages:_ 🟠 _rust:skribble_rough_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+#### Draw charts you can read at a glance
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #359](https://github.com/openbudgetfun/skribble/pull/359)
+
+A `WiredFinancialChart` with no `style` now draws in your skribble theme, by day and by night, and its axes count in round numbers. A dashed line and a slip on the price axis mark the last close.
+
+- `WiredFinancialChart.style` is now nullable and used to default to a light paper palette. Pass `const WiredChartStyle()` to keep that palette. Code that reads `chart.style` needs a null check.
+- `showLatestPrice` marks the last close, and is on by default. Pass `false` to leave it off.
+- Prices stand at round values and times at whole minutes, hours, days, or Mondays. Dates read `10 Sep` instead of `10/09`.
+- The price line and OHLC bars are bolder, and areas, Bollinger Bands, marked rectangles, and Fibonacci levels are coloured in under the grid.
+- `WiredChartStyle.marker` is the highlighter behind a picked price and time, drawing labels, trend lines, and price levels. `fromTheme` takes the theme's `markerColor`.
+- Notes, areas, trend lines, and Fibonacci percentages put their labels where they cover the fewest candles.
+- A chart with no candles shows a small drawing over "No market data", without a grid of invented prices.
+- Each overlay or pane now takes one colour of `indicatorColors` for all of its lines, and overlays are named in the top corner of the chart. A key of your own for them is no longer needed.
+- A chart focused with the keyboard shows skribble's focus ring inside its edge.
+
+Charts in Rust are ruled at round values too, where they used to be ruled at quarters of their height:
+
+- `WiredCandlestickChart` writes its prices and marks the last close with `show_prices`, and `WiredLineChart` and `WiredBarChart` write their values with `show_values`. All three are off by default.
+- In `skribble_core`, `price_ticks`, `value_ticks`, and `latest_price` return an `AxisTick` for each number to write. `CandlestickChart` has a new `show_latest_price` field, so add it, or `..CandlestickChart::new(candles)`, where you name every field.
+- OHLC bars and lines are bolder, and the paper between Bollinger Bands is tinted.
+
+- **Match Flutter Notebook shapes, fills, and outline tones in skribble_core.** Move OKLab `mix`, `night_tint`, and Notebook's softened outline tones (`surface_border`, `control_border`, `outlined_button_border`, `disabled_border`), `tint_at`, and `error` into `skribble_core` so every Rust renderer shares them directly. Add `InkShape::RoundedRectangle` so cards, boxes, buttons, inputs, and checkboxes draw with Notebook's rounded corners, fill checked checkboxes and selected radios solidly with the active colour (with `on_active` ticks and dots), and fill progress bars solidly instead of with hachure. Update `leptoskit_skribble` to consume the new core recipes directly and remove its private border maths. _Packages:_ 🟠 _skribble_core_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #333](https://github.com/openbudgetfun/skribble/pull/333)
+
+#### Letter the first frame of a server-rendered page
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #342](https://github.com/openbudgetfun/skribble/pull/342)
+
+`web_font::head_html` returns `<head>` content that draws a page's first frame in skribble Noto: the font's Latin core, embedded in the page, and a fallback font of the same size. Text is never missing or drawn in a system font first, and it doesn't move. `leptoskit_skribble` re-exports the module.
+
+Set `font-family` to `web_font::FONT_STACK`, and pass a font URL to serve the characters outside the core.
+
+A leptoskit app on a release after 0.5.1 doesn't need it. Declare the font under `[theme.fonts]`, and leptoskit's build puts its letters in every page. On 0.5.1 and earlier, add the content where your app sets the document's title:
+
+```rust
+if let Some(meta) = MetaContext::current() {
+	meta.add_head_node(RawHtml::trusted(web_font::head_html(None, None)));
+}
+```
+
+#### Make every colourway as lively as sunny
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #353](https://github.com/openbudgetfun/skribble/pull/353)
+
+Berry, ocean, citrus, and quiet now get the care the sunny colourway had.
+
+- **Quiet is a real pastel colourway, by night too.** Its lilac, peach, sage, and butter are fresher, and its primary action is peach instead of the same lilac as its marker. On night paper it keeps those colours, where the marker, the accent, the active colour, and every card used to turn the same dusk violet.
+- **Ocean has a sunshine wash** in place of lime, so its meadows have a yellow sun, and its skies are blue instead of aqua.
+- **Aqua, lime, and magenta are a little softer**, so they no longer glare beside the other washes.
+- `WiredMeadow` and `WiredMeadowFriend` paint by hue: the sun is yellow, the grass is green, and a squirrel is orange in every colourway that has those colours. So is the sun beside `WiredTimePicker`, whose clock face is paler, to stand out on a panel.
+- `WiredLogo` draws a dark smile on a bright face at night.
+- `WiredPalette.nightTint` and Rust's `night_tint` turn a peach into a rosy berry instead of brown.
+
+The new `WiredThemeData.accentLike` gives your own drawings the same help:
+
+```dart
+final sun = theme.accentLike(WiredPalette.sunshine);
+```
+
+If you compare colours in tests, `WiredColorway.quiet` no longer uses `WiredPalette.dusk`, and Rust's `COLORWAY_QUIET_WASHES_DARK` has four washes instead of one. `dusk` is still in the palette.
+
+#### Make Notebook the default and guide readers between steps
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #327](https://github.com/openbudgetfun/skribble/pull/327)
+
+Use white paper, fine card and divider lines, medium control outlines and full ink on primary actions and selection. Flutter includes plain skribble Noto automatically. To retain Sketch, keep its package and set `font: WiredFont.notoSketch`. Jaspr sites can self-host `SkribbleNoto-Regular.ttf`.
+
+Use `WiredGuide.butterfly` to follow a changing destination in Flutter or Jaspr. On the web, `skribbleGuideScript` moves a single butterfly between elements and `WiredGuide.trail` connects steps on scroll. The guides respect reduced motion.
+
+#### Match Flutter Notebook glass, focus, chart and map styling in Rust
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #336](https://github.com/openbudgetfun/skribble/pull/336)
+
+`leptoskit_skribble` now matches Flutter's Notebook focus: full ink at the 2 px base pen, with inputs, buttons, toggles, and map pins drawing a separate hand-drawn ring 4 px outside so focus stays visible on idle, checked, selected, and primary controls in light and dark. Glass raises dark frost to 55% and lights it from the moon, removes hachure strokes over tinted panes, draws rims at Flutter's 62% alpha, and rules prominent panes in full ink. Progress bars are 20 px tall instead of 24 px, and underline highlights default to the accent colour.
+
+`skribble_core` adds `ChartTheme::from_theme(Theme)` matching `WiredChartStyle.fromTheme`; the default chart palette uses Notebook paper and ink, map defaults use Notebook paper and ink, and hatched cards outline in their wash's surface tone like solid cards.
+
+- **Match Flutter's paper controls and evening tints in Rust.** Idle controls fill with paper: secondary buttons, fields, unchecked checkboxes and radios, and switches that are off now stand off a tinted page. Progress bars have rounded ends (`PROGRESS_RADIUS`). Night tints mix 24% of a wash, with sunshine turning to a deep indigo and tangerine to a berry red, day tints 38%, and a coloured card keeps a light rim at night. `leptoskit_skribble` draws with the new recipes. A disabled button gives up its wash or its paper, and a focused text field keeps its own outline and wears the same ring as a button (`focus::INPUT_RING_RADIUS`). _Packages:_ 🟠 _skribble_core_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+#### Draw maps in the theme's own colours
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #358](https://github.com/openbudgetfun/skribble/pull/358)
+
+A `WiredMap` with no `style` now draws a town in your theme's colours: mint parks, sky-blue water, painted houses, and streets between two pen lines. In a dark theme the same town lies under a deep indigo night. It works with every colourway and reads OpenFreeMap's vector tiles, which need no API key. On the web the names are lettered in skribble Noto. Call `WiredMapStyle.themed(theme, tiles: …, glyphs: …)` to use your own tiles and fonts.
+
+- `WiredMap.style` is now nullable and used to default to `WiredMapStyle.paper`. Pass `WiredMapStyle.paper` or `WiredMapStyle.night` to keep the quiet grey map.
+- Pins wear the theme's bright washes instead of pastels, with a white paper edge.
+- Routes use the theme's accent colour, held in by a line of ink and a rim of paper, so they stand off the streets, in Flutter and in Rust. `MapFeature::route` used to default to ink. Areas are hatched in the marker colour over a thin wash of it.
+- Zoom buttons and the attribution badge answer like other skribble buttons, with a wash under the mouse and a focus band for the keyboard. In Rust, zoom buttons draw the same focus ring as other controls.
+- The heading fan of `WiredMapLocation` is easier to see, and its dot has an ink outline.
+- In Rust, each pin now carries a drawing of what it marks. `PinCategory::fill()` is replaced by `PinCategory::wash(theme)`, so pins follow the colourway.
+
+#### Put streets under a Rust map, and move it by hand
+
+_Packages:_ 🟠 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #365](https://github.com/openbudgetfun/skribble/pull/365)
+
+`WiredMap` in `leptoskit_skribble` draws water, parks, streets, and place names under your pins when you pass a `basemap`. The names keep clear of the pins and of each other. The map data is yours to bring: nothing here makes a network request.
+
+- `on_camera` receives the camera that a drag, a pinch, or the wheel with Ctrl or Command proposes. `WiredMapPanControls` moves the map with four buttons, for the keyboard, assistive technology, and hosts that send no pointers.
+- `marks` lays elements of your own over the pins, and a drag that starts on one still moves the map.
+- The new `geojson` feature reads GeoJSON, such as PostGIS writes: `geojson::basemap` for the land, and `geojson::features` for shapes of your own.
+- `attribution` credits the map data in the corner.
+- `WiredMapZoomControls` takes `labels`, so its buttons can be named in any language.
+- An area can have holes with `MapFeature::with_hole`. `MapFeature::Area` has a new `holes` field, so add `..` to a pattern that names its fields, and use `MapFeature::area` to build one.
+- In `skribble_core`, `Basemap`, `basemap_drawing`, `basemap_labels`, `BasemapSheet`, `features_over_land_drawing`, `CameraGesture`, `PanDirection`, `pan_button_drawing`, `Camera::bounds`, `Camera::dragged`, and `Camera::zoomed_at` do the same for any renderer.
+- An area or route that reaches far past the map is only inked near it, so a country at street level draws as fast as a park.
+- `MIN_ZOOM` is now -2, so places on opposite sides of the world fit on a phone. `Camera::default()` still shows the world at zoom 0.
+
+### Fixes
+
+- **Hold every platform to one component parity fixture.** Record Flutter's real component recipes in `design/component-parity.json` and check Jaspr and Rust against it. Each parity test lists known differences with their current values, so a visual change fails until every platform matches or the difference is documented. _Packages:_ 🟢 _skribble_core_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #338](https://github.com/openbudgetfun/skribble/pull/338)
+
+#### Make the first app you build look finished
+
+_Packages:_ 🟢 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #361](https://github.com/openbudgetfun/skribble/pull/361)
+
+The smallest skribble app now reads by day and at night without any setup, and every example you copy from pub.dev or the docs is a small working app: a garden planner, a price chart, a mood diary, an icon search, and a walk on a map.
+
+- `SkribbleApp` lays the theme's paper under every route, so a page without a scaffold is no longer black.
+- `WiredScaffold`, `WiredPageScaffold`, `WiredTabScaffold`, and buttons use the theme's lettering in an app without `WiredMaterialTheme`. Their text used to come out in Material's black Roboto, which can't be read on night paper. Inside a Material `Theme` of your own they still follow that theme.
+- `WiredPageScaffold` and `WiredTabScaffold` are solid paper, where they used to be 30% of the fill colour over whatever was behind them.
+- Dots in line icons are drawn. About 190 Lucide icons, such as `info`, `circleAlert`, `dice5`, and `calendarDays`, had lost theirs, and the dots of the "more" icon are now round.
+- Candles and volume bars too narrow for an ink outline keep their mint and pink instead of going pale, in Flutter and in Rust.
+- A mark in the same colour as the card it sits on deepens, so a ticked box shows on a sky-blue card. `WiredThemeData.inkOn` does this for `activeColor`, `markerColor`, and `accentColor`.
+
+**Check your colours if you use `berry`, `ocean`, `citrus`, or `quiet`.** Their accent now comes last in `accents` instead of second, on every platform, so cards coloured with `accentAt(i)` don't match the primary button beside them. The other washes move up, and `citrus` swaps two of them to keep lime and sunshine apart. `sunny` is unchanged. Pass your own `accents` to `copyWith` to keep the old order.
+
+#### Generate platform design constants from one token file
+
+_Packages:_ 🟢 _skribble_core_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #337](https://github.com/openbudgetfun/skribble/pull/337)
+
+Add `design/tokens.json` as the single authored source for the shared swatches, colourways, pen widths, outline weights, tint parameters, roughness presets, default font family, corner radii, padding, and motion durations. `tool/sync_design_tokens.dart` validates the file and writes the constants used by `skribble`, `skribble_jaspr`, and `skribble_core`; `fix:tokens` and `lint:tokens` run the generator and its stale-output check through `fix:all` and `lint:all`.
+
+All rendered output stays unchanged in this PR. Values unique to one platform or deliberately different between platforms remain hand-written beside that platform's code.
+
+- **Match Flutter underlines, disabled buttons and focus corners.** Fix the remaining cross-platform parity differences: underline highlights draw at twice the theme pen in `skribble_core` and `skribble_jaspr` (4 px at the default 2 px pen) as Flutter's slightly rising, bowed cubic while strikethrough, circle, box and marker highlights keep the base pen. The Rust underline uses a short anchored strip so stretching keeps its hand; Jaspr draws the same cubic in its inline overlay. Jaspr disabled buttons now swap to Flutter's disabled colours instead of fading with opacity, covering both `:disabled` and `aria-disabled="true"` and using `GrayText` under forced colours. Jaspr's button focus ring stands 4 px outside the button. The landing page uses the current Flutter pen presets and night tints, and the JavaScript and Rust guide examples use the sunshine swatch. _Packages:_ 🟢 _skribble_core_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #339](https://github.com/openbudgetfun/skribble/pull/339)
+- **Fill badges with a content accent.** A badge fills with `theme.accent_at(0)`, bubblegum in sunny, instead of `theme.accent()`, as in Flutter. The accent now marks only the primary action. Pass a `fill` to choose another colour. _Packages:_ 🟢 _skribble_core_ _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #343](https://github.com/openbudgetfun/skribble/pull/343)
+
 ## rust [0.2.2](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.2.2) (2026-12-16)
 
 Grouped release for `rust`.

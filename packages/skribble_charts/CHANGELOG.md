@@ -1,5 +1,54 @@
 # Changelog
 
+## skribble_charts [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.3) (2026-12-25)
+
+### Features
+
+#### Draw charts you can read at a glance
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #359](https://github.com/openbudgetfun/skribble/pull/359)
+
+A `WiredFinancialChart` with no `style` now draws in your skribble theme, by day and by night, and its axes count in round numbers. A dashed line and a slip on the price axis mark the last close.
+
+- `WiredFinancialChart.style` is now nullable and used to default to a light paper palette. Pass `const WiredChartStyle()` to keep that palette. Code that reads `chart.style` needs a null check.
+- `showLatestPrice` marks the last close, and is on by default. Pass `false` to leave it off.
+- Prices stand at round values and times at whole minutes, hours, days, or Mondays. Dates read `10 Sep` instead of `10/09`.
+- The price line and OHLC bars are bolder, and areas, Bollinger Bands, marked rectangles, and Fibonacci levels are coloured in under the grid.
+- `WiredChartStyle.marker` is the highlighter behind a picked price and time, drawing labels, trend lines, and price levels. `fromTheme` takes the theme's `markerColor`.
+- Notes, areas, trend lines, and Fibonacci percentages put their labels where they cover the fewest candles.
+- A chart with no candles shows a small drawing over "No market data", without a grid of invented prices.
+- Each overlay or pane now takes one colour of `indicatorColors` for all of its lines, and overlays are named in the top corner of the chart. A key of your own for them is no longer needed.
+- A chart focused with the keyboard shows skribble's focus ring inside its edge.
+
+Charts in Rust are ruled at round values too, where they used to be ruled at quarters of their height:
+
+- `WiredCandlestickChart` writes its prices and marks the last close with `show_prices`, and `WiredLineChart` and `WiredBarChart` write their values with `show_values`. All three are off by default.
+- In `skribble_core`, `price_ticks`, `value_ticks`, and `latest_price` return an `AxisTick` for each number to write. `CandlestickChart` has a new `show_latest_price` field, so add it, or `..CandlestickChart::new(candles)`, where you name every field.
+- OHLC bars and lines are bolder, and the paper between Bollinger Bands is tinted.
+
+- **Colour candles in like the rest of the notebook.** Roomy hand-drawn candles and volume bars are coloured in with mint and bubblegum marker and outlined in the theme's ink. `WiredChartStyle` takes the colours as `riseWash`, `fallWash`, and `outline`. Axis and pane labels grow from 9 and 10 pixels to 13, and time labels to 14. The scales under the price shorten large numbers with k, M, B, and T, the right gutter is only as wide as its labels need, the grid is ruled in lilac, and a narrow chart names both ends of its time axis instead of one time in the middle. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+### Fixes
+
+- **Keep price labels clear of the chart's edge.** Price labels, and the scales of the panes below, keep 8 pixels between themselves and the end edge of the chart instead of 2, so a frame around the chart no longer crowds them. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #343](https://github.com/openbudgetfun/skribble/pull/343)
+
+#### Make the first app you build look finished
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #361](https://github.com/openbudgetfun/skribble/pull/361)
+
+The smallest skribble app now reads by day and at night without any setup, and every example you copy from pub.dev or the docs is a small working app: a garden planner, a price chart, a mood diary, an icon search, and a walk on a map.
+
+- `SkribbleApp` lays the theme's paper under every route, so a page without a scaffold is no longer black.
+- `WiredScaffold`, `WiredPageScaffold`, `WiredTabScaffold`, and buttons use the theme's lettering in an app without `WiredMaterialTheme`. Their text used to come out in Material's black Roboto, which can't be read on night paper. Inside a Material `Theme` of your own they still follow that theme.
+- `WiredPageScaffold` and `WiredTabScaffold` are solid paper, where they used to be 30% of the fill colour over whatever was behind them.
+- Dots in line icons are drawn. About 190 Lucide icons, such as `info`, `circleAlert`, `dice5`, and `calendarDays`, had lost theirs, and the dots of the "more" icon are now round.
+- Candles and volume bars too narrow for an ink outline keep their mint and pink instead of going pale, in Flutter and in Rust.
+- A mark in the same colour as the card it sits on deepens, so a ticked box shows on a sky-blue card. `WiredThemeData.inkOn` does this for `activeColor`, `markerColor`, and `accentColor`.
+
+**Check your colours if you use `berry`, `ocean`, `citrus`, or `quiet`.** Their accent now comes last in `accents` instead of second, on every platform, so cards coloured with `accentAt(i)` don't match the primary button beside them. The other washes move up, and `citrus` swaps two of them to keep lime and sunshine apart. `sunny` is unchanged. Pass your own `accents` to `copyWith` to keep the old order.
+
+- **See what each package draws on its pub.dev page.** The pages for the widgets, charts, emoji, icons, and Noto lettering open with a picture of what is inside, drawn with the package itself. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #362](https://github.com/openbudgetfun/skribble/pull/362)
+
 ## skribble_charts [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.2) (2026-12-16)
 
 ### Features

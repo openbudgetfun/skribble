@@ -7,6 +7,40 @@ description: What changed on skribble.dev, release by release.
 
 What changed on skribble.dev, newest first. These notes come from the website's user-facing changesets and are added when the website is released. The packages keep their own changelogs: see the [releases on GitHub](https://github.com/openbudgetfun/skribble/releases).
 
+## [2.3.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.3.0) (2026-12-25)
+
+### Features
+
+#### Read the documentation in a meadow, by day or by night
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #351](https://github.com/openbudgetfun/skribble/pull/351)
+
+The documentation now looks like the design system it describes. Every page opens on a small hand-drawn meadow with an animal of its own, each section has its own colour, and the home page shows where to start. The showcase has a postcard for each part of the storybook. Switch between day and night at the top of any page, or let it follow your device.
+
+The menu lists pages in reading order and stays where you left it, tables on phones stack each row under its name instead of scrolling sideways, long lines of code show a bar that says there is more to the right, and trying the live examples no longer resets what you did when you replay them.
+
+- **Walk through a meadow between the homepage's sections.** Every section of the homepage now ends in a strip of meadow, where there was a thin line of hills. A green lawn full of daisies and tulips rolls in front of a paler hill, and after dark the fireflies come out over it. The notes under the drawings, pens, and icons are larger and easier to read. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #348](https://github.com/openbudgetfun/skribble/pull/348)
+- **Meet the ducks between the homepage's sections.** The hills between the homepage's sections grow the same flowers as the meadow at the top, with inked stems and full leaves, and their roots stay in the grass. On the way down you pass a duck with three ducklings, two toadstools, a picket fence, and a snail. Arrows beside links are drawn with the pen, and the sun in the gallery keeps its smile at night. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #363](https://github.com/openbudgetfun/skribble/pull/363)
+- **Follow the butterfly through the sketchbook.** Check a task on the homepage and the butterfly guides you to the next one. Undo a task to send it back, even in mid-flight. The highlighted task and progress count stay visible with reduced motion. The interactive phone is still available in the pen comparison. Checkboxes, chips and fill samples give one short response on hover. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #327](https://github.com/openbudgetfun/skribble/pull/327)
+- **Visit a spring meadow on the homepage.** The landing page now grows out of a hand-drawn meadow: hills, flowers, and a rising sun by day, a moon and fireflies at night. Each section starts on a line of hand-drawn hills and has a drawing of its own, the demos look exactly like the real Flutter widgets, and small text is larger and easier to read. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+#### A sunrise while you wait
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #362](https://github.com/openbudgetfun/skribble/pull/362)
+
+Share a link to skribble.dev or its documentation and the preview is a spring meadow, with a rabbit and a card for making stickers. While the documentation and the storybook load, a smile sketches itself under a blue sky as the sun comes up, or the moon if your device is set to dark. The storybook used to be a blank page until it was ready.
+
+A link that leads nowhere now shows a meadow that a cheerful eraser has been across.
+
+- **Pick your colours in the storybook.** The storybook's home page now has a picture of each colourway: sunny, berry, ocean, citrus, and quiet. Pick one, and every page wears it, by day and by night. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #353](https://github.com/openbudgetfun/skribble/pull/353)
+
+### Fixes
+
+- **Show skribble.dev and the docs loading screen straight away.** The landing page used to stay blank until its fonts arrived. It now shows its hand-drawn lettering in the first frame, and nothing moves afterwards. The documentation's loading screen is lettered from the first frame too. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #342](https://github.com/openbudgetfun/skribble/pull/342)
+- **Plant the homepage's hills.** The hills between the homepage's sections grow clumps of daisies and tulips, tall ones beside small ones, instead of a few specks. The butterflies in its meadows hover clear of the flowers and the sun, and the dashed fill in the gallery has gaps wide enough to read as dashes. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #345](https://github.com/openbudgetfun/skribble/pull/345)
+- **Show one focus ring everywhere on the homepage.** Tabbing through the homepage used to show a dashed box, the browser's own outline, or skribble's ring, depending on the control. Every link, button, checkbox, chip, tab, and slider now wears skribble's ring: a pen line round a band of sky, in the shape of the control. On a touch screen, links have a finger's worth of room, and the "Docs" links are read out by the word you see. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #364](https://github.com/openbudgetfun/skribble/pull/364)
+- **Meet every page's animal on the storybook's home page.** On a phone, each card on the storybook's home page has a small window on its page's scene, with the rabbit, the snail, or the frog that lives there. On wider screens the animals are bigger and stand among fewer flowers. Each page now has one card with a coloured band across its top, the one that leads the page. On the Glass page, the flowers stand clear of the labels, and the weekend's plans are in order on the 24-hour clock. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #363](https://github.com/openbudgetfun/skribble/pull/363)
+
 ## [2.1.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.1.0) (2026-12-12)
 
 ### Features
