@@ -2,6 +2,12 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+### Changed
+
+- **No package-specific changes were recorded; `skribble_lints` was updated to 0.5.3 as part of group `main`.**
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 ### Changed

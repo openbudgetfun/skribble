@@ -2,6 +2,72 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+### Features
+
+#### Keep dark emoji in sight on night paper
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #350](https://github.com/openbudgetfun/skribble/pull/350)
+
+Emoji drawn in dark ink, such as 🫥, 🖤, 🕸️, and 🐈‍⬛, no longer vanish on a dark theme. A line drawn straight onto the page takes the theme's light ink, and a dark shape that meets the page keeps its colour and gets a thin light rim. Emoji with colours of their own look the same as before.
+
+`WiredEmoji`, `WiredAnimatedEmoji`, and `WiredEmojiText` do this by themselves. If you paint an `EmojiDrawing` or export an `EmojiVector` for a dark page, pass `palette: EmojiPalette.skribble.on(theme)`, or choose the light pen with the new `EmojiPalette.bareInk`.
+
+#### Add animals for a meadow
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #351](https://github.com/openbudgetfun/skribble/pull/351)
+
+`WiredMeadowFriend` draws one of seventeen animals, or a mailbox, to stand in a `WiredMeadow`:
+
+```dart
+const WiredMeadow(
+  guest: WiredMeadowFriend(MeadowFriend.rabbit),
+)
+```
+
+Each is drawn flat in the ink and washes of the flowers around it, so it belongs in the field by day and by night, where an emoji with its own colours and shading can look stuck on. The storybook and the documentation site now use them.
+
+### Fixes
+
+#### Make the first app you build look finished
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #361](https://github.com/openbudgetfun/skribble/pull/361)
+
+The smallest skribble app now reads by day and at night without any setup, and every example you copy from pub.dev or the docs is a small working app: a garden planner, a price chart, a mood diary, an icon search, and a walk on a map.
+
+- `SkribbleApp` lays the theme's paper under every route, so a page without a scaffold is no longer black.
+- `WiredScaffold`, `WiredPageScaffold`, `WiredTabScaffold`, and buttons use the theme's lettering in an app without `WiredMaterialTheme`. Their text used to come out in Material's black Roboto, which can't be read on night paper. Inside a Material `Theme` of your own they still follow that theme.
+- `WiredPageScaffold` and `WiredTabScaffold` are solid paper, where they used to be 30% of the fill colour over whatever was behind them.
+- Dots in line icons are drawn. About 190 Lucide icons, such as `info`, `circleAlert`, `dice5`, and `calendarDays`, had lost theirs, and the dots of the "more" icon are now round.
+- Candles and volume bars too narrow for an ink outline keep their mint and pink instead of going pale, in Flutter and in Rust.
+- A mark in the same colour as the card it sits on deepens, so a ticked box shows on a sky-blue card. `WiredThemeData.inkOn` does this for `activeColor`, `markerColor`, and `accentColor`.
+
+**Check your colours if you use `berry`, `ocean`, `citrus`, or `quiet`.** Their accent now comes last in `accents` instead of second, on every platform, so cards coloured with `accentAt(i)` don't match the primary button beside them. The other washes move up, and `citrus` swaps two of them to keep lime and sunshine apart. `sunny` is unchanged. Pass your own `accents` to `copyWith` to keep the old order.
+
+#### Make every colourway as lively as sunny
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #353](https://github.com/openbudgetfun/skribble/pull/353)
+
+Berry, ocean, citrus, and quiet now get the care the sunny colourway had.
+
+- **Quiet is a real pastel colourway, by night too.** Its lilac, peach, sage, and butter are fresher, and its primary action is peach instead of the same lilac as its marker. On night paper it keeps those colours, where the marker, the accent, the active colour, and every card used to turn the same dusk violet.
+- **Ocean has a sunshine wash** in place of lime, so its meadows have a yellow sun, and its skies are blue instead of aqua.
+- **Aqua, lime, and magenta are a little softer**, so they no longer glare beside the other washes.
+- `WiredMeadow` and `WiredMeadowFriend` paint by hue: the sun is yellow, the grass is green, and a squirrel is orange in every colourway that has those colours. So is the sun beside `WiredTimePicker`, whose clock face is paler, to stand out on a panel.
+- `WiredLogo` draws a dark smile on a bright face at night.
+- `WiredPalette.nightTint` and Rust's `night_tint` turn a peach into a rosy berry instead of brown.
+
+The new `WiredThemeData.accentLike` gives your own drawings the same help:
+
+```dart
+final sun = theme.accentLike(WiredPalette.sunshine);
+```
+
+If you compare colours in tests, `WiredColorway.quiet` no longer uses `WiredPalette.dusk`, and Rust's `COLORWAY_QUIET_WASHES_DARK` has four washes instead of one. `dusk` is still in the palette.
+
+- **See what each package draws on its pub.dev page.** The pages for the widgets, charts, emoji, icons, and Noto lettering open with a picture of what is inside, drawn with the package itself. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #362](https://github.com/openbudgetfun/skribble/pull/362)
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 ### Features

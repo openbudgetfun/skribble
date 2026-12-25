@@ -4,6 +4,40 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/ifiokjr/monochange).
 
+## skribble_maps [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.3) (2026-12-25)
+
+### Features
+
+#### Draw maps in the theme's own colours
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #358](https://github.com/openbudgetfun/skribble/pull/358)
+
+A `WiredMap` with no `style` now draws a town in your theme's colours: mint parks, sky-blue water, painted houses, and streets between two pen lines. In a dark theme the same town lies under a deep indigo night. It works with every colourway and reads OpenFreeMap's vector tiles, which need no API key. On the web the names are lettered in skribble Noto. Call `WiredMapStyle.themed(theme, tiles: …, glyphs: …)` to use your own tiles and fonts.
+
+- `WiredMap.style` is now nullable and used to default to `WiredMapStyle.paper`. Pass `WiredMapStyle.paper` or `WiredMapStyle.night` to keep the quiet grey map.
+- Pins wear the theme's bright washes instead of pastels, with a white paper edge.
+- Routes use the theme's accent colour, held in by a line of ink and a rim of paper, so they stand off the streets, in Flutter and in Rust. `MapFeature::route` used to default to ink. Areas are hatched in the marker colour over a thin wash of it.
+- Zoom buttons and the attribution badge answer like other skribble buttons, with a wash under the mouse and a focus band for the keyboard. In Rust, zoom buttons draw the same focus ring as other controls.
+- The heading fan of `WiredMapLocation` is easier to see, and its dot has an ink outline.
+- In Rust, each pin now carries a drawing of what it marks. `PinCategory::fill()` is replaced by `PinCategory::wash(theme)`, so pins follow the colourway.
+
+### Fixes
+
+#### Make the first app you build look finished
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #361](https://github.com/openbudgetfun/skribble/pull/361)
+
+The smallest skribble app now reads by day and at night without any setup, and every example you copy from pub.dev or the docs is a small working app: a garden planner, a price chart, a mood diary, an icon search, and a walk on a map.
+
+- `SkribbleApp` lays the theme's paper under every route, so a page without a scaffold is no longer black.
+- `WiredScaffold`, `WiredPageScaffold`, `WiredTabScaffold`, and buttons use the theme's lettering in an app without `WiredMaterialTheme`. Their text used to come out in Material's black Roboto, which can't be read on night paper. Inside a Material `Theme` of your own they still follow that theme.
+- `WiredPageScaffold` and `WiredTabScaffold` are solid paper, where they used to be 30% of the fill colour over whatever was behind them.
+- Dots in line icons are drawn. About 190 Lucide icons, such as `info`, `circleAlert`, `dice5`, and `calendarDays`, had lost theirs, and the dots of the "more" icon are now round.
+- Candles and volume bars too narrow for an ink outline keep their mint and pink instead of going pale, in Flutter and in Rust.
+- A mark in the same colour as the card it sits on deepens, so a ticked box shows on a sky-blue card. `WiredThemeData.inkOn` does this for `activeColor`, `markerColor`, and `accentColor`.
+
+**Check your colours if you use `berry`, `ocean`, `citrus`, or `quiet`.** Their accent now comes last in `accents` instead of second, on every platform, so cards coloured with `accentAt(i)` don't match the primary button beside them. The other washes move up, and `citrus` swaps two of them to keep lime and sunshine apart. `sunny` is unchanged. Pass your own `accents` to `copyWith` to keep the old order.
+
 ## skribble_maps [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.2) (2026-12-16)
 
 ### Changed

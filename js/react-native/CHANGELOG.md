@@ -4,6 +4,37 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## js [0.1.2](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.2) (2026-12-25)
+
+### Features
+
+#### Draw in skribble's own colours
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #362](https://github.com/openbudgetfun/skribble/pull/362)
+
+`skribbleTheme()` gives JavaScript the colours and pens that skribble's Flutter widgets draw with: five colourways, on white paper or an indigo night. Spread its pens over any sketch to make a card, a field, or a button:
+
+```jsx
+const theme = skribbleTheme({ colorway: "ocean", appearance: "dark" });
+
+<Sketch width={160} height={100} shape={card} {...theme.surface(theme.accentAt(0))} />;
+```
+
+- `accentAt(i)` tells cards, chips, and series apart, `tintAt(i)` washes a whole section, and `onColor(colour)` picks the text colour that reads on it.
+- `skribblePalette` has the named swatches, and `mixColors` mixes two colours as CSS `color-mix(in oklab, …)` does.
+- Import them from the React, React Native, Vue, or Svelte package, or from `@skribble.dev/rough/theme`. A bundle that doesn't use them doesn't grow.
+- `example/garden.mjs` in `@skribble.dev/rough` draws a spring garden with them.
+
+### Fixes
+
+#### Match Flutter Notebook roughness, radii, and night tints
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #335](https://github.com/openbudgetfun/skribble/pull/335)
+
+Draw Jaspr shapes at Flutter's playful 1.1 roughness and round cards at radius 16. Night tints now follow `WiredPalette.nightTint`, mixing 24% of a wash into night paper, lifting their chroma, and turning warm washes to deep indigo and berry red; washed cards soften their outlines into their own fill.
+
+Button labels are 16px at weight 600 primary and 500 secondary with the 44px tap target, underline highlights default to the accent colour, and draw and highlight swipe timings match Flutter at 650ms and 560ms. Correct the React Native `Sketch` examples to Notebook ink and sunshine colours and the stale roughness and focus-ring docs.
+
 ## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)
 
 ### Fixes

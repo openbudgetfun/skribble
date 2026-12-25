@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## js [0.1.2](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.2) (2026-12-25)
+
+### Features
+
+#### Letter the first frame of a server-rendered page
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #342](https://github.com/openbudgetfun/skribble/pull/342)
+
+Sketches were already in the server's HTML. The lettering can be too: these add the Latin core of skribble Noto and a fallback font of the same size to a page's `<head>`, so text is never missing or drawn in a system font first, and it doesn't move.
+
+- React and Svelte: render `<SkribbleFonts />`, in `<head>` and in the root layout.
+- Vue and Nuxt: `useHead(skribbleFontHeadTags())`.
+- Anything else, including an app without server rendering: put `skribbleFontHead()` from `@skribble.dev/rough/font` in the page's `<head>`.
+
+Set `font-family` to `skribbleFontStack`, and pass `fontUrl` to serve the characters outside the core.
+
+#### Draw in skribble's own colours
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #362](https://github.com/openbudgetfun/skribble/pull/362)
+
+`skribbleTheme()` gives JavaScript the colours and pens that skribble's Flutter widgets draw with: five colourways, on white paper or an indigo night. Spread its pens over any sketch to make a card, a field, or a button:
+
+```jsx
+const theme = skribbleTheme({ colorway: "ocean", appearance: "dark" });
+
+<Sketch width={160} height={100} shape={card} {...theme.surface(theme.accentAt(0))} />;
+```
+
+- `accentAt(i)` tells cards, chips, and series apart, `tintAt(i)` washes a whole section, and `onColor(colour)` picks the text colour that reads on it.
+- `skribblePalette` has the named swatches, and `mixColors` mixes two colours as CSS `color-mix(in oklab, …)` does.
+- Import them from the React, React Native, Vue, or Svelte package, or from `@skribble.dev/rough/theme`. A bundle that doesn't use them doesn't grow.
+- `example/garden.mjs` in `@skribble.dev/rough` draws a spring garden with them.
+
+- **Fill shapes with a steadier hand.** Solid fills drift by hand every 24 pixels and glide in between, so a corner gets a nudge of its own while a curve stays round. Circles and ellipses fill along the new `ellipsePolygon`, whose points stray no more than a tenth of a pixel inside the curve, so the colour reaches the outline all the way round. The pen closes a shape more neatly: `closureDrift` defaults to 0.45 instead of 0.9. The Dart, TypeScript, and Rust engines still draw the same ink from the same seed. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
 ## js [0.1.1](https://github.com/openbudgetfun/skribble/releases/tag/js/v0.1.1) (2026-11-29)
 
 ### Fixes

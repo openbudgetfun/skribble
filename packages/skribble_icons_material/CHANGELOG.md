@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+### Fixes
+
+#### Draw 44 Material icons in place
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #350](https://github.com/openbudgetfun/skribble/pull/350)
+
+`add_call`, `edit_document`, `sunny`, `snowing`, `motorcycle`, `eco`, and the other icons that Flutter takes from Material Symbols were drawn a whole icon above where they belong, over whatever was there. They now sit in their own box like the rest. The icon generator moves any drawing whose `viewBox` doesn't start at zero, so your own sets are drawn in place too.
+
+The pen for an icon's outline and fill no longer depends on the size of its `viewBox`. `WiredIcon` and `WiredSvgIcon` draw a 960-unit icon with the same line as a 24-unit one, where the line used to be too fine to see. The CoreUI brand icons, on a 32-unit grid, get a slightly stronger line that matches the other sets.
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 ### Features

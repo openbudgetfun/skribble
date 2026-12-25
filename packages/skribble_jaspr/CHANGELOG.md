@@ -4,6 +4,98 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
+
+### Features
+
+#### Letter the first frame of a Jaspr page
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #342](https://github.com/openbudgetfun/skribble/pull/342)
+
+`SkribbleHead` goes in a document's `<head>` and gives the page everything its first frame needs: the stylesheet, the Latin core of skribble Noto embedded in the page, and a fallback font of the same size. Text is never missing or drawn in a system font first, and it doesn't move.
+
+```dart
+Document(
+  head: [const SkribbleHead(fontUrl: '/fonts/SkribbleNoto-Regular.ttf')],
+  body: App(),
+)
+```
+
+`fontUrl` is optional and serves the characters outside the core. Use `SkribbleFonts` on its own if your site links `skribbleCss` as a file, and `skribbleInlineFontScript` to embed a small font of your own. `skribbleCss` now declares `SkribbleNoto Fallback` and lists it in `--skribble-font`; add it to your own stack if you override that property.
+
+#### Make Notebook the default and guide readers between steps
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #327](https://github.com/openbudgetfun/skribble/pull/327)
+
+Use white paper, fine card and divider lines, medium control outlines and full ink on primary actions and selection. Flutter includes plain skribble Noto automatically. To retain Sketch, keep its package and set `font: WiredFont.notoSketch`. Jaspr sites can self-host `SkribbleNoto-Regular.ttf`.
+
+Use `WiredGuide.butterfly` to follow a changing destination in Flutter or Jaspr. On the web, `skribbleGuideScript` moves a single butterfly between elements and `WiredGuide.trail` connects steps on scroll. The guides respect reduced motion.
+
+- **Match Flutter's paper controls and evening tints in Jaspr.** Secondary buttons fill with paper, so they stand off a tinted section, and a disabled button gives up its fill and writes its label in the muted ink. Highlights draw an opaque marker swipe with softer ends. Tints mix 38% of a wash by day, and the night tints use the same 24% mix, deep indigo, and berry red as Flutter's `WiredPalette.nightTint`. Outlines are as light as Flutter's: the pen's second pass is a path of its own, `skribble-ink-repeat`, at half the width. Existing markup keeps working; only the drawing changes. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #340](https://github.com/openbudgetfun/skribble/pull/340)
+
+#### Colour buttons in under the mouse, and ring them in ink and sky
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #354](https://github.com/openbudgetfun/skribble/pull/354)
+
+`WiredButton` now answers a visitor the way Flutter's does. Under the mouse it colours in half way to its pressed colour, and all the way when it is held. Keyboard focus draws a ring of ink 4 px outside the button, with a band of `--skribble-active` inside it and a sliver of paper round the button, so the ring stays clear on a coloured card.
+
+Under `forced-colors: active` a button keeps the system's colours and leaves the splash out.
+
+#### Bring the spring meadow to the web, and keep corners round
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #356](https://github.com/openbudgetfun/skribble/pull/356)
+
+`WiredMeadow` gives a Jaspr page the focal place Flutter's screens have: rolling hills with flowers, clouds, a sun, and a butterfly behind its header, and a moon, stars, and fireflies by night. `rabbit`, `rainbow`, and `trees` add more to find, and `WiredMeadow.hills` draws the hills alone for the foot of a page. It needs no JavaScript, takes its colours from the page's washes, and keeps still when the reader asks for less motion. Size and recolour it with the new `--skribble-meadow-*` properties.
+
+The frame of a `WiredBox`, `WiredCard`, or `WiredButton` now keeps its corners round and its line 3px inside the element at any size. Wide, low cards used to squash them into flat ovals. The frame is drawn from `<path>` and `<line>` strokes inside a group, so a stylesheet or a script of yours that looks for a single `path.skribble-ink-outline` should look for `.skribble-ink-outline`. Hatching stays inside the frame.
+
+Other fixes:
+
+- A `WiredButton` with an `href` is as tall as one without. It used to be 24px taller.
+- A tinted card or box is coloured up to its drawn line, instead of poking out of its round corners.
+- A sketch, a button, or a divider on a solid wash keeps dark lines and white paper by night, like Flutter's `inkOn`. `--skribble-wash-paper` is new.
+- A `WiredCircle` around one digit is round.
+- In loosely set text, a highlight keeps to the words instead of growing with the line height. An underline sits closer to its words, and a boxed word has 0.5em of room at each side.
+
+`example/main.dart` is a garden journal that uses every component, and writes to the file you name.
+
+### Fixes
+
+- **Hold every platform to one component parity fixture.** Record Flutter's real component recipes in `design/component-parity.json` and check Jaspr and Rust against it. Each parity test lists known differences with their current values, so a visual change fails until every platform matches or the difference is documented. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #338](https://github.com/openbudgetfun/skribble/pull/338)
+
+#### Make the first app you build look finished
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #361](https://github.com/openbudgetfun/skribble/pull/361)
+
+The smallest skribble app now reads by day and at night without any setup, and every example you copy from pub.dev or the docs is a small working app: a garden planner, a price chart, a mood diary, an icon search, and a walk on a map.
+
+- `SkribbleApp` lays the theme's paper under every route, so a page without a scaffold is no longer black.
+- `WiredScaffold`, `WiredPageScaffold`, `WiredTabScaffold`, and buttons use the theme's lettering in an app without `WiredMaterialTheme`. Their text used to come out in Material's black Roboto, which can't be read on night paper. Inside a Material `Theme` of your own they still follow that theme.
+- `WiredPageScaffold` and `WiredTabScaffold` are solid paper, where they used to be 30% of the fill colour over whatever was behind them.
+- Dots in line icons are drawn. About 190 Lucide icons, such as `info`, `circleAlert`, `dice5`, and `calendarDays`, had lost theirs, and the dots of the "more" icon are now round.
+- Candles and volume bars too narrow for an ink outline keep their mint and pink instead of going pale, in Flutter and in Rust.
+- A mark in the same colour as the card it sits on deepens, so a ticked box shows on a sky-blue card. `WiredThemeData.inkOn` does this for `activeColor`, `markerColor`, and `accentColor`.
+
+**Check your colours if you use `berry`, `ocean`, `citrus`, or `quiet`.** Their accent now comes last in `accents` instead of second, on every platform, so cards coloured with `accentAt(i)` don't match the primary button beside them. The other washes move up, and `citrus` swaps two of them to keep lime and sunshine apart. `sunny` is unchanged. Pass your own `accents` to `copyWith` to keep the old order.
+
+#### Generate platform design constants from one token file
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #337](https://github.com/openbudgetfun/skribble/pull/337)
+
+Add `design/tokens.json` as the single authored source for the shared swatches, colourways, pen widths, outline weights, tint parameters, roughness presets, default font family, corner radii, padding, and motion durations. `tool/sync_design_tokens.dart` validates the file and writes the constants used by `skribble`, `skribble_jaspr`, and `skribble_core`; `fix:tokens` and `lint:tokens` run the generator and its stale-output check through `fix:all` and `lint:all`.
+
+All rendered output stays unchanged in this PR. Values unique to one platform or deliberately different between platforms remain hand-written beside that platform's code.
+
+#### Match Flutter Notebook roughness, radii, and night tints
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #335](https://github.com/openbudgetfun/skribble/pull/335)
+
+Draw Jaspr shapes at Flutter's playful 1.1 roughness and round cards at radius 16. Night tints now follow `WiredPalette.nightTint`, mixing 24% of a wash into night paper, lifting their chroma, and turning warm washes to deep indigo and berry red; washed cards soften their outlines into their own fill.
+
+Button labels are 16px at weight 600 primary and 500 secondary with the 44px tap target, underline highlights default to the accent colour, and draw and highlight swipe timings match Flutter at 650ms and 560ms. Correct the React Native `Sketch` examples to Notebook ink and sunshine colours and the stale roughness and focus-ring docs.
+
+- **Match Flutter underlines, disabled buttons and focus corners.** Fix the remaining cross-platform parity differences: underline highlights draw at twice the theme pen in `skribble_core` and `skribble_jaspr` (4 px at the default 2 px pen) as Flutter's slightly rising, bowed cubic while strikethrough, circle, box and marker highlights keep the base pen. The Rust underline uses a short anchored strip so stretching keeps its hand; Jaspr draws the same cubic in its inline overlay. Jaspr disabled buttons now swap to Flutter's disabled colours instead of fading with opacity, covering both `:disabled` and `aria-disabled="true"` and using `GrayText` under forced colours. Jaspr's button focus ring stands 4 px outside the button. The landing page uses the current Flutter pen presets and night tints, and the JavaScript and Rust guide examples use the sunshine swatch. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #339](https://github.com/openbudgetfun/skribble/pull/339)
+
 ## [0.5.2](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.2) (2026-12-16)
 
 ### Changed

@@ -14,7 +14,7 @@ importers:
   js/react:
     dependencies:
       '@skribble.dev/rough':
-        specifier: ^0.1.1
+        specifier: ^0.1.2
         version: link:../rough
     devDependencies:
       '@types/node':
@@ -45,7 +45,7 @@ importers:
   js/react-native:
     dependencies:
       '@skribble.dev/rough':
-        specifier: ^0.1.1
+        specifier: ^0.1.2
         version: link:../rough
     devDependencies:
       '@types/node':
@@ -94,7 +94,7 @@ importers:
   js/svelte:
     dependencies:
       '@skribble.dev/rough':
-        specifier: ^0.1.1
+        specifier: ^0.1.2
         version: link:../rough
     devDependencies:
       '@sveltejs/package':
@@ -125,7 +125,7 @@ importers:
   js/vue:
     dependencies:
       '@skribble.dev/rough':
-        specifier: ^0.1.1
+        specifier: ^0.1.2
         version: link:../rough
     devDependencies:
       '@types/node':
@@ -3580,7 +3580,7 @@ snapshots:
       '@babel/types': 7.29.8
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
-      metro-symbolicate: 0.83.8
+      metro-symbolicate: 0.83.8(supports-color@8.1.1)
       nullthrows: 1.1.1
       ob1: 0.83.8
       source-map: 0.5.7
@@ -3588,7 +3588,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  metro-symbolicate@0.83.8:
+  metro-symbolicate@0.83.8(supports-color@8.1.1):
     dependencies:
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
@@ -3596,6 +3596,8 @@ snapshots:
       nullthrows: 1.1.1
       source-map: 0.5.7
       vlq: 1.0.1
+    transitivePeerDependencies:
+      - supports-color
 
   metro-transform-plugins@0.83.8(supports-color@8.1.1):
     dependencies:
@@ -3658,7 +3660,7 @@ snapshots:
       metro-resolver: 0.83.8
       metro-runtime: 0.83.8
       metro-source-map: 0.83.8(supports-color@8.1.1)
-      metro-symbolicate: 0.83.8
+      metro-symbolicate: 0.83.8(supports-color@8.1.1)
       metro-transform-plugins: 0.83.8(supports-color@8.1.1)
       metro-transform-worker: 0.83.8(supports-color@8.1.1)
       mime-types: 3.0.2
