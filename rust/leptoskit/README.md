@@ -103,6 +103,8 @@ Badges, highlights, toggles, and circles are as wide as their content in a colum
 
 A chart draws at the `width` and `height` you give it, and shrinks whole where its parent is narrower. It is ruled at round values: `show_prices` on a `WiredCandlestickChart` writes them beside it and marks the last close, and `show_values` does so for a `WiredLineChart` or a `WiredBarChart`. Candles need about six pixels each to be coloured in, so draw fewer of them for a phone: put one chart in `hidden md:flex` and another in `md:hidden`, as the charts example does. A map keeps its size so its pins stay on their places, and the edges are cut off where there is less room, so draw a narrow one for a phone too. `MapStyle::tinted(theme.tint_at(3), theme)` puts a map on coloured land.
 
+A `WiredMap` with a `basemap` has water, parks, streets, and place names under its pins, from map data that your app brings. The `geojson` feature reads a `Basemap` with `maps::geojson::basemap`, and any other shapes, such as what PostGIS writes, with `maps::geojson::features`. `on_camera` receives the camera that a drag, a pinch, or a zoom wheel proposes, and `WiredMapPanControls` and `WiredMapZoomControls` do the same with buttons. See [Streets, and a map that moves](https://openbudgetfun.github.io/skribble/guides/leptoskit) for the format and what each platform sends.
+
 ### Focus
 
 <!-- {=skribbleFocusRule} -->

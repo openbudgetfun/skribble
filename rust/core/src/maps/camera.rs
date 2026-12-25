@@ -29,10 +29,11 @@ pub const MAX_LATITUDE: f64 = 85.051_128_78;
 /// feature aligned with the coordinates an app already has.
 pub const TILE_SIZE: f64 = 512.0;
 
-/// The closest zoom a camera can use.
-pub const MIN_ZOOM: f64 = 0.0;
+/// The furthest out a camera can go. The whole world is 128 pixels wide there,
+/// so places on opposite sides of it fit on a phone.
+pub const MIN_ZOOM: f64 = -2.0;
 
-/// The furthest zoom a camera can use.
+/// The closest zoom a camera can use.
 pub const MAX_ZOOM: f64 = 20.0;
 
 /// A geographic coordinate in degrees.
@@ -142,6 +143,13 @@ impl Camera {
 	/// whole world away.
 	#[must_use]
 	pub fn project(&self, point: LatLng, width: f32, height: f32) -> (f32, f32) {
+		let (x, y) = self.place(point, width, height);
+		(x as f32, y as f32)
+	}
+
+	/// [`Self::project`] for shapes that reach far outside the viewport, where
+	/// an `f32` is several pixels off.
+	pub(crate) fn place(&self, point: LatLng, width: f32, height: f32) -> (f64, f64) {
 		let (x, y) = self.project_f64(point);
 		let center = self.project_f64(self.center);
 		let world = self.world_size();
@@ -155,8 +163,8 @@ impl Camera {
 			}
 		}
 		(
-			(f64::from(width) / 2.0 + delta_x) as f32,
-			(f64::from(height) / 2.0 + y - center.1) as f32,
+			f64::from(width) / 2.0 + delta_x,
+			f64::from(height) / 2.0 + y - center.1,
 		)
 	}
 
@@ -222,11 +230,81 @@ impl Camera {
 			zoom,
 		}
 	}
+
+	/// What a `width` by `height` viewport shows, such as to load the streets
+	/// under it.
+	///
+	/// ```
+	/// use skribble_core::maps::Camera;
+	/// use skribble_core::maps::LatLng;
+	///
+	/// let shown = Camera::new(LatLng::new(51.5, -0.12), 14.0).bounds(320.0, 200.0);
+	/// assert!(shown.south_west.lat < 51.5 && shown.north_east.lat > 51.5);
+	/// assert!(shown.south_west.lng < -0.12 && shown.north_east.lng > -0.12);
+	/// ```
+	#[must_use]
+	pub fn bounds(&self, width: f32, height: f32) -> LatLngBounds {
+		let mut bounds = LatLngBounds::new(
+			self.unproject(0.0, height, width, height),
+			self.unproject(width, 0.0, width, height),
+		);
+		if f64::from(width) >= self.world_size() {
+			bounds.south_west.lng = -180.0;
+			bounds.north_east.lng = 180.0;
+		}
+		bounds
+	}
+
+	/// This camera after the paper is dragged `x` pixels right and `y` pixels
+	/// down.
+	///
+	/// ```
+	/// use skribble_core::maps::Camera;
+	/// use skribble_core::maps::LatLng;
+	///
+	/// let camera = Camera::new(LatLng::new(51.5, -0.12), 14.0);
+	/// // Dragging the paper right shows what was off to the west.
+	/// assert!(camera.dragged(40.0, 0.0).center.lng < camera.center.lng);
+	/// ```
+	#[must_use]
+	pub fn dragged(&self, x: f32, y: f32) -> Self {
+		let (center_x, center_y) = self.project_f64(self.center);
+		let edge = self.world_size();
+		Self {
+			center: unproject_from_world(
+				center_x - f64::from(x),
+				(center_y - f64::from(y)).clamp(0.0, edge),
+				self.zoom,
+			),
+			zoom: self.zoom,
+		}
+	}
+
+	/// This camera at `zoom`, with whatever is under the viewport pixel `x`,
+	/// `y` still under it.
+	///
+	/// ```
+	/// use skribble_core::maps::Camera;
+	/// use skribble_core::maps::LatLng;
+	///
+	/// let camera = Camera::new(LatLng::new(51.5, -0.12), 14.0);
+	/// let corner = camera.unproject(10.0, 10.0, 320.0, 200.0);
+	/// let closer = camera.zoomed_at(15.0, (10.0, 10.0), 320.0, 200.0);
+	/// let (x, y) = closer.project(corner, 320.0, 200.0);
+	/// assert!((x - 10.0).abs() < 0.1 && (y - 10.0).abs() < 0.1);
+	/// ```
+	#[must_use]
+	pub fn zoomed_at(&self, zoom: f64, (x, y): (f32, f32), width: f32, height: f32) -> Self {
+		let held = self.unproject(x, y, width, height);
+		let closer = Self::new(self.center, zoom);
+		let (moved_x, moved_y) = closer.project(held, width, height);
+		closer.dragged(x - moved_x, y - moved_y)
+	}
 }
 
 impl Default for Camera {
 	fn default() -> Self {
-		Self::new(LatLng::default(), MIN_ZOOM)
+		Self::new(LatLng::default(), 0.0)
 	}
 }
 
@@ -381,6 +459,19 @@ mod tests {
 		assert_eq!(camera.zoom, MAX_ZOOM);
 		assert!(close(camera.center.lat, MAX_LATITUDE));
 		assert!(close(camera.center.lng, -180.0));
-		assert_eq!(Camera::default().zoom, MIN_ZOOM);
+		assert_eq!(Camera::new(LatLng::default(), -9.0).zoom, MIN_ZOOM);
+		assert_eq!(Camera::default().zoom, 0.0);
+	}
+
+	#[test]
+	fn opposite_sides_of_the_world_fit_on_a_phone() {
+		let bounds = LatLngBounds::new(LatLng::new(-55.0, -90.0), LatLng::new(70.0, 90.0));
+		let camera = Camera::fit(bounds, 224.0, 224.0, 28.0);
+		assert!(camera.zoom > MIN_ZOOM && camera.zoom < 0.0);
+		for corner in [bounds.south_west, bounds.north_east] {
+			let (x, y) = camera.project(corner, 224.0, 224.0);
+			assert!((27.9..196.1).contains(&x), "{x}");
+			assert!((27.9..196.1).contains(&y), "{y}");
+		}
 	}
 }

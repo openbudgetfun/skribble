@@ -1,7 +1,10 @@
 //! Hand-drawn maps: paper, a faint graticule, rough areas, routes, dots, and
 //! pins.
 //!
-//! There are no tiles, no network requests, and no extra dependencies. A
+//! Bring map data of your own as a [`Basemap`] to put water, parks, streets,
+//! and names under them. The `geojson` feature reads one from `GeoJSON`.
+//!
+//! Nothing here makes a network request. A
 //! [`Camera`] from [`skribble_core::maps`] projects geographic coordinates
 //! into a flat Web Mercator viewport, the core inks areas, routes, dots, and
 //! pins, and these components lay the ink out as leptoskit `Vector` elements
@@ -40,13 +43,23 @@
 //! | -------------------------------------------------- | -------------------------------------------------------------- |
 //! | [`WiredMap`](fn@WiredMap)                          | Paper, a faint graticule, and rough features and pins          |
 //! | [`WiredMapZoomControls`](fn@WiredMapZoomControls)  | Two hand-drawn buttons that propose a closer or further camera |
+//! | [`WiredMapPanControls`](fn@WiredMapPanControls)    | Four hand-drawn buttons that move the camera                   |
 
+#[cfg(feature = "geojson")]
+pub mod geojson;
+mod hand;
+mod land;
 mod map;
 mod pin;
 mod zoom;
 
+pub use hand::OnCamera;
 pub use map::WiredMap;
 pub use pin::MapPin;
+pub use skribble_core::maps::Basemap;
+pub use skribble_core::maps::BasemapArea;
+pub use skribble_core::maps::BasemapLine;
+pub use skribble_core::maps::BasemapPlace;
 pub use skribble_core::maps::Camera;
 pub use skribble_core::maps::LatLng;
 pub use skribble_core::maps::LatLngBounds;
@@ -59,4 +72,5 @@ pub use skribble_core::maps::PIN_HEIGHT;
 pub use skribble_core::maps::PIN_WIDTH;
 pub use skribble_core::maps::PinCategory;
 pub use skribble_core::maps::TILE_SIZE;
+pub use zoom::WiredMapPanControls;
 pub use zoom::WiredMapZoomControls;

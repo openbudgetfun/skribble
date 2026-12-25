@@ -324,7 +324,7 @@ fn sheet(drawing: &InkDrawing) -> Drawing {
 	}
 }
 
-fn build_runs(drawing: &InkDrawing) -> Arc<[(String, Drawing)]> {
+pub(crate) fn build_runs(drawing: &InkDrawing) -> Arc<[(String, Drawing)]> {
 	let sheet = sheet(drawing);
 	let runs: Vec<(String, Drawing)> = drawing
 		.runs()
@@ -590,7 +590,7 @@ fn run_element((class, drawing): &(String, Drawing)) -> Element {
 		.aria_hidden(true)
 }
 
-fn layer_from_runs(runs: &[(String, Drawing)]) -> Element {
+pub(crate) fn layer_from_runs(runs: &[(String, Drawing)]) -> Element {
 	if let [only] = runs {
 		return run_element(only);
 	}

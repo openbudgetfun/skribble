@@ -8,8 +8,15 @@ use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
 use leptoskit::native::Element;
+use leptoskit::native::NativeEvent;
+use leptoskit::native::PointerEvent;
+use leptoskit::native::PointerKind;
+use leptoskit::native::PointerPhase;
 use leptoskit::native::Role;
+use leptoskit::native::WheelEvent;
 use leptoskit::prelude::*;
+use leptoskit::reactive::Owner;
+use leptoskit::remember::ScreenState;
 // leptoskit grew a `Camera` widget of its own, so the glob alone would leave
 // the name ambiguous; the explicit import keeps this crate's projection type.
 use leptoskit_skribble::maps::Camera;
@@ -328,4 +335,291 @@ fn zoom_controls_reject_a_non_positive_step() {
 		.step(0.0)
 		.on_zoom(|_: f64| {})
 		.build();
+}
+
+/// A map that keeps the camera it proposes, over a street along the middle.
+fn movable(camera: &Arc<Mutex<Camera>>, presses: &Arc<AtomicUsize>) -> WidgetTester {
+	let camera = Arc::clone(camera);
+	let presses = Arc::clone(presses);
+	let street = vec![LatLng::new(51.5074, -0.2), LatLng::new(51.5074, -0.05)];
+	let land = Arc::new(Basemap::default().line(BasemapLine::MajorRoad, street));
+	// As a host does: what the map remembers outlives each build.
+	let owner = Owner::new();
+	let state = owner.with(ScreenState::new);
+	let build = move || {
+		let current = *camera.lock().unwrap_or_else(PoisonError::into_inner);
+		let camera = Arc::clone(&camera);
+		let presses = Arc::clone(&presses);
+		WiredMap::builder()
+			.camera(current)
+			.width(320.0)
+			.height(200.0)
+			.basemap(Arc::clone(&land))
+			.attribution("© OpenStreetMap")
+			.pins(vec![MapPin::new(london(), "Oak").with_on_press(
+				move || {
+					presses.fetch_add(1, Ordering::SeqCst);
+				},
+			)])
+			.on_camera(Arc::new(move |next: Camera| {
+				*camera.lock().unwrap_or_else(PoisonError::into_inner) = next;
+			}))
+			.label("A map to move")
+			.build()
+	};
+	mount(move || {
+		owner.with(|| {
+			state.provide();
+			state.build(&build)
+		})
+	})
+}
+
+/// Sends an event to the sheet inside the map, and shows what came of it.
+fn send(tester: &mut WidgetTester, event: &NativeEvent) {
+	let map = tester.surface().root().expect("the map");
+	let sheet = tester.surface().children(map)[0];
+	tester.surface().dispatch_event(sheet, event);
+	tester.pump();
+}
+
+fn pointer(phase: PointerPhase, id: u64, x: f32, y: f32) -> NativeEvent {
+	NativeEvent::Pointer(PointerEvent {
+		phase,
+		x,
+		y,
+		local_x: x,
+		local_y: y,
+		pointer_id: id,
+		kind: PointerKind::Touch,
+		button: 0,
+		pressure: 0.5,
+	})
+}
+
+#[test]
+fn a_drag_moves_the_map_through_every_rebuild_and_presses_nothing() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let presses = Arc::new(AtomicUsize::new(0));
+	let mut tester = movable(&shown, &presses);
+	let look = || *shown.lock().unwrap_or_else(PoisonError::into_inner);
+
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 160.0, 90.0));
+	for step in 1..=4 {
+		let x = 160.0 + 20.0 * step as f32;
+		send(&mut tester, &pointer(PointerPhase::Move, 1, x, 90.0));
+	}
+	let (x, y) = look().project(london(), 320.0, 200.0);
+	assert!(
+		(x - 240.0).abs() < 0.1 && (y - 100.0).abs() < 0.1,
+		"{x}, {y}"
+	);
+	send(&mut tester, &pointer(PointerPhase::Up, 1, 240.0, 90.0));
+
+	let pin = Finder::aria_role(Role::Button, "Oak");
+	tester.tap(&pin).expect("the pin");
+	assert_eq!(presses.load(Ordering::SeqCst), 0, "the drag ended on it");
+
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 240.0, 90.0));
+	send(&mut tester, &pointer(PointerPhase::Up, 1, 240.0, 90.0));
+	tester.tap(&pin).expect("the pin");
+	assert_eq!(presses.load(Ordering::SeqCst), 1);
+}
+
+#[test]
+fn a_drag_that_presses_nothing_leaves_the_keyboard_its_next_press() {
+	let pin = Finder::aria_role(Role::Button, "Oak");
+	// The pin stands at 160, 100 and moves with the paper.
+	let paper = (40.0, 40.0);
+	let on_pin = (160.0, 90.0);
+	let ends = [PointerPhase::Up, PointerPhase::Cancel];
+	for (from, end) in [(paper, ends[0]), (paper, ends[1]), (on_pin, ends[1])] {
+		let shown = Arc::new(Mutex::new(camera()));
+		let presses = Arc::new(AtomicUsize::new(0));
+		let mut tester = movable(&shown, &presses);
+		send(&mut tester, &pointer(PointerPhase::Down, 1, from.0, from.1));
+		let to = from.0 + 30.0;
+		send(&mut tester, &pointer(PointerPhase::Move, 1, to, from.1));
+		assert_ne!(
+			*shown.lock().unwrap_or_else(PoisonError::into_inner),
+			camera()
+		);
+		send(&mut tester, &pointer(end, 1, to, from.1));
+		tester.tap(&pin).expect("the pin");
+		assert_eq!(presses.load(Ordering::SeqCst), 1, "{from:?}, {end:?}");
+	}
+}
+
+#[test]
+fn a_mark_of_your_own_is_part_of_the_map_and_stands_over_its_pins() {
+	let tester = mount(|| {
+		WiredMap::builder()
+			.camera(camera())
+			.width(320.0)
+			.height(200.0)
+			.pins(vec![
+				MapPin::new(london(), "Oak"),
+				MapPin::new(london(), "Elm"),
+			])
+			.marks(vec![View().test_id("mine").class("absolute w-4 h-4")])
+			.on_camera(Arc::new(|_| {}))
+			.build()
+	});
+	let surface = tester.surface();
+	let map = surface.root().expect("the map");
+	// The sheet takes the drags, so a mark beside it would stop them.
+	let sheet = surface.children(map)[0];
+	let depths: Vec<_> = surface
+		.children(sheet)
+		.iter()
+		.map(|&layer| surface.props(layer))
+		.filter_map(|props| Some((props.z_index?, props.test_id() == Some("mine"))))
+		.collect();
+	assert_eq!(depths.len(), 3, "two pins and a mark: {depths:?}");
+	assert_eq!(depths.iter().max(), Some(&(3, true)), "{depths:?}");
+}
+
+#[test]
+fn two_fingers_and_the_held_wheel_zoom_and_a_plain_wheel_scrolls_the_page() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let mut tester = movable(&shown, &Arc::default());
+	let zoom = || shown.lock().unwrap_or_else(PoisonError::into_inner).zoom;
+
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 140.0, 100.0));
+	send(&mut tester, &pointer(PointerPhase::Down, 2, 180.0, 100.0));
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 120.0, 100.0));
+	send(&mut tester, &pointer(PointerPhase::Move, 2, 200.0, 100.0));
+	assert!((zoom() - 13.0).abs() < 1e-6, "{}", zoom());
+	send(&mut tester, &pointer(PointerPhase::Cancel, 1, 0.0, 0.0));
+	send(&mut tester, &pointer(PointerPhase::Cancel, 2, 0.0, 0.0));
+
+	let wheel = |ctrl| {
+		NativeEvent::Wheel(WheelEvent {
+			delta_x: 0.0,
+			delta_y: 50.0,
+			ctrl,
+			shift: false,
+			alt: false,
+			meta: false,
+		})
+	};
+	send(&mut tester, &wheel(false));
+	assert!((zoom() - 13.0).abs() < 1e-6);
+	send(&mut tester, &wheel(true));
+	assert!((zoom() - 12.5).abs() < 1e-6);
+}
+
+#[test]
+fn a_mouse_let_go_outside_the_map_stops_dragging_it() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let mut tester = movable(&shown, &Arc::default());
+	let mouse = |phase, x, pressure| match pointer(phase, 1, x, 50.0) {
+		NativeEvent::Pointer(event) => NativeEvent::Pointer(PointerEvent {
+			kind: PointerKind::Mouse,
+			pressure,
+			..event
+		}),
+		event => event,
+	};
+	send(&mut tester, &mouse(PointerPhase::Down, 100.0, 0.5));
+	send(&mut tester, &mouse(PointerPhase::Move, 300.0, 0.5));
+	let left = *shown.lock().unwrap_or_else(PoisonError::into_inner);
+	assert_ne!(left, camera());
+	send(&mut tester, &mouse(PointerPhase::Move, 100.0, 0.0));
+	send(&mut tester, &mouse(PointerPhase::Move, 200.0, 0.5));
+	assert_eq!(*shown.lock().unwrap_or_else(PoisonError::into_inner), left);
+}
+
+#[test]
+fn the_land_follows_a_small_move_without_being_drawn_again() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let mut tester = movable(&shown, &Arc::default());
+	let road = |tester: &WidgetTester| {
+		let surface = tester.surface();
+		let map = surface.root().expect("the map");
+		let sheet = surface.children(map)[0];
+		let land = surface.children(sheet)[0];
+		let ink = surface.children(land)[0];
+		let line = surface.children(ink).first().copied().unwrap_or(ink);
+		(
+			surface.frame(land).expect("a laid-out sheet").x,
+			surface.props(line).drawing.clone().expect("a drawing"),
+		)
+	};
+	let (before, drawn) = road(&tester);
+	send(&mut tester, &pointer(PointerPhase::Down, 1, 100.0, 100.0));
+	send(&mut tester, &pointer(PointerPhase::Move, 1, 108.0, 100.0));
+	let (after, same) = road(&tester);
+	assert!((after - before - 8.0).abs() < 0.5, "{before} to {after}");
+	assert_eq!(drawn, same);
+}
+
+#[test]
+fn a_map_credits_its_data_and_keeps_names_off_its_pins() {
+	let place = |name: &str, position| BasemapPlace {
+		name: name.to_owned(),
+		position,
+		rank: 0,
+	};
+	let land = Basemap::default()
+		.place(place("Under the pin", london()))
+		.place(place("Camden", LatLng::new(51.5144, -0.142)));
+	let land = Arc::new(land);
+	let tester = mount(move || {
+		WiredMap::builder()
+			.camera(camera())
+			.width(320.0)
+			.height(200.0)
+			.basemap(Arc::clone(&land))
+			.attribution("© OpenStreetMap")
+			.pins(vec![MapPin::new(london(), "Oak")])
+			.build()
+	});
+	assert!(tester.find(&Finder::text("© OpenStreetMap")).is_ok());
+	assert!(tester.find(&Finder::text("Camden")).is_ok());
+	assert!(tester.find(&Finder::text("Under the pin")).is_err());
+}
+
+#[test]
+fn move_controls_propose_a_camera_each_way() {
+	let shown = Arc::new(Mutex::new(camera()));
+	let current = Arc::clone(&shown);
+	let mut tester = mount(move || {
+		let camera = *current.lock().unwrap_or_else(PoisonError::into_inner);
+		let update = Arc::clone(&current);
+		View().child(
+			WiredMapPanControls::builder()
+				.camera(camera)
+				.on_camera(move |next: Camera| {
+					*update.lock().unwrap_or_else(PoisonError::into_inner) = next;
+				})
+				.labels(["Links", "Hoch", "Runter", "Rechts"].map(str::to_owned))
+				.build()
+				.into_view(),
+		)
+	});
+	let look = || shown.lock().unwrap_or_else(PoisonError::into_inner).center;
+	for (button, east, north) in [
+		("Links", -1.0, 0.0),
+		("Rechts", 1.0, 0.0),
+		("Hoch", 0.0, 1.0),
+		("Runter", 0.0, -1.0),
+	] {
+		let before = look();
+		let button = Finder::aria_role(Role::Button, button);
+		let size = tester.find(&button).expect("a button").frame;
+		assert!(size.width >= 44.0 && size.height >= 44.0);
+		tester.tap(&button).expect("a button");
+		tester.pump();
+		let moved = look();
+		let sign = |change: f64| {
+			if change.abs() < 1e-9 {
+				0.0
+			} else {
+				change.signum()
+			}
+		};
+		assert_eq!(sign(moved.lng - before.lng), east);
+		assert_eq!(sign(moved.lat - before.lat), north);
+	}
 }
