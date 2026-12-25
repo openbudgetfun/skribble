@@ -1,6 +1,6 @@
 [package]
 name = "leptoskit_skribble"
-version = "0.5.2"
+version = "0.5.3"
 authors.workspace = true
 categories = ["gui", "graphics", "visualization"]
 edition.workspace = true

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-25)
+
+Grouped release for `main`.
+
+### Changed
+
+- **No package-specific changes were recorded; group `main` was updated to 0.5.4.**
+
 ## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
 
 Grouped release for `main`.
