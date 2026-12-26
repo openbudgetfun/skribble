@@ -269,15 +269,28 @@ in
       '';
       description = "Check the generated design token and web font constants are current.";
     };
+    "test:dart" = {
+      exec = ''
+        set -e
+        # Pure-Dart packages that ship to apps and sites. The font and emoji
+        # generators run their own suites in dedicated CI jobs. --no-depends-on
+        # picks up new pure-Dart packages automatically, and the bounded
+        # concurrency keeps test runs from oversubscribing workers.
+        melos exec --dir-exists=test --no-depends-on=flutter \
+          --ignore=skribble_emoji_gen --ignore=skribble_font_roughen \
+          --concurrency="''${MELOS_TEST_CONCURRENCY:-1}" \
+          -- dart test
+      '';
+      description = "Run pure-Dart tests covered by test:all.";
+      binary = "bash";
+    };
     "test:all" = {
       exec = ''
         set -e
         # One package at a time keeps CI's 2-vCPU runners stable; local machines
         # can parallelize packages with MELOS_TEST_CONCURRENCY=<cores>.
         melos exec --dir-exists=test --depends-on=flutter --concurrency="''${MELOS_TEST_CONCURRENCY:-1}" -- flutter test --concurrency=4
-        # Pure-Dart packages that ship to apps and sites. The font and emoji
-        # generators run their own suites in dedicated CI jobs.
-        melos exec --scope=skribble_rough --scope=skribble_jaspr --scope=skribble_site -- dart test
+        test:dart
       '';
       description = "Run all unit and widget tests in Flutter packages, plus the rough engine and Jaspr suites.";
       binary = "bash";
@@ -292,8 +305,10 @@ in
         mkdir -p coverage
 
         echo "Generating coverage for Flutter packages..."
-        melos exec --dir-exists=test --flutter -- \
-          'rm -rf coverage && flutter test --coverage'
+        # Match test:all's bounded package and test-worker concurrency so
+        # coverage does not oversubscribe a small CI runner.
+        melos exec --dir-exists=test --depends-on=flutter --concurrency="''${MELOS_TEST_CONCURRENCY:-1}" -- \
+          'rm -rf coverage && flutter test --coverage --concurrency=4'
 
         echo "Merging LCOV reports..."
         : > coverage/lcov.info

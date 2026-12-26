@@ -180,8 +180,10 @@ jobs:
       - uses: ./.github/actions/devenv
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: test
-        run: test:all
+      # The Flutter suites run once in the coverage job below with coverage
+      # enabled; this job keeps the pure-Dart suites and engine fixture parity.
+      - name: pure-Dart tests
+        run: test:dart
         shell: devenv shell -- bash -e {0}
       # @skribble.dev/rough must draw byte-identical SVG to skribble_rough. Its
       # fixtures come from the Dart engine, so they go stale when it changes.
