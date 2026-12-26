@@ -213,6 +213,8 @@ CI also enforces the same unresolved regression gate on pull requests using `--r
 
 CI also verifies the committed baseline file is up to date by regenerating `packages/skribble/tool/examples/material_rough_icons.unresolved-baseline.json` and failing if a diff remains. On failure, CI uploads a `rough-icons-baseline-sync-diff` artifact with the baseline diff.
 
+The three rough icon checks run as separate steps in the `fast-checks` CI job. Every step still runs and reports when an earlier check fails, and the regenerated baseline file is restored before the generated-catalog check so one failure cannot affect the next check.
+
 CI additionally verifies generated rough icon catalogs are committed and up to date by regenerating:
 
 - `packages/skribble_icons_material/lib/src/generated/material_rough_icons.g.dart`

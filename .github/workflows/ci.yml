@@ -42,20 +42,27 @@ jobs:
         shell: bash
         run: ./scripts/release/release_scripts_test.sh
 
-  # The zero-Material endgame is tracked by docs/material-dependency-audit.txt.
-  # The rewrite lands one widget at a time, so instead of failing every PR
-  # until the count reaches zero this job is a ratchet: it fails only when the
-  # debt grows past the committed baseline in
-  # docs/material-dependency-baseline.json. Debt going down is always allowed;
-  # only an increase needs a deliberate baseline refresh, explained in the PR.
-  material-debt-ratchet:
+  # Several checks finish in seconds once devenv is ready, while evaluating and
+  # warming the devenv shell takes about two minutes (and most of the cost) per
+  # job. They share one job and one setup; every former check is still a named
+  # step that runs even when an earlier check fails, and any failure fails the
+  # job.
+  fast-checks:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/devenv
+        id: setup
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      # The zero-Material endgame is tracked by docs/material-dependency-audit.txt.
+      # The rewrite lands one widget at a time, so instead of failing every PR
+      # until the count reaches zero these steps are a ratchet: they fail only when the
+      # debt grows past the committed baseline in
+      # docs/material-dependency-baseline.json. Debt going down is always allowed;
+      # only an increase needs a deliberate baseline refresh, explained in the PR.
       - name: Committed audit report matches a fresh run
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           dart run tool/audit_material_dependencies.dart > "$RUNNER_TEMP/audit.txt"
           if ! diff -u docs/material-dependency-audit.txt "$RUNNER_TEMP/audit.txt"; then
@@ -65,8 +72,92 @@ jobs:
           fi
         shell: devenv shell -- bash -e {0}
       - name: Material debt does not grow past the baseline
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           dart run tool/audit_material_dependencies.dart --check --baseline docs/material-dependency-baseline.json
+        shell: devenv shell -- bash -e {0}
+      # dprint (lint:format) deliberately excludes Dart sources, so nothing else in
+      # the lint chain catches `dart format` drift. This is the Dart format gate
+      # CONTRIBUTING.md documents.
+      - name: dart format
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: dart format --set-exit-if-changed -o none .
+        shell: devenv shell -- bash -e {0}
+      - name: rough icons unresolved regression gate
+        id: rough_icons_regression
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        env:
+          ROUGH_ICONS_MAX_NEW_UNRESOLVED: "0"
+        run: ./scripts/check_rough_icons_ci.sh regression
+        shell: devenv shell -- bash -e {0}
+      - name: upload rough icons unresolved report
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.rough_icons_regression.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rough-icons-unresolved-report
+          path: packages/skribble/unresolved-report.json
+          if-no-files-found: ignore
+      - name: run unresolved baseline sync check
+        id: rough_icons_baseline_sync
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: ./scripts/check_rough_icons_ci.sh baseline-sync
+        shell: devenv shell -- bash -e {0}
+      - name: upload unresolved baseline diff artifact
+        if: ${{ !cancelled() && steps.rough_icons_baseline_sync.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rough-icons-baseline-sync-diff
+          path: rough-icons-baseline-sync.diff
+          if-no-files-found: ignore
+      # The baseline sync check regenerates this tracked file before diffing it.
+      # Restore it so the generated-catalog check reads the committed baseline.
+      - name: restore unresolved baseline before the next check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: git restore --worktree -- packages/skribble/tool/examples/material_rough_icons.unresolved-baseline.json
+        shell: bash
+      - name: run rough icon catalog sync check
+        id: rough_icons_generated_sync
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        env:
+          ROUGH_ICONS_MAX_NEW_UNRESOLVED: "0"
+        run: ./scripts/check_rough_icons_ci.sh generated-sync
+        shell: devenv shell -- bash -e {0}
+      - name: upload rough icon catalog diff artifact
+        if: ${{ !cancelled() && steps.rough_icons_generated_sync.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rough-icons-generated-sync-diff
+          path: rough-icons-generated-sync.diff
+          if-no-files-found: ignore
+      # The generated-catalog sync check rewrites these tracked files before
+      # diffing them. Restore them so later checks see the committed tree.
+      - name: restore generated rough icon catalogs
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          git restore --worktree -- \
+            packages/skribble_icons_material/lib/src/generated/material_rough_icons.g.dart \
+            packages/skribble_icons_material/lib/src/generated/material_rough_icon_font.g.dart
+        shell: bash
+      # The icon catalogs regenerate in pure Dart in seconds, so CI re-derives every
+      # one of them rather than trusting that a contributor ran the generator.
+      - name: verify committed icon catalogs match their generators
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: ./scripts/check_icon_catalogs.sh
+        shell: devenv shell -- bash -e {0}
+      - name: confirm no catalog files are untracked
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          test -z "$(git ls-files --others --exclude-standard -- \
+            packages/skribble/lib/src/generated \
+            packages/skribble_icons_lucide/lib/src/generated \
+            packages/skribble_icons_bxs/lib/src/generated \
+            packages/skribble_icons_cib/lib/src/generated)"
+        shell: devenv shell -- bash -e {0}
+      # Icon catalogs are the packages most likely to creep past pub.dev's size
+      # guidance, so every PR measures the real compressed archive.
+      - name: verify publishable packages stay inside their size budgets
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: ./scripts/check_package_sizes.sh
         shell: devenv shell -- bash -e {0}
 
   lint:
@@ -80,20 +171,6 @@ jobs:
       # here as well as in the Changeset policy workflow.
       - name: lint all
         run: lint:all
-        shell: devenv shell -- bash -e {0}
-
-  # dprint (lint:format) deliberately excludes Dart sources, so nothing else in
-  # the lint chain catches `dart format` drift. This is the Dart format gate
-  # CONTRIBUTING.md documents.
-  format:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: dart format
-        run: dart format --set-exit-if-changed -o none .
         shell: devenv shell -- bash -e {0}
 
   test:
@@ -157,64 +234,6 @@ jobs:
       - name: build for WebAssembly, as browser and leptoskit apps do
         run: cargo check --workspace --target wasm32-unknown-unknown
 
-  rough-icons-regression:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    env:
-      ROUGH_ICONS_MAX_NEW_UNRESOLVED: 0
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: rough icons unresolved regression gate
-        run: ./scripts/check_rough_icons_ci.sh regression
-        shell: devenv shell -- bash -e {0}
-      - name: upload rough icons unresolved report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: rough-icons-unresolved-report
-          path: packages/skribble/unresolved-report.json
-          if-no-files-found: ignore
-
-  rough-icons-baseline-sync:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: run unresolved baseline sync check
-        run: ./scripts/check_rough_icons_ci.sh baseline-sync
-        shell: devenv shell -- bash -e {0}
-      - name: upload unresolved baseline diff artifact
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: rough-icons-baseline-sync-diff
-          path: rough-icons-baseline-sync.diff
-          if-no-files-found: ignore
-
-  rough-icons-generated-sync:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    env:
-      ROUGH_ICONS_MAX_NEW_UNRESOLVED: 0
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: run rough icon catalog sync check
-        run: ./scripts/check_rough_icons_ci.sh generated-sync
-        shell: devenv shell -- bash -e {0}
-      - name: upload rough icon catalog diff artifact
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: rough-icons-generated-sync-diff
-          path: rough-icons-generated-sync.diff
-          if-no-files-found: ignore
-
   font-roughener:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
@@ -261,40 +280,6 @@ jobs:
           (cd docs/site && dart run tool/generate_examples.dart --check)
           git diff --exit-code -- packages/skribble_font_recursive/lib/fonts packages/skribble/tool/font apps/skribble_storybook/assets/fonts packages/skribble_emoji/lib/src/generated
           test -z "$(git ls-files --others --exclude-standard -- packages/skribble_font_recursive/lib/fonts packages/skribble/tool/font apps/skribble_storybook/assets/fonts packages/skribble_emoji/lib/src/generated)"
-        shell: devenv shell -- bash -e {0}
-
-  # The icon catalogs regenerate in pure Dart in seconds, so CI re-derives every
-  # one of them rather than trusting that a contributor ran the generator.
-  icon-catalogs-sync:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: verify committed icon catalogs match their generators
-        run: ./scripts/check_icon_catalogs.sh
-        shell: devenv shell -- bash -e {0}
-      - name: confirm no catalog files are untracked
-        run: |
-          test -z "$(git ls-files --others --exclude-standard -- \
-            packages/skribble/lib/src/generated \
-            packages/skribble_icons_lucide/lib/src/generated \
-            packages/skribble_icons_bxs/lib/src/generated \
-            packages/skribble_icons_cib/lib/src/generated)"
-        shell: devenv shell -- bash -e {0}
-
-  # Icon catalogs are the packages most likely to creep past pub.dev's size
-  # guidance, so every PR measures the real compressed archive.
-  package-sizes:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: verify publishable packages stay inside their size budgets
-        run: ./scripts/check_package_sizes.sh
         shell: devenv shell -- bash -e {0}
 
   patrol-web:
