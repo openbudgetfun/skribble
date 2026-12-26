@@ -29,9 +29,13 @@ runs:
 
     - name: setup nix environment
       run: |
-        nix profile add --accept-flake-config nixpkgs#cachix
+        # Follow the shell's locked Nixpkgs input. The floating registry can
+        # select an uncached Nix build before devenv even reads the lock.
+        rev="$(jq -er '.nodes[.nodes[.root].inputs.nixpkgs].locked.rev' devenv.lock)"
+        nixpkgs="github:NixOS/nixpkgs/$rev"
+        nix profile add --accept-flake-config "$nixpkgs#cachix"
         cachix use devenv
-        nix profile add nixpkgs#devenv
+        nix profile add "$nixpkgs#devenv"
       shell: bash
 
     # On a fresh runner store, the first devenv evaluation intermittently
