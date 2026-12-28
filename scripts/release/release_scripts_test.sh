@@ -513,7 +513,7 @@ if [[ "$1" == "publish" && "$2" == "packages" ]]; then
 		fi
 	done
 	if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
-		# Monochange 0.26.0 returns success without an upload when a Cargo or
+		# Monochange 0.27.1 returns success without an upload when a Cargo or
 		# npm tag is visible in a release with trusted pub.dev packages.
 		if [[ ( "$GITHUB_REF_NAME" == rust/* || "$GITHUB_REF_NAME" == leptoskit_skribble/* || "$GITHUB_REF_NAME" == js/* ) && -n "${GITHUB_REF:-}" ]]; then
 			echo '{"status":"skipped_out_of_scope"}'
