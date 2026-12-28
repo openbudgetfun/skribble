@@ -218,7 +218,7 @@ js/v*) tag_kind=npm tag_ecosystem=npm tag_registry=npm ;;
 *) tag_kind="" ;;
 esac
 if [[ "${GITHUB_ACTIONS:-}" == true && -n "$tag_kind" ]]; then
-	# Monochange 0.26.0 assigns every upload that pub.dev does not bind to a
+	# Monochange 0.27.1 assigns every upload that pub.dev does not bind to a
 	# tag (Cargo crates and npm packages) to the primary `v<version>` run when
 	# a release includes trusted pub.dev packages, even with --package, and
 	# then skips it in the run on its own tag. Our workflow authenticates to

@@ -3,7 +3,7 @@ title: Releasing
 description: How Monochange prepares, validates, and publishes skribble packages.
 ---
 
-The development shell pins monochange 0.26.0 through `devenv.lock`. Run `devenv shell monochange --version` to verify the CLI before preparing a release.
+The development shell pins monochange 0.27.1 through `devenv.lock`. Run `devenv shell monochange --version` to verify the CLI before preparing a release.
 
 skribble publishes packages to pub.dev as one synchronized `main` release group:
 
@@ -224,7 +224,7 @@ That attaches `SkribbleNoto-Kit-<tag>.zip`, `SkribbleNotoSketch-Kit-<tag>.zip`, 
 
 Internal dependencies are plain ranges such as `"@skribble.dev/rough": "^0.1.0"`. Monochange rewrites them with each release and refreshes `pnpm-lock.yaml` with `pnpm install --lockfile-only`. They are never `workspace:` ranges, because trusted publishing runs plain `npm publish`, which would upload a `workspace:` range unchanged. `pnpm-workspace.yaml` keeps pnpm linking the local packages.
 
-When a release also publishes trusted pub.dev packages, monochange 0.26.0 plans every npm and Cargo upload into the primary `v<version>` run and skips it in the run on its own tag. `publish_owned_packages.sh` therefore checks that the `js/v<version>` or `rust/v<version>` run, its commit, and every package it owns match the release record, then runs `monochange publish packages` without `GITHUB_REF` so each package publishes in the run that authenticates to its registry. For npm, wrappers hand `refs/tags/js/v<version>` back to `pnpm` and `npm`, so the provenance they sign still names the release tag. The v0.5.3 release's first `js/v0.1.2` run published nothing for this reason.
+When a release also publishes trusted pub.dev packages, monochange 0.27.1 plans every npm and Cargo upload into the primary `v<version>` run and skips it in the run on its own tag. `publish_owned_packages.sh` therefore checks that the `js/v<version>` or `rust/v<version>` run, its commit, and every package it owns match the release record, then runs `monochange publish packages` without `GITHUB_REF` so each package publishes in the run that authenticates to its registry. For npm, wrappers hand `refs/tags/js/v<version>` back to `pnpm` and `npm`, so the provenance they sign still names the release tag. The v0.5.3 release's first `js/v0.1.2` run published nothing for this reason.
 
 Only a tag that owns npm packages installs the pnpm workspace (`pnpm install --frozen-lockfile`) and checks that npm is at least 11.5.1 (the first version with trusted publishing), because readiness is scoped to the packages that tag owns. Each package's `prepack` script builds it and its workspace dependencies first, and the final registry check routes every package to the registry declared in the release record's `package_publications` (`pub.dev`, `crates.io`, or `npm`).
 

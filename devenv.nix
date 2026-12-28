@@ -8,6 +8,7 @@
 
 let
   ifi = inputs.ifiokjr-nixpkgs.packages.${pkgs.stdenv.system};
+  monoPkgs = inputs.ifiokjr-nixpkgs-monochange.packages.${pkgs.stdenv.system};
   # Absolute path of this devenv root, baked at evaluation time. Git hooks run
   # outside the devenv shell, so scripts resolve the workspace root from
   # $DEVENV_ROOT with this path as fallback.
@@ -19,7 +20,7 @@ in
     with pkgs;
     [
       ifi.mdt
-      ifi.monochange
+      monoPkgs.monochange
       ifi.melos
       dprint
       fontforge
