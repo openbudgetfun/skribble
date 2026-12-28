@@ -115,7 +115,7 @@ faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
 
 `font-[var(--hand)]` draws text in it. The browser fetches the file only for characters outside Western European languages. leptoskit does this for [any font you declare](https://leptoskit.dev/docs/guide/42-fonts.html), not only skribble's.
 
-This needs a leptoskit release after 0.5.1. On 0.5.1 and earlier, add the `<head>` content yourself, in the function that renders the document, and take it out when you upgrade:
+This needs leptoskit 0.5.2 or later. On 0.5.1 and earlier, add the `<head>` content yourself, in the function that renders the document, and take it out when you upgrade:
 
 ```rust
 use leptoskit::web::{MetaContext, RawHtml};

@@ -50,7 +50,7 @@ skribble owns [`skribble_core`](https://github.com/openbudgetfun/skribble/tree/m
 
 ## Use it
 
-Add `leptoskit_skribble = "0.5"` to your Cargo dependencies. This release builds against leptoskit 0.5.1.
+Add `leptoskit_skribble = "0.5"` to your Cargo dependencies. This release builds against leptoskit 0.5.2.
 
 <!-- {=leptoskitWelcome} -->
 
@@ -133,7 +133,7 @@ family = "SkribbleNoto"
 faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
 ```
 
-Draw text in it with `font-[var(--hand)]`. This needs a leptoskit release after 0.5.1. [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint) shows the lines to add on an earlier one.
+Draw text in it with `font-[var(--hand)]`. This needs leptoskit 0.5.2 or later. [No flash on first load](https://openbudgetfun.github.io/skribble/guides/first-paint) shows the lines to add on an earlier one.
 
 ## Learn more
 
