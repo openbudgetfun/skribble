@@ -173,7 +173,7 @@ family = "SkribbleNoto"
 faces = [{ file = "fonts/SkribbleNoto-Regular.ttf" }]
 ```
 
-Draw text in it with `font-[var(--hand)]`. This needs a leptoskit release after 0.5.1. [No flash on first load](first-paint#rust-and-leptoskit) shows the lines to add on an earlier one.
+Draw text in it with `font-[var(--hand)]`. This needs leptoskit 0.5.2 or later. [No flash on first load](first-paint#rust-and-leptoskit) shows the lines to add on an earlier one.
 
 ## Moving from `skribble_leptoskit`
 
