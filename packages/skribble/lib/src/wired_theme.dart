@@ -8,6 +8,8 @@ import 'design_tokens.g.dart';
 import 'motion/wired_ink_interaction.dart';
 import 'notebook.dart';
 import 'rough/skribble_rough.dart';
+import 'wired_choice_ink.dart';
+import 'wired_choice_style.dart';
 import 'wired_font.dart';
 import 'wired_hue.dart';
 import 'wired_paint.dart';
@@ -96,6 +98,14 @@ class WiredThemeData {
   /// alone.
   final Color activeColor;
 
+  /// The line round checkboxes and radios. Defaults to
+  /// [WiredChoiceEdge.shaded]; one control can choose its own.
+  final WiredChoiceEdge choiceEdge;
+
+  /// The tick in checkboxes. Defaults to [WiredTickSize.small]; one checkbox
+  /// can choose its own.
+  final WiredTickSize tickSize;
+
   /// Vivid washes for colour-coding content: cards, chips, tags, and chart
   /// series. Read one with [accentAt], which cycles through the list.
   ///
@@ -183,6 +193,8 @@ class WiredThemeData {
     this.markerColor = WiredPalette.sunshine,
     this.accentColor = WiredPalette.tomato,
     this.activeColor = WiredPalette.sky,
+    this.choiceEdge = WiredChoiceEdge.shaded,
+    this.tickSize = WiredTickSize.small,
     List<Color>? accents,
     this.strokeWidth = kWiredStrokeWidth,
     this.roughnessLevel = WiredRoughness.playful,
@@ -280,6 +292,8 @@ class WiredThemeData {
           markerColor == other.markerColor &&
           accentColor == other.accentColor &&
           activeColor == other.activeColor &&
+          choiceEdge == other.choiceEdge &&
+          tickSize == other.tickSize &&
           listEquals(accents, other.accents) &&
           strokeWidth == other.strokeWidth &&
           roughnessLevel == other.roughnessLevel &&
@@ -302,7 +316,7 @@ class WiredThemeData {
     Object.hash(fillColor, washInkColor),
     markerColor,
     accentColor,
-    activeColor,
+    Object.hash(activeColor, choiceEdge, tickSize),
     Object.hashAll(accents),
     strokeWidth,
     roughnessLevel,
@@ -334,6 +348,8 @@ class WiredThemeData {
     Color? markerColor,
     Color? accentColor,
     Color? activeColor,
+    WiredChoiceEdge? choiceEdge,
+    WiredTickSize? tickSize,
     List<Color>? accents,
     double? strokeWidth,
     DrawConfig? drawConfig,
@@ -358,6 +374,8 @@ class WiredThemeData {
       markerColor: markerColor ?? this.markerColor,
       accentColor: accentColor ?? this.accentColor,
       activeColor: activeColor ?? this.activeColor,
+      choiceEdge: choiceEdge ?? this.choiceEdge,
+      tickSize: tickSize ?? this.tickSize,
       accents: accents ?? this.accents,
       strokeWidth: strokeWidth ?? this.strokeWidth,
       drawConfig: drawConfig ?? _drawConfig,
@@ -428,7 +446,7 @@ class WiredThemeData {
   Color pressedColor([Color? fill]) {
     if (fill != null && fill != fillColor) {
       final deeper = WiredPalette.overlap(WiredPalette.overlap(fill));
-      return _contrastRatio(onColor(fill), deeper) >= 4.5
+      return wiredContrast(onColor(fill), deeper) >= 4.5
           ? deeper
           : WiredPalette.mix(const Color(0xffffffff), fill, .3);
     }
@@ -442,7 +460,7 @@ class WiredThemeData {
         : WiredPalette.mix(activeColor, fillColor, amount);
     var amount = night ? .42 : .5;
     while (amount > .2 &&
-        _contrastRatio(secondaryTextColor, soaked(amount)) < 4.5) {
+        wiredContrast(secondaryTextColor, soaked(amount)) < 4.5) {
       amount -= .02;
     }
     return soaked(amount);
@@ -476,7 +494,7 @@ class WiredThemeData {
     final night = borderColor.computeLuminance() > fillColor.computeLuminance();
     final ink =
         night ||
-            _contrastRatio(base, borderColor) >= _contrastRatio(base, fillColor)
+            wiredContrast(base, borderColor) >= wiredContrast(base, fillColor)
         ? borderColor
         : fillColor;
     // A panel glowing on night paper is brighter than the paper of the fields
@@ -516,8 +534,8 @@ class WiredThemeData {
   /// [washInkColor] is set, it stands in for [fillColor].
   Color onColor(Color background) {
     final other = washInkColor ?? fillColor;
-    return _contrastRatio(background, textColor) >=
-            _contrastRatio(background, other)
+    return wiredContrast(background, textColor) >=
+            wiredContrast(background, other)
         ? textColor
         : other;
   }
@@ -540,8 +558,18 @@ class WiredThemeData {
   ///
   /// A colour that marks something, such as the [activeColor] of a checked
   /// box, takes its [pressedColor] where it would vanish into [wash]: on a
-  /// sky-blue card a checked box is filled with a deeper blue.
-  WiredThemeData inkOn(Color wash) => _inkOn(wash)._clearOf(wash);
+  /// sky-blue card a checked box is filled with a deeper blue. Where the
+  /// [choiceEdge] would vanish, checkboxes and radios are edged in ink instead.
+  WiredThemeData inkOn(Color wash) =>
+      _inkOn(wash)._clearOf(wash)._choicesOn(wash);
+
+  WiredThemeData _choicesOn(Color wash) =>
+      wiredContrast(wiredChoiceInk(this, chosen: true).edge, wash) >= 3
+      ? this
+      : copyWith(
+          softenBorders: softenBorders,
+          choiceEdge: WiredChoiceEdge.ink,
+        );
 
   WiredThemeData _clearOf(Color wash) {
     bool alike(Color color) =>
@@ -595,7 +623,7 @@ class WiredThemeData {
               ),
             );
       final caption = Color.alphaBlend(quiet.secondaryTextColor, wash);
-      if (_contrastRatio(wash, caption) >= 5) return quiet;
+      if (wiredContrast(wash, caption) >= 5) return quiet;
     }
     return theme.copyWith(
       softenBorders: softenBorders,
@@ -608,7 +636,7 @@ class WiredThemeData {
   Color _legibleOn(Color wash, Color ink, double least) {
     for (final strength in const [0.0, .15, .3, .45, .6, .75, .9]) {
       final mixed = WiredPalette.mix(textColor, ink, strength);
-      if (_contrastRatio(wash, mixed) >= least) return mixed;
+      if (wiredContrast(wash, mixed) >= least) return mixed;
     }
     return textColor;
   }
@@ -622,7 +650,7 @@ class WiredThemeData {
     final step = paper.computeLuminance() > .2 ? -.02 : .02;
     var lightness = error.lightness;
     var color = errorColor;
-    while (_contrastRatio(paper, color) < 4.5 &&
+    while (wiredContrast(paper, color) < 4.5 &&
         lightness + step > 0 &&
         lightness + step < 1) {
       lightness += step;
@@ -696,12 +724,6 @@ class WiredThemeData {
   Color get paperBackgroundColor => fillColor.computeLuminance() < 0.5
       ? fillColor
       : Color.alphaBlend(fillColor.withValues(alpha: 0.92), Colors.white);
-}
-
-double _contrastRatio(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  return la > lb ? (la + 0.05) / (lb + 0.05) : (lb + 0.05) / (la + 0.05);
 }
 
 /// Cascades geometry, ink colors, and typography to descendant Wired widgets,

@@ -21,10 +21,12 @@
 use skribble_rough::FillStyle;
 
 use crate::Canvas;
+use crate::ChoiceStyle;
 use crate::Ink;
 use crate::InkShape;
 use crate::Meadow;
 use crate::Theme;
+use crate::TickSize;
 use crate::Tone;
 use crate::tokens;
 
@@ -45,6 +47,10 @@ pub const INPUT_CANVAS: Canvas = Canvas::new(280.0, 44.0).inset(2.5);
 pub const DIVIDER_CANVAS: Canvas = Canvas::new(600.0, 12.0).inset(2.0);
 /// The canvas a checkbox's square and tick, and a radio's ring, are drawn on.
 pub const MARK_CANVAS: Canvas = Canvas::new(24.0, 24.0).inset(2.5).gap(4.0);
+/// The canvas a [small](TickSize::Small) tick is drawn on. It covers the same
+/// box as [`MARK_CANVAS`], and its deeper inset keeps the tick clear of the edge.
+pub const SMALL_TICK_CANVAS: Canvas = Canvas::new(24.0, 24.0).inset(SMALL_TICK_INSET);
+const SMALL_TICK_INSET: f64 = 12.0 - (12.0 - Canvas::DEFAULT_INSET) * tokens::CHOICE_SMALL_TICK;
 /// The canvas a radio's dot is drawn on.
 pub const DOT_CANVAS: Canvas = Canvas::new(24.0, 24.0).inset(7.0);
 /// The canvas a switch's track is drawn on.
@@ -111,6 +117,16 @@ const fn control(theme: Theme, selected: bool) -> Theme {
 			stroke_width: theme.stroke_width * tokens::PEN_CONTROL,
 			..theme
 		}
+	}
+}
+
+// A stroke this short needs a steadier hand, or its two passes fork, and a
+// slightly fuller pen, to stay as clear as a full one.
+fn small_tick(theme: Theme) -> Theme {
+	Theme {
+		stroke_width: theme.stroke_width * 1.125,
+		roughness: theme.roughness * 0.5,
+		..theme
 	}
 }
 
@@ -225,19 +241,20 @@ pub struct CheckboxInk {
 	/// The rough rounded square, filled with the active colour when checked
 	/// and with paper when not.
 	pub square: Ink,
-	/// The tick, when checked, in [`Theme::on_active`]. It draws over the
-	/// square.
+	/// The tick, when checked, in the ink or paper that reads on the fill. It
+	/// covers the square's whole box, whatever its size, and draws over it.
 	pub tick: Option<Ink>,
 }
 
-/// A checkbox: a rough rounded square that fills with the active colour and
-/// gets a tick when `checked`.
+/// A checkbox in the default [`ChoiceStyle`]: a rough rounded square that fills
+/// with the active colour and gets a tick when `checked`.
 pub fn checkbox(checked: bool, seed: i64, theme: Theme) -> CheckboxInk {
-	let (fill, outline) = if checked {
-		(theme.active(), theme.ink())
-	} else {
-		(theme.paper(), theme.control_border())
-	};
+	checkbox_in(ChoiceStyle::DEFAULT, checked, seed, theme)
+}
+
+/// A [`checkbox`] in `style`, which has its edge, its tick, and its fill.
+pub fn checkbox_in(style: ChoiceStyle, checked: bool, seed: i64, theme: Theme) -> CheckboxInk {
+	let tones = style.tones(checked, &theme);
 	CheckboxInk {
 		square: Ink::outline(
 			InkShape::RoundedRectangle {
@@ -247,11 +264,14 @@ pub fn checkbox(checked: bool, seed: i64, theme: Theme) -> CheckboxInk {
 			seed,
 			control(theme, checked),
 		)
-		.outlined(outline)
-		.filled(FillStyle::Solid, fill),
+		.outlined(tones.edge)
+		.filled(FillStyle::Solid, tones.fill),
 		tick: checked.then(|| {
-			Ink::outline(InkShape::Check, MARK_CANVAS, seed.wrapping_add(1), theme)
-				.outlined(theme.on_active())
+			let (canvas, theme) = match style.tick_size {
+				TickSize::Small => (SMALL_TICK_CANVAS, small_tick(theme)),
+				TickSize::Full => (MARK_CANVAS, theme),
+			};
+			Ink::outline(InkShape::Check, canvas, seed.wrapping_add(1), theme).outlined(tones.mark)
 		}),
 	}
 }
@@ -262,19 +282,20 @@ pub struct RadioInk {
 	/// The rough circle, filled with the active colour when selected and with
 	/// paper when not.
 	pub ring: Ink,
-	/// The dot, when selected, in [`Theme::on_active`]. It draws over the
-	/// ring.
+	/// The dot, when selected, in the ink or paper that reads on the fill. It
+	/// draws over the ring.
 	pub dot: Option<Ink>,
 }
 
-/// A radio button: a rough circle that fills with the active colour and gets a
-/// dot when `selected`.
+/// A radio button in the default [`ChoiceStyle`]: a rough circle that fills
+/// with the active colour and gets a dot when `selected`.
 pub fn radio(selected: bool, seed: i64, theme: Theme) -> RadioInk {
-	let (fill, outline) = if selected {
-		(theme.active(), theme.ink())
-	} else {
-		(theme.paper(), theme.control_border())
-	};
+	radio_in(ChoiceStyle::DEFAULT, selected, seed, theme)
+}
+
+/// A [`radio`] in `style`, which has its edge and its fill.
+pub fn radio_in(style: ChoiceStyle, selected: bool, seed: i64, theme: Theme) -> RadioInk {
+	let tones = style.tones(selected, &theme);
 	RadioInk {
 		ring: Ink::outline(
 			InkShape::Ellipse,
@@ -282,12 +303,12 @@ pub fn radio(selected: bool, seed: i64, theme: Theme) -> RadioInk {
 			seed,
 			control(theme, selected),
 		)
-		.outlined(outline)
-		.filled(FillStyle::Solid, fill),
+		.outlined(tones.edge)
+		.filled(FillStyle::Solid, tones.fill),
 		dot: selected.then(|| {
 			Ink::outline(InkShape::Ellipse, DOT_CANVAS, seed.wrapping_add(1), theme)
 				.without_outline()
-				.filled(FillStyle::Solid, theme.on_active())
+				.filled(FillStyle::Solid, tones.mark)
 		}),
 	}
 }
@@ -566,7 +587,9 @@ mod tests {
 			checked.square.fill.map(|fill| fill.tone),
 			Some(THEME.active())
 		);
-		assert_eq!(checked.square.outline, Some(THEME.ink()));
+		let edge = checked.square.outline.expect("an edge");
+		assert_ne!(edge.light, THEME.ink().light);
+		assert_eq!(edge.dark, THEME.ink().dark);
 		let tick = checked.tick.expect("a tick");
 		assert_eq!(tick.shape, InkShape::Check);
 		assert_eq!(tick.outline, Some(THEME.on_active()));
@@ -590,7 +613,7 @@ mod tests {
 			selected.ring.fill.map(|fill| fill.tone),
 			Some(THEME.active())
 		);
-		assert_eq!(selected.ring.outline, Some(THEME.ink()));
+		assert_eq!(selected.ring.outline, Some(edge));
 		assert_eq!(
 			selected.ring.drawing().paths[0].paint,
 			InkPaint::Fill(THEME.active())

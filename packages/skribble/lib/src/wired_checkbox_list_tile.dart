@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import 'wired_checkbox.dart';
+import 'wired_choice_style.dart';
 import 'wired_control_list_tile.dart';
 import 'wired_icon_scale.dart';
+import 'wired_theme.dart';
 
 /// A list tile with a hand-drawn checkbox.
 ///
@@ -35,6 +37,17 @@ class WiredCheckboxListTile extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
+  /// The fill while checked, such as a category's own colour. Null takes the
+  /// theme's [WiredThemeData.activeColor]. The edge and the tick follow it.
+  final Color? activeColor;
+
+  /// The line round the box. Null takes the theme's
+  /// [WiredThemeData.choiceEdge].
+  final WiredChoiceEdge? edge;
+
+  /// How big the tick is. Null takes the theme's [WiredThemeData.tickSize].
+  final WiredTickSize? tickSize;
+
   /// Creates a list tile with a hand-drawn checkbox.
   const WiredCheckboxListTile({
     super.key,
@@ -44,6 +57,9 @@ class WiredCheckboxListTile extends HookWidget {
     this.subtitle,
     this.showDivider = true,
     this.semanticLabel,
+    this.activeColor,
+    this.edge,
+    this.tickSize,
   });
 
   @override
@@ -62,7 +78,13 @@ class WiredCheckboxListTile extends HookWidget {
         child: OverflowBox(
           alignment: AlignmentDirectional.centerStart,
           maxWidth: 48,
-          child: WiredCheckbox(value: value, onChanged: onChanged),
+          child: WiredCheckbox(
+            value: value,
+            onChanged: onChanged,
+            activeColor: activeColor,
+            edge: edge,
+            tickSize: tickSize,
+          ),
         ),
       ),
       onTap: onChanged == null ? null : () => onChanged!(!(value ?? false)),

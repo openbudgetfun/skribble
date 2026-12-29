@@ -256,6 +256,62 @@ void main() {
       );
     });
 
+    // The other edges, and a colour of the control's own.
+    for (final (name, checked, edge, tinted) in const [
+      ('checkbox_solid_on', true, WiredChoiceEdge.solid, false),
+      ('checkbox_solid_off', false, WiredChoiceEdge.solid, false),
+      ('checkbox_ink_on', true, WiredChoiceEdge.ink, false),
+      ('checkbox_ink_off', false, WiredChoiceEdge.ink, false),
+      ('checkbox_tinted_on', true, WiredChoiceEdge.shaded, true),
+      ('checkbox_tinted_solid_on', true, WiredChoiceEdge.solid, true),
+    ]) {
+      await record(name, (theme) async {
+        await pumpWired(
+          tester,
+          WiredCheckbox(
+            value: checked,
+            onChanged: (_) {},
+            edge: edge,
+            activeColor: tinted ? theme.accentAt(0) : null,
+          ),
+          theme: theme,
+        );
+        await _settle(tester);
+        return _fromDecoration(
+          tester,
+          content: checked ? _checkboxTickColor(tester) : null,
+        );
+      });
+    }
+
+    for (final (name, edge, tinted) in const [
+      ('radio_solid_on', WiredChoiceEdge.solid, false),
+      ('radio_ink_on', WiredChoiceEdge.ink, false),
+      ('radio_tinted_on', WiredChoiceEdge.shaded, true),
+    ]) {
+      await record(name, (theme) async {
+        await pumpWired(
+          tester,
+          WiredRadio<int>(
+            value: 1,
+            groupValue: 1,
+            onChanged: (_) {},
+            edge: edge,
+            activeColor: tinted ? theme.accentAt(0) : null,
+          ),
+          theme: theme,
+        );
+        await _settle(tester);
+        final canvases = tester
+            .widgetList<WiredCanvas>(findWiredCanvas)
+            .toList();
+        return _fromCanvas(
+          canvases.first,
+          content: (canvases.last.painter as WiredCircleBase).fillColor,
+        );
+      });
+    }
+
     await record('radio_off', (theme) async {
       await pumpWired(
         tester,

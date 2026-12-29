@@ -5,14 +5,22 @@
 //! label with the state. Keyboard focus draws a separate hand-drawn ring 4
 //! pixels outside the mark in the theme's full ink at the base pen, so focus
 //! stays visible even when the mark is already checked, selected, or on.
+//!
+//! Checkboxes and radios are a pair: both draw in the [`ChoiceStyle`] that the
+//! app provides with `provide_context`, and each can change its own `edge` and
+//! `fill`.
 
 use leptoskit::native::Element;
 use leptoskit::native::FocusIndicator;
 use leptoskit::native::Role;
 use leptoskit::prelude::*;
+use leptoskit::reactive::use_context;
+use skribble_core::ChoiceEdge;
+use skribble_core::ChoiceStyle;
 use skribble_core::FillStyle;
 use skribble_core::Ink;
 use skribble_core::InkShape;
+use skribble_core::TickSize;
 use skribble_core::Tone;
 use skribble_core::components;
 
@@ -39,6 +47,14 @@ fn mark_focus(ink: &Ink, focus: Tone, base_width: f32, label: &str) -> FocusOutl
 		FocusIndicator::WhileFocusVisible,
 		label,
 	)
+}
+
+/// The [`ChoiceStyle`] the app provides, with one control's own changes.
+fn choice_style(edge: Option<ChoiceEdge>, fill: Option<Tone>) -> ChoiceStyle {
+	let mut style = use_context::<ChoiceStyle>().unwrap_or_default();
+	style.edge = edge.unwrap_or(style.edge);
+	style.fill = fill.or(style.fill);
+	style
 }
 
 /// The outline of a toggle that is switched off: faded, unless it is `chosen`,
@@ -102,6 +118,29 @@ fn toggle_row(
 /// 	.build();
 /// assert_eq!(row.text_content(), "Email me updates");
 /// ```
+///
+/// Its `edge`, `tick_size`, and `fill` come from the [`ChoiceStyle`] the app
+/// provides, which its radios share, or from the checkbox itself:
+///
+/// ```
+/// use leptoskit::prelude::*;
+/// use leptoskit::reactive::provide_context;
+/// use leptoskit_skribble::ChoiceEdge;
+/// use leptoskit_skribble::ChoiceStyle;
+/// use leptoskit_skribble::Theme;
+/// use leptoskit_skribble::WiredCheckbox;
+///
+/// fn app() -> Element {
+/// 	provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Solid));
+/// 	WiredCheckbox::builder()
+/// 		.label("Groceries")
+/// 		.checked(true)
+/// 		.fill(Theme::SKRIBBLE.accent_at(3))
+/// 		.on_toggle(|_: bool| {})
+/// 		.build()
+/// }
+/// # let _ = app;
+/// ```
 #[component]
 pub fn WiredCheckbox(
 	/// The visible label, which also names the checkbox.
@@ -114,6 +153,16 @@ pub fn WiredCheckbox(
 	/// Shows the checkbox but ignores presses.
 	#[prop(optional)]
 	disabled: bool,
+	/// The fill while checked, such as a category's own colour; the edge and the
+	/// tick follow it. Defaults to the style's, then to the theme's active colour.
+	#[prop(optional, into)]
+	fill: Option<Tone>,
+	/// The line round the box. Defaults to the style's.
+	#[prop(optional, into)]
+	edge: Option<ChoiceEdge>,
+	/// How big the tick is. Defaults to the style's.
+	#[prop(optional, into)]
+	tick_size: Option<TickSize>,
 	/// Chooses the wobble. The same seed always draws the same box and tick.
 	#[prop(default = 1)]
 	seed: i64,
@@ -127,7 +176,9 @@ pub fn WiredCheckbox(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let mut ink = components::checkbox(checked, seed, theme);
+	let mut style = choice_style(edge, fill);
+	style.tick_size = tick_size.unwrap_or(style.tick_size);
+	let mut ink = components::checkbox_in(style, checked, seed, theme);
 	if disabled {
 		ink.square = ink
 			.square
@@ -202,6 +253,13 @@ pub fn WiredRadio(
 	/// Shows the option but ignores presses.
 	#[prop(optional)]
 	disabled: bool,
+	/// The fill while selected, such as a category's own colour; the edge and the
+	/// dot follow it. Defaults to the style's, then to the theme's active colour.
+	#[prop(optional, into)]
+	fill: Option<Tone>,
+	/// The line round the circle. Defaults to the style's.
+	#[prop(optional, into)]
+	edge: Option<ChoiceEdge>,
 	/// Chooses the wobble. The same seed always draws the same circle.
 	#[prop(default = 1)]
 	seed: i64,
@@ -215,7 +273,8 @@ pub fn WiredRadio(
 	#[prop(optional, into)]
 	class: Option<String>,
 ) -> Element {
-	let mut ink = components::radio(selected, seed, theme);
+	let style = choice_style(edge, fill);
+	let mut ink = components::radio_in(style, selected, seed, theme);
 	if disabled {
 		ink.ring = ink
 			.ring

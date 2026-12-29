@@ -198,6 +198,38 @@ abstract final class WiredPalette {
   }
 }
 
+/// The WCAG contrast ratio of [a] and [b], from 1 to 21.
+///
+/// Internal to the library.
+double wiredContrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  return la > lb ? (la + 0.05) / (lb + 0.05) : (lb + 0.05) / (la + 0.05);
+}
+
+/// [color] deepened on light [paper], or brightened on dark, until its
+/// contrast with it is [kSkribbleChoiceEdgeContrast]. It keeps its hue and its
+/// strength, so a pink edge is raspberry and not brown.
+///
+/// It moves at least [step] in OKLab lightness, or not at all where that is 0
+/// and [color] stands out already.
+///
+/// Internal to the library.
+Color wiredShade(Color color, Color paper, {double step = 0}) {
+  final (from, a, b) = _toOklab(color);
+  final way = paper.computeLuminance() > .2 ? -1 : 1;
+  var shade = color;
+  var moved = step;
+  while (moved == step ||
+      wiredContrast(shade, paper) < kSkribbleChoiceEdgeContrast) {
+    final lightness = from + way * moved;
+    if (lightness <= 0 || lightness >= 1) break;
+    if (moved > 0) shade = _fromOklab(lightness, a, b, color.a);
+    moved += .01;
+  }
+  return shade;
+}
+
 double _toLinear(double c) =>
     c <= 0.04045 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
 

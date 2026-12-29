@@ -10,6 +10,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use serde_json::Value;
+use skribble_core::ChoiceEdge;
+use skribble_core::ChoiceStyle;
 use skribble_core::Ink;
 use skribble_core::InkShape;
 use skribble_core::Theme;
@@ -90,6 +92,9 @@ const KNOWN_DIFFERENCES: &[KnownDifference] = &[
 		reason: "Rust draws the switch track as a Capsule (radius 11.5 on its 52x28 canvas); Flutter uses radius 12 on its 60x24 track. Component sizes are out of scope.",
 	},
 ];
+
+const SOLID: ChoiceStyle = ChoiceStyle::DEFAULT.edge(ChoiceEdge::Solid);
+const INK: ChoiceStyle = ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink);
 
 /// Fixture cases this platform has no component for, with the reason.
 const UNSUPPORTED: &[(&str, &str)] = &[(
@@ -499,6 +504,35 @@ fn component_recipes_and_theme_match_flutter() {
 			appearance,
 			&Recipe::from_ink(&selected.ring, appearance, dot.fill.map(|fill| fill.tone)),
 		);
+		// The other edges, and a colour of the control's own.
+		let tinted = ChoiceStyle::DEFAULT.fill(theme.accent_at(0));
+		for (case, style, checked) in [
+			("checkbox_solid_on", SOLID, true),
+			("checkbox_solid_off", SOLID, false),
+			("checkbox_ink_on", INK, true),
+			("checkbox_ink_off", INK, false),
+			("checkbox_tinted_on", tinted, true),
+			(
+				"checkbox_tinted_solid_on",
+				tinted.edge(ChoiceEdge::Solid),
+				true,
+			),
+		] {
+			let ink = components::checkbox_in(style, checked, 1, theme);
+			let content = ink.tick.and_then(|tick| tick.outline);
+			let recipe = Recipe::from_ink(&ink.square, appearance, content);
+			checker.check_recipe(case, appearance, &recipe);
+		}
+		for (case, style) in [
+			("radio_solid_on", SOLID),
+			("radio_ink_on", INK),
+			("radio_tinted_on", tinted),
+		] {
+			let ink = components::radio_in(style, true, 1, theme);
+			let content = ink.dot.and_then(|dot| dot.fill).map(|fill| fill.tone);
+			let recipe = Recipe::from_ink(&ink.ring, appearance, content);
+			checker.check_recipe(case, appearance, &recipe);
+		}
 		// Switch.
 		let switch_off = components::switch(false, 1, theme);
 		checker.check_recipe(

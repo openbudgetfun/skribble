@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'canvas/wired_canvas.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_choice_ink.dart';
+import 'wired_choice_style.dart';
 import 'wired_focus_frame.dart';
 import 'wired_icon_scale.dart';
 import 'wired_theme.dart';
@@ -40,6 +42,14 @@ class WiredRadio<T> extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
+  /// The fill while selected, such as a category's own colour. Null takes the
+  /// theme's [WiredThemeData.activeColor]. The edge and the dot follow it.
+  final Color? activeColor;
+
+  /// The line round the circle. Null takes the theme's
+  /// [WiredThemeData.choiceEdge].
+  final WiredChoiceEdge? edge;
+
   /// Creates a hand-drawn radio button.
   const WiredRadio({
     super.key,
@@ -48,6 +58,8 @@ class WiredRadio<T> extends HookWidget {
     this.onChanged,
     this.semanticLabel,
     this.seed,
+    this.activeColor,
+    this.edge,
   });
 
   /// <!-- {=dartInkSeed|trim|linePrefix:"  /// "} -->
@@ -65,14 +77,14 @@ class WiredRadio<T> extends HookWidget {
     final enabled = onChanged != null;
     // A disabled radio draws its ring and selected dot in muted ink with no
     // active wash, matching WiredCheckbox.
-    final ink = switch ((enabled, isSelected)) {
-      (true, true) => theme.borderColor,
-      (true, false) => theme.controlBorderColor,
-      (false, true) => theme.disabledTextColor,
-      (false, false) => theme.disabledBorderColor,
-    };
+    final ink = wiredChoiceInk(
+      theme,
+      chosen: isSelected,
+      enabled: enabled,
+      activeColor: activeColor,
+      edge: edge,
+    );
     final grown = wiredControlSize(context, 1);
-    final dotInk = enabled ? theme.onActiveColor : theme.disabledTextColor;
 
     return Semantics(
       container: true,
@@ -106,11 +118,7 @@ class WiredRadio<T> extends HookWidget {
                 ),
                 Positioned.fill(
                   child: WiredCanvas(
-                    washColor: enabled
-                        ? theme.pressedColor(
-                            isSelected ? theme.activeColor : null,
-                          )
-                        : null,
+                    washColor: enabled ? theme.pressedColor(ink.fill) : null,
                     painter: WiredCircleBase(
                       strokeWidth: isSelected
                           ? theme.strokeWidth
@@ -118,10 +126,8 @@ class WiredRadio<T> extends HookWidget {
                       diameterRatio: .62 * grown,
                       // A selected radio fills with the active wash, an idle
                       // one with bare paper.
-                      fillColor: isSelected
-                          ? theme.activeColor
-                          : theme.fillColor,
-                      borderColor: ink,
+                      fillColor: ink.fill ?? theme.fillColor,
+                      borderColor: ink.edge,
                     ),
                     seed: seed,
                     fillerType: enabled
@@ -136,8 +142,8 @@ class WiredRadio<T> extends HookWidget {
                       painter: WiredCircleBase(
                         strokeWidth: theme.strokeWidth,
                         diameterRatio: .52,
-                        fillColor: dotInk,
-                        borderColor: dotInk,
+                        fillColor: ink.mark,
+                        borderColor: ink.mark,
                       ),
                       seed: seed,
                       fillerType: RoughFilter.solidFiller,

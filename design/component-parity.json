@@ -126,6 +126,42 @@
         "content": "#6c5984"
       }
     },
+    "checkbox_ink_off": {
+      "dark": {
+        "outline": "#ffffff",
+        "outlineWidth": 1.5,
+        "fillStyle": "solid",
+        "fill": "#181232",
+        "radius": 6,
+        "content": null
+      },
+      "light": {
+        "outline": "#2a1a40",
+        "outlineWidth": 1.5,
+        "fillStyle": "solid",
+        "fill": "#ffffff",
+        "radius": 6,
+        "content": null
+      }
+    },
+    "checkbox_ink_on": {
+      "dark": {
+        "outline": "#ffffff",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 6,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#2a1a40",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 6,
+        "content": "#2a1a40"
+      }
+    },
     "checkbox_off": {
       "dark": {
         "outline": "#b1b0bd",
@@ -154,12 +190,84 @@
         "content": "#181232"
       },
       "light": {
-        "outline": "#2a1a40",
+        "outline": "#006e9a",
         "outlineWidth": 2,
         "fillStyle": "solid",
         "fill": "#60ccfc",
         "radius": 6,
         "content": "#2a1a40"
+      }
+    },
+    "checkbox_solid_off": {
+      "dark": {
+        "outline": "#b1b0bd",
+        "outlineWidth": 1.5,
+        "fillStyle": "solid",
+        "fill": "#181232",
+        "radius": 6,
+        "content": null
+      },
+      "light": {
+        "outline": "#635876",
+        "outlineWidth": 1.5,
+        "fillStyle": "solid",
+        "fill": "#ffffff",
+        "radius": 6,
+        "content": null
+      }
+    },
+    "checkbox_solid_on": {
+      "dark": {
+        "outline": "#60ccfc",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 6,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#006e9a",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#006e9a",
+        "radius": 6,
+        "content": "#ffffff"
+      }
+    },
+    "checkbox_tinted_on": {
+      "dark": {
+        "outline": "#ffffff",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#fc7eb3",
+        "radius": 6,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#b33c73",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#fc7eb3",
+        "radius": 6,
+        "content": "#2a1a40"
+      }
+    },
+    "checkbox_tinted_solid_on": {
+      "dark": {
+        "outline": "#fc7eb3",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#fc7eb3",
+        "radius": 6,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#b33c73",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#b33c73",
+        "radius": 6,
+        "content": "#ffffff"
       }
     },
     "divider": {
@@ -326,6 +434,24 @@
         "content": "#6c5984"
       }
     },
+    "radio_ink_on": {
+      "dark": {
+        "outline": "#ffffff",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 0,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#2a1a40",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 0,
+        "content": "#2a1a40"
+      }
+    },
     "radio_off": {
       "dark": {
         "outline": "#b1b0bd",
@@ -354,10 +480,46 @@
         "content": "#181232"
       },
       "light": {
-        "outline": "#2a1a40",
+        "outline": "#006e9a",
         "outlineWidth": 2,
         "fillStyle": "solid",
         "fill": "#60ccfc",
+        "radius": 0,
+        "content": "#2a1a40"
+      }
+    },
+    "radio_solid_on": {
+      "dark": {
+        "outline": "#60ccfc",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#60ccfc",
+        "radius": 0,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#006e9a",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#006e9a",
+        "radius": 0,
+        "content": "#ffffff"
+      }
+    },
+    "radio_tinted_on": {
+      "dark": {
+        "outline": "#ffffff",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#fc7eb3",
+        "radius": 0,
+        "content": "#181232"
+      },
+      "light": {
+        "outline": "#b33c73",
+        "outlineWidth": 2,
+        "fillStyle": "solid",
+        "fill": "#fc7eb3",
         "radius": 0,
         "content": "#2a1a40"
       }

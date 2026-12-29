@@ -205,6 +205,30 @@ pub fn mix(color: Rgba, base: Rgba, amount: f64) -> Rgba {
 	)
 }
 
+/// `color` deepened on light `paper`, or brightened on dark, until its contrast
+/// with it is [`tokens::CHOICE_EDGE_CONTRAST`]. It keeps its hue and its
+/// strength, so a pink edge is raspberry and not brown.
+///
+/// It moves at least `step` in `OKLab` lightness, or not at all where that is
+/// zero and `color` stands out already. Flutter's `wiredShade` is the same.
+pub(crate) fn shade(color: Rgba, paper: Rgba, step: f64) -> Rgba {
+	let (from, a, b) = to_oklab(color);
+	let way = if paper.luminance() > 0.2 { -1.0 } else { 1.0 };
+	let mut shade = color;
+	let mut moved = step;
+	while moved == step || shade.contrast(paper) < tokens::CHOICE_EDGE_CONTRAST {
+		let lightness = from + way * moved;
+		if lightness <= 0.0 || lightness >= 1.0 {
+			break;
+		}
+		if moved > 0.0 {
+			shade = from_oklab(lightness, a, b, f64::from(color.alpha) / 255.0);
+		}
+		moved += 0.01;
+	}
+	shade
+}
+
 /// A tint of `wash` for a large surface on dark paper (`night`), matching
 /// Flutter's `WiredPalette.nightTint`: `amount` of `wash` mixed into `night`
 /// in `OKLab` with chroma lifted 1.8×, remapping warm washes (OKLCH hue 20° to

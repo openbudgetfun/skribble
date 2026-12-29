@@ -42,21 +42,21 @@ let drawing = save.drawing();
 let svg = drawing.to_svg(Appearance::Light);
 ```
 
-| Recipe         | Draws                                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------------------- |
-| `button`       | A rough rounded rectangle, filled with the accent for the primary action and with paper for the rest  |
-| `boxed`        | A rough rounded rectangle, optionally filled; the fill defaults to the marker                         |
-| `card`         | A roomier rounded rectangle for grouped content, with a softened surface border                       |
-| `circle`       | A rough ellipse, for stickers and step numbers                                                        |
-| `badge`        | A small capsule filled with the first content accent                                                  |
-| `input`        | A rounded sheet of paper behind a text field, framed in the idle control border tone                  |
-| `divider`      | A rough horizontal rule in the softened surface border tone                                           |
-| `checkbox`     | A rough rounded square that fills with the active colour and gets a tick when checked; paper when not |
-| `radio`        | A rough circle that fills with the active colour and gets a dot when selected; paper when not         |
-| `switch`       | A capsule that fills with the active colour (paper when off), and a knob that slides to the end       |
-| `progress`     | A 20 px rough track with rounded ends and a solid active filling as wide as the share done            |
-| `highlight`    | An accent underline, circle, box, strike, or marker around text                                       |
-| `meadow_frame` | The line round a spring meadow, on the colour of its sky                                              |
+| Recipe         | Draws                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------- |
+| `button`       | A rough rounded rectangle, filled with the accent for the primary action and with paper for the rest        |
+| `boxed`        | A rough rounded rectangle, optionally filled; the fill defaults to the marker                               |
+| `card`         | A roomier rounded rectangle for grouped content, with a softened surface border                             |
+| `circle`       | A rough ellipse, for stickers and step numbers                                                              |
+| `badge`        | A small capsule filled with the first content accent                                                        |
+| `input`        | A rounded sheet of paper behind a text field, framed in the idle control border tone                        |
+| `divider`      | A rough horizontal rule in the softened surface border tone                                                 |
+| `checkbox`     | A rough rounded square that fills with the active colour and gets a small tick when checked; paper when not |
+| `radio`        | A rough circle that fills with the active colour and gets a dot when selected; paper when not               |
+| `switch`       | A capsule that fills with the active colour (paper when off), and a knob that slides to the end             |
+| `progress`     | A 20 px rough track with rounded ends and a solid active filling as wide as the share done                  |
+| `highlight`    | An accent underline, circle, box, strike, or marker around text                                             |
+| `meadow_frame` | The line round a spring meadow, on the colour of its sky                                                    |
 
 Give neighbouring components different seeds so their wobbles differ; the same seed always draws the same ink, so server-rendered pages are identical on every build. An underline highlight defaults to the theme's accent colour and draws at twice `Theme::stroke_width` (4 px with Notebook's 2 px pen) as a slightly rising, bowed cubic, scaling with a custom pen; other pen marks default to ink at the base pen and marker highlights to the marker. A stretched underline does not know its final text height, so the recipe omits Flutter's 8%-of-height floor.
 
@@ -65,6 +65,33 @@ Give neighbouring components different seeds so their wobbles differ; the same s
 Buttons and controls are at least 44 pixels tall and grow with their text. Content keeps at least 12 pixels from the ink at the sides and 8 above and below. The padding also covers the few pixels the outline sits inside its component, so a box or a button pads 20 at the sides and 12 above and below, and a field pads 16 at the sides.
 
 <!-- {/rustInkRoom} -->
+
+### Checkboxes and radios
+
+A checkbox and a radio are a pair. By default a chosen one keeps its bright fill, its edge is a deeper shade of that fill by day and light ink by night, and a small tick sits clear of the edge. `ChoiceStyle` changes that, and `checkbox_in` and `radio_in` draw with it:
+
+```rust
+use skribble_core::{ChoiceEdge, ChoiceStyle, Theme, TickSize, components};
+
+/// The app's own look, in a constant beside its theme.
+const CHOICES: ChoiceStyle = ChoiceStyle::DEFAULT
+	.edge(ChoiceEdge::Solid)
+	.tick_size(TickSize::Full);
+
+let theme = Theme::SKRIBBLE;
+let ink = components::checkbox_in(CHOICES, true, 1, theme);
+// One checkbox in a category's own colour. The edge and the tick follow it.
+let mint = components::checkbox_in(CHOICES.fill(theme.accent_at(3)), true, 2, theme);
+let radio = components::radio_in(CHOICES, false, 3, theme);
+```
+
+| Edge     | By day                                                                                     | By night               | Empty            |
+| -------- | ------------------------------------------------------------------------------------------ | ---------------------- | ---------------- |
+| `Shaded` | A deeper shade of the fill. The default.                                                   | Light ink              | A softer outline |
+| `Solid`  | The fill's own colour, one solid shape. A bright fill deepens until it shows on the paper. | The fill's own colour  | A softer outline |
+| `Ink`    | The theme's ink, dark                                                                      | The theme's ink, light | The theme's ink  |
+
+The edges are at least 3:1 against paper and `theme.tint_at(i)` in every built-in colourway. The recipes don't know what is behind them, so use `ChoiceEdge::Ink` on a card filled with a whole wash. `ChoiceStyle` sits beside `Theme`, not in it, so code that builds a `Theme` with a literal still compiles.
 
 ### Corners that keep their shape
 

@@ -41,7 +41,7 @@ describe("skribbleTheme", () => {
       ["input_idle", theme.control(), theme.radii.input, theme.ink],
       ["checkbox_off", theme.control(), theme.radii.checkbox, null],
       ["button_primary", theme.action(), theme.radii.button, theme.onColor(theme.accent)],
-      ["checkbox_on", theme.action(theme.active), theme.radii.checkbox, theme.onColor(theme.active)],
+      ["checkbox_ink_on", theme.action(theme.active), theme.radii.checkbox, theme.onColor(theme.active)],
     ] as const) {
       const recipe = parity.cases[name]?.[appearance];
       expectColor(options.stroke, recipe?.outline, `${name} outline`);

@@ -174,7 +174,7 @@ Also exported: `WiredSearchController` (a `TextEditingController` plus `openView
 
 The 27 px visual uses 6 px rounded ink corners. Override `borderRadius` when needed. The box takes taps across a 48x48 area around it, so it is easy to hit on a phone; pass `tapTargetSize: WiredTapTargetSize.shrinkWrap` where a list tile or row already takes the tap.
 
-A hand-drawn checkbox with a sketchy rectangle border. The checkmark is rendered by an underlying transparent `Checkbox` widget, scaled up for visual presence.
+A hand-drawn checkbox with a sketchy rectangle border.
 
 ```dart
 // Live example: checkbox
@@ -199,16 +199,64 @@ HookBuilder(
 
 ### Constructor parameters
 
-| Parameter       | Type                   | Default      | Description                                                                                   |
-| --------------- | ---------------------- | ------------ | --------------------------------------------------------------------------------------------- |
-| `value`         | `bool?`                | **required** | Current checked state. Supports tristate (`null`).                                            |
-| `onChanged`     | `ValueChanged<bool?>?` | `null`       | Called when the user taps the checkbox. Null disables it.                                     |
-| `tapTargetSize` | `WiredTapTargetSize`   | `padded`     | Pads the tap area to at least 48x48 around the drawing. `shrinkWrap` claims only the drawing. |
+| Parameter       | Type                   | Default      | Description                                                                                                                     |
+| --------------- | ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `bool?`                | **required** | Current checked state. Supports tristate (`null`).                                                                              |
+| `onChanged`     | `ValueChanged<bool?>?` | `null`       | Called when the user taps the checkbox. Null disables it.                                                                       |
+| `tapTargetSize` | `WiredTapTargetSize`   | `padded`     | Pads the tap area to at least 48x48 around the drawing. `shrinkWrap` claims only the drawing.                                   |
+| `activeColor`   | `Color?`               | `null`       | The fill while checked, such as a category's own colour. Null takes the theme's `activeColor`. The edge and the tick follow it. |
+| `edge`          | `WiredChoiceEdge?`     | `null`       | The line round the box: `shaded`, `solid`, or `ink`. Null takes the theme's `choiceEdge`.                                       |
+| `tickSize`      | `WiredTickSize?`       | `null`       | How big the tick is: `small` or `full`. Null takes the theme's `tickSize`.                                                      |
+
+### Edges and ticks
+
+A checked box keeps its bright fill, and a small tick sits clear of the edge all round. `WiredChoiceEdge` chooses the line round it, and `WiredRadio` draws its ring the same way:
+
+| Edge     | By day                                                                                     | By night                         | Empty                                                |
+| -------- | ------------------------------------------------------------------------------------------ | -------------------------------- | ---------------------------------------------------- |
+| `shaded` | A deeper shade of the fill's own colour. The default.                                      | Light ink                        | The softer outline of an idle control                |
+| `solid`  | The fill's own colour, one solid shape. A bright fill deepens until it shows on the paper. | The fill's own colour            | The softer outline of an idle control                |
+| `ink`    | The theme's `borderColor`, dark                                                            | The theme's `borderColor`, light | The same ink, at the lighter pen of an empty control |
+
+```dart
+// Live example: checkbox-edges
+HookBuilder(
+  builder: (context) {
+    final checked = useState({...WiredChoiceEdge.values});
+    return Wrap(
+      children: [
+        for (final edge in WiredChoiceEdge.values)
+          WiredCheckbox(
+            value: checked.value.contains(edge),
+            edge: edge,
+            activeColor: WiredTheme.of(context).accentAt(edge.index),
+            semanticLabel: edge.name,
+            onChanged: (on) => checked.value = on ?? false
+                ? {...checked.value, edge}
+                : checked.value.difference({edge}),
+          ),
+      ],
+    );
+  },
+)
+```
+
+`WiredTickSize.small` is the default; `WiredTickSize.full` reaches the edge. The three options combine freely. Set the edge and the tick once for a whole app in the theme:
+
+```dart
+// Static example: setup
+final theme = WiredThemeData(
+  choiceEdge: WiredChoiceEdge.ink,
+  tickSize: WiredTickSize.full,
+);
+```
+
+An edge is at least 3:1 against paper and against `theme.tintAt(i)`, and a tick at least 4.5:1 on its fill, in every built-in colourway. On a card filled with a whole wash, wrap the content in `WiredTheme(data: theme.inkOn(wash), ...)`: where a shaded or solid edge would sink into that wash, `inkOn` changes it to ink.
 
 ### Notes
 
 - The checkbox draws 30x30 logical pixels and lays out 48x48, centred in its tap target. A tap anywhere in that area toggles it. The box grows with large text, up to 42 pixels.
-- A checked box fills with the theme's `activeColor`, and its check is drawn in `theme.onActiveColor`, so it reads on the wash in light and dark themes. An unchecked box is filled with the theme's paper, so it stands out from a tinted panel.
+- A checked box fills with its `activeColor`, and its tick takes whichever ink reads on that fill, as `theme.onColor` picks it. An unchecked box is filled with the theme's paper, so it stands out from a tinted panel.
 - The checkbox is controlled, like Material's: it always shows `value`, and a tap only reports the new value through `onChanged`. Rebuild it with that value to check it; a parent that ignores the change keeps it as it was.
 - Passing `null` for `onChanged` disables the checkbox the Material way: a checked box and its check are drawn in `theme.disabledTextColor` and an empty one in `theme.disabledBorderColor`, both on bare paper, and no tap action is advertised to assistive technology.
 
@@ -235,6 +283,7 @@ HookBuilder(
 
 ### Notes
 
+- `activeColor`, `edge`, and `tickSize` work as they do on [`WiredCheckbox`](#wiredcheckbox). `WiredRadioListTile` takes `activeColor` and `edge`.
 - The row and its box are one control for a screen reader and for the Tab key: it hears "Make something lovely", a checkbox, and whether it is ticked. `WiredRadioListTile` and `WiredSwitchListTile` do the same.
 
 ---
@@ -267,16 +316,18 @@ HookBuilder(
 
 ### Constructor parameters
 
-| Parameter    | Type                 | Default      | Description                                |
-| ------------ | -------------------- | ------------ | ------------------------------------------ |
-| `value`      | `T`                  | **required** | The value this radio represents.           |
-| `groupValue` | `T?`                 | **required** | The currently selected value in the group. |
-| `onChanged`  | `bool Function(T?)?` | **required** | Called when this radio is selected.        |
+| Parameter     | Type                 | Default      | Description                                                                                                                 |
+| ------------- | -------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `T`                  | **required** | The value this radio represents.                                                                                            |
+| `groupValue`  | `T?`                 | **required** | The currently selected value in the group.                                                                                  |
+| `onChanged`   | `bool Function(T?)?` | **required** | Called when this radio is selected.                                                                                         |
+| `activeColor` | `Color?`             | `null`       | The fill while selected. Null takes the theme's `activeColor`. The ring and the dot follow it.                              |
+| `edge`        | `WiredChoiceEdge?`   | `null`       | The ring: `shaded`, `solid`, or `ink`, as round a [`WiredCheckbox`](#edges-and-ticks). Null takes the theme's `choiceEdge`. |
 
 ### Notes
 
 - The circle is drawn about 30 pixels across, inside a 48x48 tap target, and grows with large text, up to 42. An unpicked radio is filled with the theme's paper.
-- A selected radio fills its outer circle with the theme's `activeColor`, and the inner dot, a solid dot, is drawn in `theme.onActiveColor`. A disabled radio has no fill: a selected one draws its circle and dot in `theme.disabledTextColor`, and any other draws its circle in `theme.disabledBorderColor`.
+- A selected radio fills its outer circle with its `activeColor`, and the solid dot takes whichever ink reads on that fill. A disabled radio has no fill: a selected one draws its circle and dot in `theme.disabledTextColor`, and any other draws its circle in `theme.disabledBorderColor`.
 - The radio is one semantics node in a mutually exclusive group. It takes a tap, Enter, or Space without a Material ancestor. With `onChanged: null` it is disabled: it leaves focus traversal and offers no tap action. `WiredRadioListTile` and `WiredSwitchListTile` likewise disable the whole row when `onChanged` is null.
 
 ---
