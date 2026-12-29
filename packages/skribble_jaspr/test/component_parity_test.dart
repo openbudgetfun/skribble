@@ -58,42 +58,6 @@ const List<_KnownDifference> _knownDifferences = [
     'crisp',
     "Flutter draws the focus ring's line by hand; a button's is a CSS outline, which needs no markup or script. Colours, width, gap, and radius match.",
   ),
-  _KnownDifference(
-    'sunny.dark',
-    'tintAt[0]',
-    '#531961',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-  ),
-  _KnownDifference(
-    'sunny.dark',
-    'tintAt[1]',
-    '#1f3478',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-  ),
-  _KnownDifference(
-    'sunny.dark',
-    'tintAt[2]',
-    '#402c86',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-  ),
-  _KnownDifference(
-    'sunny.dark',
-    'tintAt[3]',
-    '#01445a',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-  ),
-  _KnownDifference(
-    'sunny.dark',
-    'tintAt[4]',
-    '#3c0f7c',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-  ),
-  _KnownDifference(
-    'sunny.dark',
-    'tintAt[5]',
-    '#64183f',
-    "Jaspr dark tints use Flutter's lifted WiredPalette.nightTint; Flutter's WiredThemeData.tintAt uses a plain 38% OKLab mix into night paper.",
-  ),
 ];
 
 /// Fixture cases Jaspr has no component for, with the reason.

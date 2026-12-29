@@ -69,15 +69,15 @@ describe("skribbleTheme", () => {
         }
         for (const [index, tint] of tintAt.entries()) {
           expectColor(theme.onColor(theme.accentAt(index)), onColor[`wash${index}`], `${what} on wash ${index}`);
-          if (appearance === "light") expectColor(theme.tintAt(index), tint, `${what} tint ${index}`);
+          expectColor(theme.tintAt(index), tint, `${what} tint ${index}`);
         }
       }
     }
   });
 
-  it("tints night paper as Rust and Jaspr do, never olive", () => {
-    // Flutter's tintAt mixes plainly; its meadows and the other platforms
-    // use WiredPalette.nightTint, which these come from.
+  it("tints night paper as Flutter, Rust, and Jaspr do, never olive", () => {
+    // Flutter's tintAt and the other platforms use WiredPalette.nightTint on
+    // night paper, which these come from.
     const sunny = skribbleTheme({ appearance: "dark" });
     const expected = ["#531961", "#1f3478", "#402c86", "#01445a", "#3c0f7c", "#64183f"];
     for (const [index, tint] of expected.entries()) expectColor(sunny.tintAt(index), tint, `sunny ${index}`);

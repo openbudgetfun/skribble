@@ -85,8 +85,8 @@ void main() {
         for (var i = 0; i < theme.accents.length; i++) {
           final panels = [
             theme.tintAt(i),
-            if (brightness == Brightness.dark)
-              WiredPalette.nightTint(theme.accentAt(i), theme.fillColor),
+            // The plain night mix is still a tint an app can ask for.
+            if (brightness == Brightness.dark) theme.tintAt(i, amount: .38),
           ];
           for (final panel in panels) {
             expect(

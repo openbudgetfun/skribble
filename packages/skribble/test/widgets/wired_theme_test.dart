@@ -762,6 +762,187 @@ void main() {
     });
   });
 
+  group('WiredThemeData.tintAt', () {
+    WiredThemeData themeOf(WiredColorway colorway, Brightness brightness) =>
+        WiredThemeData.colorway(colorway, brightness: brightness);
+
+    test('mixes 38% of the wash into light paper', () {
+      for (final colorway in WiredColorway.values) {
+        final theme = themeOf(colorway, Brightness.light);
+        for (var i = 0; i < theme.accents.length; i++) {
+          final mixed = WiredPalette.mix(
+            theme.accentAt(i),
+            theme.fillColor,
+            .38,
+          );
+          expect(theme.tintAt(i), mixed, reason: '$colorway $i');
+          expect(theme.tintAt(i, amount: .38), mixed, reason: '$colorway $i');
+        }
+      }
+      expect(WiredThemeData().tintAt(0), const Color(0xffffcfe2));
+    });
+
+    test('uses the night tint on night paper', () {
+      for (final colorway in WiredColorway.values) {
+        final theme = themeOf(colorway, Brightness.dark);
+        for (var i = 0; i < theme.accents.length; i++) {
+          final tint = theme.tintAt(i);
+          expect(
+            tint,
+            WiredPalette.nightTint(theme.accentAt(i), theme.fillColor),
+            reason: '$colorway $i',
+          );
+          expect(
+            tint,
+            isNot(WiredPalette.mix(theme.accentAt(i), theme.fillColor, .38)),
+            reason: '$colorway $i',
+          );
+        }
+      }
+      // The sunny washes, as the Rust, Jaspr, and JavaScript themes draw them.
+      expect(
+        [
+          for (var i = 0; i < 6; i++)
+            themeOf(WiredColorway.sunny, Brightness.dark).tintAt(i),
+        ],
+        const [
+          Color(0xff531961),
+          Color(0xff1f3478),
+          Color(0xff402c86),
+          Color(0xff01445a),
+          Color(0xff3c0f7c),
+          Color(0xff64183f),
+        ],
+      );
+    });
+
+    test('mixes exactly the amount it is given on either paper', () {
+      for (final brightness in Brightness.values) {
+        for (final colorway in WiredColorway.values) {
+          final theme = themeOf(colorway, brightness);
+          for (var i = 0; i < theme.accents.length; i++) {
+            final wash = theme.accentAt(i);
+            for (final amount in const [0.0, .16, .24, .38, .5, 1.0]) {
+              expect(
+                theme.tintAt(i, amount: amount),
+                WiredPalette.mix(wash, theme.fillColor, amount),
+                reason: '$colorway $brightness $i at $amount',
+              );
+            }
+            expect(theme.tintAt(i, amount: 0), theme.fillColor);
+            expect(theme.tintAt(i, amount: 1), wash);
+            // Out-of-range amounts clamp, as WiredPalette.mix does.
+            expect(theme.tintAt(i, amount: -1), theme.fillColor);
+            expect(theme.tintAt(i, amount: 2), wash);
+          }
+        }
+      }
+      // The plain night mix from before night tints were the default.
+      expect(
+        themeOf(WiredColorway.sunny, Brightness.dark).tintAt(0, amount: .38),
+        const Color(0xff663a61),
+      );
+    });
+
+    test('cycles through the washes, counting back from the end', () {
+      for (final brightness in Brightness.values) {
+        final theme = themeOf(WiredColorway.berry, brightness);
+        final count = theme.accents.length;
+        for (var i = 0; i < count; i++) {
+          expect(theme.tintAt(i + count), theme.tintAt(i));
+          expect(theme.tintAt(i - count), theme.tintAt(i));
+          expect(
+            theme.tintAt(i - count, amount: .5),
+            theme.tintAt(i, amount: .5),
+          );
+        }
+        expect(theme.tintAt(-1), theme.tintAt(count - 1));
+        expect(theme.tintAt(count * 100 + 2), theme.tintAt(2));
+        final single = theme.copyWith(accents: const [WiredPalette.sky]);
+        expect(single.tintAt(7), single.tintAt(0));
+        expect(single.tintAt(-3), single.tintAt(0));
+      }
+    });
+
+    test('follows the theme ink and paper, not the colourway', () {
+      // Light ink on custom dark paper is night.
+      final custom = WiredThemeData(
+        textColor: WiredPalette.paper,
+        fillColor: WiredPalette.cobalt,
+      );
+      expect(
+        custom.tintAt(1),
+        WiredPalette.nightTint(custom.accentAt(1), WiredPalette.cobalt),
+      );
+      // Day ink and paper on a dark colourway's washes is day.
+      final dayPaper = themeOf(WiredColorway.sunny, Brightness.dark).copyWith(
+        textColor: WiredPalette.ink,
+        fillColor: WiredPalette.paper,
+      );
+      expect(
+        dayPaper.tintAt(1),
+        WiredPalette.mix(dayPaper.accentAt(1), WiredPalette.paper, .38),
+      );
+      // Dark ink on a dark paper is still read as day, as pressedColor does.
+      final dim = WiredThemeData(fillColor: WiredPalette.dusk);
+      expect(
+        dim.tintAt(2),
+        WiredPalette.mix(dim.accentAt(2), WiredPalette.dusk, .38),
+      );
+    });
+
+    test('follows inkOn onto a wash or a night panel', () {
+      final day = themeOf(WiredColorway.sunny, Brightness.light);
+      final night = themeOf(WiredColorway.sunny, Brightness.dark);
+      // A light theme on a vivid wash keeps its own tints.
+      expect(day.inkOn(WiredPalette.sunshine).tintAt(1), day.tintAt(1));
+      // Night ink and paper swap on a bright wash, so tints there are day.
+      final swapped = night.inkOn(WiredPalette.sky);
+      expect(swapped.fillColor, WiredPalette.paper);
+      expect(
+        swapped.tintAt(3),
+        WiredPalette.mix(swapped.accentAt(3), swapped.fillColor, .38),
+      );
+      // A night panel keeps light ink, so tints inside it stay night tints of
+      // the panel's lifted paper.
+      final panel = night.tintAt(1);
+      final onPanel = night.inkOn(panel);
+      expect(onPanel.fillColor, isNot(night.fillColor));
+      expect(onPanel.textColor, night.textColor);
+      expect(
+        onPanel.tintAt(3),
+        WiredPalette.nightTint(onPanel.accentAt(3), onPanel.fillColor),
+      );
+    });
+
+    test('keeps every label readable on every tint', () {
+      for (final brightness in Brightness.values) {
+        for (final colorway in WiredColorway.values) {
+          final theme = themeOf(colorway, brightness);
+          for (var i = 0; i < theme.accents.length; i++) {
+            final tint = theme.tintAt(i);
+            final what = '$colorway $brightness $i on $tint';
+            expect(theme.onColor(tint), theme.textColor, reason: what);
+            expect(
+              _contrast(theme.textColor, tint),
+              greaterThanOrEqualTo(4.5),
+              reason: what,
+            );
+            final inked = theme.inkOn(tint);
+            expect(
+              _contrast(
+                Color.alphaBlend(inked.secondaryTextColor, tint),
+                tint,
+              ),
+              greaterThanOrEqualTo(4.5),
+              reason: what,
+            );
+          }
+        }
+      }
+    });
+  });
+
   group('WiredThemeData quiet inks', () {
     final day = WiredThemeData();
     final night = WiredThemeData.colorway(
