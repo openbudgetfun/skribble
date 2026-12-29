@@ -1,8 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/server_test.dart';
 import 'package:skribble_jaspr/skribble_jaspr.dart';
+import 'package:skribble_jaspr/src/design_tokens.g.dart';
 import 'package:skribble_jaspr/src/ink.dart';
 
+import 'helpers/css.dart';
 import 'helpers/render.dart';
 
 double _playfulRoughness() => 1.1;
@@ -349,6 +353,58 @@ void main() {
       );
     });
 
+    test("hatches with Flutter's card gap", () {
+      expect(kSkribbleHachureGapCard, 7);
+      expect(WiredCard.cardCanvas.gap, kSkribbleHachureGapCard);
+    });
+
+    testServer('colours a hatched card in 7 units apart', (tester) async {
+      final body = await renderBody(
+        tester,
+        const WiredCard(
+          fillStyle: RoughFillStyle.hachure,
+          child: Component.text('Card'),
+        ),
+      );
+      final hatch = single(body, '.skribble-card > svg > .skribble-ink-hatch');
+      final gaps = _hatchGaps(hatch.attributes['d']!);
+
+      expect(gaps.length, greaterThan(40));
+      expect(_median(gaps), closeTo(7, .25));
+      expect(gaps.reduce((a, b) => a + b) / gaps.length, closeTo(7, .1));
+
+      // A box keeps its own, wider hatching.
+      final box = await renderBody(
+        tester,
+        const WiredBox(
+          fillStyle: RoughFillStyle.hachure,
+          child: Component.text('Box'),
+        ),
+      );
+      final boxGaps = _hatchGaps(
+        single(
+          box,
+          '.skribble-box > svg > .skribble-ink-hatch',
+        ).attributes['d']!,
+      );
+      expect(_median(boxGaps), closeTo(WiredBox.boxCanvas.gap, .25));
+    });
+
+    test("colours a card in with the full pen, as Flutter's card does", () {
+      expect(
+        ruleFor(
+          skribbleCss,
+          '.skribble-card > .skribble-ink > .skribble-ink-hatch',
+        )['stroke-width'],
+        'var(--skribble-stroke-width)',
+      );
+      // Every other hatching keeps three quarters of the pen.
+      expect(
+        ruleFor(skribbleCss, '.skribble-ink-hatch')['stroke-width'],
+        'calc(var(--skribble-stroke-width) * 0.75)',
+      );
+    });
+
     testServer('defaults to playful 1.1 roughness', (tester) async {
       Future<List<String>> frame(InkCanvas canvas, double roughness) async =>
           strokesOf(
@@ -439,3 +495,75 @@ void main() {
     });
   });
 }
+
+/// Where each stroke of SVG path [data] starts and ends. Understands the
+/// absolute and relative moves, lines, and curves rough drawings are written
+/// with, including implicit repetition.
+List<(math.Point<double>, math.Point<double>)> _strokes(String data) {
+  final tokens = RegExp(
+    r'[MmLlCcZz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?',
+  ).allMatches(data).map((match) => match[0]!).toList();
+  final strokes = <(math.Point<double>, math.Point<double>)>[];
+  var command = 'M';
+  var (x, y) = (0.0, 0.0);
+  var i = 0;
+  double next() => double.parse(tokens[i++]);
+  while (i < tokens.length) {
+    if (RegExp('[A-Za-z]').hasMatch(tokens[i])) command = tokens[i++];
+    final relative = command == command.toLowerCase();
+    switch (command.toUpperCase()) {
+      case 'M':
+        final (dx, dy) = (next(), next());
+        (x, y) = relative ? (x + dx, y + dy) : (dx, dy);
+        strokes.add((math.Point(x, y), math.Point(x, y)));
+        command = relative ? 'l' : 'L';
+      case 'L' || 'C':
+        if (command.toUpperCase() == 'C') i += 4;
+        final (dx, dy) = (next(), next());
+        (x, y) = relative ? (x + dx, y + dy) : (dx, dy);
+        strokes.last = (strokes.last.$1, math.Point(x, y));
+      default:
+        throw FormatException('Unexpected path command $command');
+    }
+  }
+  return strokes;
+}
+
+/// The distance across neighbouring lines of the hatching in [data], from the
+/// middle of one line to the middle of the next. The pen goes over each line
+/// twice, so passes closer than half a gap are one line.
+List<double> _hatchGaps(String data) {
+  final strokes = [
+    for (final stroke in _strokes(data))
+      if (stroke.$1.distanceTo(stroke.$2) >= 2) stroke,
+  ];
+  var (alongX, alongY) = (0.0, 0.0);
+  for (final (start, end) in strokes) {
+    final run = end.x < start.x ? start - end : end - start;
+    alongX += run.x / run.magnitude;
+    alongY += run.y / run.magnitude;
+  }
+  final length = math.sqrt(alongX * alongX + alongY * alongY);
+  final (acrossX, acrossY) = (-alongY / length, alongX / length);
+  final offsets = [
+    for (final (start, end) in strokes)
+      (acrossX * (start.x + end.x) + acrossY * (start.y + end.y)) / 2,
+  ]..sort();
+  final roughGap =
+      (offsets.last - offsets.first) / math.max(1, offsets.length / 2 - 1);
+  final lines = <List<double>>[];
+  for (final value in offsets) {
+    if (lines.isEmpty || value - lines.last.first > roughGap * .45) {
+      lines.add([value]);
+    } else {
+      lines.last.add(value);
+    }
+  }
+  final middles = [
+    for (final line in lines) line.reduce((a, b) => a + b) / line.length,
+  ];
+  return [for (var i = 1; i < middles.length; i++) middles[i] - middles[i - 1]];
+}
+
+double _median(List<double> values) =>
+    (values.toList()..sort())[values.length ~/ 2];

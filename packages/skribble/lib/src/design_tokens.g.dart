@@ -132,6 +132,9 @@ const double kSkribbleRadiusInput = 12.0;
 const double kSkribbleRadiusCheckbox = 6.0;
 const double kSkribbleRadiusBox = 12.0;
 
+// Hachure gaps, in logical pixels.
+const double kSkribbleHachureGapCard = 7.0;
+
 // Ink and button padding.
 const double kSkribbleInkPaddingHorizontal = 12.0;
 const double kSkribbleInkPaddingVertical = 8.0;

@@ -60,6 +60,9 @@ const double kSkribbleRadiusButton = 10.0;
 const double kSkribbleRadiusCard = 16.0;
 const double kSkribbleRadiusBox = 12.0;
 
+// Hachure gaps, in nominal canvas units.
+const double kSkribbleHachureGapCard = 7.0;
+
 // Motion durations.
 const String kSkribbleDurationBoil = '0.36s';
 const String kSkribbleDurationDraw = '0.65s';

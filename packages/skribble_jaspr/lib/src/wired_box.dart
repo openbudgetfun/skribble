@@ -101,6 +101,10 @@ class WiredBox extends StatelessComponent {
 /// Renders a `<div class="skribble-card">`. Give it a heading inside [child]
 /// for screen readers; the border itself is decorative. A card with a fill
 /// softens its outline into that fill, like Flutter's `surfaceBorderColor`.
+/// A hatched card is coloured in as Flutter's is: with the full pen, in lines
+/// [kSkribbleHachureGapCard] apart on its nominal [cardCanvas]. The hatching
+/// stretches with the card, so the lines spread further apart on a card much
+/// wider or taller than 320 by 200 pixels.
 class WiredCard extends StatelessComponent {
   /// Creates a hand-drawn card around [child].
   const WiredCard({
@@ -116,7 +120,7 @@ class WiredCard extends StatelessComponent {
   static const InkCanvas cardCanvas = InkCanvas(
     320,
     200,
-    gap: 10,
+    gap: kSkribbleHachureGapCard,
     radius: kSkribbleRadiusCard,
   );
 

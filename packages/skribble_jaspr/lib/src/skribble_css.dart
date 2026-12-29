@@ -744,6 +744,11 @@ $kSkribbleFontFallbackCss
   stroke-width: calc(var(--skribble-stroke-width) * $kSkribblePenSurface * $_kRepeat);
 }
 
+/* Flutter colours a card in with its full pen, under the lighter outline. */
+.skribble-card > .skribble-ink > .skribble-ink-hatch {
+  stroke-width: var(--skribble-stroke-width);
+}
+
 /* A washed card softens its outline into its own wash, like Flutter's
    surfaceBorderColor(wash). The ink is dark by day and light by night, so a
    card glows on night paper instead of fraying into it. */

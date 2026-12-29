@@ -235,6 +235,7 @@ final class _Tokens {
     required this.radiusInput,
     required this.radiusCheckbox,
     required this.radiusBox,
+    required this.hachureGapCard,
     required this.inkPaddingHorizontal,
     required this.inkPaddingVertical,
     required this.buttonPaddingHorizontal,
@@ -278,6 +279,9 @@ final class _Tokens {
   final double radiusInput;
   final double radiusCheckbox;
   final double radiusBox;
+
+  /// Distance between a card's hachure lines, in logical pixels.
+  final double hachureGapCard;
   final double inkPaddingHorizontal;
   final double inkPaddingVertical;
   final double buttonPaddingHorizontal;
@@ -371,6 +375,7 @@ _Tokens _parseTokens(String source, String sourceName) {
       'fonts',
       'roughness',
       'radii',
+      'hachureGap',
       'padding',
       'motion',
     ],
@@ -581,6 +586,20 @@ _Tokens _parseTokens(String source, String sourceName) {
     'radii',
   );
 
+  final hachureGap = _asMap(root['hachureGap'], sourceName, 'hachureGap');
+  _requireKeys(hachureGap, const ['card'], sourceName, 'hachureGap');
+  final hachureGapCard = _asDouble(
+    hachureGap['card'],
+    sourceName,
+    'hachureGap.card',
+  );
+  if (!(hachureGapCard > 0) || !hachureGapCard.isFinite) {
+    throw FormatException(
+      '$sourceName: hachureGap.card must be a positive number of pixels, '
+      'got $hachureGapCard.',
+    );
+  }
+
   final padding = _asMap(root['padding'], sourceName, 'padding');
   _requireKeys(padding, const ['ink', 'button'], sourceName, 'padding');
   final inkPadding = _asMap(padding['ink'], sourceName, 'padding.ink');
@@ -713,6 +732,7 @@ _Tokens _parseTokens(String source, String sourceName) {
     radiusInput: _asDouble(radii['input'], sourceName, 'radii.input'),
     radiusCheckbox: _asDouble(radii['checkbox'], sourceName, 'radii.checkbox'),
     radiusBox: _asDouble(radii['box'], sourceName, 'radii.box'),
+    hachureGapCard: hachureGapCard,
     inkPaddingHorizontal: _asDouble(
       inkPadding['horizontal'],
       sourceName,
@@ -983,6 +1003,9 @@ String _renderFlutterTokens(_Tokens tokens) {
   number('kSkribbleRadiusCheckbox', tokens.radiusCheckbox);
   number('kSkribbleRadiusBox', tokens.radiusBox);
 
+  section('Hachure gaps, in logical pixels.');
+  number('kSkribbleHachureGapCard', tokens.hachureGapCard);
+
   section('Ink and button padding.');
   number('kSkribbleInkPaddingHorizontal', tokens.inkPaddingHorizontal);
   number('kSkribbleInkPaddingVertical', tokens.inkPaddingVertical);
@@ -1105,6 +1128,9 @@ String _renderJasprTokens(_Tokens tokens) {
   number('kSkribbleRadiusCard', tokens.radiusCard);
   number('kSkribbleRadiusBox', tokens.radiusBox);
 
+  section('Hachure gaps, in nominal canvas units.');
+  number('kSkribbleHachureGapCard', tokens.hachureGapCard);
+
   section('Motion durations.');
   string('kSkribbleDurationBoil', _cssDuration(tokens.motionBoilMs));
   string('kSkribbleDurationDraw', _cssDuration(tokens.motionDrawMs));
@@ -1164,6 +1190,9 @@ String _renderRustTokens(_Tokens tokens) {
   number('RADIUS_INPUT', 'f64', tokens.radiusInput);
   number('RADIUS_CHECKBOX', 'f64', tokens.radiusCheckbox);
   number('RADIUS_BOX', 'f64', tokens.radiusBox);
+
+  section('Hachure gaps, in nominal canvas units.');
+  number('HACHURE_GAP_CARD', 'f64', tokens.hachureGapCard);
 
   section('Swatches.');
   for (final name in _rustSwatchNames) {

@@ -36,6 +36,9 @@ pub const RADIUS_INPUT: f64 = 12.0;
 pub const RADIUS_CHECKBOX: f64 = 6.0;
 pub const RADIUS_BOX: f64 = 12.0;
 
+// Hachure gaps, in nominal canvas units.
+pub const HACHURE_GAP_CARD: f64 = 7.0;
+
 // Swatches.
 pub const SWATCH_PAPER: u32 = 0xff_ffff;
 pub const SWATCH_NIGHT: u32 = 0x18_1232;
