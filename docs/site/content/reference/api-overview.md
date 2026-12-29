@@ -478,6 +478,8 @@ The `rust/` workspace ports the rough engine to Rust (`skribble_rough`) and buil
 | `skribble_rough` | `sketch`, `Shape`, `SketchOptions`, `Generator`, `DrawConfig`, `Filler`, `FillStyle`, `RoughPen`, `DrawableInk`, `InkStroke`, `RoughSvgPaths`                                                                                                                                                                                                                                                                                                                 |
 | `skribble_core`  | `Theme`, `Palette`, `Tone`, `colorway` (`Rgba`, `Colorway`, `Appearance`, `swatch`), `components`, `Ink`, `InkDrawing`, `Scribble`, `charts` (`CandlestickChart`, `LineChart`, `BarChart`, `ChartTheme`, `AxisTick`, `indicators`), `maps` (`Camera`, `CameraGesture`, `LatLng`, `MapFeature`, `Basemap`, `MapStyle`, `PinCategory`), `icons` (`Icon`, `IconPath`; `icons::lucide` behind the `icons-lucide` feature), `web_font` (`head_html`, `FONT_STACK`) |
 
+`skribble_core`'s `InkFill` has `style`, `tone`, and `weight` fields. `weight` is how wide a sketched fill's lines are, as a share of the theme's pen: `Ink::filled` sets three quarters, and `Ink::sketched(weight)` changes it, as `components::card()` does to hatch with the full pen. Code that writes an `InkFill` literal sets all three fields, and a pattern that destructures it names `weight` or ends in `..`. `leptoskit_skribble` re-exports `skribble_core`, so upgrade the two crates together.
+
 ## API documentation
 
 Full dartdoc API reference is available at:

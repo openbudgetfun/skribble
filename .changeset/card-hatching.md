@@ -1,7 +1,7 @@
 ---
 skribble_jaspr: patch
 skribble_core: minor
-leptoskit_skribble: patch
+leptoskit_skribble: minor
 ---
 
 # Colour hatched cards in as Flutter does
@@ -10,6 +10,13 @@ A hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` no
 
 Only cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.
 
-`skribble_core`'s `InkFill` has a new `weight` field, the width of a sketched pattern's lines as a share of the theme's pen, and `Ink::sketched` sets it. `Ink::filled` keeps the three-quarter weight, so code that builds a fill with `Ink::filled` draws as before; code that writes an `InkFill { style, tone }` literal needs to add `weight: 0.75`.
-
 The web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.
+
+## Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5
+
+`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:
+
+- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.
+- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.
+
+Before 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.
