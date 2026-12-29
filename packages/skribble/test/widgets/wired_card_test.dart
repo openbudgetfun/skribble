@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
@@ -270,6 +272,42 @@ void main() {
     });
   });
 
+  group('WiredCard hatching', () {
+    // design/tokens.json's hachureGap.card, which skribble_jaspr and
+    // skribble_core draw their hatched cards with too.
+    const gap = 7.0;
+
+    for (final (name, size) in const [
+      ('normal', Size(320, 200)),
+      ('wide', Size(960, 200)),
+      ('tall', Size(320, 560)),
+    ]) {
+      testWidgets('colours a $name card in 7 pixels apart with the full pen', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size + const Offset(48, 48);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final theme = WiredThemeData.colorway(WiredColorway.sunny);
+        final wash = theme.accentAt(0);
+        await pumpWired(
+          tester,
+          SizedBox(
+            width: size.width,
+            child: WiredCard(color: wash, fill: true, height: size.height),
+          ),
+          theme: theme,
+        );
+
+        final (widths, gaps) = _hatching(tester, wash);
+        expect(widths, {2.0});
+        expect(gaps.length, greaterThan(40));
+        expect(_median(gaps), closeTo(gap, .25));
+        expect(gaps.reduce((a, b) => a + b) / gaps.length, closeTo(gap, .1));
+      });
+    }
+  });
+
   group('WiredCard ink', () {
     testWidgets('a paper card on a vivid one writes in its own ink', (
       tester,
@@ -298,3 +336,67 @@ void main() {
     });
   });
 }
+
+/// The pen widths and the distances between neighbouring lines of the
+/// hatching a [WiredCard] paints in [wash].
+(Set<double>, List<double>) _hatching(WidgetTester tester, Color wash) {
+  final canvas = findWiredIn<WiredCanvas>(findWired<WiredCard>());
+  final paint = tester.widget<CustomPaint>(
+    find.descendant(of: canvas, matching: find.byType(CustomPaint)),
+  );
+  final recording = TestRecordingCanvas();
+  paint.painter!.paint(recording, tester.getSize(canvas));
+  final widths = <double>{};
+  final strokes = <(Offset, Offset)>[];
+  for (final call in recording.invocations) {
+    if (call.invocation.memberName != #drawPath) continue;
+    final [path as Path, pen as Paint] = call.invocation.positionalArguments;
+    if (pen.style != PaintingStyle.stroke ||
+        pen.color.toARGB32() != wash.toARGB32()) {
+      continue;
+    }
+    widths.add(pen.strokeWidth);
+    for (final metric in path.computeMetrics()) {
+      if (metric.length < 2) continue;
+      strokes.add((
+        metric.getTangentForOffset(0)!.position,
+        metric.getTangentForOffset(metric.length)!.position,
+      ));
+    }
+  }
+  return (widths, _gaps(strokes));
+}
+
+/// The distance across neighbouring lines of hatching, from the middle of one
+/// line to the middle of the next. The pen goes over each line twice, so
+/// passes closer than half a gap are one line.
+List<double> _gaps(List<(Offset, Offset)> strokes) {
+  var along = Offset.zero;
+  for (final (start, end) in strokes) {
+    final run = end.dx < start.dx ? start - end : end - start;
+    along += run / run.distance;
+  }
+  along /= along.distance;
+  final across = Offset(-along.dy, along.dx);
+  double offset(Offset point) => across.dx * point.dx + across.dy * point.dy;
+  final offsets = [
+    for (final (start, end) in strokes) (offset(start) + offset(end)) / 2,
+  ]..sort();
+  final roughGap =
+      (offsets.last - offsets.first) / math.max(1, offsets.length / 2 - 1);
+  final lines = <List<double>>[];
+  for (final value in offsets) {
+    if (lines.isEmpty || value - lines.last.first > roughGap * .45) {
+      lines.add([value]);
+    } else {
+      lines.last.add(value);
+    }
+  }
+  final middles = [
+    for (final line in lines) line.reduce((a, b) => a + b) / line.length,
+  ];
+  return [for (var i = 1; i < middles.length; i++) middles[i] - middles[i - 1]];
+}
+
+double _median(List<double> values) =>
+    (values.toList()..sort())[values.length ~/ 2];

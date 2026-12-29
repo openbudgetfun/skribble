@@ -32,8 +32,9 @@ use crate::tokens;
 pub const BUTTON_CANVAS: Canvas = Canvas::new(160.0, 48.0).inset(2.5);
 /// The canvas a box's border is drawn on.
 pub const BOX_CANVAS: Canvas = Canvas::new(240.0, 120.0);
-/// The canvas a card's border is drawn on.
-pub const CARD_CANVAS: Canvas = Canvas::new(320.0, 200.0).gap(10.0);
+/// The canvas a card's border is drawn on. Its hatching is 7 units apart, the
+/// gap Flutter's `WiredCard` draws in logical pixels.
+pub const CARD_CANVAS: Canvas = Canvas::new(320.0, 200.0).gap(tokens::HACHURE_GAP_CARD);
 /// The canvas a circle is drawn on.
 pub const CIRCLE_CANVAS: Canvas = Canvas::new(120.0, 120.0).inset(4.0);
 /// The canvas a badge's capsule is drawn on.
@@ -148,7 +149,10 @@ pub fn boxed(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme)
 ///
 /// Colour-code a run of cards with [`Theme::accent_at`]. The outline softens
 /// into the wash whether the card is solid or hatched; a bare card keeps the
-/// plain paper outline.
+/// plain paper outline. A hatched card is coloured in as Flutter's is: with
+/// the theme's full pen under the lighter surface outline, in lines 7 units
+/// apart on [`CARD_CANVAS`]. The hatching stretches with the card, so its
+/// lines spread further apart on a card much wider or taller than that canvas.
 pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) -> Ink {
 	let wash = fill.unwrap_or(theme.marker());
 	let bordered_wash = (fill_style != FillStyle::None).then_some(wash);
@@ -162,6 +166,8 @@ pub fn card(seed: i64, fill_style: FillStyle, fill: Option<Tone>, theme: Theme) 
 	)
 	.outlined(theme.surface_border(bordered_wash))
 	.filled(fill_style, wash)
+	// The outline uses the surface pen; the hatching keeps the full one.
+	.sketched(1.0 / tokens::PEN_SURFACE)
 }
 
 /// The frame of a panel with a [`Meadow`] in it: a card's, in the ink of the
@@ -840,5 +846,186 @@ mod tests {
 				ink.shape
 			);
 		}
+	}
+
+	/// Where each stroke of `data`, absolute `M`, `L`, and `C` path data,
+	/// starts and ends.
+	fn strokes(data: &str) -> Vec<[(f64, f64); 2]> {
+		let spaced: String = data
+			.chars()
+			.flat_map(|c| {
+				if c.is_ascii_alphabetic() {
+					vec![' ', c, ' ']
+				} else {
+					vec![c]
+				}
+			})
+			.collect();
+		let mut strokes: Vec<[(f64, f64); 2]> = Vec::new();
+		let mut command = ' ';
+		let mut numbers = Vec::new();
+		for token in spaced.split_whitespace() {
+			if let Ok(number) = token.parse::<f64>() {
+				numbers.push(number);
+			} else {
+				command = token.chars().next().expect("a command");
+				continue;
+			}
+			match (command, numbers.as_slice()) {
+				('M', &[x, y]) => strokes.push([(x, y); 2]),
+				('L', &[x, y]) | ('C', &[_, _, _, _, x, y]) => {
+					strokes.last_mut().expect("a stroke")[1] = (x, y);
+				}
+				('M' | 'L' | 'C', _) => continue,
+				_ => panic!("unexpected command {command}"),
+			}
+			numbers.clear();
+		}
+		strokes
+	}
+
+	/// The distance across neighbouring lines of the hatching in `data`, from
+	/// the middle of one line to the middle of the next. The pen goes over each
+	/// line twice, so passes closer than half a gap are one line.
+	fn hatch_gaps(data: &str) -> Vec<f64> {
+		let strokes: Vec<_> = strokes(data)
+			.into_iter()
+			.filter(|[(x1, y1), (x2, y2)]| (x2 - x1).hypot(y2 - y1) >= 2.0)
+			.collect();
+		let (mut along_x, mut along_y) = (0.0, 0.0);
+		for [(x1, y1), (x2, y2)] in &strokes {
+			let (dx, dy) = if x2 < x1 {
+				(x1 - x2, y1 - y2)
+			} else {
+				(x2 - x1, y2 - y1)
+			};
+			let length = dx.hypot(dy);
+			along_x += dx / length;
+			along_y += dy / length;
+		}
+		let length = f64::hypot(along_x, along_y);
+		let (across_x, across_y) = (-along_y / length, along_x / length);
+		let mut offsets: Vec<f64> = strokes
+			.iter()
+			.map(|[(x1, y1), (x2, y2)]| across_x * (x1 + x2) / 2.0 + across_y * (y1 + y2) / 2.0)
+			.collect();
+		offsets.sort_by(f64::total_cmp);
+		let span = offsets[offsets.len() - 1] - offsets[0];
+		let rough_gap = span / (offsets.len() as f64 / 2.0 - 1.0);
+		let mut lines: Vec<Vec<f64>> = Vec::new();
+		for offset in offsets {
+			match lines.last_mut() {
+				Some(line) if offset - line[0] <= rough_gap * 0.45 => line.push(offset),
+				_ => lines.push(vec![offset]),
+			}
+		}
+		let middles: Vec<f64> = lines
+			.iter()
+			.map(|line| line.iter().sum::<f64>() / line.len() as f64)
+			.collect();
+		middles.windows(2).map(|pair| pair[1] - pair[0]).collect()
+	}
+
+	fn median(values: &[f64]) -> f64 {
+		let mut sorted = values.to_vec();
+		sorted.sort_by(f64::total_cmp);
+		sorted[sorted.len() / 2]
+	}
+
+	#[test]
+	fn a_hatched_card_is_coloured_in_like_flutters() {
+		// Flutter's WiredCard hatches 7 logical pixels apart with its full 2 px
+		// pen, under a 1 px surface outline.
+		let wash = THEME.accent_at(0);
+		let hatched = card(1, FillStyle::Hachure, Some(wash), THEME);
+		assert_eq!(CARD_CANVAS.gap, 7.0);
+		let frame = hatched.frame().expect("a card has corners");
+		let sketch = frame.sketch.expect("a hatched card is sketched");
+		// The hatching fills the card inside its line, at the canvas's scale.
+		assert_eq!(
+			(sketch.width, sketch.height),
+			(
+				CARD_CANVAS.width - CARD_CANVAS.inset * 2.0,
+				CARD_CANVAS.height - CARD_CANVAS.inset * 2.0
+			)
+		);
+		let [hatching] = sketch.paths.as_slice() else {
+			panic!("one path of hatching: {:?}", sketch.paths);
+		};
+		assert_eq!(
+			hatching.paint,
+			InkPaint::Stroke {
+				tone: wash,
+				width: THEME.stroke_width,
+			}
+		);
+		let gaps = hatch_gaps(&hatching.data);
+		assert!(gaps.len() > 40, "{gaps:?}");
+		assert!((median(&gaps) - 7.0).abs() < 0.25, "{gaps:?}");
+		let mean = gaps.iter().sum::<f64>() / gaps.len() as f64;
+		assert!((mean - 7.0).abs() < 0.1, "{gaps:?}");
+
+		// The line round it keeps the lighter surface pen.
+		for piece in &frame.pieces {
+			for path in &piece.drawing.paths {
+				let InkPaint::Stroke { width, .. } = path.paint else {
+					panic!("a frame's line is stroked");
+				};
+				assert!(width <= THEME.stroke_width * tokens::PEN_SURFACE);
+			}
+		}
+
+		// The stretched drawing colours the card in with the same pen.
+		let drawing = hatched.drawing();
+		assert_eq!(
+			drawing.paths[0].paint,
+			InkPaint::Stroke {
+				tone: wash,
+				width: THEME.stroke_width,
+			}
+		);
+
+		// A larger pen colours it in more heavily too.
+		let heavy = Theme {
+			stroke_width: 3.0,
+			..THEME
+		};
+		let sketch = card(1, FillStyle::Hachure, Some(wash), heavy)
+			.frame()
+			.and_then(|frame| frame.sketch)
+			.expect("a hatched card is sketched");
+		assert_eq!(
+			sketch.paths[0].paint,
+			InkPaint::Stroke {
+				tone: wash,
+				width: 3.0,
+			}
+		);
+	}
+
+	#[test]
+	fn only_cards_change_their_hatching() {
+		let plain = boxed(1, FillStyle::Hachure, None, THEME);
+		let sketch = plain
+			.frame()
+			.and_then(|frame| frame.sketch)
+			.expect("a hatched box is sketched");
+		assert_eq!(
+			sketch.paths[0].paint,
+			InkPaint::Stroke {
+				tone: THEME.marker(),
+				width: THEME.stroke_width * 0.75,
+			}
+		);
+		let gaps = hatch_gaps(&sketch.paths[0].data);
+		assert!((median(&gaps) - BOX_CANVAS.gap).abs() < 0.25, "{gaps:?}");
+		for ink in [
+			circle(1, FillStyle::Hachure, None, THEME),
+			badge(1, FillStyle::Hachure, None, THEME),
+		] {
+			assert_eq!(ink.fill.map(|fill| fill.weight), Some(0.75));
+		}
+		// A card without a pattern has no hatching to weigh.
+		assert!(card(1, FillStyle::None, None, THEME).fill.is_none());
 	}
 }

@@ -40,7 +40,7 @@ WiredCard(
 ### Notes
 
 - The outline uses `theme.surfaceBorderColor(color)` to pick up the card's wash or the paper colour on a plain card. On night paper the rim stays light, so a coloured card glows on the page.
-- When `fill` is `true`, the card is coloured in with even hachure strokes 7 px apart, drawn with the theme's hand so they stay inside the outline. Pass `color` to tint them.
+- When `fill` is `true`, the card is coloured in with even hachure strokes 7 px apart, drawn with the 2 px pen and the theme's hand so they stay inside the outline. Pass `color` to tint them. The gap is `hachureGap.card` in `design/tokens.json`, which `skribble_jaspr` and `skribble_core` cards draw with too.
 - A card with a solid `color` inks its content with `theme.inkOn(color)`, so text and icons switch to paper when ink would not reach 4.5:1 contrast on the wash. Every card sets its own ink, so a paper card inside a coloured one reads in light and dark themes.
 - `child` sits `kWiredInkPadding` (8 pixels above and below, 12 at the sides) inside the outline, so plain text never touches the ink. Taller content grows the card past `height` instead of being squeezed; with `height: null`, the card is exactly as tall as its padded content. A card with a `height` spans the width it is given; with `height: null` it wraps its child's width, and in a horizontally scrolling list it always does.
 - The internal `Card` has transparent color and shadow so the hand-drawn border is the only visible chrome.

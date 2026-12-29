@@ -107,7 +107,7 @@ struct InkKey {
 	gap_bits: u64,
 	seed: i64,
 	outline: Option<Tone>,
-	fill: Option<(Discriminant<FillStyle>, Tone)>,
+	fill: Option<(Discriminant<FillStyle>, Tone, u32)>,
 	stroke_width_bits: u32,
 	roughness_bits: u64,
 }
@@ -122,9 +122,13 @@ impl InkKey {
 			gap_bits: ink.canvas.gap.to_bits(),
 			seed: ink.seed,
 			outline: ink.outline,
-			fill: ink
-				.fill
-				.map(|fill| (std::mem::discriminant(&fill.style), fill.tone)),
+			fill: ink.fill.map(|fill| {
+				(
+					std::mem::discriminant(&fill.style),
+					fill.tone,
+					fill.weight.to_bits(),
+				)
+			}),
 			stroke_width_bits: ink.theme.stroke_width.to_bits(),
 			roughness_bits: ink.theme.roughness.to_bits(),
 		}
@@ -853,6 +857,65 @@ mod tests {
 		for size in sizes.iter().flat_map(|(width, height)| [width, height]) {
 			assert!(size.is_none_or(|size| size.fract() == 0.0), "{sizes:?}");
 		}
+	}
+
+	#[test]
+	fn a_hatched_cards_vector_carries_the_full_pen_and_the_recipes_lines() {
+		let theme = Theme::SKRIBBLE;
+		let card =
+			skribble_core::components::card(1, FillStyle::Hachure, Some(theme.accent_at(0)), theme);
+		let sketch = card
+			.frame()
+			.and_then(|frame| frame.sketch)
+			.expect("a hatched card is sketched");
+		let hatched = framed(&card);
+		let hatching = hatched.children[0].children[0]
+			.props
+			.drawing
+			.as_ref()
+			.expect("hatching");
+		let [path] = hatching.paths() else {
+			panic!("one path of hatching");
+		};
+		// Flutter colours a card in with its full pen, over twice the width
+		// of the card's 1 px outline.
+		let stroke = path.stroke_style().expect("hatching is stroked");
+		assert_eq!(stroke.width(), theme.stroke_width);
+		assert_eq!(
+			path.data(),
+			&PathData::parse(&sketch.paths[0].data).expect("valid path data")
+		);
+
+		// A box keeps its lighter hatching.
+		let boxed = framed(&skribble_core::components::boxed(
+			1,
+			FillStyle::Hachure,
+			None,
+			theme,
+		));
+		let hatching = boxed.children[0].children[0]
+			.props
+			.drawing
+			.as_ref()
+			.expect("hatching");
+		let width = hatching.paths()[0]
+			.stroke_style()
+			.expect("hatching is stroked")
+			.width();
+		assert_eq!(width, theme.stroke_width * 0.75);
+	}
+
+	#[test]
+	fn inks_that_differ_only_in_their_hatching_weight_are_cached_apart() {
+		let theme = Theme::SKRIBBLE;
+		let light = ink(InkShape::Rectangle).filled(FillStyle::Hachure, theme.accent());
+		let heavy = light.sketched(1.0);
+		let width = |ink: &Ink| match cached_drawing(ink).paths[0].paint {
+			InkPaint::Stroke { width, .. } => width,
+			InkPaint::Fill(_) => panic!("hatching is stroked"),
+		};
+		assert_eq!(width(&light), theme.stroke_width * 0.75);
+		assert_eq!(width(&heavy), theme.stroke_width);
 	}
 
 	#[test]

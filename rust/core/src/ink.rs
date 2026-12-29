@@ -99,13 +99,17 @@ impl Canvas {
 	}
 }
 
-/// A fill pattern and the tone it is drawn in.
+/// A fill pattern, the tone it is drawn in, and the pen that sketches it.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct InkFill {
 	/// The pattern.
 	pub style: FillStyle,
 	/// The colour.
 	pub tone: Tone,
+	/// How wide a sketched pattern's lines are, as a share of the theme's
+	/// pen: three quarters of it unless [`Ink::sketched`] says otherwise. A
+	/// solid fill has no lines, so it ignores this.
+	pub weight: f32,
 }
 
 /// One hand-drawn layer: a shape, its outline, and its fill.
@@ -159,7 +163,38 @@ impl Ink {
 	/// fill.
 	#[must_use]
 	pub fn filled(self, style: FillStyle, tone: Tone) -> Self {
-		let fill = (style != FillStyle::None).then_some(InkFill { style, tone });
+		let fill = (style != FillStyle::None).then_some(InkFill {
+			style,
+			tone,
+			weight: SKETCH_WEIGHT,
+		});
+		Self { fill, ..self }
+	}
+
+	/// This ink with its sketched fill lines `weight` times as wide as the
+	/// theme's pen. Ink without a fill stays as it is.
+	///
+	/// ```
+	/// use skribble_core::Canvas;
+	/// use skribble_core::FillStyle;
+	/// use skribble_core::Ink;
+	/// use skribble_core::InkPaint;
+	/// use skribble_core::InkShape;
+	/// use skribble_core::Theme;
+	///
+	/// let theme = Theme::SKRIBBLE;
+	/// let ink = Ink::outline(InkShape::Rectangle, Canvas::new(160.0, 48.0), 3, theme)
+	/// 	.filled(FillStyle::Hachure, theme.accent())
+	/// 	.sketched(1.0);
+	/// let hatching = ink.drawing().paths[0].paint;
+	/// assert_eq!(hatching, InkPaint::Stroke {
+	/// 	tone: theme.accent(),
+	/// 	width: theme.stroke_width,
+	/// });
+	/// ```
+	#[must_use]
+	pub fn sketched(self, weight: f32) -> Self {
+		let fill = self.fill.map(|fill| InkFill { weight, ..fill });
 		Self { fill, ..self }
 	}
 
@@ -209,7 +244,7 @@ impl Ink {
 			InkDrawing::new(self.canvas.width, self.canvas.height, InkScaling::Stretch);
 		if let Some(fill) = self.fill {
 			drawing.push_fill(paths.solid, fill.tone);
-			drawing.push_stroke(paths.sketch, fill.tone, stroke_width * SKETCH_WEIGHT);
+			drawing.push_stroke(paths.sketch, fill.tone, stroke_width * fill.weight);
 		}
 		if let Some(tone) = self.outline {
 			let [first, repeat] = passes(&drawable);

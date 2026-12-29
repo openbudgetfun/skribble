@@ -23,7 +23,8 @@ class WiredCard extends HookWidget {
   final Widget? child;
 
   /// Whether to colour the card in with close, even pencil strokes: of
-  /// [color] when it is set, otherwise of the theme's `fillColor`.
+  /// [color] when it is set, otherwise of the theme's `fillColor`. The
+  /// strokes are 7 logical pixels apart and drawn with the full 2 pixel pen.
   final bool fill;
 
   /// The card's wash: a solid fill of this colour, or, with [fill], close
@@ -102,9 +103,10 @@ class WiredCard extends HookWidget {
                 : RoughFilter.noFiller,
             seed: seed,
             // Close, even strokes read as a page coloured in with a pencil.
+            // The gap is shared with skribble_jaspr and skribble_core cards.
             fillerConfig: FillerConfig.build(
               drawConfig: theme.drawConfig.copyWith(),
-              hachureGap: 7,
+              hachureGap: kSkribbleHachureGapCard,
             ),
           ),
         ),

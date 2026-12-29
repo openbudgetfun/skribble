@@ -45,6 +45,7 @@ void main() {
       contains('const RoughPen kSkribbleRoughnessPlayfulPen = RoughPen.ink;'),
     );
     expect(flutter, contains('const double kSkribbleRadiusButton = 10.0;'));
+    expect(flutter, contains('const double kSkribbleHachureGapCard = 7.0;'));
 
     final jaspr = files[jasprTokensPath]!;
     expect(jaspr, contains("const String kSkribbleAccent = '#fb6a50';"));
@@ -56,18 +57,22 @@ void main() {
     expect(jaspr, contains("const String kSkribbleMutedInk = '#6c5984';"));
     expect(jaspr, contains("const String kSkribbleMutedPaper = '#bcb1d3';"));
     expect(jaspr, contains("const String kSkribbleOutlineDisabled = '46%';"));
+    expect(jaspr, contains('const double kSkribbleHachureGapCard = 7.0;'));
 
     final rust = files[rustTokensPath]!;
     expect(rust, contains('Do not edit by hand.'));
     expect(rust, contains('pub const STROKE_WIDTH: f32 = 2.0;'));
     expect(rust, contains('pub const COLORWAY_SUNNY_MARKER_LIGHT: u32'));
     expect(rust, contains('pub const SWATCH_SUNSHINE: u32 = 0xfa_db2c;'));
+    expect(rust, contains('pub const HACHURE_GAP_CARD: f64 = 7.0;'));
 
     final js = files[jsTokensPath]!;
     expect(js, contains('Do not edit by hand.'));
     expect(js, contains('sunshine: "#fadb2c",'));
     expect(js, contains('marker: palette.sunshine,'));
     expect(js, contains('} as const;'));
+    // The JavaScript theme draws no cards, so it takes no card gap.
+    expect(js, isNot(contains('hachure')));
   });
 
   test('--check reports stale files without writing them', () {
@@ -211,6 +216,19 @@ void main() {
           (error) => error.message,
           'message',
           allOf(contains('swatches.paper.hex'), contains('#rrggbb')),
+        ),
+      ),
+    );
+
+    final flatGap = copy();
+    (flatGap['hachureGap'] as Map<String, dynamic>)['card'] = 0;
+    expect(
+      () => renderDesignTokenFiles(jsonEncode(flatGap)),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          allOf(contains('hachureGap.card'), contains('positive')),
         ),
       ),
     );
