@@ -389,15 +389,29 @@ class WiredThemeData {
     activeColor,
   ], HSVColor.fromColor(color).hue);
 
-  /// A soft tint of [accentAt] for large surfaces: [amount] of the wash mixed
-  /// into [fillColor] in the OKLab colour space, the same colour as CSS
-  /// `color-mix(in oklab, wash 38%, paper)`.
+  /// A soft tint of [accentAt] for large surfaces: page sections, panels, and
+  /// banners that should carry colour without the full wash shouting. Ink
+  /// stays readable on it in light and dark themes.
   ///
-  /// Use it for page sections, panels, and banners that should carry colour
-  /// without the full wash shouting. Ink stays readable on it in light and
-  /// dark themes.
-  Color tintAt(int index, {double amount = kSkribbleTintAmount}) =>
-      WiredPalette.mix(accentAt(index), fillColor, amount);
+  /// On light paper it is 38% of the wash mixed into [fillColor] in the OKLab
+  /// colour space, the same colour as CSS
+  /// `color-mix(in oklab, wash 38%, paper)`. On night paper, where
+  /// [textColor] is lighter than [fillColor], it is
+  /// [WiredPalette.nightTint] of the wash, which glows faintly in the wash's
+  /// own hue where a plain mix would grey out or, for a warm wash, turn
+  /// olive. The Rust, Jaspr, and JavaScript themes tint the same way.
+  ///
+  /// Passing [amount] mixes exactly that much of the wash into [fillColor] on
+  /// either paper, as [WiredPalette.mix] does. `tintAt(i, amount: .38)` gives
+  /// the plain night mix this returned before night tints were the default.
+  Color tintAt(int index, {double? amount}) {
+    final wash = accentAt(index);
+    if (amount == null &&
+        textColor.computeLuminance() > fillColor.computeLuminance()) {
+      return WiredPalette.nightTint(wash, fillColor);
+    }
+    return WiredPalette.mix(wash, fillColor, amount ?? kSkribbleTintAmount);
+  }
 
   /// The colour a control's [fill] turns while it is pressed. Under a mouse it
   /// goes half way there.

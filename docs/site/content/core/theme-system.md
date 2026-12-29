@@ -122,14 +122,14 @@ On a dark panel, such as one coloured with `WiredPalette.nightTint`, `inkOn` kee
 
 Every vivid colour is defined in OKLCH, the perceptual colour space of modern CSS (`oklch(L C h)`). Most sit at the edge of the sRGB gamut for their lightness: the most saturated colour a screen can show there. Aqua, lime, and magenta stop a little short of it, because at full strength they glare beside the others. Each constant's dartdoc gives its `oklch()` value, and the `skribble_jaspr` stylesheet pushes the same lightness and hue further into the Display P3 gamut on screens that can show it.
 
-For big surfaces such as page sections, panels, and banners, a full wash shouts. `theme.tintAt(index)` mixes the wash into the paper instead, 38% by default:
+For big surfaces such as page sections, panels, and banners, a full wash shouts. `theme.tintAt(index)` mixes the wash into the paper instead: 38% of it by day, and a night tint (below) on night paper:
 
 ```dart
 // Static example: configuration
 final theme = WiredTheme.of(context);
 WiredCard(
   height: null,
-  color: theme.tintAt(2), // a soft sunshine tint in sunny
+  color: theme.tintAt(2), // a soft sunshine tint in sunny, by day and night
   child: const Text('This week'),
 );
 final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
@@ -137,15 +137,18 @@ final custom = WiredPalette.mix(WiredPalette.grape, theme.fillColor, 0.15);
 
 `WiredPalette.mix` blends in the OKLab colour space, the same as CSS `color-mix(in oklab, grape 15%, paper)`, so a tint keeps its hue instead of greying out the way an sRGB blend does. Indigo ink reads on every tint in light and dark themes.
 
-On night paper a plain mix greys out, and warm washes turn olive. `WiredPalette.nightTint(wash, theme.fillColor)` mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a deep indigo and tangerine a berry red. A pastel gets a gentler share of the same colours. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one.
+On night paper a plain mix greys out, and warm washes turn olive. There `tintAt` uses `WiredPalette.nightTint(wash, theme.fillColor)`, which mixes 24% of the wash into the night in OKLab, like `mix`, then lifts the result's colourfulness 1.8 times, so a dark panel glows faintly in the wash's own hue while paper ink keeps more than 7:1 on it. Warm washes (OKLCH hue 20° to 140°) cancel the night's blue and would go grey-mauve or brown, so they take a colour from the evening sky instead: sunshine a deep indigo and tangerine a berry red. A pastel gets a gentler share of the same colours. Draw the panel's outline in the full wash, so a sunshine panel still reads as the yellow one. The Rust, Jaspr, and JavaScript themes tint night paper the same way.
+
+The paper counts as night when the theme's `textColor` is lighter than its `fillColor`, as it is in `WiredThemeData.colorway(..., brightness: Brightness.dark)` and in a custom theme with light ink on dark paper. Inside a card, `inkOn` decides: on a bright wash at night the ink and paper swap, so tints there are day tints, and on a dark panel the ink stays light, so tints there glow against the panel's paper.
+
+Pass `amount` for a plain mix of exactly that much of the wash on either paper. `theme.tintAt(i, amount: .5)` is half the wash by day and by night, and `amount: 0` and `amount: 1` give the paper and the wash. Before night tints became the default, `tintAt` mixed 38% into night paper too; `theme.tintAt(i, amount: .38)` gives those colours back. Call `WiredPalette.nightTint` yourself for a night tint of a colour that is not one of the theme's washes, or for a different amount:
 
 ```dart
 // Static example: configuration
 final theme = WiredTheme.of(context);
-final night = theme.fillColor.computeLuminance() < 0.2;
-final panel = night
-    ? WiredPalette.nightTint(theme.accentAt(2), theme.fillColor)
-    : theme.tintAt(2);
+final panel = theme.tintAt(2); // nightTint on night paper, a 38% mix by day
+final plain = theme.tintAt(2, amount: .38); // a 38% mix on either paper
+final brand = WiredPalette.nightTint(WiredPalette.cobalt, theme.fillColor);
 ```
 
 ### Paint by hue
