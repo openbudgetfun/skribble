@@ -11,7 +11,7 @@ Every Wired widget reads its colors, stroke width, and roughness from a shared t
 
 <!-- {=docsDesignTokens} -->
 
-Platform design constants come from one authored file, `design/tokens.json`: the named sRGB swatches (with the Display P3 `oklch()` upgrades Jaspr uses), the five colourways and their light and dark roles, the base stroke width and pen role factors, outline softening weights, tint amounts and night-tint parameters, roughness presets, the default font family name, shared corner radii, the card hachure gap, Flutter's ink and button padding, and the shared motion durations. Generated constants live in `packages/skribble/lib/src/design_tokens.g.dart`, `packages/skribble_jaspr/lib/src/design_tokens.g.dart`, `rust/core/src/tokens.rs`, and `js/rough/src/tokens.ts`.
+Platform design constants come from one authored file, `design/tokens.json`: the named sRGB swatches (with the Display P3 `oklch()` upgrades Jaspr uses), the five colourways and their light and dark roles, the base stroke width and pen role factors, outline softening weights, tint amounts and night-tint parameters, roughness presets, the default font family name, shared corner radii, the card hachure gap, the edge contrast and tick size of checkboxes and radios, Flutter's ink and button padding, and the shared motion durations. Generated constants live in `packages/skribble/lib/src/design_tokens.g.dart`, `packages/skribble_jaspr/lib/src/design_tokens.g.dart`, `rust/core/src/tokens.rs`, and `js/rough/src/tokens.ts`.
 
 Run `dart run tool/sync_design_tokens.dart` (or `fix:tokens`) to regenerate them, and `--check` (or `lint:tokens`, part of `lint:all` and `fix:all`) to verify they are current. A look change starts in `design/tokens.json`: change the value there, regenerate, and commit the generated files. Never edit a generated constants file by hand. Where a platform deliberately differs from Flutter, such as Jaspr's CSS spacing units, the value stays hand-written beside that platform's code. A swatch with a `p3` value needs both its `hex` and `p3` changed together; the generator rejects a `p3` lightness, hue, or chroma that no longer matches its `hex`.
 
@@ -25,28 +25,30 @@ The lettering web pages embed is generated too. `dart run tool/sync_web_font.dar
 
 ### Fields
 
-| Field                 | Type             | Default                                | Description                                                                     |
-| --------------------- | ---------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
-| `borderColor`         | `Color`          | `WiredPalette.ink`                     | Full-strength ink for focus rings and selection                                 |
-| `softenBorders`       | `bool`           | `true` for built-in themes             | Soften surface, idle and disabled outlines                                      |
-| `textColor`           | `Color`          | `WiredPalette.ink`                     | Primary text color                                                              |
-| `disabledTextColor`   | `Color`          | `WiredPalette.mutedInk`                | Text color for disabled states                                                  |
-| `fillColor`           | `Color`          | `WiredPalette.paper`                   | Interior fill color for shapes                                                  |
-| `washInkColor`        | `Color?`         | `null` (uses `fillColor`)              | The other ink `onColor` can choose for words on a wash; `inkOn` sets it         |
-| `markerColor`         | `Color`          | `WiredPalette.sunshine`                | Highlighter wash under selected things, with ink on top                         |
-| `accentColor`         | `Color`          | `WiredPalette.tomato`                  | Fill of primary actions: filled buttons and the FAB                             |
-| `activeColor`         | `Color`          | `WiredPalette.sky`                     | Fill of switched-on controls: switches, checkboxes, radios, sliders, progress   |
-| `accents`             | `List<Color>`    | The `WiredColorway.sunny` washes       | Vivid washes for colour-coding content; read one with `accentAt(index)`         |
-| `errorColor`          | `Color`          | `WiredPalette.cherry`                  | Ink for errors, 5.3:1 on paper                                                  |
-| `strokeWidth`         | `double`         | `2` (`kWiredStrokeWidth`)              | Default border stroke width                                                     |
-| `roughnessLevel`      | `WiredRoughness` | `playful`                              | Coordinated defaults for borders, icons, pens, and lettering                    |
-| `pen`                 | `RoughPen`       | Level pen (`RoughPen.ink` for playful) | How lines are inked; an explicit constructor value overrides the preset         |
-| `roughness`           | `double`         | Level value (`1.1` for playful)        | Resolved amplitude; an explicit constructor value overrides the preset          |
-| `fontFamily`          | `String`         | `SkribbleNoto` (`font` default)        | Resolved bundled or custom family                                               |
-| `fontPackage`         | `String?`        | Font package for bundled families      | Asset package (`WiredFont.packageFor`); null for custom app fonts               |
-| `qualifiedFontFamily` | `String`         | `packages/<fontPackage>/<fontFamily>`  | Full asset name the theme applies, with no `package:` on its text styles        |
-| `fontFamilyFallback`  | `List<String>?`  | `null`                                 | App font families tried after the main family, used as written                  |
-| `drawConfig`          | `DrawConfig`     | Derived from the level and amplitude   | Resolved drawing configuration; an explicit constructor config takes precedence |
+| Field                 | Type              | Default                                | Description                                                                                                           |
+| --------------------- | ----------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `borderColor`         | `Color`           | `WiredPalette.ink`                     | Full-strength ink for focus rings and selection                                                                       |
+| `softenBorders`       | `bool`            | `true` for built-in themes             | Soften surface, idle and disabled outlines                                                                            |
+| `textColor`           | `Color`           | `WiredPalette.ink`                     | Primary text color                                                                                                    |
+| `disabledTextColor`   | `Color`           | `WiredPalette.mutedInk`                | Text color for disabled states                                                                                        |
+| `fillColor`           | `Color`           | `WiredPalette.paper`                   | Interior fill color for shapes                                                                                        |
+| `washInkColor`        | `Color?`          | `null` (uses `fillColor`)              | The other ink `onColor` can choose for words on a wash; `inkOn` sets it                                               |
+| `markerColor`         | `Color`           | `WiredPalette.sunshine`                | Highlighter wash under selected things, with ink on top                                                               |
+| `accentColor`         | `Color`           | `WiredPalette.tomato`                  | Fill of primary actions: filled buttons and the FAB                                                                   |
+| `activeColor`         | `Color`           | `WiredPalette.sky`                     | Fill of switched-on controls: switches, checkboxes, radios, sliders, progress                                         |
+| `choiceEdge`          | `WiredChoiceEdge` | `shaded`                               | The line round checkboxes and radios: `shaded`, `solid`, or `ink` ([compare them](../widgets/inputs#edges-and-ticks)) |
+| `tickSize`            | `WiredTickSize`   | `small`                                | How big the tick in a checkbox is: `small` or `full`                                                                  |
+| `accents`             | `List<Color>`     | The `WiredColorway.sunny` washes       | Vivid washes for colour-coding content; read one with `accentAt(index)`                                               |
+| `errorColor`          | `Color`           | `WiredPalette.cherry`                  | Ink for errors, 5.3:1 on paper                                                                                        |
+| `strokeWidth`         | `double`          | `2` (`kWiredStrokeWidth`)              | Default border stroke width                                                                                           |
+| `roughnessLevel`      | `WiredRoughness`  | `playful`                              | Coordinated defaults for borders, icons, pens, and lettering                                                          |
+| `pen`                 | `RoughPen`        | Level pen (`RoughPen.ink` for playful) | How lines are inked; an explicit constructor value overrides the preset                                               |
+| `roughness`           | `double`          | Level value (`1.1` for playful)        | Resolved amplitude; an explicit constructor value overrides the preset                                                |
+| `fontFamily`          | `String`          | `SkribbleNoto` (`font` default)        | Resolved bundled or custom family                                                                                     |
+| `fontPackage`         | `String?`         | Font package for bundled families      | Asset package (`WiredFont.packageFor`); null for custom app fonts                                                     |
+| `qualifiedFontFamily` | `String`          | `packages/<fontPackage>/<fontFamily>`  | Full asset name the theme applies, with no `package:` on its text styles                                              |
+| `fontFamilyFallback`  | `List<String>?`   | `null`                                 | App font families tried after the main family, used as written                                                        |
+| `drawConfig`          | `DrawConfig`      | Derived from the level and amplitude   | Resolved drawing configuration; an explicit constructor config takes precedence                                       |
 
 ### Outline colours
 

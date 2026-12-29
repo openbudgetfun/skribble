@@ -94,6 +94,42 @@ const UNSUPPORTED: &[(&str, &str)] = &[(
 /// Fixture cases checked by `skribble_core`, naming where they are checked.
 const CHECKED_ELSEWHERE: &[(&str, &str)] = &[
 	(
+		"checkbox_solid_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"checkbox_solid_off",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"checkbox_ink_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"checkbox_ink_off",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"checkbox_tinted_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"checkbox_tinted_solid_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"radio_solid_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"radio_ink_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
+		"radio_tinted_on",
+		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
+	),
+	(
 		"divider",
 		"checked by skribble_core recipes in rust/core/tests/component_parity.rs",
 	),

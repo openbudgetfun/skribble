@@ -142,6 +142,7 @@ All widgets follow the `Wired*` naming convention and extend `HookWidget`.
 | `WiredTextArea`                                              | `wired_text_area.dart`                   |
 | `WiredSearchBar`                                             | `wired_search_bar.dart`                  |
 | `WiredSearchAnchor`                                          | `wired_search_anchor.dart`               |
+| `WiredChoiceEdge`, `WiredTickSize`                           | `wired_choice_style.dart`                |
 | `WiredCheckbox`                                              | `wired_checkbox.dart`                    |
 | `WiredCheckboxListTile`                                      | `wired_checkbox_list_tile.dart`          |
 | `WiredRadio`                                                 | `wired_radio.dart`                       |
@@ -502,6 +503,7 @@ SVG path primitives also accept `strokeDashArray`, `strokeDashOffset`, `strokeCa
 
 - [`WiredGuide.butterfly`](../widgets/flourishes#guide-the-next-step) tracks a vertical position from 0 to 1, including mid-flight changes.
 - `WiredThemeData.accentLike(color)`: the theme's own colour nearest in hue, for drawings that need [a yellow sun or a green leaf](../core/theme-system#paint-by-hue) in any colourway.
+- `WiredThemeData.choiceEdge` and `tickSize`: the [edge and tick](../widgets/inputs#edges-and-ticks) of every checkbox and radio.
 - `WiredThemeData.surfaceStrokeWidth` and `controlStrokeWidth` scale with `strokeWidth` for Notebook surfaces and controls.
 
 - `WiredDraw`: opt-in, one-time drawing entrance.

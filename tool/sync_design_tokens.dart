@@ -236,6 +236,9 @@ final class _Tokens {
     required this.radiusCheckbox,
     required this.radiusBox,
     required this.hachureGapCard,
+    required this.choiceEdgeContrast,
+    required this.choiceEdgeStep,
+    required this.choiceSmallTick,
     required this.inkPaddingHorizontal,
     required this.inkPaddingVertical,
     required this.buttonPaddingHorizontal,
@@ -282,6 +285,17 @@ final class _Tokens {
 
   /// Distance between a card's hachure lines, in logical pixels.
   final double hachureGapCard;
+
+  /// The contrast with the paper that the shade of a checkbox's or a radio's
+  /// fill reaches. At 5.5 it also keeps 3:1 on every tinted panel.
+  final double choiceEdgeContrast;
+
+  /// How much darker than its fill a shaded edge is at the least, in OKLab
+  /// lightness.
+  final double choiceEdgeStep;
+
+  /// The width of a small tick, as a share of a full one.
+  final double choiceSmallTick;
   final double inkPaddingHorizontal;
   final double inkPaddingVertical;
   final double buttonPaddingHorizontal;
@@ -376,6 +390,7 @@ _Tokens _parseTokens(String source, String sourceName) {
       'roughness',
       'radii',
       'hachureGap',
+      'choice',
       'padding',
       'motion',
     ],
@@ -600,6 +615,14 @@ _Tokens _parseTokens(String source, String sourceName) {
     );
   }
 
+  final choice = _asMap(root['choice'], sourceName, 'choice');
+  _requireKeys(
+    choice,
+    const ['edgeContrast', 'edgeStep', 'smallTick'],
+    sourceName,
+    'choice',
+  );
+
   final padding = _asMap(root['padding'], sourceName, 'padding');
   _requireKeys(padding, const ['ink', 'button'], sourceName, 'padding');
   final inkPadding = _asMap(padding['ink'], sourceName, 'padding.ink');
@@ -733,6 +756,21 @@ _Tokens _parseTokens(String source, String sourceName) {
     radiusCheckbox: _asDouble(radii['checkbox'], sourceName, 'radii.checkbox'),
     radiusBox: _asDouble(radii['box'], sourceName, 'radii.box'),
     hachureGapCard: hachureGapCard,
+    choiceEdgeContrast: _asDouble(
+      choice['edgeContrast'],
+      sourceName,
+      'choice.edgeContrast',
+    ),
+    choiceEdgeStep: _asDouble(
+      choice['edgeStep'],
+      sourceName,
+      'choice.edgeStep',
+    ),
+    choiceSmallTick: _asDouble(
+      choice['smallTick'],
+      sourceName,
+      'choice.smallTick',
+    ),
     inkPaddingHorizontal: _asDouble(
       inkPadding['horizontal'],
       sourceName,
@@ -1006,6 +1044,11 @@ String _renderFlutterTokens(_Tokens tokens) {
   section('Hachure gaps, in logical pixels.');
   number('kSkribbleHachureGapCard', tokens.hachureGapCard);
 
+  section('The edges and ticks of checkboxes and radios.');
+  number('kSkribbleChoiceEdgeContrast', tokens.choiceEdgeContrast);
+  number('kSkribbleChoiceEdgeStep', tokens.choiceEdgeStep);
+  number('kSkribbleChoiceSmallTick', tokens.choiceSmallTick);
+
   section('Ink and button padding.');
   number('kSkribbleInkPaddingHorizontal', tokens.inkPaddingHorizontal);
   number('kSkribbleInkPaddingVertical', tokens.inkPaddingVertical);
@@ -1193,6 +1236,11 @@ String _renderRustTokens(_Tokens tokens) {
 
   section('Hachure gaps, in nominal canvas units.');
   number('HACHURE_GAP_CARD', 'f64', tokens.hachureGapCard);
+
+  section('The edges and ticks of checkboxes and radios.');
+  number('CHOICE_EDGE_CONTRAST', 'f64', tokens.choiceEdgeContrast);
+  number('CHOICE_EDGE_STEP', 'f64', tokens.choiceEdgeStep);
+  number('CHOICE_SMALL_TICK', 'f64', tokens.choiceSmallTick);
 
   section('Swatches.');
   for (final name in _rustSwatchNames) {

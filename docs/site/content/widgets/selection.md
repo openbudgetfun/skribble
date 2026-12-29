@@ -5,7 +5,7 @@ description: Hand-drawn chips, dropdowns, date/time pickers, and color pickers i
 
 # Selection
 
-At rest, checkboxes, radios and chips use the control pen. Selecting one raises the outline to full strength. A checked box also takes the active wash.
+At rest, checkboxes, radios and chips use the control pen. Selecting one raises the outline to full strength. A checked box also takes the active wash, and its [edge](inputs#edges-and-ticks) is a deeper shade of that colour by day.
 
 skribble provides selection widgets for choices, filtering, date/time picking, and color selection. Each widget replaces its Material or Cupertino counterpart with sketchy hand-drawn chrome. All selection widgets read their palette from `WiredTheme.of(context)`.
 

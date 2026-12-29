@@ -40,6 +40,7 @@
 //!   [`components`] recipe behind its content.
 
 pub mod charts;
+mod choice;
 pub mod colorway;
 pub mod components;
 mod drawing;
@@ -58,6 +59,9 @@ pub mod web_font;
 #[rustfmt::skip]
 mod web_font_data;
 
+pub use choice::ChoiceEdge;
+pub use choice::ChoiceStyle;
+pub use choice::TickSize;
 pub use drawing::InkDrawing;
 pub use drawing::InkPaint;
 pub use drawing::InkPath;

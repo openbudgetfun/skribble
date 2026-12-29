@@ -39,6 +39,11 @@ pub const RADIUS_BOX: f64 = 12.0;
 // Hachure gaps, in nominal canvas units.
 pub const HACHURE_GAP_CARD: f64 = 7.0;
 
+// The edges and ticks of checkboxes and radios.
+pub const CHOICE_EDGE_CONTRAST: f64 = 5.5;
+pub const CHOICE_EDGE_STEP: f64 = 0.1;
+pub const CHOICE_SMALL_TICK: f64 = 0.7;
+
 // Swatches.
 pub const SWATCH_PAPER: u32 = 0xff_ffff;
 pub const SWATCH_NIGHT: u32 = 0x18_1232;

@@ -50,7 +50,8 @@ pub enum InkShape {
 	Rule,
 	/// A rough pen stroke under text, bowing and rising toward the right.
 	Underline,
-	/// A rough tick.
+	/// A rough tick. An inset deeper than a canvas's default draws it smaller,
+	/// round the middle of the canvas, with the same pen.
 	Check,
 	/// Two overlapping strokes of a broad highlighter, each a little tilted.
 	/// It is all fill, and has no outline.
@@ -76,12 +77,14 @@ pub struct Canvas {
 }
 
 impl Canvas {
+	pub(crate) const DEFAULT_INSET: f64 = 3.0;
+
 	/// A canvas with skribble's default inset and hachure gap.
 	pub const fn new(width: f64, height: f64) -> Self {
 		Self {
 			width,
 			height,
-			inset: 3.0,
+			inset: Self::DEFAULT_INSET,
 			gap: 8.0,
 		}
 	}
@@ -419,16 +422,29 @@ impl Ink {
 			InkShape::Underline | InkShape::Marker => {
 				unreachable!("pen strokes under text have drawables of their own")
 			}
-			InkShape::Check => generator.linear_path(
-				&[
-					Point::new(width * 0.2, height * 0.52),
-					Point::new(width * 0.42, height * 0.76),
-					Point::new(width * 0.8, height * 0.24),
-				],
-				false,
-			),
+			InkShape::Check => {
+				let tick = [(0.2, 0.52), (0.42, 0.76), (0.8, 0.24)].map(|(x, y)| {
+					Point::new(
+						inset_from_middle(width, x, inset),
+						inset_from_middle(height, y, inset),
+					)
+				});
+				generator.linear_path(&tick, false)
+			}
 		}
 	}
+}
+
+/// The place `at` of the way along a `side`, drawn in towards its middle by as
+/// much as `inset` is deeper than a canvas's default.
+fn inset_from_middle(side: f64, at: f64, inset: f64) -> f64 {
+	let extra = (inset - Canvas::DEFAULT_INSET).max(0.0);
+	let room = side / 2.0 - Canvas::DEFAULT_INSET;
+	if extra == 0.0 || room <= 0.0 {
+		return side * at;
+	}
+	let share = (1.0 - extra / room).max(0.0);
+	side * (0.5 + (at - 0.5) * share)
 }
 
 /// The path data of `drawable`'s outline, split into its first pass and the

@@ -22,6 +22,13 @@ class InputsPage extends HookWidget {
     final seedCount = useValueListenable(seeds).text.trim();
     final radioValue = useState<String>('a');
     final chores = useState({'Water the plants', 'Feed the birds'});
+    final edges = useState<Set<(WiredChoiceEdge, WiredTickSize?)>>({
+      for (final edge in WiredChoiceEdge.values) ...[
+        for (final tickSize in WiredTickSize.values) (edge, tickSize),
+        (edge, null),
+      ],
+    });
+    final radioEdge = useState(WiredChoiceEdge.shaded);
     final toggleValue = useState(true);
     final searchQuery = useState('');
     final gardener = useTextEditingController(text: 'Robin Finch');
@@ -238,6 +245,60 @@ class InputsPage extends HookWidget {
                             Flexible(
                               child: ExcludeSemantics(child: Text(chore)),
                             ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              ComponentShowcase(
+                tail: 8,
+                title: 'Three edges, two ticks',
+                description: 'A deeper shade, one solid colour, or plain ink.',
+                child: HangingInk(
+                  by: 10,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (i, edge) in WiredChoiceEdge.values.indexed)
+                        Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            for (final tickSize in WiredTickSize.values)
+                              WiredCheckbox(
+                                value: edges.value.contains((edge, tickSize)),
+                                edge: edge,
+                                tickSize: tickSize,
+                                semanticLabel: '${edge.name}, ${tickSize.name}',
+                                onChanged: (on) => edges.value = on ?? false
+                                    ? {...edges.value, (edge, tickSize)}
+                                    : edges.value.difference({
+                                        (edge, tickSize),
+                                      }),
+                              ),
+                            WiredCheckbox(
+                              value: edges.value.contains((edge, null)),
+                              edge: edge,
+                              activeColor: WiredTheme.of(
+                                context,
+                              ).accentAt(i * 2),
+                              semanticLabel: '${edge.name}, own colour',
+                              onChanged: (on) => edges.value = on ?? false
+                                  ? {...edges.value, (edge, null)}
+                                  : edges.value.difference({(edge, null)}),
+                            ),
+                            WiredRadio<WiredChoiceEdge>(
+                              value: edge,
+                              groupValue: radioEdge.value,
+                              edge: edge,
+                              seed: i + 11,
+                              semanticLabel: '${edge.name} ring',
+                              onChanged: (picked) {
+                                if (picked != null) radioEdge.value = picked;
+                              },
+                            ),
+                            const SizedBox(width: 4),
+                            ExcludeSemantics(child: Text(edge.name)),
                           ],
                         ),
                     ],
@@ -466,7 +527,7 @@ class InputsPage extends HookWidget {
             ],
           ),
           ShowcaseSection(
-            index: 10,
+            index: 21,
             title: 'WiredCupertinoTextField',
             children: [
               ComponentShowcase(

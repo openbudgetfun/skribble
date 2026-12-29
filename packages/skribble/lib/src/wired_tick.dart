@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import 'design_tokens.g.dart';
 import 'motion/wired_curves.dart';
 import 'motion/wired_motion.dart';
+import 'wired_choice_style.dart';
 
 /// The tick in a checked box: one flick of a thick pen, drawn on as the box is
 /// checked.
@@ -12,13 +14,21 @@ import 'motion/wired_motion.dart';
 /// Internal to the library. It fills the box it is given.
 class WiredTick extends HookWidget {
   /// Draws a tick in [color] while [checked].
-  const WiredTick({super.key, required this.checked, required this.color});
+  const WiredTick({
+    super.key,
+    required this.checked,
+    required this.color,
+    required this.tickSize,
+  });
 
   /// Whether the tick shows.
   final bool checked;
 
   /// The ink.
   final Color color;
+
+  /// How far the flick reaches.
+  final WiredTickSize tickSize;
 
   @override
   Widget build(BuildContext context) {
@@ -37,38 +47,53 @@ class WiredTick extends HookWidget {
       return null;
     }, [checked, moves]);
     return CustomPaint(
-      painter: _TickPainter(progress: controller, color: color),
+      painter: _TickPainter(
+        progress: controller,
+        color: color,
+        reach: switch (tickSize) {
+          WiredTickSize.small => kSkribbleChoiceSmallTick,
+          WiredTickSize.full => 1,
+        },
+      ),
       child: const SizedBox.expand(),
     );
   }
 }
 
 class _TickPainter extends CustomPainter {
-  _TickPainter({required this.progress, required this.color})
-    : super(repaint: progress);
+  _TickPainter({
+    required this.progress,
+    required this.color,
+    required this.reach,
+  }) : super(repaint: progress);
 
   final Animation<double> progress;
   final Color color;
+
+  /// The tick's share of its full width. Its pen stays as thick.
+  final double reach;
 
   @override
   void paint(Canvas canvas, Size size) {
     final amount = WiredCurves.pen.transform(progress.value);
     if (amount == 0) return;
+    double across(double at) => size.width * (.5 + (at - .5) * reach);
+    double down(double at) => size.height * (.485 + (at - .485) * reach);
     // Down in a short stroke, then up and past it in a long, slightly bowed
     // one, as a hand flicks a tick.
     final tick = Path()
-      ..moveTo(size.width * .2, size.height * .49)
+      ..moveTo(across(.2), down(.49))
       ..quadraticBezierTo(
-        size.width * .33,
-        size.height * .57,
-        size.width * .415,
-        size.height * .7,
+        across(.33),
+        down(.57),
+        across(.415),
+        down(.7),
       )
       ..quadraticBezierTo(
-        size.width * .56,
-        size.height * .43,
-        size.width * .8,
-        size.height * .27,
+        across(.56),
+        down(.43),
+        across(.8),
+        down(.27),
       );
     final metric = tick.computeMetrics().first;
     canvas.drawPath(
@@ -84,5 +109,7 @@ class _TickPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TickPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.progress != progress ||
+      oldDelegate.color != color ||
+      oldDelegate.reach != reach;
 }

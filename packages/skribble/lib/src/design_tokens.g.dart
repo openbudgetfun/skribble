@@ -135,6 +135,11 @@ const double kSkribbleRadiusBox = 12.0;
 // Hachure gaps, in logical pixels.
 const double kSkribbleHachureGapCard = 7.0;
 
+// The edges and ticks of checkboxes and radios.
+const double kSkribbleChoiceEdgeContrast = 5.5;
+const double kSkribbleChoiceEdgeStep = 0.1;
+const double kSkribbleChoiceSmallTick = 0.7;
+
 // Ink and button padding.
 const double kSkribbleInkPaddingHorizontal = 12.0;
 const double kSkribbleInkPaddingVertical = 8.0;

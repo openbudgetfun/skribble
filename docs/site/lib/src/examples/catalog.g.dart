@@ -296,6 +296,11 @@ final Map<String, ExampleDefinition> examples = {
     source: "HookBuilder(\n  builder: (context) {\n    final checked = useState(false);\n    return Row(\n      mainAxisSize: MainAxisSize.min,\n      children: [\n        WiredCheckbox(\n          value: checked.value,\n          onChanged: (value) => checked.value = value ?? false,\n          semanticLabel: 'Keep this idea',\n        ),\n        const SizedBox(width: 12),\n        Flexible(child: Text(settings.label)),\n      ],\n    );\n  },\n)",
     edits: [ExampleEdit(382, 396, ExampleParameter.label)],
   ),
+  'checkbox-edges': ExampleDefinition(
+    builder: _checkboxEdges,
+    source: "HookBuilder(\n  builder: (context) {\n    final checked = useState({...WiredChoiceEdge.values});\n    return Wrap(\n      children: [\n        for (final edge in WiredChoiceEdge.values)\n          WiredCheckbox(\n            value: checked.value.contains(edge),\n            edge: edge,\n            activeColor: WiredTheme.of(context).accentAt(edge.index),\n            semanticLabel: edge.name,\n            onChanged: (on) => checked.value = on ?? false\n                ? {...checked.value, edge}\n                : checked.value.difference({edge}),\n          ),\n      ],\n    );\n  },\n)",
+    edits: [],
+  ),
   'switch': ExampleDefinition(
     builder: _switch,
     source: "HookBuilder(\n  builder: (context) {\n    final enabled = useState(true);\n    return WiredSwitch(\n      value: enabled.value,\n      semanticLabel: 'Notifications',\n      onChanged: (value) {\n        enabled.value = value;\n      },\n    );\n  },\n)",

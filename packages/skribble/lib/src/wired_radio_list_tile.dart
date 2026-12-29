@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import 'wired_choice_style.dart';
 import 'wired_control_list_tile.dart';
 import 'wired_icon_scale.dart';
 import 'wired_radio.dart';
+import 'wired_theme.dart';
 
 /// A list tile with a hand-drawn radio button.
 ///
@@ -38,6 +40,14 @@ class WiredRadioListTile<T> extends HookWidget {
   /// <!-- {/dartSemanticLabelOptional} -->
   final String? semanticLabel;
 
+  /// The fill while selected, such as a category's own colour. Null takes the
+  /// theme's [WiredThemeData.activeColor]. The edge and the dot follow it.
+  final Color? activeColor;
+
+  /// The line round the circle. Null takes the theme's
+  /// [WiredThemeData.choiceEdge].
+  final WiredChoiceEdge? edge;
+
   /// Creates a list tile with a leading hand-drawn radio button.
   const WiredRadioListTile({
     super.key,
@@ -48,6 +58,8 @@ class WiredRadioListTile<T> extends HookWidget {
     this.subtitle,
     this.showDivider = true,
     this.semanticLabel,
+    this.activeColor,
+    this.edge,
   });
 
   @override
@@ -71,6 +83,8 @@ class WiredRadioListTile<T> extends HookWidget {
             value: value,
             groupValue: groupValue,
             onChanged: onChanged,
+            activeColor: activeColor,
+            edge: edge,
           ),
         ),
       ),

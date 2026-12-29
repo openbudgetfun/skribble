@@ -7,6 +7,8 @@ import 'motion/wired_ink_response.dart';
 import 'rough/skribble_rough.dart';
 import 'wired_activatable.dart';
 import 'wired_base.dart';
+import 'wired_choice_ink.dart';
+import 'wired_choice_style.dart';
 import 'wired_icon_scale.dart';
 import 'wired_tap_target.dart';
 import 'wired_theme.dart';
@@ -57,6 +59,17 @@ class WiredCheckbox extends HookWidget {
   /// drawing; [WiredTapTargetSize.shrinkWrap] claims only the drawing.
   final WiredTapTargetSize tapTargetSize;
 
+  /// The fill while checked, such as a category's own colour. Null takes the
+  /// theme's [WiredThemeData.activeColor]. The edge and the tick follow it.
+  final Color? activeColor;
+
+  /// The line round the box. Null takes the theme's
+  /// [WiredThemeData.choiceEdge].
+  final WiredChoiceEdge? edge;
+
+  /// How big the tick is. Null takes the theme's [WiredThemeData.tickSize].
+  final WiredTickSize? tickSize;
+
   /// Creates a hand-drawn checkbox. It draws 30 by 30 logical pixels and, by
   /// default, takes taps across a 48 by 48 area.
   const WiredCheckbox({
@@ -68,6 +81,9 @@ class WiredCheckbox extends HookWidget {
       Radius.circular(kSkribbleRadiusCheckbox),
     ),
     this.tapTargetSize = WiredTapTargetSize.padded,
+    this.activeColor,
+    this.edge,
+    this.tickSize,
   });
 
   @override
@@ -75,19 +91,16 @@ class WiredCheckbox extends HookWidget {
     final theme = WiredTheme.of(context);
     final checked = value ?? false;
     final enabled = onChanged != null;
-    // Switched off, the box fades, and one that is ticked keeps the heavier
-    // line of a choice that was made.
-    final ink = switch ((enabled, checked)) {
-      (true, true) => theme.borderColor,
-      (true, false) => theme.controlBorderColor,
-      (false, true) => theme.disabledTextColor,
-      (false, false) => theme.disabledBorderColor,
-    };
+    // A checked box fills with the active colour, so a ticked list carries
+    // colour, and its tick is whichever ink reads on it.
+    final ink = wiredChoiceInk(
+      theme,
+      chosen: checked,
+      enabled: enabled,
+      activeColor: activeColor,
+      edge: edge,
+    );
     final side = wiredControlSize(context, _side);
-    // A checked box fills with the theme's active wash, so a ticked list
-    // carries colour; the tick switches to whichever ink reads on it.
-    final washed = checked && enabled;
-    final tick = washed ? theme.onActiveColor : ink;
 
     return Semantics(
       container: true,
@@ -108,25 +121,23 @@ class WiredCheckbox extends HookWidget {
                   progress: WiredDrawTransition.progressOf(context),
                   pressure: WiredInkResponse.pressureOf(context),
                   wash: WiredInkResponse.washOf(context),
-                  washColor: enabled
-                      ? theme.pressedColor(washed ? theme.activeColor : null)
-                      : null,
+                  washColor: enabled ? theme.pressedColor(ink.fill) : null,
                   drawConfig: theme.drawConfig,
                   shape: RoughBoxShape.roundedRectangle,
                   borderRadius: borderRadius,
-                  color: washed
-                      ? theme.activeColor
-                      : enabled
-                      ? theme.fillColor
-                      : null,
+                  color: ink.fill,
                   borderStyle: RoughDrawingStyle(
                     width: checked
                         ? theme.strokeWidth
                         : theme.controlStrokeWidth,
-                    color: ink,
+                    color: ink.edge,
                   ),
                 ),
-                child: WiredTick(checked: checked, color: tick),
+                child: WiredTick(
+                  checked: checked,
+                  color: ink.mark,
+                  tickSize: tickSize ?? theme.tickSize,
+                ),
               ),
             ),
           ),

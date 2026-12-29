@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skribble/skribble.dart';
+import 'package:skribble/src/design_tokens.g.dart';
+import 'package:skribble/src/wired_palette.dart' show wiredShade;
 
 import '../helpers/skribble_test_support.dart';
 
@@ -356,7 +358,16 @@ void main() {
             final ring = ringCanvas.painter as WiredCircleBase;
             expect(
               ring.borderColor,
-              selected ? theme.borderColor : theme.controlBorderColor,
+              switch ((selected, brightness)) {
+                (false, _) => theme.controlBorderColor,
+                // By day the ring is a deeper shade of its own fill.
+                (true, Brightness.light) => wiredShade(
+                  theme.activeColor,
+                  theme.fillColor,
+                  step: kSkribbleChoiceEdgeStep,
+                ),
+                (true, Brightness.dark) => theme.borderColor,
+              },
             );
             // Idle, the circle is filled with paper, so it stands out on a
             // tinted card.

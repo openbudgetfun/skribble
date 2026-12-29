@@ -1,6 +1,7 @@
 //! Behaviour, layout, and semantics of every component, through leptoskit's
 //! real renderer and layout engine.
 
+use std::collections::BTreeSet;
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::PoisonError;
@@ -17,10 +18,14 @@ use leptoskit::native::Role;
 use leptoskit::native::Tristate;
 use leptoskit::native::VectorScaling;
 use leptoskit::prelude::*;
+use leptoskit::reactive::Owner;
+use leptoskit::reactive::provide_context;
 use leptoskit::yoga::NodeId;
 // leptoskit grew a `Theme` of its own, so the glob alone would leave the name
 // ambiguous; the explicit import keeps skribble's colours.
 use leptoskit_skribble::Theme;
+use leptoskit_skribble::skribble_core::Ink;
+use leptoskit_skribble::skribble_core::components;
 use leptoskit_skribble::*;
 use leptoskit_testing::Finder;
 use leptoskit_testing::Widget;
@@ -515,6 +520,77 @@ fn a_checkbox_proposes_the_opposite_state_and_shows_a_tick() {
 		checked(&tester.find(&finder).expect("one checkbox")),
 		Some(Tristate::True)
 	);
+}
+
+#[test]
+fn checkboxes_and_radios_take_the_apps_style_and_their_own() {
+	let provided = ChoiceStyle::DEFAULT
+		.edge(ChoiceEdge::Solid)
+		.tick_size(TickSize::Full);
+	let theme = Theme::SKRIBBLE;
+	let mint = theme.accent_at(3);
+	// An app builds its screens under an owner, which carries the context.
+	let screen = move || {
+		provide_context(provided);
+		View()
+			.child(
+				WiredCheckbox::builder()
+					.label("App")
+					.checked(true)
+					.on_toggle(|_: bool| {})
+					.build(),
+			)
+			.child(
+				WiredCheckbox::builder()
+					.label("Own")
+					.checked(true)
+					.fill(mint)
+					.edge(ChoiceEdge::Ink)
+					.tick_size(TickSize::Small)
+					.on_toggle(|_: bool| {})
+					.build(),
+			)
+			.child(
+				WiredRadio::builder()
+					.label("Dot")
+					.selected(true)
+					.fill(mint)
+					.on_select(|| {})
+					.build(),
+			)
+	};
+	let tester = mount(move || Owner::new().with(screen));
+
+	let expected = |square: Ink, mark: Tone| {
+		[
+			square.fill.map(|fill| fill.tone),
+			square.outline,
+			Some(mark),
+		]
+		.into_iter()
+		.flatten()
+		.map(|tone| ink::color(tone.light).0)
+		.collect::<BTreeSet<_>>()
+	};
+	let drawn = |role, name| {
+		ink_colors(&tester, node_for(&tester, role, name))
+			.into_iter()
+			.map(|color| color.0)
+			.collect::<BTreeSet<_>>()
+	};
+	let own = provided.edge(ChoiceEdge::Ink).fill(mint);
+	for (name, style) in [("App", provided), ("Own", own)] {
+		let ink = components::checkbox_in(style, true, 1, theme);
+		let mark = ink.tick.and_then(|tick| tick.outline).expect("a tick");
+		assert_eq!(
+			drawn(Role::Checkbox, name),
+			expected(ink.square, mark),
+			"{name}"
+		);
+	}
+	let ink = components::radio_in(provided.fill(mint), true, 1, theme);
+	let mark = ink.dot.and_then(|dot| dot.fill).expect("a dot").tone;
+	assert_eq!(drawn(Role::Radio, "Dot"), expected(ink.ring, mark));
 }
 
 #[test]

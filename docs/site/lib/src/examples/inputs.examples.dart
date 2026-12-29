@@ -19,6 +19,27 @@ Widget _checkbox(ExampleSettings settings) => HookBuilder(
   },
 );
 
+/// @docs-example checkbox-edges
+Widget _checkboxEdges(ExampleSettings settings) => HookBuilder(
+  builder: (context) {
+    final checked = useState({...WiredChoiceEdge.values});
+    return Wrap(
+      children: [
+        for (final edge in WiredChoiceEdge.values)
+          WiredCheckbox(
+            value: checked.value.contains(edge),
+            edge: edge,
+            activeColor: WiredTheme.of(context).accentAt(edge.index),
+            semanticLabel: edge.name,
+            onChanged: (on) => checked.value = on ?? false
+                ? {...checked.value, edge}
+                : checked.value.difference({edge}),
+          ),
+      ],
+    );
+  },
+);
+
 /// @docs-example switch
 Widget _switch(ExampleSettings settings) => HookBuilder(
   builder: (context) {
