@@ -136,11 +136,11 @@ The edge and the tick follow the fill. The [Rust guide](rust#checkboxes-and-radi
 
 ## Install
 
-Install the crate from crates.io. Each release names the leptoskit version it builds against, and its minor version follows leptoskit's.
+Install the crate from crates.io. It needs leptoskit 0.5.2 or a later 0.5 release.
 
 ```toml
 [dependencies]
-leptoskit_skribble = "0.5"
+leptoskit_skribble = "0.6"
 ```
 
 Its documentation lists every component, chart, and map, and its `ink` module renders any `skribble_core` drawing as leptoskit elements. Read it in the [crate's README](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit).

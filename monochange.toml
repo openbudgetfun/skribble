@@ -133,10 +133,18 @@ changelog_version_title = "[{{ version }}]({{ tag_url }}) ({{ date }})"
 [package."rust:skribble_rough"]
 path = "rust/rough"
 type = "cargo"
+versioned_files = [
+  { path = "rust/rough/README.md", regex = 'skribble_rough = (?:\{ version = )?"(?<version>\d+(?:\.\d+)+)"' },
+]
 
 [package.skribble_core]
 path = "rust/core"
 type = "cargo"
+# The install lines in the README and the guide follow each release.
+versioned_files = [
+  { path = "rust/core/README.md", regex = 'skribble_core = (?:\{ version = )?"(?<version>\d+(?:\.\d+)+)"' },
+  { path = "docs/site/content/guides/rust.md", regex = 'skribble_core = (?:\{ version = )?"(?<version>\d+(?:\.\d+)+)"' },
+]
 
 [package.leptoskit_skribble]
 path = "rust/leptoskit"
@@ -144,6 +152,10 @@ type = "cargo"
 tag = true
 release = true
 version_format = "namespaced"
+versioned_files = [
+  { path = "rust/leptoskit/README.md", regex = 'leptoskit_skribble = (?:\{ version = )?"(?<version>\d+(?:\.\d+)+)"' },
+  { path = "docs/site/content/guides/leptoskit.md", regex = 'leptoskit_skribble = (?:\{ version = )?"(?<version>\d+(?:\.\d+)+)"' },
+]
 
 # The npm packages in js/. Their internal dependencies are plain semver ranges
 # ("^0.1.0") that monochange rewrites on each release; see
