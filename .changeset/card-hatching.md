@@ -1,7 +1,7 @@
 ---
 skribble_jaspr: patch
-skribble_core: minor
-leptoskit_skribble: minor
+skribble_core: major
+leptoskit_skribble: major
 ---
 
 # Colour hatched cards in as Flutter does
@@ -18,5 +18,15 @@ The web and Rust hatching still stretches with the card. The lines are 7 px apar
 
 - A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.
 - A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.
+
+```rust
+// Before
+let fill = InkFill { style, tone };
+let InkFill { style, tone } = fill;
+
+// After
+let fill = InkFill { style, tone, weight: 0.75 };
+let InkFill { style, tone, .. } = fill;
+```
 
 Before 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.

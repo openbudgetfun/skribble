@@ -15,7 +15,7 @@ Everything ends in an `InkDrawing`: SVG path data in its own coordinate space, e
 
 ```toml
 [dependencies]
-skribble_core = "0.1"
+skribble_core = "0.3"
 ```
 
 ## Draw a component

@@ -17,7 +17,7 @@ The ink comes from [`skribble_rough`](https://github.com/openbudgetfun/skribble/
 
 ```toml
 [dependencies]
-skribble_core = "0.1"
+skribble_core = "0.3"
 ```
 
 The crate depends on nothing but `skribble_rough` and builds for every target, including `wasm32-unknown-unknown`.
@@ -260,7 +260,7 @@ Turn on the `icons-lucide` feature for the 2,056 Lucide outline icons as path da
 
 ```toml
 [dependencies]
-skribble_core = { version = "0.1", features = ["icons-lucide"] }
+skribble_core = { version = "0.3", features = ["icons-lucide"] }
 ```
 
 ```rust

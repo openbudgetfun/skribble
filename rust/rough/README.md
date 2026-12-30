@@ -8,7 +8,7 @@ It is a Rust port of the Dart package [`skribble_rough`](https://github.com/open
 
 ```toml
 [dependencies]
-skribble_rough = "0.1"
+skribble_rough = "0.3"
 ```
 
 ## Sketch a shape
