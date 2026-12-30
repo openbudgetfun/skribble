@@ -1,6 +1,6 @@
 name: skribble_emoji_gen
 description: Compile skribble's hand-drawn emoji and glyph art, and pinned icon sets, into Dart catalogs.
-version: 0.5.3
+version: 0.5.4
 homepage: https://github.com/openbudgetfun/skribble
 repository: https://github.com/openbudgetfun/skribble/tree/main/packages/skribble_emoji_gen
 issue_tracker: https://github.com/openbudgetfun/skribble/issues
@@ -22,7 +22,7 @@ dependencies:
   http: ^1.4.0
   path: ^1.9.1
   path_parsing: ^1.1.0
-  skribble_rough: ^0.5.3
+  skribble_rough: ^0.5.4
   xml: ^6.6.0
 
 dev_dependencies:

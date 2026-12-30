@@ -52,7 +52,7 @@ skribble owns [`skribble_core`](https://github.com/openbudgetfun/skribble/tree/m
 
 ## Use it
 
-Add `leptoskit_skribble = "0.6"` to your Cargo dependencies. It needs leptoskit 0.5.2 or a later 0.5 release.
+Add `leptoskit_skribble = "0.6.0"` to your Cargo dependencies. It needs leptoskit 0.5.2 or a later 0.5 release.
 
 <!-- {=leptoskitWelcome} -->
 

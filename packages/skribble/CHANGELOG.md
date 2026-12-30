@@ -2,6 +2,72 @@
 
 Earlier unpublished versions are documented in [the pre-release development history](PRE_RELEASE_HISTORY.md).
 
+## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)
+
+### Features
+
+#### Give checkboxes and radios a shaded edge, a small tick, and options for both
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)
+
+A checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.
+
+Choose another look for one control or for a whole theme:
+
+- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.
+- **Tick**: `small` (the default) or `full`, the size it was.
+- **Fill**: any colour, such as a category's own. The edge and the tick follow it.
+
+In Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.
+
+```dart
+WiredCheckbox(
+  value: done,
+  onChanged: onDone,
+  activeColor: theme.accentAt(3),
+  edge: WiredChoiceEdge.solid,
+)
+```
+
+In Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.
+
+To keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.
+
+If you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.
+
+In Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.
+
+##### Upgrading from leptoskit_skribble 0.5
+
+The new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.
+
+```rust
+// Before
+WiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);
+WiredRadio(label, selected, on_select, false, seed, theme, None, None);
+
+// After
+WiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);
+WiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);
+
+// Before and after
+WiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();
+```
+
+#### Tint night paper with `nightTint` by default
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #374](https://github.com/openbudgetfun/skribble/pull/374)
+
+On night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.
+
+The paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.
+
+`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.
+
+If you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.
+
+Widgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`.
+
 ## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
 
 ### Features
