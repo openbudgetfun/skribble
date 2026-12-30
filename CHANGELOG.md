@@ -4,6 +4,111 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)
+
+Grouped release for `main`.
+
+### Features
+
+#### Give checkboxes and radios a shaded edge, a small tick, and options for both
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)
+
+A checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.
+
+Choose another look for one control or for a whole theme:
+
+- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.
+- **Tick**: `small` (the default) or `full`, the size it was.
+- **Fill**: any colour, such as a category's own. The edge and the tick follow it.
+
+In Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.
+
+```dart
+WiredCheckbox(
+  value: done,
+  onChanged: onDone,
+  activeColor: theme.accentAt(3),
+  edge: WiredChoiceEdge.solid,
+)
+```
+
+In Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.
+
+To keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.
+
+If you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.
+
+In Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.
+
+##### Upgrading from leptoskit_skribble 0.5
+
+The new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.
+
+```rust
+// Before
+WiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);
+WiredRadio(label, selected, on_select, false, seed, theme, None, None);
+
+// After
+WiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);
+WiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);
+
+// Before and after
+WiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();
+```
+
+#### Tint night paper with `nightTint` by default
+
+_Packages:_ 🟠 _skribble_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #374](https://github.com/openbudgetfun/skribble/pull/374)
+
+On night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.
+
+The paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.
+
+`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.
+
+If you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.
+
+Widgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`.
+
+### Fixes
+
+#### Colour hatched cards in as Flutter does
+
+_Packages:_ 🟢 _skribble_jaspr_
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)
+
+A hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.
+
+Only cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.
+
+The web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.
+
+##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5
+
+`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:
+
+- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.
+- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.
+
+```rust
+// Before
+let fill = InkFill { style, tone };
+let InkFill { style, tone } = fill;
+
+// After
+let fill = InkFill { style, tone, weight: 0.75 };
+let InkFill { style, tone, .. } = fill;
+```
+
+Before 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.
+
 ## [0.5.3](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.3) (2026-12-25)
 
 Grouped release for `main`.

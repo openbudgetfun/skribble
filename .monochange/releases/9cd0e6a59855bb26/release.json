@@ -1,0 +1,1799 @@
+{
+  "schema_version": "0.12",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-12-30T02:58:50Z",
+  "command": "release",
+  "version": null,
+  "versions": {
+    "leptoskit_skribble": "0.6.0",
+    "main": "0.5.4",
+    "rust": "0.3.0",
+    "skribble_charts": "0.5.4",
+    "skribble_maps": "0.5.4",
+    "skribble_site": "2.4.0"
+  },
+  "release_targets": [
+    {
+      "id": "leptoskit_skribble",
+      "kind": "package",
+      "version": "0.6.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "leptoskit_skribble/v0.6.0",
+      "rendered_title": "leptoskit_skribble v0.6.0 (2026-12-30)",
+      "rendered_changelog_title": "leptoskit_skribble [0.6.0](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.0) (2026-12-30)",
+      "members": [
+        "leptoskit_skribble"
+      ]
+    },
+    {
+      "id": "main",
+      "kind": "group",
+      "version": "0.5.4",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.5.4",
+      "rendered_title": "v0.5.4 (2026-12-30)",
+      "rendered_changelog_title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+      "members": [
+        "skribble",
+        "skribble_icons",
+        "skribble_icons_simple",
+        "skribble_icons_material",
+        "skribble_icons_lucide",
+        "skribble_icons_bxs",
+        "skribble_icons_cib",
+        "skribble_emoji",
+        "skribble_emoji_gen",
+        "skribble_font_noto",
+        "skribble_font_noto_sketch",
+        "skribble_font_noto_lively",
+        "skribble_font_recursive",
+        "skribble_font_roughen",
+        "skribble_lints",
+        "dart:skribble_rough",
+        "skribble_jaspr"
+      ]
+    },
+    {
+      "id": "rust",
+      "kind": "group",
+      "version": "0.3.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "rust/v0.3.0",
+      "rendered_title": "rust v0.3.0 (2026-12-30)",
+      "rendered_changelog_title": "rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)",
+      "members": [
+        "rust:skribble_rough",
+        "skribble_core"
+      ]
+    },
+    {
+      "id": "skribble_charts",
+      "kind": "package",
+      "version": "0.5.4",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_charts/v0.5.4",
+      "rendered_title": "skribble_charts v0.5.4 (2026-12-30)",
+      "rendered_changelog_title": "skribble_charts [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.4) (2026-12-30)",
+      "members": [
+        "skribble_charts"
+      ]
+    },
+    {
+      "id": "skribble_maps",
+      "kind": "package",
+      "version": "0.5.4",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_maps/v0.5.4",
+      "rendered_title": "skribble_maps v0.5.4 (2026-12-30)",
+      "rendered_changelog_title": "skribble_maps [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.4) (2026-12-30)",
+      "members": [
+        "skribble_maps"
+      ]
+    },
+    {
+      "id": "skribble_site",
+      "kind": "package",
+      "version": "2.4.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "skribble_site/v2.4.0",
+      "rendered_title": "skribble.dev v2.4.0 (2026-12-30)",
+      "rendered_changelog_title": "[2.4.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.4.0) (2026-12-30)",
+      "members": [
+        "skribble_site"
+      ]
+    }
+  ],
+  "released_packages": [
+    "leptoskit_skribble",
+    "skribble",
+    "skribble_charts",
+    "skribble_core",
+    "skribble_emoji",
+    "skribble_emoji_gen",
+    "skribble_font_noto",
+    "skribble_font_noto_lively",
+    "skribble_font_noto_sketch",
+    "skribble_font_recursive",
+    "skribble_font_roughen",
+    "skribble_icons",
+    "skribble_icons_bxs",
+    "skribble_icons_cib",
+    "skribble_icons_lucide",
+    "skribble_icons_material",
+    "skribble_icons_simple",
+    "skribble_jaspr",
+    "skribble_lints",
+    "skribble_maps",
+    "skribble_rough",
+    "skribble_site"
+  ],
+  "changed_files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "apps/skribble_benchmark/pubspec.yaml",
+    "apps/skribble_example/pubspec.yaml",
+    "apps/skribble_site/CHANGELOG.md",
+    "apps/skribble_site/pubspec.yaml",
+    "apps/skribble_storybook/pubspec.yaml",
+    "docs/site/content/guides/leptoskit.md",
+    "docs/site/content/guides/rust.md",
+    "docs/site/pubspec.yaml",
+    "packages/skribble/CHANGELOG.md",
+    "packages/skribble/pubspec.yaml",
+    "packages/skribble_charts/CHANGELOG.md",
+    "packages/skribble_charts/pubspec.yaml",
+    "packages/skribble_emoji/CHANGELOG.md",
+    "packages/skribble_emoji/pubspec.yaml",
+    "packages/skribble_emoji_gen/CHANGELOG.md",
+    "packages/skribble_emoji_gen/pubspec.yaml",
+    "packages/skribble_font_noto/CHANGELOG.md",
+    "packages/skribble_font_noto/pubspec.yaml",
+    "packages/skribble_font_noto_lively/CHANGELOG.md",
+    "packages/skribble_font_noto_lively/pubspec.yaml",
+    "packages/skribble_font_noto_sketch/CHANGELOG.md",
+    "packages/skribble_font_noto_sketch/pubspec.yaml",
+    "packages/skribble_font_recursive/CHANGELOG.md",
+    "packages/skribble_font_recursive/pubspec.yaml",
+    "packages/skribble_font_roughen/CHANGELOG.md",
+    "packages/skribble_font_roughen/pubspec.yaml",
+    "packages/skribble_icons/CHANGELOG.md",
+    "packages/skribble_icons/pubspec.yaml",
+    "packages/skribble_icons_bxs/CHANGELOG.md",
+    "packages/skribble_icons_bxs/pubspec.yaml",
+    "packages/skribble_icons_cib/CHANGELOG.md",
+    "packages/skribble_icons_cib/pubspec.yaml",
+    "packages/skribble_icons_lucide/CHANGELOG.md",
+    "packages/skribble_icons_lucide/pubspec.yaml",
+    "packages/skribble_icons_material/CHANGELOG.md",
+    "packages/skribble_icons_material/pubspec.yaml",
+    "packages/skribble_icons_simple/CHANGELOG.md",
+    "packages/skribble_icons_simple/pubspec.yaml",
+    "packages/skribble_jaspr/CHANGELOG.md",
+    "packages/skribble_jaspr/pubspec.yaml",
+    "packages/skribble_lints/CHANGELOG.md",
+    "packages/skribble_lints/pubspec.yaml",
+    "packages/skribble_maps/CHANGELOG.md",
+    "packages/skribble_maps/pubspec.yaml",
+    "packages/skribble_rough/CHANGELOG.md",
+    "packages/skribble_rough/pubspec.yaml",
+    "pubspec.yaml",
+    "rust/CHANGELOG.md",
+    "rust/core/CHANGELOG.md",
+    "rust/core/Cargo.toml",
+    "rust/core/README.md",
+    "rust/leptoskit/CHANGELOG.md",
+    "rust/leptoskit/Cargo.toml",
+    "rust/leptoskit/README.md",
+    "rust/rough/CHANGELOG.md",
+    "rust/rough/Cargo.toml",
+    "rust/rough/README.md"
+  ],
+  "package_publications": [
+    {
+      "package": "dart:skribble_rough",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "leptoskit_skribble",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.6.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "rust:skribble_rough",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.3.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "skribble",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_charts",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_core",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.3.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "skribble_emoji",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_emoji_gen",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto_lively",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_noto_sketch",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_recursive",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_font_roughen",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_bxs",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_cib",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_lucide",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_material",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_icons_simple",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_jaspr",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_lints",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    },
+    {
+      "package": "skribble_maps",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.4",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      },
+      "timeout": {
+        "timeout_seconds": 600,
+        "retries": 1
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "CHANGELOG.md",
+    "apps/skribble_site/CHANGELOG.md",
+    "packages/skribble/CHANGELOG.md",
+    "packages/skribble_charts/CHANGELOG.md",
+    "packages/skribble_emoji/CHANGELOG.md",
+    "packages/skribble_emoji_gen/CHANGELOG.md",
+    "packages/skribble_font_noto/CHANGELOG.md",
+    "packages/skribble_font_noto_lively/CHANGELOG.md",
+    "packages/skribble_font_noto_sketch/CHANGELOG.md",
+    "packages/skribble_font_recursive/CHANGELOG.md",
+    "packages/skribble_font_roughen/CHANGELOG.md",
+    "packages/skribble_icons/CHANGELOG.md",
+    "packages/skribble_icons_bxs/CHANGELOG.md",
+    "packages/skribble_icons_cib/CHANGELOG.md",
+    "packages/skribble_icons_lucide/CHANGELOG.md",
+    "packages/skribble_icons_material/CHANGELOG.md",
+    "packages/skribble_icons_simple/CHANGELOG.md",
+    "packages/skribble_jaspr/CHANGELOG.md",
+    "packages/skribble_lints/CHANGELOG.md",
+    "packages/skribble_maps/CHANGELOG.md",
+    "packages/skribble_rough/CHANGELOG.md",
+    "rust/CHANGELOG.md",
+    "rust/core/CHANGELOG.md",
+    "rust/leptoskit/CHANGELOG.md",
+    "rust/rough/CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/card-hatching.md",
+    ".changeset/checkbox-edges.md",
+    ".changeset/flutter-night-tints.md",
+    ".changeset/leptoskit-0-5-2.md",
+    ".changeset/map-details.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/card-hatching.md",
+      "summary": "Colour hatched cards in as Flutter does",
+      "details": "A hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.",
+      "targets": [
+        {
+          "id": "skribble_jaspr",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "skribble_core",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        },
+        {
+          "id": "leptoskit_skribble",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "143a1af515b6332be78595fa9d6b608de42bf6ab",
+            "short_sha": "143a1af",
+            "url": "https://github.com/openbudgetfun/skribble/commit/143a1af515b6332be78595fa9d6b608de42bf6ab",
+            "authored_at": "2026-12-29T09:40:50Z",
+            "committed_at": "2026-12-29T09:40:50Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#375",
+            "title": "fix: hatch Jaspr and Rust cards as densely as Flutter's",
+            "url": "https://github.com/openbudgetfun/skribble/pull/375",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8687e4eaaece56515e3a9a0f21bf1c8d9db3da31",
+            "short_sha": "8687e4e",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8687e4eaaece56515e3a9a0f21bf1c8d9db3da31",
+            "authored_at": "2026-12-30T02:55:09Z",
+            "committed_at": "2026-12-30T02:55:09Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#377",
+            "title": "fix(release): plan breaking versions for the Rust crates",
+            "url": "https://github.com/openbudgetfun/skribble/pull/377",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/checkbox-edges.md",
+      "summary": "Give checkboxes and radios a shaded edge, a small tick, and options for both",
+      "details": "A checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "skribble_core",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        },
+        {
+          "id": "leptoskit_skribble",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "03dc5736d7a51182b6743712660b0920ed2f9207",
+            "short_sha": "03dc573",
+            "url": "https://github.com/openbudgetfun/skribble/commit/03dc5736d7a51182b6743712660b0920ed2f9207",
+            "authored_at": "2026-12-29T23:52:13Z",
+            "committed_at": "2026-12-29T23:52:13Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#376",
+            "title": "feat: give checkboxes and radios a shaded edge, a small tick, and options",
+            "url": "https://github.com/openbudgetfun/skribble/pull/376",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8687e4eaaece56515e3a9a0f21bf1c8d9db3da31",
+            "short_sha": "8687e4e",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8687e4eaaece56515e3a9a0f21bf1c8d9db3da31",
+            "authored_at": "2026-12-30T02:55:09Z",
+            "committed_at": "2026-12-30T02:55:09Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#377",
+            "title": "fix(release): plan breaking versions for the Rust crates",
+            "url": "https://github.com/openbudgetfun/skribble/pull/377",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/flutter-night-tints.md",
+      "summary": "Tint night paper with `nightTint` by default",
+      "details": "On night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.\n\nThe paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.\n\n`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.\n\nIf you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.\n\nWidgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`.",
+      "targets": [
+        {
+          "id": "skribble",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "25a19a0c86db05500b1b4d33442e560bff2da775",
+            "short_sha": "25a19a0",
+            "url": "https://github.com/openbudgetfun/skribble/commit/25a19a0c86db05500b1b4d33442e560bff2da775",
+            "authored_at": "2026-12-29T08:38:33Z",
+            "committed_at": "2026-12-29T08:38:33Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#374",
+            "title": "fix(skribble): tint night paper with nightTint by default",
+            "url": "https://github.com/openbudgetfun/skribble/pull/374",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8687e4eaaece56515e3a9a0f21bf1c8d9db3da31",
+            "short_sha": "8687e4e",
+            "url": "https://github.com/openbudgetfun/skribble/commit/8687e4eaaece56515e3a9a0f21bf1c8d9db3da31",
+            "authored_at": "2026-12-30T02:55:09Z",
+            "committed_at": "2026-12-30T02:55:09Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#377",
+            "title": "fix(release): plan breaking versions for the Rust crates",
+            "url": "https://github.com/openbudgetfun/skribble/pull/377",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/leptoskit-0-5-2.md",
+      "summary": "Build against leptoskit 0.5.2",
+      "details": "`leptoskit_skribble` now needs leptoskit 0.5.2 or later. That release letters a server-rendered page's first frame in the fonts you declare under `[theme.fonts]`, so skribble Noto needs no `<head>` content of your own, and it lays out right-to-left languages from the root. Run `cargo update -p leptoskit` when you upgrade.",
+      "targets": [
+        {
+          "id": "leptoskit_skribble",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "70efe98f37148da82d1028b0b56a39ddbe3b2500",
+            "short_sha": "70efe98",
+            "url": "https://github.com/openbudgetfun/skribble/commit/70efe98f37148da82d1028b0b56a39ddbe3b2500",
+            "authored_at": "2026-12-28T07:31:09Z",
+            "committed_at": "2026-12-28T07:31:09Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#372",
+            "title": "chore(rust): build leptoskit_skribble against leptoskit 0.5.2",
+            "url": "https://github.com/openbudgetfun/skribble/pull/372",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "70efe98f37148da82d1028b0b56a39ddbe3b2500",
+            "short_sha": "70efe98",
+            "url": "https://github.com/openbudgetfun/skribble/commit/70efe98f37148da82d1028b0b56a39ddbe3b2500",
+            "authored_at": "2026-12-28T07:31:09Z",
+            "committed_at": "2026-12-28T07:31:09Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#372",
+            "title": "chore(rust): build leptoskit_skribble against leptoskit 0.5.2",
+            "url": "https://github.com/openbudgetfun/skribble/pull/372",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/map-details.md",
+      "summary": "Finish the details of moving a Rust map",
+      "details": "- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do.",
+      "targets": [
+        {
+          "id": "skribble_core",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "leptoskit_skribble",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ba61b5305bece2a37638b700b8d561c03a15a527",
+            "short_sha": "ba61b53",
+            "url": "https://github.com/openbudgetfun/skribble/commit/ba61b5305bece2a37638b700b8d561c03a15a527",
+            "authored_at": "2026-12-25T01:25:53Z",
+            "committed_at": "2026-12-25T01:25:53Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#366",
+            "title": "fix(maps): finish the details of moving a Rust map",
+            "url": "https://github.com/openbudgetfun/skribble/pull/366",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ba61b5305bece2a37638b700b8d561c03a15a527",
+            "short_sha": "ba61b53",
+            "url": "https://github.com/openbudgetfun/skribble/commit/ba61b5305bece2a37638b700b8d561c03a15a527",
+            "authored_at": "2026-12-25T01:25:53Z",
+            "committed_at": "2026-12-25T01:25:53Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#366",
+            "title": "fix(maps): finish the details of moving a Rust map",
+            "url": "https://github.com/openbudgetfun/skribble/pull/366",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "main",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [
+          "Grouped release for `main`."
+        ],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```",
+              "#### Tint night paper with `nightTint` by default\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #374](https://github.com/openbudgetfun/skribble/pull/374)\n\nOn night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.\n\nThe paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.\n\n`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.\n\nIf you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.\n\nWidgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`."
+            ]
+          },
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "#### Colour hatched cards in as Flutter does\n\n_Packages:_ 🟢 _skribble_jaspr_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\nGrouped release for `main`.\n\n### Features\n\n#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```\n\n#### Tint night paper with `nightTint` by default\n\n_Packages:_ 🟠 _skribble_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #374](https://github.com/openbudgetfun/skribble/pull/374)\n\nOn night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.\n\nThe paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.\n\n`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.\n\nIf you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.\n\nWidgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`.\n\n### Fixes\n\n#### Colour hatched cards in as Flutter does\n\n_Packages:_ 🟢 _skribble_jaspr_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together."
+    },
+    {
+      "owner_id": "skribble_site",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "apps/skribble_site/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[2.4.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.4.0) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_site` was updated to 2.4.0.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [2.4.0](https://github.com/openbudgetfun/skribble/releases/tag/skribble_site/v2.4.0) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_site` was updated to 2.4.0.**"
+    },
+    {
+      "owner_id": "skribble",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```",
+              "#### Tint night paper with `nightTint` by default\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #374](https://github.com/openbudgetfun/skribble/pull/374)\n\nOn night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.\n\nThe paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.\n\n`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.\n\nIf you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.\n\nWidgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Features\n\n#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```\n\n#### Tint night paper with `nightTint` by default\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #374](https://github.com/openbudgetfun/skribble/pull/374)\n\nOn night paper, `WiredThemeData.tintAt(index)` now returns `WiredPalette.nightTint(accentAt(index), fillColor)`, the colour skribble's Rust, Jaspr, and JavaScript themes already use. A dark panel glows faintly in its wash's own hue instead of greying out, and sunshine and tangerine take the deep indigo and berry red of an evening sky instead of turning olive or brown. Light paper is unchanged: 38% of the wash mixed in OKLab.\n\nThe paper counts as night when the theme's `textColor` is lighter than its `fillColor`, so custom dark themes and the themes `inkOn` returns follow it too.\n\n`amount` is now nullable. Passing it still mixes exactly that much of the wash into the paper, by day and by night, so `tintAt(i, amount: .5)` is unchanged. For the old night colours, pass `amount: .38`.\n\nIf you extend `WiredThemeData` and override `tintAt`, make the parameter nullable: `Color tintAt(int index, {double? amount})`. An override that still takes `double amount` stops compiling.\n\nWidgets that tint with `tintAt(1)` follow it at night: the row under the pointer or the keyboard in every menu skribble opens, such as those of `WiredCombo`, `WiredPopupMenuButton`, `WiredContextMenu`, `WiredAutocomplete`, and `WiredMenuBar`, and the `surfaceContainerHighest` colour and time picker dial of the Material theme built from a `WiredThemeData`."
+    },
+    {
+      "owner_id": "skribble_charts",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_charts/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "skribble_charts [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_charts` was updated to 0.5.4.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## skribble_charts [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/skribble_charts/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_charts` was updated to 0.5.4.**"
+    },
+    {
+      "owner_id": "skribble_emoji",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_emoji/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_emoji` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_emoji` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_emoji_gen",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_emoji_gen/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_emoji_gen` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_emoji_gen` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_noto",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_noto` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_noto_lively",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto_lively/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_noto_lively` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_noto_lively` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_noto_sketch",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_noto_sketch/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_noto_sketch` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_noto_sketch` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_recursive",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_recursive/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_recursive` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_recursive` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_font_roughen",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_font_roughen/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_font_roughen` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_bxs",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_bxs/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_bxs` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_bxs` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_cib",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_cib/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_cib` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_cib` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_lucide",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_lucide/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_lucide` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_lucide` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_material",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_material/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_material` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_material` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_icons_simple",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_icons_simple/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_icons_simple` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_icons_simple` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_jaspr",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_jaspr/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "#### Colour hatched cards in as Flutter does\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together."
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Fixes\n\n#### Colour hatched cards in as Flutter does\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together."
+    },
+    {
+      "owner_id": "skribble_lints",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_lints/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_lints` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_lints` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "skribble_maps",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_maps/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "skribble_maps [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_maps` was updated to 0.5.4.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## skribble_maps [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/skribble_maps/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_maps` was updated to 0.5.4.**"
+    },
+    {
+      "owner_id": "dart:skribble_rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/skribble_rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `skribble_rough` was updated to 0.5.4 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.5.4](https://github.com/openbudgetfun/skribble/releases/tag/v0.5.4) (2026-12-30)\n\n### Changed\n\n- **No package-specific changes were recorded; `skribble_rough` was updated to 0.5.4 as part of group `main`.**"
+    },
+    {
+      "owner_id": "rust",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)",
+        "summary": [
+          "Grouped release for `rust`."
+        ],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Colour hatched cards in as Flutter does\n\n_Packages:_ 🔴 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together."
+            ]
+          },
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Packages:_ 🟠 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```"
+            ]
+          },
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "#### Finish the details of moving a Rust map\n\n_Packages:_ 🟢 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #366](https://github.com/openbudgetfun/skribble/pull/366)\n\n- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do."
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)\n\nGrouped release for `rust`.\n\n### Breaking changes\n\n#### Colour hatched cards in as Flutter does\n\n_Packages:_ 🔴 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.\n\n### Features\n\n#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Packages:_ 🟠 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```\n\n### Fixes\n\n#### Finish the details of moving a Rust map\n\n_Packages:_ 🟢 _skribble_core_\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #366](https://github.com/openbudgetfun/skribble/pull/366)\n\n- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do."
+    },
+    {
+      "owner_id": "skribble_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/core/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Colour hatched cards in as Flutter does\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together."
+            ]
+          },
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```"
+            ]
+          },
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "#### Finish the details of moving a Rust map\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #366](https://github.com/openbudgetfun/skribble/pull/366)\n\n- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do."
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)\n\n### Breaking changes\n\n#### Colour hatched cards in as Flutter does\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.\n\n### Features\n\n#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```\n\n### Fixes\n\n#### Finish the details of moving a Rust map\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #366](https://github.com/openbudgetfun/skribble/pull/366)\n\n- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do."
+    },
+    {
+      "owner_id": "leptoskit_skribble",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/leptoskit/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "leptoskit_skribble [0.6.0](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.0) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Colour hatched cards in as Flutter does\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.",
+              "#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```"
+            ]
+          },
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Build against leptoskit 0.5.2.** `leptoskit_skribble` now needs leptoskit 0.5.2 or later. That release letters a server-rendered page's first frame in the fonts you declare under `[theme.fonts]`, so skribble Noto needs no `<head>` content of your own, and it lays out right-to-left languages from the root. Run `cargo update -p leptoskit` when you upgrade.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #372](https://github.com/openbudgetfun/skribble/pull/372)",
+              "#### Finish the details of moving a Rust map\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #366](https://github.com/openbudgetfun/skribble/pull/366)\n\n- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do."
+            ]
+          }
+        ]
+      },
+      "rendered": "## leptoskit_skribble [0.6.0](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.0) (2026-12-30)\n\n### Breaking changes\n\n#### Colour hatched cards in as Flutter does\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #375](https://github.com/openbudgetfun/skribble/pull/375)\n\nA hatched card in `skribble_jaspr`, `skribble_core`, and `leptoskit_skribble` now matches Flutter's `WiredCard`: its lines are 7 px apart on the 320 by 200 card canvas, down from 10, and drawn with the full 2 px pen under the 1 px outline. Jaspr drew them at 1.5 px and the Rust core at 0.75 px. The gap comes from a new `hachureGap.card` entry in `design/tokens.json` (`kSkribbleHachureGapCard` in Flutter and Jaspr), so all three draw with one value. Flutter's card looks the same as before.\n\nOnly cards change. Boxes, circles, badges, and other hatched controls keep their gaps and their three-quarter pen.\n\nThe web and Rust hatching still stretches with the card. The lines are 7 px apart on a 320 by 200 card, as in Flutter, but about 10 px apart on a 960 by 200 card and about 9 px apart on a 320 by 560 one, where Flutter keeps 7.\n\n##### Upgrading from skribble_core 0.2 and leptoskit_skribble 0.5\n\n`skribble_core`'s `InkFill` has a new public field, `weight`: how wide a sketched pattern's lines are, as a share of the theme's pen. `Ink::sketched(weight)` sets it, and `Ink::filled` keeps the three-quarter weight, so ink built with `Ink::filled` draws as before. `InkFill` is not `#[non_exhaustive]`, so two kinds of code stop compiling:\n\n- A struct literal needs the new field. Write `InkFill { style, tone, weight: 0.75 }` to keep the old look, or let `ink.filled(style, tone)` build the fill and change its weight with `.sketched(...)`.\n- A pattern that names every field needs `..` or `weight`. Write `let InkFill { style, tone, .. } = fill;`, and do the same in `match` arms.\n\n```rust\n// Before\nlet fill = InkFill { style, tone };\nlet InkFill { style, tone } = fill;\n\n// After\nlet fill = InkFill { style, tone, weight: 0.75 };\nlet InkFill { style, tone, .. } = fill;\n```\n\nBefore 1.0, Cargo treats a minor bump as breaking, so this is `skribble_core` 0.3. `leptoskit_skribble` bumps a minor version with it because it re-exports `skribble_core` (`leptoskit_skribble::skribble_core`) and many of its types, including `Theme`, `Tone`, `FillStyle`, and `InkDrawing`. A 0.5.x patch that moved to `skribble_core` 0.3 would break 0.5 apps: those that also depend on `skribble_core` 0.2 would pass it types that no longer match the re-exported ones, and those that name `InkFill` through the re-export would hit the errors above. Upgrade the two crates together.\n\n#### Give checkboxes and radios a shaded edge, a small tick, and options for both\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #376](https://github.com/openbudgetfun/skribble/pull/376)\n\nA checked checkbox now has a small tick, clear of its edge all round. By day its edge is a deeper shade of the fill's own colour instead of dark ink; by night it stays light ink. A selected radio's ring follows the same rule. Empty, disabled, and focused controls keep their colours, sizes, and tap areas. In Rust, an empty checkbox or radio in a theme with its own ink takes the softer outline by day that built-in themes already had.\n\nChoose another look for one control or for a whole theme:\n\n- **Edge**: `shaded` (the default), `solid` for one colour throughout, or `ink` for dark ink by day and light ink by night. With `solid`, a bright fill deepens by day until it reads on the paper.\n- **Tick**: `small` (the default) or `full`, the size it was.\n- **Fill**: any colour, such as a category's own. The edge and the tick follow it.\n\nIn Flutter, `WiredCheckbox` and `WiredCheckboxListTile` take `edge`, `tickSize`, and `activeColor`; `WiredRadio` and `WiredRadioListTile` take `edge` and `activeColor`. `WiredThemeData.choiceEdge` and `WiredThemeData.tickSize` set them for a whole theme. `inkOn(wash)` changes the edge to ink where a shaded or solid one would not reach 3:1 on that wash.\n\n```dart\nWiredCheckbox(\n  value: done,\n  onChanged: onDone,\n  activeColor: theme.accentAt(3),\n  edge: WiredChoiceEdge.solid,\n)\n```\n\nIn Rust, `ChoiceStyle` holds the three, and `components::checkbox_in` and `components::radio_in` draw with it. A leptoskit app provides one with `provide_context(ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink))`, and `WiredCheckbox` and `WiredRadio` take `edge` and `fill` of their own, with `tick_size` on the checkbox.\n\nTo keep the look from before, use the `ink` edge with the `full` tick: `WiredThemeData(choiceEdge: WiredChoiceEdge.ink, tickSize: WiredTickSize.full)`, or `ChoiceStyle::DEFAULT.edge(ChoiceEdge::Ink).tick_size(TickSize::Full)`. An empty control then has a full ink outline, too.\n\nIf you draw `InkShape::Check` yourself on a canvas with an inset deeper than the default 3, the tick now shrinks with that inset. It ignored the inset before.\n\nIn Flutter, a class that `implements WiredThemeData` needs the new `choiceEdge` and `tickSize` getters. A class that extends it needs no change.\n\n##### Upgrading from leptoskit_skribble 0.5\n\nThe new props change how many arguments `WiredCheckbox` and `WiredRadio` take when you call them as functions, with every argument in order. Those calls stop compiling. Pass `None` for the new arguments, which come after `disabled`: `fill`, `edge`, and `tick_size` on a checkbox, `fill` and `edge` on a radio. Or use the builder, which needs no change.\n\n```rust\n// Before\nWiredCheckbox(label, checked, on_toggle, false, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, seed, theme, None, None);\n\n// After\nWiredCheckbox(label, checked, on_toggle, false, None, None, None, seed, theme, None, None);\nWiredRadio(label, selected, on_select, false, None, None, seed, theme, None, None);\n\n// Before and after\nWiredCheckbox::builder().label(label).checked(checked).on_toggle(on_toggle).build();\n```\n\n### Fixes\n\n- **Build against leptoskit 0.5.2.** `leptoskit_skribble` now needs leptoskit 0.5.2 or later. That release letters a server-rendered page's first frame in the fonts you declare under `[theme.fonts]`, so skribble Noto needs no `<head>` content of your own, and it lays out right-to-left languages from the root. Run `cargo update -p leptoskit` when you upgrade.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #372](https://github.com/openbudgetfun/skribble/pull/372)\n#### Finish the details of moving a Rust map\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #366](https://github.com/openbudgetfun/skribble/pull/366)\n\n- Turning the wheel in the middle of a drag keeps the new zoom, and the drag goes on if the app refuses it. It jumped back at the next movement. `CameraGesture::show` tells a drag about a camera that came from somewhere else.\n- `Camera::fit` shows the whole world for bounds from -180 to 180. It zoomed in on the antimeridian instead.\n- A place name keeps clear of a pin label that wraps, or breaks, onto a second line.\n- A mouse drag that starts on the empty paper just above or under a pin's label, or that ends outside the map, no longer swallows the next press from the keyboard.\n- `geojson::basemap` leaves out a place name longer than 80 characters, which no map has room for.\n- `WiredMapPanControls` refuses a step that isn't a positive number, as the zoom controls do."
+    },
+    {
+      "owner_id": "rust:skribble_rough",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/rough/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `skribble_rough` was updated to 0.3.0 as part of group `rust`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## rust [0.3.0](https://github.com/openbudgetfun/skribble/releases/tag/rust/v0.3.0) (2026-12-30)\n\n### Changed\n\n#### No package-specific changes were recorded; `skribble_rough` was updated to 0.3.0 as part of group `rust`."
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "openbudgetfun",
+    "repo": "skribble",
+    "host": null
+  }
+}
