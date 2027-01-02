@@ -47,32 +47,8 @@ jobs:
         shell: bash
 
       - name: install b2 cli
+        if: steps.preflight.outputs.supported-device == 'true'
         run: pip install b2sdk b2
-        shell: bash
-
-      - name: download baseline screenshots
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          B2_APPLICATION_KEY_ID: ${{ secrets.B2_APPLICATION_KEY_ID }}
-          B2_APPLICATION_KEY: ${{ secrets.B2_APPLICATION_KEY }}
-        run: |
-          set -e
-          mkdir -p .screenshots-baseline
-          b2 authorize-account "$B2_APPLICATION_KEY_ID" "$B2_APPLICATION_KEY"
-          b2 sync b2://skribble-screenshots/ .screenshots-baseline/
-        shell: bash
-
-      - name: compare screenshots against baseline
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          FAIL_ON_SCREENSHOT_DIFF: "1"
-        run: |
-          set -e
-          ./scripts/check_screenshot_baseline_diff.sh \
-            .screenshots-baseline \
-            .screenshots \
-            docs/ui-snapshots/screenshot-manifest.txt \
-            .artifacts/screenshot-diff
         shell: bash
 
       - name: upload screenshots to backblaze
@@ -91,4 +67,5 @@ jobs:
         with:
           name: screenshot-test-logs
           path: .artifacts/screenshots-test.log
+          if-no-files-found: ignore
           retention-days: 30

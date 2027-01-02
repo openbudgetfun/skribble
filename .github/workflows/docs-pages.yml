@@ -31,12 +31,15 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'openbudgetfun/skribble'
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           ref: ${{ inputs.release_tag || github.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - name: Verify the release tag is on main
         if: inputs.release_tag != ''
         env:
@@ -54,13 +57,17 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Resolve the site base path and URL
         id: base
+        env:
+          INPUT_BASE: ${{ inputs.base_path }}
+          CONFIGURED_URL: ${{ steps.pages.outputs.base_url }}
+          CONFIGURED_BASE: ${{ steps.pages.outputs.base_path }}
         run: |
-          input_base='${{ inputs.base_path }}'
-          configured_url='${{ steps.pages.outputs.base_url }}'
-          configured_base='${{ steps.pages.outputs.base_path }}'
+          input_base="$INPUT_BASE"
+          configured_url="$CONFIGURED_URL"
+          configured_base="$CONFIGURED_BASE"
 
           # configure-pages reports an empty base path for a custom domain
           # (https://skribble.dev), so trust it whenever it reported a URL.
@@ -84,24 +91,31 @@ jobs:
           echo "base_path=$base_path" >> "$GITHUB_OUTPUT"
           echo "site_url=$site_url" >> "$GITHUB_OUTPUT"
           echo "Using base path $base_path for $site_url"
+        shell: bash
       # Layout: the Jaspr landing page at the root, the Flutter docs under
       # docs/, and the storybook under docs/storybook/ (the docs app opens
       # it relative to its own base).
       - name: Build docs site
-        run: docs:site:build --base-href=${{ steps.base.outputs.base_path }}docs/
+        run: docs:site:build --base-href="${BASE_PATH}docs/"
         env:
+          BASE_PATH: ${{ steps.base.outputs.base_path }}
           DOCS_SITE_URL: ${{ steps.base.outputs.site_url }}
         shell: devenv shell -- bash -e {0}
       - name: Build storybook web preview
+        env:
+          BASE_PATH: ${{ steps.base.outputs.base_path }}
         run: |
           # --no-tree-shake-icons: the icon galleries render runtime
           # codepoints (thousands of them), which the const-arg shaker
           # cannot evaluate.
-          flutter build web --release --no-web-resources-cdn --no-tree-shake-icons --base-href "${{ steps.base.outputs.base_path }}docs/storybook/" --pwa-strategy=none
+          flutter build web --release --no-web-resources-cdn --no-tree-shake-icons --base-href "${BASE_PATH}docs/storybook/" --pwa-strategy=none
         working-directory: apps/skribble_storybook
         shell: devenv shell -- bash -e {0}
       - name: Build the landing page
-        run: dart run apps/skribble_site/bin/build.dart --output=build/pages --base-path=${{ steps.base.outputs.base_path }} --site-url=${{ steps.base.outputs.site_url }}
+        env:
+          BASE_PATH: ${{ steps.base.outputs.base_path }}
+          SITE_URL: ${{ steps.base.outputs.site_url }}
+        run: dart run apps/skribble_site/bin/build.dart --output=build/pages --base-path="$BASE_PATH" --site-url="$SITE_URL"
         shell: devenv shell -- bash -e {0}
       - name: Assemble the Pages artifact
         run: |
@@ -113,17 +127,19 @@ jobs:
           rm -f build/pages/docs/404.html
         shell: bash
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
           path: build/pages
 
   deploy:
+    if: github.repository == 'openbudgetfun/skribble'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
