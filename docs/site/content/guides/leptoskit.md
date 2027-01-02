@@ -140,7 +140,7 @@ Install the crate from crates.io. It needs leptoskit 0.5.2 or a later 0.5 releas
 
 ```toml
 [dependencies]
-leptoskit_skribble = "0.6.0"
+leptoskit_skribble = "0.6.1"
 ```
 
 Its documentation lists every component, chart, and map, and its `ink` module renders any `skribble_core` drawing as leptoskit elements. Read it in the [crate's README](https://github.com/openbudgetfun/skribble/tree/main/rust/leptoskit).

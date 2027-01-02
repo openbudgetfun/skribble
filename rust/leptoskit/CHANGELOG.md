@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## leptoskit_skribble [0.6.1](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.1) (2027-01-02)
+
+### Fixes
+
+- **Stop enabling serde_json/float_roundtrip in published WASM builds.** Removed `float_roundtrip` from the workspace-wide `serde_json` dependency in `Cargo.toml` and scoped it strictly to `skribble_rough`'s `[dev-dependencies]` where Dart parity fixtures need exact float roundtripping. Published `leptoskit_skribble` builds with the `geojson` feature enabled no longer pull `serde_json`'s extra float-parsing tables into WebAssembly bundles. _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #378](https://github.com/openbudgetfun/skribble/pull/378) · _Related issues:_ [#226](https://github.com/openbudgetfun/skribble/issues/226)
+
 ## leptoskit_skribble [0.6.0](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.0) (2026-12-30)
 
 ### Breaking changes
