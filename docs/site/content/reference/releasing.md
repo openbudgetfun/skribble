@@ -393,7 +393,7 @@ The website is the skribble.dev landing page (`apps/skribble_site`) with the doc
 
 `skribble_site` is a monochange package with `publish = { enabled = false }`: it gets a version, a changelog (`apps/skribble_site/CHANGELOG.md`), a `skribble_site/v<version>` tag, and a GitHub release titled `skribble.dev v<version>`, but nothing is sent to pub.dev. Its publish run skips the registry steps and only creates the GitHub release.
 
-Every release deploys the website once. The publish workflow's `website` job runs `scripts/release/deploy_website.sh` with its tag, and only the first release tag at the commit in priority order (`v*`, then `rust/v*`, `js/v*`, `skribble_maps/v*`, `skribble_charts/v*`, and `skribble_site/v*`) dispatches the `Docs Pages` workflow. That workflow runs on `main`, because the `github-pages` environment only accepts deployments from `main`, and builds the tagged commit. A dispatch is one of the few events the workflow's `GITHUB_TOKEN` may start, so a release always deploys, including a Rust-only, npm-only, or site-only release.
+Every release deploys the website once. The publish workflow's `website` job runs `scripts/release/deploy_website.sh` with its tag, and only the first release tag at the commit in priority order (`v*`, then `rust/v*`, `js/v*`, `skribble_maps/v*`, `skribble_charts/v*`, and `skribble_site/v*`) dispatches the `Docs Pages` workflow. That workflow runs only on `openbudgetfun/skribble` (forks skip both jobs) and on `main`, because the `github-pages` environment only accepts deployments from `main`, building the tagged commit. A dispatch is one of the few events the workflow's `GITHUB_TOKEN` may start, so a release always deploys, including a Rust-only, npm-only, or site-only release.
 
 ### What's new
 

@@ -15,14 +15,11 @@ concurrency:
 jobs:
   review:
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - uses: ./.github/actions/devenv
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       # Analysis, formatting, and tests already run in the CI workflow, where
       # they block the pull request. Repeating them here produced a second,
@@ -34,11 +31,7 @@ jobs:
           set -e
           mkdir -p .audit
 
-          echo "## Automated PR Review" > .audit/review.md
-          echo "" >> .audit/review.md
-
           # Check for missing tests
-          echo "### Widget test file inventory" >> .audit/review.md
           changed_files=$(git diff --name-only origin/main...HEAD -- 'packages/skribble/lib/src/wired_*.dart' | sed 's|lib/src/|test/widgets/|' | sed 's|\.dart|_test.dart|')
           missing_tests=""
           for test_file in $changed_files; do
@@ -48,19 +41,24 @@ jobs:
             fi
           done
 
-          if [ -n "$missing_tests" ]; then
-            echo "No same-named test file for the following sources (coverage may exist in another test file):" >> .audit/review.md
-            echo -e "$missing_tests" >> .audit/review.md
-          else
-            echo "All changed widgets have corresponding test files." >> .audit/review.md
-          fi
-
-          echo "" >> .audit/review.md
-          echo "---" >> .audit/review.md
-          echo "*This review was generated automatically by the Skribble CI pipeline.*" >> .audit/review.md
-        shell: devenv shell -- bash -e {0}
+          {
+            echo "## Automated PR Review"
+            echo ""
+            echo "### Widget test file inventory"
+            if [ -n "$missing_tests" ]; then
+              echo "No same-named test file for the following sources (coverage may exist in another test file):"
+              echo -e "$missing_tests"
+            else
+              echo "All changed widgets have corresponding test files."
+            fi
+            echo ""
+            echo "---"
+            echo "*This review was generated automatically by the Skribble CI pipeline.*"
+          } > .audit/review.md
+        shell: bash
 
       - name: post review comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           path: .audit/review.md

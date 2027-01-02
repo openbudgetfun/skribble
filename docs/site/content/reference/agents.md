@@ -1444,7 +1444,7 @@ The engine is split across two packages. Geometry, fillers, pens, ink sampling, 
 - Draw a `leptoskit_skribble` component that has corners with `ink::frame`, never a stretched `ink::layer`. Its pieces have whole-pixel sizes, because a browser rounds an element's place and a fraction would leave a step in the line.
 - The core Rust crates release together as the monochange `rust` group (`rust/v<version>` tags, published to crates.io). `leptoskit_skribble` releases independently under `leptoskit_skribble/v<version>` tags. In changesets, name the Rust engine `rust:skribble_rough` and the Dart engine `dart:skribble_rough`: both packages are called `skribble_rough`, so a bare `skribble_rough:` is ambiguous and fails `monochange check`.
 - Recipes take a `seed` and a `Theme`. Never use randomness outside the seed.
-- Run `cargo fmt --all`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, `cargo test --workspace`, and `cargo check --workspace --target wasm32-unknown-unknown`. The `rust-crates` CI job runs the same.
+- Run `cargo fmt --all`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, `cargo test --workspace --all-features`, and `cargo check --workspace --all-features --target wasm32-unknown-unknown`. The `rust-crates` CI job runs the same.
 
 ### The skribble.dev landing page
 
@@ -1683,7 +1683,7 @@ Emoji are skribble's own drawings. To add or change one, edit `packages/skribble
 
 Git hooks are managed by devenv with `prek` and installed the first time you enter the devenv shell. The pre-commit stage checks formatting with `lint:format` and scans staged changes for secrets with gitleaks; the pre-push stage runs the CI lint job (`lint:push`) and scans the full history for secrets. Hooks invoke devenv profile scripts by absolute path, so they work outside the devenv shell, and the pre-push script prepends `.devenv/profile/bin` to `PATH` so nested `dart`/`melos`/`mdt` calls resolve the pinned toolchain.
 
-The automated PR review resolves the Flutter docs workspace package before repository-wide analysis. Its generated Markdown lives under `.audit/` so it does not fail its own formatting check, and test-file inventory paths are repository-relative without a duplicate package prefix.
+The automated PR review (`pr-review.yml`) checks changed widgets for matching test files using plain bash and git (no devenv setup) and only posts sticky comments on same-repository PRs. Its generated Markdown lives under `.audit/` so it does not fail formatting checks, and test-file inventory paths are repository-relative without a duplicate package prefix.
 
 Repository Markdown uses dprint with `textWrap: "never"`. Keep prose paragraphs unwrapped and run `dprint fmt` after editing Markdown.
 

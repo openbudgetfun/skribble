@@ -13,7 +13,7 @@ rust-version.workspace = true
 description = "skribble's hand-drawn rendering engine for Rust: seeded rough shapes, sketched fills, and pen-shaped ink as SVG. Draws the same output as skribble's Dart and TypeScript engines."
 
 [dev-dependencies]
-serde_json = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
 
 [lints]
 workspace = true
