@@ -1,0 +1,208 @@
+{
+  "schema_version": "0.12",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2027-01-02T14:31:54Z",
+  "command": "release",
+  "version": "0.6.1",
+  "versions": {
+    "leptoskit_skribble": "0.6.1"
+  },
+  "release_targets": [
+    {
+      "id": "leptoskit_skribble",
+      "kind": "package",
+      "version": "0.6.1",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "leptoskit_skribble/v0.6.1",
+      "rendered_title": "leptoskit_skribble v0.6.1 (2027-01-02)",
+      "rendered_changelog_title": "leptoskit_skribble [0.6.1](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.1) (2027-01-02)",
+      "members": [
+        "leptoskit_skribble"
+      ]
+    }
+  ],
+  "released_packages": [
+    "leptoskit_skribble"
+  ],
+  "changed_files": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "apps/skribble_site/pubspec.yaml",
+    "docs/site/content/guides/leptoskit.md",
+    "packages/skribble/pubspec.yaml",
+    "packages/skribble_maps/pubspec.yaml",
+    "rust/leptoskit/CHANGELOG.md",
+    "rust/leptoskit/Cargo.toml",
+    "rust/leptoskit/README.md"
+  ],
+  "package_publications": [
+    {
+      "package": "leptoskit_skribble",
+      "ecosystem": "cargo",
+      "registry": "crates_io",
+      "version": "0.6.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/skribble",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "rust/leptoskit/CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/stop-leaking-float-roundtrip.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/stop-leaking-float-roundtrip.md",
+      "summary": "Stop enabling serde_json/float_roundtrip in published WASM builds",
+      "details": "Removed `float_roundtrip` from the workspace-wide `serde_json` dependency in `Cargo.toml` and scoped it strictly to `skribble_rough`'s `[dev-dependencies]` where Dart parity fixtures need exact float roundtripping. Published `leptoskit_skribble` builds with the `geojson` feature enabled no longer pull `serde_json`'s extra float-parsing tables into WebAssembly bundles.",
+      "targets": [
+        {
+          "id": "leptoskit_skribble",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "f8032ccf50bc82fe4d01c2412f852eb1f577edca",
+            "short_sha": "f8032cc",
+            "url": "https://github.com/openbudgetfun/skribble/commit/f8032ccf50bc82fe4d01c2412f852eb1f577edca",
+            "authored_at": "2027-01-02T14:28:45Z",
+            "committed_at": "2027-01-02T14:28:45Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#378",
+            "title": "fix(rust,ci): stop leaking serde_json/float_roundtrip in WASM builds and harden CI workflows",
+            "url": "https://github.com/openbudgetfun/skribble/pull/378",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": "ifiokjr",
+            "display_name": "ifiokjr",
+            "url": "https://github.com/ifiokjr",
+            "source": "review_request_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "f8032ccf50bc82fe4d01c2412f852eb1f577edca",
+            "short_sha": "f8032cc",
+            "url": "https://github.com/openbudgetfun/skribble/commit/f8032ccf50bc82fe4d01c2412f852eb1f577edca",
+            "authored_at": "2027-01-02T14:28:45Z",
+            "committed_at": "2027-01-02T14:28:45Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": {
+            "provider": "github",
+            "host": "github.com",
+            "kind": "pull_request",
+            "id": "#378",
+            "title": "fix(rust,ci): stop leaking serde_json/float_roundtrip in WASM builds and harden CI workflows",
+            "url": "https://github.com/openbudgetfun/skribble/pull/378",
+            "author": {
+              "provider": "github",
+              "host": "github.com",
+              "id": null,
+              "login": "ifiokjr",
+              "display_name": "ifiokjr",
+              "url": "https://github.com/ifiokjr",
+              "source": "review_request_author"
+            }
+          }
+        },
+        "related_issues": [
+          {
+            "provider": "github",
+            "host": "github.com",
+            "id": "#226",
+            "title": "Follow-ups from the review-driven defaults/DX/a11y PR",
+            "url": "https://github.com/openbudgetfun/skribble/issues/226",
+            "relationship": "referenced_by_review_request"
+          }
+        ]
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "leptoskit_skribble",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "rust/leptoskit/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "leptoskit_skribble [0.6.1](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.1) (2027-01-02)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Stop enabling serde_json/float_roundtrip in published WASM builds.** Removed `float_roundtrip` from the workspace-wide `serde_json` dependency in `Cargo.toml` and scoped it strictly to `skribble_rough`'s `[dev-dependencies]` where Dart parity fixtures need exact float roundtripping. Published `leptoskit_skribble` builds with the `geojson` feature enabled no longer pull `serde_json`'s extra float-parsing tables into WebAssembly bundles.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #378](https://github.com/openbudgetfun/skribble/pull/378) · _Related issues:_ [#226](https://github.com/openbudgetfun/skribble/issues/226)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## leptoskit_skribble [0.6.1](https://github.com/openbudgetfun/skribble/releases/tag/leptoskit_skribble/v0.6.1) (2027-01-02)\n\n### Fixes\n\n- **Stop enabling serde_json/float_roundtrip in published WASM builds.** Removed `float_roundtrip` from the workspace-wide `serde_json` dependency in `Cargo.toml` and scoped it strictly to `skribble_rough`'s `[dev-dependencies]` where Dart parity fixtures need exact float roundtripping. Published `leptoskit_skribble` builds with the `geojson` feature enabled no longer pull `serde_json`'s extra float-parsing tables into WebAssembly bundles.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #378](https://github.com/openbudgetfun/skribble/pull/378) · _Related issues:_ [#226](https://github.com/openbudgetfun/skribble/issues/226)"
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "openbudgetfun",
+    "repo": "skribble",
+    "host": null
+  }
+}
